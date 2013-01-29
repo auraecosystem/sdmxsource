@@ -40,13 +40,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <summary>
         /// Gets a list of provisions that match the structure reference.
         ///     <p/>
-        ///     The structure reference can either be referencing a Provision structure, a Data or MetdataFlow, or a DataProvider.
+        ///     The structure reference can either be referencing a Provision structure, a Data or MetadataFlow, or a DataProvider.
         /// </summary>
         /// <param name="provisionRef">
         /// The provision Ref.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IProvisionAgreementObject}"/> .
         /// </returns>
         ISet<IProvisionAgreementObject> GetProvisions(IStructureReference provisionRef);
 
@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="dataflow">Dataflow Object
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IProvisionAgreementObject}"/> .
         /// </returns>
         ISet<IProvisionAgreementObject> GetProvisions(IDataflowObject dataflow);
 
@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// The metadataflow.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IProvisionAgreementObject}"/> .
         /// </returns>
         ISet<IProvisionAgreementObject> GetProvisions(IMetadataFlow metadataflow);
 

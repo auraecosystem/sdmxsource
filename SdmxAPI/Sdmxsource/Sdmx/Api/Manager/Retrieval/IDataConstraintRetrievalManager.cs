@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// The data Query.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IKeyValue}"/> .
         /// </returns>
         ISet<IKeyValue> FilterKeysUsingCubeRegion(IDataQuery dataQuery);
 
@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// The constrainable.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IKeyValue}"/> .
         /// </returns>
         ISet<IKeyValue> GetAllValidKeyValues(IConstrainableObject constrainable);
 

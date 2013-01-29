@@ -36,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// The organisation.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{ISubscriptionObject}"/> .
         /// </returns>
         ISet<ISubscriptionObject> GetSubscriptions(IOrganisation organisation);
 
@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// this will be validated that the reference is to a data consumer, and it a full reference (contains all reference parameters)
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{ISubscriptionObject}"/> .
         /// </returns>
         /// <exception cref="ReferenceException">
         /// if the IStructureReference does not reference a valid Organisation

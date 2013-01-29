@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// </summary>
         /// <param name="identifiable">Identifiable Object </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{ICategorisationObjectBase}"/> .
         /// </returns>
         ISet<ICategorisationObjectBase> GetCategorisationBaseObject(IIdentifiableObject identifiable);
 
@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// The include Types.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{ICategorisationObjectBase}"/> .
         /// </returns>
         ISet<ICategorisationObjectBase> GetCategorisationBaseObject(ICategoryObject category, params SdmxStructureType[] includeTypes);
 
@@ -57,7 +57,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="identifiable">Identifiable Object
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{ICategorisationObject}"/> .
         /// </returns>
         ISet<ICategorisationObject> GetCategorisations(IIdentifiableObject identifiable);
 
