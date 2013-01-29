@@ -7,16 +7,16 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Categoryscheme
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
 {
     using System;
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Categoryscheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Categoryscheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
     /// <summary>

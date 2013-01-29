@@ -14,9 +14,9 @@ namespace SdmxApiTests.UtilTests
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Metadatastructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>

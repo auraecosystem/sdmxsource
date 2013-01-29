@@ -13,7 +13,7 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure
+namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
 {
     #region Using directives
 
@@ -21,7 +21,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Datastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     #endregion
@@ -231,7 +231,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure
         /// The cross Sectional Concept.
         /// </param>
         /// <returns>
-        /// The <see cref="IList"/> .
+        /// The <see cref="IList{T}"/> .
         /// </returns>
         IList<IAttributeObject> GetObservationAttributes(string crossSectionalConcept);
 
@@ -245,7 +245,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure
         /// The cross Sectional Concept.
         /// </param>
         /// <returns>
-        /// The <see cref="IList"/> .
+        /// The <see cref="IList{T}"/> .
         /// </returns>
         IList<IAttributeObject> GetSeriesAttributes(string crossSectionalConcept);
 

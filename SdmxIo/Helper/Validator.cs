@@ -16,7 +16,7 @@ namespace Estat.Sri.SdmxParseBase.Helper
     using Estat.Sri.SdmxParseBase.Properties;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 
     /// <summary>
     ///     This is a utility class for checking a DSD for compliance

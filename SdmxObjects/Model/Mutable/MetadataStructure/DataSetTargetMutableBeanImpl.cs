@@ -7,13 +7,13 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Metadatastructure
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
 {
     using System;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Metadatastructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Metadatastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 
     /// <summary>

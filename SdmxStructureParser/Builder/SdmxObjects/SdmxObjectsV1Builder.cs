@@ -20,8 +20,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Conceptscheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Datastructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
     using StructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.StructureType;

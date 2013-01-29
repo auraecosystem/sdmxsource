@@ -11,7 +11,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
     using System;
     using System.Collections.Generic;
 
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Objects;
 
     /// <summary>

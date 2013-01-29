@@ -7,14 +7,14 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Metadatastructure
+namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure
 {
     #region Using directives
 
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Metadatastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
 
     #endregion
 

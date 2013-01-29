@@ -7,7 +7,7 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Conceptscheme
+namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme
 {
     #region Using directives
 

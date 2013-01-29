@@ -14,7 +14,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Conceptscheme
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Conceptscheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
 
     #endregion
 

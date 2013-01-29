@@ -7,7 +7,7 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Conceptscheme
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
 {
     using System;
     using System.Collections.Generic;
@@ -20,10 +20,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Conceptscheme
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Conceptscheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Conceptscheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Conceptscheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
 

@@ -7,16 +7,16 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Datastructure
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 {
     using System;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Datastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
     /// <summary>

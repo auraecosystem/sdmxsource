@@ -7,7 +7,7 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Org.Sdmxsource.Sdmx.Api.Model.MutableBaseObjects.Categoryscheme
+namespace Org.Sdmxsource.Sdmx.Api.Model.MutableBaseObjects.CategoryScheme
 {
     #region Using directives
 

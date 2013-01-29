@@ -7,7 +7,7 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Datastructure
+namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
 {
     #region Using directives
 

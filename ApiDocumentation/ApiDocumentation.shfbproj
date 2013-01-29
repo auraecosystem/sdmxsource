@@ -22,6 +22,7 @@
       <Filter entryType="Namespace" fullName="ReUsingExamples.DataQuery" isExposed="False" />
 <Filter entryType="Namespace" fullName="ReUsingExamples.DataWriting" isExposed="False" />
 <Filter entryType="Namespace" fullName="ReUsingExamples.Structure" isExposed="False" />
+<Filter entryType="Namespace" fullName="ReUsingExamples.StructureQuery" isExposed="False" />
 <Filter entryType="Namespace" fullName="SdmxApiTests" isExposed="False" />
 <Filter entryType="Namespace" fullName="SdmxApiTests.UtilTests" isExposed="False" />
 <Filter entryType="Namespace" fullName="Xml.Fxt" isExposed="False" />

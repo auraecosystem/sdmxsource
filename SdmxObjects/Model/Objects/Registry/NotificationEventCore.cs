@@ -17,12 +17,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Categoryscheme;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Conceptscheme;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Datastructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Metadatastructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 

@@ -19,7 +19,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Respo
     using Org.Sdmxsource.Sdmx.Api.Model.SubmissionResponse;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Submissionresponse;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse;
 
     using StatusMessageType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.StatusMessageType;
 

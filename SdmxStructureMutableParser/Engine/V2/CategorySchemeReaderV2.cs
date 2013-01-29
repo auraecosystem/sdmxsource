@@ -17,9 +17,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Categoryscheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Categoryscheme;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
     using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>

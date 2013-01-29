@@ -7,14 +7,14 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure
+namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
 {
     #region Using directives
 
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Datastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure
         /// The attribute.
         /// </param>
         /// <returns>
-        /// The <see cref="IList"/> .
+        /// The <see cref="IList{T}"/> .
         /// </returns>
         IList<ICrossSectionalMeasure> GetAttachmentMeasures(IAttributeObject attribute);
 
@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure
         /// The return enum types.
         /// </param>
         /// <returns>
-        /// The <see cref="IList"/> .
+        /// The <see cref="IList{T}"/> .
         /// </returns>
         IList<IComponent> GetCrossSectionalAttachDataSet(
             bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnEnumTypes);
@@ -92,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure
         /// The return enum types.
         /// </param>
         /// <returns>
-        /// The <see cref="IList"/> .
+        /// The <see cref="IList{T}"/> .
         /// </returns>
         IList<IComponent> GetCrossSectionalAttachGroup(
             bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnEnumTypes);
@@ -104,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure
         /// The return enum types.
         /// </param>
         /// <returns>
-        /// The <see cref="IList"/> .
+        /// The <see cref="IList{T}"/> .
         /// </returns>
         IList<IComponent> GetCrossSectionalAttachObservation(params SdmxStructureType[] returnEnumTypes);
 
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure
         /// The return enum types.
         /// </param>
         /// <returns>
-        /// The <see cref="IList"/> .
+        /// The <see cref="IList{T}"/> .
         /// </returns>
         IList<IComponent> GetCrossSectionalAttachSection(
             bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnEnumTypes);

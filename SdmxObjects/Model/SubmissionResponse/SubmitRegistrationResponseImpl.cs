@@ -7,7 +7,7 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Submissionresponse
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse
 {
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;

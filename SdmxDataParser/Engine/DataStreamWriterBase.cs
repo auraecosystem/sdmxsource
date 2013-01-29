@@ -19,7 +19,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 
     /// <summary>
     ///     This is a base class for all the Writers classes that writes xml files.
@@ -81,7 +81,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         ///     A value indicating whether the
         ///     <see
-        ///         cref="DataWriterEngineBase.StartDataset(Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure.IDataStructureObject,Org.Sdmxsource.Sdmx.Api.Model.Header.IDatasetHeader)" />
+        ///         cref="DataWriterEngineBase.StartDataset(Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure.IDataStructureObject,Org.Sdmxsource.Sdmx.Api.Model.Header.IDatasetHeader)" />
         ///     has been called
         /// </summary>
         private bool _startedDataSet;
@@ -245,7 +245,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         ///     Gets or sets a value indicating whether the
         ///     <see
-        ///         cref="DataWriterEngineBase.StartDataset(Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure.IDataStructureObject,Org.Sdmxsource.Sdmx.Api.Model.Header.IDatasetHeader)" />
+        ///         cref="DataWriterEngineBase.StartDataset(Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure.IDataStructureObject,Org.Sdmxsource.Sdmx.Api.Model.Header.IDatasetHeader)" />
         ///     has been called
         /// </summary>
         protected bool StartedDataSet
@@ -370,7 +370,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// The message.
         /// </param>
         /// <exception cref="InvalidOperationException">
-        /// <see cref="DataWriterEngineBase.StartDataset(Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure.IDataStructureObject,Org.Sdmxsource.Sdmx.Api.Model.Header.IDatasetHeader)"/>
+        /// <see cref="DataWriterEngineBase.StartDataset(Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure.IDataStructureObject,Org.Sdmxsource.Sdmx.Api.Model.Header.IDatasetHeader)"/>
         ///     has not been called
         /// </exception>
         protected void CheckDataSet(string message)

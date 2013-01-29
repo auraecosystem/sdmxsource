@@ -15,7 +15,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Categoryscheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     #endregion

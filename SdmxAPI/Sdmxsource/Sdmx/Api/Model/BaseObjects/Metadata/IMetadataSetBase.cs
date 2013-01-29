@@ -17,7 +17,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Metadata
     using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Metadatastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
 
     #endregion
 

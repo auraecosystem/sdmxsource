@@ -7,15 +7,15 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Conceptscheme
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
 {
     using System;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Conceptscheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Conceptscheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Conceptscheme;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme;
 
     /// <summary>
     ///   The concept scheme mutable core.

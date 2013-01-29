@@ -12,7 +12,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme
     #region Using directives
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Categoryscheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
 
     #endregion
 

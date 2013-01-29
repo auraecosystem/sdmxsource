@@ -10,7 +10,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
 {
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 
     /// <summary>
     ///     The interface for SDMX Cross Sectional Data Writers

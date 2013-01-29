@@ -13,7 +13,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
     using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Metadatastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Util;
 
     /// <summary>

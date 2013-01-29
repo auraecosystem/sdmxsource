@@ -13,7 +13,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Datastructure
     #region Using directives
 
     using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 
     #endregion
 

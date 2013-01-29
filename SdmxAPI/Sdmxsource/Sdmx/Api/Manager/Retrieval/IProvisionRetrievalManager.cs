@@ -13,8 +13,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
 
     using System.Collections.Generic;
 
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Metadatastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 

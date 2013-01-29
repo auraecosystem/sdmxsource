@@ -18,7 +18,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Datastructure
     using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Conceptscheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 
     #endregion
 
