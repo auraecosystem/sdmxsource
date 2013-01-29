@@ -15,6 +15,7 @@
       <Value>codelists</Value>
       <Value>metadataflow</Value>
       <Value>metadataflows</Value>
+      <Value>categorising</Value>
     </CollectionProperty>
   </GlobalSettings>
   <Parsers>
