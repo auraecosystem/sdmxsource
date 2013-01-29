@@ -30,10 +30,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     ///     - Hierarchical Codelists
     ///     - KeyFamilies (DSD)
     /// </remarks>
-    /// <example>
-    ///     A sample in C# for <see cref="StructureReaderV2" />
-    ///     <code source="ReUsingExamples\SdmxIo\ReUsingStructureReader.cs" lang="cs" />
-    /// </example>
     public class StructureReaderV2 : StructureReaderBaseV20
     {
         #region Constructors and Destructors

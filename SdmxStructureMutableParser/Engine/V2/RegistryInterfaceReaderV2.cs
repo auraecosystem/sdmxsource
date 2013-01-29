@@ -21,10 +21,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     /// <summary>
     ///     A SDMX-ML Registry Interface message reader
     /// </summary>
-    /// <example>
-    ///     A sample in C# for <see cref="RegistryInterfaceReaderV2" />
-    ///     <code source="ReUsingExamples\SdmxIo\ReUsingRegistryInterfaceReader.cs" lang="cs" />
-    /// </example>
     public class RegistryInterfaceReaderV2 : RegistryInterfaceReaderBaseV2
     {
         #region Constructors and Destructors

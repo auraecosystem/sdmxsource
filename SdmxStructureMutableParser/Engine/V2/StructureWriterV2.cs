@@ -33,10 +33,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     ///     - Hierarchical Codelists
     ///     - KeyFamilies (DSD)
     /// </remarks>
-    /// <example>
-    ///     A sample in C# for <see cref="StructureWriterV2" />
-    ///     <code source="ReUsingExamples\SdmxIo\ReUsingStructureWriter.cs" lang="cs" />
-    /// </example>
     public class StructureWriterV2 : StructureWriterBaseV2, IStructureWritingEngine
     {
         #region Constructors and Destructors
