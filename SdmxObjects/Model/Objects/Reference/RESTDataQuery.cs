@@ -11,7 +11,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using System;
     using System.Collections.Generic;
     using System.Globalization;
-    using System.Text.RegularExpressions;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
@@ -24,7 +23,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     /// <summary>
     ///     The rest data query.
     /// </summary>
-    public class RESTDataQuery
+    public class RESTDataQuery 
     {
         #region Constants
 
@@ -113,14 +112,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 string paras = queryString.Substring(indexOf + 1);
                 queryString = queryString.Substring(0, indexOf - 0);
 
-                foreach (string currentParam in Regex.Split(paras, "&"))
+                var currentParams = paras.Split('&');
+                foreach (string currentParam in currentParams)
                 {
-                    string[] param = Regex.Split(currentParam, "=");
+                    string[] param = currentParam.Split('=');
                     queryParameters.Add(param[0], param[1]);
                 }
             }
 
-            this.ParserQueryString(Regex.Split(queryString, "/"));
+            this.ParserQueryString(queryString.Split('/'));
             this.ParserQueryParameters(queryParameters);
         }
 
@@ -315,7 +315,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </exception>
         private static IStructureReference ParseFlowRef(string str)
         {
-            string[] split = Regex.Split(str, ",");
+            string[] split = str.Split(',');
             if (split.Length > 3)
             {
                 throw new ValidationException("Unexpected number of reference arguments (, seperated) for reference: " + str + " - expecting a maximum of three arguments (Agency Id, Id, and Version)");
@@ -348,7 +348,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </exception>
         private static IStructureReference ParseProviderRef(string str)
         {
-            string[] split = Regex.Split(str, ",");
+            string[] split = str.Split(',');
             if (split.Length > 2)
             {
                 throw new ValidationException("Unexpected number of data provider reference arguments (, seperated) for reference: " + str + " - expecting a maximum of two arguments (Agency Id, Id)");
@@ -527,14 +527,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             if (!value.Equals(All))
             {
-                var r = new Regex("\\.");
-                string[] split = r.Split(value, int.MaxValue);
+                string[] split = value.Split('.');
                 foreach (string currentKey in split)
                 {
                     ISet<string> selectionsList = new HashSet<string>();
                     this._queryList.Add(selectionsList);
 
-                    foreach (string currentSelection in Regex.Split(currentKey, "\\+"))
+                    var currentSelections = currentKey.Split('+');
+                    foreach (string currentSelection in currentSelections)
                     {
                         if (!string.IsNullOrWhiteSpace(currentSelection))
                         {
