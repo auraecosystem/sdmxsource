@@ -11,16 +11,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
 {
     using System;
     using System.Globalization;
-    using System.Text;
-    using System.Text.RegularExpressions;
-
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 
     using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     /// <summary>
     /// The urn util.
@@ -33,11 +29,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// The log.
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(UrnUtil));
-
-        /// <summary>
-        /// The version regex.
-        /// </summary>
-        private static readonly Regex _versionRegex = new Regex("((?=\\().*?(?<=\\)))", RegexOptions.Compiled);
 
         #endregion
 
@@ -343,6 +334,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 int i = paraLast - paraFirst;
                 return urn.Remove(paraFirst, i);
             }
+
             int bracketFirst = urn.IndexOf('[');
             int bracketLast = urn.IndexOf(']');
 
@@ -362,13 +354,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// The split urn.
+        /// Split <paramref name="urn"/> on '='
         /// </summary>
         /// <param name="urn">
         /// The urn.
         /// </param>
         /// <returns>
-        /// The <see cref="string[]"/>.
+        /// The array with left and right parts of <paramref name="urn"/>
         /// </returns>
         private static string[] SplitUrn(string urn)
         {

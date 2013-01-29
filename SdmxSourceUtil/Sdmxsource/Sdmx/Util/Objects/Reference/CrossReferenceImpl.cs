@@ -192,7 +192,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// Sets the maintainable id.
         /// </summary>
         /// <exception cref="UnsupportedException">
-        /// <see cref="ChildReference" />
+        /// <see cref="StructureReferenceImpl.MaintainableId" />
         /// -
         /// <see cref="CrossReferenceImpl" />
         /// is immutable</exception>

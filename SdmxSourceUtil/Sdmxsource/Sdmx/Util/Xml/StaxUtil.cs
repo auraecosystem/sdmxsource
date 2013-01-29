@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
         /// <param name="writers">
         /// The writers.
         /// </param>
-        /// <exception cref="XMLStreamException">
+        /// <exception cref="XmlException">
         /// - if the parser is not at position XMLStreamConstants.START_ELEMENT
         /// </exception>
         public static void CopyNode(XmlReader parser, bool deepCopy, bool includeCurrentNode, bool includeNamespaces, params XmlWriter[] writers)
