@@ -1,0 +1,133 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="ValidationUtil.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   The validation util.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.Util.Objects
+{
+    using System.Collections.Generic;
+    using System.Text.RegularExpressions;
+
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
+    /// <summary>
+    /// The validation util.
+    /// </summary>
+    public class ValidationUtil
+    {
+        #region Static Fields
+
+        /// <summary>
+        /// The _id pattern.
+        /// </summary>
+        private static readonly Regex _idPattern = new Regex(
+            "^([A-Z]|[a-z])+([A-Z]|[a-z]|\\*|@|[0-9]|_|\\$|\\-)*$", RegexOptions.Compiled);
+
+        /// <summary>
+        /// The _id pattern int allowed.
+        /// </summary>
+        private static readonly Regex _idPatternIntAllowed = new Regex(
+            "^([A-Z]|[a-z]|\\*|@|[0-9]|_|\\$|\\-)*$", RegexOptions.Compiled);
+
+        #endregion
+
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// The clean and validate id.
+        /// </summary>
+        /// <param name="id">
+        /// The id.
+        /// </param>
+        /// <param name="startWithIntAllowed">
+        /// The start with int allowed.
+        /// </param>
+        /// <returns>
+        /// The <see cref="string"/>.
+        /// </returns>
+        /// <exception cref="ValidationException">Throws ValidationException
+        /// </exception>
+        public static string CleanAndValidateId(string id, bool startWithIntAllowed)
+        {
+            if (id == null)
+            {
+                return null;
+            }
+
+            string trimedId = id.Trim();
+            Regex idPattern;
+
+            if (startWithIntAllowed)
+            {
+                idPattern = _idPatternIntAllowed;
+            }
+            else
+            {
+                idPattern = _idPattern;
+            }
+
+            if (!idPattern.IsMatch(trimedId))
+            {
+                if (startWithIntAllowed)
+                {
+                    throw new ValidationException(ExceptionCode.StructureInvalidId, trimedId);
+                }
+
+                throw new ValidationException(ExceptionCode.StructureInvalidIdStartAlpha, trimedId);
+            }
+
+            return trimedId;
+        }
+
+        /// <summary>
+        /// Validates that the locale in the text type is unique
+        /// </summary>
+        /// <param name="textTypes">List of text types
+        /// </param>
+        /// <param name="validPatternStr">
+        /// The valid Pattern Str.
+        /// </param>
+        /// <exception cref="ValidationException">Throws ValidationException
+        /// </exception>
+        public static void ValidateTextType(IList<ITextTypeWrapper> textTypes, string validPatternStr)
+        {
+            Regex regex = null;
+
+            if (!string.IsNullOrWhiteSpace(validPatternStr))
+            {
+                regex = new Regex(validPatternStr, RegexOptions.Compiled);
+            }
+
+            ISet<string> languages = new HashSet<string>();
+            if (textTypes != null)
+            {
+                foreach (ITextTypeWrapper currentTextType in textTypes)
+                {
+                    if (regex != null)
+                    {
+                        if (!regex.IsMatch(currentTextType.Value))
+                        {
+                            throw new ValidationException(
+                                currentTextType.Value + " invalid with respect to allowed string : " + validPatternStr);
+                        }
+                    }
+
+                    if (languages.Contains(currentTextType.Locale))
+                    {
+                        throw new ValidationException(ExceptionCode.DuplicateLanguage, currentTextType.Locale);
+                    }
+
+                    languages.Add(currentTextType.Locale);
+                }
+            }
+        }
+
+        #endregion
+    }
+}

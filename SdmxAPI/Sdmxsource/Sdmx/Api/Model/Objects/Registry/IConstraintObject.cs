@@ -1,0 +1,45 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="IConstraintObject.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   The ConstraintObject interface.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
+{
+    #region Using directives
+
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
+    #endregion
+
+    /// <summary>
+    ///     The ConstraintObject interface.
+    /// </summary>
+    public interface IConstraintObject : IMaintainableObject
+    {
+        #region Public Properties
+
+        /// <summary>
+        ///     Gets the structure(s) that this contraint is constraining
+        /// </summary>
+        /// <value> </value>
+        IConstraintAttachment ConstraintAttachment { get; }
+
+        /// <summary>
+        ///     Gets the series keys that this constraint defines at ones that either do not have data, or are not allowed to have data (depending on isDefiningActualDataPresent() value)
+        /// </summary>
+        /// <value> </value>
+        IConstraintDataKeySet ExcludedSeriesKeys { get; }
+
+        /// <summary>
+        ///     Gets the series keys that this constraint defines at ones that either have data, or are allowed to have data (depending on isDefiningActualDataPresent() value)
+        /// </summary>
+        /// <value> </value>
+        IConstraintDataKeySet IncludedSeriesKeys { get; }
+
+        #endregion
+    }
+}

@@ -1,0 +1,89 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="StructureValidationManager.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   The structure validation manager implementation
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
+{
+    using System.IO;
+
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Output;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Util.Io;
+
+    /// <summary>
+    ///     The structure validation manager implementation
+    /// </summary>
+    public class StructureValidationManager : BaseParsingManager, IStructureValidationManager
+    {
+        #region Static Fields
+
+        /// <summary>
+        ///     The output format.
+        /// </summary>
+        private static readonly StructureOutputFormat _outputFormat =
+            StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument);
+
+        #endregion
+
+        #region Fields
+
+        /// <summary>
+        ///     The structure parsing manager.
+        /// </summary>
+        private readonly IStructureParsingManager _structureParsingManager;
+
+        /// <summary>
+        ///     The structure writing manager.
+        /// </summary>
+        private readonly IStructureWritingManager _structureWritingManager = new StructureWritingManager();
+
+        #endregion
+
+        #region Constructors and Destructors
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StructureValidationManager"/> class.
+        /// </summary>
+        /// <param name="sdmxSchema">
+        /// The sdmx schema.
+        /// </param>
+        public StructureValidationManager(SdmxSchemaEnumType sdmxSchema)
+            : base(sdmxSchema)
+        {
+            this._structureParsingManager = new StructureParsingManager(sdmxSchema);
+        }
+
+        #endregion
+
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// Validates a structure is compliant to the 2.1 SDMX schema, by writing it out as SDMX and validating against the schema.
+        ///     WARNING: This implementation writes temporary to memory.
+        /// </summary>
+        /// <param name="maintainableBean">
+        /// The maintainable object
+        /// </param>
+        public virtual void ValidateStructure(IMaintainableObject maintainableBean)
+        {
+            using (var memoryStream = new MemoryStream())
+            {
+                this._structureWritingManager.WriteStructure(maintainableBean, null, _outputFormat, memoryStream);
+                memoryStream.Position = 0;
+                using (IReadableDataLocation dataLocation = new MemoryReadableLocation(memoryStream.GetBuffer()))
+                {
+                    this._structureParsingManager.ParseStructures(dataLocation);
+                }
+            }
+        }
+
+        #endregion
+    }
+}

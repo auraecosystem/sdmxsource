@@ -1,0 +1,197 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="ItemSchemeMapBeanImpl.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   The item scheme map core.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
+{
+    using System;
+    using System.Collections.Generic;
+    using System.Xml.Serialization;
+
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.common;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+
+    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType;
+
+    /// <summary>
+    ///   The item scheme map core.
+    /// </summary>
+    [Serializable]
+    public abstract class ItemSchemeMapCore : SchemeMapCore, IItemSchemeMapObject
+    {
+        #region Fields
+
+        /// <summary>
+        ///   The items.
+        /// </summary>
+        private readonly IList<IItemMap> _items; // Package Protected
+
+        #endregion
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        #region Constructors and Destructors
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ItemSchemeMapCore"/> class.
+        /// </summary>
+        /// <param name="agencyMutableObject">
+        /// The sdmxObject. 
+        /// </param>
+        /// <param name="structureType">
+        /// The structure type. 
+        /// </param>
+        /// <param name="parent">
+        /// The parent. 
+        /// </param>
+        protected ItemSchemeMapCore(IItemSchemeMapMutableObject agencyMutableObject, SdmxStructureType structureType, IIdentifiableObject parent)
+            : base(agencyMutableObject, parent)
+        {
+            this._items = new List<IItemMap>();
+            if (agencyMutableObject.Items != null)
+            {
+                foreach (IItemMapMutableObject item in agencyMutableObject.Items)
+                {
+                    this._items.Add(new ItemMapCore(item, this));
+                }
+            }
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ItemSchemeMapCore"/> class.
+        /// </summary>
+        /// <param name="createdFrom">
+        /// The created from. 
+        /// </param>
+        /// <param name="structureType">
+        /// The structure type. 
+        /// </param>
+        /// <param name="parent">
+        /// The parent. 
+        /// </param>
+        protected ItemSchemeMapCore(NameableType createdFrom, SdmxStructureType structureType, IIdentifiableObject parent)
+            : base(createdFrom, structureType, parent)
+        {
+            this._items = new List<IItemMap>();
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM V2 SCHEMA                 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ItemSchemeMapCore"/> class.
+        /// </summary>
+        /// <param name="createdFrom">
+        /// The created from. 
+        /// </param>
+        /// <param name="structureType">
+        /// The structure type. 
+        /// </param>
+        /// <param name="id">
+        /// The id. 
+        /// </param>
+        /// <param name="uri">
+        /// The uri. 
+        /// </param>
+        /// <param name="name">
+        /// The name. 
+        /// </param>
+        /// <param name="description">
+        /// The description. 
+        /// </param>
+        /// <param name="annotationsType">
+        /// The annotations type. 
+        /// </param>
+        /// <param name="parent">
+        /// The parent. 
+        /// </param>
+        protected ItemSchemeMapCore(
+            IXmlSerializable createdFrom, 
+            SdmxStructureType structureType, 
+            string id, 
+            Uri uri, 
+            IList<TextType> name, 
+            IList<TextType> description, 
+            AnnotationsType annotationsType, 
+            IIdentifiableObject parent)
+            : base(createdFrom, structureType, id, uri, name, description, annotationsType, parent)
+        {
+            this._items = new List<IItemMap>();
+        }
+
+        #endregion
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        #region Public Properties
+
+        /// <summary>
+        ///   Gets the items.
+        /// </summary>
+        public IList<IItemMap> Items
+        {
+            get
+            {
+                return new List<IItemMap>(this._items);
+            }
+        }
+
+        #endregion
+
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject">
+        /// The sdmxObject. 
+        /// </param>
+        /// <returns>
+        /// The <see cref="bool"/> . 
+        /// </returns>
+        public override bool DeepEquals(ISdmxObject sdmxObject)
+        {
+            if (sdmxObject.StructureType == this.StructureType)
+            {
+                var that = (IItemSchemeMapObject)sdmxObject;
+                if (!this.Equivalent(this._items, that.Items))
+                {
+                    return false;
+                }
+
+                return this.DeepEqualsInternal(that);
+            }
+
+            return false;
+        }
+
+        #endregion
+
+        /// <summary>
+        /// Add item.to <see cref="Items"/>
+        /// </summary>
+        /// <param name="item">
+        /// The item.
+        /// </param>
+        protected void AddInternalItem(IItemMap item)
+        {
+            this._items.Add(item);
+        }
+    }
+}

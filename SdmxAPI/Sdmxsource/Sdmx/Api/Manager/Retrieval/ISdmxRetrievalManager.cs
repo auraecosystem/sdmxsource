@@ -1,0 +1,558 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="ISdmxObjectRetrievalManager.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   Manages the retrieval of structures and returns the responses as SDMX Objects.
+//   <p />
+//   The SdmxObjectRetrievalManager contains the means to return sdmxObjects by simple search criteria, based on a reference structure,
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
+{
+    #region Using directives
+
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Categoryscheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Conceptscheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Metadatastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+
+    #endregion
+
+    /// <summary>
+    ///     Manages the retrieval of structures and returns the responses as SDMX Objects.
+    ///     <p />
+    ///     The SdmxObjectRetrievalManager contains the means to return sdmxObjects by simple search criteria, based on a reference structure,
+    /// </summary>
+    /// <example>
+    ///     A sample implementation in C# of <see cref="ISdmxObjectRetrievalManager" />
+    ///     <code source="..\ReUsingExamples\DataQuery\ReUsingDataQueryParsingManager.cs" lang="cs" />
+    /// </example>
+    public interface ISdmxObjectRetrievalManager
+    {
+        // IMPORTANT PUT REGISTARION AND SUBSCRIPTION ONTO THIS INTERFACE, THIS MAKES THE REGISTRATION RETRIEVAL OBSOLETEE 
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// Gets the agency with the given Id
+        /// </summary>
+        /// <param name="id">
+        /// The id parameter. 
+        /// </param>
+        /// <returns>
+        /// The <see cref="IAgency"/> .
+        /// </returns>
+        IAgency GetAgency(string id);
+
+        /// <summary>
+        /// Gets a single agency scheme , this expects the ref object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IAgencyScheme"/> .
+        /// </returns>
+        IAgencyScheme GetAgencySchemeObject(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets IAgencyScheme that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all IAgencyScheme
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// set of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IAgencyScheme> GetAgencySchemeObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets a single attachment constraint, this expects the ref object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IAttachmentConstraintObject"/> .
+        /// </returns>
+        IAttachmentConstraintObject GetAttachmentConstraint(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets AttachmentConstraintObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// set of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IAttachmentConstraintObject> GetAttachmentConstraints(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets a single Categorisation, this expects the ref object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ICategorisationObject"/> .
+        /// </returns>
+        ICategorisationObject GetCategorisation(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets CategorisationObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// set of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<ICategorisationObject> GetCategorisationObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets a single CategoryScheme , this expects the ref object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ICategorySchemeObject"/> .
+        /// </returns>
+        ICategorySchemeObject GetCategoryScheme(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets CategorySchemeObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all CategorySchemeObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// set of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<ICategorySchemeObject> GetCategorySchemeObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets a single CodeList , this expects the reference object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ICodelistObject"/> .
+        /// </returns>
+        ICodelistObject GetCodelist(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets CodelistObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// set of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<ICodelistObject> GetCodelistObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets a single ConceptScheme , this expects the ref object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IConceptSchemeObject"/> .
+        /// </returns>
+        IConceptSchemeObject GetConceptScheme(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets ConceptSchemeObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all ConceptSchemeObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// set of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IConceptSchemeObject> GetConceptSchemeObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets a single content constraint, this expects the ref object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IContentConstraintObject"/> .
+        /// </returns>
+        IContentConstraintObject GetContentConstraint(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets IContentConstraintObject that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// set of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IContentConstraintObject> GetContentConstraints(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets a single data consumer scheme , this expects the ref object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IDataConsumerScheme"/> .
+        /// </returns>
+        IDataConsumerScheme GetDataConsumerSchemeObject(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets IDataConsumerScheme that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all IDataConsumerScheme
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// set of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IDataConsumerScheme> GetDataConsumerSchemeObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets a single data provider scheme , this expects the ref object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IDataProviderScheme"/> .
+        /// </returns>
+        IDataProviderScheme GetDataProviderSchemeObject(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets IDataProviderScheme that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all IDataProviderScheme
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// set of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IDataProviderScheme> GetDataProviderSchemeObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets a single DataStructure.
+        ///     This expects the ref object to contain all the attributes required to uniquely identify the object.
+        ///     If version information is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IDataStructureObject"/> .
+        /// </returns>
+        IDataStructureObject GetDataStructure(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets DataStructureObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all DataStructureObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// set of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IDataStructureObject> GetDataStructureObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets a single Dataflow , this expects the ref object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IDataflowObject"/> .
+        /// </returns>
+        IDataflowObject GetDataflow(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets DataflowObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all DataflowObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// set of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IDataflowObject> GetDataflowObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets a single HierarchicCodeList , this expects the ref object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IHierarchicalCodelistObject"/> .
+        /// </returns>
+        IHierarchicalCodelistObject GetHierarchicCodeList(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets HierarchicalCodelistObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all HierarchicalCodelistObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// set of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IHierarchicalCodelistObject> GetHierarchicCodeListObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets a maintainable defined by the StructureQueryObject parameter.
+        ///     <p/>
+        ///     Expects only ONE maintainable to be returned from this query
+        /// </summary>
+        /// <param name="query">
+        /// The query.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IMaintainableObject"/> .
+        /// </returns>
+        IMaintainableObject GetMaintainable(IStructureReference query);
+
+        /// <summary>
+        /// Gets a set of maintainable objects which includes the maintainable(s) being queried for, defined by the StructureQueryObject parameter,
+        ///     and all the objects that are cross referenced by either the returned maintainable or any other maintainable in the returned set.
+        /// </summary>
+        /// <param name="query">
+        /// - containing both the referenced structure type and the attributes for that structure
+        /// </param>
+        /// <returns>
+        /// The <see cref="ISet{IMaintainableObject}"/> .
+        /// </returns>
+        ISet<IMaintainableObject> GetMaintainableWithReferences(IStructureReference query);
+
+        /// <summary>
+        /// Gets a single MetadataStructure , this expects the ref object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IMetadataStructureDefinitionObject"/> .
+        /// </returns>
+        IMetadataStructureDefinitionObject GetMetadataStructure(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets MetadataStructureObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all MetadataStructureObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// set of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IMetadataStructureDefinitionObject> GetMetadataStructureObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets a single Metadataflow , this expects the ref object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IMetadataFlow"/> .
+        /// </returns>
+        IMetadataFlow GetMetadataflow(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets MetadataFlowObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all MetadataFlowObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// set of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IMetadataFlow> GetMetadataflowObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets a single organisation unit scheme, this expects the ref object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IOrganisationUnitSchemeObject"/> .
+        /// </returns>
+        IOrganisationUnitSchemeObject GetOrganisationUnitScheme(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets IOrganisationUnitSchemeObject that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all IOrganisationUnitSchemeObject
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// set of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IOrganisationUnitSchemeObject> GetOrganisationUnitSchemeObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets a process @object, this expects the ref object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IProcessObject"/> .
+        /// </returns>
+        IProcessObject GetProcessObject(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets ProcessObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all IProcessObject
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// set of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IProcessObject> GetProcessObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets a provision agreement @object, this expects the ref object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IProvisionAgreementObject"/> .
+        /// </returns>
+        IProvisionAgreementObject GetProvisionAgreementObject(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets ProvisionAgreementObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all IProcessObject
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// set of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IProvisionAgreementObject> GetProvisionAgreementObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets a reporting taxonomy @object, this expects the ref object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IReportingTaxonomyObject"/> .
+        /// </returns>
+        IReportingTaxonomyObject GetReportingTaxonomy(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets ReportingTaxonomyObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all ReportingTaxonomyObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// set of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IReportingTaxonomyObject> GetReportingTaxonomyObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets a structure set @object, this expects the ref object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IStructureSetObject"/> .
+        /// </returns>
+        IStructureSetObject GetStructureSet(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets StructureSetObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all StructureSetObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// set of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IStructureSetObject> GetStructureSetObjects(IMaintainableRefObject xref);
+
+        #endregion
+    }
+}

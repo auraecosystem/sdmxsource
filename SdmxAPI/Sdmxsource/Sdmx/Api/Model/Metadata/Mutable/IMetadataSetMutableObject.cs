@@ -1,0 +1,97 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="IMetadataSetMutableObject.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   The MetadataSetMutableObject interface.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.Api.Model.Metadata.Mutable
+{
+    #region Using directives
+
+    using System.Collections.Generic;
+    using System.Globalization;
+
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
+    #endregion
+
+    /// <summary>
+    ///     The MetadataSetMutableObject interface.
+    /// </summary>
+    public interface IMetadataSetMutableObject : IMutableObject
+    {
+        #region Public Properties
+
+        /// <summary>
+        ///     Gets or sets reference to the DataProvider
+        /// </summary>
+        /// <value> </value>
+        IStructureReference DataProviderReference { get; set; }
+
+        /// <summary>
+        ///     Gets or sets the publication period
+        /// </summary>
+        /// <value></value>
+        string PublicationPeriod { get; set; }
+
+        /// <summary>
+        ///     Gets or sets the four digit ISo 8601 year of publication
+        /// </summary>
+        /// <value> </value>
+        Calendar PublicationYear { get; set; }
+
+        /// <summary>
+        ///     Gets or sets the reportingBeginDate the inclusive start time of the data reported in the metadata set
+        /// </summary>
+        Calendar ReportingBeginDate { get; set; }
+
+        /// <summary>
+        ///     Gets or sets the inclusive end time of the data reported in the metadata set
+        /// </summary>
+        /// <value>  </value>
+        Calendar ReportingEndDate { get; set; }
+
+        /// <summary>
+        ///     Gets the reports.
+        /// </summary>
+        IList<IReportMutableObject> Reports { get;  }
+
+        /// <summary>
+        ///     Gets or sets the reference to the structure in the Header above. Mandatory
+        /// </summary>
+        /// <value>  </value>
+        string StructureRef { get; set; }
+
+        /// <summary>
+        ///     Gets or sets the inclusive start time of the validity of the info in the metadata set
+        /// </summary>
+        /// <value>  </value>
+        Calendar ValidFromDate { get; set; }
+
+        /// <summary>
+        ///     Gets or sets the inclusive end time of the validity of the info in the metadata set
+        /// </summary>
+        /// <value>  </value>
+        Calendar ValidToDate { get; set; }
+
+        #endregion
+
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// The add report.
+        /// </summary>
+        /// <param name="report">
+        /// The report.
+        /// </param>
+        void AddReport(IReportMutableObject report);
+
+        #endregion
+
+        // FUNC footer messages
+    }
+}

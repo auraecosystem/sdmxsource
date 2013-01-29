@@ -1,0 +1,95 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="IDataStructureMutableObject.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   The DataStructureMutableObject interface.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Datastructure
+{
+    #region Using directives
+
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure;
+
+    #endregion
+
+    /// <summary>
+    ///     The DataStructureMutableObject interface.
+    /// </summary>
+    public interface IDataStructureMutableObject : IMaintainableMutableObject
+    {
+        #region Public Properties
+
+        /// <summary>
+        ///     Gets or sets the attribute list.
+        /// </summary>
+        IAttributeListMutableObject AttributeList { get; set; }
+
+        /// <summary>
+        ///     Gets or sets the dimension list.
+        /// </summary>
+        IDimensionListMutableObject DimensionList { get; set; }
+
+        /// <summary>
+        ///     Gets the dimensions.
+        /// </summary>
+        IList<IDimensionMutableObject> Dimensions { get; }
+
+        /// <summary>
+        ///     Gets the groups.
+        /// </summary>
+        IList<IGroupMutableObject> Groups { get; }
+
+        /// <summary>
+        ///     Gets a representation of itself in a @object which can not be modified, modifications to the mutable @object
+        ///     are not reflected in the returned instance of the IMaintainableObject.
+        /// </summary>
+        /// <value> </value>
+        new IDataStructureObject ImmutableInstance { get; }
+
+        /// <summary>
+        ///     Gets or sets the measure list.
+        /// </summary>
+        IMeasureListMutableObject MeasureList { get; set; }
+
+        /// <summary>
+        ///    Gets or sets the primary measure.
+        /// </summary>
+        IPrimaryMeasureMutableObject PrimaryMeasure { get; set; }
+
+        #endregion
+
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// The add attribute.
+        /// </summary>
+        /// <param name="attribute">
+        /// The attribute.
+        /// </param>
+        void AddAttribute(IAttributeMutableObject attribute);
+
+        /// <summary>
+        /// The add dimension.
+        /// </summary>
+        /// <param name="dimension">
+        /// The dimension.
+        /// </param>
+        void AddDimension(IDimensionMutableObject dimension);
+
+        /// <summary>
+        /// The add group.
+        /// </summary>
+        /// <param name="group">
+        /// The group.
+        /// </param>
+        void AddGroup(IGroupMutableObject group);
+
+        #endregion
+    }
+}

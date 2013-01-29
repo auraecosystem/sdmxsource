@@ -1,0 +1,199 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="IdentifiableTargetBeanImpl.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   The identifiable target core.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Metadatastructure
+{
+    using System;
+
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Metadatastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Metadatastructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+
+    /// <summary>
+    ///   The identifiable target core.
+    /// </summary>
+    [Serializable]
+    public class IdentifiableTargetCore : ComponentCore, IIdentifiableTarget
+    {
+        #region Fields
+
+        /// <summary>
+        ///   The referenced structure type.
+        /// </summary>
+        private SdmxStructureType referencedStructureType;
+
+        #endregion
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        #region Constructors and Destructors
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="IdentifiableTargetCore"/> class.
+        /// </summary>
+        /// <param name="agencyMutableObject">
+        /// The sdmxObject. 
+        /// </param>
+        /// <param name="parent">
+        /// The parent. 
+        /// </param>
+        /// <exception cref="ValidationException">
+        /// Throws Validate exception.
+        /// </exception>
+        public IdentifiableTargetCore(IIdentifiableTargetMutableObject agencyMutableObject, IMetadataTarget parent)
+            : base(agencyMutableObject, parent)
+        {
+            this.referencedStructureType = agencyMutableObject.ReferencedStructureType;
+            try
+            {
+                this.Validate();
+            }
+            catch (ValidationException e)
+            {
+                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+            }
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="IdentifiableTargetCore"/> class.
+        /// </summary>
+        /// <param name="identifiableTargetType">
+        /// The identifiable target type. 
+        /// </param>
+        /// <param name="parent">
+        /// The parent. 
+        /// </param>
+        /// <exception cref="ValidationException">
+        /// Throws Validate exception.
+        /// </exception>
+        protected internal IdentifiableTargetCore(
+            IdentifiableObjectTargetType identifiableTargetType, IMetadataTarget parent)
+            : base(
+                identifiableTargetType, 
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.IdentifiableObjectTarget), 
+                parent)
+        {
+            this.referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureType(identifiableTargetType.objectType);
+            try
+            {
+                this.Validate();
+            }
+            catch (ValidationException e)
+            {
+                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+            }
+        }
+
+        #endregion
+
+        #region Public Properties
+
+        /// <summary>
+        ///   Gets the referenced structure type.
+        /// </summary>
+        public virtual SdmxStructureType ReferencedStructureType
+        {
+            get
+            {
+                return this.referencedStructureType;
+            }
+        }
+
+        #endregion
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject">
+        /// The sdmxObject. 
+        /// </param>
+        /// <returns>
+        /// The <see cref="bool"/> . 
+        /// </returns>
+        public override bool DeepEquals(ISdmxObject sdmxObject)
+        {
+            if (sdmxObject.StructureType == this.StructureType)
+            {
+                var that = (IIdentifiableTarget)sdmxObject;
+                if (this.referencedStructureType != that.ReferencedStructureType)
+                {
+                    return false;
+                }
+
+                return this.DeepEqualsInternal(that);
+            }
+
+            return false;
+        }
+
+        #endregion
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        #region Methods
+
+        /// <summary>
+        ///   The validate.
+        /// </summary>
+        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        private void Validate()
+        {
+            // Sanity Check, make sure we can build both ways
+            string objIdEnum = XmlobjectsEnumUtil.BuildV21(this.referencedStructureType);
+            this.referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureType(objIdEnum);
+
+            if (this.LocalRepresentation.RepresentationRef == null)
+            {
+                // Create a local representation if one doesn't exist. The schema insists on there being an Identifiable Reference 
+                if (this.LocalRepresentation == null || this.LocalRepresentation.TextFormat == null
+                    || this.LocalRepresentation.TextFormat.TextType.EnumType != TextEnumType.IdentifiableReference)
+                {
+                    ITextFormatMutableObject textFormatMutable = new TextFormatMutableCore();
+                    textFormatMutable.TextType = TextType.GetFromEnum(TextEnumType.IdentifiableReference);
+                    IRepresentationMutableObject representationMutable = new RepresentationMutableCore();
+                    representationMutable.TextFormat = textFormatMutable;
+                    this.LocalRepresentation = new RepresentationCore(representationMutable, this);
+                }
+            }
+            else
+            {
+                if (this.LocalRepresentation.TextFormat != null)
+                {
+                    throw new ValidationException(
+                        "Can not have both TextFormat and Representation set on IdentifiableObjectTarget");
+                }
+            }
+
+            if (this.referencedStructureType == null)
+            {
+                throw new ValidationException("Identifiable target is missing Target CategorisationStructure Type (objectType)");
+            }
+        }
+
+        #endregion
+    }
+}

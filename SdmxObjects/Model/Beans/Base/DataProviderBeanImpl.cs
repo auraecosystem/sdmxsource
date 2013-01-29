@@ -1,0 +1,135 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="DataProviderBeanImpl.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   The data provider core.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
+{
+    using System;
+    using System.Collections.Generic;
+
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
+    using OrganisationType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.OrganisationType;
+
+    /// <summary>
+    ///   The data provider core.
+    /// </summary>
+    [Serializable]
+    public class DataProviderCore : ItemCore, IDataProvider
+    {
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        #region Constructors and Destructors
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataProviderCore"/> class.
+        /// </summary>
+        /// <param name="agencyMutableObject">
+        /// The sdmxObject. 
+        /// </param>
+        /// <param name="parent">
+        /// The parent. 
+        /// </param>
+        public DataProviderCore(IDataProviderMutableObject agencyMutableObject, IDataProviderScheme parent)
+            : base(agencyMutableObject, parent)
+        {
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataProviderCore"/> class.
+        /// </summary>
+        /// <param name="type">
+        /// The type. 
+        /// </param>
+        /// <param name="parent">
+        /// The parent. 
+        /// </param>
+        public DataProviderCore(DataProviderType type, IDataProviderScheme parent)
+            : base(type, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider), parent)
+        {
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM V2 SCHEMA                 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataProviderCore"/> class.
+        /// </summary>
+        /// <param name="organisation">
+        /// The sdmxObject. 
+        /// </param>
+        /// <param name="parent">
+        /// The parent. 
+        /// </param>
+        public DataProviderCore(OrganisationType organisation, IDataProviderScheme parent)
+            : base(
+                organisation, 
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider), 
+                organisation.id, 
+                organisation.uri, 
+                organisation.Name, 
+                organisation.Description, 
+                organisation.Annotations, 
+                parent)
+        {
+        }
+
+        #endregion
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP VALIDATION                         //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        #region Public Properties
+
+        /// <summary>
+        ///   Gets the cross referenced constrainables.
+        /// </summary>
+        public virtual IList<ICrossReference> CrossReferencedConstrainables
+        {
+            get
+            {
+                return new List<ICrossReference>();
+            }
+        }
+
+        #endregion
+
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject">
+        /// The sdmxObject. 
+        /// </param>
+        /// <returns>
+        /// The <see cref="bool"/> . 
+        /// </returns>
+        public override bool DeepEquals(ISdmxObject sdmxObject)
+        {
+            if (sdmxObject.StructureType == this.StructureType)
+            {
+                return this.DeepEqualsInternal((IDataProvider)sdmxObject);
+            }
+
+            return false;
+        }
+
+        #endregion
+    }
+}

@@ -1,0 +1,40 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="IMutableStubRetrievalManager.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   This interfaces is responsible for returning stub Objects (mutable) from reference objects
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
+{
+    #region Using directives
+
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
+    #endregion
+
+    /// <summary>
+    ///     This interfaces is responsible for returning stub Objects (mutable) from reference objects
+    /// </summary>
+    public interface IMutableStubRetrievalManager
+    {
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// Gets a set of maintainable mutable Objects from a structure reference
+        /// </summary>
+        /// <param name="structureReference"> The structure reference
+        /// </param>
+        /// <returns>
+        /// The <see cref="ISet"/> .
+        /// </returns>
+        ISet<IMaintainableMutableObject> GetStubObjects(IStructureReference structureReference);
+
+        #endregion
+    }
+}

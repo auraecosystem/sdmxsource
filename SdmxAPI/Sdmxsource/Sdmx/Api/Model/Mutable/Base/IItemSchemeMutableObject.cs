@@ -1,0 +1,53 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="IItemSchemeMutableObject.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   The ItemSchemeMutableObject interface.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
+{
+    #region Using directives
+
+    using System.Collections.Generic;
+
+    #endregion
+
+    /// <summary>
+    /// The ItemSchemeMutableObject interface.
+    /// </summary>
+    /// <typeparam name="T">
+    /// Generic type parameter.
+    /// </typeparam>
+    public interface IItemSchemeMutableObject<T> : IMaintainableMutableObject
+        where T : IItemMutableObject
+    {
+        #region Public Properties
+
+        /// <summary>
+        ///     Gets the items.
+        /// </summary>
+        IList<T> Items { get; }
+
+        /// <summary>
+        ///     Gets or sets a value indicating whether it is partial.
+        /// </summary>
+        bool IsPartial { get; set; }
+
+        #endregion
+
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// The add item.
+        /// </summary>
+        /// <param name="item">
+        /// The item.
+        /// </param>
+        void AddItem(T item);
+
+        #endregion
+    }
+}

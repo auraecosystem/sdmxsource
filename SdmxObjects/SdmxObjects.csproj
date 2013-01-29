@@ -1,0 +1,301 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{ECC53B22-BD93-49FF-8575-1DDFA2FE9A04}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Org.SdmxSource.Sdmx.SdmxObjects</RootNamespace>
+    <AssemblyName>SdmxObjects</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Debug\SdmxObjects.XML</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="log4net">
+      <HintPath>..\packages\log4net.2.0.0\lib\net40-full\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Exception\ModelException.cs" />
+    <Compile Include="Exception\SDMXObjectValidationException.cs" />
+    <Compile Include="Model\Beans\Base\AgencyCore.cs" />
+    <Compile Include="Model\Beans\Base\AgencySchemeBeanImpl.cs" />
+    <Compile Include="Model\Beans\Base\AnnotableBeanImpl.cs" />
+    <Compile Include="Model\Beans\Base\AnnotationBeanImpl.cs" />
+    <Compile Include="Model\Beans\Base\ComponentBeanImpl.cs" />
+    <Compile Include="Model\Beans\Base\DataConsumerBeanImpl.cs" />
+    <Compile Include="Model\Beans\Base\DataConsumerSchemeBeanImpl.cs" />
+    <Compile Include="Model\Beans\Base\DataProviderBeanImpl.cs" />
+    <Compile Include="Model\Beans\Base\DataProviderSchemeBeanImpl.cs" />
+    <Compile Include="Model\Beans\Base\DataSourceBeanImpl.cs" />
+    <Compile Include="Model\Beans\Base\IdentifiableBeanImpl.cs" />
+    <Compile Include="Model\Beans\Base\ItemCore.cs" />
+    <Compile Include="Model\Beans\Base\ItemSchemeBeanImpl.cs" />
+    <Compile Include="Model\Beans\Base\MaintainableBeanImpl.cs" />
+    <Compile Include="Model\Beans\Base\NameableBeanImpl.cs" />
+    <Compile Include="Model\Beans\Base\OraganisationSchemeBeanImpl.cs" />
+    <Compile Include="Model\Beans\Base\OrganisationUnitBeanImpl.cs" />
+    <Compile Include="Model\Beans\Base\OrganisationUnitSchemeBeanImpl.cs" />
+    <Compile Include="Model\Beans\Base\RepresentationBeanImpl.cs" />
+    <Compile Include="Model\Beans\Base\SDMXBeanImpl.cs" />
+    <Compile Include="Model\Beans\Base\SdmxDateCore.cs" />
+    <Compile Include="Model\Beans\Base\SdmxStructureBeanImpl.cs" />
+    <Compile Include="Model\Beans\Base\TextFormatBeanImpl.cs" />
+    <Compile Include="Model\Beans\Base\TextTypeWrapperImpl.cs" />
+    <Compile Include="Model\Beans\Base\TimeRangeBeanImpl.cs" />
+    <Compile Include="Model\Beans\Categoryscheme\CategorisationBeanImpl.cs" />
+    <Compile Include="Model\Beans\Categoryscheme\CategoryBeanImpl.cs" />
+    <Compile Include="Model\Beans\Categoryscheme\CategorySchemeBeanImpl.cs" />
+    <Compile Include="Model\Beans\Categoryscheme\ReportingCategoryBeanImpl.cs" />
+    <Compile Include="Model\Beans\Categoryscheme\ReportingTaxonomyBeanImpl.cs" />
+    <Compile Include="Model\Beans\Codelist\CodeBeanImpl.cs" />
+    <Compile Include="Model\Beans\Codelist\CodelistBeanImpl.cs" />
+    <Compile Include="Model\Beans\Codelist\CodelistRefBeanImpl.cs" />
+    <Compile Include="Model\Beans\Codelist\HierarchicalCodeBeanImpl.cs" />
+    <Compile Include="Model\Beans\Codelist\HierarchicalCodelistBeanImpl.cs" />
+    <Compile Include="Model\Beans\Codelist\HierarchyBeanImpl.cs" />
+    <Compile Include="Model\Beans\Codelist\LevelBeanImpl.cs" />
+    <Compile Include="Model\Beans\Conceptscheme\ConceptBeanImpl.cs" />
+    <Compile Include="Model\Beans\Conceptscheme\ConceptSchemeBeanImpl.cs" />
+    <Compile Include="Model\Beans\Datastructure\AttributeBeanImpl.cs" />
+    <Compile Include="Model\Beans\Datastructure\AttributeListBeanImpl.cs" />
+    <Compile Include="Model\Beans\Datastructure\CrossSectionalDataStructureBeanImpl.cs" />
+    <Compile Include="Model\Beans\Datastructure\CrossSectionalMeasureBeanImpl.cs" />
+    <Compile Include="Model\Beans\Datastructure\DataflowBeanImpl.cs" />
+    <Compile Include="Model\Beans\Datastructure\DataStructureBeanImpl.cs" />
+    <Compile Include="Model\Beans\Datastructure\DimensionBeanImpl.cs" />
+    <Compile Include="Model\Beans\Datastructure\DimensionListBeanImpl.cs" />
+    <Compile Include="Model\Beans\Datastructure\GroupBeanImpl.cs" />
+    <Compile Include="Model\Beans\Datastructure\MeasureListBeanImpl.cs" />
+    <Compile Include="Model\Beans\Datastructure\PrimaryMeasureBeanImpl.cs" />
+    <Compile Include="Model\Beans\Mapping\CategoryMapBeanImpl.cs" />
+    <Compile Include="Model\Beans\Mapping\CategorySchemeMapBeanImpl.cs" />
+    <Compile Include="Model\Beans\Mapping\CodelistMapBeanImpl.cs" />
+    <Compile Include="Model\Beans\Mapping\ComponentMapBeanImpl.cs" />
+    <Compile Include="Model\Beans\Mapping\ConceptSchemeMapBeanImpl.cs" />
+    <Compile Include="Model\Beans\Mapping\ItemMapBeanImpl.cs" />
+    <Compile Include="Model\Beans\Mapping\ItemSchemeMapBeanImpl.cs" />
+    <Compile Include="Model\Beans\Mapping\OrganisationSchemeMapBeanImpl.cs" />
+    <Compile Include="Model\Beans\Mapping\RelatedStructuresBeanImpl.cs" />
+    <Compile Include="Model\Beans\Mapping\RepresentationMapRefBeanImpl.cs" />
+    <Compile Include="Model\Beans\Mapping\SchemeMapBeanImpl.cs" />
+    <Compile Include="Model\Beans\Mapping\StructureMapBeanImpl.cs" />
+    <Compile Include="Model\Beans\Mapping\StructureSetBeanImpl.cs" />
+    <Compile Include="Model\Beans\Metadatastructure\ConstraintContentTargetBeanImpl.cs" />
+    <Compile Include="Model\Beans\Metadatastructure\DataSetTargetBeanImpl.cs" />
+    <Compile Include="Model\Beans\Metadatastructure\IdentifiableTargetBeanImpl.cs" />
+    <Compile Include="Model\Beans\Metadatastructure\KeyDescriptorValuesTargetBeanImpl.cs" />
+    <Compile Include="Model\Beans\Metadatastructure\MetadataAttributeBeanImpl.cs" />
+    <Compile Include="Model\Beans\Metadatastructure\MetadataflowBeanImpl.cs" />
+    <Compile Include="Model\Beans\Metadatastructure\MetadataStructureDefinitionBeanImpl.cs" />
+    <Compile Include="Model\Beans\Metadatastructure\MetadataTargetBeanImpl.cs" />
+    <Compile Include="Model\Beans\Metadatastructure\ReportPeriodTargetBeanImpl.cs" />
+    <Compile Include="Model\Beans\Metadatastructure\ReportStructureBeanImpl.cs" />
+    <Compile Include="Model\Beans\Process\ComputationBeanImpl.cs" />
+    <Compile Include="Model\Beans\Process\InputOutputBeanImpl.cs" />
+    <Compile Include="Model\Beans\Process\ProcessBeanImpl.cs" />
+    <Compile Include="Model\Beans\Process\ProcessStepBeanImpl.cs" />
+    <Compile Include="Model\Beans\Process\TransitionBeanImpl.cs" />
+    <Compile Include="Model\Beans\Reference\CrossReferencingTreeCore.cs" />
+    <Compile Include="Model\Beans\Reference\DataAndMetadataSetReferenceCore.cs" />
+    <Compile Include="Model\Beans\Reference\RESTDataQuery.cs" />
+    <Compile Include="Model\Beans\Reference\RESTSchemaQuery.cs" />
+    <Compile Include="Model\Beans\Reference\RESTStructureQuery.cs" />
+    <Compile Include="Model\Beans\Registry\AttachmentConstraintAttachmentBeanImpl.cs" />
+    <Compile Include="Model\Beans\Registry\AttachmentConstraintBeanImpl.cs" />
+    <Compile Include="Model\Beans\Registry\ConstrainedDataKeyBeanImpl.cs" />
+    <Compile Include="Model\Beans\Registry\ConstraintAttachmentBeanImpl.cs" />
+    <Compile Include="Model\Beans\Registry\ConstraintBeanImpl.cs" />
+    <Compile Include="Model\Beans\Registry\ConstraintDataKeySetBeanImpl.cs" />
+    <Compile Include="Model\Beans\Registry\ContentConstraintBeanImpl.cs" />
+    <Compile Include="Model\Beans\Registry\CubeRegionBeanImpl.cs" />
+    <Compile Include="Model\Beans\Registry\KeyValuesCore.cs" />
+    <Compile Include="Model\Beans\Registry\NotificationEventCore.cs" />
+    <Compile Include="Model\Beans\Registry\ProvisionAgreementBeanImpl.cs" />
+    <Compile Include="Model\Beans\Registry\ReferencePeriodBeanImpl.cs" />
+    <Compile Include="Model\Beans\Registry\RegistrationBeanImpl.cs" />
+    <Compile Include="Model\Beans\Registry\ReleaseCalendarBeanImpl.cs" />
+    <Compile Include="Model\Beans\Registry\SubscriptionBeanImpl.cs" />
+    <Compile Include="Model\Data\KeyableImpl.cs" />
+    <Compile Include="Model\Data\KeyValueImpl.cs" />
+    <Compile Include="Model\Data\ObservationImpl.cs" />
+    <Compile Include="Model\Data\Query\DataQueryDimensionSelectionImpl.cs" />
+    <Compile Include="Model\Data\Query\DataQueryImpl.cs" />
+    <Compile Include="Model\Data\Query\DataQuerySelectionGroupImpl.cs" />
+    <Compile Include="Model\ErrorListImpl.cs" />
+    <Compile Include="Model\Header\DatasetHeaderBeanImpl.cs" />
+    <Compile Include="Model\Header\DatasetStructureReferenceBeanImpl.cs" />
+    <Compile Include="Model\Header\HeaderImpl.cs" />
+    <Compile Include="Model\Header\PartyBeanImpl.cs" />
+    <Compile Include="Model\Metadata\DataKeyBeanImpl.cs" />
+    <Compile Include="Model\Metadata\MetadataBeanImpl.cs" />
+    <Compile Include="Model\Metadata\MetadataReportBeanImpl.cs" />
+    <Compile Include="Model\Metadata\MetadataSetBeanImpl.cs" />
+    <Compile Include="Model\Metadata\ReferenceValueBeanImpl.cs" />
+    <Compile Include="Model\Metadata\ReportedAttributeBeanImpl.cs" />
+    <Compile Include="Model\Metadata\TargetBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\AgencyMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\AgencySchemeMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\AnnotableMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\AnnotationMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\ComponentMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\DataConsumerMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\DataConsumerSchemeMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\DataProviderMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\DataProviderSchemeMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\DataSourceMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\IdentifiableMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\ItemMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\ItemSchemeMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\MaintainableMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\MutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\NameableMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\OrganisationUnitMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\OrganisationUnitSchemeMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\RepresentationMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\TextFormatMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\TextTypeWrapperMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Base\TimeRangeMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Categoryscheme\CategorisationMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Categoryscheme\CategoryMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Categoryscheme\CategorySchemeMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Categoryscheme\ReportingCategoryMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Categoryscheme\ReportingTaxonomyMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Codelist\CodelistMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Codelist\CodeMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Codelist\HierarchicalCodelistMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Codelist\HierarchyMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Codelist\LevelMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Conceptscheme\ConceptMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Conceptscheme\ConceptSchemeMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Datastructure\AttributeListMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Datastructure\AttributeMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Datastructure\CrossSectionalDataStructureMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Datastructure\CrossSectionalMeasureMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Datastructure\DataStructureMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Datastructure\DimensionListMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Datastructure\DimensionMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Datastructure\GroupMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Datastructure\MeasureListMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Datastructure\PrimaryMeasureMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Mapping\CategoryMapMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Mapping\CategorySchemeMapMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Mapping\CodelistMapMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Mapping\ComponentMapMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Mapping\ConceptSchemeMapMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Mapping\ItemMapMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Mapping\ItemSchemeMapMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Mapping\OrganisationSchemeMapMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Mapping\RelatedStructuresMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Mapping\RepresentationMapRefMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Mapping\SchemeMapMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Mapping\StructureMapMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Mapping\StructureSetMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Metadatastructure\ConstraintContentTargetMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Metadatastructure\DataflowMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Metadatastructure\DataSetTargetMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Metadatastructure\IdentifiableTargetMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Metadatastructure\KeyDescriptorValuesTargetMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Metadatastructure\MetadataAttributeMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Metadatastructure\MetadataflowMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Metadatastructure\MetadataStructureDefinitionMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Metadatastructure\MetadataTargetMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Metadatastructure\ReportPeriodTargetMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Metadatastructure\ReportStructureMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Process\ComputationMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Process\InputOutputMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Process\ProcessMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Process\ProcessStepMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Process\TransitionMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Reference\CodelistRefMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Reference\CodeRefMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Reference\CrossReferenceTreeMutable.cs" />
+    <Compile Include="Model\Mutable\Reference\DataAndMetadataSetMutableReferenceImpl.cs" />
+    <Compile Include="Model\Mutable\Registry\ConstrainedDataKeyMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Registry\ConstraintDataKeySetMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Registry\ConstraintMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Registry\ContentConstraintAttachmentMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Registry\ContentConstraintMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Registry\CubeRegionMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Registry\KeyValuesMutableImpl.cs" />
+    <Compile Include="Model\Mutable\Registry\ProvisionAgreementMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Registry\ReferencePeriodMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Registry\RegistrationMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Registry\ReleaseCalendarMutableBeanImpl.cs" />
+    <Compile Include="Model\Mutable\Registry\SubscriptionMutableBeanImpl.cs" />
+    <Compile Include="Model\RegistrationInformationImpl.cs" />
+    <Compile Include="Model\Submissionresponse\SubmitRegistrationResponseImpl.cs" />
+    <Compile Include="Model\Submissionresponse\SubmitStructureResponseImpl.cs" />
+    <Compile Include="Model\Submissionresponse\SubmitSubscriptionResponseImpl.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Util\CodeListUtil.cs" />
+    <Compile Include="Util\CrossSectionalUtil.cs" />
+    <Compile Include="Util\RefUtil.cs" />
+    <Compile Include="Util\TextTypeUtil.cs" />
+    <Compile Include="Util\XmlobjectsEnumUtil.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Org.Sdmx.Resources.SdmxMl.Schemas.V10\Org.Sdmx.Resources.SdmxMl.Schemas.V10.csproj">
+      <Project>{A288BFA3-8192-C141-A356-812A0262F2CF}</Project>
+      <Name>Org.Sdmx.Resources.SdmxMl.Schemas.V10</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Org.Sdmx.Resources.SdmxMl.Schemas.V20\Org.Sdmx.Resources.SdmxMl.Schemas.V20.csproj">
+      <Project>{AA97E1E9-E028-FC4D-8736-13372B3712DD}</Project>
+      <Name>Org.Sdmx.Resources.SdmxMl.Schemas.V20</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Org.Sdmx.Resources.SdmxMl.Schemas.V21\Org.Sdmx.Resources.SdmxMl.Schemas.V21.csproj">
+      <Project>{AF1E630B-A511-437E-BA63-1BC874403749}</Project>
+      <Name>Org.Sdmx.Resources.SdmxMl.Schemas.V21</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj">
+      <Project>{C13FCF38-348B-4848-BCFF-A7BD4D75911C}</Project>
+      <Name>SdmxAPI</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SdmxSourceUtil\SdmxSourceUtil.csproj">
+      <Project>{206D467D-2C89-4FA4-826E-CEFDE000A334}</Project>
+      <Name>SdmxSourceUtil</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\XObjects\XObjects.csproj">
+      <Project>{29FF8E34-FD09-47DF-8F6C-DF847E4B3AAB}</Project>
+      <Name>XObjects</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

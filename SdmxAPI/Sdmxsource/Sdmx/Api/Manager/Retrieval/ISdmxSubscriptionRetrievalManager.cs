@@ -1,0 +1,59 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="ISdmxSubscriptionRetrievalManager.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   Manages the retrieval of subscriptions
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
+{
+    #region Using directives
+
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+
+    #endregion
+
+    /// <summary>
+    ///     Manages the retrieval of subscriptions
+    /// </summary>
+    public interface ISdmxSubscriptionRetrievalManager
+    {
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// Gets a set of all the subscriptions which are owned by the a given organisation.
+        ///     <p/>
+        ///     Gets an empty set if no subscriptions are found
+        /// </summary>
+        /// <param name="organisation">
+        /// The organisation.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ISet"/> .
+        /// </returns>
+        ISet<ISubscriptionObject> GetSubscriptions(IOrganisation organisation);
+
+        /// <summary>
+        /// Gets a set of all the subscriptions for a given organisation (Data Consumer, Data Provider or Agency)
+        /// </summary>
+        /// <param name="organisationReference">
+        /// this will be validated that the reference is to a data consumer, and it a full reference (contains all reference parameters)
+        /// </param>
+        /// <returns>
+        /// The <see cref="ISet"/> .
+        /// </returns>
+        /// <exception cref="ReferenceException">
+        /// if the IStructureReference does not reference a valid Organisation
+        /// </exception>
+        ISet<ISubscriptionObject> GetSubscriptions(IStructureReference organisationReference);
+
+        #endregion
+    }
+}

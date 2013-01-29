@@ -1,0 +1,455 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{C13FCF38-348B-4848-BCFF-A7BD4D75911C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Org</RootNamespace>
+    <AssemblyName>SdmxApi</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;CODE_ANALYSIS</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <DocumentationFile>bin\Debug\SdmxApi.XML</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Builder\IBaseObjectBuilder.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Builder\IBaseObjectsBuilder.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Builder\IBuilder.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Builder\IConstraintBuilder.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Builder\IRetrievalBuilder.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\ArtifactType.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\AttributeAssignmentStatus.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\AttributeAttachmentLevel.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\BaseConstantType.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\BaseDataFormat.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\BaseQueryMessageType.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\DatasetAction.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\DatasetPosition.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\DataQueryDetail.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\DataType.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\EndpointType.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\ExceptionCode.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\Agency.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\AgencyScheme.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\AttributeListObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\ConceptSchemeObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\ConstraintContentTarget.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\DataConsumerScheme.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\DataProviderScheme.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\DatasetStructureReference.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\DimensionList.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\DimensionObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\Header.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\DataSetTarget.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\KeyDescriptorValuesTarget.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\MaintainableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\MeasureList.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\PrimaryMeasure.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\ReportPeriodTarget.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\SubscriptionObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\MessageType.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\PrimaryConceptRole.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\QueryMessageType.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\RegistryMessageType.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\SdmxConstants.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\SdmxErrorCode.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\SdmxSchema.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\SdmxStructureEnumType.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\StructureOutputFormat.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\StructureQueryDetail.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\StructureReferenceDetail.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\StructureType.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\SubscriptionEnumType.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\SubscriptionType.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\TertiaryBool.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\TextFormat.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\TextType.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\TimeFormat.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\ToValue.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Engine\IDataReaderEngine.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Engine\IDataWriterEngine.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Engine\IStructureWritingEngine.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Engine\IWriterEngine.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Exception\AccessException.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Exception\BaseCheckedException.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Exception\BaseUncheckedException.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Exception\BuilderException.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Exception\MaintainableBeanException.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Exception\ReferenceException.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Exception\StructureException.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Exception\UnsupportedException.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Exception\ValidationException.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Factory\IDataWriterFactory.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\INotificationManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Output\IStructureWritingManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Parse\IStructureParsingManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Persist\IDataPersistenceManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Persist\IRegistrationPersistenceManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Persist\IStructurePersistenceManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Persist\ISubscriptionPersistenceManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Persist\Mutable\ISdmxMutablePersistenceManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Persist\Mutable\ISdmxMutableProvisionPersistenceManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Persist\Mutable\ISdmxMutableRegistrationPersistenceManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Persist\Mutable\ISdmxMutableSubscriptionPersistenceManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ArtefactUrl.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ICategorisationRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IConstraintRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ICrossReferenceRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IDataConstraintRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IHeaderRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IIdentifiableRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IOrganisationRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IProvisionRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IRegistrationRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ISdmxBaseObjectRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ISdmxDataRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ISdmxRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ISdmxSimpleDataRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ISdmxStructureRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ISdmxSubscriptionRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IServiceRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IStructureSearchManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Mutable\IMutableObjectRetrievalManagerBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Mutable\IMutableStubRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Mutable\ISdmxMutableObjectRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Mutable\ISdmxMutableProvisionObjectRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Mutable\ISdmxMutableRegistrationObjectRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Mutable\ISdmxMutableSubscriptionObjectRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ServiceRetrievalManagerConstants.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Webservive\IRESTStructureQueryManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Base\IAnnotableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Base\IAnnotationObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Base\IComponentObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Base\IIdentifiableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Base\IHierarchical.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Base\IMaintainableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Base\INameableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Base\IObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Base\IItemObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Categoryscheme\ICategorisationObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Categoryscheme\ICategoryObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Categoryscheme\ICategorySchemeObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Codelist\ICodelistObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Codelist\ICodeObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Codelist\IHierarchicalCodelistObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Codelist\IHierarchicalCodeObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Codelist\IHierarchyObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Codelist\IHierarchyObjectBaseSet.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Conceptscheme\IConceptObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Conceptscheme\IConceptSchemeObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Datastructure\IAttributeObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Datastructure\IDataflowObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Datastructure\IDataStructureObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Datastructure\IDimensionObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Datastructure\IGroupObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Datastructure\IPrimaryMeasureObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\IObjectsBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Metadata\IMetadataBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Metadata\IMetadataReportBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Metadata\IMetadataSetBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Metadata\IReferenceValueBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Metadata\IReportedAttributeBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Metadata\ITargetBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Process\IINputOutputObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Process\IProcessObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Process\IProcessStepObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Registry\IProvisionAgreementObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Registry\IRegistrationObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Base\ISdmxDate.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Data\IAttributable.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Data\IDataFormat.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Data\IKeyable.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Data\IKeyValue.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Data\IObservation.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Data\Query\IDataQuery.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Data\Query\IDataQuerySelection.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Data\Query\IDataQuerySelectionGroup.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Header\IDatasetHeader.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Header\IDatasetStructureReference.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Header\IHeader.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Header\IParty.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Header\IContact.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\IErrorList.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\ISdmxReader.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\IStructureWorkspace.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\IDataKey.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\IMetadata.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\IMetadataReport.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\IMetadataSet.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\IReferenceValue.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\IReportedAttribute.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\ITarget.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\Mutable\IMetadataSetMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\Mutable\IReportedAttributeMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\Mutable\IReportMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Base\IAnnotableMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Base\IAnnotationMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Base\IComponentMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Base\IHierarchical.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Base\IIdentifiableMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Base\IItemObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Base\IMaintainableMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Base\INameableMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Categoryscheme\ICategoryMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Categoryscheme\ICategorySchemeMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Codelist\ICodelistMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Codelist\ICodeMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Codelist\ICodeRefMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Codelist\IHierarchicalCodelistMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Codelist\IHierarchyMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Conceptscheme\IConceptMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Conceptscheme\IConceptSchemeMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Datastructure\IAttributeMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Datastructure\IDataflowMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Datastructure\IDataStructureMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Datastructure\IDimensionMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Datastructure\IGroupMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\MutableBaseObjects\Datastructure\IPrimaryMeasureMutableObjectBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IAgencyMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IAgencySchemeMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IAnnotableMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IAnnotationMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IComponentMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IConceptBaseMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IDataConsumerMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IDataConsumerSchemeMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IDataProviderMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IDataProviderSchemeMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IDataSourceMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IHierarchicalItemMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IHierarchyMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IIdentifiableMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IItemMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IItemSchemeMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IMaintainableMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\INameableMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IOrganisationMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IOrganisationUnitMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IOrganisationUnitSchemeMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IRepresentationMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\ISchemeMapMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IStructureMapMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\ITextFormatMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\ITextTypeWrapperMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\ITimeRangeMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\ITransitionMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Categoryscheme\ICategorisationMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Categoryscheme\ICategoryMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Categoryscheme\ICategorySchemeMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Categoryscheme\IReportingCategoryMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Categoryscheme\IReportingTaxonomyMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Codelist\ICodelistMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Codelist\ICodeMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Codelist\IHierarchicalCodelistMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Codelist\ILevelMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Conceptscheme\IConceptMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Conceptscheme\IConceptSchemeMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Datastructure\IAttributeListMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Datastructure\IAttributeMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Datastructure\ICrossSectionalDataStructureMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Datastructure\ICrossSectionalMeasureMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Datastructure\IDataflowMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Datastructure\IDataStructureMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Datastructure\IDimensionListMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Datastructure\IDimensionMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Datastructure\IGroupMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Datastructure\IMeasureListMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Datastructure\IPrimaryMeasureMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\IMutableObjects.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Mapping\ICategoryMapMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Mapping\ICategorySchemeMapMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Mapping\ICodelistMapMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Mapping\IComponentMapMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Mapping\IConceptSchemeMapMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Mapping\IItemMapMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Mapping\IItemSchemeMapMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Mapping\IOrganisationSchemeMapMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Mapping\IRelatedStructuresMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Mapping\IRepresentationMapRefMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Mapping\IStructureSetMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Metadatastructure\IConstraintContentTargetMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Metadatastructure\IDataSetTargetMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Metadatastructure\IIdentifiableTargetMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Metadatastructure\IKeyDescriptorValuesTargetMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Metadatastructure\IMetadataAttributeMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Metadatastructure\IMetadataFlowMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Metadatastructure\IMetadataStructureDefinitionMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Metadatastructure\IMetadataTargetMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Metadatastructure\IReportPeriodTargetMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Metadatastructure\IReportStructureMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Process\IComputationMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Process\IInputOutputMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Process\IProcessMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Process\IProcessStepMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Reference\ICodelistRefMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Reference\ICodeRefMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Reference\IDataAndMetadataSetMutableReference.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IConstrainedDataKeyMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IConstraintAttachmentMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IConstraintDataKeySetMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IConstraintMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IContentConstraintMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\ICubeRegionMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IKeyValuesMutable.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IProvisionAgreementMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IReferencePeriodMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IRegistrationMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IReleaseCalendarMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\ISubscriptionMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IAgency.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IAgencyScheme.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IAnnotableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IAnnotation.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IComponent.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IConceptBaseObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IConstrainableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IDataConsumer.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IDataConsumerScheme.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IDataProvider.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IDataProviderScheme.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IDataSource.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IHierarchicalItemObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IIdentifiableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\ISdmxStructure.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IItemObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IMaintainableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\INameableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IOrganisationScheme.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IOrganisation.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IOrganisationUnit.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IOrganisationUnitSchemeObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IRepresentation.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\ISDMXObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IItemSchemeObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IStructureUseage.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\ITextFormat.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\ITextTypeWrapper.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\ITimeRange.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Categoryscheme\ICategorisationObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Categoryscheme\ICategoryObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Categoryscheme\ICategorySchemeObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Categoryscheme\IReportingCategoryObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Categoryscheme\IReportingTaxonomyObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Codelist\ICode.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Codelist\ICodelistObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Codelist\ICodelistRef.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Codelist\IHierarchicalCode.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Codelist\IHierarchicalCodelistObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Codelist\IHierarchy.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Codelist\ILevelObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Conceptscheme\IConceptObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Conceptscheme\IConceptSchemeObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Datastructure\IAttribute.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Datastructure\IAttributeList.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Datastructure\ICrossSectionalDataStructureObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Datastructure\ICrossSectionalMeasure.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Datastructure\IDataflowObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Datastructure\IDataStructureObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Datastructure\IDimension.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Datastructure\IDimensionList.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Datastructure\IGroup.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Datastructure\IMeasureList.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Datastructure\IPrimaryMeasure.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\IAgencyMetadata.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\IRegistrationInformation.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\IRegistryObjects.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\ISdmxObjectsInfo.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\ISdmxObjects.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Mapping\ICategoryMap.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Mapping\ICategorySchemeMapObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Mapping\ICodelistMapObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Mapping\IComponentMapObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Mapping\IConceptSchemeMapObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Mapping\IOrganisationSchemeMapObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Mapping\IRelatedStructures.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Mapping\IRepresentationMapRef.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Mapping\ISchemeMapObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Mapping\IStructureMapObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Mapping\IStructureSetObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Mapping\IItemMap.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Mapping\IItemSchemeMapObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Metadatastructure\IConstraintContentTarget.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Metadatastructure\IDataSetTarget.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Metadatastructure\IIdentifiableTarget.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Metadatastructure\IKeyDescriptorValuesTarget.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Metadatastructure\IMetadataAttribute.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Metadatastructure\IMetadataFlow.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Metadatastructure\IMetadataStructureDefinitionObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Metadatastructure\IMetadataTarget.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Metadatastructure\IReportPeriodTarget.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Metadatastructure\IReportStructure.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Process\IComputationObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Process\IInputOutputObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Process\IProcessObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Process\IProcessStepObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Process\ITransition.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\ICrossReference.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\ICrossReferencingTree.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IDataAndMetadataSetReference.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IIdentifiableRefObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IMaintainableRefObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IStructureQuery.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IStructureReference.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IAttachmentConstraintAttachment.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IAttachmentConstraintObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IConstrainedDataKey.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IConstraintAttachment.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IConstraintDataKeySet.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IConstraintObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IContentConstraintObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\ICubeRegion.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IKeyValues.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\INotificationEvent.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IProvisionAgreementObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IReferencePeriod.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IRegistrationObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IReleaseCalendar.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\ISubscriptionObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\ResolutionSettings.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\ResolveCrossReferences.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\ResolveExternalSetting.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Submissionresponse\ISubmitRegistrationResponse.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Submissionresponse\ISubmitStructureResponse.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Submissionresponse\ISubmitSubscriptionResponse.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Util\IDictionaryOfSets.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Util\IMessageResolver.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Util\IDictionaryOfLists.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Util\IReadableDataLocation.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Util\IWriteableDataLocation.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

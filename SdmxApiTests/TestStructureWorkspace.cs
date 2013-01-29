@@ -1,0 +1,264 @@
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="TestStructureWorkspace.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   Test unit for <see cref="IStructureParsingManager" />
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+namespace SdmxApiTests
+{
+    using System;
+    using System.Diagnostics;
+    using System.Globalization;
+    using System.IO;
+    using System.Xml;
+    using System.Xml.Schema;
+
+    using Estat.Sri.SdmxStructureMutableParser.Engine.V2;
+    using Estat.Sri.SdmxXmlConstants;
+
+    using NUnit.Framework;
+
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+    using Org.Sdmxsource.Sdmx.Api.Model;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+    using Org.Sdmxsource.Sdmx.Structureparser.Manager;
+    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+    using Org.Sdmxsource.Springutil.Xml;
+    using Org.Sdmxsource.Util.Io;
+
+    /// <summary>
+    ///     Test unit for <see cref="IStructureParsingManager" />
+    /// </summary>
+    [TestFixture]
+    public class TestStructureWorkspace
+    {
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// Test the structure parsing manager.
+        /// </summary>
+        /// <param name="file">
+        /// The file.
+        /// </param>
+        [Test]
+        [TestCase("tests/v20/CENSAGR_CAPOAZ_GEN+IT1+1.3.xml")]
+        [TestCase("tests/v20/EGR_1_TS+ESTAT+1.4.xml")]
+        [TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME.xml")]
+        [TestCase("tests/v20/CENSUSHUB+ESTAT+1.1_alllevels.xml")]
+        [TestCase("tests/v20/CL_SEX_v1.1.xml")]
+        [TestCase("tests/v20/CR1_12_data_report.xml", ExpectedException = typeof(ArgumentException))]
+        [TestCase("tests/v20/ESTAT+DEMOGRAPHY+2.1.xml")]
+        [TestCase("tests/v20/ESTAT+HCL_SAMPLE+2.0.xml")]
+        [TestCase("tests/v20/ESTAT+HCL_SAMPLE_NZ+2.1.xml")]
+        [TestCase("tests/v20/ESTAT+SSTSCONS_PROD_M+2.0.xml")]
+        [TestCase("tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/ESTAT+TESTLEVELS+1.0.xml")]
+        [TestCase("tests/v20/ESTAT_CPI_v1.0.xml")]
+        [TestCase("tests/v20/ESTAT_STS2GRP_v2.2.xml", ExpectedException = typeof(MaintainableBeanException))]
+        [TestCase("tests/v20/query.xml", ExpectedException = typeof(ArgumentException))]
+        [TestCase("tests/v20/QueryProvisioningRequest.xml")]
+        [TestCase("tests/v20/QueryProvisioningResponse.xml", ExpectedException = typeof(ValidationException))]
+        [TestCase("tests/v20/QueryRegistrationRequest.xml")]
+        //TODO: BUG with the URI parsing [TestCase("tests/v20/QueryRegistrationResponse.xml")]
+        [TestCase("tests/v20/queryResponse-estat-sts.xml")]
+        [TestCase("tests/v20/QueryResponseDataflowCategories.xml")]
+        [TestCase("tests/v20/QueryStructureRequest.xml")]
+        [TestCase("tests/v20/QueryStructureRequestDataflowCodelist.xml")]
+        [TestCase("tests/v20/QueryStructureResponse.xml")]
+        [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0.xml", ExpectedException = typeof(MaintainableBeanException))]
+        [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0-correct.xml", ExpectedException = typeof(UnsupportedException))]
+        [TestCase("tests/v20/SDMX_Query_Type_A_NO_TRANS.xml", ExpectedException = typeof(ArgumentException))]
+        [TestCase("tests/v20/SubmitProvisioningRequest.xml", ExpectedException = typeof(ValidationException))]
+        [TestCase("tests/v20/SubmitProvisioningResponse.xml")]
+        [TestCase("tests/v20/SubmitRegistrationRequest.xml", ExpectedException = typeof(UnsupportedException))]
+        [TestCase("tests/v20/SubmitRegistrationResponse.xml")]
+        [TestCase("tests/v20/SubmitStructureRequest.xml")]
+        [TestCase("tests/v20/SubmitStructureResponse.xml")]
+        [TestCase("tests/v20/SubmitSubscriptionRequest.xml", ExpectedException = typeof(UnsupportedException))] //unsuported schema version 2
+        [TestCase("tests/v20/SubmitSubscriptionResponse.xml", ExpectedException = typeof(UnsupportedException))] //unsuported schema version 2
+        public void TestIStructureParsingManagerV20(string file)
+        {
+            IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwo);
+            using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
+                Assert.NotNull(structureWorkspace);
+                ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
+                Assert.NotNull(structureBeans);
+            }
+        }
+        
+        [Test]
+        [TestCase("tests/v21/demography.xml")]
+        [TestCase("tests/v21/ecb_exr_ng_full.xml")]
+        [TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(MaintainableBeanException))]
+        [TestCase("tests/v21/repsonse_cl_all.xml")]
+        public void TestIStructureParsingManagerV21(string file)
+        {
+            IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
+            using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
+                Assert.NotNull(structureWorkspace);
+                ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
+                Assert.NotNull(structureBeans);
+            }
+        }
+
+          [Test]
+          //[TestCase("tests/v21/demography.xml")]
+        //[TestCase("tests/v21/ecb_exr_ng_full.xml")]
+          //[TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(MaintainableBeanException))]
+        [TestCase("tests/v21/response_esms_descendants.xml")]
+        public void TestXXX(string file)
+        {
+            IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
+            using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
+                Assert.NotNull(structureWorkspace);
+                ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
+                Assert.NotNull(structureBeans);
+            }
+        }
+
+
+         #endregion
+
+        [TestCase(10000)]
+        [TestCase(100000)]
+        [TestCase(1000000, Ignore = true)]
+        public void TestWriteReadBigCodeListV20(int count)
+        {
+            string countStr = count.ToString(CultureInfo.InvariantCulture);
+            ICodelistMutableObject codelist = new CodelistMutableCore();
+            codelist.Id = "CL_K" + countStr;
+            codelist.AgencyId = "TEST";
+            codelist.AddName("en", "Test CL with " + countStr);
+            for (int i = 0; i < count; i++)
+            {
+                ICodeMutableObject code = new CodeMutableCore();
+                code.Id = i.ToString(CultureInfo.InvariantCulture);
+                code.AddName("en", "Code " + code.Id);
+                codelist.AddItem(code);
+            }
+
+            var sw = new Stopwatch();
+            string output = string.Format(CultureInfo.InvariantCulture, "big-2.0-immutable-codelist-{0}.xml", countStr);
+            var writingManager = new StructureWritingManager();
+            sw.Start();
+            ICodelistObject immutableInstance = codelist.ImmutableInstance;
+            Trace.WriteLine(string.Format(CultureInfo.InvariantCulture, "To immutable {0} took {1}", countStr, sw.Elapsed));
+            CollectionAssert.IsNotEmpty(immutableInstance.Items);
+            sw.Restart();
+            using (var writer = File.OpenWrite(output))
+            {
+                writingManager.WriteStructure(immutableInstance, new HeaderImpl("ZZ9", "ZZ9"), StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument), writer);
+            }
+
+            sw.Stop();
+            Trace.WriteLine(string.Format(CultureInfo.InvariantCulture, "Writing {0} took {1}", countStr, sw.Elapsed));
+
+            sw.Reset();
+            IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwo);
+            sw.Start();
+            using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(output))
+            {
+                IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
+                Assert.NotNull(structureWorkspace);
+                ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
+                Assert.NotNull(structureBeans);
+            }
+
+            sw.Stop();
+            Trace.WriteLine(string.Format(CultureInfo.InvariantCulture, "Reading {0} took {1}", countStr, sw.Elapsed));
+
+        }
+
+        [TestCase(10000)]
+        [TestCase(100000)]
+        [TestCase(1000000, Ignore = true)]
+        public void TestWriteReadBigCodeListV21(int count)
+        {
+            string countStr = count.ToString(CultureInfo.InvariantCulture);
+            ICodelistMutableObject codelist = new CodelistMutableCore();
+            codelist.Id = "CL_K" + countStr;
+            codelist.AgencyId = "TEST";
+            codelist.AddName("en", "Test CL with " + countStr);
+            for (int i = 0; i < count; i++)
+            {
+                ICodeMutableObject code = new CodeMutableCore();
+                code.Id = i.ToString(CultureInfo.InvariantCulture);
+                code.AddName("en", "Code " + code.Id);
+                codelist.AddItem(code);
+            }
+
+            var sw = new Stopwatch();
+            string output = string.Format(CultureInfo.InvariantCulture, "big-2.1-immutable-codelist-{0}.xml", countStr);
+            var writingManager = new StructureWritingManager();
+            sw.Start();
+            ICodelistObject immutableInstance = codelist.ImmutableInstance;
+            Trace.WriteLine(string.Format(CultureInfo.InvariantCulture, "To immutable {0} took {1}", countStr, sw.Elapsed));
+            CollectionAssert.IsNotEmpty(immutableInstance.Items);
+            sw.Restart();
+            using (var writer = File.OpenWrite(output))
+            {
+                writingManager.WriteStructure(immutableInstance, new HeaderImpl("ZZ9", "ZZ9"), StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument), writer);
+            }
+
+            sw.Stop();
+            Trace.WriteLine(string.Format(CultureInfo.InvariantCulture, "Writing {0} took {1}", countStr, sw.Elapsed));
+
+            sw.Reset();
+            IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
+            sw.Start();
+            using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(output))
+            {
+                IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
+                Assert.NotNull(structureWorkspace);
+                ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
+                Assert.NotNull(structureBeans);
+            }
+
+            sw.Stop();
+            Trace.WriteLine(string.Format(CultureInfo.InvariantCulture, "Reading {0} took {1}", countStr, sw.Elapsed));
+
+        }
+
+        /// <summary>
+        /// The on validation event handler.
+        /// </summary>
+        /// <param name="sender">
+        /// The sender.
+        /// </param>
+        /// <param name="args">
+        /// The args.
+        /// </param>
+        private static void OnValidationEventHandler(object sender, ValidationEventArgs args)
+        {
+            Trace.WriteLine(args.Message);
+            if (args.Exception == null)
+            {
+                return;
+            }
+
+            Trace.WriteLine(args.Exception);
+            Trace.WriteLine(string.Format("{3}:{0} Column: {1}. Error:\n {2}", args.Exception.SourceUri, args.Exception.LineNumber, args.Exception.LinePosition, args.Exception.Message));
+            throw args.Exception;
+        }
+
+    }
+
+   
+}

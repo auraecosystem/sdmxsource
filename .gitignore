@@ -1,0 +1,37 @@
+_ReSharper.*
+StyleCop.Cache
+*.Cache
+*.zip
+*.ReSharper
+*.log
+*.user
+*.suo
+CommonAPI.sln.DotSettings
+*.DotSettings
+*.7z
+[Bb]in
+[Dd]ebug*/
+obj/
+_ReSharper*/
+
+#ignore thumbnails created by windows
+Thumbs.db
+#Ignore files build by Visual Studio
+*.obj
+*.exe
+*.pdb
+*.aps
+*.pch
+*.vspscc
+*_i.c
+*_p.c
+*.ncb
+*.tlb
+*.tlh
+*.bak
+*.cache
+*.ilk
+*.lib
+*.sbr
+[Rr]elease*/
+[Tt]est[Rr]esult*

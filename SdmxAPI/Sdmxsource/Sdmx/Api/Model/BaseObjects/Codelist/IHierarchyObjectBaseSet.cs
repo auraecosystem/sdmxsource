@@ -1,0 +1,26 @@
+﻿// -----------------------------------------------------------------------
+// <copyright file="IHierarchyObjectBaseSet.cs" company="Eurostat">
+//   Date Created : 2012-12-28
+//   Copyright (c) 2012 by the European   Commission, represented by Eurostat.   All rights reserved.
+// 
+//   Licensed under the European Union Public License (EUPL) version 1.1. 
+//   If you do not accept this license, you are not allowed to make any use of this file.
+// </copyright>
+// -----------------------------------------------------------------------
+namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Codelist
+{
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base;
+
+    /// <summary>
+    /// The interface for a <see cref="ISet{T}"/> of <see cref="IHierarchyObjectBase{T}"/> of type <typeparamref name="T"/>
+    /// </summary>
+    /// <typeparam name="T">
+    /// The <see cref="IHierarchyObjectBase{T}"/> type
+    /// </typeparam>
+    public interface IHierarchyObjectBaseSet<T> : ISet<IHierarchyObjectBase<T>>
+        where T : IMaintainableObjectBase
+    {
+    }
+}

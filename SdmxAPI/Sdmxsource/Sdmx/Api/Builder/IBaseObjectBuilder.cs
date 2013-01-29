@@ -1,0 +1,54 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="IBaseObjectBuilder.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   Base interface for specific base objects builder classes, to be built from corresponding plain objects.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.Api.Builder
+{
+    #region Using directives
+
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects;
+    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
+    #endregion
+
+    /// <summary>
+    /// Base interface for specific base object builder classes, to be built from corresponding plain objects.
+    /// </summary>
+    /// <typeparam name="TK">
+    /// structure base object (to)
+    /// </typeparam>
+    /// <typeparam name="TV">
+    /// corresponding object (from)
+    /// </typeparam>
+    public interface IBaseObjectBuilder<out TK, in TV>
+        where TK : IObjectBase where TV : ISdmxObject
+    {
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// Build a BaseObject from a SdmxObject and a corresponding SdmxObjectRetrievalManager (optional) to resolve any cross referenced artifacts
+        /// </summary>
+        /// <param name="buildFrom">
+        /// - the SdmxObject to build from
+        /// </param>
+        /// <param name="objectRetrievalManager">
+        /// - to resolve any cross referenced artifacts declared by V - the buildFrom argument
+        /// </param>
+        /// <param name="exitingObjects">
+        /// - can be null if none already exit
+        /// </param>
+        /// <returns>
+        /// K - the Sdmx base object representation of the SdmxObject argument
+        /// </returns>
+        TK Build(TV buildFrom, ISdmxObjectRetrievalManager objectRetrievalManager, IObjectsBase exitingObjects);
+
+        #endregion
+    }
+}

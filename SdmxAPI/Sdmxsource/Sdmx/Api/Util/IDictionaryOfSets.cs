@@ -1,0 +1,24 @@
+﻿// -----------------------------------------------------------------------
+// <copyright file="IDictionaryOfLists.cs" company="EUROSTAT">
+//   Date Created : 2012-12-28
+//   Copyright (c) 2012 by the European   Commission, represented by Eurostat.   All rights reserved.
+// 
+//   Licensed under the European Union Public License (EUPL) version 1.1. 
+//   If you do not accept this license, you are not allowed to make any use of this file.
+// </copyright>
+// -----------------------------------------------------------------------
+namespace Org.Sdmxsource.Sdmx.Api.Util
+{
+    using System.Collections.Generic;
+
+    /// <summary>
+    /// A <see cref="IDictionary{TKey,TValue}"/> between <typeparamref name="TKey"/> and a <see cref="ISet{T}"/> of <typeparamref name="TSetValue"/>
+    /// </summary>
+    /// <typeparam name="TKey"> The key type</typeparam>
+    /// <typeparam name="TSetValue">
+    /// The type of the <see cref="ISet{T}"/>
+    /// </typeparam>
+    public interface IDictionaryOfSets<TKey, TSetValue> : IDictionary<TKey, ISet<TSetValue>>
+    {
+    }
+}

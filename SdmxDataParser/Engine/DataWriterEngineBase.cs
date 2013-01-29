@@ -1,0 +1,270 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="DataWriterEngineBase.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   The data writer engine base.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+namespace Estat.Sri.SdmxDataParser.Engine
+{
+    using System;
+    using System.Xml;
+
+    using Estat.Sri.SdmxParseBase.Helper;
+    using Estat.Sri.SdmxParseBase.Model;
+
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+    using Org.Sdmxsource.Sdmx.Api.Engine;
+    using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure;
+    using Org.Sdmxsource.Sdmx.Util.Date;
+
+    /// <summary>
+    ///     The data writer engine base.
+    /// </summary>
+    public abstract class DataWriterEngineBase : DataStreamWriterBase, IDataWriterEngine
+    {
+        #region Fields
+
+        /// <summary>
+        ///     The is cross sectional.
+        /// </summary>
+        private bool _isCrossSectional;
+
+        /// <summary>
+        ///     A value indicating whether the <see cref="StartGroup" /> has been called
+        /// </summary>
+        private bool _startedGroup;
+
+        #endregion
+
+        #region Constructors and Destructors
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataWriterEngineBase"/> class.
+        /// </summary>
+        /// <param name="writer">
+        /// The writer.
+        /// </param>
+        /// <param name="schema">
+        /// The schema.
+        /// </param>
+        protected DataWriterEngineBase(XmlWriter writer, SdmxSchema schema)
+            : base(writer, schema)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataWriterEngineBase"/> class.
+        /// </summary>
+        /// <param name="writer">
+        /// The writer.
+        /// </param>
+        /// <param name="namespaces">
+        /// The namespaces.
+        /// </param>
+        /// <param name="schema">
+        /// The schema.
+        /// </param>
+        protected DataWriterEngineBase(XmlWriter writer, SdmxNamespaces namespaces, SdmxSchema schema)
+            : base(writer, namespaces, schema)
+        {
+        }
+
+        #endregion
+
+        #region Properties
+
+        /// <summary>
+        ///     Gets a value indicating whether is cross sectional.
+        /// </summary>
+        protected bool IsCrossSectional
+        {
+            get
+            {
+                return this._isCrossSectional;
+            }
+        }
+
+        #endregion
+
+        #region Public Methods and Operators
+
+        /// <summary>
+        ///     Completes the XML document, closes off all the tags, closes any resources.
+        ///     <b>NOTE</b> It is very important to close off a completed DataWriterEngine, as this ensures any output is written to the given location, and any resources are closed.  If this call
+        ///     is not made, the output document may be incomplete.
+        ///     Validates the following
+        ///     <ul>
+        ///         <li>The last series key or group key has been completed</li>
+        ///     </ul>
+        /// </summary>
+        public abstract void Close();
+
+        /// <summary>
+        /// Starts a dataset with the data conforming to the DSD
+        /// </summary>
+        /// <param name="dsd">
+        /// The <see cref="IDataStructureObject"/> for which the dataset will be created
+        /// </param>
+        /// <param name="header">
+        /// The <see cref="IDatasetHeader"/> of the dataset
+        /// </param>
+        /// <exception cref="System.ArgumentNullException">
+        /// if the <paramref name="dsd"/> is null
+        /// </exception>
+        public override void StartDataset(IDataStructureObject dsd, IDatasetHeader header)
+        {
+            base.StartDataset(dsd, header);
+            if (dsd == null)
+            {
+                throw new ArgumentNullException("dsd");
+            }
+
+            switch (this.TargetSchema.EnumType)
+            {
+                case SdmxSchemaEnumType.VersionOne:
+                case SdmxSchemaEnumType.VersionTwo:
+                    WriterHelper.ValidateErrors(Validator.ValidateForCompact(dsd));
+                    break;
+                case SdmxSchemaEnumType.VersionTwoPointOne:
+                    this._isCrossSectional =
+                        DimensionObject.TimeDimensionFixedId.Equals(this.DimensionAtObservation);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Starts a group with the given id, the subsequent calls to <c>writeGroupKeyValue</c> will write the id/values to this group.  After
+        ///     the group key is complete <c>writeAttributeValue</c> may be called to add attributes to this group.
+        ///     <p/>
+        ///     <b>Example Usage</b>
+        ///     A group 'demo' is made up of 3 concepts (Country/Sex/Status), and has an attribute (Collection).
+        ///     <code>
+        /// DataWriterEngine dre = //Create instance
+        /// dre.StartGroup("demo");
+        /// dre.WriteGroupKeyValue("Country", "FR");
+        /// dre.WriteGroupKeyValue("Sex", "M");
+        /// dre.WriteGroupKeyValue("Status", "U");
+        /// dre.WriteAttributeValue("Collection", "A");
+        /// </code>
+        /// Any subsequent calls, for example to start a series, or to start a new group, will close off this exiting group.
+        /// </summary>
+        /// <param name="groupId">
+        /// The Group ID
+        /// </param>
+        public virtual void StartGroup(string groupId)
+        {
+            this.CheckDataSet("Can not StartGroup, no call has been made to StartDataset");
+            this._startedGroup = true;
+        }
+
+        /// <summary>
+        ///     Starts a new series, closes off any existing series keys or attribute/observations.
+        /// </summary>
+        public virtual void StartSeries()
+        {
+            this.CheckDataSet("Can not StartSeries, no call has been made to StartDataset");
+        }
+
+        /// <summary>
+        /// Writes an attribute value for the given id.
+        ///     <p/>
+        ///     If this method is called immediately after a <c>writeSeriesKeyValue</c> method call then it will write
+        ///     the attribute at the series level.  If it is called after a <c>writeGroupKeyValue</c> it will write the attribute against the group.
+        ///     <p/>
+        ///     If this method is called immediately after a <c>writeObservation</c> method call then it will write the attribute at the observation level.
+        /// </summary>
+        /// <param name="id">
+        /// the id of the given value for example 'OBS_STATUS'
+        /// </param>
+        /// <param name="attributeValue">
+        /// The attribute value.
+        /// </param>
+        public virtual void WriteAttributeValue(string id, string attributeValue)
+        {
+            this.CheckDataSet("Can not WriteAttributeValue, no call has been made to StartDataset");
+        }
+
+        /// <summary>
+        /// Writes a group key value, for example 'Country' is 'France'.  A group may contain multiple id/value pairs in the key, so this method may be called consecutively with an id / value for each key item.
+        ///     <p/>
+        ///     If this method is called consecutively multiple times and a duplicate id is passed in, then an exception will be thrown, as a group can only declare one value for a given id.
+        ///     <p/>
+        ///     The <c>startGroup</c> method must be called before calling this method to add the first id/value, as the WriterEngine needs to know what group to assign the id/values to.
+        /// </summary>
+        /// <param name="id">
+        /// the id of the concept or dimension
+        /// </param>
+        /// <param name="value">
+        /// The attribute value.
+        /// </param>
+        public virtual void WriteGroupKeyValue(string id, string value)
+        {
+            this.CheckDataSet("Can not WriteGroupKeyValue, no call has been made to StartDataset");
+            if (!this._startedGroup)
+            {
+                throw new InvalidOperationException("Can not WriteGroupKeyValue, not in a group");
+            }
+        }
+
+        /// <summary>
+        /// Writes an Observation value against the current series.
+        ///     <p/>
+        ///     The current series is determined by the latest writeKeyValue call,
+        ///     If this is a cross sectional dataset, then the <paramref name="obsIdValue"/> is expected to be the cross sectional concept value - for example if this is cross sectional on Country the id may be "FR"
+        ///     If this is a time series dataset then the <paramref name="obsIdValue"/> is expected to be the observation time - for example 2006-12-12
+        ///     <p/>
+        /// </summary>
+        /// <param name="obsIdValue">
+        /// may be time, or the cross section value
+        /// </param>
+        /// <param name="obsValue">
+        /// the observation value - can be numerical
+        /// </param>
+        public virtual void WriteObservation(string obsIdValue, string obsValue)
+        {
+            this.CheckDataSet("Can not WriteObservation, no call has been made to StartDataset");
+        }
+
+        /// <summary>
+        /// Writes an Observation value against the current series
+        ///     <p/>
+        ///     The date is formatted as a string, the format rules are determined by the TIME_FORMAT argument
+        ///     <p/>
+        /// </summary>
+        /// <param name="obsTime">
+        /// the time of the observation
+        /// </param>
+        /// <param name="obsValue">
+        /// the observation value - can be numerical
+        /// </param>
+        /// <param name="sdmxSwTimeFormat">
+        /// the time format to format the <paramref name="obsTime"/> in when converting to a string
+        /// </param>
+        public void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat)
+        {
+            this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat.EnumType), obsValue);
+        }
+
+        /// <summary>
+        /// Writes a series key value.  This will have the effect of closing off any observation, or attribute values if they are any present
+        ///     <p/>
+        ///     If this method is called after calling writeAttribute or writeObservation, then the engine will start a new series.
+        /// </summary>
+        /// <param name="id">
+        /// the id of the value for example 'Country'
+        /// </param>
+        /// <param name="keyValue">
+        /// The key value.
+        /// </param>
+        public virtual void WriteSeriesKeyValue(string id, string keyValue)
+        {
+            this.CheckDataSet("Can not WriteSeriesKeyValue, no call has been made to StartDataset");
+        }
+
+        #endregion
+    }
+}

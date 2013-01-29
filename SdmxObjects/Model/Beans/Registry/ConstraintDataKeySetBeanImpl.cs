@@ -1,0 +1,138 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="ConstraintDataKeySetBeanImpl.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   The constraint data key set core.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
+{
+    using System;
+    using System.Collections.Generic;
+
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+
+    /// <summary>
+    ///   The constraint data key set core.
+    /// </summary>
+    [Serializable]
+    public class ConstraintDataKeySetCore : SdmxObjectStructureCore, IConstraintDataKeySet
+    {
+        #region Fields
+
+        /// <summary>
+        ///   The contstrained keys.
+        /// </summary>
+        private readonly IList<IConstrainedDataKey> contstrainedKeys;
+
+        #endregion
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        #region Constructors and Destructors
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ConstraintDataKeySetCore"/> class.
+        /// </summary>
+        /// <param name="mutable">
+        /// The mutable. 
+        /// </param>
+        /// <param name="parent">
+        /// The parent. 
+        /// </param>
+        public ConstraintDataKeySetCore(IConstraintDataKeySetMutableObject mutable, IConstraintObject parent)
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKeyset), parent)
+        {
+            this.contstrainedKeys = new List<IConstrainedDataKey>();
+
+            foreach (IConstrainedDataKeyMutableObject each in mutable.ConstrainedDataKeys)
+            {
+                this.contstrainedKeys.Add(new ConstrainedDataKeyCore(each, this));
+            }
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ConstraintDataKeySetCore"/> class.
+        /// </summary>
+        /// <param name="dataKeySetType">
+        /// The data key set type. 
+        /// </param>
+        /// <param name="parent">
+        /// The parent. 
+        /// </param>
+        public ConstraintDataKeySetCore(DataKeySetType dataKeySetType, IConstraintObject parent)
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKeyset), parent)
+        {
+            this.contstrainedKeys = new List<IConstrainedDataKey>();
+            if (dataKeySetType.Key != null)
+            {
+                foreach (DistinctKeyType currentKey in dataKeySetType.Key)
+                {
+                    this.contstrainedKeys.Add(new ConstrainedDataKeyCore(currentKey, this));
+                }
+            }
+        }
+
+        #endregion
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        #region Public Properties
+
+        /// <summary>
+        ///   Gets the constrained data keys.
+        /// </summary>
+        public virtual IList<IConstrainedDataKey> ConstrainedDataKeys
+        {
+            get
+            {
+                return new List<IConstrainedDataKey>(this.contstrainedKeys);
+            }
+        }
+
+        #endregion
+
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject">
+        /// The dataStructureObject. 
+        /// </param>
+        /// <returns>
+        /// The <see cref="bool"/> . 
+        /// </returns>
+        public override bool DeepEquals(ISdmxObject sdmxObject)
+        {
+            if (sdmxObject.StructureType == this.StructureType)
+            {
+                var that = (IConstraintDataKeySet)sdmxObject;
+                if (!this.Equivalent(this.contstrainedKeys, that.ConstrainedDataKeys))
+                {
+                    return false;
+                }
+
+                return true;
+            }
+
+            return false;
+        }
+
+        #endregion
+    }
+}

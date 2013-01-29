@@ -1,0 +1,214 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="DataStructureUtil.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   The data structure util.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+namespace Org.Sdmxsource.Sdmx.Util.Objects
+{
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure;
+    using Org.Sdmxsource.Util;
+
+    /// <summary>
+    ///     The data structure util.
+    /// </summary>
+    public static class DataStructureUtil
+    {
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// Returns the concepts of all the dimensions and attributes that are not attached at the observation level.
+        /// </summary>
+        /// <param name="dataStructureObject">
+        /// The data structure object
+        /// </param>
+        /// <returns>
+        /// The concepts of all the dimensions and attributes that are not attached at the observation level.
+        /// </returns>
+        public static IList<string> GetGroupAttribtueConcepts(IDataStructureObject dataStructureObject)
+        {
+            IList<string> keyConcepts = new List<string>();
+            foreach (IAttributeObject currentBean in dataStructureObject.GroupAttributes)
+            {
+                keyConcepts.Add(currentBean.Id);
+            }
+
+            return keyConcepts;
+        }
+
+        /// <summary>
+        /// Returns the group id, along with a list of concepts that belong to the group key.
+        /// </summary>
+        /// <param name="dataStructureObject">
+        /// The data structure object.
+        /// </param>
+        /// <returns>
+        /// The group id, along with a list of concepts that belong to the group key.
+        /// </returns>
+        public static IDictionary<string, IList<string>> GetGroupConcepts(IDataStructureObject dataStructureObject)
+        {
+            IDictionary<string, IList<string>> returnMap = new Dictionary<string, IList<string>>();
+            if (dataStructureObject.Groups != null)
+            {
+                foreach (IGroup currentBean in dataStructureObject.Groups)
+                {
+                    returnMap.Add(currentBean.Id, currentBean.DimensionRef);
+                }
+            }
+
+            return returnMap;
+        }
+
+        /// <summary>
+        /// Gets the measure concept.
+        /// </summary>
+        /// <param name="dataStructureObject">
+        /// The data structure object.
+        /// </param>
+        /// <returns>
+        /// The measure concept.
+        /// </returns>
+        public static string GetMeasureConcept(IDataStructureObject dataStructureObject)
+        {
+            return dataStructureObject.PrimaryMeasure.Id;
+        }
+
+        /// <summary>
+        /// Returns the observation concepts including the measure concept,
+        ///     and all the attribute concepts that are attached to the observation.
+        ///     The measure concept is always the first concept in the list, the others are added in the order they appear
+        ///     in the DataStructureObject.
+        /// </summary>
+        /// <param name="dataStructureObject">
+        /// The data structure object.
+        /// </param>
+        /// <returns>
+        /// The observation concepts.
+        /// </returns>
+        public static IList<string> GetObservationConcepts(IDataStructureObject dataStructureObject)
+        {
+            IList<string> obsConcepts = new List<string>();
+            obsConcepts.Add(GetMeasureConcept(dataStructureObject));
+            if (dataStructureObject.Attributes != null)
+            {
+                /* foreach */
+                foreach (IAttributeObject currentAttribute in dataStructureObject.Attributes)
+                {
+                    string conceptId = currentAttribute.Id;
+                    if (currentAttribute.AttachmentLevel == AttributeAttachmentLevel.Observation)
+                    {
+                        if (!obsConcepts.Contains(conceptId))
+                        {
+                            obsConcepts.Add(conceptId);
+                        }
+                    }
+                }
+            }
+
+            return obsConcepts;
+        }
+
+        /// <summary>
+        /// Returns the concept id's belonging to each series attributes in the order they appear in the DataStructureObject,
+        ///     followed by the concept id's belonging to each group attributes in the order of the groups,
+        ///     and attributes within each group.
+        ///     A concept id will not be added to the list twice, so if a concept id appears in a series attribute
+        ///     and a group attribute, then the first occurrence will be added to the list, which will be the series
+        ///     attribute, the second occurrence will not be added.
+        /// </summary>
+        /// <param name="dataStructureObject">
+        /// The data structure object.
+        /// </param>
+        /// <returns>
+        /// The concept id's.
+        /// </returns>
+        public static IList<string> GetSeriesAndGroupAttributeConcepts(IDataStructureObject dataStructureObject)
+        {
+            IList<string> attributeConcepts = new List<string>();
+            if (dataStructureObject.DimensionGroupAttributes != null)
+            {
+                foreach (IAttributeObject currentAttribute in dataStructureObject.DimensionGroupAttributes)
+                {
+                    attributeConcepts.Add(currentAttribute.Id);
+                }
+
+                foreach (IAttributeObject currentAttribute in dataStructureObject.GroupAttributes)
+                {
+                    if (!attributeConcepts.Contains(currentAttribute.Id))
+                    {
+                        attributeConcepts.Add(currentAttribute.Id);
+                    }
+                }
+            }
+
+            return attributeConcepts;
+        }
+
+        /// <summary>
+        /// Returns the concepts of all the dimensions and attributes that are not attached at the observation level.
+        /// </summary>
+        /// <param name="dataStructureObject">
+        /// The data structure object.
+        /// </param>
+        /// <returns>
+        /// The concepts of all the dimensions and attributes that are not attached at the observation level.
+        /// </returns>
+        public static IList<string> GetSeriesAttribtueConcepts(IDataStructureObject dataStructureObject)
+        {
+            IList<string> keyConcepts = new List<string>();
+
+            foreach (IAttributeObject currentBean in dataStructureObject.DimensionGroupAttributes)
+            {
+                keyConcepts.Add(currentBean.Id);
+            }
+
+            return keyConcepts;
+        }
+
+        /// <summary>
+        /// Returns the series key concepts.
+        /// </summary>
+        /// <param name="dataStructureObject">
+        /// The data structure object.
+        /// </param>
+        /// <returns>
+        /// The series key concepts.
+        /// </returns>
+        public static IList<string> GetSeriesKeyConcepts(IDataStructureObject dataStructureObject)
+        {
+            IList<string> keyConcepts = new List<string>();
+            foreach (IDimension currentDimension in dataStructureObject.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension))
+            {
+                keyConcepts.Add(currentDimension.Id);
+            }
+
+            return keyConcepts;
+        }
+
+        /// <summary>
+        /// Gets the time concept.
+        /// </summary>
+        /// <param name="dataStructureObject">
+        /// The data structure object.
+        /// </param>
+        /// <returns>
+        /// The time concept.
+        /// </returns>
+        public static string GetTimeConcept(IDataStructureObject dataStructureObject)
+        {
+            if (dataStructureObject.TimeDimension != null)
+            {
+                return dataStructureObject.TimeDimension.ConceptRef.ChildReference.Id;
+            }
+
+            return null;
+        }
+
+        #endregion
+    }
+}

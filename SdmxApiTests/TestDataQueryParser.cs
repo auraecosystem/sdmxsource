@@ -1,0 +1,244 @@
+﻿// -----------------------------------------------------------------------
+// <copyright file="TestDataQueryParser.cs" company="">
+// TODO: Update copyright text.
+// </copyright>
+// -----------------------------------------------------------------------
+
+namespace SdmxApiTests
+{
+
+    using System.Collections.Generic;
+    using System.Text;
+
+    using NUnit.Framework;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+    using Org.Sdmxsource.Sdmx.Api.Model;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+    using Org.Sdmxsource.Util.Io;
+    using Moq;
+    using System.Linq;
+
+
+    [TestFixture]
+    public class TestDataQueryParser
+    {
+        const string FileDataFlow = "tests/v20/ESTAT+SSTSCONS_PROD_M+2.0.xml";
+        const string FilekeyBean = "tests/v20/ESTAT+STS+2.0.xml";
+
+        private IDataQueryParseManager dataQueryParseManager;
+        private IStructureParsingManager parsingManager;
+        private Mock<ISdmxObjectRetrievalManager> beanRetrivalManager;
+       
+
+        [TestFixtureSetUp]
+        public void Init()
+        {
+            
+            IStructureWorkspace structureWorkspace;
+            IDataflowObject dataflowObject;
+            IDataStructureObject dataStructureObject;
+
+            dataQueryParseManager = new DataQueryParseManager(SdmxSchemaEnumType.VersionTwo);
+            parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwo);
+            beanRetrivalManager = new Mock<ISdmxObjectRetrievalManager>();
+
+            using (var fileDataFlowReadableDataLocation = new FileReadableDataLocation(FileDataFlow))
+            {   
+                structureWorkspace = parsingManager.ParseStructures(fileDataFlowReadableDataLocation);
+                ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
+                dataflowObject = structureBeans.Dataflows.First();
+                Assert.IsNotNull(dataflowObject);
+                
+            }
+
+
+            using (var fileKeybeanReadableDataLocation = new FileReadableDataLocation(FilekeyBean))
+            {
+                structureWorkspace = parsingManager.ParseStructures(fileKeybeanReadableDataLocation);
+                ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
+                dataStructureObject = structureBeans.DataStructures.First();
+                Assert.IsNotNull(dataStructureObject);
+            }
+
+            beanRetrivalManager.Setup(m => m.GetDataflow(It.IsAny<IMaintainableRefObject>())).Returns(dataflowObject);
+            beanRetrivalManager.Setup(m => m.GetDataStructure(It.IsAny<IMaintainableRefObject>())).Returns(dataStructureObject);
+
+
+        }
+
+       [TestCase("tests/v20/DataQuery/TC-1.3.1.2_SSTSCONS_PROD_QT_StartTime_Q.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.2.1_SSTSCONS_PROD_MT_TimeRange_M.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.2.2_SSTSCONS_PROD_MT_StartTime_M.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.2.3_SSTSCONS_PROD_MT_Time_M.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.3.1_SSTSCONS_PROD_QT2_TimeRange_Q.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.3.2_SSTSCONS_PROD_QT2_StartTime_Q.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.3.3_SSTSCONS_PROD_QT2_Time_Q.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.4.1_SSTSCONS_PROD_MT2_TimeRange_M.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.4.2_SSTSCONS_PROD_MT2_StartTime_M.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.5.1_SSTSCONS_PROD_DT_Q_TimeRange_Q.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.6.1_SSTSCONS_PROD_DT_M_TimeRange_M.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.7.1_SSTSCONS_PROD_DT_A_TimeRange_A.xml")]
+        [TestCase("tests/v20/DataQuery/TC-2.1_DEMOGRAPHY_RQ_LargeTimeRange.xml")]
+        [TestCase("tests/v20/DataQuery/TC-2.2_DEMOGRAPHY_RQ_complexConstraints.xml")]
+        [TestCase("tests/v20/DataQuery/TC-2.3_DEMOGRAPHY_RQ_noData.xml")]
+        [TestCase("tests/v20/DataQuery/TC-4.1_CENSUSHUB_TEST_Q_Complex query.xml")]
+        [TestCase("tests/v20/DataQuery/TC-7.1.1_CPI_PCAXIS_AllCountryRows.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.1.1_SSTSCONS_PROD_A_DimsClauses.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.1.2_SSTSCONS_PROD_A_DimsAttsClauses.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.1.3_SSTSCONS_PROD_A_NoData.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.2.1_SSTSCONS_PROD_QT_TRANS.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.1.1_SSTSCONS_PROD_QT_TimeRange_Q.xml")]
+        public void TestDataQueryParserManagerV20(string file)
+        {
+            using (var fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                
+                IList<IDataQuery> dataQuery = this.dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, this.beanRetrivalManager.Object);
+                Assert.IsNotEmpty(dataQuery);
+            }
+        }
+
+        /// <summary>
+        /// The test data query parser manager v 20 deep.
+        /// </summary>
+        /// <param name="file">
+        /// The file.
+        /// </param>
+        /// <param name="expectedResult">
+        /// The expected result.
+        /// </param>
+        /// <param name="startTime">
+        /// The start time.
+        /// </param>
+        /// <param name="endTime">
+        /// The end time.
+        /// </param>
+        [TestCase("tests/v20/DataQuery/TC-1.1.1_SSTSCONS_PROD_A_DimsClauses.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020 OR NS0030))", null, null)]
+        [TestCase("tests/v20/DataQuery/TC-1.1.2_SSTSCONS_PROD_A_DimsAttsClauses.xml", "(REF_AREA = (IT) AND OBS_CONF = (F) AND STS_ACTIVITY = (NS0020 OR NS0030))", null, null)]
+        [TestCase("tests/v20/DataQuery/TC-1.1.3_SSTSCONS_PROD_A_NoData.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (AAANS0020 OR BBBNS0030))", null, null)]
+        [TestCase("tests/v20/DataQuery/TC-1.2.1_SSTSCONS_PROD_QT_TRANS.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND OBS_CONF = (F) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q1 AND  Date <= 2006-Q2)", "2005-Q1", "2006-Q2")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.1.1_SSTSCONS_PROD_QT_TimeRange_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q1 AND  Date <= 2006-Q2)", "2005-Q1", "2006-Q2")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.1.2_SSTSCONS_PROD_QT_StartTime_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q2)", "2005-Q2", null)]
+        [TestCase("tests/v20/DataQuery/TC-1.3.2.1_SSTSCONS_PROD_MT_TimeRange_M.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020) AND  Date >= 2005-01 AND  Date <= 2005-06)", "2005-01", "2005-06")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.2.2_SSTSCONS_PROD_MT_StartTime_M.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020) AND  Date >= 2005-05)", "2005-05", null)]
+        [TestCase("tests/v20/DataQuery/TC-1.3.2.3_SSTSCONS_PROD_MT_Time_M.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020) AND  Date >= 2005-01 AND Date <= 2005-01)", "2005-01", "2005-01")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.3.1_SSTSCONS_PROD_QT2_TimeRange_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q1 AND  Date <= 2006-Q2)", "2005-Q1", "2006-Q2")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.3.2_SSTSCONS_PROD_QT2_StartTime_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q2)", "2005-Q2", null)]
+        [TestCase("tests/v20/DataQuery/TC-1.3.3.3_SSTSCONS_PROD_QT2_Time_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q2 AND Date <= 2005-Q2)", "2005-Q2", "2005-Q2")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.4.1_SSTSCONS_PROD_MT2_TimeRange_M.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020) AND  Date >= 2005-01 AND  Date <= 2005-06)", "2005-01", "2005-06")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.4.2_SSTSCONS_PROD_MT2_StartTime_M.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020) AND  Date >= 2005-05)", "2005-05", null)]
+        [TestCase("tests/v20/DataQuery/TC-1.3.5.1_SSTSCONS_PROD_DT_Q_TimeRange_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q2 AND  Date <= 2005-Q4)", "2005-Q2", "2005-Q4")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.6.1_SSTSCONS_PROD_DT_M_TimeRange_M.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-02 AND  Date <= 2005-12)", "2005-02", "2005-12")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.7.1_SSTSCONS_PROD_DT_A_TimeRange_A.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005 AND  Date <= 2006)", "2005", "2006")]
+        [TestCase("tests/v20/DataQuery/TC-2.1_DEMOGRAPHY_RQ_LargeTimeRange.xml", "( Date >= 1920-01 AND  Date <= 1940-01)", "1920-01", "1940-01")]
+        [TestCase("tests/v20/DataQuery/TC-2.2_DEMOGRAPHY_RQ_complexConstraints.xml", "(FREQ = (A) AND SEX = (F OR M) AND COUNTRY = (ES OR GR OR HU OR DE) AND Date >= 1920-01 AND  Date <= 1940-01)", "1920-01", "1940-01")]
+        [TestCase("tests/v20/DataQuery/TC-2.3_DEMOGRAPHY_RQ_noData.xml", "(FREQ = (A) AND SEX = (F OR M) AND COUNTRY = (KAKOSALESI) AND  Date >= 1920-01 AND Date <= 1940-01)", "1920-01", "1940-01")]
+        [TestCase("tests/v20/DataQuery/TC-4.1_CENSUSHUB_TEST_Q_Complex query.xml", "(SEX = (001 OR 002) AND AGE = (TOT OR 008 OR 010 OR 012) AND CAS = (TOT OR 003 OR 004 OR NST) AND GEO = (CZ OR CZ01 OR CZ02 OR CZ03 OR CZ032))", null, null)]
+        [TestCase("tests/v20/DataQuery/TC-7.1.1_CPI_PCAXIS_AllCountryRows.xml", "(REF_AREA = (ES))", null, null)]
+        public void TestDataQueryParserManagerV20Deep(string file, string expectedResult, string startTime, string endTime)
+        {
+            using (var fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+
+                IList<IDataQuery> dataQuery = this.dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, this.beanRetrivalManager.Object);
+                Assert.IsNotEmpty(dataQuery);
+                Assert.AreEqual(1, dataQuery.Count);
+                var query = dataQuery[0];
+                Assert.NotNull(query);
+                Assert.NotNull(query.Dataflow);
+                Assert.NotNull(query.DataStructure);
+                Assert.IsTrue(query.HasSelections());
+                Assert.IsNotEmpty(query.SelectionGroups);
+                var dataQuerySelectionGroup = query.SelectionGroups[0];
+                if (startTime == null)
+                {
+                    Assert.IsNull(dataQuerySelectionGroup.DateFrom);
+                    Assert.IsNull(dataQuerySelectionGroup.DateTo);
+                }
+                else
+                {
+                    Assert.IsNotNull(dataQuerySelectionGroup.DateFrom);
+                    Assert.AreEqual(startTime, dataQuerySelectionGroup.DateFrom.DateInSdmxFormat);
+                    if (endTime == null)
+                    {
+                        Assert.IsNull(dataQuerySelectionGroup.DateTo);
+                    }
+                    else
+                    {
+                        Assert.IsNotNull(dataQuerySelectionGroup.DateTo);
+                        Assert.AreEqual(endTime, dataQuerySelectionGroup.DateTo.DateInSdmxFormat);
+                    }
+                }
+                
+                var sb = new StringBuilder();
+
+                string concat = string.Empty;
+                foreach (IDataQuerySelectionGroup selectionGroup in query.SelectionGroups)
+                {
+                    sb.Append(concat).Append("(").Append(selectionGroup).Append(")");
+                    concat = "OR";
+                }
+
+                var s = sb.Replace("  ", " ").ToString();
+                Assert.AreEqual(expectedResult.Replace("  ", " "), s);
+            }
+        }
+
+        /// <summary>
+        /// The test data query parser manager empty.
+        /// </summary>
+        /// <param name="file">
+        /// The file.
+        /// </param>
+        [TestCase("tests/v20/DataQuery/empty-query.xml")]
+        public void TestDataQueryParserManagerEmpty(string file)
+        {
+            using (var fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                IList<IDataQuery> dataQuery = this.dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, this.beanRetrivalManager.Object);
+                Assert.IsNotEmpty(dataQuery);
+                Assert.AreEqual(1, dataQuery.Count);
+                var query = dataQuery[0];
+                Assert.NotNull(query);
+                Assert.NotNull(query.Dataflow);
+                Assert.NotNull(query.DataStructure);
+                Assert.IsFalse(query.HasSelections());
+                Assert.IsEmpty(query.SelectionGroups);
+            }
+        }
+
+        /// <summary>
+        /// The test data query parser manager empty.
+        /// </summary>
+        /// <param name="file">
+        /// The file.
+        /// </param>
+        /// <param name="expectedResult">The expected result</param>
+        [TestCase("tests/v20/DataQuery/empty-query.xml", -1)]
+        [TestCase("tests/v20/DataQuery/defaultLimit.xml", 5)]
+        [TestCase("tests/v20/DataQuery/defaultLimit2.xml", 1002)]
+        [TestCase("tests/v20/DataQuery/TC-1.3.1.1_SSTSCONS_PROD_QT_TimeRange_Q.xml", -1)]
+        public void TestDataQueryParserManageDefaultLimit(string file, int expectedResult)
+        {
+            using (var fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                IList<IDataQuery> dataQuery = this.dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, this.beanRetrivalManager.Object);
+                Assert.IsNotEmpty(dataQuery);
+                Assert.AreEqual(1, dataQuery.Count);
+                var query = dataQuery [0];
+                Assert.NotNull(query);
+                Assert.NotNull(query.Dataflow);
+                Assert.NotNull(query.DataStructure);
+                Assert.AreEqual(expectedResult, query.MaxNumberObs);
+                
+            }
+        }
+
+    }
+}

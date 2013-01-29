@@ -1,0 +1,82 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="ArtefactUrl.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   The artefact Url contains the url to resolve the artefact, and a boolean defining if it is a service Url or a structure Url
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
+{
+    #region Using directives
+
+    using System;
+
+    #endregion
+
+    /// <summary>
+    ///     The artefact Url contains the url to resolve the artefact, and a boolean defining if it is a service Url or a structure Url
+    /// </summary>
+    public class ArtefactUrl
+    {
+        #region Fields
+
+        /// <summary>
+        ///     The _service url.
+        /// </summary>
+        private readonly bool _serviceUrl;
+
+        /// <summary>
+        ///     The _url.
+        /// </summary>
+        private readonly Uri _url;
+
+        #endregion
+
+        #region Constructors and Destructors
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ArtefactUrl"/> class.
+        /// </summary>
+        /// <param name="url">
+        /// The url.
+        /// </param>
+        /// <param name="serviceUrl">
+        /// The service url.
+        /// </param>
+        public ArtefactUrl(Uri url, bool serviceUrl)
+        {
+            this._url = url;
+            this._serviceUrl = serviceUrl;
+        }
+
+        #endregion
+
+        #region Public Properties
+
+        /// <summary>
+        ///     Gets a value indicating whether service url.
+        /// </summary>
+        public bool ServiceUrl
+        {
+            get
+            {
+                return this._serviceUrl;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the url.
+        /// </summary>
+        public Uri Url
+        {
+            get
+            {
+                return this._url;
+            }
+        }
+
+        #endregion
+    }
+}

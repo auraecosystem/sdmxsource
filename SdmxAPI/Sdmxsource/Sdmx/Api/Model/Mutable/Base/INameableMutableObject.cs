@@ -1,0 +1,70 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="INameableMutableObject.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   The NameableMutableObject interface.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
+{
+    #region Using directives
+
+    using System.Collections.Generic;
+
+    #endregion
+
+    /// <summary>
+    ///     The NameableMutableObject interface.
+    /// </summary>
+    public interface INameableMutableObject : IIdentifiableMutableObject
+    {
+        #region Public Properties
+
+        /// <summary>
+        ///     Gets the description.
+        /// </summary>
+        IList<ITextTypeWrapperMutableObject> Description { get; }
+
+        /// <summary>
+        ///     Gets the name.
+        /// </summary>
+        IList<ITextTypeWrapperMutableObject> Name { get; }
+
+        #endregion
+
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// Adds a description, edits the current value if the locale already exists
+        /// </summary>
+        /// <param name="locale">The locale
+        /// </param>
+        /// <param name="name">The description name
+        /// </param>
+        void AddDescription(string locale, string name);
+
+        /// <summary>
+        /// Adds a name, edits the current value if the locale already exists
+        /// </summary>
+        /// <param name="locale">The locale
+        /// </param>
+        /// <param name="name">The name
+        /// </param>
+        void AddName(string locale, string name);
+
+        /// <summary>
+        /// The get name.
+        /// </summary>
+        /// <param name="defaultIfNull">
+        /// The default if null.
+        /// </param>
+        /// <returns>
+        /// The <see cref="string"/> .
+        /// </returns>
+        string GetName(bool defaultIfNull);
+
+        #endregion
+    }
+}

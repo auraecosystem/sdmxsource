@@ -1,0 +1,159 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="IDataReaderEngine.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   The DataReaderEngine engine is capable of reading Data Sets in an iterative way.
+//   <p />
+//   The DataReaderEngine may contain the dataStructureObject that it is reading data for, and the data being read is not necessarily time series.
+//   <p />
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.Api.Engine
+{
+    #region Using directives
+
+    using System.Collections.Generic;
+    using System.IO;
+
+    using Org.Sdmxsource.Sdmx.Api.Model.Data;
+    using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure;
+
+    #endregion
+
+    /// <summary>
+    ///     The DataReaderEngine engine is capable of reading Data Sets in an iterative way.
+    ///     <p />
+    ///     The DataReaderEngine may contain the dataStructureObject that it is reading data for, and the data being read is not necessarily time series.
+    ///     <p />
+    /// </summary>
+    public interface IDataReaderEngine
+    {
+        #region Public Properties
+
+        /// <summary>
+        ///     Gets the header information for the current dataset.  This may contain references to the data structure, dataflow, or provision agreement that this data is for
+        /// </summary>
+        /// <value> </value>
+        IDatasetHeader CurrentDatasetHeader { get; }
+
+        /// <summary>
+        ///     Gets the current Keyable entry in the dataset, if there has been no initial call to moveNextKeyable, then null will be returned.
+        /// </summary>
+        /// <value> </value>
+        IKeyable CurrentKey { get; }
+
+        /// <summary>
+        ///     Gets the current Observation for the current Keyable.
+        ///     <p />
+        ///     Gets null if any of the following conditions are met:
+        ///     <ul>
+        ///         <li>getCurrentKey() returns null</li>
+        ///         <li>getCurrentKey() returns a Keyable which defines a GroupKey</li>
+        ///         <li>moveNextKeyable() has been called with no subsequent call to moveNextObservation()</li>
+        ///         <li>moveNextObservation() was called and returned false</li>
+        ///     </ul>
+        /// </summary>
+        /// <value> the next observation value </value>
+        IObservation CurrentObservation { get; }
+
+        /// <summary>
+        ///     Gets the data structure definition that this reader engine is currently reading data for
+        ///     <p />
+        ///     Note this will return null unless there has been a call to moveNextDataset(), this KeyFamily returned by this method call may change when reading a new dataset
+        /// </summary>
+        /// <value> </value>
+        IDataStructureObject DataStructure { get; }
+
+        /// <summary>
+        ///     Gets the attributes available for the current dataset
+        /// </summary>
+        /// <value> a copy of the list, returns an empty list if there are no dataset attributes </value>
+        IList<IKeyValue> DatasetAttributes { get; }
+
+        /// <summary>
+        ///     Gets the current dataset index the iterator position is at within the data source.
+        ///     <p />
+        ///     Index starts at -1, (no datasets have been read)
+        /// </summary>
+        /// <value> </value>
+        int DatasetPosition { get; }
+
+        /// <summary>
+        ///     Gets the header of the datasource that this reader engine is reading data for.  The header is related to the message and not an individual dataset
+        /// </summary>
+        /// <value> </value>
+        IHeader Header { get; }
+
+        /// <summary>
+        ///     Gets the current Keyable index the iterator position is at within the Data Set
+        ///     <p />
+        ///     Index starts at -1 - (no Keys have been Read)
+        /// </summary>
+        int KeyablePosition { get; }
+
+        /// <summary>
+        ///     Gets the current Observation index the iterator position is at within the current Keyable being read.
+        ///     <p />
+        ///     Index starts at -1 (no observations have been read - meaning getCurrentObservation() will return null
+        /// </summary>
+        /// <value> </value>
+        int ObsPosition { get; }
+
+        #endregion
+
+        #region Public Methods and Operators
+
+        /// <summary>
+        ///     Closes the reader engine, and releases all resources.
+        /// </summary>
+        void Close();
+
+        /// <summary>
+        /// Copies the entire dataset that the reader is reading, to the output stream (irrespective of current position)
+        /// </summary>
+        /// <param name="outputStream">
+        /// output stream to copy data to
+        /// </param>
+        void CopyToOutputStream(Stream outputStream);
+
+        /// <summary>
+        ///     Creates a copy of this data reader engine, the copy is another iterator over the same source data
+        /// </summary>
+        /// <returns>
+        ///     The <see cref="IDataReaderEngine" /> .
+        /// </returns>
+        IDataReaderEngine CreateCopy();
+
+        /// <summary>
+        ///     Gets a value indicating whether the there are any more datasets in the data source
+        /// </summary>
+        /// <returns>
+        ///     The <see cref="bool" /> .
+        /// </returns>
+        bool MoveNextDataset();
+
+        /// <summary>
+        ///     Gets a value indicating whether the there are any more keys in the dataset
+        /// </summary>
+        /// <returns>
+        ///     The <see cref="bool" /> .
+        /// </returns>
+        bool MoveNextKeyable();
+
+        /// <summary>
+        ///     If this reader is in a series, this will return true if the series has any more observation values.
+        /// </summary>
+        /// <returns> true if series has more observation values </returns>
+        bool MoveNextObservation();
+
+        /// <summary>
+        ///     Moves the read position back to the start of the Data Set (getKeyablePosition() moved back to -1)
+        /// </summary>
+        void Reset();
+
+        #endregion
+    }
+}

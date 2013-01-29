@@ -1,0 +1,42 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="IConstraintMutableObject.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   The ConstraintMutableObject interface.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
+{
+    #region Using directives
+
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+
+    #endregion
+
+    /// <summary>
+    ///     The ConstraintMutableObject interface.
+    /// </summary>
+    public interface IConstraintMutableObject : IMaintainableMutableObject
+    {
+        #region Public Properties
+
+        /// <summary>
+        ///     Gets or sets the constraint attachment.
+        /// </summary>
+        IConstraintAttachmentMutableObject ConstraintAttachment { get; set; }
+
+        /// <summary>
+        ///     Gets or sets the excluded series keys.
+        /// </summary>
+        IConstraintDataKeySetMutableObject ExcludedSeriesKeys { get; set; }
+
+        /// <summary>
+        ///     Gets or sets the included series keys.
+        /// </summary>
+        IConstraintDataKeySetMutableObject IncludedSeriesKeys { get; set; }
+
+        #endregion
+    }
+}

@@ -1,0 +1,94 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="DataflowMutableBeanImpl.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   The dataflow mutable core.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Metadatastructure
+{
+    using System;
+
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Datastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Datastructure;
+
+    /// <summary>
+    ///   The dataflow mutable core.
+    /// </summary>
+    [Serializable]
+    public class DataflowMutableCore : MaintainableMutableCore<IDataflowObject>, IDataflowMutableObject
+    {
+        #region Fields
+
+        /// <summary>
+        ///   The key family ref.
+        /// </summary>
+        private IStructureReference keyFamilyRef;
+
+        #endregion
+
+        #region Constructors and Destructors
+
+        /// <summary>
+        ///   Initializes a new instance of the <see cref="DataflowMutableCore" /> class.
+        /// </summary>
+        public DataflowMutableCore()
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow))
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataflowMutableCore"/> class.
+        /// </summary>
+        /// <param name="objTarget">
+        /// The obj target. 
+        /// </param>
+        public DataflowMutableCore(IDataflowObject objTarget)
+            : base(objTarget)
+        {
+            if (objTarget.DataStructureRef != null)
+            {
+                this.keyFamilyRef = objTarget.DataStructureRef.CreateMutableInstance();
+            }
+        }
+
+        #endregion
+
+        #region Public Properties
+
+        /// <summary>
+        ///   Gets or sets the data structure ref.
+        /// </summary>
+        public virtual IStructureReference DataStructureRef
+        {
+            get
+            {
+                return this.keyFamilyRef;
+            }
+
+            set
+            {
+                this.keyFamilyRef = value;
+            }
+        }
+
+        /// <summary>
+        ///   Gets the immutable instance.
+        /// </summary>
+        public override IDataflowObject ImmutableInstance
+        {
+            get
+            {
+                return new DataflowObjectCore(this);
+            }
+        }
+
+        #endregion
+    }
+}

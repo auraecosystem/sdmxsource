@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Structure xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message">
+  <Header>
+    <ID>IDREF6</ID>
+    <Test>false</Test>
+    <Prepared>2013-01-24T12:43:20.6132+02:00</Prepared>
+    <Sender id="Unknown" />
+    <Receiver id="Unknown" />
+  </Header>
+  <Structures>
+    <Dataflows xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+      <Dataflow id="SSTSCONS_PROD_M" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ESTAT:SSTSCONS_PROD_M(2.0)" agencyID="ESTAT" version="2.0" isFinal="true">
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Production in construction, total, building construction, civil engineering (Monthly)</Name>
+        <Structure>
+          <Ref id="STS" version="2.0" agencyID="ESTAT" package="datastructure" class="DataStructure" xmlns="" />
+        </Structure>
+      </Dataflow>
+    </Dataflows>
+    <CategorySchemes xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+      <CategoryScheme id="ESTAT_DATAFLOWS_SCHEME" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.CategoryScheme=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1)" agencyID="ESTAT" version="1.1" isFinal="true">
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">A category scheme of Eurostat's dataflows</Name>
+        <Description xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">A scheme to group dataflows used by Eurostat. At this version contains all STS related dataflows.</Description>
+        <Category id="14" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14">
+          <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">IT normalisation and collaborative infrastructure for the ESS</Name>
+          <Description xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">IT normalisation and collaborative infrastructure for the ESS</Description>
+          <Category id="14200" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200">
+            <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Normalisation of information systems</Name>
+            <Category id="SSTSRTD" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200.SSTSRTD">
+              <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Retail Trade</Name>
+            </Category>
+            <Category id="SSTSIND" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200.SSTSIND">
+              <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Industry</Name>
+            </Category>
+            <Category id="SSTSSERV" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200.SSTSSERV">
+              <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Services</Name>
+            </Category>
+            <Category id="SSTSCONS" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200.SSTSCONS">
+              <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Construction</Name>
+            </Category>
+            <Category id="CENSUS" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200.CENSUS">
+              <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Construction</Name>
+            </Category>
+            <Category id="CPI" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200.CPI">
+              <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Construction</Name>
+            </Category>
+          </Category>
+        </Category>
+      </CategoryScheme>
+    </CategorySchemes>
+    <Categorisations xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+      <Categorisation id="1069708237_-1253678654" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=ESTAT:1069708237_-1253678654(1.0)" agencyID="ESTAT" version="1.0">
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Industry</Name>
+        <Source>
+          <Ref id="SSTSIND_TURN_M" version="2.0" agencyID="ESTAT" package="datastructure" class="Dataflow" xmlns="" />
+        </Source>
+        <Target>
+          <Ref id="SSTSIND" maintainableParentID="ESTAT_DATAFLOWS_SCHEME" maintainableParentVersion="1.1" agencyID="ESTAT" package="categoryscheme" class="Category" xmlns="" />
+        </Target>
+      </Categorisation>
+      <Categorisation id="1069708237_-572316772" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=ESTAT:1069708237_-572316772(1.0)" agencyID="ESTAT" version="1.0">
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Industry</Name>
+        <Source>
+          <Ref id="SSTSIND_PROD_M" version="2.0" agencyID="ESTAT" package="datastructure" class="Dataflow" xmlns="" />
+        </Source>
+        <Target>
+          <Ref id="SSTSIND" maintainableParentID="ESTAT_DATAFLOWS_SCHEME" maintainableParentVersion="1.1" agencyID="ESTAT" package="categoryscheme" class="Category" xmlns="" />
+        </Target>
+      </Categorisation>
+      <Categorisation id="1069708237_-947745617" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=ESTAT:1069708237_-947745617(1.0)" agencyID="ESTAT" version="1.0">
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Industry</Name>
+        <Source>
+          <Ref id="SSTSIND_PRIC_M" version="2.0" agencyID="ESTAT" package="datastructure" class="Dataflow" xmlns="" />
+        </Source>
+        <Target>
+          <Ref id="SSTSIND" maintainableParentID="ESTAT_DATAFLOWS_SCHEME" maintainableParentVersion="1.1" agencyID="ESTAT" package="categoryscheme" class="Category" xmlns="" />
+        </Target>
+      </Categorisation>
+      <Categorisation id="1069708237_580472606" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=ESTAT:1069708237_580472606(1.0)" agencyID="ESTAT" version="1.0">
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Industry</Name>
+        <Source>
+          <Ref id="SSTSIND_ORD_M" version="2.0" agencyID="ESTAT" package="datastructure" class="Dataflow" xmlns="" />
+        </Source>
+        <Target>
+          <Ref id="SSTSIND" maintainableParentID="ESTAT_DATAFLOWS_SCHEME" maintainableParentVersion="1.1" agencyID="ESTAT" package="categoryscheme" class="Category" xmlns="" />
+        </Target>
+      </Categorisation>
+      <Categorisation id="1767330948_-1136937612" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=ESTAT:1767330948_-1136937612(1.0)" agencyID="ESTAT" version="1.0">
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Services</Name>
+        <Source>
+          <Ref id="SSTSSERV_EMPL_Q" version="2.0" agencyID="ESTAT" package="datastructure" class="Dataflow" xmlns="" />
+        </Source>
+        <Target>
+          <Ref id="SSTSSERV" maintainableParentID="ESTAT_DATAFLOWS_SCHEME" maintainableParentVersion="1.1" agencyID="ESTAT" package="categoryscheme" class="Category" xmlns="" />
+        </Target>
+      </Categorisation>
+      <Categorisation id="1767330948_-1444987640" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=ESTAT:1767330948_-1444987640(1.0)" agencyID="ESTAT" version="1.0">
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Services</Name>
+        <Source>
+          <Ref id="SSTSSERV_PRIC_Q" version="2.0" agencyID="ESTAT" package="datastructure" class="Dataflow" xmlns="" />
+        </Source>
+        <Target>
+          <Ref id="SSTSSERV" maintainableParentID="ESTAT_DATAFLOWS_SCHEME" maintainableParentVersion="1.1" agencyID="ESTAT" package="categoryscheme" class="Category" xmlns="" />
+        </Target>
+      </Categorisation>
+      <Categorisation id="1767330948_-794815457" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=ESTAT:1767330948_-794815457(1.0)" agencyID="ESTAT" version="1.0">
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Services</Name>
+        <Source>
+          <Ref id="SSTSSERV_TURN_Q" version="2.0" agencyID="ESTAT" package="datastructure" class="Dataflow" xmlns="" />
+        </Source>
+        <Target>
+          <Ref id="SSTSSERV" maintainableParentID="ESTAT_DATAFLOWS_SCHEME" maintainableParentVersion="1.1" agencyID="ESTAT" package="categoryscheme" class="Category" xmlns="" />
+        </Target>
+      </Categorisation>
+      <Categorisation id="1767330948_1127659419" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=ESTAT:1767330948_1127659419(1.0)" agencyID="ESTAT" version="1.0">
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Services</Name>
+        <Source>
+          <Ref id="SSTSSERV_TURN_M" version="2.0" agencyID="ESTAT" package="datastructure" class="Dataflow" xmlns="" />
+        </Source>
+        <Target>
+          <Ref id="SSTSSERV" maintainableParentID="ESTAT_DATAFLOWS_SCHEME" maintainableParentVersion="1.1" agencyID="ESTAT" package="categoryscheme" class="Category" xmlns="" />
+        </Target>
+      </Categorisation>
+      <Categorisation id="2056562427_1929415840" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=ESTAT:2056562427_1929415840(1.0)" agencyID="ESTAT" version="1.0">
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Construction</Name>
+        <Source>
+          <Ref id="SSTSCONS_PROD_M" version="2.0" agencyID="ESTAT" package="datastructure" class="Dataflow" xmlns="" />
+        </Source>
+        <Target>
+          <Ref id="SSTSCONS" maintainableParentID="ESTAT_DATAFLOWS_SCHEME" maintainableParentVersion="1.1" agencyID="ESTAT" package="categoryscheme" class="Category" xmlns="" />
+        </Target>
+      </Categorisation>
+      <Categorisation id="2056562427_6940964" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=ESTAT:2056562427_6940964(1.0)" agencyID="ESTAT" version="1.0">
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Construction</Name>
+        <Source>
+          <Ref id="SSTSCONS_PROD_Q" version="2.0" agencyID="ESTAT" package="datastructure" class="Dataflow" xmlns="" />
+        </Source>
+        <Target>
+          <Ref id="SSTSCONS" maintainableParentID="ESTAT_DATAFLOWS_SCHEME" maintainableParentVersion="1.1" agencyID="ESTAT" package="categoryscheme" class="Category" xmlns="" />
+        </Target>
+      </Categorisation>
+      <Categorisation id="430894534_1905457435" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=ESTAT:430894534_1905457435(1.0)" agencyID="ESTAT" version="1.0">
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Retail Trade</Name>
+        <Source>
+          <Ref id="SSTSRTD_TURN_M" version="2.0" agencyID="ESTAT" package="datastructure" class="Dataflow" xmlns="" />
+        </Source>
+        <Target>
+          <Ref id="SSTSRTD" maintainableParentID="ESTAT_DATAFLOWS_SCHEME" maintainableParentVersion="1.1" agencyID="ESTAT" package="categoryscheme" class="Category" xmlns="" />
+        </Target>
+      </Categorisation>
+    </Categorisations>
+  </Structures>
+</Structure>

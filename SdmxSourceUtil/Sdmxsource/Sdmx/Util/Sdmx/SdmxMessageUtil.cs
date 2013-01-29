@@ -1,0 +1,489 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="SdmxMessageUtil.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   The <c>SDMX</c> message utility class
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.Util.Sdmx
+{
+    using System;
+    using System.Collections.Generic;
+    using System.IO;
+    using System.Xml;
+
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.Util.Exception;
+    using Org.Sdmxsource.Sdmx.Util.Stax;
+
+    /// <summary>
+    /// The <c>SDMX</c> message utility class
+    /// </summary>
+    public class SdmxMessageUtil
+    {
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// Returns the dataset action
+        /// </summary>
+        /// <param name="sourceData">
+        /// The source Data. 
+        /// </param>
+        /// <returns>
+        /// The <see cref="DatasetActionEnumType"/> . 
+        /// </returns>
+        public static DatasetActionEnumType GetDataSetAction(IReadableDataLocation sourceData)
+        {
+            ////         if(!XmlUtil.isXML(uri)) {
+            ////             throw new ParseException(ExceptionCode.PARSE_ERROR_NOT_XML);
+            ////         }
+            MessageEnumType message = GetMessageType(sourceData);
+            bool continueToSubmitStructureRequest = false;
+            if (message == MessageEnumType.RegistryInterface)
+            {
+                RegistryMessageEnumType registryMessageType = GetRegistryMessageType(sourceData);
+                if (registryMessageType == RegistryMessageEnumType.SubmitStructureRequest)
+                {
+                    continueToSubmitStructureRequest = true;
+                }
+            }
+
+            string action = null;
+            using (Stream stream = sourceData.InputStream)
+            {
+                using (XmlReader reader = XmlReader.Create(stream))
+                {
+                    while (reader.Read())
+                    {
+                        string currentNode;
+                        switch (reader.NodeType)
+                        {
+                            case XmlNodeType.Element:
+                                currentNode = reader.LocalName;
+                                switch (currentNode)
+                                {
+                                    case "SubmitStructureRequest":
+                                        string attribute = reader.GetAttribute("action");
+                                        if (attribute != null)
+                                        {
+                                            return DatasetAction.GetAction(attribute).EnumType;
+                                        }
+
+                                        return DatasetActionEnumType.Append;
+                                }
+
+                                break;
+
+                            case XmlNodeType.EndElement:
+                                currentNode = reader.LocalName;
+                                switch (currentNode)
+                                {
+                                    case "DataSetAction":
+
+                                        switch (action)
+                                        {
+                                            case "Append":
+                                            case "Update":
+                                                return DatasetActionEnumType.Append;
+                                            case "Replace":
+                                                return DatasetActionEnumType.Replace;
+                                            case "Delete":
+                                                return DatasetActionEnumType.Delete;
+                                            case "Information":
+                                                return DatasetActionEnumType.Information;
+                                        }
+
+                                        break;
+                                    case "Header":
+                                        if (!continueToSubmitStructureRequest)
+                                        {
+                                            return DatasetActionEnumType.Append;
+                                        }
+
+                                        break;
+                                }
+
+                                break;
+                            case XmlNodeType.Text:
+                                action = reader.Value;
+                                break;
+                        }
+                    }
+                }
+            }
+
+            return DatasetActionEnumType.Append;
+        }
+
+        /// <summary>
+        /// Returns MESSAGE_TYPE for the URI.  This is determined from the root node.
+        /// </summary>
+        /// <param name="sourceData">
+        /// The source Data. 
+        /// </param>
+        /// <returns>
+        /// The <see cref="MessageEnumType"/> of the <c>SDMX</c> message in 
+        /// </returns>
+        public static MessageEnumType GetMessageType(IReadableDataLocation sourceData)
+        {
+            if (IsEdi(sourceData))
+            {
+                return MessageEnumType.SdmxEdi;
+            }
+
+            if (IsEcv(sourceData))
+            {
+                return MessageEnumType.Ecv;
+            }
+
+            // if(!XmlUtil.isXML(uri)) {
+            // throw new ParseException(ExceptionCode.PARSE_ERROR_NOT_XML_OR_EDI);
+            // }
+            using (Stream stream = sourceData.InputStream)
+            {
+                using (XmlReader reader = XmlReader.Create(stream))
+                {
+                    while (reader.Read())
+                    {
+                        if (reader.NodeType == XmlNodeType.Element)
+                        {
+                            string rootNode = reader.LocalName;
+                            return MessageType.ParseString(rootNode).EnumType;
+                        }
+                    }
+                }
+            }
+
+            throw new ArgumentException("No root node found");
+        }
+
+        /// <summary>
+        /// Gets the query message types.
+        /// </summary>
+        /// <param name="sourceData">
+        /// The source data. 
+        /// </param>
+        /// <returns>
+        /// The query message types. 
+        /// </returns>
+        /// <exception cref="ArgumentException">
+        /// "Can not determine query type
+        /// </exception>
+        public static IList<QueryMessageEnumType> GetQueryMessageTypes(IReadableDataLocation sourceData)
+        {
+            MessageEnumType messageType = GetMessageType(sourceData);
+            if (messageType != MessageEnumType.Query)
+            {
+                throw new ArgumentException(
+                    "Can not determine query type, as message is of type : " + messageType.ToString());
+            }
+
+            IList<QueryMessageEnumType> returnList = new List<QueryMessageEnumType>();
+
+            using (Stream stream = sourceData.InputStream)
+            {
+                using (XmlReader reader = XmlReader.Create(stream))
+                {
+                    reader.ReadToFollowing("Query");
+                    bool getOut = false;
+                    while (!getOut && reader.Read())
+                    {
+                        string nodeName;
+                        switch (reader.NodeType)
+                        {
+                            case XmlNodeType.Element:
+                                nodeName = reader.LocalName;
+
+                                QueryMessageEnumType queryMessage;
+                                if (Enum.TryParse(nodeName, true, out queryMessage))
+                                {
+                                    returnList.Add(queryMessage);
+                                }
+                                
+                                reader.Skip();
+                                break;
+                            case XmlNodeType.EndElement:
+                                nodeName = reader.LocalName;
+                                getOut = "Query".Equals(nodeName);
+                                break;
+                        }
+                    }
+                }
+            }
+
+            return returnList;
+        }
+
+        /// <summary>
+        /// Returns the registry message type - this will only work if the XML at the
+        /// URI is a RegistryInterface message.
+        /// The registry message type may be one of the following:
+        /// <ul>
+        ///   <li>SUBMIT STRUCTURE REQUEST</li>
+        ///   <li>SUBMIT PROVISION REQUEST</li>
+        ///   <li>SUBMIT REGISTRATION REQUEST</li>
+        ///   <li>SUBMIT SUBSCRIPTION REQUEST</li>
+        ///   <li>QUERY STRUCTURE REQUEST</li>
+        ///   <li>QUERY PROVISION REQUEST</li>
+        ///   <li>QUERY REGISTRATION REQUEST</li>
+        ///   <li>SUBMIT STRUCTURE RESPONSE</li>
+        ///   <li>SUBMIT PROVISION RESPONSE</li>
+        ///   <li>SUBMIT REGISTRATION RESPONSE</li>
+        ///   <li>QUERY STRUCTURE RESPONSE</li>
+        ///   <li>QUERY PROVISION RESPONSE</li>
+        ///   <li>QUERY REGISTRATION RESPONSE</li>
+        ///   <li>SUBMIT SUBSCRIPTION RESPONSE</li>
+        ///   <li>NOTIFY REGISTRY EVENT</li>
+        /// </ul>
+        /// </summary>
+        /// <param name="sourceData">
+        /// The source Data. 
+        /// </param>
+        /// <returns>
+        /// The registry message type 
+        /// </returns>
+        public static RegistryMessageEnumType GetRegistryMessageType(IReadableDataLocation sourceData)
+        {
+            if (sourceData == null)
+            {
+                return RegistryMessageEnumType.Null;
+            }
+
+            ////         if(!XmlUtil.isXML(uri)) {
+            ////             throw new ParseException(ExceptionCode.PARSE_ERROR_NOT_XML);
+            ////         }
+            using (Stream stream = sourceData.InputStream)
+            {
+                using (XmlReader reader = XmlReader.Create(stream))
+                {
+                    bool skippedHeader = StaxUtil.SkipToEndNode(reader, "Header");
+                    if (!skippedHeader)
+                    {
+                        throw new ArgumentException("Header not found");
+                    }
+
+                    while (reader.Read())
+                    {
+                        switch (reader.NodeType)
+                        {
+                            case XmlNodeType.Element:
+                                string rootNode = reader.LocalName;
+                                return RegistryMessageType.GetMessageType(rootNode).EnumType;
+                        }
+                    }
+                }
+            }
+
+            return RegistryMessageEnumType.Null;
+        }
+
+        /// <summary>
+        /// Returns the version of the schema that the document stored at this URI points to.
+        /// <br/>
+        /// The URI is inferred by the namespaces declared in the root element of the document.
+        /// <br/>
+        /// This will throw an error if there is no way of determining the schema version
+        /// </summary>
+        /// <param name="sourceData">
+        /// The source data 
+        /// </param>
+        /// <returns>
+        /// The <see cref="SdmxSchemaEnumType"/> . 
+        /// </returns>
+        public static SdmxSchemaEnumType GetSchemaVersion(IReadableDataLocation sourceData)
+        {
+            if (IsEdi(sourceData))
+            {
+                return SdmxSchemaEnumType.Edi;
+            }
+
+            if (IsEcv(sourceData))
+            {
+                return SdmxSchemaEnumType.Ecv;
+            }
+
+            using (Stream stream = sourceData.InputStream)
+            {
+                try
+                {
+                    using (XmlReader reader = XmlReader.Create(stream))
+                    {
+                        while (reader.Read())
+                        {
+                            switch (reader.NodeType)
+                            {
+                                case XmlNodeType.Element:
+
+                                    // should cover most cases
+                                    switch (reader.NamespaceURI)
+                                    {
+                                        case SdmxConstants.MessageNs10:
+                                            return SdmxSchemaEnumType.VersionOne;
+                                        case SdmxConstants.MessageNs20:
+                                            return SdmxSchemaEnumType.VersionTwo;
+                                        case SdmxConstants.MessageNs21:
+                                            return SdmxSchemaEnumType.VersionTwoPointOne;
+                                    }
+
+                                    for (int i = 0; i < reader.AttributeCount; i++)
+                                    {
+                                        string ns = reader.GetAttribute(i);
+                                        if (SdmxConstants.NamespacesV1.Contains(ns))
+                                        {
+                                            return SdmxSchemaEnumType.VersionOne;
+                                        }
+
+                                        if (SdmxConstants.NamespacesV2.Contains(ns))
+                                        {
+                                            return SdmxSchemaEnumType.VersionTwo;
+                                        }
+
+                                        if (SdmxConstants.NamespacesV21.Contains(ns))
+                                        {
+                                            return SdmxSchemaEnumType.VersionTwoPointOne;
+                                        }
+                                    }
+
+                                    throw new ArgumentException(
+                                            "Can not determine structure type unknown namespaces defined - please ensure namespaces are defined in the root node");
+                            }
+                        }
+                    }
+
+                    throw new ParseException(ExceptionCode.XmlParseException, "No root node found");
+                }
+                catch (XmlException e)
+                {
+                    throw new ParseException(ExceptionCode.XmlParseException, e);
+                }
+            }
+        }
+
+        /// <summary>
+        /// The is ecv delete.
+        /// </summary>
+        /// <param name="dataLocation">
+        /// The data location. 
+        /// </param>
+        /// <returns>
+        /// The <see cref="bool"/> . 
+        /// </returns>
+        /// <exception cref="ArgumentException">Throws ArgumentException
+        /// </exception>
+        /// <exception cref="Exception">Throws Exception
+        /// </exception>
+        public static bool IsEcvDelete(IReadableDataLocation dataLocation)
+        {
+            Stream stream = dataLocation.InputStream;
+            try
+            {
+                TextReader br = new StreamReader(stream);
+                var firstPortion = new char[100];
+                br.Read(firstPortion, 0, 10);
+                var str = new string(firstPortion);
+                return str.ToUpper().StartsWith("ECV-");
+            }
+            catch (IOException e)
+            {
+                throw new ArgumentException("Error while trying to read dataLocation:" + dataLocation);
+            }
+            finally
+            {
+                if (stream != null)
+                {
+                    try
+                    {
+                        stream.Close();
+                    }
+                    catch (IOException e_0)
+                    {
+                        throw new Exception(e_0.Message, e_0);
+                    }
+                }
+            }
+        }
+
+        #endregion
+
+        #region Methods
+
+        /// <summary>
+        /// The is ecv.
+        /// </summary>
+        /// <param name="sourceData">
+        /// The source data. 
+        /// </param>
+        /// <returns>
+        /// The <see cref="bool"/> . 
+        /// </returns>
+        /// <exception cref="ArgumentException">Throws ArgumentException
+        /// </exception>
+        private static bool IsEcv(IReadableDataLocation sourceData)
+        {
+            using (Stream stream = sourceData.InputStream)
+            {
+                try
+                {
+                    TextReader br = new StreamReader(stream);
+                    var firstPortion = new char[100];
+                    br.Read(firstPortion, 0, 100);
+                    var str = new string(firstPortion); // $$$ UTF encoding
+                    return str.ToUpper().StartsWith("ECV");
+                }
+                catch (IOException e)
+                {
+                    throw new ArgumentException("Error while trying to read source:" + sourceData);
+                }
+            }
+        }
+
+        /// <summary>
+        /// The is edi.
+        /// </summary>
+        /// <param name="sourceData">
+        /// The source data. 
+        /// </param>
+        /// <returns>
+        /// The <see cref="bool"/> . 
+        /// </returns>
+        /// <exception cref="ArgumentException">Throws ArgumentException
+        /// </exception>
+        /// <exception cref="Exception">Throws Exception
+        /// </exception>
+        private static bool IsEdi(IReadableDataLocation sourceData)
+        {
+            Stream stream = sourceData.InputStream;
+            try
+            {
+                TextReader br = new StreamReader(stream);
+                var firstPortion = new char[100];
+                br.Read(firstPortion, 0, 100);
+                var str = new string(firstPortion);
+                return str.ToUpper().StartsWith("UNA");
+            }
+            catch (IOException e)
+            {
+                throw new ArgumentException("Error while trying to read source:" + sourceData);
+            }
+            finally
+            {
+                if (stream != null)
+                {
+                    try
+                    {
+                        stream.Close();
+                    }
+                    catch (IOException e)
+                    {
+                        throw new Exception(e.Message, e);
+                    }
+                }
+            }
+        }
+
+        #endregion
+    }
+}

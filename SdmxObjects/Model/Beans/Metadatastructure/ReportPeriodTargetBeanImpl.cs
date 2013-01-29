@@ -1,0 +1,262 @@
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="ReportPeriodTargetBeanImpl.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   The report period target core.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Metadatastructure
+{
+    using System;
+
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Metadatastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Metadatastructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+    using Org.Sdmxsource.Util;
+
+    using ReportPeriodTarget = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.ReportPeriodTarget;
+
+    /// <summary>
+    ///   The report period target core.
+    /// </summary>
+    [Serializable]
+    public class ReportPeriodTargetCore : IdentifiableCore, IReportPeriodTarget
+    {
+        #region Fields
+
+        /// <summary>
+        ///   The end time.
+        /// </summary>
+        private readonly ISdmxDate endTime;
+
+        /// <summary>
+        ///   The start time.
+        /// </summary>
+        private readonly ISdmxDate startTime;
+
+        /// <summary>
+        ///   The text type.
+        /// </summary>
+        private readonly TextType textType;
+
+        #endregion
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
+        #region Constructors and Destructors
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReportPeriodTargetCore"/> class.
+        /// </summary>
+        /// <param name="parent">
+        /// The parent. 
+        /// </param>
+        /// <param name="agencyMutableObject">
+        /// The sdmxObject. 
+        /// </param>
+        /// <exception cref="ValidationException">
+        /// Throws Validate exception.
+        /// </exception>
+        public ReportPeriodTargetCore(IIdentifiableObject parent, IReportPeriodTargetMutableObject agencyMutableObject)
+            : base(agencyMutableObject, parent)
+        {
+            this.textType = TextType.GetFromEnum(TextEnumType.ObservationalTimePeriod);
+            if (agencyMutableObject.StartTime != null)
+            {
+                this.startTime = new SdmxDateCore(agencyMutableObject.StartTime, TimeFormatEnumType.DateTime);
+            }
+
+            if (agencyMutableObject.EndTime != null)
+            {
+                this.endTime = new SdmxDateCore(agencyMutableObject.EndTime, TimeFormatEnumType.DateTime);
+            }
+
+            if (agencyMutableObject.TextType != null)
+            {
+                this.textType = agencyMutableObject.TextType;
+            }
+
+            try
+            {
+                this.Validate();
+            }
+            catch (ValidationException e)
+            {
+                throw new ValidationException(e, ExceptionCode.FailValidation, this.ToString());
+            }
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReportPeriodTargetCore"/> class.
+        /// </summary>
+        /// <param name="reportPeriodTargetType">
+        /// The report period target type. 
+        /// </param>
+        /// <param name="parent">
+        /// The parent. 
+        /// </param>
+        /// <exception cref="ValidationException">
+        /// Throws Validate exception.
+        /// </exception>
+        protected internal ReportPeriodTargetCore(ReportPeriodTargetType reportPeriodTargetType, IMetadataTarget parent)
+            : base(
+                reportPeriodTargetType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportPeriodTarget), parent)
+        {
+            this.textType = TextType.GetFromEnum(TextEnumType.ObservationalTimePeriod);
+            if (reportPeriodTargetType.LocalRepresentation != null)
+            {
+                RepresentationType repType = reportPeriodTargetType.LocalRepresentation;
+                if (repType.TextFormat != null)
+                {
+                    if (repType.TextFormat.startTime != null)
+                    {
+                        this.startTime = new SdmxDateCore(repType.TextFormat.startTime.ToString());
+                    }
+
+                    if (repType.TextFormat.endTime != null)
+                    {
+                        this.endTime = new SdmxDateCore(repType.TextFormat.endTime.ToString());
+                    }
+
+                    if (repType.TextFormat.textType != null)
+                    {
+                        this.textType = TextTypeUtil.GetTextType(repType.TextFormat.textType);
+                    }
+                }
+            }
+
+            try
+            {
+                this.Validate();
+            }
+            catch (ValidationException e)
+            {
+                throw new ValidationException(e, ExceptionCode.FailValidation, this.ToString());
+            }
+        }
+
+        #endregion
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        #region Public Properties
+
+        /// <summary>
+        ///   Gets the end time.
+        /// </summary>
+        public virtual ISdmxDate EndTime
+        {
+            get
+            {
+                return this.endTime;
+            }
+        }
+
+        /// <summary>
+        ///   Gets the id.
+        /// </summary>
+        public override string Id
+        {
+            get
+            {
+                return ReportPeriodTarget.FixedId;
+            }
+        }
+
+        /// <summary>
+        ///   Gets the start time.
+        /// </summary>
+        public virtual ISdmxDate StartTime
+        {
+            get
+            {
+                return this.startTime;
+            }
+        }
+
+        /// <summary>
+        ///   Gets the text type.
+        /// </summary>
+        public virtual TextType TextType
+        {
+            get
+            {
+                return this.textType;
+            }
+        }
+
+        #endregion
+
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject">
+        /// The sdmxObject. 
+        /// </param>
+        /// <returns>
+        /// The <see cref="bool"/> . 
+        /// </returns>
+        public override bool DeepEquals(ISdmxObject sdmxObject)
+        {
+            if (sdmxObject.StructureType == this.StructureType)
+            {
+                var that = (IReportPeriodTarget)sdmxObject;
+                if (!ObjectUtil.Equivalent(this.startTime, that.StartTime))
+                {
+                    return false;
+                }
+
+                if (!ObjectUtil.Equivalent(this.endTime, that.EndTime))
+                {
+                    return false;
+                }
+
+                return this.DeepEqualsInternal(that);
+            }
+
+            return false;
+        }
+
+        #endregion
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        #region Methods
+
+        /// <summary>
+        ///   The validate.
+        /// </summary>
+        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        private void Validate()
+        {
+            this.Id = ReportPeriodTarget.FixedId;
+            if (this.startTime != null && this.endTime != null)
+            {
+                if (this.startTime.IsLater(this.endTime))
+                {
+                    throw new ValidationException("Report Period Target - start time can not be later then end time");
+                }
+            }
+        }
+
+        #endregion
+    }
+}
