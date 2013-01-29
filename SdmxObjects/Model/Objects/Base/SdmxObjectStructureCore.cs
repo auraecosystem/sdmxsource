@@ -1,5 +1,5 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="SdmxStructureBeanImpl.cs" company="EUROSTAT">
+// <copyright file="SdmxObjectStructureCore.cs" company="EUROSTAT">
 //   TODO
 // </copyright>
 // <summary>

@@ -1,5 +1,5 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="MaintainableBeanImpl.cs" company="EUROSTAT">
+// <copyright file="MaintainableObjectCore.cs" company="EUROSTAT">
 //   TODO
 // </copyright>
 // <summary>
@@ -478,7 +478,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
                 
                 this.GenerateSdmxObjectComposites(arrMerge);
-                return new HashSet<ISdmxObject>(composites);
+                return new HashSet<ISdmxObject>(this.CompositesInternal);
             }
         }
 

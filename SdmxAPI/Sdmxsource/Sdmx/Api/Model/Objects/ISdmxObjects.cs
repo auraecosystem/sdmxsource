@@ -124,7 +124,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         ISet<IMetadataFlow> Metadataflows { get; }
 
         /// <summary>
-        ///     Gets a MutableObjects package containing all the mutable @attachmentConstraint instances of the sdmxObjects contained within this container
+        ///     Gets a MutableObjects package containing all the mutable instances of the sdmxObjects contained within this container
         /// </summary>
         IMutableObjects MutableObjects { get; }
 
@@ -174,7 +174,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         #region Public Methods and Operators
 
         /// <summary>
-        /// Adds an agency @attachmentConstraint to this container, if the agency already exists in this container then it will be overwritten.
+        /// Adds an agency to this container, if the agency already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="agencyScheme">
         /// The agency Scheme.
@@ -182,7 +182,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         void AddAgencyScheme(IAgencyScheme agencyScheme);
 
         /// <summary>
-        /// Adds a attachment constraint attachmentConstraint to this container, if the category scheme already exists in this container then it will be overwritten.
+        /// Adds a attachment constraint to this container, if the category scheme already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="attachmentConstraint">
         /// - the attachmentConstraint to add
@@ -190,42 +190,42 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         void AddAttachmentConstraint(IAttachmentConstraintObject attachmentConstraint);
 
         /// <summary>
-        /// Adds a categorisation @attachmentConstraint to this container, if the categorisation already exists in this container then it will be overwritten.
+        /// Adds a categorisation to this container, if the categorisation already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="categorisation">
-        /// - the @attachmentConstraint to add
+        /// The sdmx object to add
         /// </param>
         void AddCategorisation(ICategorisationObject categorisation);
 
         /// <summary>
-        /// Adds a category scheme @attachmentConstraint to this container, if the category scheme already exists in this container then it will be overwritten.
+        /// Adds a category scheme to this container, if the category scheme already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="categoryScheme">
-        /// - the @attachmentConstraint to add
+        /// The sdmx object to add
         /// </param>
         void AddCategoryScheme(ICategorySchemeObject categoryScheme);
 
         /// <summary>
-        /// Adds a codelist @attachmentConstraint to this container, if the codelist already exists in this container then it will be overwritten.
+        /// Adds a codelist to this container, if the codelist already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="codelist">
-        /// - the @attachmentConstraint to add
+        /// The sdmx object to add
         /// </param>
         void AddCodelist(ICodelistObject codelist);
 
         /// <summary>
-        /// Adds a concept scheme @attachmentConstraint to this container, if the concept scheme already exists in this container then it will be overwritten.
+        /// Adds a concept scheme to this container, if the concept scheme already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="conceptScheme">
-        /// - the @attachmentConstraint to add
+        /// The sdmx object to add
         /// </param>
         void AddConceptScheme(IConceptSchemeObject conceptScheme);
 
         /// <summary>
-        /// Adds a content constraint @attachmentConstraint to this container, if the category scheme already exists in this container then it will be overwritten.
+        /// Adds a content constraint to this container, if the category scheme already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="contentConstraint">
-        /// - the @attachmentConstraint to add
+        /// The sdmx object to add
         /// </param>
         void AddContentConstraintObject(IContentConstraintObject contentConstraint);
 
@@ -233,7 +233,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Adds a data consumer scheme to this container, if the data consumer scheme already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="dataConsumerScheme">
-        /// - the @attachmentConstraint to add
+        /// The sdmx object to add
         /// </param>
         void AddDataConsumerScheme(IDataConsumerScheme dataConsumerScheme);
 
@@ -241,7 +241,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Adds a data provider scheme to this container, if the data provider scheme already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="dataProviderScheme">
-        /// - the @attachmentConstraint to add
+        /// The sdmx object to add
         /// </param>
         void AddDataProviderScheme(IDataProviderScheme dataProviderScheme);
 
@@ -250,7 +250,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         ///     If the Data Structure already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="dataStructure">
-        /// - the @attachmentConstraint to add
+        /// The sdmx object to add
         /// </param>
         void AddDataStructure(IDataStructureObject dataStructure);
 
@@ -258,21 +258,21 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Adds a dataflow to this container, if the dataflow already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="dataflow">
-        /// - the @attachmentConstraint to add
+        /// The sdmx object to add
         /// </param>
         void AddDataflow(IDataflowObject dataflow);
 
         /// <summary>
-        /// Adds a hierarchical codelist @attachmentConstraint to this container, if the hierarchical codelist already exists in this container then it will be overwritten.
+        /// Adds a hierarchical codelist to this container, if the hierarchical codelist already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="hierarchicalCodelist">
-        /// - the @attachmentConstraint to add
+        /// The sdmx object to add
         /// </param>
         void AddHierarchicalCodelist(IHierarchicalCodelistObject hierarchicalCodelist);
 
         /// <summary>
-        /// Adds an identifiable to the SdmxObjects container.  If the @attachmentConstraint is a maintainable
-        ///     then it will be added directly into the container.  If the @attachmentConstraint is an identifiable that
+        /// Adds an identifiable to the SdmxObjects container.  If the <paramref name="identifiableObject"/> is a maintainable
+        ///     then it will be added directly into the container.  If the object is an identifiable that
         ///     has a maintainable ancestor, then the maintainable ancestor will be added to the container,
         ///     and will be retrievable through the respective getter method.
         ///     <p/>
@@ -284,7 +284,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         void AddIdentifiable(IIdentifiableObject identifiableObject);
 
         /// <summary>
-        /// Adds many identifiables to the SdmxObjects container.
+        /// Adds many identifiable objects to the SdmxObjects container.
         ///     <p/>
         ///     If the identifiable belongs to an already stored maintainable, then the stored maintainable will be overwritten
         /// </summary>
@@ -304,31 +304,31 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         void AddMetadataFlow(IMetadataFlow metadataFlow);
 
         /// <summary>
-        /// Adds a metadata structure @attachmentConstraint to this container, if the metadata structure already exists in this container then it will be overwritten.
+        /// Adds a metadata structure object to this container, if the metadata structure already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="metadataStructureDefinition">
-        /// - the @attachmentConstraint to add
+        /// The sdmx object to add
         /// </param>
         void AddMetadataStructure(IMetadataStructureDefinitionObject metadataStructureDefinition);
 
         /// <summary>
-        /// Adds a organisation unit scheme @attachmentConstraint to this container, if the organisation unit scheme already exists in this container then it will be overwritten.
+        /// Adds a organisation unit scheme object to this container, if the organisation unit scheme already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="organisationUnitScheme">
-        /// - the @attachmentConstraint to add
+        /// The sdmx object to add
         /// </param>
         void AddOrganisationUnitScheme(IOrganisationUnitSchemeObject organisationUnitScheme);
 
         /// <summary>
-        /// Adds a process @attachmentConstraint to this container, if the process @attachmentConstraint already exists in this container then it will be overwritten.
+        /// Adds a process object to this container, if the process object already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="process">
-        /// - the @attachmentConstraint to add
+        /// The sdmx object to add
         /// </param>
         void AddProcess(IProcessObject process);
 
         /// <summary>
-        /// Adds a provision agreement @attachmentConstraint to this container, if the provision agreement @attachmentConstraint already exists in this container then it will be overwritten.
+        /// Adds a provision agreement object to this container, if the provision agreement object already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="provisionAgreement">
         /// The provision Agreement.
@@ -336,7 +336,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         void AddProvisionAgreement(IProvisionAgreementObject provisionAgreement);
 
         /// <summary>
-        /// Adds a registration @attachmentConstraint to this container, if the registration @attachmentConstraint already exists in this container then it will be overwritten.
+        /// Adds a registration object to this container, if the registration object already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="registration">
         /// The registration.
@@ -344,23 +344,23 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         void AddRegistration(IRegistrationObject registration);
 
         /// <summary>
-        /// Adds a reporting taxonomy @attachmentConstraint to this container, if the reporting taxonomy already exists in this container then it will be overwritten.
+        /// Adds a reporting taxonomy object to this container, if the reporting taxonomy already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="reportingTaxonomy">
-        /// - the @attachmentConstraint to add
+        /// The sdmx object to add
         /// </param>
         void AddReportingTaxonomy(IReportingTaxonomyObject reportingTaxonomy);
 
         /// <summary>
-        /// Adds a structure set @attachmentConstraint to this container, if the structure set already exists in this container then it will be overwritten.
+        /// Adds a structure set object to this container, if the structure set already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="structureSet">
-        /// - the @attachmentConstraint to add
+        /// The sdmx object to add
         /// </param>
         void AddStructureSet(IStructureSetObject structureSet);
 
         /// <summary>
-        /// Adds a subscription @attachmentConstraint to this container, if the subscription @attachmentConstraint already exists in this container then it will be overwritten.
+        /// Adds a subscription object to this container, if the subscription object already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="subscription">
         /// The subscription.
@@ -371,10 +371,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the agencies that exist in the sdmxObjects collection
         /// </summary>
         /// <param name="maintainableRefObject">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IAgency}"/> .
         /// </returns>
         ISet<IAgency> GetAgencies(IMaintainableRefObject maintainableRefObject);
 
@@ -385,7 +385,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IAgencyScheme}"/> .
         /// </returns>
         ISet<IAgencyScheme> GetAgenciesSchemes(string agencyId);
 
@@ -393,21 +393,21 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the agency schemes in this container, returns an empty set if no agencies exist
         /// </summary>
         /// <param name="xref">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IAgencyScheme}"/> .
         /// </returns>
         ISet<IAgencyScheme> GetAgenciesSchemes(IMaintainableRefObject xref);
 
         /// <summary>
-        /// Gets all the maintainables in this container, returns an empty set if no maintainables exist in this container
+        /// Gets all the maintainable objects in this container, returns an empty set if no maintainable objects exist in this container
         /// </summary>
         /// <returns>
-        /// set of all maintainables, minus any which match the optional exclude parameters
+        /// set of all maintainable objects, minus any which match the optional exclude parameters
         /// </returns>
         /// <param name="exclude">
-        /// do not return the maintainables which match the optional exclude parameters
+        /// do not return the maintainable objects which match the optional exclude parameters
         /// </param>
         ISet<IMaintainableObject> GetAllMaintinables(params SdmxStructureEnumType[] exclude);
 
@@ -418,7 +418,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IAttachmentConstraintObject}"/> .
         /// </returns>
         ISet<IAttachmentConstraintObject> GetAttachmentConstraints(string agencyId);
 
@@ -426,10 +426,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the attachment constraints that exist in the sdmxObjects collection
         /// </summary>
         /// <param name="xref">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IAttachmentConstraintObject}"/> .
         /// </returns>
         ISet<IAttachmentConstraintObject> GetAttachmentConstraints(IMaintainableRefObject xref);
 
@@ -440,7 +440,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{ICategorisationObject}"/> .
         /// </returns>
         ISet<ICategorisationObject> GetCategorisations(string agencyId);
 
@@ -448,10 +448,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the categorisations in this container, returns an empty set if no categorisations exist
         /// </summary>
         /// <param name="xref">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{ICategorisationObject}"/> .
         /// </returns>
         ISet<ICategorisationObject> GetCategorisations(IMaintainableRefObject xref);
 
@@ -462,7 +462,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{ICategorySchemeObject}"/> .
         /// </returns>
         ISet<ICategorySchemeObject> GetCategorySchemes(string agencyId);
 
@@ -470,10 +470,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the category schemes in this container, returns an empty set if no category schemes exist
         /// </summary>
         /// <param name="xref">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{ICategorySchemeObject}"/> .
         /// </returns>
         ISet<ICategorySchemeObject> GetCategorySchemes(IMaintainableRefObject xref);
 
@@ -484,7 +484,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{ICodelistObject}"/> .
         /// </returns>
         ISet<ICodelistObject> GetCodelists(string agencyId);
 
@@ -492,10 +492,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the codelists in this container, returns an empty set if no codelists exist
         /// </summary>
         /// <param name="xref">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{ICodelistObject}"/> .
         /// </returns>
         ISet<ICodelistObject> GetCodelists(IMaintainableRefObject xref);
 
@@ -506,7 +506,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IConceptSchemeObject}"/> .
         /// </returns>
         ISet<IConceptSchemeObject> GetConceptSchemes(string agencyId);
 
@@ -514,10 +514,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the concept schemes in this container, returns an empty set if no concept schemes exist
         /// </summary>
         /// <param name="xref">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IConceptSchemeObject}"/> .
         /// </returns>
         ISet<IConceptSchemeObject> GetConceptSchemes(IMaintainableRefObject xref);
 
@@ -528,7 +528,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IContentConstraintObject}"/> .
         /// </returns>
         ISet<IContentConstraintObject> GetContentConstraintObjects(string agencyId);
 
@@ -536,10 +536,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the content constraints that exist in the sdmxObjects collection
         /// </summary>
         /// <param name="maintainableRefObject">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IContentConstraintObject}"/> .
         /// </returns>
         ISet<IContentConstraintObject> GetContentConstraintObjects(IMaintainableRefObject maintainableRefObject);
 
@@ -550,7 +550,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IDataConsumerScheme}"/> .
         /// </returns>
         ISet<IDataConsumerScheme> GetDataConsumerSchemes(string agencyId);
 
@@ -558,10 +558,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the data consumers in this container, returns an empty set if no data consumers exist
         /// </summary>
         /// <param name="maintainableRefObject">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IDataConsumerScheme}"/> .
         /// </returns>
         ISet<IDataConsumerScheme> GetDataConsumerSchemes(IMaintainableRefObject maintainableRefObject);
 
@@ -572,7 +572,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IDataProviderScheme}"/> .
         /// </returns>
         ISet<IDataProviderScheme> GetDataProviderSchemes(string agencyId);
 
@@ -580,10 +580,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the data provider in this container, returns an empty set if no data providers exist
         /// </summary>
         /// <param name="maintainableRefObject">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IDataProviderScheme}"/> .
         /// </returns>
         ISet<IDataProviderScheme> GetDataProviderSchemes(IMaintainableRefObject maintainableRefObject);
 
@@ -594,7 +594,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IDataStructureObject}"/> .
         /// </returns>
         ISet<IDataStructureObject> GetDataStructures(string agencyId);
 
@@ -602,10 +602,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the key families in this container, returns an empty set if no key families exist
         /// </summary>
         /// <param name="maintainableRefObject">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IDataStructureObject}"/> .
         /// </returns>
         ISet<IDataStructureObject> GetDataStructures(IMaintainableRefObject maintainableRefObject);
 
@@ -616,7 +616,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IDataflowObject}"/> .
         /// </returns>
         ISet<IDataflowObject> GetDataflows(string agencyId);
 
@@ -624,10 +624,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the dataflows in this container, returns an empty set if no dataflows exist
         /// </summary>
         /// <param name="maintainableRefObject">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IDataflowObject}"/> .
         /// </returns>
         ISet<IDataflowObject> GetDataflows(IMaintainableRefObject maintainableRefObject);
 
@@ -638,7 +638,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IHierarchicalCodelistObject}"/> .
         /// </returns>
         ISet<IHierarchicalCodelistObject> GetHierarchicalCodelists(string agencyId);
 
@@ -646,21 +646,21 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the hierarchical codelists in this container, returns an empty set if no hierarchical codelists exist
         /// </summary>
         /// <param name="xref">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IHierarchicalCodelistObject}"/> .
         /// </returns>
         ISet<IHierarchicalCodelistObject> GetHierarchicalCodelists(IMaintainableRefObject xref);
 
         /// <summary>
-        /// Gets all the maintainables of a given type
+        /// Gets all the maintainable objects of a given type
         /// </summary>
         /// <param name="structureType">
-        /// filter on this type for returned maintainables
+        /// filter on this type for returned maintainable objects
         /// </param>
         /// <returns>
-        /// set of all maintainables of given type
+        /// set of all maintainable objects of given type
         /// </returns>
         ISet<IMaintainableObject> GetMaintinables(SdmxStructureEnumType structureType);
 
@@ -671,7 +671,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IMetadataStructureDefinitionObject}"/> .
         /// </returns>
         ISet<IMetadataStructureDefinitionObject> GetMetadataStructures(string agencyId);
 
@@ -679,10 +679,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the metadata structures in this container, returns an empty set if no metadata structures exist
         /// </summary>
         /// <param name="maintainableRefObject">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IMetadataStructureDefinitionObject}"/> .
         /// </returns>
         ISet<IMetadataStructureDefinitionObject> GetMetadataStructures(IMaintainableRefObject maintainableRefObject);
 
@@ -693,7 +693,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IMetadataFlow}"/> .
         /// </returns>
         ISet<IMetadataFlow> GetMetadataflows(string agencyId);
 
@@ -701,10 +701,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the metadataflows in this container, returns an empty set if no metadataflows exist
         /// </summary>
         /// <param name="xref">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IMetadataFlow}"/> .
         /// </returns>
         ISet<IMetadataFlow> GetMetadataflows(IMaintainableRefObject xref);
 
@@ -715,7 +715,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IOrganisationUnitSchemeObject}"/> .
         /// </returns>
         ISet<IOrganisationUnitSchemeObject> GetOrganisationUnitSchemes(string agencyId);
 
@@ -723,10 +723,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the organisation unit schemes in this container, returns an empty set if no organisation schemes exist
         /// </summary>
         /// <param name="xref">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IOrganisationUnitSchemeObject}"/> .
         /// </returns>
         ISet<IOrganisationUnitSchemeObject> GetOrganisationUnitSchemes(IMaintainableRefObject xref);
 
@@ -737,7 +737,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IProcessObject}"/> .
         /// </returns>
         ISet<IProcessObject> GetProcesses(string agencyId);
 
@@ -745,10 +745,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the processes in this container, returns an empty set if no processes exist
         /// </summary>
         /// <param name="xref">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IProcessObject}"/> .
         /// </returns>
         ISet<IProcessObject> GetProcesses(IMaintainableRefObject xref);
 
@@ -759,7 +759,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IProvisionAgreementObject}"/> .
         /// </returns>
         ISet<IProvisionAgreementObject> GetProvisionAgreements(string agencyId);
 
@@ -767,10 +767,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the provision agreements in this container, returns an empty set if no provision agreements exist
         /// </summary>
         /// <param name="xref">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IProvisionAgreementObject}"/> .
         /// </returns>
         ISet<IProvisionAgreementObject> GetProvisionAgreements(IMaintainableRefObject xref);
 
@@ -781,7 +781,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IRegistrationObject}"/> .
         /// </returns>
         ISet<IRegistrationObject> GetRegistrations(string agencyId);
 
@@ -789,10 +789,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the registrations in this container, returns an empty set if no registrations exist
         /// </summary>
         /// <param name="xref">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IRegistrationObject}"/> .
         /// </returns>
         ISet<IRegistrationObject> GetRegistrations(IMaintainableRefObject xref);
 
@@ -803,7 +803,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IReportingTaxonomyObject}"/> .
         /// </returns>
         ISet<IReportingTaxonomyObject> GetReportingTaxonomys(string agencyId);
 
@@ -811,10 +811,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the reporting taxonomies in this container, returns an empty set if no reporting taxonomies exist
         /// </summary>
         /// <param name="xref">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IReportingTaxonomyObject}"/> .
         /// </returns>
         ISet<IReportingTaxonomyObject> GetReportingTaxonomys(IMaintainableRefObject xref);
 
@@ -825,7 +825,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IStructureSetObject}"/> .
         /// </returns>
         ISet<IStructureSetObject> GetStructureSets(string agencyId);
 
@@ -833,10 +833,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the structure sets in this container, returns an empty set if no structure sets exist
         /// </summary>
         /// <param name="xref">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IStructureSetObject}"/> .
         /// </returns>
         ISet<IStructureSetObject> GetStructureSets(IMaintainableRefObject xref);
 
@@ -847,7 +847,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{ISubscriptionObject}"/> .
         /// </returns>
         ISet<ISubscriptionObject> GetSubscriptions(string agencyId);
 
@@ -855,10 +855,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Gets all the subscriptions in this container, returns an empty set if no subscriptions exist
         /// </summary>
         /// <param name="xref">
-        /// The maintainableRefObject.
+        /// The reference to the maintainable object.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{ISubscriptionObject}"/> .
         /// </returns>
         ISet<ISubscriptionObject> GetSubscriptions(IMaintainableRefObject xref);
 
@@ -901,7 +901,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Removes the agency scheme from the container, if it exists
         /// </summary>
         /// <param name="agencyScheme">
-        /// The agencyScheme.
+        /// The sdmx object to remove.
         /// </param>
         void RemoveAgencyScheme(IAgencyScheme agencyScheme);
 
@@ -909,15 +909,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Removes the IAttachmentConstraintObject from the container, if it exists
         /// </summary>
         /// <param name="attachmentConstraint">
-        /// The attachmentConstraint.
+        /// The sdmx object to remove..
         /// </param>
-        void RemoveAttachmentConstraintObject(IAttachmentConstraintObject attachmentConstraint); //// TODO remove attachmentConstraint from method name
+        void RemoveAttachmentConstraintObject(IAttachmentConstraintObject attachmentConstraint);
 
         /// <summary>
         /// Removes the categorisation from the container, if it exists
         /// </summary>
         /// <param name="categorisation">
-        /// The attachmentConstraint.
+        /// The sdmx object to remove..
         /// </param>
         void RemoveCategorisation(ICategorisationObject categorisation);
 
@@ -925,7 +925,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Removes the category scheme from the container, if it exists
         /// </summary>
         /// <param name="categoryScheme">
-        /// The attachmentConstraint.
+        /// The sdmx object to remove..
         /// </param>
         void RemoveCategoryScheme(ICategorySchemeObject categoryScheme);
 
@@ -933,7 +933,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Removes the codelist from the container, if it exists
         /// </summary>
         /// <param name="codelistObject">
-        /// The attachmentConstraint.
+        /// The sdmx object to remove..
         /// </param>
         void RemoveCodelist(ICodelistObject codelistObject);
 
@@ -941,7 +941,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Removes the concept scheme from the container, if it exists
         /// </summary>
         /// <param name="conceptScheme">
-        /// The attachmentConstraint.
+        /// The sdmx object to remove..
         /// </param>
         void RemoveConceptScheme(IConceptSchemeObject conceptScheme);
 
@@ -949,7 +949,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Removes the IContentConstraintObject from the container, if it exists
         /// </summary>
         /// <param name="contentConstraint">
-        /// The attachmentConstraint.
+        /// The sdmx object to remove..
         /// </param>
         void RemoveContentConstraintObject(IContentConstraintObject contentConstraint);
 
@@ -957,7 +957,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Removes the data consumer scheme from the container, if it exists
         /// </summary>
         /// <param name="dataConsumerScheme">
-        /// The agencyScheme.
+        /// The sdmx object to remove.
         /// </param>
         void RemoveDataConsumerScheme(IDataConsumerScheme dataConsumerScheme);
 
@@ -965,7 +965,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Removes the data provider scheme from the container, if it exists
         /// </summary>
         /// <param name="dataProviderScheme">
-        /// The agencyScheme.
+        /// The sdmx object to remove.
         /// </param>
         void RemoveDataProviderScheme(IDataProviderScheme dataProviderScheme);
 
@@ -973,7 +973,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Removes the Data Structure from the container, if it exists
         /// </summary>
         /// <param name="dataStructureObject">
-        /// The attachmentConstraint.
+        /// The sdmx object to remove..
         /// </param>
         void RemoveDataStructure(IDataStructureObject dataStructureObject);
 
@@ -981,7 +981,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Removes the dataflow from the container, if it exists
         /// </summary>
         /// <param name="dataflowObject">
-        /// The attachmentConstraint.
+        /// The sdmx object to remove..
         /// </param>
         void RemoveDataflow(IDataflowObject dataflowObject);
 
@@ -989,7 +989,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Removes the hierarchical codelist from the container, if it exists
         /// </summary>
         /// <param name="hierarchicalCodelistObject">
-        /// The attachmentConstraint.
+        /// The sdmx object to remove..
         /// </param>
         void RemoveHierarchicalCodelist(IHierarchicalCodelistObject hierarchicalCodelistObject);
 
@@ -997,7 +997,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Removes the maintainable from the container, if it exists
         /// </summary>
         /// <param name="maintainableObject">
-        /// The attachmentConstraint.
+        /// The sdmx object to remove..
         /// </param>
         void RemoveMaintainable(IMaintainableObject maintainableObject);
 
@@ -1005,7 +1005,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Removes the metadataflow from the container, if it exists
         /// </summary>
         /// <param name="metadataFlow">
-        /// The agencyScheme.
+        /// The sdmx object to remove.
         /// </param>
         void RemoveMetadataFlow(IMetadataFlow metadataFlow);
 
@@ -1013,7 +1013,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Removes the metadata structure definition from the container, if it exists
         /// </summary>
         /// <param name="metadataStructureDefinition">
-        /// The attachmentConstraint.
+        /// The sdmx object to remove..
         /// </param>
         void RemoveMetadataStructure(IMetadataStructureDefinitionObject metadataStructureDefinition);
 
@@ -1021,7 +1021,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Removes the organisation unit scheme from the container, if it exists
         /// </summary>
         /// <param name="organisationUnitScheme">
-        /// The attachmentConstraint.
+        /// The sdmx object to remove..
         /// </param>
         void RemoveOrganisationUnitScheme(IOrganisationUnitSchemeObject organisationUnitScheme);
 
@@ -1029,7 +1029,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Removes the process from the container, if it exists
         /// </summary>
         /// <param name="process">
-        /// The attachmentConstraint.
+        /// The sdmx object to remove..
         /// </param>
         void RemoveProcess(IProcessObject process);
 
@@ -1037,12 +1037,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Removes the provision agreement from the container, if it exists
         /// </summary>
         /// <param name="provisionAgreement">
-        /// The attachmentConstraint.
+        /// The sdmx object to remove..
         /// </param>
         void RemoveProvisionAgreement(IProvisionAgreementObject provisionAgreement);
 
         /// <summary>
-        /// Adds a registration @attachmentConstraint to this container, if the registration @attachmentConstraint already exists in this container then it will be overwritten.
+        /// Adds a registration object to this container, if the registration object already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="registration">
         /// The registration.
@@ -1053,7 +1053,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Removes the reporting taxonomy from the container, if it exists
         /// </summary>
         /// <param name="reportingTaxonomy">
-        /// The attachmentConstraint.
+        /// The sdmx object to remove..
         /// </param>
         void RemoveReportingTaxonomy(IReportingTaxonomyObject reportingTaxonomy);
 
@@ -1061,12 +1061,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// Removes the structure set from the container, if it exists
         /// </summary>
         /// <param name="structureSet">
-        /// The attachmentConstraint.
+        /// The sdmx object to remove..
         /// </param>
         void RemoveStructureSet(IStructureSetObject structureSet);
 
         /// <summary>
-        /// Adds a subscription @attachmentConstraint to this container, if the subscription @attachmentConstraint already exists in this container then it will be overwritten.
+        /// Removes a subscription from this container, if it exists.
         /// </summary>
         /// <param name="subscription">
         /// The subscription.

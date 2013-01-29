@@ -31,10 +31,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         ///     Gets an empty set if no registrations match the criteria
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The structure reference.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IRegistrationMutableObject}"/> .
         /// </returns>
         ISet<IRegistrationMutableObject> GetRegistrations(IStructureReference xref);
 

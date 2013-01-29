@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <param name="structureReference"> The structure reference
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IMaintainableMutableObject}"/> .
         /// </returns>
         ISet<IMaintainableMutableObject> GetStubObjects(IStructureReference structureReference);
 

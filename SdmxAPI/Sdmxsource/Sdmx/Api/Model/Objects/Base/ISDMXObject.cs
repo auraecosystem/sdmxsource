@@ -30,7 +30,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     ///     All classes which inherit from SdmxObject are immutable, meaning they can not have any of their contents modified.
     ///     Any collections returned as a result of a method call will be copies of collections ensuring the immutability of the
     ///     SdmxObject is preserved.  This 'copy paradigm' is also true of composite objects returned, which are mutable, for example any object
-    ///     of type 'java.util.Date' will be a copy of the underlying Date object contained in the SDXMObject.
+    ///     of type <see cref="IList{T}"/> will be a copy of the underlying Date object contained in the SDXMObject.
     /// </summary>
     public interface ISdmxObject
     {
@@ -39,21 +39,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// <summary>
         ///     Gets a set of composite Objects to this sdmxObject
         /// </summary>
-        /// <value> </value>
         ISet<ISdmxObject> Composites { get; }
 
         /// <summary>
         ///     Gets a set of cross references that are made by this sdmxObject, or by any composite sdmxObject of this sdmxObject
         /// </summary>
-        /// <value> </value>
         ISet<ICrossReference> CrossReferences { get; }
 
         /// <summary>
         ///     Gets the parent that this SdmxObject belongs to
         ///     <p />
-        ///     If this is a MaintinableObject, then there will be no parent to return, so will return a value of null
+        ///     If this is a Maintainable Object, then there will be no parent to return, so will return a value of null
         /// </summary>
-        /// <value> </value>
         ISdmxObject Parent { get; }
 
         /// <summary>
@@ -89,12 +86,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// Generic type parameter 
         /// </typeparam>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{T}"/>.
         /// </returns>
         ISet<T> GetComposites<T>(Type type);
 
         /// <summary>
-        /// Recurses up the parent hierarchy to return the first occurrence of parent of the given type that this SdmxObject belongs to
+        /// Visits all items up the parent hierarchy to return the first occurrence of parent of the given type that this SdmxObject belongs to
         ///     <p/>
         ///     If a parent of the given type does not exist in the hierarchy, null will be returned
         /// </summary>

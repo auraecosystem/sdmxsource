@@ -1,5 +1,5 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="SDMXBeanImpl.cs" company="EUROSTAT">
+// <copyright file="SdmxObjectCore.cs" company="EUROSTAT">
 //   TODO
 // </copyright>
 // <summary>
@@ -39,22 +39,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   The composites.
         /// </summary>
-        protected ISet<ISdmxObject> composites;
+        private ISet<ISdmxObject> _composites;
 
         /// <summary>
         ///   The cross references.
         /// </summary>
-        protected ISet<ICrossReference> crossReferences;
+        private ISet<ICrossReference> _crossReferences;
 
         /// <summary>
         ///   The identifiable composites.
         /// </summary>
-        private ISet<IIdentifiableObject> identifiableComposites;
+        private ISet<IIdentifiableObject> _identifiableComposites;
 
         /// <summary>
         ///   The structure type.
         /// </summary>
-        private SdmxStructureType structureType;
+        private SdmxStructureType _structureType;
 
         #endregion
 
@@ -74,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </param>
         protected internal SdmxObjectCore(SdmxStructureType structureType0, ISdmxObject parent1)
         {
-            this.structureType = structureType0;
+            this._structureType = structureType0;
             this._parent = parent1;
         }
 
@@ -94,7 +94,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ValidationException(ExceptionCode.ObjectNull, "object in constructor");
             }
 
-            this.structureType = agencyScheme.StructureType;
+            this._structureType = agencyScheme.StructureType;
             this._parent = agencyScheme.Parent;
         }
 
@@ -121,7 +121,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ValidationException(ExceptionCode.ObjectNull, "object in constructor");
             }
 
-            this.structureType = mutableObject.StructureType;
+            this._structureType = mutableObject.StructureType;
             this._parent = parent;
         }
 
@@ -137,12 +137,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             get
             {
                 this.GenerateSdmxObjectComposites(typeof(ISdmxStructure).GetProperties());
-                return new HashSet<ISdmxObject>(composites);
+                return new HashSet<ISdmxObject>(this._composites);
             }
 
             set
             {
-                this.composites = value;
+                this._composites = value;
             }
         }
 
@@ -154,9 +154,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                if (crossReferences != null)
+                if (this._crossReferences != null)
                 {
-                    return new HashSet<ICrossReference>(crossReferences);
+                    return new HashSet<ICrossReference>(this._crossReferences);
                 }
 
                 try
@@ -166,20 +166,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                         this, this.GetType().GetProperty("CrossReferences"));
                     if (this.StructureType.IsMaintainable)
                     {
-                        ISet<ISdmxObject> compositSet = Composites;
+                        ISet<ISdmxObject> compositSet = this.Composites;
 
                         foreach (ISdmxObject currentComposite in compositSet)
                         {
-                           if(!ReferenceEquals(this, currentComposite))
+                            if (!ReferenceEquals(this, currentComposite))
                             {
                                 returnSet.AddAll(currentComposite.CrossReferences);    
                             }
                             
-                            //currentComposite.CrossReferences.AddAll(returnSet);
+                            ////currentComposite.CrossReferences.AddAll(returnSet);
                         }
                     }
 
-                    this.crossReferences = returnSet;
+                    this._crossReferences = returnSet;
                     return returnSet;
                 }
                 catch (SecurityException e)
@@ -194,7 +194,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             set
             {
-                this.crossReferences = value;
+                this._crossReferences = value;
             }
         }
 
@@ -216,12 +216,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this.structureType;
+                return this._structureType;
             }
 
             set
             {
-                this.structureType = value;
+                this._structureType = value;
             }
         }
 
@@ -232,12 +232,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                return this.identifiableComposites;
+                return this._identifiableComposites;
             }
 
             set
             {
-                this.identifiableComposites = value;
+                this._identifiableComposites = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets the composites.
+        /// </summary>
+        protected internal ISet<ISdmxObject> CompositesInternal
+        {
+            get
+            {
+                return this._composites;
             }
         }
 
@@ -289,7 +300,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <typeparam name="T">Generic type parameter.
         /// </typeparam>
         /// <returns>
-        /// The <see cref="ISet"/> . 
+        /// The <see cref="ISet{T}"/> . 
         /// </returns>
         public virtual ISet<T> GetComposites<T>(Type type)
         {
@@ -465,7 +476,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </param>
         protected internal void GenerateSdmxObjectComposites(params PropertyInfo[] ignoreMethods)
         {
-            if (this.composites == null)
+            if (this._composites == null)
             {
                 var reflectUtil = new ReflectUtil<ISdmxObject>();
                 ISet<ISdmxObject> compositeSet = reflectUtil.GetCompositeObjects(this, ignoreMethods);
@@ -479,7 +490,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
 
                 compositeSet.AddAll(mergeSet);
-                this.composites = compositeSet;
+                this._composites = compositeSet;
             }
         }
 

@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         ISet<IAgencySchemeMutableObject> AgencySchemeMutableObjects { get; }
 
         /// <summary>
-        ///     Gets all the maintainables
+        ///     Gets all the maintainable objects
         /// </summary>
         /// <value> </value>
         ISet<IMaintainableMutableObject> AllMaintinables { get; }
@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         ISet<IContentConstraintMutableObject> ContentConstraints { get; }
 
         /// <summary>
-        ///     Gets the data consumber scheme mutable objects.
+        ///     Gets the data consumer scheme mutable objects.
         /// </summary>
         ISet<IDataConsumerSchemeMutableObject> DataConsumberSchemeMutableObjects { get; }
 
@@ -153,10 +153,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         #region Public Methods and Operators
 
         /// <summary>
-        /// The add agency scheme.
+        /// Adds the specified agency scheme.
         /// </summary>
         /// <param name="agencySchemeMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddAgencyScheme(IAgencySchemeMutableObject agencySchemeMutableObject);
 
@@ -164,90 +164,90 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         // void addAttachmentConstraint(AttachmentConstraintMutableObject agencySchemeMutableObject);
 
         /// <summary>
-        /// The add categorisation.
+        /// Adds the specified categorisation.
         /// </summary>
         /// <param name="categorisationMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddCategorisation(ICategorisationMutableObject categorisationMutableObject);
 
         /// <summary>
-        /// The add category scheme.
+        /// Adds the specified category scheme.
         /// </summary>
         /// <param name="categorySchemeMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddCategoryScheme(ICategorySchemeMutableObject categorySchemeMutableObject);
 
         /// <summary>
-        /// The add codelist.
+        /// Adds the specified codelist.
         /// </summary>
         /// <param name="codelistMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddCodelist(ICodelistMutableObject codelistMutableObject);
 
         /// <summary>
-        /// The add concept scheme.
+        /// Adds the specified concept scheme.
         /// </summary>
         /// <param name="conceptSchemeMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddConceptScheme(IConceptSchemeMutableObject conceptSchemeMutableObject);
 
         /// <summary>
-        /// The add content constraint.
+        /// Adds the specified content constraint.
         /// </summary>
         /// <param name="contentConstraintMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddContentConstraint(IContentConstraintMutableObject contentConstraintMutableObject);
 
         /// <summary>
-        /// The add data consumer scheme.
+        /// Adds the specified data consumer scheme.
         /// </summary>
         /// <param name="dataConsumerSchemeMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddDataConsumerScheme(IDataConsumerSchemeMutableObject dataConsumerSchemeMutableObject);
 
         /// <summary>
-        /// The add data provider scheme.
+        /// Adds the specified data provider scheme.
         /// </summary>
         /// <param name="dataProviderSchemeMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddDataProviderScheme(IDataProviderSchemeMutableObject dataProviderSchemeMutableObject);
 
         /// <summary>
-        /// The add data structure.
+        /// Adds the specified data structure.
         /// </summary>
         /// <param name="dataStructureMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddDataStructure(IDataStructureMutableObject dataStructureMutableObject);
 
         /// <summary>
-        /// The add dataflow.
+        /// Adds the specified dataflow.
         /// </summary>
         /// <param name="dataflowMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddDataflow(IDataflowMutableObject dataflowMutableObject);
 
         /// <summary>
-        /// The add hierarchical codelist.
+        /// Adds the specified hierarchical codelist.
         /// </summary>
         /// <param name="hierarchicalCodelistMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddHierarchicalCodelist(IHierarchicalCodelistMutableObject hierarchicalCodelistMutableObject);
 
         /// <summary>
-        /// The add identifiable.
+        /// Adds the specified identifiable.
         /// </summary>
         /// <param name="identifiableMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddIdentifiable(IIdentifiableMutableObject identifiableMutableObject);
 
@@ -260,96 +260,96 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         /// <typeparam name="T">The generic type parameter.
         /// </typeparam>
         /// <param name="collection">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddIdentifiables<T>(ICollection<T> collection) where T : IIdentifiableMutableObject;
 
         /// <summary>
-        /// The add metadata flow.
+        /// Adds the specified metadata flow.
         /// </summary>
         /// <param name="metadataFlowMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddMetadataFlow(IMetadataFlowMutableObject metadataFlowMutableObject);
 
         /// <summary>
-        /// The add metadata structure.
+        /// Adds the specified metadata structure.
         /// </summary>
         /// <param name="metadataStructureDefinitionMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddMetadataStructure(IMetadataStructureDefinitionMutableObject metadataStructureDefinitionMutableObject);
 
         /// <summary>
-        /// The add organisation unit scheme.
+        /// Adds the specified organisation unit scheme.
         /// </summary>
         /// <param name="organisationUnitSchemeMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddOrganisationUnitScheme(IOrganisationUnitSchemeMutableObject organisationUnitSchemeMutableObject);
 
         /// <summary>
-        /// The add process.
+        /// Adds the specified process.
         /// </summary>
         /// <param name="processMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddProcess(IProcessMutableObject processMutableObject);
 
         /// <summary>
-        /// The add provision.
+        /// Adds the specified provision.
         /// </summary>
         /// <param name="provisionAgreementMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddProvision(IProvisionAgreementMutableObject provisionAgreementMutableObject);
 
         /// <summary>
-        /// The add registration.
+        /// Adds the specified registration.
         /// </summary>
         /// <param name="registrationMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddRegistration(IRegistrationMutableObject registrationMutableObject);
 
         /// <summary>
-        /// The add reporting taxonomy.
+        /// Adds the specified reporting taxonomy.
         /// </summary>
         /// <param name="reportingTaxonomyMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddReportingTaxonomy(IReportingTaxonomyMutableObject reportingTaxonomyMutableObject);
 
         /// <summary>
-        /// The add structure set.
+        /// Adds the specified structure set.
         /// </summary>
         /// <param name="structureSetMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddStructureSet(IStructureSetMutableObject structureSetMutableObject);
 
         /// <summary>
-        /// The add subscription.
+        /// Adds the specified subscription.
         /// </summary>
         /// <param name="subscriptionMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to add..
         /// </param>
         void AddSubscription(ISubscriptionMutableObject subscriptionMutableObject);
 
         /// <summary>
-        /// Gets all the maintainables of a given type
+        /// Gets all the maintainable objects of a given type
         /// </summary>
         /// <param name="structureType">Structure type
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{IMaintainableMutableObject}"/> .
         /// </returns>
         ISet<IMaintainableMutableObject> GetMaintinables(SdmxStructureType structureType);
 
         // REMOVE
 
         /// <summary>
-        /// The remove agency scheme mutable objects.
+        /// Remove the specified agency scheme mutable objects.
         /// </summary>
         /// <param name="agencySchemeMutableObject">
         /// The agency Scheme Mutable Object.
@@ -360,154 +360,154 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         // void removeAttachmentConstraint(AttachmentConstraintMutableObject agencySchemeMutableObject);
 
         /// <summary>
-        /// The remove categorisation.
+        /// Remove the specified categorisation.
         /// </summary>
         /// <param name="categorisationMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to remove..
         /// </param>
         void RemoveCategorisation(ICategorisationMutableObject categorisationMutableObject);
 
         /// <summary>
-        /// The remove category scheme.
+        /// Remove the specified category scheme.
         /// </summary>
         /// <param name="categorySchemeMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to remove..
         /// </param>
         void RemoveCategoryScheme(ICategorySchemeMutableObject categorySchemeMutableObject);
 
         /// <summary>
-        /// The remove codelist.
+        /// Remove the specified codelist.
         /// </summary>
         /// <param name="codelistMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to remove..
         /// </param>
         void RemoveCodelist(ICodelistMutableObject codelistMutableObject);
 
         /// <summary>
-        /// The remove concept scheme.
+        /// Remove the specified concept scheme.
         /// </summary>
         /// <param name="conceptSchemeMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to remove..
         /// </param>
         void RemoveConceptScheme(IConceptSchemeMutableObject conceptSchemeMutableObject);
 
         /// <summary>
-        /// The remove content constraint.
+        /// Remove the specified content constraint.
         /// </summary>
         /// <param name="contentConstraintMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to remove..
         /// </param>
         void RemoveContentConstraint(IContentConstraintMutableObject contentConstraintMutableObject);
 
         /// <summary>
-        /// The remove data consumber scheme mutable objects.
+        /// Remove the specified <paramref name="dataConsumerSchemeMutableObject"/>
         /// </summary>
         /// <param name="dataConsumerSchemeMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The <see cref="IDataConsumerSchemeMutableObject"/>.
         /// </param>
         void RemoveDataConsumberSchemeMutableObjects(IDataConsumerSchemeMutableObject dataConsumerSchemeMutableObject);
 
         /// <summary>
-        /// The remove data provider scheme mutable objects.
+        /// Remove the specified data provider scheme mutable objects.
         /// </summary>
         /// <param name="dataProviderSchemeMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to remove..
         /// </param>
         void RemoveDataProviderSchemeMutableObjects(IDataProviderSchemeMutableObject dataProviderSchemeMutableObject);
 
         /// <summary>
-        /// The remove data structure.
+        /// Remove the specified data structure.
         /// </summary>
         /// <param name="dataStructureMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to remove..
         /// </param>
         void RemoveDataStructure(IDataStructureMutableObject dataStructureMutableObject);
 
         /// <summary>
-        /// The remove dataflow.
+        /// Remove the specified dataflow.
         /// </summary>
         /// <param name="dataflowMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to remove..
         /// </param>
         void RemoveDataflow(IDataflowMutableObject dataflowMutableObject);
 
         /// <summary>
-        /// The remove hierarchical codelist.
+        /// Remove the specified hierarchical codelist.
         /// </summary>
         /// <param name="hierarchicalCodelistMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to remove..
         /// </param>
         void RemoveHierarchicalCodelist(IHierarchicalCodelistMutableObject hierarchicalCodelistMutableObject);
 
         /// <summary>
-        /// The remove metadata flow.
+        /// Remove the specified metadata flow.
         /// </summary>
         /// <param name="metadataFlowMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to remove..
         /// </param>
         void RemoveMetadataFlow(IMetadataFlowMutableObject metadataFlowMutableObject);
 
         /// <summary>
-        /// The remove metadata structure.
+        /// Remove the specified metadata structure.
         /// </summary>
         /// <param name="metadataStructureDefinitionMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to remove..
         /// </param>
         void RemoveMetadataStructure(IMetadataStructureDefinitionMutableObject metadataStructureDefinitionMutableObject);
 
         /// <summary>
-        /// The remove organisation unit scheme.
+        /// Remove the specified organisation unit scheme.
         /// </summary>
         /// <param name="organisationUnitSchemeMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to remove..
         /// </param>
         void RemoveOrganisationUnitScheme(IOrganisationUnitSchemeMutableObject organisationUnitSchemeMutableObject);
 
         /// <summary>
-        /// The remove process.
+        /// Remove the specified process.
         /// </summary>
         /// <param name="processMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to remove..
         /// </param>
         void RemoveProcess(IProcessMutableObject processMutableObject);
 
         /// <summary>
-        /// The remove provision.
+        /// Remove the specified provision.
         /// </summary>
         /// <param name="provisionAgreementMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to remove..
         /// </param>
         void RemoveProvision(IProvisionAgreementMutableObject provisionAgreementMutableObject);
 
         /// <summary>
-        /// The remove registration.
+        /// Remove the specified registration.
         /// </summary>
         /// <param name="registrationMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to remove..
         /// </param>
         void RemoveRegistration(IRegistrationMutableObject registrationMutableObject);
 
         /// <summary>
-        /// The remove reporting taxonomy.
+        /// Remove the specified reporting taxonomy.
         /// </summary>
         /// <param name="reportingTaxonomyMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to remove..
         /// </param>
         void RemoveReportingTaxonomy(IReportingTaxonomyMutableObject reportingTaxonomyMutableObject);
 
         /// <summary>
-        /// The remove structure set.
+        /// Remove the specified structure set.
         /// </summary>
         /// <param name="structureSetMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to remove..
         /// </param>
         void RemoveStructureSet(IStructureSetMutableObject structureSetMutableObject);
 
         /// <summary>
-        /// The remove subscription.
+        /// Remove the specified subscription.
         /// </summary>
         /// <param name="subscriptionMutableObject">
-        /// The agencySchemeMutableObject.
+        /// The mutable object to remove..
         /// </param>
         void RemoveSubscription(ISubscriptionMutableObject subscriptionMutableObject);
 

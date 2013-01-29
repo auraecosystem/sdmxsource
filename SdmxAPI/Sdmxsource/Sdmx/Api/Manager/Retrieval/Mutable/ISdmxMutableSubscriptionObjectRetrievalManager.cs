@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// The data Consumer Reference.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/> .
+        /// The <see cref="ISet{ISubscriptionMutableObject}"/> .
         /// </returns>
         ISet<ISubscriptionMutableObject> GetSubscriptions(IStructureReference dataConsumerReference);
 
