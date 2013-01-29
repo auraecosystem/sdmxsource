@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         ///     are not reflected in the instance of the IMaintainableObject.
         /// </summary>
         /// <value> </value>
-        IDataflowMutableObject MutableInstance { get; }
+        new IDataflowMutableObject MutableInstance { get; }
 
         #endregion
 
@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         /// <param name="isServiceUrl">
         /// if true this Url will be present on the serviceURL attribute, otherwise it will be treated as a structureURL attribute
         /// </param>
-        IDataflowObject GetStub(Uri actualLocation, bool isServiceUrl);
+        new IDataflowObject GetStub(Uri actualLocation, bool isServiceUrl);
 
         #endregion
     }

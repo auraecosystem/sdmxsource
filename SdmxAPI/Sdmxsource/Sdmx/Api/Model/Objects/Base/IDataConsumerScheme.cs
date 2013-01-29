@@ -27,7 +27,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ///     are not reflected in the instance of the IMaintainableObject.
         /// </summary>
         /// <value> </value>
-        IDataConsumerSchemeMutableObject MutableInstance { get; }
+        new IDataConsumerSchemeMutableObject MutableInstance { get; }
 
         #endregion
     }

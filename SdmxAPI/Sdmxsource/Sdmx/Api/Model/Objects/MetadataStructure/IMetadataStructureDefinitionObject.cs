@@ -36,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure
         ///     are not reflected in the instance of the IMaintainableObject.
         /// </summary>
         /// <value> </value>
-        IMetadataStructureDefinitionMutableObject MutableInstance { get; }
+        new IMetadataStructureDefinitionMutableObject MutableInstance { get; }
 
         /// <summary>
         ///     Gets the report structures.
@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure
         /// <param name="isServiceUrl">
         /// if true this Url will be present on the serviceURL attribute, otherwise it will be treated as a structureURL attribute
         /// </param>
-        IMetadataStructureDefinitionObject GetStub(Uri actualLocation, bool isServiceUrl);
+        new IMetadataStructureDefinitionObject GetStub(Uri actualLocation, bool isServiceUrl);
 
         #endregion
     }

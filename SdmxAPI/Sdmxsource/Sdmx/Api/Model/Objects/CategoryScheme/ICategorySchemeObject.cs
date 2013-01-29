@@ -30,7 +30,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme
         ///     are not reflected in the instance of the IMaintainableObject.
         /// </summary>
         /// <value> </value>
-        ICategorySchemeMutableObject MutableInstance { get; }
+        new ICategorySchemeMutableObject MutableInstance { get; }
 
         #endregion
 
@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme
         /// <returns>
         /// The <see cref="ICategorySchemeObject"/> .
         /// </returns>
-        ICategorySchemeObject GetStub(Uri actualLocation, bool isServiceUrl);
+        new ICategorySchemeObject GetStub(Uri actualLocation, bool isServiceUrl);
 
         #endregion
     }

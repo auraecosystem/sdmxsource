@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
         /// <summary>
         ///     Gets the maintainable parent.
         /// </summary>
-        IHierarchicalCodelistObject MaintainableParent { get; }
+        new IHierarchicalCodelistObject MaintainableParent { get; }
 
         #endregion
 

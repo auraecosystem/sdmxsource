@@ -29,7 +29,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme
         /// <summary>
         ///     Gets a reference to the category that is categorising the structure - this can not be null
         /// </summary>
-        /// <value> </value>
         ICrossReference CategoryReference { get; }
 
         /// <summary>
@@ -37,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme
         ///     are not reflected in the instance of the IMaintainableObject.
         /// </summary>
         /// <value> </value>
-        ICategorisationMutableObject MutableInstance { get; }
+        new ICategorisationMutableObject MutableInstance { get; }
 
         /// <summary>
         ///     Gets a reference to the structure that this is categorising - this can not be null
@@ -64,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme
         /// <returns>
         /// The <see cref="ICategorisationObject"/> .
         /// </returns>
-        ICategorisationObject GetStub(Uri actualLocation, bool isServiceUrl);
+        new ICategorisationObject GetStub(Uri actualLocation, bool isServiceUrl);
 
         #endregion
     }

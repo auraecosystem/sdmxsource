@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
         ///     are not reflected in the instance of the IMaintainableObject.
         /// </summary>
         /// <value> </value>
-        IHierarchicalCodelistMutableObject MutableInstance { get; }
+        new IHierarchicalCodelistMutableObject MutableInstance { get; }
 
         #endregion
 
@@ -68,7 +68,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
         /// <param name="isServiceUrl">
         /// if true this Url will be present on the serviceURL attribute, otherwise it will be treated as a structureURL attribute
         /// </param>
-        IHierarchicalCodelistObject GetStub(Uri actualLocation, bool isServiceUrl);
+        new IHierarchicalCodelistObject GetStub(Uri actualLocation, bool isServiceUrl);
 
         #endregion
     }

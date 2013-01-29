@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Process
         ///     are not reflected in the instance of the IMaintainableObject.
         /// </summary>
         /// <value> </value>
-        IProcessMutableObject MutableInstance { get; }
+        new IProcessMutableObject MutableInstance { get; }
 
         /// <summary>
         ///     Gets the child Process Steps as a copy of the underlying list.
@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Process
         /// <param name="isServiceUrl">
         /// if true this Url will be present on the serviceURL attribute, otherwise it will be treated as a structureURL attribute
         /// </param>
-        IProcessObject GetStub(Uri actualLocation, bool isServiceUrl);
+        new IProcessObject GetStub(Uri actualLocation, bool isServiceUrl);
 
         #endregion
     }

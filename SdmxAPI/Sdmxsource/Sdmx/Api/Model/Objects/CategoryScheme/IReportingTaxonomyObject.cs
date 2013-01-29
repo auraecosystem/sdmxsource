@@ -30,7 +30,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme
         ///     are not reflected in the instance of the IMaintainableObject.
         /// </summary>
         /// <value> </value>
-        IReportingTaxonomyMutableObject MutableInstance { get; }
+        new IReportingTaxonomyMutableObject MutableInstance { get; }
 
         #endregion
 
@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme
         /// <param name="isServiceUrl">
         /// if true this Url will be present on the serviceURL attribute, otherwise it will be treated as a structureURL attribute
         /// </param>
-        IReportingTaxonomyObject GetStub(Uri actualLocation, bool isServiceUrl);
+        new IReportingTaxonomyObject GetStub(Uri actualLocation, bool isServiceUrl);
 
         #endregion
     }

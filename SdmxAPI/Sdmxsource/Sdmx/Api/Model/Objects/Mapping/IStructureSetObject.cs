@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping
         ///     are not reflected in the instance of the IMaintainableObject.
         /// </summary>
         /// <value> </value>
-        IStructureSetMutableObject MutableInstance { get; }
+        new IStructureSetMutableObject MutableInstance { get; }
 
         /// <summary>
         ///     Gets the organisation scheme map list.
@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping
         /// <param name="isServiceUrl">
         /// if true this Url will be present on the serviceURL attribute, otherwise it will be treated as a structureURL attribute
         /// </param>
-        IStructureSetObject GetStub(Uri actualLocation, bool isServiceUrl);
+        new IStructureSetObject GetStub(Uri actualLocation, bool isServiceUrl);
 
         #endregion
     }

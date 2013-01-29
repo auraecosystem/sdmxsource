@@ -45,10 +45,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 
         /// <summary>
         ///     Gets the parent that this SdmxObject belongs to.
-        ///     If this is a Mainainable Object, then there will be no parent to return, so will return a value of null
+        ///     If this is a Maintainable Object, then there will be no parent to return, so will return a value of null
         /// </summary>
         /// <value> </value>
-        ISdmxStructure Parent { get; }
+        new ISdmxStructure Parent { get; }
 
         #endregion
     }

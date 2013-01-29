@@ -31,8 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ///     Gets a representation of itself in a @object which can be modified, modifications to the mutable @object
         ///     are not reflected in the instance of the IMaintainableObject.
         /// </summary>
-        /// <value> </value>
-        IAgencySchemeMutableObject MutableInstance { get; }
+        new IAgencySchemeMutableObject MutableInstance { get; }
 
         #endregion
     }

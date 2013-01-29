@@ -25,7 +25,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// <summary>
         ///     Gets an mutable representation of itself
         /// </summary>
-        IOrganisationUnitSchemeMutableObject MutableInstance { get; }
+        new IOrganisationUnitSchemeMutableObject MutableInstance { get; }
 
         #endregion
     }

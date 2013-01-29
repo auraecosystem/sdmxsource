@@ -25,7 +25,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         /// <summary>
         ///     Gets the constraint attachment.
         /// </summary>
-        IConstraintAttachment ConstraintAttachment { get; }
+        new IConstraintAttachment ConstraintAttachment { get; }
 
         /// <summary>
         ///     Gets a value indicating whether the constraint is defining the actual data present for this constraint, false if it is defining the
@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         ///     Gets the series keys that this constraint defines at ones that either do not have data, or are not allowed to have data (depending on isDefiningActualDataPresent() value)
         /// </summary>
         /// <value> </value>
-        IConstraintDataKeySet ExcludedSeriesKeys { get; }
+        new IConstraintDataKeySet ExcludedSeriesKeys { get; }
 
         /// <summary>
         ///     Gets a CubeRegion where the Keys and Attributes are defining data that is present or allowed (depending on isDefiningActualDataPresent() value)
@@ -56,14 +56,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         ///     Gets the series keys that this constraint defines at ones that either have data, or are allowed to have data (depending on isDefiningActualDataPresent() value)
         /// </summary>
         /// <value> </value>
-        IConstraintDataKeySet IncludedSeriesKeys { get; }
+        new IConstraintDataKeySet IncludedSeriesKeys { get; }
 
         /// <summary>
         ///     Gets a representation of itself in a @object which can be modified, modifications to the mutable @object
         ///     are not reflected in the instance of the IMaintainableObject.
         /// </summary>
         /// <value> </value>
-        IContentConstraintMutableObject MutableInstance { get; }
+        new IContentConstraintMutableObject MutableInstance { get; }
 
         /// <summary>
         ///     Gets the reference period.

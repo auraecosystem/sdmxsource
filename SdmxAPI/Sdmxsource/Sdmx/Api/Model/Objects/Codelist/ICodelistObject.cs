@@ -30,7 +30,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
         ///     are not reflected in the instance of the IMaintainableObject.
         /// </summary>
         /// <value> </value>
-        ICodelistMutableObject MutableInstance { get; }
+        new ICodelistMutableObject MutableInstance { get; }
 
         /// <summary>
         ///   Gets a value indicating whether the codelist is only reporting a subset of the codes.
@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
         ///     Partial codelists are used for dissemination purposes only not for reporting updates.
         /// </summary>
         /// <value> </value>
-        bool Partial { get; }
+        new bool Partial { get; }
 
         #endregion
 
@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
         /// <param name="isServiceUrl">
         /// if true this Url will be present on the serviceURL attribute, otherwise it will be treated as a structureURL attribute
         /// </param>
-        ICodelistObject GetStub(Uri actualLocation, bool isServiceUrl);
+        new ICodelistObject GetStub(Uri actualLocation, bool isServiceUrl);
 
         #endregion
     }

@@ -36,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme
         ///     are not reflected in the instance of the IMaintainableObject.
         /// </summary>
         /// <value> </value>
-        IConceptSchemeMutableObject MutableInstance { get; }
+        new IConceptSchemeMutableObject MutableInstance { get; }
 
         #endregion
 
@@ -57,7 +57,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme
         /// <param name="isServiceUrl">
         /// if true this Url will be present on the serviceURL attribute, otherwise it will be treated as a structureURL attribute
         /// </param>
-        IConceptSchemeObject GetStub(Uri actualLocation, bool isServiceUrl);
+        new IConceptSchemeObject GetStub(Uri actualLocation, bool isServiceUrl);
 
         #endregion
     }

@@ -16,7 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     #endregion
 
     /// <summary>
-    ///     Represents an SDMX Data Proivder Scheme
+    ///     Represents an SDMX Data Provider Scheme
     /// </summary>
     public interface IDataProviderScheme : IOrganisationScheme<IDataProvider>
     {
@@ -27,7 +27,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ///     are not reflected in the instance of the IMaintainableObject.
         /// </summary>
         /// <value> </value>
-        IDataProviderSchemeMutableObject MutableInstance { get; }
+        new IDataProviderSchemeMutableObject MutableInstance { get; }
 
         #endregion
     }
