@@ -8,7 +8,7 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Datastructure
+namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.DataStructure
 {
     #region Using directives
 
@@ -17,7 +17,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Datastructure
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Conceptscheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 
     #endregion
@@ -177,7 +177,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Datastructure
         /// The include.
         /// </param>
         /// <returns>
-        /// The <see cref="IList"/> .
+        /// The <see cref="IList{T}"/> .
         /// </returns>
         IList<IDimensionObjectBase> GetDimensions(params SdmxStructureType[] include);
 

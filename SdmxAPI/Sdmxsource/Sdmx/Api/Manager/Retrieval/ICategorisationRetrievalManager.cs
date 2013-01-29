@@ -14,7 +14,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Categoryscheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
 

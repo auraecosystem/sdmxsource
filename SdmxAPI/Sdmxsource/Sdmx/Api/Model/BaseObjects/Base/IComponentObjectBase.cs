@@ -13,7 +13,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base
     #region Using directives
 
     using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Conceptscheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     #endregion

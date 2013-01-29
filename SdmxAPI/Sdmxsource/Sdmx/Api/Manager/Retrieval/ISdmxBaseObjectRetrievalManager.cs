@@ -13,10 +13,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
 
     using System.Collections.Generic;
 
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Categoryscheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Conceptscheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Datastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.ConceptScheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 

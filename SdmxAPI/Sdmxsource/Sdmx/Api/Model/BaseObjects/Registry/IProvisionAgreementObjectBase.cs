@@ -12,7 +12,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Registry
     #region Using directives
 
     using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Datastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 
