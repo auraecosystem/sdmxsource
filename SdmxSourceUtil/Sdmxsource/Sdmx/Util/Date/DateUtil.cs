@@ -187,7 +187,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <param name="format">Date Format
         /// </param>
         /// <returns>
-        /// The <see cref="IList"/>.
+        /// The <see cref="IList{String}"/>.
         /// </returns>
         public static IList<string> CreateTimeValues(DateTime dateFrom, DateTime dateTo, TimeFormat format)
         {

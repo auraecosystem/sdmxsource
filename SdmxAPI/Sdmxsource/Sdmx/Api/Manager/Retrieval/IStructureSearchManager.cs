@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// The maintainable.
         /// </param>
         /// <returns>
-        /// The <see cref="IList"/> .
+        /// The <see cref="IList{ICategorisationObject}"/> .
         /// </returns>
         IList<ICategorisationObject> GetCrossReferencingCategorisations(IMaintainableObject maintainable);
 

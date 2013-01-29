@@ -31,10 +31,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         ///     Gets an empty list if no provisions match the criteria
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The structure reference.
         /// </param>
         /// <returns>
-        /// The <see cref="IList"/> .
+        /// The <see cref="IList{IProvisionAgreementMutableObject}"/> .
         /// </returns>
         IList<IProvisionAgreementMutableObject> GetProvisions(IStructureReference xref);
 

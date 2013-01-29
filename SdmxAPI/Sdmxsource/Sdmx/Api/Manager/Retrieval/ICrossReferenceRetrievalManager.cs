@@ -46,10 +46,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// The structure reference.
         /// </param>
         /// <param name="structuresEnum">
-        /// The structures enum.
+        /// The structures type.
         /// </param>
         /// <returns>
-        /// The <see cref="IList"/> .
+        /// The <see cref="IList{IMaintainableObject}"/> .
         /// </returns>
         IList<IMaintainableObject> GetCrossReferencedStructures(
             IStructureReference structureReference, params SdmxStructureType[] structuresEnum);
@@ -61,10 +61,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// The identifiable.
         /// </param>
         /// <param name="structuresEnum">
-        /// The structures enum.
+        /// The structures type.
         /// </param>
         /// <returns>
-        /// The <see cref="IList"/> .
+        /// The <see cref="IList{IMaintainableObject}"/> .
         /// </returns>
         IList<IMaintainableObject> GetCrossReferencedStructures(
             IIdentifiableObject identifiable, params SdmxStructureType[] structuresEnum);
@@ -76,10 +76,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// The structure reference.
         /// </param>
         /// <param name="structuresEnum">
-        /// The structures enum.
+        /// The structures type.
         /// </param>
         /// <returns>
-        /// The <see cref="IList"/> .
+        /// The <see cref="IList{IMaintainableObject}"/> .
         /// </returns>
         IList<IMaintainableObject> GetCrossReferencingStructures(
             IStructureReference structureReference, params SdmxStructureType[] structuresEnum);
@@ -91,10 +91,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// The identifiable.
         /// </param>
         /// <param name="structuresEnum">
-        /// The structures enum.
+        /// The structures type.
         /// </param>
         /// <returns>
-        /// The <see cref="IList"/> .
+        /// The <see cref="IList{IMaintainableObject}"/> .
         /// </returns>
         IList<IMaintainableObject> GetCrossReferencingStructures(
             IIdentifiableObject identifiable, params SdmxStructureType[] structuresEnum);

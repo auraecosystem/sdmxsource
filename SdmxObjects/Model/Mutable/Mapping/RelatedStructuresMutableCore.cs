@@ -1,5 +1,5 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="RelatedStructuresMutableBeanImpl.cs" company="EUROSTAT">
+// <copyright file="RelatedStructuresMutableCore.cs" company="EUROSTAT">
 //   TODO
 // </copyright>
 // <summary>
@@ -30,32 +30,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <summary>
         ///   The category scheme ref.
         /// </summary>
-        private IList<IStructureReference> categorySchemeRef;
+        private readonly IList<IStructureReference> _categorySchemeRef;
 
         /// <summary>
         ///   The concept scheme ref.
         /// </summary>
-        private IList<IStructureReference> conceptSchemeRef;
+        private readonly IList<IStructureReference> _conceptSchemeRef;
 
         /// <summary>
         ///   The hier codelist ref.
         /// </summary>
-        private IList<IStructureReference> hierCodelistRef;
+        private readonly IList<IStructureReference> _hierCodelistRef;
 
         /// <summary>
         ///   The key family ref.
         /// </summary>
-        private IList<IStructureReference> keyFamilyRef;
+        private readonly IList<IStructureReference> _keyFamilyRef;
 
         /// <summary>
         ///   The metadata structure ref.
         /// </summary>
-        private IList<IStructureReference> metadataStructureRef;
+        private readonly IList<IStructureReference> _metadataStructureRef;
 
         /// <summary>
         ///   The org scheme ref.
         /// </summary>
-        private IList<IStructureReference> orgSchemeRef;
+        private readonly IList<IStructureReference> _orgSchemeRef;
 
         #endregion
 
@@ -78,12 +78,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         public RelatedStructuresMutableCore(IRelatedStructures relStrucType)
             : base(relStrucType)
         {
-            this.keyFamilyRef = this.ConvertList(relStrucType.DataStructureRef);
-            this.metadataStructureRef = this.ConvertList(relStrucType.MetadataStructureRef);
-            this.conceptSchemeRef = this.ConvertList(relStrucType.ConceptSchemeRef);
-            this.categorySchemeRef = this.ConvertList(relStrucType.CategorySchemeRef);
-            this.orgSchemeRef = this.ConvertList(relStrucType.OrgSchemeRef);
-            this.hierCodelistRef = this.ConvertList(relStrucType.HierCodelistRef);
+            this._keyFamilyRef = ConvertList(relStrucType.DataStructureRef);
+            this._metadataStructureRef = ConvertList(relStrucType.MetadataStructureRef);
+            this._conceptSchemeRef = ConvertList(relStrucType.ConceptSchemeRef);
+            this._categorySchemeRef = ConvertList(relStrucType.CategorySchemeRef);
+            this._orgSchemeRef = ConvertList(relStrucType.OrgSchemeRef);
+            this._hierCodelistRef = ConvertList(relStrucType.HierCodelistRef);
         }
 
         #endregion
@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this.categorySchemeRef;
+                return this._categorySchemeRef;
             }
         }
 
@@ -108,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this.conceptSchemeRef;
+                return this._conceptSchemeRef;
             }
         }
 
@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this.keyFamilyRef;
+                return this._keyFamilyRef;
             }
         }
 
@@ -130,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return new ReadOnlyCollection<IStructureReference>(this.hierCodelistRef);
+                return new ReadOnlyCollection<IStructureReference>(this._hierCodelistRef);
             }
         }
 
@@ -141,7 +141,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return new ReadOnlyCollection<IStructureReference>(this.metadataStructureRef);
+                return new ReadOnlyCollection<IStructureReference>(this._metadataStructureRef);
             }
         }
 
@@ -152,7 +152,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return new ReadOnlyCollection<IStructureReference>(this.orgSchemeRef);
+                return new ReadOnlyCollection<IStructureReference>(this._orgSchemeRef);
             }
         }
 
@@ -167,9 +167,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// The input list. 
         /// </param>
         /// <returns>
-        /// The <see cref="IList"/> . 
+        /// The <see cref="IList{IStructureReference}"/> . 
         /// </returns>
-        private IList<IStructureReference> ConvertList(IList<ICrossReference> inputList)
+        private static IList<IStructureReference> ConvertList(IEnumerable<ICrossReference> inputList)
         {
             IList<IStructureReference> returnList = new List<IStructureReference>();
             if (inputList != null)

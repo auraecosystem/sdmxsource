@@ -178,7 +178,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// The text. 
         /// </param>
         /// <returns>
-        /// The <see cref="TextType[]"/> . 
+        /// The <see cref="TextType"/> array. 
         /// </returns>
         public static Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType[] UnwrapTextType(
             IList<ITextTypeWrapper> text)
@@ -206,7 +206,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// The parent. 
         /// </param>
         /// <returns>
-        /// The <see cref="IList"/> . 
+        /// The <see cref="IList{ITextTypeWrapper}"/> . 
         /// </returns>
         public static IList<ITextTypeWrapper> WrapTextTypeV1(
             IEnumerable<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> textTypeList, ISdmxObject parent)
@@ -237,7 +237,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// The parent. 
         /// </param>
         /// <returns>
-        /// The <see cref="IList"/> . 
+        /// The <see cref="IList{ITextTypeWrapper}"/> . 
         /// </returns>
         public static IList<ITextTypeWrapper> WrapTextTypeV2(
             IList<Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType> textTypeList, ISdmxObject parent)
@@ -270,7 +270,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// <typeparam name="T">Generic type param of type TextType
         /// </typeparam>
         /// <returns>
-        /// The <see cref="IList"/> . 
+        /// The <see cref="IList{ITextTypeWrapper}"/> . 
         /// </returns>
         public static IList<ITextTypeWrapper> WrapTextTypeV21<T>(IEnumerable<T> textTypeList, ISdmxObject parent)
             where T : Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType
@@ -301,7 +301,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// The parent. 
         /// </param>
         /// <returns>
-        /// The <see cref="IList"/> . 
+        /// The <see cref="IList{ITextTypeWrapper}"/> . 
         /// </returns>
         public static IList<ITextTypeWrapper> WrapTextTypeV21(IEnumerable<Name> textTypeList, ISdmxObject parent)
         {
@@ -331,7 +331,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// The parent. 
         /// </param>
         /// <returns>
-        /// The <see cref="IList"/> . 
+        /// The <see cref="IList{ITextTypeWrapper}"/> . 
         /// </returns>
         public static IList<ITextTypeWrapper> WrapTextTypeV21(IEnumerable<Description> textTypeList, ISdmxObject parent)
         {

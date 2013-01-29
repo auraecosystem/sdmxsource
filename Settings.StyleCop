@@ -16,6 +16,7 @@
       <Value>metadataflow</Value>
       <Value>metadataflows</Value>
       <Value>categorising</Value>
+      <Value>maintainables</Value>
     </CollectionProperty>
   </GlobalSettings>
   <Parsers>
