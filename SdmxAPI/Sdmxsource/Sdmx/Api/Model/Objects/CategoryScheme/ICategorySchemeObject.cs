@@ -13,7 +13,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Categoryscheme
 
     using System;
 
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Categoryscheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     #endregion
