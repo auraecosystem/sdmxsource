@@ -6,7 +6,6 @@
 //   The rest data query.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
     using System;
@@ -23,68 +22,68 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>
-    ///   The rest data query.
+    ///     The rest data query.
     /// </summary>
     public class RESTDataQuery
     {
-        #region Static Fields
+        #region Constants
 
         /// <summary>
-        ///   The all.
+        ///     The all.
         /// </summary>
         public const string All = "ALL";
-        
+
         #endregion
 
         #region Fields
 
         /// <summary>
-        ///   The query list.
+        ///     The query list.
         /// </summary>
         private readonly IList<ISet<string>> _queryList;
 
         /// <summary>
-        ///   The dimension at observation.
+        ///     The dimension at observation.
         /// </summary>
         private string _dimensionAtObservation;
 
         /// <summary>
-        ///   The end period.
+        ///     The end period.
         /// </summary>
         private ISdmxDate _endPeriod;
 
         /// <summary>
-        ///   The flow ref.
+        ///     The flow ref.
         /// </summary>
         private IStructureReference _flowRef;
 
         /// <summary>
-        ///   The max obs.
-        /// </summary>
-        private int _maxObs;
-
-        /// <summary>
-        ///   The order asc.
+        ///     The order asc.
         /// </summary>
         private bool _isOrderAsc;
 
         /// <summary>
-        ///   The provider ref.
+        ///     The max obs.
+        /// </summary>
+        private int _maxObs;
+
+        /// <summary>
+        ///     The provider ref.
         /// </summary>
         private IStructureReference _providerRef;
 
         /// <summary>
-        ///   The query detail.
+        ///     The query detail.
         /// </summary>
         private DataQueryDetail _queryDetail;
 
         /// <summary>
-        ///   The start period.
+        ///     The start period.
         /// </summary>
         private ISdmxDate _startPeriod;
 
         /// <summary>
-        ///   The updated after.
+        ///     The updated after.
         /// </summary>
         private ISdmxDate _updatedAfter;
 
@@ -93,11 +92,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RESTDataQuery"/> class. 
-        ///   Constructs a data query off a full or partial REST Url - the Url must start before the Data segment and be complete, example input:
-        ///   /Data/IMF,PGI,1.0/156.BCA.BOP.LB.Q?detail=full
+        /// Initializes a new instance of the <see cref="RESTDataQuery"/> class.
+        ///     Constructs a data query off a full or partial REST Url - the Url must start before the Data segment and be complete, example input:
+        ///     /Data/IMF,PGI,1.0/156.BCA.BOP.LB.Q?detail=full
         /// </summary>
-        /// <param name="restString">Rest Url </param>
+        /// <param name="restString">
+        /// Rest Url 
+        /// </param>
         public RESTDataQuery(string restString)
         {
             this._queryList = new List<ISet<string>>();
@@ -127,10 +128,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// Initializes a new instance of the <see cref="RESTDataQuery"/> class.
         /// </summary>
         /// <param name="queryString">
-        /// The query string. 
+        /// The query string.
         /// </param>
         /// <param name="queryParameters">
-        /// The query parameters. 
+        /// The query parameters.
         /// </param>
         public RESTDataQuery(IList<string> queryString, IDictionary<string, string> queryParameters)
         {
@@ -145,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         #region Public Properties
 
         /// <summary>
-        ///   Gets or sets the dimension at observation.
+        ///     Gets or sets the dimension at observation.
         /// </summary>
         public string DimensionAtObservation
         {
@@ -161,7 +162,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        ///   Gets the max obs.
+        ///     Gets a value indicating whether order asc.
+        /// </summary>
+        public bool IsOrderAsc
+        {
+            get
+            {
+                return this._isOrderAsc;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the max obs.
         /// </summary>
         public int MaxObs
         {
@@ -172,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        ///   Gets or sets the order.
+        ///     Gets or sets the order.
         /// </summary>
         /// <exception cref="ValidationException">Throws Validate exception.</exception>
         public string Order
@@ -205,18 +217,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        ///   Gets a value indicating whether order asc.
-        /// </summary>
-        public bool IsOrderAsc
-        {
-            get
-            {
-                return this._isOrderAsc;
-            }
-        }
-
-        /// <summary>
-        ///   Gets the provider ref.
+        ///     Gets the provider ref.
         /// </summary>
         public IStructureReference ProviderRef
         {
@@ -227,7 +228,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        ///   Gets the query detail.
+        ///     Gets the query detail.
         /// </summary>
         public DataQueryDetail QueryDetail
         {
@@ -238,7 +239,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        ///   Gets the query list.
+        ///     Gets the query list.
         /// </summary>
         public IList<ISet<string>> QueryList
         {
@@ -249,7 +250,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        ///   Gets the updated after.
+        ///     Gets the updated after.
         /// </summary>
         public ISdmxDate UpdatedAfter
         {
@@ -261,200 +262,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
         #endregion
 
-        #region Properties
-
-        /// <summary>
-        ///   Sets the detail.
-        /// </summary>
-        private string Detail
-        {
-            set
-            {
-                this._queryDetail = DataQueryDetail.ParseString(value);
-            }
-        }
-
-        /// <summary>
-        ///   Sets the end period.
-        /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
-        private string EndPeriod
-        {
-            set
-            {
-                try
-                {
-                    this._endPeriod = new SdmxDateCore(value);
-                }
-                catch (FormatException)
-                {
-                    throw new ValidationException("Could not format 'endPeriod' value " + value + " as a date");
-                }
-            }
-        }
-
-        /// <summary>
-        ///   Sets the first x obs.
-        /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
-        private string FirstXObs
-        {
-            set
-            {
-                try
-                {
-                    this._maxObs = int.Parse(value, NumberStyles.Any);
-                    this._isOrderAsc = true;
-                }
-                catch (FormatException)
-                {
-                    throw new ValidationException(
-                        "Query parameter 'firstNObservations' expects an Integer, was given: " + value);
-                }
-            }
-        }
-
-        /// <summary>
-        ///   Sets the flow ref.
-        /// </summary>
-        private string FlowRef
-        {
-            set
-            {
-                if (!value.Equals(All))
-                {
-                    this._flowRef = ParseFlowRef(value);
-                }
-            }
-        }
-
-        /// <summary>
-        ///   Sets the key.
-        /// </summary>
-        private string Key
-        {
-            set
-            {
-                if (!value.Equals(All))
-                {
-                    var r = new Regex("\\.");
-                    string[] split = r.Split(value, int.MaxValue);
-                    foreach (string currentKey in split)
-                    {
-                        ISet<string> selectionsList = new HashSet<string>();
-                        this._queryList.Add(selectionsList);
-
-                        foreach (string currentSelection in Regex.Split(currentKey, "\\+"))
-                        {
-                            if (!string.IsNullOrWhiteSpace(currentSelection))
-                            {
-                                selectionsList.Add(currentSelection);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        ///   Sets the last x obs.
-        /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
-        private string LastXObs
-        {
-            set
-            {
-                try
-                {
-                    this._maxObs = int.Parse(value, NumberStyles.Any);
-                    this._isOrderAsc = false;
-                }
-                catch (FormatException)
-                {
-                    throw new ValidationException(
-                        "Query parameter 'lastNObservations' expects an Integer, was given: " + value);
-                }
-            }
-        }
-
-        /// <summary>
-        ///   Sets the provider.
-        /// </summary>
-        private string Provider
-        {
-            set
-            {
-                if (!value.Equals(All))
-                {
-                    this._providerRef = ParseProviderRef(value);
-                }
-            }
-        }
-
-        /// <summary>
-        ///   Sets the start period.
-        /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
-        private string StartPeriod
-        {
-            set
-            {
-                try
-                {
-                    this._startPeriod = new SdmxDateCore(value);
-                }
-                catch (FormatException)
-                {
-                    throw new ValidationException("Could not format 'startPeriod' value " + value + " as a date");
-                }
-            }
-        }
-
-        /// <summary>
-        ///   Sets the updated after date.
-        /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
-        private string UpdatedAfterDate
-        {
-            set
-            {
-                try
-                {
-                    this._updatedAfter = new SdmxDateCore(value);
-                }
-                catch (FormatException)
-                {
-                    throw new ValidationException("Could not format 'updatedAfter' value " + value + " as a date");
-                }
-            }
-        }
-
-        #endregion
-
         #region Public Methods and Operators
 
         /// <summary>
-        ///   The get end period.
+        ///     The get end period.
         /// </summary>
-        /// <returns> The <see cref="ISdmxDate" /> . </returns>
+        /// <returns>
+        ///     The <see cref="ISdmxDate" /> .
+        /// </returns>
         public ISdmxDate GetEndPeriod()
         {
             return this._endPeriod;
         }
 
         /// <summary>
-        ///   The get flow ref.
+        ///     The get flow ref.
         /// </summary>
-        /// <returns> The <see cref="IStructureReference" /> . </returns>
+        /// <returns>
+        ///     The <see cref="IStructureReference" /> .
+        /// </returns>
         public IStructureReference GetFlowRef()
         {
             return this._flowRef;
         }
 
         /// <summary>
-        ///   The get start period.
+        ///     The get start period.
         /// </summary>
-        /// <returns> The <see cref="ISdmxDate" /> . </returns>
+        /// <returns>
+        ///     The <see cref="ISdmxDate" /> .
+        /// </returns>
         public ISdmxDate GetStartPeriod()
         {
             return this._startPeriod;
@@ -468,10 +305,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// The parse flow ref.
         /// </summary>
         /// <param name="str">
-        /// The message. 
+        /// The message.
         /// </param>
         /// <returns>
-        /// The <see cref="IStructureReference"/> . 
+        /// The <see cref="IStructureReference"/> .
         /// </returns>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
@@ -481,35 +318,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             string[] split = Regex.Split(str, ",");
             if (split.Length > 3)
             {
-                throw new ValidationException(
-                    "Unexpected number of reference arguments (, seperated) for reference: " + str
-                    + " - expecting a maximum of three arguments (Agency Id, Id, and Version)");
+                throw new ValidationException("Unexpected number of reference arguments (, seperated) for reference: " + str + " - expecting a maximum of three arguments (Agency Id, Id, and Version)");
             }
 
             if (split.Length == 3)
             {
-                return new StructureReferenceImpl(
-                    split[0], split[1], split[2], SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
+                return new StructureReferenceImpl(split[0], split[1], split[2], SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
             }
 
             if (split.Length == 2)
             {
-                return new StructureReferenceImpl(
-                    split[0], split[1], null, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
+                return new StructureReferenceImpl(split[0], split[1], null, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
             }
 
-            return new StructureReferenceImpl(
-                null, split[0], null, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
+            return new StructureReferenceImpl(null, split[0], null, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
         }
 
         /// <summary>
         /// The parse provider ref.
         /// </summary>
         /// <param name="str">
-        /// The message. 
+        /// The message.
         /// </param>
         /// <returns>
-        /// The <see cref="IStructureReference"/> . 
+        /// The <see cref="IStructureReference"/> .
         /// </returns>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
@@ -519,34 +351,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             string[] split = Regex.Split(str, ",");
             if (split.Length > 2)
             {
-                throw new ValidationException(
-                    "Unexpected number of data provider reference arguments (, seperated) for reference: " + str
-                    + " - expecting a maximum of two arguments (Agency Id, Id)");
+                throw new ValidationException("Unexpected number of data provider reference arguments (, seperated) for reference: " + str + " - expecting a maximum of two arguments (Agency Id, Id)");
             }
 
             if (split.Length == 2)
             {
-                return new StructureReferenceImpl(
-                    split[0], 
-                    DataProviderScheme.FixedId, 
-                    DataProviderScheme.FixedVersion, 
-                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider), 
-                    split[1]);
+                return new StructureReferenceImpl(split[0], DataProviderScheme.FixedId, DataProviderScheme.FixedVersion, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider), split[1]);
             }
 
-            return new StructureReferenceImpl(
-                null, 
-                DataProviderScheme.FixedId, 
-                DataProviderScheme.FixedVersion, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider), 
-                split[0]);
+            return new StructureReferenceImpl(null, DataProviderScheme.FixedId, DataProviderScheme.FixedVersion, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider), split[0]);
         }
 
         /// <summary>
         /// The parser query parameters.
         /// </summary>
         /// <param name="parameters">
-        /// The parameters. 
+        /// The parameters.
         /// </param>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
@@ -559,23 +379,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 {
                     if (key.Equals("startPeriod", StringComparison.InvariantCultureIgnoreCase))
                     {
-                        this.StartPeriod = parameters[key];
+                        this.SetStartPeriod(parameters[key]);
                     }
                     else if (key.Equals("endPeriod", StringComparison.InvariantCultureIgnoreCase))
                     {
-                        this.EndPeriod = parameters[key];
+                        this.SetEndPeriod(parameters[key]);
                     }
                     else if (key.Equals("updatedAfter", StringComparison.InvariantCultureIgnoreCase))
                     {
-                        this.UpdatedAfterDate = parameters[key];
+                        this.SetUpdatedAfterDate(parameters[key]);
                     }
                     else if (key.Equals("firstNObservations", StringComparison.InvariantCultureIgnoreCase))
                     {
-                        this.FirstXObs = parameters[key];
+                        this.SetFirstXObs(parameters[key]);
                     }
                     else if (key.Equals("lastNObservations", StringComparison.InvariantCultureIgnoreCase))
                     {
-                        this.LastXObs = parameters[key];
+                        this.SetLastXObs(parameters[key]);
                     }
                     else if (key.Equals("dimensionAtObservation", StringComparison.InvariantCultureIgnoreCase))
                     {
@@ -583,14 +403,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     }
                     else if (key.Equals("detail", StringComparison.InvariantCultureIgnoreCase))
                     {
-                        this.Detail = parameters[key];
+                        this.SetDetail(parameters[key]);
                     }
                     else
                     {
                         throw new ValidationException(
-                            "Unknown query parameter : " + key
-                            +
-                            " allowed parameters [startPeriod, endPeriod, updatedAfter, firstNObservations, lastNObservations, dimensionAtObservation, detail]");
+                            "Unknown query parameter : " + key + " allowed parameters [startPeriod, endPeriod, updatedAfter, firstNObservations, lastNObservations, dimensionAtObservation, detail]");
                     }
                 }
             }
@@ -600,7 +418,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// The parser query string.
         /// </summary>
         /// <param name="queryString">
-        /// The query string. 
+        /// The query string.
         /// </param>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
@@ -612,22 +430,196 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new ValidationException("Data query expected to contain Flow as the second argument");
             }
 
-            this.FlowRef = queryString[1];
+            this.SetFlowRef(queryString[1]);
 
             if (queryString.Count < 3)
             {
                 throw new ValidationException("Data query expected to contain a Key as the third argument");
             }
 
-            this.Key = queryString[2];
+            this.SetKey(queryString[2]);
             if (queryString.Count > 3)
             {
-                this.Provider = queryString[3];
+                this.SetProvider(queryString[3]);
             }
 
             if (queryString.Count > 4)
             {
                 throw new ValidationException("Data query expected unexpected 4th argument");
+            }
+        }
+
+        /// <summary>
+        /// Sets the detail.
+        /// </summary>
+        /// <param name="value">
+        /// The value.
+        /// </param>
+        private void SetDetail(string value)
+        {
+            this._queryDetail = DataQueryDetail.ParseString(value);
+        }
+
+        /// <summary>
+        /// Sets the end period.
+        /// </summary>
+        /// <param name="value">
+        /// The value.
+        /// </param>
+        /// <exception cref="ValidationException">
+        /// Throws Validate exception.
+        /// </exception>
+        private void SetEndPeriod(string value)
+        {
+            try
+            {
+                this._endPeriod = new SdmxDateCore(value);
+            }
+            catch (FormatException)
+            {
+                throw new ValidationException("Could not format 'endPeriod' value " + value + " as a date");
+            }
+        }
+
+        /// <summary>
+        /// Sets the first x obs.
+        /// </summary>
+        /// <param name="value">
+        /// The value.
+        /// </param>
+        /// <exception cref="ValidationException">
+        /// Throws Validate exception.
+        /// </exception>
+        private void SetFirstXObs(string value)
+        {
+            try
+            {
+                this._maxObs = int.Parse(value, NumberStyles.Any);
+                this._isOrderAsc = true;
+            }
+            catch (FormatException)
+            {
+                throw new ValidationException("Query parameter 'firstNObservations' expects an Integer, was given: " + value);
+            }
+        }
+
+        /// <summary>
+        /// Sets the flow ref.
+        /// </summary>
+        /// <param name="value">
+        /// The value.
+        /// </param>
+        private void SetFlowRef(string value)
+        {
+            if (!value.Equals(All))
+            {
+                this._flowRef = ParseFlowRef(value);
+            }
+        }
+
+        /// <summary>
+        /// Sets the key.
+        /// </summary>
+        /// <param name="value">
+        /// The value.
+        /// </param>
+        private void SetKey(string value)
+        {
+            if (!value.Equals(All))
+            {
+                var r = new Regex("\\.");
+                string[] split = r.Split(value, int.MaxValue);
+                foreach (string currentKey in split)
+                {
+                    ISet<string> selectionsList = new HashSet<string>();
+                    this._queryList.Add(selectionsList);
+
+                    foreach (string currentSelection in Regex.Split(currentKey, "\\+"))
+                    {
+                        if (!string.IsNullOrWhiteSpace(currentSelection))
+                        {
+                            selectionsList.Add(currentSelection);
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Sets the last x obs.
+        /// </summary>
+        /// <param name="value">
+        /// The value.
+        /// </param>
+        /// <exception cref="ValidationException">
+        /// Throws Validate exception.
+        /// </exception>
+        private void SetLastXObs(string value)
+        {
+            try
+            {
+                this._maxObs = int.Parse(value, NumberStyles.Any);
+                this._isOrderAsc = false;
+            }
+            catch (FormatException)
+            {
+                throw new ValidationException("Query parameter 'lastNObservations' expects an Integer, was given: " + value);
+            }
+        }
+
+        /// <summary>
+        /// Sets the provider.
+        /// </summary>
+        /// <param name="value">
+        /// The value.
+        /// </param>
+        private void SetProvider(string value)
+        {
+            if (!value.Equals(All))
+            {
+                this._providerRef = ParseProviderRef(value);
+            }
+        }
+
+        /// <summary>
+        /// Sets the start period.
+        /// </summary>
+        /// <param name="value">
+        /// The value.
+        /// </param>
+        /// <exception cref="ValidationException">
+        /// Throws Validate exception.
+        /// </exception>
+        private void SetStartPeriod(string value)
+        {
+            try
+            {
+                this._startPeriod = new SdmxDateCore(value);
+            }
+            catch (FormatException)
+            {
+                throw new ValidationException("Could not format 'startPeriod' value " + value + " as a date");
+            }
+        }
+
+        /// <summary>
+        /// Sets the updated after date.
+        /// </summary>
+        /// <param name="value">
+        /// The value.
+        /// </param>
+        /// <exception cref="ValidationException">
+        /// Throws Validate exception.
+        /// </exception>
+        private void SetUpdatedAfterDate(string value)
+        {
+            try
+            {
+                this._updatedAfter = new SdmxDateCore(value);
+            }
+            catch (FormatException)
+            {
+                throw new ValidationException("Could not format 'updatedAfter' value " + value + " as a date");
             }
         }
 

@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         ///     are not reflected in the instance of the RegistrationMutableObject.
         /// </summary>
         /// <value> </value>
-        IRegistrationMutableObject MutableInstance { get; }
+        new IRegistrationMutableObject MutableInstance { get; }
 
         /// <summary>
         ///     Gets the provision agreement ref.

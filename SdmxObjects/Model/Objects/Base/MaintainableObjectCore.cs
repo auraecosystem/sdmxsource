@@ -485,7 +485,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   Gets or sets the end date.
         /// </summary>
-        public virtual ISdmxDate EndDate
+        public ISdmxDate EndDate
         {
             get
             {
@@ -537,7 +537,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   Gets or sets the start date.
         /// </summary>
-        public virtual ISdmxDate StartDate
+        public ISdmxDate StartDate
         {
             get
             {

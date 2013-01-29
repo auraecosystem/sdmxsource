@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         ///     are not reflected in the instance of the IMaintainableObject.
         /// </summary>
         /// <value> </value>
-        IProvisionAgreementMutableObject MutableInstance { get; }
+        new IProvisionAgreementMutableObject MutableInstance { get; }
 
         /// <summary>
         ///     Gets the reference to the flow, this will either be a dataflow or metadataflow reference.

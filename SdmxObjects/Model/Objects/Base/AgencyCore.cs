@@ -141,11 +141,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   Gets the urn.
         /// </summary>
-        public string Urn
+        public override Uri Urn
         {
             get
             {
-                return this.StructureType.UrnPrefix + this.FullId;
+                return new Uri(this.StructureType.UrnPrefix + this.FullId);
             }
         }
 

@@ -14,6 +14,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     public enum SubscriptionEnumType
     {
         /// <summary>
+        /// The NULL value, not set.
+        /// </summary>
+        Null,
+
+        /// <summary>
         ///     The data registration.
         /// </summary>
         DataRegistration, 

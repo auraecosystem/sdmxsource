@@ -277,7 +277,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     Gets the urn.
         /// </summary>
-        public Uri Urn
+        public virtual Uri Urn
         {
             get
             {
