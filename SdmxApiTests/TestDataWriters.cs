@@ -36,9 +36,9 @@ namespace SdmxApiTests
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Springutil.Xml;
     using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Util.Io;
+    using Org.Sdmxsource.XmlHelper;
 
     /// <summary>
     ///     Test unit for SDMX Data Writers

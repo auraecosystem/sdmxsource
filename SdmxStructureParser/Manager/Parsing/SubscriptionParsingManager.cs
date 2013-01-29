@@ -19,7 +19,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.SubscriptionObjects;
-    using Org.Sdmxsource.Springutil.Xml;
+    using Org.Sdmxsource.XmlHelper;
 
     using SubmitSubscriptionsRequestType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.SubmitSubscriptionsRequestType;
 

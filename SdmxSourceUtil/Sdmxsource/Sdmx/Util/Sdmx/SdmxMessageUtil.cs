@@ -17,7 +17,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Util.Exception;
-    using Org.Sdmxsource.Sdmx.Util.Stax;
+    using Org.Sdmxsource.Sdmx.Util.Xml;
 
     /// <summary>
     /// The <c>SDMX</c> message utility class

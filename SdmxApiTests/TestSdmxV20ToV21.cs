@@ -20,8 +20,8 @@ namespace SdmxApiTests
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager;
-    using Org.Sdmxsource.Springutil.Xml;
     using Org.Sdmxsource.Util.Io;
+    using Org.Sdmxsource.XmlHelper;
 
     /// <summary>
     /// Test unit for <see cref="StructureWritingManager"/>

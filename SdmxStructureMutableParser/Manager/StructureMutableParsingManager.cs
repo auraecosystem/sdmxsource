@@ -18,6 +18,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
     using Estat.Sri.SdmxStructureMutableParser.Model;
     using Estat.Sri.SdmxXmlConstants;
 
+    using Org.Sdmxsource.XmlHelper;
+
     using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -32,7 +34,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
     using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
-    using Org.Sdmxsource.Springutil.Xml;
     using Org.Sdmxsource.Util.Io;
 
     /// <summary>

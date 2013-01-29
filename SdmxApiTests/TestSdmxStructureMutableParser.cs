@@ -30,8 +30,8 @@ namespace SdmxApiTests
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Springutil.Xml;
     using Org.Sdmxsource.Util.Io;
+    using Org.Sdmxsource.XmlHelper;
 
     /// <summary>
     ///     Test unit for

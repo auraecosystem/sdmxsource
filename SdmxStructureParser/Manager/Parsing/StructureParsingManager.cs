@@ -13,6 +13,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     using System.IO;
     using System.Xml;
 
+    using Org.Sdmxsource.XmlHelper;
+
     using log4net;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10;
@@ -28,7 +30,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
-    using Org.Sdmxsource.Springutil.Xml;
     using Org.Sdmxsource.Util.Log;
 
     using Structure = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.Structure;

@@ -15,7 +15,7 @@ namespace Org.Sdmxsource.Util.Io
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
-    using Org.Sdmxsource.Springutil.Xml;
+    using Org.Sdmxsource.XmlHelper;
 
     /// <summary>
     /// Implementation of <see cref="ISdmxXmlStream"/> for XML streaming and carrying SDMX-ML message information. Note <see cref="IReadableDataLocation.InputStream"/> and <see cref="IWriteableDataLocation.OutputStream"/> are not implemented.

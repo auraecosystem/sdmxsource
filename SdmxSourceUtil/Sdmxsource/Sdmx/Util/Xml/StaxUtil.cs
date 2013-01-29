@@ -7,7 +7,7 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Org.Sdmxsource.Sdmx.Util.Stax
+namespace Org.Sdmxsource.Sdmx.Util.Xml
 {
     using System;
     using System.IO;

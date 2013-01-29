@@ -17,8 +17,8 @@ namespace ReUsingExamples.Structure
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Springutil.Xml;
     using Org.Sdmxsource.Util.Io;
+    using Org.Sdmxsource.XmlHelper;
 
     /// <summary>
     /// The re using structure parsing manager.

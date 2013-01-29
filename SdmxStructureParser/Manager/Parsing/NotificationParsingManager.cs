@@ -12,6 +12,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     using System.IO;
     using System.Xml;
 
+    using Org.Sdmxsource.XmlHelper;
+
     using log4net;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.message;
@@ -21,7 +23,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
-    using Org.Sdmxsource.Springutil.Xml;
     using Org.Sdmxsource.Util.Log;
 
     /// <summary>

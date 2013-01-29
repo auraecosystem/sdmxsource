@@ -19,8 +19,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
-    using Org.Sdmxsource.Springutil.Xml;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.XmlHelper;
 
     /// <summary>
     ///     The provision parsing manager implementation.

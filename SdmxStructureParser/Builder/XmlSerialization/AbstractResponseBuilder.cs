@@ -18,8 +18,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
-    using Org.Sdmxsource.Springutil.Xml;
     using Org.Sdmxsource.Util.Xml;
+    using Org.Sdmxsource.XmlHelper;
 
     /// <summary>
     /// The abstract response builder.

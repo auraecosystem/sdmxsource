@@ -81,9 +81,7 @@
     <Compile Include="Sdmxsource\Sdmx\Util\Exception\SchemaValidationException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Sdmx\SdmxMessageUtil.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Sort\MaintainableSortByIdentifiers.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Stax\StaxUtil.cs" />
-    <Compile Include="Sdmxsource\Springutil\Xml\XmlEmbededResourceResolver.cs" />
-    <Compile Include="Sdmxsource\Springutil\Xml\XMLParser.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Xml\StaxUtil.cs" />
     <Compile Include="Sdmxsource\Util\Collections\DictionaryOfLists.cs" />
     <Compile Include="Sdmxsource\Util\Collections\DictionaryOfSets.cs" />
     <Compile Include="Sdmxsource\Util\Email\EmailValidation.cs">
@@ -145,6 +143,8 @@
     <Compile Include="Sdmxsource\Util\Xml\XmlUtil.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Sdmxsource\XmlHelper\XmlEmbededResourceResolver.cs" />
+    <Compile Include="Sdmxsource\XmlHelper\XMLParser.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj">

@@ -12,7 +12,7 @@ namespace SdmxApiTests.UtilTests
 
     using NUnit.Framework;
 
-    using Org.Sdmxsource.Sdmx.Util.Stax;
+    using Org.Sdmxsource.Sdmx.Util.Xml;
 
     /// <summary>
     ///     Test unit for <see cref="StaxUtil" />

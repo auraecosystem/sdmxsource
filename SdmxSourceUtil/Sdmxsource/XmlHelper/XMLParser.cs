@@ -6,7 +6,7 @@
 //   The xml parser.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace Org.Sdmxsource.Springutil.Xml
+namespace Org.Sdmxsource.XmlHelper
 {
     using System;
     using System.Collections.Generic;
@@ -15,12 +15,12 @@ namespace Org.Sdmxsource.Springutil.Xml
     using System.Xml;
     using System.Xml.Schema;
 
-    using log4net;
-
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Util.Log;
+
+    using log4net;
 
     /// <summary>
     ///     The xml parser.

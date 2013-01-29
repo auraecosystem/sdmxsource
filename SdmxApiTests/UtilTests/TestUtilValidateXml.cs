@@ -15,8 +15,7 @@ namespace SdmxApiTests.UtilTests
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    
-    using Org.Sdmxsource.Springutil.Xml;
+    using Org.Sdmxsource.XmlHelper;
 
     /// <summary>
     ///     The test validate xml.
