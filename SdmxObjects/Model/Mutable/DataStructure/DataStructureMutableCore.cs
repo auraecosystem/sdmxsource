@@ -1,5 +1,5 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="DataStructureMutableBeanImpl.cs" company="EUROSTAT">
+// <copyright file="DataStructureMutableCore.cs" company="EUROSTAT">
 //   TODO
 // </copyright>
 // <summary>
@@ -163,7 +163,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return new KeyFamilyObj(this);
+                return new DataStructureObjectCore(this);
             }
         }
 
@@ -188,7 +188,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// </summary>
         public virtual IPrimaryMeasureMutableObject PrimaryMeasure
         {
-
             get
             {
                 var measureListMutableObject = this._measureList;

@@ -86,10 +86,10 @@
     <Compile Include="Model\Objects\ConceptScheme\ConceptSchemeObjectCore.cs" />
     <Compile Include="Model\Objects\DataStructure\AttributeObjectCore.cs" />
     <Compile Include="Model\Objects\DataStructure\AttributeListCore.cs" />
-    <Compile Include="Model\Objects\DataStructure\CrossSectionalKeyFamilyObj.cs" />
+    <Compile Include="Model\Objects\DataStructure\CrossSectionalDataStructureObjectCore.cs" />
     <Compile Include="Model\Objects\DataStructure\CrossSectionalMeasureCore.cs" />
     <Compile Include="Model\Objects\DataStructure\DataflowObjectCore.cs" />
-    <Compile Include="Model\Objects\DataStructure\keyFamilyObj.cs" />
+    <Compile Include="Model\Objects\DataStructure\DataStructureObjectCore.cs" />
     <Compile Include="Model\Objects\DataStructure\DimensionCore.cs" />
     <Compile Include="Model\Objects\DataStructure\DimensionListCore.cs" />
     <Compile Include="Model\Objects\DataStructure\GroupCore.cs" />

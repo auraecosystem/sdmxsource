@@ -528,7 +528,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         if (currentType.Components != null
                             && CrossSectionalUtil.IsCrossSectional(currentType))
                         {
-                            ICrossSectionalDataStructureObject xsdBean = new CrossSectionalKeyFamilyObj(currentType);
+                            ICrossSectionalDataStructureObject xsdBean = new CrossSectionalDataStructureObjectCore(currentType);
                             ICrossSectionalDataStructureMutableObject mutable = xsdBean.MutableInstance;
                             if (currentType.Components.CrossSectionalMeasure.Count > 0)
                             {
@@ -554,7 +554,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         }
                         else
                         {
-                            this.AddIfNotDuplicateURN(beans, urns, new KeyFamilyObj(currentType));
+                            this.AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType));
                         }
                     }
                     catch (Exception th7)

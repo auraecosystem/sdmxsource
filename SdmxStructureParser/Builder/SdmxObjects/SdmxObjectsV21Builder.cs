@@ -352,7 +352,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 {
                     try
                     {
-                        this.AddIfNotDuplicateURN(beans, urns, new KeyFamilyObj(currentType));
+                        this.AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType));
                     }
                     catch (Exception th)
                     {

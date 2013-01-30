@@ -197,7 +197,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return new CrossSectionalKeyFamilyObj(this);
+                return new CrossSectionalDataStructureObjectCore(this);
             }
         }
 
@@ -208,7 +208,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return new CrossSectionalKeyFamilyObj(this);
+                return new CrossSectionalDataStructureObjectCore(this);
             }
         }
 

@@ -1,5 +1,5 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="DataStructureBeanImpl.cs" company="EUROSTAT">
+// <copyright file="DataStructureObjectCore.cs" company="EUROSTAT">
 //   TODO
 // </copyright>
 // <summary>
@@ -36,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     ///   The data structure object core.
     /// </summary>
     [Serializable]
-    public class KeyFamilyObj : MaintainableObjectCore<IDataStructureObject, IDataStructureMutableObject>, 
+    public class DataStructureObjectCore : MaintainableObjectCore<IDataStructureObject, IDataStructureMutableObject>, 
                                            IDataStructureObject
     {
         #region Static Fields
@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///   The log.
         /// </summary>
-        private static readonly ILog Log = LogManager.GetLogger(typeof(KeyFamilyObj));
+        private static readonly ILog Log = LogManager.GetLogger(typeof(DataStructureObjectCore));
 
         #endregion
 
@@ -94,7 +94,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="KeyFamilyObj"/> class.
+        /// Initializes a new instance of the <see cref="DataStructureObjectCore"/> class.
         /// </summary>
         /// <param name="agencyMutableObject">
         /// The agencyScheme. 
@@ -104,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public KeyFamilyObj(IDataStructureMutableObject agencyMutableObject)
+        public DataStructureObjectCore(IDataStructureMutableObject agencyMutableObject)
             : base(agencyMutableObject)
         {
             this._groups = new List<IGroup>();
@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="KeyFamilyObj"/> class.
+        /// Initializes a new instance of the <see cref="DataStructureObjectCore"/> class.
         /// </summary>
         /// <param name="dataStructure">
         /// The agencyScheme. 
@@ -171,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public KeyFamilyObj(DataStructureType dataStructure)
+        public DataStructureObjectCore(DataStructureType dataStructure)
             : base(dataStructure, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd))
         {
             this._groups = new List<IGroup>();
@@ -235,7 +235,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="KeyFamilyObj"/> class.
+        /// Initializes a new instance of the <see cref="DataStructureObjectCore"/> class.
         /// </summary>
         /// <param name="keyFamilyType">
         /// The agencyScheme. 
@@ -245,7 +245,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public KeyFamilyObj(KeyFamilyType keyFamilyType)
+        public DataStructureObjectCore(KeyFamilyType keyFamilyType)
             : base(
                 keyFamilyType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), 
@@ -320,7 +320,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="KeyFamilyObj"/> class.
+        /// Initializes a new instance of the <see cref="DataStructureObjectCore"/> class.
         /// </summary>
         /// <param name="keyFamilyType">
         /// The agencyScheme. 
@@ -328,7 +328,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public KeyFamilyObj(Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.KeyFamilyType keyFamilyType)
+        public DataStructureObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.KeyFamilyType keyFamilyType)
             : base(
                 keyFamilyType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), 
@@ -388,7 +388,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="KeyFamilyObj"/> class.
+        /// Initializes a new instance of the <see cref="DataStructureObjectCore"/> class.
         /// </summary>
         /// <param name="agencyScheme">
         /// The agencyScheme. 
@@ -399,7 +399,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="isServiceUrl">
         /// The is service url. 
         /// </param>
-        private KeyFamilyObj(IDataStructureObject agencyScheme, Uri actualLocation, bool isServiceUrl)
+        private DataStructureObjectCore(IDataStructureObject agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
             this._groups = new List<IGroup>();
@@ -965,7 +965,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         public override IDataStructureObject GetStub(Uri actualLocation, bool isServiceUrl)
         {
-            return new KeyFamilyObj(this, actualLocation, isServiceUrl);
+            return new DataStructureObjectCore(this, actualLocation, isServiceUrl);
         }
 
         /// <summary>
