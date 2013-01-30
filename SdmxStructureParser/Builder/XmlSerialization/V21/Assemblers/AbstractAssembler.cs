@@ -236,8 +236,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             {
                 string fullId = GetFullIdentifiableId(crossReference);
 
-                // TODO in java was "\\.". It looks like regex escaping the special character '.' but String.lastIndexOf doesn't accept regex.
-                int lastIndexOf = fullId.LastIndexOf("\\.", StringComparison.Ordinal);
+                int lastIndexOf = fullId.LastIndexOf('.');
                 if (lastIndexOf > -1)
                 {
                     string containerId = fullId.Substring(0, lastIndexOf);
