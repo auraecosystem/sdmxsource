@@ -202,7 +202,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((IConceptSchemeMapObject)sdmxObject);
+                return this.DeepEqualsNameable((IConceptSchemeMapObject)sdmxObject);
             }
 
             return false;

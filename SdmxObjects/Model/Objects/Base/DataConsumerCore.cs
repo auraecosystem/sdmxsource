@@ -108,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((IDataConsumer)sdmxObject);
+                return this.DeepEqualsNameable((IDataConsumer)sdmxObject);
             }
 
             return false;

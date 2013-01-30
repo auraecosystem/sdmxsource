@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((IOrganisationUnit)sdmxObject);
+                return this.DeepEqualsNameable((IOrganisationUnit)sdmxObject);
             }
 
             return false;

@@ -345,7 +345,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsNameable(that);
             }
 
             return false;

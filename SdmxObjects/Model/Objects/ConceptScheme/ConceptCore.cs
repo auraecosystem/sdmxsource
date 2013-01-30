@@ -309,7 +309,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsNameable(that);
             }
 
             return false;

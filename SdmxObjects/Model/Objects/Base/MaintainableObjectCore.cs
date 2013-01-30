@@ -765,7 +765,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            return base.DeepEqualsInternal(maintainableObject);
+            return base.DeepEqualsNameable(maintainableObject);
         }
 
         /// <summary>

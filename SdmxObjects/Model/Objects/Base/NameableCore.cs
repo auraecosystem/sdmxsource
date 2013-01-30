@@ -1,5 +1,5 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="NameableBeanImpl.cs" company="EUROSTAT">
+// <copyright file="NameableCore.cs" company="EUROSTAT">
 //   TODO
 // </copyright>
 // <summary>
@@ -22,7 +22,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects;
-    using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
 
     using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType;
@@ -344,7 +343,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        protected internal bool DeepEqualsInternal(INameableObject nameableObject)
+        protected internal bool DeepEqualsNameable(INameableObject nameableObject)
         {
             if (!this.Equivalent(this.name, nameableObject.Names))
             {
@@ -356,7 +355,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            return base.DeepEqualsInternal(nameableObject);
+            return this.DeepEqualsInternal(nameableObject);
         }
 
         /// <summary>

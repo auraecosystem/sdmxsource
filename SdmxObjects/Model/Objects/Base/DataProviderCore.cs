@@ -124,7 +124,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((IDataProvider)sdmxObject);
+                return this.DeepEqualsNameable((IDataProvider)sdmxObject);
             }
 
             return false;
