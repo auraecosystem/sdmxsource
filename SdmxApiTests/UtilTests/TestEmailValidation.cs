@@ -39,6 +39,7 @@ namespace SdmxApiTests.UtilTests
         [TestCase("name.soe4mone@domain.eu", true)]
         [TestCase("name.soemo2ne@domain.int", true)]
         [TestCase("name.s1232oemone@do3main.org", true)]
+        [TestCase("NAME.S1232OEMONE@DO3MAIn.org", true)]
         [TestCase("name.soemone-nodomain", false)]
         [TestCase("namesoemonenodomain", false)]
         [TestCase("name@192.168.1.1", false)]
