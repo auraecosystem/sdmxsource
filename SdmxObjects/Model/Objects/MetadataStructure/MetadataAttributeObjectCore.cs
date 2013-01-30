@@ -108,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.ToString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
             }
         }
 
@@ -133,11 +133,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             this.metadataAttributes = new List<IMetadataAttributeObject>();
             this.presentational = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            if (metadataAttribute.minOccurs != null)
-            {
-                this.minOccurs = Convert.ToInt32(metadataAttribute.minOccurs);
-            }
-
+            this.minOccurs = (metadataAttribute.minOccurs < int.MaxValue) ? decimal.ToInt32(metadataAttribute.minOccurs) : (int?)null;
+           
             if (metadataAttribute.maxOccurs != null)
             {
                 long res;
@@ -166,7 +163,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.ToString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
             }
         }
 
@@ -235,7 +232,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.ToString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
             }
         }
 
