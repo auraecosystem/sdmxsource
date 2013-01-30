@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <summary>
         ///   Gets or sets the src alias.
         /// </summary>
-        public virtual string SrcAlias
+        public string SrcAlias
         {
             get
             {
@@ -81,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <summary>
         ///   Gets or sets the target alias.
         /// </summary>
-        public virtual string TargetAlias
+        public string TargetAlias
         {
             get
             {
