@@ -649,7 +649,6 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
 
             ISdmxObjects allBeans = beans;
 
-            // TODO java possible issue http://www.metadatatechnology.com/mantis/view.php?id=1361
             int currentLevel = 1;
             do
             {
@@ -661,10 +660,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
 
                 allBeans = new SdmxObjectsImpl(beans);
 
-                /* foreach */
                 foreach (ISet<IIdentifiableObject> currentBeanSet in returnMap.Values)
                 {
-                    /* foreach */
                     foreach (IIdentifiableObject currentBean in currentBeanSet)
                     {
                         allBeans.AddIdentifiable(currentBean);
@@ -675,6 +672,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                 {
                     break;
                 }
+
+                currentLevel++;
             }
             while (numberBeansCurrent != numberBeansLast || numberReferencesCurrent != numberReferencesLast);
 
