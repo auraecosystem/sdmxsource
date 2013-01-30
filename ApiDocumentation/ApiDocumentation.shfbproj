@@ -70,12 +70,13 @@
 </component></ComponentConfig></ComponentConfigurations>
     <DocumentationSources>
       <DocumentationSource sourceFile="..\CommonAPI.sln" />
+      <DocumentationSource sourceFile="RootNamespaceSummaries.xml" />
     </DocumentationSources>
     <HelpAttributes />
     <NamespaceSummaries>
-      <NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Builder" isDocumented="True" />
+      <NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Builder" isDocumented="True">Builder interfaces</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Constants" isDocumented="True">This package contains &lt;b&gt;Enumerated Constants&lt;/b&gt; useful for processing SDMX messages</NamespaceSummaryItem>
-<NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Engine" isDocumented="True">Contains Engine Interfaces - Engines are responsible for 'doing the hard work'</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Engine" isDocumented="False">Contains Engine Interfaces - Engines are responsible for 'doing the hard work'</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Exception" isDocumented="True">Contains Custom Exception Classes</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Manager" isDocumented="True">Contains High Level Manager Interfaces 
 &lt;p/&gt;
@@ -135,7 +136,52 @@ contain the cross referneced structures by composition</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Estat.Sri.TabularWriters.Engine" isDocumented="True">Contains Tabular data writers</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V10" isDocumented="True">&lt;a href="http://linqtoxsd.codeplex.com/"&gt;LINQ to XSD&lt;/a&gt; generated code from SDMX v1.0 XSD</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20" isDocumented="True">&lt;a href="http://linqtoxsd.codeplex.com/"&gt;LINQ to XSD&lt;/a&gt; generated code from SDMX v2.0 XSD</NamespaceSummaryItem>
-<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V21" isDocumented="True">&lt;a href="http://linqtoxsd.codeplex.com/"&gt;LINQ to XSD&lt;/a&gt; generated code from SDMX v2.1 XSD</NamespaceSummaryItem></NamespaceSummaries>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V21" isDocumented="True">&lt;a href="http://linqtoxsd.codeplex.com/"&gt;LINQ to XSD&lt;/a&gt; generated code from SDMX v2.1 XSD</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Estat.Sri.SdmxDataParser.Factory" isDocumented="False">This namespace contains factory for creating SdmxStructure</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Estat.Sri.SdmxParseBase.Engine" isDocumented="True">Base classes for SDMX-ML file reading/parsing</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Estat.Sri.SdmxParseBase.Helper" isDocumented="True">Helper classes for SDMX-ML file reading/parsing</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Estat.Sri.SdmxParseBase.Model" isDocumented="True">Various namespace - prefix related model classes</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Estat.Sri.SdmxStructureMutableParser.Engine" isDocumented="True">The engines for writing/reading Structure/Registry Interface SDMX-ML messages.</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Estat.Sri.SdmxStructureMutableParser.Model" isDocumented="True">Helper model classes</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V10.common" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V10.compact" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V10.cross" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V10.generic" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V10.message" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V10.query" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V10.utility" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20.common" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20.compact" isDocumented="False">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20.cross" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20.extension.common" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20.extension.registry" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20.extension.structure" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20.generic" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20.genericmetadata" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20.message" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20.metadatareport" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20.query" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20.utility" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V21.Data.Generic" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V21.Data.StructureSpecific" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.Footer" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.StructureSpecific" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant" isDocumented="True">Contains constants grouped by interface. The Java Sdmx Source implementation had constants in interfaces. Since this is not supported in C#, they were moved to static classes.</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Manager.Output" isDocumented="True">Output related managers</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Manager.Parse" isDocumented="True">Parsing managers</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Manager.Persist.Mutable" isDocumented="True">Contains Interfaces Responsible for &lt;b&gt;Managing Persistence&lt;/b&gt; of SDMX Information in mutable form</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Webservive" isDocumented="True">Web Service retrieval related interfaces</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Model.Base" isDocumented="True">The base domain objects</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query" isDocumented="False" /></NamespaceSummaries>
     <PlugInConfigurations>
     </PlugInConfigurations>
     <BuildLogFile />
@@ -145,7 +191,7 @@ contain the cross referneced structures by composition</NamespaceSummaryItem>
     <WorkingPath />
     <SyntaxFilters>Standard</SyntaxFilters>
     <SdkLinkTarget>Blank</SdkLinkTarget>
-    <RootNamespaceContainer>False</RootNamespaceContainer>
+    <RootNamespaceContainer>True</RootNamespaceContainer>
     <PresentationStyle>VS2010</PresentationStyle>
     <Preliminary>False</Preliminary>
     <NamingMethod>Guid</NamingMethod>
@@ -158,6 +204,7 @@ contain the cross referneced structures by composition</NamespaceSummaryItem>
 &amp;lt%3bp&amp;gt%3b
 This is a .NET implementation of the  &amp;lt%3ba href=&amp;quot%3bhttp://www.sdmxsource.org/&amp;quot%3b&amp;gt%3bSDMX Source&amp;lt%3b/a&amp;gt%3b
 &amp;lt%3b/p&amp;gt%3b</ProjectSummary>
+    <RootNamespaceTitle>Eurostat&amp;#39%3bs Sdmx Source .NET API reference documentation</RootNamespaceTitle>
   </PropertyGroup>
   <!-- There are no properties for these groups.  AnyCPU needs to appear in
        order for Visual Studio to perform the build.  The others are optional
@@ -178,6 +225,9 @@ This is a .NET implementation of the  &amp;lt%3ba href=&amp;quot%3bhttp://www.sd
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|Win32' ">
   </PropertyGroup>
+  <ItemGroup>
+    <None Include="RootNamespaceSummaries.xml" />
+  </ItemGroup>
   <!-- Import the SHFB build targets -->
   <Import Project="$(SHFBROOT)\SandcastleHelpFileBuilder.targets" />
 </Project>
