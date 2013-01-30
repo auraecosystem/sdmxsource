@@ -67,6 +67,14 @@
   <data files="reflection.xml" />
 </index>
 <copy name="reflection" source="*" target="/document/reference" />
+</component></ComponentConfig>
+<ComponentConfig id="IntelliSense Component" enabled="True"><component id="IntelliSense Component" type="SandcastleBuilder.Components.IntelliSenseComponent" assembly="{@SHFBFolder}SandcastleBuilder.Components.dll">
+<!-- Output options (optional)
+					 Attributes:
+							Include Namespaces (false by default)
+							Namespaces filename ("Namespaces" if not specified or empty)
+							Directory (current folder if not specified or empty) -->
+<output includeNamespaces="false" namespacesFile="Namespaces" folder="{@OutputFolder}" />
 </component></ComponentConfig></ComponentConfigurations>
     <DocumentationSources>
       <DocumentationSource sourceFile="..\CommonAPI.sln" />
@@ -76,7 +84,7 @@
     <NamespaceSummaries>
       <NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Builder" isDocumented="True">Builder interfaces</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Constants" isDocumented="True">This package contains &lt;b&gt;Enumerated Constants&lt;/b&gt; useful for processing SDMX messages</NamespaceSummaryItem>
-<NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Engine" isDocumented="False">Contains Engine Interfaces - Engines are responsible for 'doing the hard work'</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Engine" isDocumented="True">Contains Engine Interfaces - Engines are responsible for 'doing the hard work'</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Exception" isDocumented="True">Contains Custom Exception Classes</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Manager" isDocumented="True">Contains High Level Manager Interfaces 
 &lt;p/&gt;
@@ -137,13 +145,13 @@ contain the cross referneced structures by composition</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V10" isDocumented="True">&lt;a href="http://linqtoxsd.codeplex.com/"&gt;LINQ to XSD&lt;/a&gt; generated code from SDMX v1.0 XSD</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20" isDocumented="True">&lt;a href="http://linqtoxsd.codeplex.com/"&gt;LINQ to XSD&lt;/a&gt; generated code from SDMX v2.0 XSD</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V21" isDocumented="True">&lt;a href="http://linqtoxsd.codeplex.com/"&gt;LINQ to XSD&lt;/a&gt; generated code from SDMX v2.1 XSD</NamespaceSummaryItem>
-<NamespaceSummaryItem name="Estat.Sri.SdmxDataParser.Factory" isDocumented="False">This namespace contains factory for creating SdmxStructure</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Estat.Sri.SdmxDataParser.Factory" isDocumented="True">This namespace contains factory for creating SdmxStructure</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Estat.Sri.SdmxParseBase.Engine" isDocumented="True">Base classes for SDMX-ML file reading/parsing</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Estat.Sri.SdmxParseBase.Helper" isDocumented="True">Helper classes for SDMX-ML file reading/parsing</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Estat.Sri.SdmxParseBase.Model" isDocumented="True">Various namespace - prefix related model classes</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Estat.Sri.SdmxStructureMutableParser.Engine" isDocumented="True">The engines for writing/reading Structure/Registry Interface SDMX-ML messages.</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Estat.Sri.SdmxStructureMutableParser.Model" isDocumented="True">Helper model classes</NamespaceSummaryItem>
-<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V10.common" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V10.common" isDocumented="True">&lt;inheritdoc cref="Org.Sdmx.Resources.SdmxMl.Schemas.V10"/&gt;</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V10.compact" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V10.cross" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V10.generic" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
@@ -152,7 +160,7 @@ contain the cross referneced structures by composition</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V10.utility" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20.common" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
-<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20.compact" isDocumented="False">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
+<NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20.compact" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20.cross" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20.extension.common" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20.extension.registry" isDocumented="True">&lt;inheritdoc /&gt;</NamespaceSummaryItem>
@@ -181,8 +189,12 @@ contain the cross referneced structures by composition</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Manager.Persist.Mutable" isDocumented="True">Contains Interfaces Responsible for &lt;b&gt;Managing Persistence&lt;/b&gt; of SDMX Information in mutable form</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Webservive" isDocumented="True">Web Service retrieval related interfaces</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.Api.Model.Base" isDocumented="True">The base domain objects</NamespaceSummaryItem>
-<NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query" isDocumented="False" /></NamespaceSummaries>
+<NamespaceSummaryItem name="Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query" isDocumented="True" />
+<NamespaceSummaryItem name="(global)" isDocumented="False" /></NamespaceSummaries>
     <PlugInConfigurations>
+      <PlugInConfig id="Hierarchical Table of Contents" enabled="True">
+        <configuration />
+      </PlugInConfig>
     </PlugInConfigurations>
     <BuildLogFile />
     <HtmlHelp1xCompilerPath />
