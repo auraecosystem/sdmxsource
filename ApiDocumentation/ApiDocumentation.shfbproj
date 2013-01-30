@@ -60,6 +60,13 @@
 				{@CommentFileList}
 			</index>
 <copy name="comments" source="*" target="/document/comments" />
+</component></ComponentConfig>
+<ComponentConfig id="Cached Reflection Index Data" enabled="True"><component id="Cached Reflection Index Data" type="SandcastleBuilder.Components.CachedCopyFromIndexComponent" assembly="{@SHFBFolder}SandcastleBuilder.Components.dll">
+<index name="reflection" value="/reflection/apis/api" key="@id" cache="10">
+  <cache base="{@SandcastlePath}Data\Reflection" recurse="true" files="*.xml" cacheFile="{@LocalDataFolder}Cache\Reflection.cache" />
+  <data files="reflection.xml" />
+</index>
+<copy name="reflection" source="*" target="/document/reference" />
 </component></ComponentConfig></ComponentConfigurations>
     <DocumentationSources>
       <DocumentationSource sourceFile="..\CommonAPI.sln" />
@@ -130,11 +137,6 @@ contain the cross referneced structures by composition</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V20" isDocumented="True">&lt;a href="http://linqtoxsd.codeplex.com/"&gt;LINQ to XSD&lt;/a&gt; generated code from SDMX v2.0 XSD</NamespaceSummaryItem>
 <NamespaceSummaryItem name="Org.Sdmx.Resources.SdmxMl.Schemas.V21" isDocumented="True">&lt;a href="http://linqtoxsd.codeplex.com/"&gt;LINQ to XSD&lt;/a&gt; generated code from SDMX v2.1 XSD</NamespaceSummaryItem></NamespaceSummaries>
     <PlugInConfigurations>
-      <PlugInConfig id="Hierarchical Table of Contents" enabled="True">
-        <configuration>
-          <toc minParts="2" insertBelow="False" />
-        </configuration>
-      </PlugInConfig>
     </PlugInConfigurations>
     <BuildLogFile />
     <HtmlHelp1xCompilerPath />
@@ -147,14 +149,15 @@ contain the cross referneced structures by composition</NamespaceSummaryItem>
     <PresentationStyle>VS2010</PresentationStyle>
     <Preliminary>False</Preliminary>
     <NamingMethod>Guid</NamingMethod>
-    <HelpTitle>Eurostat&amp;#39%3bs Common API for .NET reference documentation</HelpTitle>
+    <HelpTitle>Eurostat&amp;#39%3bs Sdmx Source .NET API reference documentation</HelpTitle>
     <CopyrightText>&amp;#169%3b 2009-2011 by the European Community, represented by Eurostat. All rights Reserved</CopyrightText>
     <ContentPlacement>AboveNamespaces</ContentPlacement>
     <VisibleItems>ExplicitInterfaceImplementations, InheritedMembers, InheritedFrameworkMembers, Protected, ProtectedInternalAsProtected, SealedProtected</VisibleItems>
     <MissingTags>Summary, Parameter, Returns, AutoDocumentCtors, TypeParameter, AutoDocumentDispose</MissingTags>
     <ProjectSummary>&amp;lt%3bh1&amp;gt%3bSDMX Source .NET for .NET v4.0&amp;lt%3b/h1&amp;gt%3b
 &amp;lt%3bp&amp;gt%3b
-This is a .NET implementation of the  &amp;lt%3ba href=&amp;quot%3bhttp://www.sdmxsource.org/&amp;quot%3b&amp;gt%3bSDMX Source&amp;lt%3b/a&amp;gt%3b</ProjectSummary>
+This is a .NET implementation of the  &amp;lt%3ba href=&amp;quot%3bhttp://www.sdmxsource.org/&amp;quot%3b&amp;gt%3bSDMX Source&amp;lt%3b/a&amp;gt%3b
+&amp;lt%3b/p&amp;gt%3b</ProjectSummary>
   </PropertyGroup>
   <!-- There are no properties for these groups.  AnyCPU needs to appear in
        order for Visual Studio to perform the build.  The others are optional
