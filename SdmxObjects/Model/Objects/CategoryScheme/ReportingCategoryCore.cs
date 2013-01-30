@@ -269,6 +269,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         #region Public Properties
 
         /// <summary>
+        /// Gets the Urn
+        /// </summary>
+        public sealed override Uri Urn
+        {
+            get
+            {
+                return base.Urn;
+            }
+        }
+
+        /// <summary>
         ///   Gets the items.
         /// </summary>
         public virtual IList<IReportingCategoryObject> Items

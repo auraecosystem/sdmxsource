@@ -11,10 +11,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 {
     using System;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
-
     using log4net;
 
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -24,10 +23,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
 
-    using MetadataStructureRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.MetadataStructureRefType;
     using MetadataflowType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.MetadataflowType;
+    using MetadataStructureRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.MetadataStructureRefType;
 
     /// <summary>
     ///   The metadataflow object core.
@@ -41,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///   The log.
         /// </summary>
-        private static readonly ILog LOG = LogManager.GetLogger(typeof(MetadataflowObjectCore));
+        private static readonly ILog Log = LogManager.GetLogger(typeof(MetadataflowObjectCore));
 
         #endregion
 
@@ -72,18 +70,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         public MetadataflowObjectCore(IMetadataFlowMutableObject agencyMutableObject)
             : base(agencyMutableObject)
         {
-            LOG.Debug("Building IMetadataFlow from Mutable Object");
+            Log.Debug("Building IMetadataFlow from Mutable Object");
             if (agencyMutableObject.MetadataStructureRef != null)
             {
                 this.metadataStructureRef = new CrossReferenceImpl(this, agencyMutableObject.MetadataStructureRef);
             }
 
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("IMetadataFlow Built " + this.Urn);
+                Log.Debug("IMetadataFlow Built " + this.Urn);
             }
         }
-
+        
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -97,12 +95,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         public MetadataflowObjectCore(MetadataflowType metadataflow)
             : base(metadataflow, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow))
         {
-            LOG.Debug("Building IMetadataFlow from 2.1 SDMX");
+            Log.Debug("Building IMetadataFlow from 2.1 SDMX");
             var dataStructureReferenceType = metadataflow.GetStructure<MetadataStructureReferenceType>();
             this.metadataStructureRef = RefUtil.CreateReference(this, dataStructureReferenceType);
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("IMetadataFlow Built " + this.Urn);
+                Log.Debug("IMetadataFlow Built " + this.Urn);
             }
         }
 
@@ -132,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 CreateTertiary(metadataflow.isExternalReference), 
                 metadataflow.Annotations)
         {
-            LOG.Debug("Building IMetadataFlow from 2.0 SDMX");
+            Log.Debug("Building IMetadataFlow from 2.0 SDMX");
             if (metadataflow.MetadataStructureRef != null)
             {
                 MetadataStructureRefType xref = metadataflow.MetadataStructureRef;
@@ -151,9 +149,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 }
             }
 
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("IMetadataFlow Built " + this.Urn);
+                Log.Debug("IMetadataFlow Built " + this.Urn);
             }
         }
 
@@ -172,7 +170,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         private MetadataflowObjectCore(IMetadataFlow agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
-            LOG.Debug("Stub IMetadataFlow Built");
+            Log.Debug("Stub IMetadataFlow Built");
         }
 
         #endregion
@@ -198,6 +196,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             get
             {
                 return new MetadataflowMutableCore(this);
+            }
+        }
+
+        /// <summary>
+        /// Gets the Urn
+        /// </summary>
+        public sealed override Uri Urn
+        {
+            get
+            {
+                return base.Urn;
             }
         }
 

@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <summary>
         ///   The log.
         /// </summary>
-        private static readonly ILog LOG = LogManager.GetLogger(typeof(ProcessObjectCore));
+        private static readonly ILog Log = LogManager.GetLogger(typeof(ProcessObjectCore));
 
         #endregion
 
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             : base(processMutableObject)
         {
             this._processSteps = new List<IProcessStepObject>();
-            LOG.Debug("Building IProcessObject from Mutable Object");
+            Log.Debug("Building IProcessObject from Mutable Object");
             try
             {
                 if (processMutableObject.ProcessSteps != null)
@@ -96,9 +96,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
             }
 
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("IProcessObject Built " + this.Urn);
+                Log.Debug("IProcessObject Built " + this.Urn);
             }
         }
 
@@ -121,7 +121,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             : base(process, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process))
         {
             this._processSteps = new List<IProcessStepObject>();
-            LOG.Debug("Building IProcessObject from 2.1 SDMX");
+            Log.Debug("Building IProcessObject from 2.1 SDMX");
             try
             {
                 if (process.ProcessStep != null)
@@ -146,9 +146,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
             }
 
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("IProcessObject Built " + this.Urn);
+                Log.Debug("IProcessObject Built " + this.Urn);
             }
         }
 
@@ -184,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 process.Annotations)
         {
             this._processSteps = new List<IProcessStepObject>();
-            LOG.Debug("Building IProcessObject from 2.0 SDMX");
+            Log.Debug("Building IProcessObject from 2.0 SDMX");
             try
             {
                 if (process.ProcessStep != null)
@@ -210,9 +210,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
             }
 
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("IProcessObject Built " + this.Urn);
+                Log.Debug("IProcessObject Built " + this.Urn);
             }
         }
 
@@ -232,7 +232,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
             this._processSteps = new List<IProcessStepObject>();
-            LOG.Debug("Stub IProcessObject Built");
+            Log.Debug("Stub IProcessObject Built");
         }
 
         #endregion
@@ -250,6 +250,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             get
             {
                 return new ProcessMutableCore(this);
+            }
+        }
+
+        /// <summary>
+        /// Gets the Urn
+        /// </summary>
+        public sealed override Uri Urn
+        {
+            get
+            {
+                return base.Urn;
             }
         }
 

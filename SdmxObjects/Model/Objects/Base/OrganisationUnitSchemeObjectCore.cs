@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   The log.
         /// </summary>
-        private static readonly ILog LOG = LogManager.GetLogger(typeof(OrganisationUnitSchemeObjectCore));
+        private static readonly ILog Log = LogManager.GetLogger(typeof(OrganisationUnitSchemeObjectCore));
 
         #endregion
 
@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public OrganisationUnitSchemeObjectCore(IOrganisationUnitSchemeMutableObject agencyMutableObject)
             : base(agencyMutableObject)
         {
-            LOG.Debug("Building IOrganisationUnitSchemeObject from Mutable Object");
+            Log.Debug("Building IOrganisationUnitSchemeObject from Mutable Object");
             if (agencyMutableObject.Items != null)
             {
                 foreach (IOrganisationUnitMutableObject oumb in agencyMutableObject.Items)
@@ -65,9 +65,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
             }
 
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("IOrganisationUnitSchemeObject Built " + this.Urn);
+                Log.Debug("IOrganisationUnitSchemeObject Built " + base.Urn);
             }
         }
 
@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public OrganisationUnitSchemeObjectCore(OrganisationUnitSchemeType type)
             : base(type, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme))
         {
-            LOG.Debug("Building IOrganisationUnitSchemeObject from 2.1 SDMX");
+            Log.Debug("Building IOrganisationUnitSchemeObject from 2.1 SDMX");
             if (ObjectUtil.ValidCollection(type.Organisation))
             {
                 foreach (OrganisationUnit currentType in type.Organisation)
@@ -93,9 +93,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
             }
 
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("IOrganisationUnitSchemeObject Built " + this.Urn);
+                Log.Debug("IOrganisationUnitSchemeObject Built " + this.Urn);
             }
         }
 
@@ -115,12 +115,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IOrganisationUnitSchemeObject agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
-            LOG.Debug("Stub IOrganisationUnitSchemeObject Built");
+            Log.Debug("Stub IOrganisationUnitSchemeObject Built");
         }
 
         #endregion
 
         #region Public Properties
+
+        /// <summary>
+        /// Gets the Urn
+        /// </summary>
+        public sealed override Uri Urn
+        {
+            get
+            {
+                return base.Urn;
+            }
+        }
 
         /// <summary>
         ///   Gets the mutable instance.

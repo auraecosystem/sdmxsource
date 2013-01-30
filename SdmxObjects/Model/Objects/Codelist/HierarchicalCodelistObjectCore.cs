@@ -310,6 +310,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         #region Public Properties
 
         /// <summary>
+        /// Gets the Urn
+        /// </summary>
+        public sealed override Uri Urn
+        {
+            get
+            {
+                return base.Urn;
+            }
+        }
+
+        /// <summary>
         ///   Gets the codelist ref.
         /// </summary>
         public virtual IList<ICodelistRef> CodelistRef

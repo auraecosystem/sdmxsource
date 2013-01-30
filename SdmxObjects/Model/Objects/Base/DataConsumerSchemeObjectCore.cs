@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     ///   The data consumer scheme object core.
     /// </summary>
     [Serializable]
-    public class DataConsumerSchemeObjectCore :
+    public sealed class DataConsumerSchemeObjectCore :
         OrganisationSchemeObjectCore<IDataConsumer, IDataConsumerScheme, IDataConsumerSchemeMutableObject, IDataConsumerMutableObject>, 
         IDataConsumerScheme
     {

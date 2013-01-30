@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///   The log.
         /// </summary>
-        private static readonly ILog LOG = LogManager.GetLogger(typeof(RegistrationObjectCore));
+        private static readonly ILog Log = LogManager.GetLogger(typeof(RegistrationObjectCore));
 
         #endregion
 
@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            LOG.Debug("Building IRegistrationObject from Mutable Object");
+            Log.Debug("Building IRegistrationObject from Mutable Object");
             if (registrationMutable.LastUpdated != null)
             {
                 this._lastUpdated = new SdmxDateCore(registrationMutable.LastUpdated, TimeFormatEnumType.DateTime);
@@ -162,9 +162,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
 
             this.Validate();
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("IRegistrationObject Built " + this.Urn);
+                Log.Debug("IRegistrationObject Built " + this.Urn);
             }
         }
 
@@ -199,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            LOG.Debug("Building IRegistrationObject from 2.1 SDMX");
+            Log.Debug("Building IRegistrationObject from 2.1 SDMX");
             if (registrationType.validFrom != null)
             {
                 this._validFrom = new SdmxDateCore(registrationType.validFrom, TimeFormatEnumType.DateTime);
@@ -254,9 +254,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
 
             this.Validate();
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("IRegistrationObject Built " + this.Urn);
+                Log.Debug("IRegistrationObject Built " + this.Urn);
             }
         }
 
@@ -295,7 +295,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            LOG.Debug("Building IRegistrationObject from 2.0 SDMX");
+            Log.Debug("Building IRegistrationObject from 2.0 SDMX");
             if (registrationType.ValidFrom != null)
             {
                 this._validFrom = new SdmxDateCore(registrationType.ValidFrom.Value, TimeFormatEnumType.DateTime);
@@ -334,9 +334,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
 
             this.Validate();
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("IRegistrationObject Built " + this.Urn);
+                Log.Debug("IRegistrationObject Built " + this.Urn);
             }
         }
 
@@ -370,7 +370,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            LOG.Debug("Building IRegistrationObject from Provision and Datasource");
+            Log.Debug("Building IRegistrationObject from Provision and Datasource");
             if (datasourceType != null)
             {
                 this._dataSource = new DataSourceCore(datasourceType, this);
@@ -382,9 +382,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
 
             this.Validate();
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("IRegistrationObject Built " + this.Urn);
+                Log.Debug("IRegistrationObject Built " + this.Urn);
             }
         }
 
@@ -413,6 +413,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             get
             {
                 return this._dataSource;
+            }
+        }
+
+        /// <summary>
+        /// Gets the Urn
+        /// </summary>
+        public override sealed Uri Urn
+        {
+            get
+            {
+                return base.Urn;
             }
         }
 

@@ -73,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.Debug("IDataProviderScheme Built " + this.Urn);
+                LOG.Debug("IDataProviderScheme Built " + base.Urn);
             }
         }
 
@@ -202,6 +202,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             get
             {
                 return new DataProviderSchemeMutableCore(this);
+            }
+        }
+
+        /// <summary>
+        /// Gets the Urn
+        /// </summary>
+        public sealed override Uri Urn
+        {
+            get
+            {
+                return base.Urn;
             }
         }
 

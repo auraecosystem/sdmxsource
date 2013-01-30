@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     ///   The cross sectional data structure object core.
     /// </summary>
     [Serializable]
-    public class CrossSectionalKeyFamilyObj : keyFamilyObj, ICrossSectionalDataStructureObject
+    public class CrossSectionalKeyFamilyObj : KeyFamilyObj, ICrossSectionalDataStructureObject
     {
         #region Fields
 

@@ -317,6 +317,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         #region Public Properties
 
         /// <summary>
+        /// Gets the Urn
+        /// </summary>
+        public sealed override Uri Urn
+        {
+            get
+            {
+                return base.Urn;
+            }
+        }
+
+        /// <summary>
         ///   Gets the cross referenced constrainables.
         /// </summary>
         public virtual IList<ICrossReference> CrossReferencedConstrainables
@@ -360,6 +371,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             get
             {
                 return this._structureUseage;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the agency Id
+        /// </summary>
+        public sealed override string AgencyId
+        {
+            get
+            {
+                return base.AgencyId;
+            }
+
+            set
+            {
+                base.AgencyId = value;
             }
         }
 

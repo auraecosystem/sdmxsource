@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.ToString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
             }
         }
 
@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, this.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, base.Urn);
             }
 
             try
@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.ToString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
             }
         }
 
@@ -270,7 +270,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, this.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, base.Urn);
             }
 
             try
@@ -279,7 +279,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.ToString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
             }
         }
 
@@ -300,7 +300,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 return this.srcAlias;
             }
         }
-
+        
         /// <summary>
         ///   Gets the target alias.
         /// </summary>

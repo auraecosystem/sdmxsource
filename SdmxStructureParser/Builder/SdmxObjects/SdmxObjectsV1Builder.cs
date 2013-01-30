@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 {
                     try
                     {
-                        this.AddIfNotDuplicateURN(beans, urns, new keyFamilyObj(currentType2));
+                        this.AddIfNotDuplicateURN(beans, urns, new KeyFamilyObj(currentType2));
                     }
                     catch (Exception th3)
                     {
