@@ -396,6 +396,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         #region Public Properties
 
         /// <summary>
+        /// Gets the Urn
+        /// </summary>
+        public sealed override Uri Urn
+        {
+            get
+            {
+                return base.Urn;
+            }
+        }
+
+        /// <summary>
         ///   Gets the category scheme map list.
         /// </summary>
         public virtual IList<ICategorySchemeMapObject> CategorySchemeMapList

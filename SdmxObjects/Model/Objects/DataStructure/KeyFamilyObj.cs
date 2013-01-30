@@ -36,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     ///   The data structure object core.
     /// </summary>
     [Serializable]
-    public class keyFamilyObj : MaintainableObjectCore<IDataStructureObject, IDataStructureMutableObject>, 
+    public class KeyFamilyObj : MaintainableObjectCore<IDataStructureObject, IDataStructureMutableObject>, 
                                            IDataStructureObject
     {
         #region Static Fields
@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///   The log.
         /// </summary>
-        private static readonly ILog LOG = LogManager.GetLogger(typeof(keyFamilyObj));
+        private static readonly ILog Log = LogManager.GetLogger(typeof(KeyFamilyObj));
 
         #endregion
 
@@ -94,7 +94,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="keyFamilyObj"/> class.
+        /// Initializes a new instance of the <see cref="KeyFamilyObj"/> class.
         /// </summary>
         /// <param name="agencyMutableObject">
         /// The agencyScheme. 
@@ -104,11 +104,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public keyFamilyObj(IDataStructureMutableObject agencyMutableObject)
+        public KeyFamilyObj(IDataStructureMutableObject agencyMutableObject)
             : base(agencyMutableObject)
         {
             this._groups = new List<IGroup>();
-            LOG.Debug("Building DataStructureObject from Mutable Object");
+            Log.Debug("Building DataStructureObject from Mutable Object");
             try
             {
                 if (agencyMutableObject.Groups != null)
@@ -147,12 +147,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.ToString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
             }
 
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("DataStructureObject Built " + this.Urn);
+                Log.Debug("DataStructureObject Built " + this.Urn);
             }
         }
 
@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="keyFamilyObj"/> class.
+        /// Initializes a new instance of the <see cref="KeyFamilyObj"/> class.
         /// </summary>
         /// <param name="dataStructure">
         /// The agencyScheme. 
@@ -171,11 +171,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public keyFamilyObj(DataStructureType dataStructure)
+        public KeyFamilyObj(DataStructureType dataStructure)
             : base(dataStructure, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd))
         {
             this._groups = new List<IGroup>();
-            LOG.Debug("Building DataStructureObject from 2.1 SDMX");
+            Log.Debug("Building DataStructureObject from 2.1 SDMX");
             DataStructureComponentsType components = null;
            
             if (dataStructure.DataStructureComponents != null)
@@ -224,9 +224,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ValidationException(e, ExceptionCode.FailValidation, dataStructure.urn);
             }
 
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("DataStructureObject Built " + this.Urn);
+                Log.Debug("DataStructureObject Built " + this.Urn);
             }
         }
 
@@ -235,7 +235,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="keyFamilyObj"/> class.
+        /// Initializes a new instance of the <see cref="KeyFamilyObj"/> class.
         /// </summary>
         /// <param name="keyFamilyType">
         /// The agencyScheme. 
@@ -245,7 +245,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public keyFamilyObj(KeyFamilyType keyFamilyType)
+        public KeyFamilyObj(KeyFamilyType keyFamilyType)
             : base(
                 keyFamilyType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), 
@@ -262,7 +262,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 keyFamilyType.Annotations)
         {
             this._groups = new List<IGroup>();
-            LOG.Debug("Building DataStructureObject from 2.0 SDMX");
+            Log.Debug("Building DataStructureObject from 2.0 SDMX");
             ComponentsType components = keyFamilyType.Components;
             try
             {
@@ -309,9 +309,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
             }
 
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("DataStructureObject Built " + this.Urn);
+                Log.Debug("DataStructureObject Built " + this.Urn);
             }
         }
 
@@ -320,7 +320,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="keyFamilyObj"/> class.
+        /// Initializes a new instance of the <see cref="KeyFamilyObj"/> class.
         /// </summary>
         /// <param name="keyFamilyType">
         /// The agencyScheme. 
@@ -328,7 +328,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public keyFamilyObj(Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.KeyFamilyType keyFamilyType)
+        public KeyFamilyObj(Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.KeyFamilyType keyFamilyType)
             : base(
                 keyFamilyType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), 
@@ -341,7 +341,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 keyFamilyType.Annotations)
         {
             this._groups = new List<IGroup>();
-            LOG.Debug("Building DataStructureObject from 1.0 SDMX");
+            Log.Debug("Building DataStructureObject from 1.0 SDMX");
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.ComponentsType components = keyFamilyType.Components;
             if (components != null)
             {
@@ -378,17 +378,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.ToString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
             }
 
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("DataStructureObject Built " + this.Urn);
+                Log.Debug("DataStructureObject Built " + this.Urn);
             }
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="keyFamilyObj"/> class.
+        /// Initializes a new instance of the <see cref="KeyFamilyObj"/> class.
         /// </summary>
         /// <param name="agencyScheme">
         /// The agencyScheme. 
@@ -399,16 +399,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="isServiceUrl">
         /// The is service url. 
         /// </param>
-        private keyFamilyObj(IDataStructureObject agencyScheme, Uri actualLocation, bool isServiceUrl)
+        private KeyFamilyObj(IDataStructureObject agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
             this._groups = new List<IGroup>();
-            LOG.Debug("Stub DataStructureObject Built");
+            Log.Debug("Stub DataStructureObject Built");
         }
 
         #endregion
 
         #region Public Properties
+
+        /// <summary>
+        /// Gets the Urn
+        /// </summary>
+        public sealed override Uri Urn
+        {
+            get
+            {
+                return base.Urn;
+            }
+        }
 
         /// <summary>
         ///   Gets the attribtue list.
@@ -954,7 +965,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         public override IDataStructureObject GetStub(Uri actualLocation, bool isServiceUrl)
         {
-            return new keyFamilyObj(this, actualLocation, isServiceUrl);
+            return new KeyFamilyObj(this, actualLocation, isServiceUrl);
         }
 
         /// <summary>

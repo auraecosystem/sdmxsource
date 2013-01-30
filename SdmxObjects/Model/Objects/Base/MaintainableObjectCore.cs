@@ -453,7 +453,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-
         /// <summary>
         ///   Gets the composites.
         /// </summary>

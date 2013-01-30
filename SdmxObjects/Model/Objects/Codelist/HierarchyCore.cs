@@ -257,6 +257,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
         /// <summary>
+        /// Gets the Urn
+        /// </summary>
+        public sealed override Uri Urn
+        {
+            get
+            {
+                return base.Urn;
+            }
+        }
+
+        /// <summary>
         ///   Gets the level.
         /// </summary>
         public virtual ILevelObject Level

@@ -163,7 +163,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             get
             {
-                return new keyFamilyObj(this);
+                return new KeyFamilyObj(this);
             }
         }
 

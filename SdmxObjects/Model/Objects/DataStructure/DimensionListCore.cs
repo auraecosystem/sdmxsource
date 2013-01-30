@@ -219,6 +219,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         #region Public Properties
 
         /// <summary>
+        /// Gets the Urn
+        /// </summary>
+        public sealed override Uri Urn
+        {
+            get
+            {
+                return base.Urn;
+            }
+        }
+
+        /// <summary>
         ///   Gets the dimensions.
         /// </summary>
         public virtual IList<IDimension> Dimensions

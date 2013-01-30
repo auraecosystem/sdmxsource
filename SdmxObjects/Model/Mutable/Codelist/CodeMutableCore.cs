@@ -22,7 +22,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
     ///   The code mutable core.
     /// </summary>
     [Serializable]
-    public class CodeMutableCore : ItemMutableCore, ICodeMutableObject
+    public sealed class CodeMutableCore : ItemMutableCore, ICodeMutableObject
     {
         #region Static Fields
 
@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <summary>
         ///   Gets or sets the parent code.
         /// </summary>
-        public virtual string ParentCode
+        public string ParentCode
         {
             get
             {

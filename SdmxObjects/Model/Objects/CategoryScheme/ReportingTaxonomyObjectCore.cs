@@ -78,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, this.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, base.Urn);
             }
 
             try
@@ -87,12 +87,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, base.Urn);
             }
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.Debug("IReportingTaxonomyObject Built " + this.Urn);
+                LOG.Debug("IReportingTaxonomyObject Built " + base.Urn);
             }
         }
 
@@ -237,6 +237,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             get
             {
                 return new ReportingTaxonomyMutableCore(this);
+            }
+        }
+
+        /// <summary>
+        /// Gets the Urn
+        /// </summary>
+        public sealed override Uri Urn
+        {
+            get
+            {
+                return base.Urn;
             }
         }
 

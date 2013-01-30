@@ -68,7 +68,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.ToString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
             }
         }
 
@@ -112,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.ToString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
             }
         }
 

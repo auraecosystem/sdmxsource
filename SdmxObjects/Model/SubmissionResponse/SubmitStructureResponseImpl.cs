@@ -74,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.SubmissionResponse
         /// <summary>
         ///   Gets a value indicating whether error.
         /// </summary>
-        public virtual bool IsError
+        public bool IsError
         {
             get
             {

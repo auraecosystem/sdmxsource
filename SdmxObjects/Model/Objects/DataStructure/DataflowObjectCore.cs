@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///   The log.
         /// </summary>
-        private static readonly ILog LOG = LogManager.GetLogger(typeof(DataflowObjectCore));
+        private static readonly ILog Log = LogManager.GetLogger(typeof(DataflowObjectCore));
 
         #endregion
 
@@ -71,15 +71,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public DataflowObjectCore(IDataflowMutableObject agencyMutableObject)
             : base(agencyMutableObject)
         {
-            LOG.Debug("Building IDataflowObject from Mutable Object");
+            Log.Debug("Building IDataflowObject from Mutable Object");
             if (agencyMutableObject.DataStructureRef != null)
             {
                 this.keyFamilyRef = new CrossReferenceImpl(this, agencyMutableObject.DataStructureRef);
             }
 
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("IDataflowObject Built " + this.Urn);
+                Log.Debug("IDataflowObject Built " + base.Urn);
             }
         }
 
@@ -96,16 +96,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public DataflowObjectCore(DataflowType dataflow)
             : base(dataflow, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow))
         {
-            LOG.Debug("Building IDataflowObject from 2.1 SDMX");
+            Log.Debug("Building IDataflowObject from 2.1 SDMX");
             var dataStructureReferenceType = dataflow.GetStructure<DataStructureReferenceType>();
             if (dataStructureReferenceType != null)
             {
                 this.keyFamilyRef = RefUtil.CreateReference(this, dataStructureReferenceType);
             }
 
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("IDataflowObject Built " + this.Urn);
+                Log.Debug("IDataflowObject Built " + base.Urn);
             }
         }
 
@@ -135,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 CreateTertiary(dataflow.isExternalReference), 
                 dataflow.Annotations)
         {
-            LOG.Debug("Building IDataflowObject from 2.0 SDMX");
+            Log.Debug("Building IDataflowObject from 2.0 SDMX");
             if (dataflow.KeyFamilyRef != null)
             {
                 KeyFamilyRefType familyRef = dataflow.KeyFamilyRef;
@@ -154,9 +154,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
 
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("IDataflowObject Built " + this.Urn);
+                Log.Debug("IDataflowObject Built " + this.Urn);
             }
         }
 
@@ -175,7 +175,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         private DataflowObjectCore(IDataflowObject agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
-            LOG.Debug("Stub IDataflowObject Built");
+            Log.Debug("Stub IDataflowObject Built");
         }
 
         #endregion
@@ -195,6 +195,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 IList<ICrossReference> returnList = new List<ICrossReference>();
                 returnList.Add(this.DataStructureRef);
                 return returnList;
+            }
+        }
+
+        /// <summary>
+        /// Gets the Urn
+        /// </summary>
+        public override sealed Uri Urn
+        {
+            get
+            {
+                return base.Urn;
             }
         }
 

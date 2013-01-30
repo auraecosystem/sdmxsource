@@ -239,7 +239,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 return new List<string>(this.targetMetadatas);
             }
         }
-
+        
+        /// <summary>
+        /// Gets the Urn
+        /// </summary>
+        public sealed override Uri Urn
+        {
+            get
+            {
+                return base.Urn;
+            }
+        }
         #endregion
 
         #region Public Methods and Operators

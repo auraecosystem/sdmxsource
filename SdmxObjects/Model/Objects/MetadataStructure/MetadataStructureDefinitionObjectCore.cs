@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///   The log.
         /// </summary>
-        private static readonly ILog LOG = LogManager.GetLogger(typeof(MetadataStructureDefinitionObjectCore));
+        private static readonly ILog Log = LogManager.GetLogger(typeof(MetadataStructureDefinitionObjectCore));
 
         #endregion
 
@@ -83,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             this.reportStructures = new List<IReportStructure>();
             this.metadataTarget = new List<IMetadataTarget>();
-            LOG.Debug("Building IMetadataStructureDefinitionObject from Mutable Object");
+            Log.Debug("Building IMetadataStructureDefinitionObject from Mutable Object");
             try
             {
                 if (agencyMutableObject.ReportStructures != null)
@@ -116,9 +116,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
             }
 
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("IMetadataStructureDefinitionObject Built " + this.Urn);
+                Log.Debug("IMetadataStructureDefinitionObject Built " + this.Urn);
             }
         }
 
@@ -142,7 +142,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             this.reportStructures = new List<IReportStructure>();
             this.metadataTarget = new List<IMetadataTarget>();
-            LOG.Debug("Building IMetadataStructureDefinitionObject from 2.1 SDMX");
+            Log.Debug("Building IMetadataStructureDefinitionObject from 2.1 SDMX");
             try
             {
                 if (metadataStructure.Grouping != null)
@@ -178,9 +178,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
             }
 
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("IMetadataStructureDefinitionObject Built " + this.Urn);
+                Log.Debug("IMetadataStructureDefinitionObject Built " + this.Urn);
             }
         }
 
@@ -217,7 +217,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             this.reportStructures = new List<IReportStructure>();
             this.metadataTarget = new List<IMetadataTarget>();
-            LOG.Debug("Building IMetadataStructureDefinitionObject from 2.0 SDMX");
+            Log.Debug("Building IMetadataStructureDefinitionObject from 2.0 SDMX");
             try
             {
                 // FUNC 2.1 do we support backward compatability here???
@@ -243,9 +243,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
             }
 
-            if (LOG.IsDebugEnabled)
+            if (Log.IsDebugEnabled)
             {
-                LOG.Debug("IMetadataStructureDefinitionObject Built " + this.Urn);
+                Log.Debug("IMetadataStructureDefinitionObject Built " + this.Urn);
             }
         }
 
@@ -267,7 +267,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             this.reportStructures = new List<IReportStructure>();
             this.metadataTarget = new List<IMetadataTarget>();
-            LOG.Debug("Stub IMetadataStructureDefinitionObject Built");
+            Log.Debug("Stub IMetadataStructureDefinitionObject Built");
         }
 
         #endregion
@@ -296,6 +296,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             get
             {
                 return new MetadataStructureDefinitionMutableCore(this);
+            }
+        }
+
+        /// <summary>
+        /// Gets the Urn
+        /// </summary>
+        public sealed override Uri Urn
+        {
+            get
+            {
+                return base.Urn;
             }
         }
 

@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
                 }
             }
 
-            this.StructureType = subscription.StructureType;
+            base.StructureType = subscription.StructureType;
             this.owner = subscription.Owner.CreateMutableInstance();
             this.subscriptionType = subscription.SubscriptionType;
         }

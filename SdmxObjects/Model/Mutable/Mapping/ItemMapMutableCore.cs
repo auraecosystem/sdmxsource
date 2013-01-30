@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <summary>
         ///   Gets or sets the source id.
         /// </summary>
-        public virtual string SourceId
+        public string SourceId
         {
             get
             {
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <summary>
         ///   Gets or sets the target id.
         /// </summary>
-        public virtual string TargetId
+        public string TargetId
         {
             get
             {

@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, base.Urn);
             }
         }
 
@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, base.Urn);
             }
         }
 
@@ -114,6 +114,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             get
             {
                 return this.referencedStructureType;
+            }
+        }
+        
+        /// <summary>
+        /// Gets the Urn
+        /// </summary>
+        public override Uri Urn
+        {
+            get
+            {
+                return base.Urn;
             }
         }
 

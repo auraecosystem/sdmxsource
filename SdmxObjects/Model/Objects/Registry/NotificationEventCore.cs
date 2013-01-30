@@ -147,7 +147,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 {
                     foreach (DataStructureType type6 in structures.DataStructures.DataStructure)
                     {
-                        this.objects.AddDataStructure(new keyFamilyObj(type6));
+                        this.objects.AddDataStructure(new KeyFamilyObj(type6));
                     }
                 }
 
