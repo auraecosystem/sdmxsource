@@ -48,187 +48,6 @@ namespace SdmxApiTests
     {
         #region Public Methods and Operators
 
-        [TestCase(true)]
-        [TestCase(false)]
-        public void TestEdiDataWriter(bool useTimeRangeTechnique)
-        {
-            IConceptSchemeMutableObject conceptScheme = new ConceptSchemeMutableCore
-            {
-                Id = "CONCEPTS_TEST",
-                AgencyId = "TEST"
-            };
-            conceptScheme.AddName("en", "Dummy concept scheme build for this tests");
-
-            ////conceptScheme.Annotations.Add(new AnnotationMutableCore() { Id = "ANNOTABLETEST", Title = "Test", Type = "ATYPE" });
-            conceptScheme.FinalStructure = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.True);
-
-            IConceptSchemeObject parent = conceptScheme.ImmutableInstance;
-
-            IConceptObject freqConcept = CreateConcept(parent, "FREQ", "Frequency");
-
-            IConceptObject adjustmentConcept = CreateConcept(parent, "ADJUSTMENT", "The Adjustment");
-
-            IConceptObject activityConcpet = CreateConcept(parent, "STS_ACTIVITY", "Name of activity ");
-
-            IConceptObject timeDimensionConcpet = CreateConcept(parent, "TIME_PERIOD", "Name of  Time Period");
-            IConceptObject decimalsConcept = CreateConcept(parent, "DECIMALS", "Name of concept");
-
-            IConceptObject obsConcept = CreateConcept(parent, "OBS_VALUE", "Name of  observation value");
-            IConceptObject obsStatusConcept = CreateConcept(parent, "OBS_STATUS", "Name of  observation value");
-
-            ICodelistObject freqCl = CreateCodelist("CL_FREQ", "Freq codelist", "Q", "A", "M");
-            ICodelistObject adjCl = CreateCodelist("CL_ADJUSTMENT", "Adjustment codelist", "N", "S", "W");
-            ICodelistObject actCl = CreateCodelist("CL_ACTIVITY", "Activity codelist", "A", "B", "C");
-            ICodelistObject deciCl = CreateCodelist("CL_DECIMALS", "DECIMALS codelist", "1", "2", "0");
-            ICodelistObject obsStatusCl = CreateCodelist("CL_OBS_STATUS", "Obs status codelist", "A", "M", "L");
-
-            IDataStructureMutableObject mutable = new DataStructureMutableCore
-            {
-                Id = "TEST_DSD",
-                AgencyId = "TEST"
-            };
-            mutable.AddName("en", "FOO BAR");
-            mutable.AddDimension(
-                new DimensionMutableCore
-                {
-                    ConceptRef = freqConcept.AsReference(),
-                    FrequencyDimension = true,
-                    Representation =
-                        new RepresentationMutableCore
-                        {
-                            Representation = freqCl.AsReference()
-                        }
-                });
-            mutable.AddDimension(
-                new DimensionMutableCore
-                {
-                    ConceptRef = adjustmentConcept.AsReference(),
-                    Representation =
-                        new RepresentationMutableCore
-                        {
-                            Representation = adjCl.AsReference()
-                        }
-                });
-            mutable.AddDimension(
-                new DimensionMutableCore
-                {
-                    ConceptRef = activityConcpet.AsReference(),
-                    Representation =
-                        new RepresentationMutableCore
-                        {
-                            Representation = actCl.AsReference()
-                        }
-                });
-            mutable.AddDimension(
-                new DimensionMutableCore { ConceptRef = timeDimensionConcpet.AsReference(), TimeDimension = true });
-
-            IList<string> dimList = new List<string> { freqConcept.Id, adjustmentConcept.Id, adjustmentConcept.Id };
-            var attributeMutableCore = new AttributeMutableCore { ConceptRef = decimalsConcept.AsReference(), Representation = new RepresentationMutableCore { Representation = deciCl.AsReference() }, AttachmentLevel = AttributeAttachmentLevel.DimensionGroup, AssignmentStatus = AttributeAssignmentStatus.Mandatory.ToString() };
-            attributeMutableCore.DimensionReference.AddAll(dimList);
-            mutable.AddAttribute(attributeMutableCore);
-
-            var obsStatusMutable = new AttributeMutableCore { ConceptRef = obsStatusConcept.AsReference(), Representation = new RepresentationMutableCore { Representation = obsStatusCl.AsReference() }, AttachmentLevel = AttributeAttachmentLevel.Observation, AssignmentStatus = AttributeAssignmentStatus.Mandatory.ToString() };
-            mutable.AddAttribute(obsStatusMutable);
-
-            mutable.PrimaryMeasure = new PrimaryMeasureMutableCore { ConceptRef = obsConcept.AsReference() };
-            IDataStructureObject dataStructureObject = mutable.ImmutableInstance;
-            IList<IDatasetStructureReference> structures = new List<IDatasetStructureReference> 
-            {
-                                                                       new DatasetStructureReferenceCore(dataStructureObject.AsReference())
-             };
-            IList<IParty> receiver = new List<IParty>() { new PartyCore(new Dictionary<string, string>(), "ZZ9", new List<IContact>(), null) };
-            var sender = new PartyCore(new Dictionary<string, string>() { { "en", "TEST SENDER" } }, "ZZ1", null, null);
-            IHeader header = new HeaderImpl(
-                null,
-                structures,
-                null,
-                DatasetAction.GetFromEnum(DatasetActionEnumType.Information),
-                "TEST_DATAFLOW",
-                "DATASET_ID",
-                null,
-                DateTime.Now,
-                DateTime.Now,
-                null,
-                null,
-                new Dictionary<string, string>() { { "en", "test header name" } },
-                new Dictionary<string, string>() { { "en", "source 1" } },
-                receiver,
-                sender,
-                true);
-           ;
-            var sw = new Stopwatch();
-            sw.Start();
-            var series = from f in freqCl.Items
-                         from ad in adjCl.Items
-                         from ac in actCl.Items
-                         select new { f, ad, ac };
-
-            sw.Stop();
-            Trace.WriteLine(sw.Elapsed);
-            sw.Reset();
-
-            var startTime = new DateTime(2005, 1, 1);
-            sw.Start();
-            using (var stream = File.CreateText("gesmes-ts-data-writer-tr-" + useTimeRangeTechnique + ".ges"))
-            {
-                IDataWriterEngine dataWriter = new GesmesTimeSeriesWriter(stream, dataStructureObject, useTimeRangeTechnique);
-                dataWriter.WriteHeader(header);
-
-                dataWriter.StartDataset(dataStructureObject, null);
-                foreach (var key in series)
-                {
-                    dataWriter.StartSeries();
-                    dataWriter.WriteSeriesKeyValue(freqConcept.Id, key.f.Id);
-                    dataWriter.WriteSeriesKeyValue(adjustmentConcept.Id, key.ad.Id);
-                    dataWriter.WriteSeriesKeyValue(activityConcpet.Id, key.ac.Id);
-
-                    Func<int, string> getPeriod = null;
-                    switch (key.f.Id)
-                    {
-                        case "Q":
-                            getPeriod = i =>
-                            {
-                                DateTime months = startTime.AddMonths(3 * i);
-                                return DateUtil.FormatDate(months, TimeFormatEnumType.QuarterOfYear);
-                            };
-                            dataWriter.WriteAttributeValue(decimalsConcept.Id, "1");
-                            break;
-                        case "A":
-                            getPeriod = i =>
-                            {
-                                DateTime months = startTime.AddMonths(12 * i);
-                                return DateUtil.FormatDate(months, TimeFormatEnumType.Year);
-                            };
-                            dataWriter.WriteAttributeValue(decimalsConcept.Id, "0");
-                            break;
-                        case "M":
-                            getPeriod = i =>
-                            {
-                                DateTime months = startTime.AddMonths(i + 1);
-                                return DateUtil.FormatDate(months, TimeFormatEnumType.Month);
-                            };
-                            dataWriter.WriteAttributeValue(decimalsConcept.Id, "2");
-                            break;
-                        default:
-                            Assert.Fail("Test bug. Check CL_FREQ codes");
-                            break;
-                    }
-
-                    for (int i = 0; i < 100; i++)
-                    {
-                        string period = getPeriod(i);
-                        dataWriter.WriteObservation(period, i.ToString(CultureInfo.InvariantCulture));
-                        dataWriter.WriteAttributeValue(obsStatusConcept.Id, "A");
-                    }
-                }
-                dataWriter.Close();
-
-                sw.Stop();
-                Trace.WriteLine(sw.Elapsed);
-            }
-
-        }
-
         /// <summary>
         /// Test unit for <see cref="CompactDataWriterEngine"/>
         /// </summary>
@@ -246,15 +65,9 @@ namespace SdmxApiTests
         public void TestDataWriterEngine(BaseDataFormatEnumType format, SdmxSchemaEnumType version)
         {
             string outfile = string.Format("{0}-{1}.xml", format, version);
-            using (
-                XmlWriter writer = XmlWriter.Create(
-                    outfile, new XmlWriterSettings { CloseOutput = true, Indent = true }))
+            using (XmlWriter writer = XmlWriter.Create(outfile, new XmlWriterSettings { CloseOutput = true, Indent = true }))
             {
-                IConceptSchemeMutableObject conceptScheme = new ConceptSchemeMutableCore
-                                                                {
-                                                                    Id = "CONCEPTS_TEST", 
-                                                                    AgencyId = "TEST"
-                                                                };
+                IConceptSchemeMutableObject conceptScheme = new ConceptSchemeMutableCore { Id = "CONCEPTS_TEST", AgencyId = "TEST" };
                 conceptScheme.AddName("en", "Dummy concept scheme build for this tests");
 
                 ////conceptScheme.Annotations.Add(new AnnotationMutableCore() { Id = "ANNOTABLETEST", Title = "Test", Type = "ATYPE" });
@@ -278,51 +91,29 @@ namespace SdmxApiTests
                 ICodelistObject actCl = CreateCodelist("CL_ACTIVITY", "Activity codelist", "A", "B", "C");
                 ICodelistObject deciCl = CreateCodelist("CL_DECIMALS", "DECIMALS codelist", "1", "2", "0");
 
-                IDataStructureMutableObject mutable = new DataStructureMutableCore
-                                                          {
-                                                              Id = "TEST_DSD", 
-                                                              AgencyId = "TEST"
-                                                          };
+                IDataStructureMutableObject mutable = new DataStructureMutableCore { Id = "TEST_DSD", AgencyId = "TEST" };
                 mutable.AddName("en", "FOO BAR");
                 mutable.AddDimension(
                     new DimensionMutableCore
                         {
                             ConceptRef = freqConcept.AsReference(), 
                             FrequencyDimension = true, 
-                            Representation =
-                                new RepresentationMutableCore
-                                    {
-                                        Representation = freqCl.AsReference()
-                                    }
+                            Representation = new RepresentationMutableCore { Representation = freqCl.AsReference() }
                         });
-                mutable.AddDimension(
-                    new DimensionMutableCore
-                        {
-                            ConceptRef = adjustmentConcept.AsReference(), 
-                            Representation =
-                                new RepresentationMutableCore
-                                    {
-                                        Representation = adjCl.AsReference()
-                                    }
-                        });
-                mutable.AddDimension(
-                    new DimensionMutableCore
-                        {
-                            ConceptRef = activityConcpet.AsReference(), 
-                            Representation =
-                                new RepresentationMutableCore
-                                    {
-                                        Representation = actCl.AsReference()
-                                    }
-                        });
-                mutable.AddDimension(
-                    new DimensionMutableCore { ConceptRef = timeDimensionConcpet.AsReference(), TimeDimension = true });
+                mutable.AddDimension(new DimensionMutableCore { ConceptRef = adjustmentConcept.AsReference(), Representation = new RepresentationMutableCore { Representation = adjCl.AsReference() } });
+                mutable.AddDimension(new DimensionMutableCore { ConceptRef = activityConcpet.AsReference(), Representation = new RepresentationMutableCore { Representation = actCl.AsReference() } });
+                mutable.AddDimension(new DimensionMutableCore { ConceptRef = timeDimensionConcpet.AsReference(), TimeDimension = true });
 
                 IList<string> dimList = new List<string> { freqConcept.Id, adjustmentConcept.Id, adjustmentConcept.Id };
-                var attributeMutableCore = new AttributeMutableCore { ConceptRef = decimalsConcept.AsReference(), Representation = new RepresentationMutableCore { Representation = deciCl.AsReference() }, AttachmentLevel = AttributeAttachmentLevel.DimensionGroup, AssignmentStatus = AttributeAssignmentStatus.Mandatory.ToString() };
+                var attributeMutableCore = new AttributeMutableCore
+                                               {
+                                                   ConceptRef = decimalsConcept.AsReference(), 
+                                                   Representation = new RepresentationMutableCore { Representation = deciCl.AsReference() }, 
+                                                   AttachmentLevel = AttributeAttachmentLevel.DimensionGroup, 
+                                                   AssignmentStatus = AttributeAssignmentStatus.Mandatory.ToString()
+                                               };
                 attributeMutableCore.DimensionReference.AddAll(dimList);
-                mutable.AddAttribute(
-                    attributeMutableCore);
+                mutable.AddAttribute(attributeMutableCore);
 
                 mutable.PrimaryMeasure = new PrimaryMeasureMutableCore { ConceptRef = obsConcept.AsReference() };
 
@@ -336,45 +127,39 @@ namespace SdmxApiTests
                         break;
                     case BaseDataFormatEnumType.Compact:
 
-                        dataWriter = new CompactDataWriterEngine(
-                            writer, SdmxSchema.GetFromEnum(version));
+                        dataWriter = new CompactDataWriterEngine(writer, SdmxSchema.GetFromEnum(version));
                         break;
                     default:
                         throw new ArgumentOutOfRangeException("format");
                 }
 
                 IDataStructureObject dataStructureObject = mutable.ImmutableInstance;
-                IList<IDatasetStructureReference> structures = new List<IDatasetStructureReference> {
-                                                                       new DatasetStructureReferenceCore(dataStructureObject.AsReference())
-                                                                   };
-                IList<IParty> receiver = new List<IParty>() { new PartyCore(new Dictionary<string, string>(), "ZZ9", new List<IContact>(), null) };
-                var sender = new PartyCore(new Dictionary<string, string>() { { "en", "TEST SENDER" } }, "ZZ1", null, null);
+                IList<IDatasetStructureReference> structures = new List<IDatasetStructureReference> { new DatasetStructureReferenceCore(dataStructureObject.AsReference()) };
+                IList<IParty> receiver = new List<IParty> { new PartyCore(new Dictionary<string, string>(), "ZZ9", new List<IContact>(), null) };
+                var sender = new PartyCore(new Dictionary<string, string> { { "en", "TEST SENDER" } }, "ZZ1", null, null);
                 IHeader header = new HeaderImpl(
-                    null,
-                    structures,
-                    null,
-                    DatasetAction.GetFromEnum(DatasetActionEnumType.Information),
-                    "TEST_DATAFLOW",
-                    "DATASET_ID",
-                    null,
-                    DateTime.Now,
-                    DateTime.Now,
-                    null,
-                    null,
-                    new Dictionary<string, string>() { { "en", "test header name" } },
-                    new Dictionary<string, string>() { { "en", "source 1" } },
-                    receiver,
-                    sender,
+                    null, 
+                    structures, 
+                    null, 
+                    DatasetAction.GetFromEnum(DatasetActionEnumType.Information), 
+                    "TEST_DATAFLOW", 
+                    "DATASET_ID", 
+                    null, 
+                    DateTime.Now, 
+                    DateTime.Now, 
+                    null, 
+                    null, 
+                    new Dictionary<string, string> { { "en", "test header name" } }, 
+                    new Dictionary<string, string> { { "en", "source 1" } }, 
+                    receiver, 
+                    sender, 
                     true);
                 dataWriter.WriteHeader(header);
 
                 dataWriter.StartDataset(dataStructureObject, null);
                 var sw = new Stopwatch();
                 sw.Start();
-                var series = from f in freqCl.Items
-                             from ad in adjCl.Items
-                             from ac in actCl.Items
-                             select new { f, ad, ac };
+                var series = from f in freqCl.Items from ad in adjCl.Items from ac in actCl.Items select new { f, ad, ac };
 
                 sw.Stop();
                 Trace.WriteLine(sw.Elapsed);
@@ -427,6 +212,7 @@ namespace SdmxApiTests
                         dataWriter.WriteObservation(period, i.ToString(CultureInfo.InvariantCulture));
                     }
                 }
+
                 dataWriter.Close();
                 sw.Stop();
                 Trace.WriteLine(sw.Elapsed);
@@ -436,7 +222,164 @@ namespace SdmxApiTests
             {
                 var fileReadableDataLocation = new FileReadableDataLocation(outfile);
 
-                XMLParser.ValidateXml(fileReadableDataLocation,version);
+                XMLParser.ValidateXml(fileReadableDataLocation, version);
+            }
+        }
+
+        /// <summary>
+        /// The test edi data writer.
+        /// </summary>
+        /// <param name="useTimeRangeTechnique">
+        /// The use time range technique.
+        /// </param>
+        [TestCase(true)]
+        [TestCase(false)]
+        public void TestEdiDataWriter(bool useTimeRangeTechnique)
+        {
+            IConceptSchemeMutableObject conceptScheme = new ConceptSchemeMutableCore { Id = "CONCEPTS_TEST", AgencyId = "TEST" };
+            conceptScheme.AddName("en", "Dummy concept scheme build for this tests");
+
+            ////conceptScheme.Annotations.Add(new AnnotationMutableCore() { Id = "ANNOTABLETEST", Title = "Test", Type = "ATYPE" });
+            conceptScheme.FinalStructure = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.True);
+
+            IConceptSchemeObject parent = conceptScheme.ImmutableInstance;
+
+            IConceptObject freqConcept = CreateConcept(parent, "FREQ", "Frequency");
+
+            IConceptObject adjustmentConcept = CreateConcept(parent, "ADJUSTMENT", "The Adjustment");
+
+            IConceptObject activityConcpet = CreateConcept(parent, "STS_ACTIVITY", "Name of activity ");
+
+            IConceptObject timeDimensionConcpet = CreateConcept(parent, "TIME_PERIOD", "Name of  Time Period");
+            IConceptObject decimalsConcept = CreateConcept(parent, "DECIMALS", "Name of concept");
+
+            IConceptObject obsConcept = CreateConcept(parent, "OBS_VALUE", "Name of  observation value");
+            IConceptObject obsStatusConcept = CreateConcept(parent, "OBS_STATUS", "Name of  observation value");
+
+            ICodelistObject freqCl = CreateCodelist("CL_FREQ", "Freq codelist", "Q", "A", "M");
+            ICodelistObject adjCl = CreateCodelist("CL_ADJUSTMENT", "Adjustment codelist", "N", "S", "W");
+            ICodelistObject actCl = CreateCodelist("CL_ACTIVITY", "Activity codelist", "A", "B", "C");
+            ICodelistObject deciCl = CreateCodelist("CL_DECIMALS", "DECIMALS codelist", "1", "2", "0");
+            ICodelistObject obsStatusCl = CreateCodelist("CL_OBS_STATUS", "Obs status codelist", "A", "M", "L");
+
+            IDataStructureMutableObject mutable = new DataStructureMutableCore { Id = "TEST_DSD", AgencyId = "TEST" };
+            mutable.AddName("en", "FOO BAR");
+            mutable.AddDimension(
+                new DimensionMutableCore { ConceptRef = freqConcept.AsReference(), FrequencyDimension = true, Representation = new RepresentationMutableCore { Representation = freqCl.AsReference() } });
+            mutable.AddDimension(new DimensionMutableCore { ConceptRef = adjustmentConcept.AsReference(), Representation = new RepresentationMutableCore { Representation = adjCl.AsReference() } });
+            mutable.AddDimension(new DimensionMutableCore { ConceptRef = activityConcpet.AsReference(), Representation = new RepresentationMutableCore { Representation = actCl.AsReference() } });
+            mutable.AddDimension(new DimensionMutableCore { ConceptRef = timeDimensionConcpet.AsReference(), TimeDimension = true });
+
+            IList<string> dimList = new List<string> { freqConcept.Id, adjustmentConcept.Id, adjustmentConcept.Id };
+            var attributeMutableCore = new AttributeMutableCore
+                                           {
+                                               ConceptRef = decimalsConcept.AsReference(), 
+                                               Representation = new RepresentationMutableCore { Representation = deciCl.AsReference() }, 
+                                               AttachmentLevel = AttributeAttachmentLevel.DimensionGroup, 
+                                               AssignmentStatus = AttributeAssignmentStatus.Mandatory.ToString()
+                                           };
+            attributeMutableCore.DimensionReference.AddAll(dimList);
+            mutable.AddAttribute(attributeMutableCore);
+
+            var obsStatusMutable = new AttributeMutableCore
+                                       {
+                                           ConceptRef = obsStatusConcept.AsReference(), 
+                                           Representation = new RepresentationMutableCore { Representation = obsStatusCl.AsReference() }, 
+                                           AttachmentLevel = AttributeAttachmentLevel.Observation, 
+                                           AssignmentStatus = AttributeAssignmentStatus.Mandatory.ToString()
+                                       };
+            mutable.AddAttribute(obsStatusMutable);
+
+            mutable.PrimaryMeasure = new PrimaryMeasureMutableCore { ConceptRef = obsConcept.AsReference() };
+            IDataStructureObject dataStructureObject = mutable.ImmutableInstance;
+            IList<IDatasetStructureReference> structures = new List<IDatasetStructureReference> { new DatasetStructureReferenceCore(dataStructureObject.AsReference()) };
+            IList<IParty> receiver = new List<IParty> { new PartyCore(new Dictionary<string, string>(), "ZZ9", new List<IContact>(), null) };
+            var sender = new PartyCore(new Dictionary<string, string> { { "en", "TEST SENDER" } }, "ZZ1", null, null);
+            IHeader header = new HeaderImpl(
+                null, 
+                structures, 
+                null, 
+                DatasetAction.GetFromEnum(DatasetActionEnumType.Information), 
+                "TEST_DATAFLOW", 
+                "DATASET_ID", 
+                null, 
+                DateTime.Now, 
+                DateTime.Now, 
+                null, 
+                null, 
+                new Dictionary<string, string> { { "en", "test header name" } }, 
+                new Dictionary<string, string> { { "en", "source 1" } }, 
+                receiver, 
+                sender, 
+                true);
+            
+            var sw = new Stopwatch();
+            sw.Start();
+            var series = from f in freqCl.Items from ad in adjCl.Items from ac in actCl.Items select new { f, ad, ac };
+
+            sw.Stop();
+            Trace.WriteLine(sw.Elapsed);
+            sw.Reset();
+
+            var startTime = new DateTime(2005, 1, 1);
+            sw.Start();
+            using (StreamWriter stream = File.CreateText("gesmes-ts-data-writer-tr-" + useTimeRangeTechnique + ".ges"))
+            {
+                IDataWriterEngine dataWriter = new GesmesTimeSeriesWriter(stream, dataStructureObject, useTimeRangeTechnique);
+                dataWriter.WriteHeader(header);
+
+                dataWriter.StartDataset(dataStructureObject, null);
+                foreach (var key in series)
+                {
+                    dataWriter.StartSeries();
+                    dataWriter.WriteSeriesKeyValue(freqConcept.Id, key.f.Id);
+                    dataWriter.WriteSeriesKeyValue(adjustmentConcept.Id, key.ad.Id);
+                    dataWriter.WriteSeriesKeyValue(activityConcpet.Id, key.ac.Id);
+
+                    Func<int, string> getPeriod = null;
+                    switch (key.f.Id)
+                    {
+                        case "Q":
+                            getPeriod = i =>
+                                {
+                                    DateTime months = startTime.AddMonths(3 * i);
+                                    return DateUtil.FormatDate(months, TimeFormatEnumType.QuarterOfYear);
+                                };
+                            dataWriter.WriteAttributeValue(decimalsConcept.Id, "1");
+                            break;
+                        case "A":
+                            getPeriod = i =>
+                                {
+                                    DateTime months = startTime.AddMonths(12 * i);
+                                    return DateUtil.FormatDate(months, TimeFormatEnumType.Year);
+                                };
+                            dataWriter.WriteAttributeValue(decimalsConcept.Id, "0");
+                            break;
+                        case "M":
+                            getPeriod = i =>
+                                {
+                                    DateTime months = startTime.AddMonths(i + 1);
+                                    return DateUtil.FormatDate(months, TimeFormatEnumType.Month);
+                                };
+                            dataWriter.WriteAttributeValue(decimalsConcept.Id, "2");
+                            break;
+                        default:
+                            Assert.Fail("Test bug. Check CL_FREQ codes");
+                            break;
+                    }
+
+                    for (int i = 0; i < 100; i++)
+                    {
+                        string period = getPeriod(i);
+                        dataWriter.WriteObservation(period, i.ToString(CultureInfo.InvariantCulture));
+                        dataWriter.WriteAttributeValue(obsStatusConcept.Id, "A");
+                    }
+                }
+
+                dataWriter.Close();
+
+                sw.Stop();
+                Trace.WriteLine(sw.Elapsed);
             }
         }
 

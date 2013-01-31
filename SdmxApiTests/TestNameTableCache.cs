@@ -1,18 +1,49 @@
-﻿namespace SdmxApiTests
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="TestNameTableCache.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   Test unit for <see cref="NameTableCache" />
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+namespace SdmxApiTests
 {
     using Estat.Sri.SdmxXmlConstants;
 
     using NUnit.Framework;
 
     /// <summary>
-    /// Test unit for <see cref="NameTableCache"/>
+    ///     Test unit for <see cref="NameTableCache" />
     /// </summary>
     [TestFixture]
     public class TestNameTableCache
     {
+        #region Public Methods and Operators
 
         /// <summary>
-        /// Test unit for <see cref="NameTableCache.IsElement"/> 
+        /// The test is attribute.
+        /// </summary>
+        /// <param name="localName">
+        /// The local name.
+        /// </param>
+        /// <param name="element">
+        /// The element.
+        /// </param>
+        /// <param name="shouldEqual">
+        /// The should equal.
+        /// </param>
+        [Test]
+        [TestCase("id", AttributeNameTable.id, true)]
+        [TestCase("returnDetails", AttributeNameTable.returnDetails, true)]
+        [TestCase("FooStructure", AttributeNameTable.returnDetails, false)]
+        public void TestIsAttribute(string localName, AttributeNameTable element, bool shouldEqual)
+        {
+            string add = NameTableCache.Instance.NameTable.Add(localName);
+            Assert.IsTrue(NameTableCache.IsAttribute(add, element) == shouldEqual);
+        }
+
+        /// <summary>
+        /// Test unit for <see cref="NameTableCache.IsElement"/>
         /// </summary>
         /// <param name="localName">
         /// The local Name.
@@ -32,15 +63,6 @@
             Assert.IsTrue(NameTableCache.IsElement(add, element) == shouldEqual);
         }
 
-
-        [Test]
-        [TestCase("id", AttributeNameTable.id, true)]
-        [TestCase("returnDetails", AttributeNameTable.returnDetails, true)]
-        [TestCase("FooStructure", AttributeNameTable.returnDetails, false)]
-        public void TestIsAttribute(string localName, AttributeNameTable element, bool shouldEqual)
-        {
-            string add = NameTableCache.Instance.NameTable.Add(localName);
-            Assert.IsTrue(NameTableCache.IsAttribute(add, element) == shouldEqual);
-        }
+        #endregion
     }
 }

@@ -1,13 +1,11 @@
-﻿// -----------------------------------------------------------------------
-// <copyright file="TestSdmxObjectCore.cs" company="Eurostat">
-//   Date Created : 2013-01-22
-//   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
-// 
-//   Licensed under the European Union Public License (EUPL) version 1.1. 
-//   If you do not accept this license, you are not allowed to make any use of this file.
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="TestSdmxObjectCore.cs" company="EUROSTAT">
+//   TODO
 // </copyright>
-// -----------------------------------------------------------------------
-
+// <summary>
+//   Test unit for <see cref="SdmxObjectCore" />
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
 namespace SdmxApiTests
 {
     using System.Collections.Generic;
@@ -16,21 +14,26 @@ namespace SdmxApiTests
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Util.Io;
 
     /// <summary>
-    /// Test unit for <see cref="SdmxObjectCore"/>
+    ///     Test unit for <see cref="SdmxObjectCore" />
     /// </summary>
     [TestFixture]
     public class TestSdmxObjectCore
     {
+        #region Public Methods and Operators
 
         /// <summary>
-        /// Test unit for <see cref="SdmxObjectCore.Composites"/> 
+        /// Test unit for <see cref="SdmxObjectCore.Composites"/>
         /// </summary>
+        /// <param name="file">
+        /// The file.
+        /// </param>
         [TestCase("tests/v20/ESTAT+DEMOGRAPHY+2.1.xml")]
         public void TestComposites(string file)
         {
@@ -38,13 +41,15 @@ namespace SdmxApiTests
             using (var readable = new FileReadableDataLocation(file))
             {
                 IStructureWorkspace structureWorkspace = structureParsing.ParseStructures(readable);
-                var objects = structureWorkspace.GetStructureObjects(false);
-                foreach (var maintainableObject in objects.GetAllMaintinables())
+                ISdmxObjects objects = structureWorkspace.GetStructureObjects(false);
+                foreach (IMaintainableObject maintainableObject in objects.GetAllMaintinables())
                 {
                     ISet<ISdmxObject> sdmxObjects = maintainableObject.Composites;
                     Assert.IsNotEmpty(sdmxObjects);
                 }
             }
         }
+
+        #endregion
     }
 }

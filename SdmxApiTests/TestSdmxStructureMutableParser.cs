@@ -83,7 +83,7 @@ namespace SdmxApiTests
 
             //// mutableObjects.Header = new HeaderImpl("ZZ9", "ZZ9");
             string output = string.Format(CultureInfo.InvariantCulture, "output-{0}", fileInfo.Name);
-            using (var writer = XmlWriter.Create(output, new XmlWriterSettings { CloseOutput = true, Indent = true }))
+            using (XmlWriter writer = XmlWriter.Create(output, new XmlWriterSettings { CloseOutput = true, Indent = true }))
             {
                 var structureWriter = new RegistryInterfaceWriterV2(writer);
                 structureWriter.WriteRegistryInterface(mutableObjects);
@@ -101,7 +101,7 @@ namespace SdmxApiTests
                 else if (mutableObjects.HasQueryStructureResponse)
                 {
                     CollectionAssert.IsNotEmpty(mutableObjects.QueryStructureResponse.Structure.AllMaintinables);
-                    var newStructure = mutableObjects.QueryStructureResponse.Structure.ImmutableObjects;
+                    ISdmxObjects newStructure = mutableObjects.QueryStructureResponse.Structure.ImmutableObjects;
                     Assert.IsNotNull(newStructure);
                     if (structure != null)
                     {
@@ -188,7 +188,7 @@ namespace SdmxApiTests
             }
 
             string output = string.Format(CultureInfo.InvariantCulture, "output-{0}", fileInfo.Name);
-            using (var writer = XmlWriter.Create(output, new XmlWriterSettings { CloseOutput = true, Indent = true }))
+            using (XmlWriter writer = XmlWriter.Create(output, new XmlWriterSettings { CloseOutput = true, Indent = true }))
             {
                 var structureWriter = new StructureWriterV2(writer);
                 structureWriter.WriteStructure(mutableObjects, new HeaderImpl("ZZ9", "ZZ9"));
@@ -255,7 +255,7 @@ namespace SdmxApiTests
             settings.NameTable = NameTableCache.Instance.NameTable;
             using (XmlReader reader = XmlReader.Create(file, settings))
             {
-                var res = structureReader.Read(reader);
+                IMutableObjects res = structureReader.Read(reader);
                 Assert.NotNull(res);
             }
         }
@@ -289,7 +289,7 @@ namespace SdmxApiTests
             var sw = new Stopwatch();
             string output = string.Format(CultureInfo.InvariantCulture, "big-codelist-{0}.xml", countStr);
             sw.Start();
-            using (var writer = XmlWriter.Create(output, new XmlWriterSettings { CloseOutput = true, Indent = true }))
+            using (XmlWriter writer = XmlWriter.Create(output, new XmlWriterSettings { CloseOutput = true, Indent = true }))
             {
                 var structureWriter = new StructureWriterV2(writer);
                 structureWriter.WriteStructure(mutableObjects, new HeaderImpl("ZZ9", "ZZ9"));
@@ -306,17 +306,13 @@ namespace SdmxApiTests
             settings.NameTable = NameTableCache.Instance.NameTable;
             using (XmlReader reader = XmlReader.Create(output, settings))
             {
-                var res = structureReader.Read(reader);
+                IMutableObjects res = structureReader.Read(reader);
                 Assert.NotNull(res);
             }
 
             sw.Stop();
             Trace.WriteLine(string.Format(CultureInfo.InvariantCulture, "Reading {0} took {1}", countStr, sw.Elapsed));
         }
-
-        #endregion
-
-        #region Methods
 
         #endregion
     }

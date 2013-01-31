@@ -1,19 +1,24 @@
-﻿// -----------------------------------------------------------------------
-// <copyright file="TestCrossReferenceResolverEngineV20.cs" company="">
-// TODO: Update copyright text.
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="TestCrossReferenceResolverEngineV20.cs" company="EUROSTAT">
+//   TODO
 // </copyright>
-// -----------------------------------------------------------------------
-
+// <summary>
+//   The test cross reference resolver engine v 20.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
 namespace SdmxApiTests
 {
-    using System.Collections;
     using System.Collections.Generic;
+    using System.Linq;
+
+    using Moq;
+
     using NUnit.Framework;
+
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -22,35 +27,75 @@ namespace SdmxApiTests
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+    using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util.Io;
-    using Moq;
-    using System.Linq;
 
-   [TestFixture]
+    /// <summary>
+    /// The test cross reference resolver engine v 20.
+    /// </summary>
+    [TestFixture]
     public class TestCrossReferenceResolverEngineV20
     {
+        #region Constants
 
-       private const string FileDataFlow = "tests/v20/ESTAT+SSTSCONS_PROD_M+2.0.xml";
-       private const string FilekeyBean = "tests/v20/ESTAT+STS+2.0.xml";
-       private const string FileMaintainableObject = "tests/v20/ESTAT+DEMOGRAPHY+2.1.xml";
+        /// <summary>
+        /// The file data flow.
+        /// </summary>
+        private const string FileDataFlow = "tests/v20/ESTAT+SSTSCONS_PROD_M+2.0.xml";
 
-        private IDataQueryParseManager dataQueryParseManager;
-        private IStructureParsingManager parsingManager;
+        /// <summary>
+        /// The file maintainable object.
+        /// </summary>
+        private const string FileMaintainableObject = "tests/v20/ESTAT+DEMOGRAPHY+2.1.xml";
+
+        /// <summary>
+        /// The filekey bean.
+        /// </summary>
+        private const string FilekeyBean = "tests/v20/ESTAT+STS+2.0.xml";
+
+        #endregion
+
+        #region Fields
+
+        /// <summary>
+        /// The bean retrival manager.
+        /// </summary>
         private Mock<ISdmxObjectRetrievalManager> beanRetrivalManager;
-        ISet<IMaintainableObject> maintainableObjectSet;
-        IDataStructureObject dataStructureObject;
 
+        /// <summary>
+        /// The data query parse manager.
+        /// </summary>
+        private IDataQueryParseManager dataQueryParseManager;
+
+        /// <summary>
+        /// The data structure object.
+        /// </summary>
+        private IDataStructureObject dataStructureObject;
+
+        /// <summary>
+        /// The maintainable object set.
+        /// </summary>
+        private ISet<IMaintainableObject> maintainableObjectSet;
+
+        /// <summary>
+        /// The parsing manager.
+        /// </summary>
+        private IStructureParsingManager parsingManager;
+
+        #endregion
+
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// The init.
+        /// </summary>
         [TestFixtureSetUp]
         public void Init()
         {
-
             IStructureWorkspace structureWorkspace;
             IDataflowObject dataflowObject;
-            
-          
 
             dataQueryParseManager = new DataQueryParseManager(SdmxSchemaEnumType.VersionTwo);
             parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwo);
@@ -62,7 +107,6 @@ namespace SdmxApiTests
                 ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
                 dataflowObject = structureBeans.Dataflows.First();
                 Assert.IsNotNull(dataflowObject);
-
             }
 
             using (var fileKeybeanReadableDataLocation = new FileReadableDataLocation(FilekeyBean))
@@ -83,9 +127,15 @@ namespace SdmxApiTests
             beanRetrivalManager.Setup(m => m.GetDataStructure(It.IsAny<IMaintainableRefObject>())).Returns(dataStructureObject);
         }
 
-       [Test]
-       [TestCase("tests/v20/ESTAT+STS+2.0.xml")]
-       public void TestCrossReferenceResolverEngine(string file)
+        /// <summary>
+        /// The test cross reference resolver engine.
+        /// </summary>
+        /// <param name="file">
+        /// The file.
+        /// </param>
+        [Test]
+        [TestCase("tests/v20/ESTAT+STS+2.0.xml")]
+        public void TestCrossReferenceResolverEngine(string file)
         {
             using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(file))
             {
@@ -93,20 +143,20 @@ namespace SdmxApiTests
                 IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
                 Assert.NotNull(structureWorkspace);
                 ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(true);
-                
+
                 ICodelistObject immutableInstance = CreateSampleCodelist();
                 var cross = new CrossReferenceImpl(immutableInstance, "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)");
 
-                var i = 0;
+                int i = 0;
 
-                foreach (var maintainableObject in maintainableObjectSet)
+                foreach (IMaintainableObject maintainableObject in maintainableObjectSet)
                 {
                     beanRetrivalManager.Setup(m => m.GetMaintainable(It.IsAny<IStructureReference>())).Returns(maintainableObject);
 
                     IIdentifiableObject ret = crossReferenceResolverEngine.ResolveCrossReference(cross, beanRetrivalManager.Object);
                     Assert.IsNotNull(ret);
                     Assert.AreEqual(maintainableObject.Urn, ret.Urn);
-                    
+
                     IDictionary<IIdentifiableObject, ISet<ICrossReference>> missingCrossRef = crossReferenceResolverEngine.GetMissingCrossReferences(structureBeans, 10, beanRetrivalManager.Object);
                     Assert.IsNotEmpty(missingCrossRef);
                     Assert.AreEqual(dataStructureObject.DimensionList.Dimensions[0].Urn, missingCrossRef.First().Key.Urn);
@@ -114,24 +164,36 @@ namespace SdmxApiTests
                     Assert.AreEqual(dataStructureObject.TimeDimension.Urn, missingCrossRef.Skip(2).First().Key.Urn);
                     i++;
                 }
+
                 IDictionary<string, ISet<IMaintainableObject>> missingAgencies = crossReferenceResolverEngine.GetMissingAgencies(structureBeans, beanRetrivalManager.Object);
                 Assert.IsNotEmpty(missingAgencies);
             }
         }
 
+        #endregion
 
-       private static ICodelistObject CreateSampleCodelist()
-       {
-           ICodelistMutableObject codelist = new CodelistMutableCore();
-           codelist.Id = "CL_3166A2";
-           codelist.AgencyId = "ISO";
-           codelist.AddName("en", "Test CL");
-           ICodeMutableObject code = new CodeMutableCore();
-           code.Id = "AR";
-           code.AddName("en", "Code " + code.Id);
-           codelist.AddItem(code);
-           ICodelistObject immutableInstance = codelist.ImmutableInstance;
-           return immutableInstance;
-       }
+        #region Methods
+
+        /// <summary>
+        /// The create sample codelist.
+        /// </summary>
+        /// <returns>
+        /// The <see cref="ICodelistObject"/>.
+        /// </returns>
+        private static ICodelistObject CreateSampleCodelist()
+        {
+            ICodelistMutableObject codelist = new CodelistMutableCore();
+            codelist.Id = "CL_3166A2";
+            codelist.AgencyId = "ISO";
+            codelist.AddName("en", "Test CL");
+            ICodeMutableObject code = new CodeMutableCore();
+            code.Id = "AR";
+            code.AddName("en", "Code " + code.Id);
+            codelist.AddItem(code);
+            ICodelistObject immutableInstance = codelist.ImmutableInstance;
+            return immutableInstance;
+        }
+
+        #endregion
     }
 }

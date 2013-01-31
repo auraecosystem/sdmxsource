@@ -12,11 +12,7 @@ namespace SdmxApiTests
     using System.Diagnostics;
     using System.Globalization;
     using System.IO;
-    using System.Xml;
     using System.Xml.Schema;
-
-    using Estat.Sri.SdmxStructureMutableParser.Engine.V2;
-    using Estat.Sri.SdmxXmlConstants;
 
     using NUnit.Framework;
 
@@ -24,7 +20,6 @@ namespace SdmxApiTests
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
@@ -33,7 +28,6 @@ namespace SdmxApiTests
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Util.Io;
 
     /// <summary>
@@ -69,7 +63,7 @@ namespace SdmxApiTests
         [TestCase("tests/v20/QueryProvisioningRequest.xml")]
         [TestCase("tests/v20/QueryProvisioningResponse.xml", ExpectedException = typeof(ValidationException))]
         [TestCase("tests/v20/QueryRegistrationRequest.xml")]
-        //TODO: BUG with the URI parsing [TestCase("tests/v20/QueryRegistrationResponse.xml")]
+        // TODO: BUG with the URI parsing [TestCase("tests/v20/QueryRegistrationResponse.xml")]
         [TestCase("tests/v20/queryResponse-estat-sts.xml")]
         [TestCase("tests/v20/QueryResponseDataflowCategories.xml")]
         [TestCase("tests/v20/QueryStructureRequest.xml")]
@@ -84,8 +78,8 @@ namespace SdmxApiTests
         [TestCase("tests/v20/SubmitRegistrationResponse.xml")]
         [TestCase("tests/v20/SubmitStructureRequest.xml")]
         [TestCase("tests/v20/SubmitStructureResponse.xml")]
-        [TestCase("tests/v20/SubmitSubscriptionRequest.xml", ExpectedException = typeof(UnsupportedException))] //unsuported schema version 2
-        [TestCase("tests/v20/SubmitSubscriptionResponse.xml", ExpectedException = typeof(UnsupportedException))] //unsuported schema version 2
+        [TestCase("tests/v20/SubmitSubscriptionRequest.xml", ExpectedException = typeof(UnsupportedException))] // unsuported schema version 2
+        [TestCase("tests/v20/SubmitSubscriptionResponse.xml", ExpectedException = typeof(UnsupportedException))] // unsuported schema version 2
         public void TestIStructureParsingManagerV20(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwo);
@@ -97,7 +91,13 @@ namespace SdmxApiTests
                 Assert.NotNull(structureBeans);
             }
         }
-        
+
+        /// <summary>
+        /// The test i structure parsing manager v 21.
+        /// </summary>
+        /// <param name="file">
+        /// The file.
+        /// </param>
         [Test]
         [TestCase("tests/v21/demography.xml")]
         [TestCase("tests/v21/ecb_exr_ng_full.xml")]
@@ -115,27 +115,12 @@ namespace SdmxApiTests
             }
         }
 
-          [Test]
-          //[TestCase("tests/v21/demography.xml")]
-        //[TestCase("tests/v21/ecb_exr_ng_full.xml")]
-          //[TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(MaintainableBeanException))]
-        [TestCase("tests/v21/response_esms_descendants.xml")]
-        [Ignore("Missing file")]
-        public void TestXXX(string file)
-        {
-            IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
-            using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(file))
-            {
-                IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
-                Assert.NotNull(structureWorkspace);
-                ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
-                Assert.NotNull(structureBeans);
-            }
-        }
-
-
-         #endregion
-
+        /// <summary>
+        /// The test write read big code list v 20.
+        /// </summary>
+        /// <param name="count">
+        /// The count.
+        /// </param>
         [TestCase(10000)]
         [TestCase(100000)]
         [TestCase(1000000, Ignore = true)]
@@ -162,7 +147,7 @@ namespace SdmxApiTests
             Trace.WriteLine(string.Format(CultureInfo.InvariantCulture, "To immutable {0} took {1}", countStr, sw.Elapsed));
             CollectionAssert.IsNotEmpty(immutableInstance.Items);
             sw.Restart();
-            using (var writer = File.OpenWrite(output))
+            using (FileStream writer = File.OpenWrite(output))
             {
                 writingManager.WriteStructure(immutableInstance, new HeaderImpl("ZZ9", "ZZ9"), StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument), writer);
             }
@@ -183,9 +168,14 @@ namespace SdmxApiTests
 
             sw.Stop();
             Trace.WriteLine(string.Format(CultureInfo.InvariantCulture, "Reading {0} took {1}", countStr, sw.Elapsed));
-
         }
 
+        /// <summary>
+        /// The test write read big code list v 21.
+        /// </summary>
+        /// <param name="count">
+        /// The count.
+        /// </param>
         [TestCase(10000)]
         [TestCase(100000)]
         [TestCase(1000000, Ignore = true)]
@@ -212,7 +202,7 @@ namespace SdmxApiTests
             Trace.WriteLine(string.Format(CultureInfo.InvariantCulture, "To immutable {0} took {1}", countStr, sw.Elapsed));
             CollectionAssert.IsNotEmpty(immutableInstance.Items);
             sw.Restart();
-            using (var writer = File.OpenWrite(output))
+            using (FileStream writer = File.OpenWrite(output))
             {
                 writingManager.WriteStructure(immutableInstance, new HeaderImpl("ZZ9", "ZZ9"), StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument), writer);
             }
@@ -233,8 +223,35 @@ namespace SdmxApiTests
 
             sw.Stop();
             Trace.WriteLine(string.Format(CultureInfo.InvariantCulture, "Reading {0} took {1}", countStr, sw.Elapsed));
-
         }
+
+        /// <summary>
+        /// The test xxx.
+        /// </summary>
+        /// <param name="file">
+        /// The file.
+        /// </param>
+        [Test]
+        // [TestCase("tests/v21/demography.xml")]
+        // [TestCase("tests/v21/ecb_exr_ng_full.xml")]
+        // [TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(MaintainableBeanException))]
+        [TestCase("tests/v21/response_esms_descendants.xml")]
+        [Ignore("Missing file")]
+        public void TestXXX(string file)
+        {
+            IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
+            using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
+                Assert.NotNull(structureWorkspace);
+                ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
+                Assert.NotNull(structureBeans);
+            }
+        }
+
+        #endregion
+
+        #region Methods
 
         /// <summary>
         /// The on validation event handler.
@@ -258,7 +275,6 @@ namespace SdmxApiTests
             throw args.Exception;
         }
 
+        #endregion
     }
-
-   
 }

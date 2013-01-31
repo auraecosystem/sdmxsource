@@ -1,31 +1,38 @@
-﻿// -----------------------------------------------------------------------
-// <copyright file="TestsQueryParsingManager.cs" company="">
-// TODO: Update copyright text.
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="TestsQueryParsingManager.cs" company="EUROSTAT">
+//   TODO
 // </copyright>
-// -----------------------------------------------------------------------
-
+// <summary>
+//   The tests query parsing manager.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
 namespace SdmxApiTests
 {
     using System.Collections.Generic;
+
     using NUnit.Framework;
+
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+    using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
     using Org.Sdmxsource.Sdmx.Util.Exception;
     using Org.Sdmxsource.Util.Io;
-    using Moq;
-    using System.Linq;
 
+    /// <summary>
+    /// The tests query parsing manager.
+    /// </summary>
     [TestFixture]
     public class TestsQueryParsingManager
     {
+        #region Public Methods and Operators
 
+        /// <summary>
+        /// The test query parser manager v 20.
+        /// </summary>
+        /// <param name="file">
+        /// The file.
+        /// </param>
         [Test]
         [TestCase("tests/v20/QueryStructureRequest.xml")]
         [TestCase("tests/v20/QueryStructureRequestDataflowCodelist.xml")]
@@ -48,7 +55,7 @@ namespace SdmxApiTests
             using (var fileReadableDataLocation = new FileReadableDataLocation(file))
             {
                 IQueryParsingManager queryParsingManager = new QueryParsingManager(SdmxSchemaEnumType.VersionTwo);
-                var queryWorkspace = queryParsingManager.ParseQueries(fileReadableDataLocation);
+                IQueryWorkspace queryWorkspace = queryParsingManager.ParseQueries(fileReadableDataLocation);
                 Assert.IsNotNull(queryWorkspace);
                 Assert.IsNotEmpty(queryWorkspace.SimpleStructureQueries);
             }
@@ -79,26 +86,31 @@ namespace SdmxApiTests
         [TestCase("tests/v20/StructureRequest/get all codelist.xml", new[] { SdmxStructureEnumType.CodeList }, false)]
         [TestCase("tests/v20/StructureRequest/get all concept schemes.xml", new[] { SdmxStructureEnumType.ConceptScheme }, false)]
         [TestCase("tests/v20/StructureRequest/get all concept schemes resolve ref.xml", new[] { SdmxStructureEnumType.ConceptScheme }, true)]
-        [TestCase("tests/v20/StructureRequest/get available data ADJUSTMENT  with REF AREA FREQ constrains.xml", new[] { SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.CodeList }, false)]
-        [TestCase("tests/v20/StructureRequest/get available data STS ACTIVITY with ADJUSTMENT   REF AREA FREQ constrains.xml", new[] { SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.CodeList }, false)]
-        [TestCase("tests/v20/StructureRequest/get available data with TIME constrain.xml", new [] { SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.CodeList }, false)]
+        [TestCase("tests/v20/StructureRequest/get available data ADJUSTMENT  with REF AREA FREQ constrains.xml", 
+            new[] { SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.CodeList }, false)]
+        [TestCase("tests/v20/StructureRequest/get available data STS ACTIVITY with ADJUSTMENT   REF AREA FREQ constrains.xml", 
+            new[] { SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.CodeList }, false)]
+        [TestCase("tests/v20/StructureRequest/get available data with TIME constrain.xml", new[] { SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.CodeList }, 
+            false)]
         public void TestQueryParserManagerV20Deep(string file, SdmxStructureEnumType[] requests, bool resolveRefs)
         {
             using (var fileReadableDataLocation = new FileReadableDataLocation(file))
             {
                 IQueryParsingManager queryParsingManager = new QueryParsingManager(SdmxSchemaEnumType.VersionTwo);
-                var queryWorkspace = queryParsingManager.ParseQueries(fileReadableDataLocation);
+                IQueryWorkspace queryWorkspace = queryParsingManager.ParseQueries(fileReadableDataLocation);
                 Assert.IsNotNull(queryWorkspace);
                 Assert.IsTrue(queryWorkspace.HasStructureQueries());
                 Assert.IsNotEmpty(queryWorkspace.SimpleStructureQueries);
                 Assert.AreEqual(requests.Length, queryWorkspace.SimpleStructureQueries.Count);
                 var expectedRequests = new LinkedList<SdmxStructureEnumType>(requests);
                 Assert.AreEqual(resolveRefs, queryWorkspace.ResolveReferences);
-                foreach (var query in queryWorkspace.SimpleStructureQueries)
+                foreach (IStructureReference query in queryWorkspace.SimpleStructureQueries)
                 {
                     Assert.IsTrue(expectedRequests.Remove(query.MaintainableStructureEnumType.EnumType));
                 }
             }
         }
+
+        #endregion
     }
 }
