@@ -120,6 +120,7 @@ namespace SdmxApiTests
         //[TestCase("tests/v21/ecb_exr_ng_full.xml")]
           //[TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(MaintainableBeanException))]
         [TestCase("tests/v21/response_esms_descendants.xml")]
+        [Ignore("Missing file")]
         public void TestXXX(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
