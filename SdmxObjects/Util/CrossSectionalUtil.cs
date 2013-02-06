@@ -43,8 +43,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                 isCrossSectional = isCrossSectional
                                    && currentType.Components.Attribute.All(
                                        component =>
-                                       AssignmentStatusTypeConstants.Conditional.Equals(component.assignmentStatus)
-                                       || (component.crossSectionalAttachDataSet.HasValue && component.crossSectionalAttachDataSet.Value)
+                                       (component.crossSectionalAttachDataSet.HasValue && component.crossSectionalAttachDataSet.Value)
                                        || (component.crossSectionalAttachGroup.HasValue && component.crossSectionalAttachGroup.Value)
                                        || (component.crossSectionalAttachSection.HasValue && component.crossSectionalAttachSection.Value)
                                        || (component.crossSectionalAttachObservation.HasValue && component.crossSectionalAttachObservation.Value));
