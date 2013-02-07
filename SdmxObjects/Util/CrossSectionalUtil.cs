@@ -11,7 +11,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
     using System.Linq;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
-    using Org.Sdmxsource.Util;
 
     /// <summary>
     ///     The cross sectional data structure helper class.

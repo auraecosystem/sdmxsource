@@ -1,6 +1,9 @@
 // --------------------------------------------------------------------------------------------------------------------
 // <copyright file="DataStructureReaderV2.cs" company="EUROSTAT">
-//   TODO
+//   Date Created : 2013-01-29
+//   //   Copyright (c) 2013 by the European   Commission, represented by EUROSTAT.   All rights reserved.
+//   //   Licensed under the European Union Public License (EUPL) version 1.1. 
+//   //   If you do not accept this license, you are not allowed to make any use of this file.
 // </copyright>
 // <summary>
 //   The data structure reader v 2.
@@ -24,6 +27,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>
@@ -31,6 +35,11 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     /// </summary>
     internal class DataStructureReaderV2 : StructureReaderBaseV20
     {
+        /// <summary>
+        /// The _builder.
+        /// </summary>
+        private static readonly IDataStructureFromCrossBuilder _builder = new DataStructureFromCrossBuilder();
+
         #region Fields
 
         /// <summary>
@@ -71,35 +80,32 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 if (this._currentDsd != null)
                 {
                     // do we have components attached to cross sectional levels ?
-                    var lists = new[]
-                                    {
-                                        this._currentDsd.CrossSectionalAttachDataSet, this._currentDsd.CrossSectionalAttachGroup, this._currentDsd.CrossSectionalAttachSection, 
-                                        this._currentDsd.CrossSectionalAttachObservation
-                                    };
-                    if (lists.Any(list => list.Count > 0) || this._currentDsd.AttributeToMeasureMap.Count > 0)
+                    if (IsCrossSectionalDsd(this._currentDsd))
                     {
                         if (this._currentDsd.CrossSectionalMeasures.Count > 0)
                         {
                             //// HACK HORIBLE HACK 
                             //// in 2.0 measure dimensions have a codelist based representation. On 2.1 have concept scheme based representation.
-                            var measureDim = this._currentDsd.Dimensions.FirstOrDefault(o => o.MeasureDimension);
+                            IDimensionMutableObject measureDim = this._currentDsd.Dimensions.FirstOrDefault(o => o.MeasureDimension);
                             if (measureDim != null)
                             {
-                                var crossSectionalMeasureConceptRef = this._currentDsd.CrossSectionalMeasures[0].ConceptRef;
+                                IStructureReference crossSectionalMeasureConceptRef = this._currentDsd.CrossSectionalMeasures[0].ConceptRef;
                                 IDictionary<string, IStructureReference> measureDimensionCodelistMapping = this._currentDsd.MeasureDimensionCodelistMapping;
-                                IStructureReference cocneptSchemeRef = new StructureReferenceImpl(crossSectionalMeasureConceptRef.MaintainableReference, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme));
+                                IStructureReference cocneptSchemeRef = new StructureReferenceImpl(
+                                    crossSectionalMeasureConceptRef.MaintainableReference, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme));
                                 measureDimensionCodelistMapping.Add(measureDim.ConceptRef.ChildReference.Id, measureDim.Representation.Representation);
                                 measureDim.Representation.Representation = cocneptSchemeRef;
                             }
                         }
 
                         this.Structure.AddDataStructure(this._currentDsd);
-                        this._currentDsd = null;
-                        return;
+                    }
+                    else
+                    {
+                        this.Structure.AddDataStructure(_builder.Build(this._currentDsd));
                     }
 
-                    var dataStructureMutableCore = new DataStructureMutableCore(this._currentDsd.ImmutableInstance);
-                    this.Structure.AddDataStructure(dataStructureMutableCore);
+                    this._currentDsd = null;
                 }
             }
         }
@@ -156,6 +162,46 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             {
                 attachList.Add(conceptRef);
             }
+        }
+
+        /// <summary>
+        /// Checks if the current DSD is a valid SDMX v2.0 Cross Sectional DSD
+        /// </summary>
+        /// <param name="dsd">
+        /// The DSD.
+        /// </param>
+        /// <returns>
+        /// Returns true if it is a valid SDMX v2.0 Cross Sectional DSD; otherwise false
+        /// </returns>
+        private static bool IsCrossSectionalDsd(ICrossSectionalDataStructureMutableObject dsd)
+        {
+            ISet<string> crossSectionalAttached = new HashSet<string>(dsd.CrossSectionalAttachDataSet);
+            crossSectionalAttached.UnionWith(dsd.CrossSectionalAttachGroup);
+            crossSectionalAttached.UnionWith(dsd.CrossSectionalAttachSection);
+            crossSectionalAttached.UnionWith(dsd.CrossSectionalAttachObservation);
+
+            IList<IDimensionMutableObject> dimensions = dsd.Dimensions;
+            foreach (IDimensionMutableObject dimension in dimensions)
+            {
+                if (!dimension.FrequencyDimension && !dimension.MeasureDimension && !dimension.TimeDimension && !crossSectionalAttached.Contains(dimension.ConceptRef.ChildReference.Id))
+                {
+                    return false;
+                }
+            }
+
+            if (dsd.AttributeList != null)
+            {
+                IList<IAttributeMutableObject> attributes = dsd.AttributeList.Attributes;
+                foreach (IAttributeMutableObject attribute in attributes)
+                {
+                    if (!crossSectionalAttached.Contains(attribute.ConceptRef.ChildReference.Id))
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
         }
 
         ///// <summary>

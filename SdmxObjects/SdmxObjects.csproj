@@ -257,6 +257,8 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Util\CodeListUtil.cs" />
     <Compile Include="Util\CrossSectionalUtil.cs" />
+    <Compile Include="Util\DataStructureFromCrossBuilder.cs" />
+    <Compile Include="Util\IDataStructureFromCrossBuilder.cs" />
     <Compile Include="Util\RefUtil.cs" />
     <Compile Include="Util\TextTypeUtil.cs" />
     <Compile Include="Util\XmlobjectsEnumUtil.cs" />

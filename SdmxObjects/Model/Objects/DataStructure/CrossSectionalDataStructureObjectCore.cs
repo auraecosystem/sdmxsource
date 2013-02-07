@@ -10,6 +10,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 {
     using System;
     using System.Collections.Generic;
+    using System.Globalization;
+    using System.Linq;
     using System.Text;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
@@ -381,7 +383,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
         /// <summary>
         /// Get the cross sectional measures that the attribute is linked to, returns an empty list if there is no cross sectional measures
-        ///     defined by the attribtue.
+        ///     defined by the attribute.
         /// </summary>
         /// <param name="attributeObject">
         /// The attribute.
@@ -727,9 +729,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </summary>
         private void Validate()
         {
-            // if(!ObjectUtil.validCollection(crossSectionalMeasures)) {
-            // throw new ValidationException("Can not craete Cross Sectional Dataset, no Cross Sectional Measures provided");
-            // }
+            ISet<IComponent> crossSectionalAttached = new HashSet<IComponent>(this._crossSectionalAttachDataSet);
+            crossSectionalAttached.UnionWith(this._crossSectionalAttachGroup);
+            crossSectionalAttached.UnionWith(this._crossSectionalAttachSection);
+            crossSectionalAttached.UnionWith(this._crossSectionalAttachObservation);
+
+            var dimensions = this.GetDimensions(SdmxStructureEnumType.Dimension);
+            foreach (IDimension dimension in dimensions)
+            {
+                if (!dimension.FrequencyDimension && !crossSectionalAttached.Contains(dimension))
+                {
+                    throw new ValidationException(string.Format(CultureInfo.InvariantCulture, "Can not create Cross Sectional Data Structure, dimension '{0}' doesn't have cross sectional attachment level.", dimension.Id));
+                }
+            }
+
+            var attributes = this.Attributes;
+            foreach (IAttributeObject attribute in attributes)
+            {
+                if (!crossSectionalAttached.Contains(attribute))
+                {
+                    throw new ValidationException(string.Format(CultureInfo.InvariantCulture, "Can not create Cross Sectional Data Structure, attribute '{0}' doesn't have cross sectional attachment level.", attribute.Id));
+                }
+            }
         }
 
         #endregion
