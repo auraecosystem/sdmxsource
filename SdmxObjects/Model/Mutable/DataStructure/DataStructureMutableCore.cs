@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// Initializes a new instance of the <see cref="DataStructureMutableCore"/> class.
         /// </summary>
         /// <param name="objTarget">
-        /// The obj target. 
+        /// The source immutable object
         /// </param>
         public DataStructureMutableCore(IDataStructureObject objTarget)
             : base(objTarget)
@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         #region Public Properties
 
         /// <summary>
-        ///   Gets or sets the attribtue list.
+        ///   Gets or sets the attribute list.
         /// </summary>
         public virtual IAttributeListMutableObject AttributeList
         {
