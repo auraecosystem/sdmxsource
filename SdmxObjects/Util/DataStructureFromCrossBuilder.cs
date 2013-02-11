@@ -9,7 +9,7 @@
 //   The data structure from cross builder.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Util
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
 {
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;

@@ -7,7 +7,7 @@
 //   If you do not accept this license, you are not allowed to make any use of this file.
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Util
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
 {
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
