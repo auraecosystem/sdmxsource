@@ -18,6 +18,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
     using System.Data;
     using System.Data.Common;
     using System.Globalization;
+    using System.Reflection;
 
     using Estat.Sri.MappingStoreRetrieval.Config;
 
@@ -100,60 +101,12 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// </param>
         public void AddInParameter(DbCommand command, string name, DbType dbType, object value)
         {
-            var dbParameter = this.CreateInParameter(name, dbType);
+            DbParameter dbParameter = this.CreateInParameter(name, dbType);
             if (dbParameter != null)
             {
                 dbParameter.Value = value;
                 command.Parameters.Add(dbParameter);
             }
-        }
-
-        /// <summary>
-        /// Create an input <see cref="DbParameter"/> and return it
-        /// </summary>
-        /// <param name="name">
-        /// The parameter name.
-        /// </param>
-        /// <param name="dbType">
-        /// The parameter type.
-        /// </param>
-        /// <returns>
-        /// The <see cref="DbParameter"/>.
-        /// </returns>
-        public DbParameter CreateInParameter(string name, DbType dbType)
-        {
-            var dbParameter = this._factory.CreateParameter();
-            if (dbParameter != null)
-            {
-                dbParameter.DbType = dbType;
-                dbParameter.Direction = ParameterDirection.Input;
-                dbParameter.ParameterName = this.BuildParameterName(name);
-            }
-
-            return dbParameter;
-        }
-
-        /// <summary>
-        /// Create a <see cref="DbParameter"/> and return it
-        /// </summary>
-        /// <param name="name">
-        /// The name.
-        /// </param>
-        /// <param name="dbType">
-        /// The DB type of the parameter.
-        /// </param>
-        /// <param name="value">
-        /// The value.
-        /// </param>
-        /// <returns>
-        /// The <see cref="DbParameter"/>.
-        /// </returns>
-        public DbParameter CreateInParameter(string name, DbType dbType, object value)
-        {
-            var parameter = this.CreateInParameter(name, dbType);
-            parameter.Value = value;
-
-            return parameter;
         }
 
         /// <summary>
@@ -194,6 +147,8 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
                 {
                     cmd.CommandType = commandType;
                     cmd.CommandText = commandText;
+
+                    this.SetupProviderSpecific(cmd);
                 }
             }
             catch
@@ -237,6 +192,54 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
             }
 
             return connection;
+        }
+
+        /// <summary>
+        /// Create an input <see cref="DbParameter"/> and return it
+        /// </summary>
+        /// <param name="name">
+        /// The parameter name.
+        /// </param>
+        /// <param name="dbType">
+        /// The parameter type.
+        /// </param>
+        /// <returns>
+        /// The <see cref="DbParameter"/>.
+        /// </returns>
+        public DbParameter CreateInParameter(string name, DbType dbType)
+        {
+            DbParameter dbParameter = this._factory.CreateParameter();
+            if (dbParameter != null)
+            {
+                dbParameter.DbType = dbType;
+                dbParameter.Direction = ParameterDirection.Input;
+                dbParameter.ParameterName = this.BuildParameterName(name);
+            }
+
+            return dbParameter;
+        }
+
+        /// <summary>
+        /// Create a <see cref="DbParameter"/> and return it
+        /// </summary>
+        /// <param name="name">
+        /// The name.
+        /// </param>
+        /// <param name="dbType">
+        /// The DB type of the parameter.
+        /// </param>
+        /// <param name="value">
+        /// The value.
+        /// </param>
+        /// <returns>
+        /// The <see cref="DbParameter"/>.
+        /// </returns>
+        public DbParameter CreateInParameter(string name, DbType dbType, object value)
+        {
+            DbParameter parameter = this.CreateInParameter(name, dbType);
+            parameter.Value = value;
+
+            return parameter;
         }
 
         /// <summary>
@@ -311,22 +314,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <param name="query">
         /// The query.
         /// </param>
-        /// <param name="parameters">The parameters</param>
-        /// <returns>
-        /// The <see cref="DbCommand"/>.
-        /// </returns>
-        public DbCommand GetSqlStringCommandParam(string query, params DbParameter[] parameters)
-        {
-            return this.GetSqlStringCommand(query, parameters);
-        }
-
-        /// <summary>
-        /// Returns a <see cref="DbCommand"/> with <see cref="CommandType.Text"/>
-        /// </summary>
-        /// <param name="query">
-        /// The query.
+        /// <param name="parameters">
+        /// The parameters
         /// </param>
-        /// <param name="parameters">The parameters</param>
         /// <returns>
         /// The <see cref="DbCommand"/>.
         /// </returns>
@@ -338,7 +328,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
                 cmd = this.CreateCommand(CommandType.Text, query);
                 if (parameters != null)
                 {
-                    foreach (var dbParameter in parameters)
+                    foreach (DbParameter dbParameter in parameters)
                     {
                         cmd.Parameters.Add(dbParameter);
                     }
@@ -355,6 +345,23 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
             }
 
             return cmd;
+        }
+
+        /// <summary>
+        /// Returns a <see cref="DbCommand"/> with <see cref="CommandType.Text"/>
+        /// </summary>
+        /// <param name="query">
+        /// The query.
+        /// </param>
+        /// <param name="parameters">
+        /// The parameters
+        /// </param>
+        /// <returns>
+        /// The <see cref="DbCommand"/>.
+        /// </returns>
+        public DbCommand GetSqlStringCommandParam(string query, params DbParameter[] parameters)
+        {
+            return this.GetSqlStringCommand(query, parameters);
         }
 
         #endregion
@@ -394,6 +401,31 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
 
                     _parameterMarkersPerProvider.TryAdd(providerName, this._parameterMarkerFormat);
                 }
+            }
+        }
+
+        /// <summary>
+        /// Setup provider specific configuration.
+        /// </summary>
+        /// <param name="cmd">
+        /// The <see cref="DbCommand"/> to setup.
+        /// </param>
+        private void SetupProviderSpecific(DbCommand cmd)
+        {
+            // Oracle ODP.NET driver by default expects parameters in a specific order
+            switch (this._connectionStringSettings.ProviderName)
+            {
+                case MappingStoreDefaultConstants.OracleProviderOdp:
+                    try
+                    {
+                        var dynamicCmd = (dynamic)cmd;
+                        dynamicCmd.BindByName = true;
+                    }
+                    catch (AmbiguousMatchException)
+                    {
+                    }
+
+                    break;
             }
         }
 
