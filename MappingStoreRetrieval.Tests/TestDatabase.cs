@@ -20,8 +20,8 @@ namespace MappingStoreRetrieval.Tests
         [TestCase("server=adis.xaxa;user id=mauser;password=123;database=madb", "MySql.Data.MySqlClient", "?id")]
         public void TestBuildParameterName(string connectionString, string provider, string expectedResult)
         {
-            ConnectionStringSettings css = new ConnectionStringSettings("test", connectionString, provider);
-            Database database = new Database(css);
+            var css = new ConnectionStringSettings("test", connectionString, provider);
+            var database = new Database(css);
             Assert.AreEqual(expectedResult, database.BuildParameterName("id"));
         }
 

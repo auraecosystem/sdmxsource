@@ -12,7 +12,6 @@
 namespace Estat.Sri.MappingStoreRetrieval.Manager
 {
     using System;
-    using System.Collections;
     using System.Collections.Concurrent;
     using System.Collections.Generic;
     using System.Configuration;
@@ -84,7 +83,22 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
 
         #region Public Methods and Operators
 
-        public void AddInParameter(DbCommand command , string name, DbType dbType , object value)
+        /// <summary>
+        /// Create and add an input <see cref="DbParameter"/> to the specified <paramref name="command"/>
+        /// </summary>
+        /// <param name="command">
+        /// The command.
+        /// </param>
+        /// <param name="name">
+        /// The parameter name.
+        /// </param>
+        /// <param name="dbType">
+        /// The parameter type.
+        /// </param>
+        /// <param name="value">
+        /// The parameter value.
+        /// </param>
+        public void AddInParameter(DbCommand command, string name, DbType dbType, object value)
         {
             var dbParameter = this.CreateInParameter(name, dbType);
             if (dbParameter != null)
@@ -95,13 +109,13 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         }
 
         /// <summary>
-        /// Create a <see cref="DbParameter"/> and return it
+        /// Create an input <see cref="DbParameter"/> and return it
         /// </summary>
         /// <param name="name">
-        /// The name.
+        /// The parameter name.
         /// </param>
         /// <param name="dbType">
-        /// The db type.
+        /// The parameter type.
         /// </param>
         /// <returns>
         /// The <see cref="DbParameter"/>.
@@ -126,7 +140,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// The name.
         /// </param>
         /// <param name="dbType">
-        /// The db type.
+        /// The DB type of the parameter.
         /// </param>
         /// <param name="value">
         /// The value.
@@ -158,9 +172,8 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
             return string.Format(CultureInfo.InvariantCulture, this._parameterMarkerFormat, name);
         }
 
-        
         /// <summary>
-        /// The create command.
+        /// Create command of <paramref name="commandType"/> with the specified <paramref name="commandText"/>
         /// </summary>
         /// <param name="commandType">
         /// The command type.
@@ -227,7 +240,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         }
 
         /// <summary>
-        /// Return an <see cref="IDataReader"/>. It will open the <paramref name="connection"/>
+        /// Return an <see cref="IDataReader"/>. It will open the <paramref name="connection"/> if it is closed.
         /// </summary>
         /// <param name="connection">
         /// The connection.
@@ -240,7 +253,11 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// </returns>
         public IDataReader ExecuteReader(DbConnection connection, DbCommand command)
         {
-            connection.Open();
+            if ((connection.State & ConnectionState.Open) != ConnectionState.Open)
+            {
+                connection.Open();
+            }
+
             command.Connection = connection;
             return command.ExecuteReader(CommandBehavior.Default);
         }
@@ -275,7 +292,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         }
 
         /// <summary>
-        /// The get sql string command.
+        /// Returns a <see cref="DbCommand"/> with <see cref="CommandType.Text"/>
         /// </summary>
         /// <param name="query">
         /// The query.

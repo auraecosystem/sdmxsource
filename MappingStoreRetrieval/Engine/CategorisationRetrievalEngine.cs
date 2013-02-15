@@ -35,7 +35,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     /// <summary>
     /// The categorisation retrieval engine.
     /// </summary>
-    internal abstract class CategorisationRetrievalEngine : ArtefactRetrieverEngine<ICategorisationMutableObject>, IRetrievalEngine<ICategorisationMutableObject>
+    internal abstract class CategorisationRetrievalEngine : ArtefactRetrieverEngine<ICategorisationMutableObject>
     {
         #region Fields
 
@@ -74,11 +74,22 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// <paramref name="mappingStoreDb"/> is null.
         /// </exception>
         protected CategorisationRetrievalEngine(Database mappingStoreDb, string tableAlias, ICollection<IMaintainableRefObject> allowedDataflows = null)
-            : base(mappingStoreDb)
+            : base(mappingStoreDb, null)
         {
             this._allowedDataflows = allowedDataflows;
             this._categorisationCommandBuilder = new CategorisationCommandBuilder(mappingStoreDb, tableAlias, allowedDataflows);
             this._categorySchemeRetrievalEngine = new CategorySchemeRetrievalEngine(mappingStoreDb);
+        }
+
+        /// <summary>
+        ///   Gets the set of allowed dataflows
+        /// </summary>
+        protected ICollection<IMaintainableRefObject> AllowedDataflows
+        {
+            get
+            {
+                return this._allowedDataflows;
+            }
         }
 
         #endregion
@@ -97,7 +108,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// <returns>
         /// The <see cref="ISet{IMaintainableMutableObject}"/>.
         /// </returns>
-        public ISet<ICategorisationMutableObject> Retrieve(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
+        public override ISet<ICategorisationMutableObject> Retrieve(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
         {
             ISet<ICategorisationMutableObject> categorisations = new HashSet<ICategorisationMutableObject>();
 
@@ -159,6 +170,24 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             }
 
             return categorisations;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="ICategorisationMutableObject"/> with the latest version group by ID and AGENCY from Mapping Store.
+        /// </summary>
+        /// <param name="maintainableRef">
+        ///     The maintainable ref.
+        /// </param>
+        /// <param name="detail">
+        ///     The detail.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ISet{ICategorisationMutableObject}"/>.
+        /// </returns>
+        public override ICategorisationMutableObject RetrieveLatest(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
+        {
+            var mutableObjects = this.Retrieve(maintainableRef, detail);
+            return this.GetOneOrNothing(mutableObjects);
         }
 
         #endregion

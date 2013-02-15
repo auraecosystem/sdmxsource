@@ -17,9 +17,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Constants
     public enum VersionQueryType
     {
         /// <summary>
-        /// Return any version
+        /// Return all/any version
         /// </summary>
-        Any, 
+        All, 
 
         /// <summary>
         /// Return only the latest version

@@ -11,8 +11,10 @@
 // --------------------------------------------------------------------------------------------------------------------
 namespace Estat.Sri.MappingStoreRetrieval.Builder
 {
+    using System;
     using System.Globalization;
 
+    using Estat.Sri.MappingStoreRetrieval.Constants;
     using Estat.Sri.MappingStoreRetrieval.Model;
 
     /// <summary>
@@ -23,10 +25,16 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
         #region Constants
 
         /// <summary>
-        ///     The SQL query format.
+        ///     The SQL query format to retrieve artefacts.
         /// </summary>
         private const string SqlQueryFormat =
             "SELECT T.{0} as SYSID, A.ID,  A.AGENCY, A.VERSION, A.VALID_FROM, A.VALID_TO, A.IS_FINAL, LN.TEXT, LN.LANGUAGE, LN.TYPE FROM {1} T, ARTEFACT A  LEFT OUTER JOIN LOCALISED_STRING LN ON LN.ART_ID = A.ART_ID  WHERE (T.{0} = A.ART_ID) ";
+
+        /// <summary>
+        ///     The SQL query format to retrieve the latest versions of artefact.
+        /// </summary>
+        private const string SqlLatestQueryFormat =
+            " SELECT T.{0} as SYSID, A.ID,  A.AGENCY, A.VERSION, A.VALID_FROM, A.VALID_TO, A.IS_FINAL, LN.TEXT, LN.LANGUAGE, LN.TYPE FROM   {1} T   INNER JOIN ARTEFACT A ON T.{0} = A.ART_ID  INNER JOIN LOCALISED_STRING LN ON LN.ART_ID = A.ART_ID   where  (select count(*)  from artefact a2   inner join {1} t2 on a2.art_id = t2.{0}   WHERE a2.id=a.id and a2.agency=a.agency and a2.version > a.version) = 0 ";
 
         #endregion
 
@@ -37,6 +45,11 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
         /// </summary>
         private readonly string _orderBy;
 
+        /// <summary>
+        /// The query format.
+        /// </summary>
+        private readonly string _queryFormat = SqlQueryFormat;
+
         #endregion
 
         #region Constructors and Destructors
@@ -44,19 +57,26 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
         /// <summary>
         /// Initializes a new instance of the <see cref="ArtefactSqlBuilder"/> class.
         /// </summary>
-        public ArtefactSqlBuilder()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ArtefactSqlBuilder"/> class.
-        /// </summary>
         /// <param name="orderBy">
         /// The order by.
         /// </param>
-        public ArtefactSqlBuilder(string orderBy)
+        /// <param name="versionQueryType">
+        /// The version Query Type.
+        /// </param>
+        public ArtefactSqlBuilder(string orderBy = null, VersionQueryType versionQueryType = VersionQueryType.All)
         {
             this._orderBy = orderBy;
+            switch (versionQueryType)
+            {
+                case VersionQueryType.All:
+                    this._queryFormat = SqlQueryFormat;
+                    break;
+                case VersionQueryType.Latest:
+                    this._queryFormat = SqlLatestQueryFormat;
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException("versionQueryType");
+            }
         }
 
         #endregion
@@ -74,7 +94,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
         /// </returns>
         public SqlQueryInfo Build(TableInfo tableInfo)
         {
-            string queryFormat = string.Format(CultureInfo.InvariantCulture, SqlQueryFormat, tableInfo.PrimaryKey, tableInfo.Table);
+            string queryFormat = string.Format(CultureInfo.InvariantCulture, this._queryFormat, tableInfo.PrimaryKey, tableInfo.Table);
             var queryInfo = new SqlQueryInfo { QueryFormat = queryFormat, OrderBy = this._orderBy };
             return queryInfo;
         }

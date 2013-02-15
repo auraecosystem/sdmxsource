@@ -15,8 +15,10 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     using System.Collections.Generic;
     using System.Data;
     using System.Data.Common;
+    using System.Linq;
 
     using Estat.Sri.MappingStoreRetrieval.Builder;
+    using Estat.Sri.MappingStoreRetrieval.Constants;
     using Estat.Sri.MappingStoreRetrieval.Helper;
     using Estat.Sri.MappingStoreRetrieval.Manager;
     using Estat.Sri.MappingStoreRetrieval.Model;
@@ -32,7 +34,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     /// <typeparam name="T">
     /// The <see cref="IMaintainableMutableObject"/> based type
     /// </typeparam>
-    internal abstract class ArtefactRetrieverEngine<T> : BaseRetrievalEngine
+    internal abstract class ArtefactRetrieverEngine<T> : BaseRetrievalEngine, IRetrievalEngine<T>
         where T : IMaintainableMutableObject
     {
         #region Fields
@@ -43,9 +45,29 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         private readonly ArtefactCommandBuilder _artefactCommandBuilder;
 
         /// <summary>
+        ///     The artefact SQL builder.
+        /// </summary>
+        private readonly ArtefactSqlBuilder _artefactSqlBuilder;
+
+        /// <summary>
+        ///     The artefact SQL builder for latest dataflows.
+        /// </summary>
+        private readonly ArtefactSqlBuilder _latestArtefactSqlBuilder;
+
+        /// <summary>
         ///     This field holds the Mapping Store Database object.
         /// </summary>
         private readonly Database _mappingStoreDb;
+
+        /// <summary>
+        ///     The SQL query info.
+        /// </summary>
+        private readonly SqlQueryInfo _sqlQueryInfo;
+
+        /// <summary>
+        ///     The SQL query info.
+        /// </summary>
+        private readonly SqlQueryInfo _sqlQueryInfoLatest;
 
         #endregion
 
@@ -57,10 +79,16 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// <param name="mappingStoreDb">
         /// The mapping store DB.
         /// </param>
+        /// <param name="tableInfo">
+        /// The table Info.
+        /// </param>
+        /// <param name="orderBy">
+        /// The order By.
+        /// </param>
         /// <exception cref="ArgumentNullException">
         /// <paramref name="mappingStoreDb"/> is null.
         /// </exception>
-        protected ArtefactRetrieverEngine(Database mappingStoreDb)
+        protected ArtefactRetrieverEngine(Database mappingStoreDb, TableInfo tableInfo, string orderBy = null)
         {
             if (mappingStoreDb == null)
             {
@@ -69,11 +97,29 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
 
             this._mappingStoreDb = mappingStoreDb;
             this._artefactCommandBuilder = new ArtefactCommandBuilder(this._mappingStoreDb);
+            if (tableInfo != null)
+            {
+                this._latestArtefactSqlBuilder = new ArtefactSqlBuilder(orderBy, VersionQueryType.Latest);
+                this._artefactSqlBuilder = new ArtefactSqlBuilder(orderBy);
+                this._sqlQueryInfo = this._artefactSqlBuilder.Build(tableInfo);
+                this._sqlQueryInfoLatest = this._latestArtefactSqlBuilder.Build(tableInfo);
+            }
         }
 
         #endregion
 
         #region Properties
+
+        /// <summary>
+        ///     Gets the artefact <see cref="SqlQueryInfo" /> builder.
+        /// </summary>
+        protected ArtefactSqlBuilder ArtefactSqlBuilder
+        {
+            get
+            {
+                return this._artefactSqlBuilder;
+            }
+        }
 
         /// <summary>
         ///     Gets the command builder.
@@ -83,6 +129,17 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             get
             {
                 return this._artefactCommandBuilder;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the artefact <see cref="SqlQueryInfo" /> builder for latest artefacts.
+        /// </summary>
+        protected ArtefactSqlBuilder LatestArtefactSqlBuilder
+        {
+            get
+            {
+                return this._latestArtefactSqlBuilder;
             }
         }
 
@@ -97,9 +154,78 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             }
         }
 
+        /// <summary>
+        ///     Gets the SQL query info for all versions
+        /// </summary>
+        protected SqlQueryInfo SqlQueryInfoForAll
+        {
+            get
+            {
+                return this._sqlQueryInfo;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the SQL query info for latest versions
+        /// </summary>
+        protected SqlQueryInfo SqlQueryInfoForLatest
+        {
+            get
+            {
+                return this._sqlQueryInfoLatest;
+            }
+        }
+
+        #endregion
+
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// Retrieve the <see cref="IMaintainableMutableObject"/> from Mapping Store.
+        /// </summary>
+        /// <param name="maintainableRef">
+        /// The maintainable ref.
+        /// </param>
+        /// <param name="detail">
+        /// The detail.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ISet{IMaintainableMutableObject}"/>.
+        /// </returns>
+        public abstract ISet<T> Retrieve(IMaintainableRefObject maintainableRef, StructureQueryDetail detail);
+
+        /// <summary>
+        /// Retrieve the <see cref="IMaintainableMutableObject"/> with the latest version group by ID and AGENCY from Mapping Store.
+        /// </summary>
+        /// <param name="maintainableRef">
+        ///     The maintainable ref.
+        /// </param>
+        /// <param name="detail">
+        ///     The detail.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IMaintainableMutableObject"/>.
+        /// </returns>
+        public abstract T RetrieveLatest(IMaintainableRefObject maintainableRef, StructureQueryDetail detail);
+
         #endregion
 
         #region Methods
+
+
+        protected T GetOneOrNothing(ISet<T> mutableObjects)
+        {
+            switch (mutableObjects.Count)
+            {
+                case 0:
+                    return default(T);
+                case 1:
+                    return mutableObjects.First();
+                default:
+                    throw new ArgumentException(ErrorMessages.MoreThanOneArtefact);
+            }
+        }
+
 
         /// <summary>
         ///     Create a new instance of <see cref="T" />.
@@ -130,10 +256,10 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// Retrieve the common <see cref="IMaintainableMutableObject"/> information from Mapping Store ARTEFACT table. This method does not retrieve the Names and Description
         /// </summary>
         /// <param name="command">
-        ///     The command.
+        /// The command.
         /// </param>
         /// <param name="sqlQuery">
-        ///     The SQL Query for artefacts
+        /// The SQL Query for artefacts
         /// </param>
         /// <returns>
         /// The retrieved artefacts

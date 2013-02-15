@@ -19,31 +19,16 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     using Estat.Sri.MappingStoreRetrieval.Manager;
     using Estat.Sri.MappingStoreRetrieval.Model;
 
-    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
 
     /// <summary>
     ///     The code list retrieval engine.
     /// </summary>
-    internal class CodeListRetrievalEngine : HierarchicalItemSchemeRetrievalEngine<ICodelistMutableObject, ICodeMutableObject>, IRetrievalEngine<ICodelistMutableObject>
+    internal class CodeListRetrievalEngine : HierarchicalItemSchemeRetrievalEngine<ICodelistMutableObject, ICodeMutableObject>
     {
-        #region Static Fields
-
-        /// <summary>
-        ///     The artefact SQL builder.
-        /// </summary>
-        private static readonly ArtefactSqlBuilder _artefactSqlBuilder = new ArtefactSqlBuilder();
-
-        /// <summary>
-        ///     The SQL query info.
-        /// </summary>
-        private static readonly SqlQueryInfo _sqlQueryInfo = _artefactSqlBuilder.Build(ConceptSchemeConstant.TableInfo);
-
-        #endregion
-
+      
         #region Fields
 
         /// <summary>
@@ -70,31 +55,10 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// <paramref name="mappingStoreDb"/> is null
         /// </exception>
         public CodeListRetrievalEngine(Database mappingStoreDb)
-            : base(mappingStoreDb)
+            : base(mappingStoreDb, CodeListConstant.TableInfo)
         {
             this._itemSqlQueryBuilder = new ItemSqlQueryBuilder(mappingStoreDb, CodeListConstant.ItemOrderBy);
             this._itemSqlQueryInfo = this._itemSqlQueryBuilder.Build(CodeListConstant.ItemTableInfo);
-        }
-
-        #endregion
-
-        #region Public Methods and Operators
-
-        /// <summary>
-        /// Retrieve the <see cref="ICodelistMutableObject"/> from Mapping Store.
-        /// </summary>
-        /// <param name="maintainableRef">
-        /// The maintainable ref.
-        /// </param>
-        /// <param name="detail">
-        /// The detail.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet{ICodelistMutableObject}"/>.
-        /// </returns>
-        public ISet<ICodelistMutableObject> Retrieve(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
-        {
-            return this.GetMutableObjects(new ArtefactSqlQuery(_sqlQueryInfo, maintainableRef), detail);
         }
 
         #endregion

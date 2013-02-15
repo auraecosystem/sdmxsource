@@ -29,7 +29,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         #region Public Methods and Operators
 
         /// <summary>
-        /// Retrieve the <see cref="IMaintainableMutableObject"/> from Mapping Store.
+        /// Retrieve the set of <see cref="IMaintainableMutableObject"/> from Mapping Store.
         /// </summary>
         /// <param name="maintainableRef">
         /// The maintainable ref.
@@ -41,6 +41,20 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// The <see cref="ISet{IMaintainableMutableObject}"/>.
         /// </returns>
         ISet<TMaint> Retrieve(IMaintainableRefObject maintainableRef, StructureQueryDetail detail);
+
+        /// <summary>
+        /// Retrieve the <see cref="IMaintainableMutableObject"/> with the latest version group by ID and AGENCY from Mapping Store.
+        /// </summary>
+        /// <param name="maintainableRef">
+        ///     The maintainable ref.
+        /// </param>
+        /// <param name="detail">
+        ///     The detail.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IMaintainableMutableObject"/>.
+        /// </returns>
+        TMaint RetrieveLatest(IMaintainableRefObject maintainableRef, StructureQueryDetail detail);
 
         #endregion
     }

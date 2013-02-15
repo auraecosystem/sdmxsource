@@ -22,7 +22,6 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     using Estat.Sri.MappingStoreRetrieval.Model;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
@@ -30,22 +29,8 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     /// <summary>
     ///     The dataflow retrieval engine.
     /// </summary>
-    internal class DataflowRetrievalEngine : ArtefactRetrieverEngine<IDataflowMutableObject>, IRetrievalEngine<IDataflowMutableObject>
+    internal class DataflowRetrievalEngine : ArtefactRetrieverEngine<IDataflowMutableObject>
     {
-        #region Static Fields
-
-        /// <summary>
-        ///     The artefact SQL builder.
-        /// </summary>
-        private static readonly ArtefactSqlBuilder _artefactSqlBuilder = new ArtefactSqlBuilder();
-
-        /// <summary>
-        ///     The SQL query info.
-        /// </summary>
-        private static readonly SqlQueryInfo _sqlQueryInfo = _artefactSqlBuilder.Build(DataflowConstant.TableInfo);
-
-        #endregion
-
         #region Fields
 
         /// <summary>
@@ -88,7 +73,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// <paramref name="mappingStoreDb"/> is null.
         /// </exception>
         public DataflowRetrievalEngine(Database mappingStoreDb, ICollection<IMaintainableRefObject> allowedDataflows, DataflowFilter filter = DataflowFilter.Production)
-            : base(mappingStoreDb)
+            : base(mappingStoreDb, DataflowConstant.TableInfo)
         {
             this._allowedDataflows = allowedDataflows;
             this._artefactCommandBuilder = new DataflowCommandBuilder(mappingStoreDb, allowedDataflows, filter);
@@ -117,7 +102,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         #region Public Methods and Operators
 
         /// <summary>
-        /// Retrieve the <see cref="IMaintainableMutableObject"/> from Mapping Store.
+        /// Retrieve the <see cref="IDataflowMutableObject"/> from Mapping Store.
         /// </summary>
         /// <param name="maintainableRef">
         /// The maintainable ref.
@@ -126,14 +111,14 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// The detail.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet{IMaintainableMutableObject}"/>.
+        /// The <see cref="ISet{IDataflowMutableObject}"/>.
         /// </returns>
-        public ISet<IDataflowMutableObject> Retrieve(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
+        public override ISet<IDataflowMutableObject> Retrieve(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
         {
             var dataflowMutableObjects = new HashSet<IDataflowMutableObject>();
-            var artefactSqlQuery = new ArtefactSqlQuery(_sqlQueryInfo, maintainableRef);
-            var idAgencyToDataflow = new Dictionary<string, long>(StringComparer.Ordinal);
-            var sysIdDataflow = new Dictionary<long, IDataflowMutableObject>();
+
+            //// TODO default to return the latest versions because NSI Client needs it. <INSERT> MT ticket when SLI opens it.
+            var artefactSqlQuery = new ArtefactSqlQuery(this.SqlQueryInfoForLatest, maintainableRef);
 
             // do a security check. 
             if (!SecurityHelper.Contains(this._allowedDataflows, maintainableRef))
@@ -145,17 +130,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             {
                 long sysId = retrieveArtefact.Key;
                 IDataflowMutableObject artefact = retrieveArtefact.Value;
-                string key = artefact.Id + artefact.AgencyId;
 
-                // NOTE it expects the SQL Query to have a ORDER BY ID, VERSION, AGENCY
-                idAgencyToDataflow[key] = sysId;
-                sysIdDataflow.Add(sysId, artefact);
-            }
-
-            // then populate the complete
-            foreach (long sysId in idAgencyToDataflow.Values)
-            {
-                IDataflowMutableObject artefact = sysIdDataflow[sysId];
                 switch (detail)
                 {
                     case StructureQueryDetail.Full:
@@ -173,6 +148,24 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             }
 
             return dataflowMutableObjects;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="IDataflowMutableObject"/> with the latest version group by ID and AGENCY from Mapping Store.
+        /// </summary>
+        /// <param name="maintainableRef">
+        ///     The maintainable ref.
+        /// </param>
+        /// <param name="detail">
+        ///     The detail.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ISet{IDataflowMutableObject}"/>.
+        /// </returns>
+        public override IDataflowMutableObject RetrieveLatest(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
+        {
+            var mutableObjects = this.Retrieve(maintainableRef, detail);
+            return this.GetOneOrNothing(mutableObjects);
         }
 
         #endregion

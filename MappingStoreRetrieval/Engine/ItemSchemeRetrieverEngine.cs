@@ -14,7 +14,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     using System;
     using System.Collections.Generic;
     using System.Data;
-    using System.Data.Common;
+    using System.Linq;
 
     using Estat.Sri.MappingStoreRetrieval.Builder;
     using Estat.Sri.MappingStoreRetrieval.Helper;
@@ -23,6 +23,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     /// <summary>
     /// The item scheme retriever engine.
@@ -53,11 +54,17 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// <param name="mappingStoreDb">
         /// The mapping store DB.
         /// </param>
+        /// <param name="tableInfo">
+        /// The table Info.
+        /// </param>
+        /// <param name="orderBy">
+        /// The order By.
+        /// </param>
         /// <exception cref="ArgumentNullException">
         /// <paramref name="mappingStoreDb"/> is null
         /// </exception>
-        protected ItemSchemeRetrieverEngine(Database mappingStoreDb)
-            : base(mappingStoreDb)
+        protected ItemSchemeRetrieverEngine(Database mappingStoreDb, TableInfo tableInfo, string orderBy = null)
+            : base(mappingStoreDb, tableInfo, orderBy)
         {
             this._itemCommandBuilder = new ItemCommandBuilder(mappingStoreDb);
         }
@@ -78,6 +85,49 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         }
 
         #endregion
+
+        /// <summary>
+        /// Retrieve the <see cref="IMaintainableMutableObject"/> from Mapping Store.
+        /// </summary>
+        /// <param name="maintainableRef">
+        /// The maintainable ref.
+        /// </param>
+        /// <param name="detail">
+        /// The detail.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ISet{IMaintainableMutableObject}"/>.
+        /// </returns>
+        public override ISet<TMaintaible> Retrieve(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
+        {
+            return this.GetMutableObjects(new ArtefactSqlQuery(this.SqlQueryInfoForAll, maintainableRef), detail);
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="IMaintainableMutableObject"/> with the latest version group by ID and AGENCY from Mapping Store.
+        /// </summary>
+        /// <param name="maintainableRef">
+        ///     The maintainable ref.
+        /// </param>
+        /// <param name="detail">
+        ///     The detail.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ISet{IMaintainableMutableObject}"/>.
+        /// </returns>
+        public override TMaintaible RetrieveLatest(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
+        {
+            var mutableObjects = this.GetMutableObjects(new ArtefactSqlQuery(this.SqlQueryInfoForLatest, maintainableRef), detail);
+            switch (mutableObjects.Count)
+            {
+                case 0:
+                    return default(TMaintaible);
+                case 1:
+                    return mutableObjects.First();
+                default:
+                    throw new ArgumentException(ErrorMessages.MoreThanOneArtefact, "maintainableRef");
+            }
+        }
 
         #region Methods
 
@@ -150,8 +200,6 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             return ret;
         }
 
-
         #endregion
-
     }
 }

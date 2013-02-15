@@ -36,24 +36,14 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     /// <summary>
     ///     The DSD retrieval engine.
     /// </summary>
-    internal class DsdRetrievalEngine : ArtefactRetrieverEngine<IDataStructureMutableObject>, IRetrievalEngine<IDataStructureMutableObject>
+    internal class DsdRetrievalEngine : ArtefactRetrieverEngine<IDataStructureMutableObject>
     {
         #region Static Fields
-
-        /// <summary>
-        ///     The artefact SQL builder.
-        /// </summary>
-        private static readonly ArtefactSqlBuilder _artefactSqlBuilder = new ArtefactSqlBuilder();
 
         /// <summary>
         /// The _cross DSD builder.
         /// </summary>
         private static readonly CrossDsdBuilder _crossDsdBuilder = new CrossDsdBuilder();
-
-        /// <summary>
-        ///     The SQL query info.
-        /// </summary>
-        private static readonly SqlQueryInfo _sqlQueryInfo = _artefactSqlBuilder.Build(DsdConstant.TableInfo);
 
         #endregion
 
@@ -94,7 +84,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// <paramref name="mappingStoreDb"/> is null.
         /// </exception>
         public DsdRetrievalEngine(Database mappingStoreDb)
-            : base(mappingStoreDb)
+            : base(mappingStoreDb, DsdConstant.TableInfo)
         {
             var sqlQueryBuilder = new ReferencedSqlQueryBuilder(this.MappingStoreDb, null);
             this._attributeGroupQueryInfo = sqlQueryBuilder.Build(DsdConstant.AttributeAttachmentGroupQueryFormat);
@@ -108,7 +98,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         #region Public Methods and Operators
 
         /// <summary>
-        /// Retrieve the <see cref="IMaintainableMutableObject"/> from Mapping Store.
+        /// Retrieve the <see cref="IDataStructureMutableObject"/> from Mapping Store.
         /// </summary>
         /// <param name="maintainableRef">
         /// The maintainable ref.
@@ -117,12 +107,50 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// The detail.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet{IMaintainableMutableObject}"/>.
+        /// The <see cref="ISet{IDataStructureMutableObject}"/>.
         /// </returns>
-        public ISet<IDataStructureMutableObject> Retrieve(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
+        public override ISet<IDataStructureMutableObject> Retrieve(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
+        {
+            return this.GetDataStructureMutableObjects(maintainableRef, detail, this.SqlQueryInfoForAll);
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="IDataStructureMutableObject"/> with the latest version group by ID and AGENCY from Mapping Store.
+        /// </summary>
+        /// <param name="maintainableRef">
+        ///     The maintainable ref.
+        /// </param>
+        /// <param name="detail">
+        ///     The detail.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IDataStructureMutableObject"/>.
+        /// </returns>
+        public override IDataStructureMutableObject RetrieveLatest(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
+        {
+            var mutableObjects = this.GetDataStructureMutableObjects(maintainableRef, detail, this.SqlQueryInfoForLatest);
+            return this.GetOneOrNothing(mutableObjects);
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="IDataStructureMutableObject"/> from Mapping Store.
+        /// </summary>
+        /// <param name="maintainableRef">
+        /// The maintainable ref.
+        /// </param>
+        /// <param name="detail">
+        /// The detail.
+        /// </param>
+        /// <param name="queryInfo">
+        /// The query Info.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ISet{IDataStructureMutableObject}"/>.
+        /// </returns>
+        private ISet<IDataStructureMutableObject> GetDataStructureMutableObjects(IMaintainableRefObject maintainableRef, StructureQueryDetail detail, SqlQueryInfo queryInfo)
         {
             var dataflowMutableObjects = new HashSet<IDataStructureMutableObject>();
-            var artefactSqlQuery = new ArtefactSqlQuery(_sqlQueryInfo, maintainableRef);
+            var artefactSqlQuery = new ArtefactSqlQuery(queryInfo, maintainableRef);
 
             foreach (KeyValuePair<long, IDataStructureMutableObject> retrieveArtefact in this.RetrieveArtefacts(artefactSqlQuery))
             {
@@ -136,7 +164,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                         artefact = this.FillComponents(artefact, sysId);
                         break;
                 }
-               
+
                 if (artefact.Name.Count == 0)
                 {
                     artefact.AddName("en", artefact.Id);
@@ -419,6 +447,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// <param name="parentSysId">
         /// The DSD.DSD_ID PrimaryKey
         /// </param>
+        /// <returns>
+        /// The <see cref="IDataStructureMutableObject"/> which will be the same as <paramref name="parent"/> unless the DSD is cross sectional.
+        /// </returns>
         private IDataStructureMutableObject FillComponents(IDataStructureMutableObject parent, long parentSysId)
         {
             var sysIdAttributes = new Dictionary<long, IAttributeMutableObject>();

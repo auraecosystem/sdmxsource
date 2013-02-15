@@ -34,26 +34,16 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>
-    /// The hierarchical code list retrieval engine.
+    ///     The hierarchical code list retrieval engine.
     /// </summary>
-    internal class HierarchicalCodeListRetrievealEngine : ArtefactRetrieverEngine<IHierarchicalCodelistMutableObject>, IRetrievalEngine<IHierarchicalCodelistMutableObject>
+    internal class HierarchicalCodeListRetrievealEngine : ArtefactRetrieverEngine<IHierarchicalCodelistMutableObject>
     {
         #region Static Fields
 
         /// <summary>
-        ///     The artefact SQL builder.
-        /// </summary>
-        private static readonly ArtefactSqlBuilder _artefactSqlBuilder = new ArtefactSqlBuilder();
-
-        /// <summary>
-        /// The _codelist type.
+        ///     The _codelist type.
         /// </summary>
         private static readonly SdmxStructureType _codelistType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList);
-
-        /// <summary>
-        ///     The SQL query info.
-        /// </summary>
-        private static readonly SqlQueryInfo _sqlQueryInfo = _artefactSqlBuilder.Build(HclConstant.TableInfo);
 
         #endregion
 
@@ -98,7 +88,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// <paramref name="mappingStoreDb"/> is null.
         /// </exception>
         public HierarchicalCodeListRetrievealEngine(Database mappingStoreDb)
-            : base(mappingStoreDb)
+            : base(mappingStoreDb, HclConstant.TableInfo)
         {
             var sqlQueryBuilder = new ReferencedSqlQueryBuilder(this.MappingStoreDb, null);
             this._hierarchyQueryInfo = sqlQueryBuilder.Build(HclConstant.HierarchyQueryFormat);
@@ -113,7 +103,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         #region Public Methods and Operators
 
         /// <summary>
-        /// Retrieve the <see cref="IMaintainableMutableObject"/> from Mapping Store.
+        /// Retrieve the <see cref="IHierarchicalCodelistMutableObject"/> from Mapping Store.
         /// </summary>
         /// <param name="maintainableRef">
         /// The maintainable ref.
@@ -122,36 +112,31 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// The detail.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet{IMaintainableMutableObject}"/>.
+        /// The <see cref="ISet{IHierarchicalCodelistMutableObject}"/>.
         /// </returns>
-        public ISet<IHierarchicalCodelistMutableObject> Retrieve(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
+        public override ISet<IHierarchicalCodelistMutableObject> Retrieve(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
         {
-            var ret = new HashSet<IHierarchicalCodelistMutableObject>();
+            SqlQueryInfo queryInfo = this.SqlQueryInfoForAll;
+            return this.HierarchicalCodelistMutableObjects(maintainableRef, detail, queryInfo);
+        }
 
-            var artefactSqlQuery = new ArtefactSqlQuery(_sqlQueryInfo, maintainableRef);
-            foreach (KeyValuePair<long, IHierarchicalCodelistMutableObject> sysIdArt in this.RetrieveArtefacts(artefactSqlQuery))
-            {
-                long sysId = sysIdArt.Key;
-                IHierarchicalCodelistMutableObject artefact = sysIdArt.Value;
-
-                switch (detail)
-                {
-                    case StructureQueryDetail.Full:
-                    case StructureQueryDetail.ReferencedStubs:
-                        this.GetCodelistRefs(sysId, artefact.CodelistRef);
-                        this.FillHierarchy(artefact, sysId);
-                        break;
-                }
-
-                if (artefact.Name.Count == 0)
-                {
-                    artefact.AddName("en", artefact.Id);
-                }
-
-                ret.Add(artefact);
-            }
-
-            return ret;
+        /// <summary>
+        /// Retrieve the <see cref="IHierarchicalCodelistMutableObject"/> with the latest version group by ID and AGENCY from Mapping Store.
+        /// </summary>
+        /// <param name="maintainableRef">
+        /// The maintainable ref.
+        /// </param>
+        /// <param name="detail">
+        /// The detail.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IHierarchicalCodelistMutableObject"/>.
+        /// </returns>
+        public override IHierarchicalCodelistMutableObject RetrieveLatest(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
+        {
+            SqlQueryInfo queryInfo = this.SqlQueryInfoForLatest;
+            ISet<IHierarchicalCodelistMutableObject> mutableObjects = this.HierarchicalCodelistMutableObjects(maintainableRef, detail, queryInfo);
+            return this.GetOneOrNothing(mutableObjects);
         }
 
         #endregion
@@ -302,6 +287,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                 {
                     int sysIdIdx = dataReader.GetOrdinal("SYSID");
                     int idIdx = dataReader.GetOrdinal("ID");
+
                     ////int versionIdx = dataReader.GetOrdinal("VERSION");
                     ////int validFromIdx = dataReader.GetOrdinal("VALID_FROM");
                     ////int validToIdx = dataReader.GetOrdinal("VALID_TO");
@@ -442,6 +428,51 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                     codelistRefs.Add(codelistRef);
                 }
             }
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="IHierarchicalCodelistMutableObject"/> from Mapping Store.
+        /// </summary>
+        /// <param name="maintainableRef">
+        /// The maintainable ref.
+        /// </param>
+        /// <param name="detail">
+        /// The detail.
+        /// </param>
+        /// <param name="queryInfo">
+        /// The query Info.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ISet{IHierarchicalCodelistMutableObject}"/>.
+        /// </returns>
+        private ISet<IHierarchicalCodelistMutableObject> HierarchicalCodelistMutableObjects(IMaintainableRefObject maintainableRef, StructureQueryDetail detail, SqlQueryInfo queryInfo)
+        {
+            var ret = new HashSet<IHierarchicalCodelistMutableObject>();
+
+            var artefactSqlQuery = new ArtefactSqlQuery(queryInfo, maintainableRef);
+            foreach (KeyValuePair<long, IHierarchicalCodelistMutableObject> sysIdArt in this.RetrieveArtefacts(artefactSqlQuery))
+            {
+                long sysId = sysIdArt.Key;
+                IHierarchicalCodelistMutableObject artefact = sysIdArt.Value;
+
+                switch (detail)
+                {
+                    case StructureQueryDetail.Full:
+                    case StructureQueryDetail.ReferencedStubs:
+                        this.GetCodelistRefs(sysId, artefact.CodelistRef);
+                        this.FillHierarchy(artefact, sysId);
+                        break;
+                }
+
+                if (artefact.Name.Count == 0)
+                {
+                    artefact.AddName("en", artefact.Id);
+                }
+
+                ret.Add(artefact);
+            }
+
+            return ret;
         }
 
         #endregion

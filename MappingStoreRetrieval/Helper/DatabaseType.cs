@@ -1,4 +1,4 @@
-﻿// --------------------------------------------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------------------------
 // <copyright file="DatabaseType.cs" company="Eurostat">
 //   Date Created : 2011-08-19
 //   Copyright (c) 2011 by the European   Commission, represented by Eurostat. All rights reserved.
@@ -12,7 +12,7 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Estat.Sri.MappingStoreRetrieval
+namespace Estat.Sri.MappingStoreRetrieval.Helper
 {
     using System;
     using System.Globalization;

@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="MappingStoreSqlStatements.cs" company="Eurostat">
 //   Date Created : 2012-06-04
 //   Copyright (c) 2012 by the European   Commission, represented by Eurostat. All rights reserved.
@@ -7,7 +7,7 @@
 //   If you do not accept this license, you are not allowed to make any use of this file.
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Estat.Sri.MappingStoreRetrieval
+namespace Estat.Sri.MappingStoreRetrieval.Constants
 {
     /// <summary>
     /// This class holds a collection of SQL Statements

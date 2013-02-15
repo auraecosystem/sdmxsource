@@ -1,11 +1,24 @@
-﻿namespace Estat.Sri.MappingStoreRetrieval.Manager
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="MappingStoreRetrievalManager.cs" company="Eurostat">
+//   Date Created : 2013-02-07
+//   //   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
+//   //   Licensed under the European Union Public License (EUPL) version 1.1. 
+//   //   If you do not accept this license, you are not allowed to make any use of this file.
+// </copyright>
+// <summary>
+//   The mapping store retrieval manager.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+namespace Estat.Sri.MappingStoreRetrieval.Manager
 {
     using System;
     using System.Collections.Generic;
+    using System.Configuration;
 
     using Estat.Sri.MappingStoreRetrieval.Engine;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
@@ -17,26 +30,76 @@
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
+    /// <summary>
+    ///     The mapping store retrieval manager.
+    /// </summary>
     public class MappingStoreRetrievalManager : ISdmxMutableObjectRetrievalManager
     {
-
-        private readonly StructureQueryDetail _detail;
-
-        private readonly Database _mappingStoreDB;
-
-        private readonly IRetrievalEngine<ICategorisationMutableObject> _categorisationFromDataflowRetrievalEngine;
-
-        private readonly IRetrievalEngine<ICategorySchemeMutableObject> _categorySchemeRetrievalEngine;
-
-        private readonly IRetrievalEngine<ICodelistMutableObject> _codeListRetrievalEngine;
-
-        private readonly IRetrievalEngine<IConceptSchemeMutableObject> _conceptSchemeRetrievalEngine;
-        private readonly IRetrievalEngine<IDataflowMutableObject> _dataflowRetrievalEngine;
-        private readonly IRetrievalEngine<IDataStructureMutableObject> _dsdRetrievalEngine;
-        private readonly IRetrievalEngine<IHierarchicalCodelistMutableObject> _hclRetrievalEngine;
+        #region Fields
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MappingStoreRetrievalManager"/> class. 
+        ///     The categorisation from dataflow retrieval engine.
+        /// </summary>
+        private readonly IRetrievalEngine<ICategorisationMutableObject> _categorisationFromDataflowRetrievalEngine;
+
+        /// <summary>
+        ///     The category scheme retrieval engine.
+        /// </summary>
+        private readonly IRetrievalEngine<ICategorySchemeMutableObject> _categorySchemeRetrievalEngine;
+
+        /// <summary>
+        ///     The code list retrieval engine.
+        /// </summary>
+        private readonly IRetrievalEngine<ICodelistMutableObject> _codeListRetrievalEngine;
+
+        /// <summary>
+        ///     The concept scheme retrieval engine.
+        /// </summary>
+        private readonly IRetrievalEngine<IConceptSchemeMutableObject> _conceptSchemeRetrievalEngine;
+
+        /// <summary>
+        ///     The dataflow retrieval engine.
+        /// </summary>
+        private readonly IRetrievalEngine<IDataflowMutableObject> _dataflowRetrievalEngine;
+
+        /// <summary>
+        ///     The _detail.
+        /// </summary>
+        private readonly StructureQueryDetail _detail;
+
+        /// <summary>
+        ///     The DSD retrieval engine.
+        /// </summary>
+        private readonly IRetrievalEngine<IDataStructureMutableObject> _dsdRetrievalEngine;
+
+        /// <summary>
+        ///     The HCL retrieval engine.
+        /// </summary>
+        private readonly IRetrievalEngine<IHierarchicalCodelistMutableObject> _hclRetrievalEngine;
+
+        #endregion
+
+        #region Constructors and Destructors
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MappingStoreRetrievalManager"/> class.
+        /// </summary>
+        /// <param name="detail">
+        /// The detail.
+        /// </param>
+        /// <param name="connectionStringSettings">
+        /// The connection string settings.
+        /// </param>
+        /// <param name="allowedDataflows">
+        /// The allowed dataflows.
+        /// </param>
+        public MappingStoreRetrievalManager(StructureQueryDetail detail, ConnectionStringSettings connectionStringSettings, ICollection<IMaintainableRefObject> allowedDataflows)
+            : this(detail, new Database(connectionStringSettings), allowedDataflows)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MappingStoreRetrievalManager"/> class.
         /// </summary>
         /// <param name="detail">
         /// The detail.
@@ -47,7 +110,7 @@
         /// <param name="allowedDataflows">
         /// The allowed Dataflows.
         /// </param>
-        public MappingStoreRetrievalManager(StructureQueryDetail detail, Database mappingStoreDB, ICollection<IMaintainableRefObject> allowedDataflows = null)
+        public MappingStoreRetrievalManager(StructureQueryDetail detail, Database mappingStoreDB, ICollection<IMaintainableRefObject> allowedDataflows)
         {
             if (mappingStoreDB == null)
             {
@@ -60,7 +123,6 @@
             }
 
             this._detail = detail;
-            this._mappingStoreDB = mappingStoreDB;
 
             this._categorisationFromDataflowRetrievalEngine = new CategorisationFromDataflowRetrievalEngine(mappingStoreDB, allowedDataflows);
             this._categorySchemeRetrievalEngine = new CategorySchemeRetrievalEngine(mappingStoreDB);
@@ -70,6 +132,10 @@
             this._dsdRetrievalEngine = new DsdRetrievalEngine(mappingStoreDB);
             this._hclRetrievalEngine = new HierarchicalCodeListRetrievealEngine(mappingStoreDB);
         }
+
+        #endregion
+
+        #region Public Methods and Operators
 
         /// <summary>
         /// Gets a single Agency Scheme, this expects the ref object either to contain
@@ -115,8 +181,8 @@
         /// </returns>
         public ICategorisationMutableObject GetMutableCategorisation(IMaintainableRefObject xref)
         {
-            var set = this.GetMutableCategorisationObjects(xref);
-
+            //// TODO Change this when mapping store is modified to host proper categorisation artefacts
+            return this._categorisationFromDataflowRetrievalEngine.RetrieveLatest(xref, this._detail);
         }
 
         /// <summary>
@@ -148,7 +214,7 @@
         /// </returns>
         public ICategorySchemeMutableObject GetMutableCategoryScheme(IMaintainableRefObject xref)
         {
-            throw new NotImplementedException();
+            return this._categorySchemeRetrievalEngine.RetrieveLatest(xref, this._detail);
         }
 
         /// <summary>
@@ -179,7 +245,7 @@
         /// </returns>
         public ICodelistMutableObject GetMutableCodelist(IMaintainableRefObject xref)
         {
-            throw new NotImplementedException();
+            return this._codeListRetrievalEngine.RetrieveLatest(xref, this._detail);
         }
 
         /// <summary>
@@ -210,7 +276,7 @@
         /// </returns>
         public IConceptSchemeMutableObject GetMutableConceptScheme(IMaintainableRefObject xref)
         {
-            throw new NotImplementedException();
+            return this._conceptSchemeRetrievalEngine.RetrieveLatest(xref, this._detail);
         }
 
         /// <summary>
@@ -303,7 +369,7 @@
         /// </returns>
         public IDataStructureMutableObject GetMutableDataStructure(IMaintainableRefObject xref)
         {
-            throw new NotImplementedException();
+            return this._dsdRetrievalEngine.RetrieveLatest(xref, this._detail);
         }
 
         /// <summary>
@@ -334,7 +400,7 @@
         /// </returns>
         public IDataflowMutableObject GetMutableDataflow(IMaintainableRefObject xref)
         {
-            throw new NotImplementedException();
+            return this._dataflowRetrievalEngine.RetrieveLatest(xref, this._detail);
         }
 
         /// <summary>
@@ -365,7 +431,7 @@
         /// </returns>
         public IHierarchicalCodelistMutableObject GetMutableHierarchicCodeList(IMaintainableRefObject xref)
         {
-            throw new NotImplementedException();
+            return this._hclRetrievalEngine.RetrieveLatest(xref, this._detail);
         }
 
         /// <summary>
@@ -396,7 +462,44 @@
         /// </returns>
         public IMaintainableMutableObject GetMutableMaintainable(IStructureReference query)
         {
-            throw new NotImplementedException();
+            IMaintainableRefObject xref = query.MaintainableReference;
+            switch (query.MaintainableStructureEnumType.EnumType)
+            {
+                case SdmxStructureEnumType.AgencyScheme:
+                    return this.GetMutableAgencyScheme(xref);
+                case SdmxStructureEnumType.DataConsumerScheme:
+                    return this.GetMutableDataConsumerScheme(xref);
+                case SdmxStructureEnumType.DataProviderScheme:
+                    return this.GetMutableDataProviderScheme(xref);
+                case SdmxStructureEnumType.Categorisation:
+                    return this.GetMutableCategorisation(xref);
+                case SdmxStructureEnumType.CategoryScheme:
+                    return this.GetMutableCategoryScheme(xref);
+                case SdmxStructureEnumType.CodeList:
+                    return this.GetMutableCodelist(xref);
+                case SdmxStructureEnumType.ConceptScheme:
+                    return this.GetMutableConceptScheme(xref);
+                case SdmxStructureEnumType.Dataflow:
+                    return this.GetMutableDataflow(xref);
+                case SdmxStructureEnumType.HierarchicalCodelist:
+                    return this.GetMutableHierarchicCodeList(xref);
+                case SdmxStructureEnumType.Dsd:
+                    return this.GetMutableDataStructure(xref);
+                case SdmxStructureEnumType.MetadataFlow:
+                    return this.GetMutableMetadataflow(xref);
+                case SdmxStructureEnumType.Msd:
+                    return this.GetMutableMetadataStructure(xref);
+                case SdmxStructureEnumType.OrganisationUnitScheme:
+                    return this.GetMutableOrganisationUnitScheme(xref);
+                case SdmxStructureEnumType.Process:
+                    return this.GetMutableProcessObject(xref);
+                case SdmxStructureEnumType.ReportingTaxonomy:
+                    return this.GetMutableReportingTaxonomy(xref);
+                case SdmxStructureEnumType.StructureSet:
+                    return this.GetMutableStructureSet(xref);
+                default:
+                    throw new UnsupportedException(ExceptionCode.Unsupported, query.TargetReference);
+            }
         }
 
         /// <summary>
@@ -425,7 +528,44 @@
         /// </returns>
         public ISet<IMaintainableMutableObject> GetMutableMaintainables(IStructureReference query)
         {
-            throw new NotImplementedException();
+            IMaintainableRefObject xref = query.MaintainableReference;
+            switch (query.MaintainableStructureEnumType.EnumType)
+            {
+                case SdmxStructureEnumType.AgencyScheme:
+                    return new HashSet<IMaintainableMutableObject>(this.GetMutableAgencySchemeObjects(xref));
+                case SdmxStructureEnumType.DataConsumerScheme:
+                    return new HashSet<IMaintainableMutableObject>(this.GetMutableDataConsumerSchemeObjects(xref));
+                case SdmxStructureEnumType.DataProviderScheme:
+                    return new HashSet<IMaintainableMutableObject>(this.GetMutableDataProviderSchemeObjects(xref));
+                case SdmxStructureEnumType.Categorisation:
+                    return new HashSet<IMaintainableMutableObject>(this.GetMutableCategorisationObjects(xref));
+                case SdmxStructureEnumType.CategoryScheme:
+                    return new HashSet<IMaintainableMutableObject>(this.GetMutableCategorySchemeObjects(xref));
+                case SdmxStructureEnumType.CodeList:
+                    return new HashSet<IMaintainableMutableObject>(this.GetMutableCodelistObjects(xref));
+                case SdmxStructureEnumType.ConceptScheme:
+                    return new HashSet<IMaintainableMutableObject>(this.GetMutableConceptSchemeObjects(xref));
+                case SdmxStructureEnumType.Dataflow:
+                    return new HashSet<IMaintainableMutableObject>(this.GetMutableDataflowObjects(xref));
+                case SdmxStructureEnumType.HierarchicalCodelist:
+                    return new HashSet<IMaintainableMutableObject>(this.GetMutableHierarchicCodeListObjects(xref));
+                case SdmxStructureEnumType.Dsd:
+                    return new HashSet<IMaintainableMutableObject>(this.GetMutableDataStructureObjects(xref));
+                case SdmxStructureEnumType.MetadataFlow:
+                    return new HashSet<IMaintainableMutableObject>(this.GetMutableMetadataflowObjects(xref));
+                case SdmxStructureEnumType.Msd:
+                    return new HashSet<IMaintainableMutableObject>(this.GetMutableMetadataStructureObjects(xref));
+                case SdmxStructureEnumType.OrganisationUnitScheme:
+                    return new HashSet<IMaintainableMutableObject>(this.GetMutableOrganisationUnitSchemeObjects(xref));
+                case SdmxStructureEnumType.Process:
+                    return new HashSet<IMaintainableMutableObject>(this.GetMutableProcessObjects(xref));
+                case SdmxStructureEnumType.ReportingTaxonomy:
+                    return new HashSet<IMaintainableMutableObject>(this.GetMutableReportingTaxonomyObjects(xref));
+                case SdmxStructureEnumType.StructureSet:
+                    return new HashSet<IMaintainableMutableObject>(this.GetMutableStructureSetObjects(xref));
+                default:
+                    throw new UnsupportedException(ExceptionCode.Unsupported, query.TargetReference);
+            }
         }
 
         /// <summary>
@@ -613,5 +753,7 @@
         {
             throw new NotImplementedException();
         }
+
+        #endregion
     }
 }

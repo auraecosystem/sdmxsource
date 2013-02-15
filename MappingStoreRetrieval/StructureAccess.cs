@@ -21,6 +21,7 @@ namespace Estat.Sri.MappingStoreRetrieval
     using System.Globalization;
     using System.Text;
 
+    using Estat.Sri.MappingStoreRetrieval.Config;
     using Estat.Sri.MappingStoreRetrieval.Constants;
     using Estat.Sri.MappingStoreRetrieval.Helper;
     using Estat.Sri.MappingStoreRetrieval.Manager;

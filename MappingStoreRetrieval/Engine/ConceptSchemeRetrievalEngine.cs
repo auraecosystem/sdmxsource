@@ -12,7 +12,6 @@
 namespace Estat.Sri.MappingStoreRetrieval.Engine
 {
     using System;
-    using System.Collections.Generic;
     using System.Data;
     using System.Data.Common;
 
@@ -22,28 +21,16 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     using Estat.Sri.MappingStoreRetrieval.Manager;
     using Estat.Sri.MappingStoreRetrieval.Model;
 
-    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme;
 
     /// <summary>
     ///     The concept scheme retrieval engine.
     /// </summary>
-    internal class ConceptSchemeRetrievalEngine : ItemSchemeRetrieverEngine<IConceptSchemeMutableObject, IConceptMutableObject>, IRetrievalEngine<IConceptSchemeMutableObject>
+    internal class ConceptSchemeRetrievalEngine : ItemSchemeRetrieverEngine<IConceptSchemeMutableObject, IConceptMutableObject>
     {
         #region Fields
-
-        /// <summary>
-        /// The artefact SQL builder.
-        /// </summary>
-        private static readonly ArtefactSqlBuilder _artefactSqlBuilder = new ArtefactSqlBuilder();
-
-        /// <summary>
-        /// The SQL query info.
-        /// </summary>
-        private static readonly SqlQueryInfo _sqlQueryInfo = _artefactSqlBuilder.Build(ConceptSchemeConstant.TableInfo);
 
         /// <summary>
         ///     The _item <see cref="SqlQueryInfo" /> builder.
@@ -60,7 +47,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConceptSchemeRetrievalEngine"/> class. 
+        /// Initializes a new instance of the <see cref="ConceptSchemeRetrievalEngine"/> class.
         /// </summary>
         /// <param name="mappingStoreDb">
         /// The mapping store DB.
@@ -69,31 +56,10 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// <paramref name="mappingStoreDb"/> is null
         /// </exception>
         public ConceptSchemeRetrievalEngine(Database mappingStoreDb)
-            : base(mappingStoreDb)
+            : base(mappingStoreDb, ConceptSchemeConstant.TableInfo)
         {
             this._itemSqlQueryBuilder = new ItemSqlQueryBuilder(mappingStoreDb, ConceptSchemeConstant.ItemOrderBy);
             this._itemSqlQueryInfo = this._itemSqlQueryBuilder.Build(ConceptSchemeConstant.ItemTableInfo);
-        }
-
-        #endregion
-
-        #region Public Methods and Operators
-
-        /// <summary>
-        /// Retrieve the <see cref="IConceptSchemeMutableObject"/> from Mapping Store.
-        /// </summary>
-        /// <param name="maintainableRef">
-        /// The maintainable ref.
-        /// </param>
-        /// <param name="detail">
-        /// The detail.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet{IConceptSchemeMutableObject}"/>.
-        /// </returns>
-        public ISet<IConceptSchemeMutableObject> Retrieve(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
-        {
-            return this.GetMutableObjects(new ArtefactSqlQuery(_sqlQueryInfo, maintainableRef), detail);
         }
 
         #endregion

@@ -124,6 +124,15 @@ namespace Estat.Sri.MappingStoreRetrieval {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to More than one artefact returned.
+        /// </summary>
+        internal static string MoreThanOneArtefact {
+            get {
+                return ResourceManager.GetString("MoreThanOneArtefact", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Primary Measure &apos;{0}&apos; is not mapped..
         /// </summary>
         internal static string PrimaryMeasureNotMappedFormat1 {

@@ -19,31 +19,15 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     using Estat.Sri.MappingStoreRetrieval.Manager;
     using Estat.Sri.MappingStoreRetrieval.Model;
 
-    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
 
     /// <summary>
     ///     The concept scheme retrieval engine.
     /// </summary>
-    internal class CategorySchemeRetrievalEngine : HierarchicalItemSchemeRetrievalEngine<ICategorySchemeMutableObject, ICategoryMutableObject>, IRetrievalEngine<ICategorySchemeMutableObject>
+    internal class CategorySchemeRetrievalEngine : HierarchicalItemSchemeRetrievalEngine<ICategorySchemeMutableObject, ICategoryMutableObject>
     {
-        #region Static Fields
-
-        /// <summary>
-        ///     The artefact SQL builder.
-        /// </summary>
-        private static readonly ArtefactSqlBuilder _artefactSqlBuilder = new ArtefactSqlBuilder();
-
-        /// <summary>
-        ///     The SQL query info.
-        /// </summary>
-        private static readonly SqlQueryInfo _sqlQueryInfo = _artefactSqlBuilder.Build(CategorySchemeConstant.TableInfo);
-
-        #endregion
-
         #region Fields
 
         /// <summary>
@@ -70,31 +54,10 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// <paramref name="mappingStoreDb"/> is null
         /// </exception>
         public CategorySchemeRetrievalEngine(Database mappingStoreDb)
-            : base(mappingStoreDb)
+            : base(mappingStoreDb, CategorySchemeConstant.TableInfo, CategorySchemeConstant.OrderBy)
         {
             this._itemSqlQueryBuilder = new ItemSqlQueryBuilder(mappingStoreDb, CategorySchemeConstant.ItemOrderBy);
             this._itemSqlQueryInfo = this._itemSqlQueryBuilder.Build(CategorySchemeConstant.ItemTableInfo);
-        }
-
-        #endregion
-
-        #region Public Methods and Operators
-
-        /// <summary>
-        /// Retrieve the <see cref="ICategorySchemeMutableObject"/> from Mapping Store.
-        /// </summary>
-        /// <param name="maintainableRef">
-        /// The maintainable ref.
-        /// </param>
-        /// <param name="detail">
-        /// The detail.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet{ICategorySchemeMutableObject}"/>.
-        /// </returns>
-        public ISet<ICategorySchemeMutableObject> Retrieve(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
-        {
-            return this.GetMutableObjects(new ArtefactSqlQuery(_sqlQueryInfo, maintainableRef), detail);
         }
 
         #endregion

@@ -15,8 +15,12 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     using System.Collections.Generic;
 
     using Estat.Sri.MappingStoreRetrieval.Constants;
+    using Estat.Sri.MappingStoreRetrieval.Helper;
     using Estat.Sri.MappingStoreRetrieval.Manager;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     /// <summary>
@@ -44,5 +48,22 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         }
 
         #endregion
+
+        /// <summary>
+        /// Retrieve the <see cref="IMaintainableMutableObject"/> from Mapping Store.
+        /// </summary>
+        /// <param name="maintainableRef">
+        /// The maintainable ref.
+        /// </param>
+        /// <param name="detail">
+        /// The detail.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ISet{IMaintainableMutableObject}"/>.
+        /// </returns>
+        public override ISet<ICategorisationMutableObject> Retrieve(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
+        {
+            return SecurityHelper.Contains(this.AllowedDataflows, maintainableRef) ? base.Retrieve(maintainableRef, detail) : new HashSet<ICategorisationMutableObject>();
+        }
     }
 }

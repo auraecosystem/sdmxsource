@@ -175,4 +175,7 @@
       1 parameter: database type
     </comment>
   </data>
+  <data name="MoreThanOneArtefact" xml:space="preserve">
+    <value>More than one artefact returned</value>
+  </data>
 </root>

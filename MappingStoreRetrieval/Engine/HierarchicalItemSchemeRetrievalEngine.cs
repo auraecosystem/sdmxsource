@@ -42,11 +42,17 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// <param name="mappingStoreDb">
         /// The mapping store DB.
         /// </param>
+        /// <param name="tableInfo">
+        /// The table Info.
+        /// </param>
+        /// <param name="orderBy">
+        /// The order By.
+        /// </param>
         /// <exception cref="ArgumentNullException">
         /// <paramref name="mappingStoreDb"/> is null
         /// </exception>
-        protected HierarchicalItemSchemeRetrievalEngine(Database mappingStoreDb)
-            : base(mappingStoreDb)
+        protected HierarchicalItemSchemeRetrievalEngine(Database mappingStoreDb, TableInfo tableInfo, string orderBy = null)
+            : base(mappingStoreDb, tableInfo, orderBy)
         {
         }
 
