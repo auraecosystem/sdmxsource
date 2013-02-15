@@ -77,6 +77,7 @@
     <Compile Include="Constants\LocalisedStringType.cs" />
     <Compile Include="Constants\ParameterNameConstants.cs" />
     <Compile Include="Constants\SdmxComponentType.cs" />
+    <Compile Include="Constants\VersionQueryType.cs" />
     <Compile Include="DatabaseType.cs" />
     <Compile Include="Engine\ArtefactRetrieverEngine.cs" />
     <Compile Include="Engine\BaseRetrievalEngine.cs" />
