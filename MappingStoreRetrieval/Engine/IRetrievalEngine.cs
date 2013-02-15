@@ -1,0 +1,47 @@
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="IRetrievalEngine.cs" company="Eurostat">
+//   Date Created : 2013-02-12
+//   //   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
+//   //   Licensed under the European Union Public License (EUPL) version 1.1. 
+//   //   If you do not accept this license, you are not allowed to make any use of this file.
+// </copyright>
+// <summary>
+//   The RetrievalEngine interface.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+namespace Estat.Sri.MappingStoreRetrieval.Engine
+{
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
+    /// <summary>
+    /// The RetrievalEngine interface.
+    /// </summary>
+    /// <typeparam name="TMaint">
+    /// The <see cref="IMaintainableMutableObject"/> type
+    /// </typeparam>
+    public interface IRetrievalEngine<TMaint>
+        where TMaint : IMaintainableMutableObject
+    {
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// Retrieve the <see cref="IMaintainableMutableObject"/> from Mapping Store.
+        /// </summary>
+        /// <param name="maintainableRef">
+        /// The maintainable ref.
+        /// </param>
+        /// <param name="detail">
+        /// The detail.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ISet{IMaintainableMutableObject}"/>.
+        /// </returns>
+        ISet<TMaint> Retrieve(IMaintainableRefObject maintainableRef, StructureQueryDetail detail);
+
+        #endregion
+    }
+}

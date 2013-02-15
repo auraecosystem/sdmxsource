@@ -1,0 +1,56 @@
+﻿// -----------------------------------------------------------------------
+// <copyright file="DSD_CODESchemeConstant.cs" company="Eurostat">
+//   Date Created : 2013-02-12
+//   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
+// 
+//   Licensed under the European Union Public License (EUPL) version 1.1. 
+//   If you do not accept this license, you are not allowed to make any use of this file.
+// </copyright>
+// -----------------------------------------------------------------------
+namespace Estat.Sri.MappingStoreRetrieval.Constants
+{
+    using Estat.Sri.MappingStoreRetrieval.Model;
+
+    /// <summary>
+    /// The code list and DSD_CODE tables constant.
+    /// </summary>
+    internal static class CodeListConstant
+    {
+        /// <summary>
+        /// Gets the item order by.
+        /// </summary>
+        public const string ItemOrderBy = " ORDER BY T.LCD_ID";
+
+        /// <summary>
+        /// The _table info.
+        /// </summary>
+        private static readonly TableInfo _tableInfo = new TableInfo { Table = "CODELIST", PrimaryKey = "CL_ID" };
+
+        /// <summary>
+        /// The item table info. i.e. for table DSD_CODE
+        /// </summary>
+        private static readonly ItemTableInfo _itemTableInfo = new ItemTableInfo { Table = "DSD_CODE", PrimaryKey = "LCD_ID", ForeignKey = "CL_ID", ParentItem = "PARENT_CODE_ID" };
+
+        /// <summary>
+        /// Gets the table info.
+        /// </summary>
+        public static TableInfo TableInfo
+        {
+            get
+            {
+                return _tableInfo;
+            }
+        }
+
+        /// <summary>
+        /// Gets the item table info. i.e. for table DSD_CODE
+        /// </summary>
+        public static ItemTableInfo ItemTableInfo
+        {
+            get
+            {
+                return _itemTableInfo;
+            }
+        }
+    }
+}

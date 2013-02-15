@@ -1,0 +1,213 @@
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="ArtefactRetrieverEngine.cs" company="Eurostat">
+//   Date Created : 2013-02-09
+//   //   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
+//   //   Licensed under the European Union Public License (EUPL) version 1.1. 
+//   //   If you do not accept this license, you are not allowed to make any use of this file.
+// </copyright>
+// <summary>
+//   The base artefact retriever engine.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+namespace Estat.Sri.MappingStoreRetrieval.Engine
+{
+    using System;
+    using System.Collections.Generic;
+    using System.Data;
+    using System.Data.Common;
+
+    using Estat.Sri.MappingStoreRetrieval.Builder;
+    using Estat.Sri.MappingStoreRetrieval.Helper;
+    using Estat.Sri.MappingStoreRetrieval.Manager;
+    using Estat.Sri.MappingStoreRetrieval.Model;
+
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+
+    /// <summary>
+    /// The base artefact retriever engine.
+    /// </summary>
+    /// <typeparam name="T">
+    /// The <see cref="IMaintainableMutableObject"/> based type
+    /// </typeparam>
+    internal abstract class ArtefactRetrieverEngine<T> : BaseRetrievalEngine
+        where T : IMaintainableMutableObject
+    {
+        #region Fields
+
+        /// <summary>
+        ///     The artefact command builder
+        /// </summary>
+        private readonly ArtefactCommandBuilder _artefactCommandBuilder;
+
+        /// <summary>
+        ///     This field holds the Mapping Store Database object.
+        /// </summary>
+        private readonly Database _mappingStoreDb;
+
+        #endregion
+
+        #region Constructors and Destructors
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ArtefactRetrieverEngine{T}"/> class.
+        /// </summary>
+        /// <param name="mappingStoreDb">
+        /// The mapping store DB.
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="mappingStoreDb"/> is null.
+        /// </exception>
+        protected ArtefactRetrieverEngine(Database mappingStoreDb)
+        {
+            if (mappingStoreDb == null)
+            {
+                throw new ArgumentNullException("mappingStoreDb");
+            }
+
+            this._mappingStoreDb = mappingStoreDb;
+            this._artefactCommandBuilder = new ArtefactCommandBuilder(this._mappingStoreDb);
+        }
+
+        #endregion
+
+        #region Properties
+
+        /// <summary>
+        ///     Gets the command builder.
+        /// </summary>
+        protected virtual ArtefactCommandBuilder CommandBuilder
+        {
+            get
+            {
+                return this._artefactCommandBuilder;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the Mapping Store Database object.
+        /// </summary>
+        protected Database MappingStoreDb
+        {
+            get
+            {
+                return this._mappingStoreDb;
+            }
+        }
+
+        #endregion
+
+        #region Methods
+
+        /// <summary>
+        ///     Create a new instance of <see cref="T" />.
+        /// </summary>
+        /// <returns>
+        ///     The <see cref="T" />.
+        /// </returns>
+        protected abstract T CreateArtefact();
+
+        /// <summary>
+        /// Retrieve the common <see cref="IMaintainableMutableObject"/> information from Mapping Store ARTEFACT table. This method does not retrieve the Names and Description
+        /// </summary>
+        /// <param name="sqlQuery">
+        /// The SQL Query for artefacts
+        /// </param>
+        /// <returns>
+        /// A dictionary with key the primary key in Mapping Store
+        /// </returns>
+        protected IEnumerable<KeyValuePair<long, T>> RetrieveArtefacts(ArtefactSqlQuery sqlQuery)
+        {
+            using (DbCommand command = this.CommandBuilder.Build(sqlQuery))
+            {
+                return this.RetrieveArtefacts(command, sqlQuery);
+            }
+        }
+
+        /// <summary>
+        /// Retrieve the common <see cref="IMaintainableMutableObject"/> information from Mapping Store ARTEFACT table. This method does not retrieve the Names and Description
+        /// </summary>
+        /// <param name="command">
+        ///     The command.
+        /// </param>
+        /// <param name="sqlQuery">
+        ///     The SQL Query for artefacts
+        /// </param>
+        /// <returns>
+        /// The retrieved artefacts
+        /// </returns>
+        protected IEnumerable<KeyValuePair<long, T>> RetrieveArtefacts(DbCommand command, ArtefactSqlQuery sqlQuery)
+        {
+            using (IDataReader dataReader = this._mappingStoreDb.ExecuteReader(command))
+            {
+                int sysIdIdx = dataReader.GetOrdinal("SYSID");
+                int idIdx = dataReader.GetOrdinal("ID");
+                int versionIdx = dataReader.GetOrdinal("VERSION");
+                int agencyIdx = dataReader.GetOrdinal("AGENCY");
+                int validFromIdx = dataReader.GetOrdinal("VALID_FROM");
+                int validToIdx = dataReader.GetOrdinal("VALID_TO");
+                int isFinalIdx = dataReader.GetOrdinal("IS_FINAL");
+                int txtIdx = dataReader.GetOrdinal("TEXT");
+                int langIdx = dataReader.GetOrdinal("LANGUAGE");
+                int typeIdx = dataReader.GetOrdinal("TYPE");
+                long lastSysId = long.MinValue;
+                T artefact = default(T);
+                while (dataReader.Read())
+                {
+                    long sysId = DataReaderHelper.GetInt64(dataReader, sysIdIdx);
+                    if (EqualityComparer<T>.Default.Equals(artefact, default(T)) || sysId != lastSysId)
+                    {
+                        lastSysId = sysId;
+                        artefact = this.CreateArtefact();
+                        artefact.FinalStructure = DataReaderHelper.GetTristate(dataReader, isFinalIdx);
+                        artefact.EndDate = DataReaderHelper.GetStringDate(dataReader, validToIdx);
+                        artefact.StartDate = DataReaderHelper.GetStringDate(dataReader, validFromIdx);
+                        artefact.Version = DataReaderHelper.GetString(dataReader, versionIdx);
+                        artefact.AgencyId = DataReaderHelper.GetString(dataReader, agencyIdx);
+                        artefact.Id = DataReaderHelper.GetString(dataReader, idIdx);
+
+                        yield return new KeyValuePair<long, T>(sysId, artefact);
+                    }
+
+                    ReadLocalisedString(artefact, typeIdx, txtIdx, langIdx, dataReader);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Generic method for retrieving <see cref="IStructureReference"/> based objects
+        /// </summary>
+        /// <param name="outList">
+        /// The output list
+        /// </param>
+        /// <param name="command">
+        /// The current <see cref="DbCommand"/>
+        /// </param>
+        /// <param name="structureType">
+        /// The structure Type.
+        /// </param>
+        protected void RetrieveRef(ICollection<IStructureReference> outList, DbCommand command, SdmxStructureEnumType structureType)
+        {
+            using (IDataReader dataReader = this._mappingStoreDb.ExecuteReader(command))
+            {
+                int idField = dataReader.GetOrdinal("ID");
+                int agencyField = dataReader.GetOrdinal("AGENCY");
+                int versionField = dataReader.GetOrdinal("VERSION");
+                while (dataReader.Read())
+                {
+                    var item = new StructureReferenceImpl(SdmxStructureType.GetFromEnum(structureType))
+                                   {
+                                       MaintainableId = DataReaderHelper.GetString(dataReader, idField), 
+                                       Version = DataReaderHelper.GetString(dataReader, versionField), 
+                                       AgencyId = DataReaderHelper.GetString(dataReader, agencyField)
+                                   };
+                    outList.Add(item);
+                }
+            }
+        }
+
+        #endregion
+    }
+}
