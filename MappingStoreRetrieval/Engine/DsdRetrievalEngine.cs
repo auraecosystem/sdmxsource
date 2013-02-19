@@ -31,7 +31,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The DSD retrieval engine.
@@ -41,7 +43,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         #region Static Fields
 
         /// <summary>
-        /// The _cross DSD builder.
+        ///     The _cross DSD builder.
         /// </summary>
         private static readonly CrossDsdBuilder _crossDsdBuilder = new CrossDsdBuilder();
 
@@ -118,62 +120,18 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// Retrieve the <see cref="IDataStructureMutableObject"/> with the latest version group by ID and AGENCY from Mapping Store.
         /// </summary>
         /// <param name="maintainableRef">
-        ///     The maintainable ref.
+        /// The maintainable ref.
         /// </param>
         /// <param name="detail">
-        ///     The detail.
+        /// The detail.
         /// </param>
         /// <returns>
         /// The <see cref="IDataStructureMutableObject"/>.
         /// </returns>
         public override IDataStructureMutableObject RetrieveLatest(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
         {
-            var mutableObjects = this.GetDataStructureMutableObjects(maintainableRef, detail, this.SqlQueryInfoForLatest);
+            ISet<IDataStructureMutableObject> mutableObjects = this.GetDataStructureMutableObjects(maintainableRef, detail, this.SqlQueryInfoForLatest);
             return this.GetOneOrNothing(mutableObjects);
-        }
-
-        /// <summary>
-        /// Retrieve the <see cref="IDataStructureMutableObject"/> from Mapping Store.
-        /// </summary>
-        /// <param name="maintainableRef">
-        /// The maintainable ref.
-        /// </param>
-        /// <param name="detail">
-        /// The detail.
-        /// </param>
-        /// <param name="queryInfo">
-        /// The query Info.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet{IDataStructureMutableObject}"/>.
-        /// </returns>
-        private ISet<IDataStructureMutableObject> GetDataStructureMutableObjects(IMaintainableRefObject maintainableRef, StructureQueryDetail detail, SqlQueryInfo queryInfo)
-        {
-            var dataflowMutableObjects = new HashSet<IDataStructureMutableObject>();
-            var artefactSqlQuery = new ArtefactSqlQuery(queryInfo, maintainableRef);
-
-            foreach (KeyValuePair<long, IDataStructureMutableObject> retrieveArtefact in this.RetrieveArtefacts(artefactSqlQuery))
-            {
-                long sysId = retrieveArtefact.Key;
-                IDataStructureMutableObject artefact = retrieveArtefact.Value;
-                switch (detail)
-                {
-                    case StructureQueryDetail.Full:
-                    case StructureQueryDetail.ReferencedStubs:
-                        this.PopulateGroups(sysId, artefact);
-                        artefact = this.FillComponents(artefact, sysId);
-                        break;
-                }
-
-                if (artefact.Name.Count == 0)
-                {
-                    artefact.AddName("en", artefact.Id);
-                }
-
-                dataflowMutableObjects.Add(artefact);
-            }
-
-            return dataflowMutableObjects;
         }
 
         #endregion
@@ -239,7 +197,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                         foreach (IDimensionMutableObject currentDimension in parent.Dimensions)
                         {
                             string dimensionId = currentDimension.ConceptRef.ChildReference.Id;
-                            if (!currentDimension.TimeDimension && attribute.DimensionReference.Contains(dimensionId))
+                            if (!currentDimension.TimeDimension && !attribute.DimensionReference.Contains(dimensionId))
                             {
                                 attribute.DimensionReference.Add(dimensionId);
                             }
@@ -307,6 +265,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             var crossGroup = new HashSet<string>();
             var crossSection = new HashSet<string>();
             var crossObs = new HashSet<string>();
+            IDimensionMutableObject measure = null;
 
             using (IDataReader dataReader = this.MappingStoreDb.ExecuteReader(command))
             {
@@ -331,6 +290,11 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                                                     FrequencyDimension = DataReaderHelper.GetBoolean(dataReader, isFreqIndex), 
                                                     MeasureDimension = DataReaderHelper.GetBoolean(dataReader, isMeasureIndex)
                                                 };
+                            if (dimension.MeasureDimension)
+                            {
+                                measure = dimension;
+                            }
+
                             component = dimension;
                             parent.AddDimension(dimension);
                             break;
@@ -351,12 +315,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                         case SdmxComponentType.CrossSectionalMeasure:
                             {
                                 var crossSectionalMeasureBean = new CrossSectionalMeasureMutableCore { Code = DataReaderHelper.GetString(dataReader, "XS_MEASURE_CODE") };
-                                foreach (IDimensionMutableObject dim in parent.Dimensions)
+                                if (measure != null)
                                 {
-                                    if (dim.MeasureDimension)
-                                    {
-                                        crossSectionalMeasureBean.MeasureDimension = dim.ConceptRef.ChildReference.Id;
-                                    }
+                                    crossSectionalMeasureBean.MeasureDimension = measure.ConceptRef.ChildReference.Id;
                                 }
 
                                 component = crossSectionalMeasureBean;
@@ -430,7 +391,14 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                             !crossDataSet.Contains(o.ConceptRef.ChildReference.Id) && !crossGroup.Contains(o.ConceptRef.ChildReference.Id) && !crossSection.Contains(o.ConceptRef.ChildReference.Id)
                             && !crossObs.Contains(o.ConceptRef.ChildReference.Id)))
                     {
-                        parent = _crossDsdBuilder.Build(parent);
+                        ICrossSectionalDataStructureMutableObject crossDsd = _crossDsdBuilder.Build(parent);
+                        parent = crossDsd;
+                        crossDsd.CrossSectionalAttachDataSet.AddAll(crossDataSet);
+                        crossDsd.CrossSectionalAttachSection.AddAll(crossSection);
+                        crossDsd.CrossSectionalAttachGroup.AddAll(crossGroup);
+                        crossDsd.CrossSectionalAttachObservation.AddAll(crossObs);
+                        crossDsd.CrossSectionalMeasures.AddAll(crossSectionalMeasures);
+                        DataStructureUtil.ConvertMeasureRepresentation(crossDsd);
                     }
                 }
             }
@@ -467,6 +435,50 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             }
 
             return parent;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="IDataStructureMutableObject"/> from Mapping Store.
+        /// </summary>
+        /// <param name="maintainableRef">
+        /// The maintainable ref.
+        /// </param>
+        /// <param name="detail">
+        /// The detail.
+        /// </param>
+        /// <param name="queryInfo">
+        /// The query Info.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ISet{IDataStructureMutableObject}"/>.
+        /// </returns>
+        private ISet<IDataStructureMutableObject> GetDataStructureMutableObjects(IMaintainableRefObject maintainableRef, StructureQueryDetail detail, SqlQueryInfo queryInfo)
+        {
+            var dataflowMutableObjects = new HashSet<IDataStructureMutableObject>();
+            var artefactSqlQuery = new ArtefactSqlQuery(queryInfo, maintainableRef);
+
+            foreach (KeyValuePair<long, IDataStructureMutableObject> retrieveArtefact in this.RetrieveArtefacts(artefactSqlQuery))
+            {
+                long sysId = retrieveArtefact.Key;
+                IDataStructureMutableObject artefact = retrieveArtefact.Value;
+                switch (detail)
+                {
+                    case StructureQueryDetail.Full:
+                    case StructureQueryDetail.ReferencedStubs:
+                        this.PopulateGroups(sysId, artefact);
+                        artefact = this.FillComponents(artefact, sysId);
+                        break;
+                }
+
+                if (artefact.Name.Count == 0)
+                {
+                    artefact.AddName("en", artefact.Id);
+                }
+
+                dataflowMutableObjects.Add(artefact);
+            }
+
+            return dataflowMutableObjects;
         }
 
         /// <summary>

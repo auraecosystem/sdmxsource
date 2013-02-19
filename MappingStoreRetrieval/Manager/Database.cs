@@ -18,7 +18,6 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
     using System.Data;
     using System.Data.Common;
     using System.Globalization;
-    using System.Reflection;
 
     using Estat.Sri.MappingStoreRetrieval.Config;
 
@@ -41,7 +40,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     <c>System.Data.SqlClient</c> is hardcoded because of a bug in <c>System.Data.SqlClient</c>
         /// </remarks>
         private static readonly ConcurrentDictionary<string, string> _parameterMarkersPerProvider =
-            new ConcurrentDictionary<string, string>(new[] { new KeyValuePair<string, string>("System.Data.SqlClient", "@{0}") }, StringComparer.Ordinal);
+            new ConcurrentDictionary<string, string>(StringComparer.Ordinal);
 
         #endregion
 
@@ -289,6 +288,8 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
                 {
                     connection.Dispose();
                 }
+
+                throw;
             }
 
             return command.ExecuteReader(CommandBehavior.CloseConnection);
@@ -416,14 +417,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
             switch (this._connectionStringSettings.ProviderName)
             {
                 case MappingStoreDefaultConstants.OracleProviderOdp:
-                    try
-                    {
-                        var dynamicCmd = (dynamic)cmd;
-                        dynamicCmd.BindByName = true;
-                    }
-                    catch (AmbiguousMatchException)
-                    {
-                    }
+                    // NOTE this is cached. The slow reflection part occurs only once.
+                    var dynamicCmd = (dynamic)cmd;
+                    dynamicCmd.BindByName = true;
 
                     break;
             }

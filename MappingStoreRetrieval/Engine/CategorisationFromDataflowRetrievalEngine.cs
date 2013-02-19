@@ -43,7 +43,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// <paramref name="mappingStoreDb"/> is null.
         /// </exception>
         public CategorisationFromDataflowRetrievalEngine(Database mappingStoreDb, ICollection<IMaintainableRefObject> allowedDataflows = null)
-            : base(mappingStoreDb, CategorisationConstant.CategorySchemeTableAlias, allowedDataflows)
+            : base(mappingStoreDb, CategorisationConstant.DataflowTableAlias, allowedDataflows)
         {
         }
 

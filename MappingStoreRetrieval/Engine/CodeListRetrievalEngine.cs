@@ -13,6 +13,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
 
     using Estat.Sri.MappingStoreRetrieval.Builder;
     using Estat.Sri.MappingStoreRetrieval.Constants;
@@ -130,6 +131,20 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                 if (allItems.TryGetValue(parentItemId, out parent))
                 {
                     child.ParentCode = parent.Id;
+                }
+            }
+
+            // HACK Move descriptions to names. 
+            // In SDMX  v2.0 codes had only descriptions while in SDMX v2.1 they need to have names.
+            // In mapping store (at least up to 2.7) only SDMX v2.0 was supported and code description were saved
+            // as descriptions. So in case there are no names we move descriptions to names.
+            if (child.Name.Count == 0)
+            {
+                while (child.Description.Count > 0)
+                {
+                    var last = child.Description.Last();
+                    child.Description.RemoveAt(child.Description.Count - 1);
+                    child.Name.Add(last);
                 }
             }
 

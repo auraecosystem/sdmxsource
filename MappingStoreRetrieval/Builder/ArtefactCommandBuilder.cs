@@ -136,7 +136,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
             if (maintainableRef.HasVersion())
             {
                 sqlCommand.AppendFormat("AND A.VERSION = {0} ", database.BuildParameterName(ParameterNameConstants.VersionParameter));
-                parameters.Add(database.CreateInParameter(ParameterNameConstants.VersionParameter, DbType.String, maintainableRef.AgencyId));
+                parameters.Add(database.CreateInParameter(ParameterNameConstants.VersionParameter, DbType.String, maintainableRef.Version));
             }
 
             if (maintainableRef.HasAgencyId())

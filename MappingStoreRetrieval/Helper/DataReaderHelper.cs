@@ -275,7 +275,20 @@ namespace Estat.Sri.MappingStoreRetrieval.Helper
             var value = dataReader.GetValue(ordinal);
             if (!Convert.IsDBNull(value))
             {
-                ret = Convert.ToDateTime(value, CultureInfo.InvariantCulture);
+                var str = value as string;
+                DateTime dateTime;
+                if (str != null && DateTime.TryParse(str, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out dateTime))
+                {
+                    ret = dateTime;
+                }
+                else
+                {
+                    ret = value as DateTime?;
+                    if (ret == null && value is long)
+                    {
+                       ret = new DateTime((long)value); 
+                    }
+                }
             }
 
             return ret;

@@ -45,6 +45,13 @@ namespace Estat.Sri.MappingStoreRetrieval.Config
                         ParameterMarkerFormat = SettingConstants.OracleParameterFormat
                     });
             this.Add(
+               new DatabaseSetting
+               {
+                   Provider = MappingStoreDefaultConstants.OracleProviderOdp,
+                   DateCast = SettingConstants.OracleMySqlDateCast,
+                   ParameterMarkerFormat = SettingConstants.OracleParameterFormat
+               });
+            this.Add(
                 new DatabaseSetting
                     {
                         Provider = MappingStoreDefaultConstants.MySqlProvider, 
