@@ -68,7 +68,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Helper
         /// Add where clauses and populate <paramref name="parameters"/>
         /// </summary>
         /// <param name="maintainableRef">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <param name="database">
         /// The database.

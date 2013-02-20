@@ -44,7 +44,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Model
         /// The table Info.
         /// </param>
         /// <param name="maintainableRef">
-        /// The maintainable ref.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION
         /// </param>
         public ArtefactSqlQuery(TableInfo tableInfo, IMaintainableRefObject maintainableRef)
             : this(_artefactSqlBuilder.Build(tableInfo), maintainableRef)
@@ -58,7 +58,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Model
         /// The query info.
         /// </param>
         /// <param name="maintainableRef">
-        /// The maintainable ref.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION
         /// </param>
         public ArtefactSqlQuery(SqlQueryInfo queryInfo, IMaintainableRefObject maintainableRef)
             : base(queryInfo)

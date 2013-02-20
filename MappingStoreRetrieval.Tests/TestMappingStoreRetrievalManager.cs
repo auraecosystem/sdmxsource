@@ -339,6 +339,48 @@ namespace MappingStoreRetrieval.Tests
         }
 
         /// <summary>
+        /// Test unit for <see cref="MappingStoreRetrievalManager.GetMutableDataflowObjects"/> with no allowed dataflows
+        /// </summary>
+        /// <param name="name">
+        /// The name.
+        /// </param>
+        [TestCase("sqlserver")]
+        [TestCase("odp")]
+        [TestCase("msoracle")]
+        [TestCase("mysql")]
+        public void TestGetMutableDataflowAllowedDataflowsNoResults(string name)
+        {
+            ConnectionStringSettings css = ConfigurationManager.ConnectionStrings[name];
+            ISdmxMutableObjectRetrievalManager api = new MappingStoreRetrievalManager(StructureQueryDetail.AllStubs, css, new List<IMaintainableRefObject>());
+            var dataflowObjects = api.GetMutableDataflowObjects(new MaintainableRefObjectImpl());
+            Assert.IsEmpty(dataflowObjects);
+        }
+
+        /// <summary>
+        /// Test unit for <see cref="MappingStoreRetrievalManager.GetMutableDataflowObjects"/> with no allowed dataflows
+        /// </summary>
+        /// <param name="name">
+        /// The name.
+        /// </param>
+        [TestCase("sqlserver")]
+        [TestCase("odp")]
+        [TestCase("msoracle")]
+        [TestCase("mysql")]
+        public void TestGetMutableDataflowAllowedDataflowsOneResult(string name)
+        {
+            ConnectionStringSettings css = ConfigurationManager.ConnectionStrings [name];
+            ISdmxMutableObjectRetrievalManager api = new MappingStoreRetrievalManager(StructureQueryDetail.AllStubs, css, null);
+            var mutableDataflowObjects = api.GetMutableDataflowObjects(new MaintainableRefObjectImpl());
+            var first = mutableDataflowObjects.First();
+            IMaintainableRefObject maintainableRef = new MaintainableRefObjectImpl(first.AgencyId, first.Id, first.Version);
+            api = new MappingStoreRetrievalManager(StructureQueryDetail.AllStubs, css, new[] { maintainableRef });
+            var dataflowObjects = api.GetMutableDataflowObjects(maintainableRef);
+            Assert.IsNotEmpty(dataflowObjects);
+            Assert.AreEqual(1, dataflowObjects.Count);
+        }
+
+
+        /// <summary>
         /// Test unit for <see cref="MappingStoreRetrievalManager.GetMutableMaintainables"/>
         /// </summary>
         /// <param name="name">

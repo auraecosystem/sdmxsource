@@ -100,10 +100,10 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// Retrieve the <see cref="IMaintainableMutableObject"/> from Mapping Store.
         /// </summary>
         /// <param name="maintainableRef">
-        /// The maintainable ref.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <param name="detail">
-        /// The detail.
+        /// The <see cref="StructureQueryDetail"/> which controls if the output will include details or not.
         /// </param>
         /// <returns>
         /// The <see cref="ISet{IMaintainableMutableObject}"/>.
@@ -176,10 +176,10 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// Retrieve the <see cref="ICategorisationMutableObject"/> with the latest version group by ID and AGENCY from Mapping Store.
         /// </summary>
         /// <param name="maintainableRef">
-        ///     The maintainable ref.
+        ///     The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <param name="detail">
-        ///     The detail.
+        ///     The <see cref="StructureQueryDetail"/> which controls if the output will include details or not.
         /// </param>
         /// <returns>
         /// The <see cref="ISet{ICategorisationMutableObject}"/>.

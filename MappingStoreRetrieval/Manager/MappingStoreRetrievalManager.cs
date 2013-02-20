@@ -84,8 +84,47 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <summary>
         /// Initializes a new instance of the <see cref="MappingStoreRetrievalManager"/> class.
         /// </summary>
+        /// <param name="connectionStringSettings">
+        /// The connection string settings.
+        /// </param>
+        public MappingStoreRetrievalManager(ConnectionStringSettings connectionStringSettings)
+            : this(StructureQueryDetail.Full, connectionStringSettings)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MappingStoreRetrievalManager"/> class.
+        /// </summary>
         /// <param name="detail">
-        /// The detail.
+        /// The <see cref="StructureQueryDetail"/> which controls if the output will include details or not.
+        /// </param>
+        /// <param name="connectionStringSettings">
+        /// The connection string settings.
+        /// </param>
+        public MappingStoreRetrievalManager(StructureQueryDetail detail, ConnectionStringSettings connectionStringSettings)
+            : this(detail, connectionStringSettings, null)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MappingStoreRetrievalManager"/> class.
+        /// </summary>
+        /// <param name="connectionStringSettings">
+        /// The connection string settings.
+        /// </param>
+        /// <param name="allowedDataflows">
+        /// The allowed dataflows.
+        /// </param>
+        public MappingStoreRetrievalManager(ConnectionStringSettings connectionStringSettings, ICollection<IMaintainableRefObject> allowedDataflows)
+            : this(StructureQueryDetail.Full, connectionStringSettings, allowedDataflows)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MappingStoreRetrievalManager"/> class.
+        /// </summary>
+        /// <param name="detail">
+        /// The <see cref="StructureQueryDetail"/> which controls if the output will include details or not.
         /// </param>
         /// <param name="connectionStringSettings">
         /// The connection string settings.
@@ -102,7 +141,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// Initializes a new instance of the <see cref="MappingStoreRetrievalManager"/> class.
         /// </summary>
         /// <param name="detail">
-        /// The detail.
+        /// The <see cref="StructureQueryDetail"/> which controls if the output will include details or not.
         /// </param>
         /// <param name="mappingStoreDB">
         /// The mapping Store DB.
@@ -143,7 +182,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// The <see cref="IAgencySchemeMutableObject"/> .
@@ -158,7 +197,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// list of sdmxObjects that match the search criteria
@@ -174,7 +213,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// The <see cref="ICategorisationMutableObject"/> .
@@ -190,7 +229,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// list of sdmxObjects that match the search criteria
@@ -207,7 +246,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// The <see cref="ICategorySchemeMutableObject"/> .
@@ -222,7 +261,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     has no attributes set, then this will be interpreted as a search for all CategorySchemeObjects
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// list of sdmxObjects that match the search criteria
@@ -238,7 +277,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// The <see cref="ICodelistMutableObject"/> .
@@ -253,7 +292,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// list of sdmxObjects that match the search criteria
@@ -269,7 +308,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// The <see cref="IConceptSchemeMutableObject"/> .
@@ -284,7 +323,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     has no attributes set, then this will be interpreted as a search for all ConceptSchemeObjects
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// list of sdmxObjects that match the search criteria
@@ -300,7 +339,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// The <see cref="IDataConsumerSchemeMutableObject"/> .
@@ -315,7 +354,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// list of sdmxObjects that match the search criteria
@@ -331,7 +370,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// The <see cref="IDataProviderSchemeMutableObject"/> .
@@ -346,7 +385,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// list of sdmxObjects that match the search criteria
@@ -362,7 +401,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     If version information is missing then the latest version is assumed.
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// The <see cref="IDataStructureMutableObject"/> .
@@ -377,7 +416,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     has no attributes set, then this will be interpreted as a search for all dataStructureObjects
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// list of sdmxObjects that match the search criteria
@@ -393,7 +432,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// The <see cref="IDataflowMutableObject"/> .
@@ -408,7 +447,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     has no attributes set, then this will be interpreted as a search for all DataflowObjects
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// list of sdmxObjects that match the search criteria
@@ -424,7 +463,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// The <see cref="IHierarchicalCodelistMutableObject"/> .
@@ -439,7 +478,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     has no attributes set, then this will be interpreted as a search for all HierarchicalCodelistObjects
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// list of sdmxObjects that match the search criteria
@@ -574,7 +613,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// The <see cref="IMetadataStructureDefinitionMutableObject"/> .
@@ -589,7 +628,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     has no attributes set, then this will be interpreted as a search for all MetadataStructureObjects
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// list of sdmxObjects that match the search criteria
@@ -605,7 +644,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// The <see cref="IMetadataFlowMutableObject"/> .
@@ -620,7 +659,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     has no attributes set, then this will be interpreted as a search for all MetadataFlowObjects
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// list of sdmxObjects that match the search criteria
@@ -636,7 +675,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// The <see cref="IOrganisationUnitSchemeMutableObject"/> .
@@ -651,7 +690,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     has no attributes set, then this will be interpreted as a search for all OrganisationUnitSchemeMutableObject
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// list of sdmxObjects that match the search criteria
@@ -667,7 +706,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// The <see cref="IProcessMutableObject"/> .
@@ -682,7 +721,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     has no attributes set, then this will be interpreted as a search for all IProcessObject
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// list of sdmxObjects that match the search criteria
@@ -698,7 +737,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// The <see cref="IReportingTaxonomyMutableObject"/> .
@@ -713,7 +752,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     has no attributes set, then this will be interpreted as a search for all ReportingTaxonomyObjects
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// list of sdmxObjects that match the search criteria
@@ -729,7 +768,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// The <see cref="IStructureSetMutableObject"/> .
@@ -744,7 +783,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     has no attributes set, then this will be interpreted as a search for all StructureSetObjects
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <returns>
         /// list of sdmxObjects that match the search criteria
