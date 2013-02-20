@@ -9,11 +9,16 @@
 
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 {
+    using System.Collections.Generic;
+
     /// <summary>
     ///     Represents an SDMX organisation such as an Agency, DataProvider or DataConsumer
     /// </summary>
     public interface IOrganisation : IItemObject
     {
-        // FUNC put in contact information
+        /// <summary>
+        /// Gets a list of contacts for the organisation
+        /// </summary>
+        IList<IContact> Contacts { get; }
     }
 }

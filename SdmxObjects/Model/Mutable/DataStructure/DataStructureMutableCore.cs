@@ -82,9 +82,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 this._dimensionList = new DimensionListMutableCore(objTarget.DimensionList);
             }
 
-            if (objTarget.AttribtueList != null)
+            if (objTarget.AttributeList != null)
             {
-                this._attributeList = new AttributeListMutableCore(objTarget.AttribtueList);
+                this._attributeList = new AttributeListMutableCore(objTarget.AttributeList);
             }
 
             if (objTarget.MeasureList != null)

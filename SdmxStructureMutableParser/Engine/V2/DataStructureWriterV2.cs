@@ -278,7 +278,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 this.TryToWriteElement(this.DefaultPrefix, ElementNameTable.DimensionRef, dim);
             }
 
-            ////TryToWriteElement(this.DefaultPrefix, ElementNameTable.DimensionRef, group.AttachmentConstraintRef);
+            ////TryToWriteElement(this.DefaultPrefix, ElementNameTable.DimensionRefs, group.AttachmentConstraintRef);
             this.WriteEndElement();
         }
 

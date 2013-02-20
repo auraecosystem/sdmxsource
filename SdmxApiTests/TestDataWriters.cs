@@ -156,7 +156,7 @@ namespace SdmxApiTests
                     true);
                 dataWriter.WriteHeader(header);
 
-                dataWriter.StartDataset(dataStructureObject, null);
+                dataWriter.StartDataset(TODO, dataStructureObject, null, TODO);
                 var sw = new Stopwatch();
                 sw.Start();
                 var series = from f in freqCl.Items from ad in adjCl.Items from ac in actCl.Items select new { f, ad, ac };
@@ -169,7 +169,7 @@ namespace SdmxApiTests
                 sw.Start();
                 foreach (var key in series)
                 {
-                    dataWriter.StartSeries();
+                    dataWriter.StartSeries(TODO);
                     dataWriter.WriteSeriesKeyValue(freqConcept.Id, key.f.Id);
                     dataWriter.WriteSeriesKeyValue(adjustmentConcept.Id, key.ad.Id);
                     dataWriter.WriteSeriesKeyValue(activityConcpet.Id, key.ac.Id);
@@ -209,7 +209,7 @@ namespace SdmxApiTests
                     for (int i = 0; i < 100; i++)
                     {
                         string period = getPeriod(i);
-                        dataWriter.WriteObservation(period, i.ToString(CultureInfo.InvariantCulture));
+                        dataWriter.WriteObservation(period, TODO, i.ToString(CultureInfo.InvariantCulture), TODO);
                     }
                 }
 
@@ -328,10 +328,10 @@ namespace SdmxApiTests
                 IDataWriterEngine dataWriter = new GesmesTimeSeriesWriter(stream, dataStructureObject, useTimeRangeTechnique);
                 dataWriter.WriteHeader(header);
 
-                dataWriter.StartDataset(dataStructureObject, null);
+                dataWriter.StartDataset(TODO, dataStructureObject, null, TODO);
                 foreach (var key in series)
                 {
-                    dataWriter.StartSeries();
+                    dataWriter.StartSeries(TODO);
                     dataWriter.WriteSeriesKeyValue(freqConcept.Id, key.f.Id);
                     dataWriter.WriteSeriesKeyValue(adjustmentConcept.Id, key.ad.Id);
                     dataWriter.WriteSeriesKeyValue(activityConcpet.Id, key.ac.Id);
@@ -371,7 +371,7 @@ namespace SdmxApiTests
                     for (int i = 0; i < 100; i++)
                     {
                         string period = getPeriod(i);
-                        dataWriter.WriteObservation(period, i.ToString(CultureInfo.InvariantCulture));
+                        dataWriter.WriteObservation(period, TODO, i.ToString(CultureInfo.InvariantCulture), TODO);
                         dataWriter.WriteAttributeValue(obsStatusConcept.Id, "A");
                     }
                 }

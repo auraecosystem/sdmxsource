@@ -1,0 +1,69 @@
+﻿// -----------------------------------------------------------------------
+// <copyright file="IContact.cs" company="">
+// TODO: Update copyright text.
+// </copyright>
+// -----------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
+{
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Text;
+
+    /// <summary>
+    /// Represents a contact (individual or organisation)
+    /// </summary>
+    public interface IContact :ISdmxObject
+    {
+        /// <summary>
+        /// Gets the id of the contact the id, or null if there is no id
+        /// </summary>
+        string Id{ get; }
+
+        /// <summary>
+        /// Gets the names of the contact list of names, or an empty list if none exist
+        /// </summary>
+        IList<ITextTypeWrapper> Name{ get; }
+
+       
+        /// <summary>
+        /// Gets the roles of the contact
+        /// </summary>
+        IList<ITextTypeWrapper> Role{ get; }
+
+        /// <summary>
+        /// Gets the departments of the contact
+        /// </summary>
+        IList<ITextTypeWrapper> Departments{ get; }
+
+     
+        /// <summary>
+        /// Gets the email of the contact
+        /// </summary>
+        IList<String> Email{ get; }
+
+    
+        /// <summary>
+        /// Gets the fax of the contact
+        /// </summary>
+        IList<String> Fax{ get; }
+
+     
+        /// <summary>
+        /// Gets the telephone of the contact
+        /// </summary>
+        IList<String> Telephone{ get; }
+      
+        /// <summary>
+        /// Gets the uris of the contact
+        /// </summary>
+        IList<String> Uri{ get; }
+
+    
+        /// <summary>
+        /// Gets the x400 of the contact
+        /// </summary>
+        IList<String> X400{ get; }
+    }
+}

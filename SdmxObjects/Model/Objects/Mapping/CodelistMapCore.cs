@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, base.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, base.Urn);
             }
 
             try
@@ -270,7 +270,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, base.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, base.Urn);
             }
 
             try
@@ -322,10 +322,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="sdmxObject">
         /// The agencyScheme. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject.StructureType == this.StructureType)
             {

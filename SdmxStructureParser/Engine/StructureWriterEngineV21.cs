@@ -21,7 +21,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
     /// <summary>
     ///     The structure writing engine for SDMX v21.
     /// </summary>
-    public class StructureWritingEngineV21 : AbstractWritingEngine
+    public class StructureWriterEngineV21 : AbstractWriterEngine
     {
         #region Fields
 
@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureWritingEngineV21"/> class.
+        /// Initializes a new instance of the <see cref="StructureWriterEngineV21"/> class.
         /// </summary>
         /// <param name="outputStream">
         /// The output stream.
@@ -53,18 +53,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
         /// <param name="prettyFy">
         /// controls if output should be pretty (indented and no duplicate namespaces)
         /// </param>
-        public StructureWritingEngineV21(Stream outputStream, bool prettyFy)
+        public StructureWriterEngineV21(Stream outputStream, bool prettyFy)
             : base(outputStream, prettyFy)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureWritingEngineV21"/> class.
+        /// Initializes a new instance of the <see cref="StructureWriterEngineV21"/> class.
         /// </summary>
         /// <param name="outputStream">
         /// The output stream.
         /// </param>
-        public StructureWritingEngineV21(Stream outputStream)
+        public StructureWriterEngineV21(Stream outputStream)
             : base(outputStream, true)
         {
         }

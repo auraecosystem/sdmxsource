@@ -6355,34 +6355,34 @@
           </DimensionList>
           <Group id="Sibling" urn="urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:STS(2.0).Sibling">
             <GroupDimension>
-              <DimensionReference>
+              <DimensionReferences>
                 <Ref id="STS_BASE_YEAR" xmlns="" />
-              </DimensionReference>
+              </DimensionReferences>
             </GroupDimension>
             <GroupDimension>
-              <DimensionReference>
+              <DimensionReferences>
                 <Ref id="STS_INSTITUTION" xmlns="" />
-              </DimensionReference>
+              </DimensionReferences>
             </GroupDimension>
             <GroupDimension>
-              <DimensionReference>
+              <DimensionReferences>
                 <Ref id="STS_ACTIVITY" xmlns="" />
-              </DimensionReference>
+              </DimensionReferences>
             </GroupDimension>
             <GroupDimension>
-              <DimensionReference>
+              <DimensionReferences>
                 <Ref id="STS_INDICATOR" xmlns="" />
-              </DimensionReference>
+              </DimensionReferences>
             </GroupDimension>
             <GroupDimension>
-              <DimensionReference>
+              <DimensionReferences>
                 <Ref id="ADJUSTMENT" xmlns="" />
-              </DimensionReference>
+              </DimensionReferences>
             </GroupDimension>
             <GroupDimension>
-              <DimensionReference>
+              <DimensionReferences>
                 <Ref id="REF_AREA" xmlns="" />
-              </DimensionReference>
+              </DimensionReferences>
             </GroupDimension>
           </Group>
           <AttributeList id="AttributeDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.AttributeDescriptor=ESTAT:STS(2.0).AttributeDescriptor">

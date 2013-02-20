@@ -23,6 +23,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// <value> </value>
         string FullId { get; }
 
+        /// <summary>
+        /// Gets the Maintainable Parent
+        /// </summary>
+        IAgencyScheme GetMaintainableParent { get; }
+
         #endregion
     }
 }

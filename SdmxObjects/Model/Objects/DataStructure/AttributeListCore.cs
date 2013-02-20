@@ -162,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///   Gets the attribtues.
         /// </summary>
-        public virtual IList<IAttributeObject> Attribtues
+        public virtual IList<IAttributeObject> Attributes
         {
             get
             {
@@ -191,15 +191,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IAttributeList)sdmxObject;
-                if (!this.Equivalent(this.attributes, that.Attribtues))
+                if (!this.Equivalent(this.attributes, that.Attributes))
                 {
                     return false;
                 }

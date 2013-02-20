@@ -110,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             : base(textFormat)
         {
             this.textType = textFormat.TextType;
-            this.isSequence = textFormat.IsSequence();
+            this.isSequence = textFormat.Sequence();
             this.maxLength = textFormat.MaxLength;
             this.minLength = textFormat.MinLength;
             this.startValue = textFormat.StartValue;
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             this.interval = textFormat.Interval;
             this.maxValue = textFormat.MaxValue;
             this.minValue = textFormat.MinValue;
-            this.isMultilingual = textFormat.IsMultilingual;
+            this.isMultilingual = textFormat.Multilingual;
             if (textFormat.TimeInterval != null)
             {
                 this.timeInterval = textFormat.TimeInterval;

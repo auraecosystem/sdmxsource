@@ -53,9 +53,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             : base(objTarget)
         {
             this._attributes = new List<IAttributeMutableObject>();
-            if (objTarget.Attribtues != null)
+            if (objTarget.Attributes != null)
             {
-                foreach (IAttributeObject currentAttribute in objTarget.Attribtues)
+                foreach (IAttributeObject currentAttribute in objTarget.Attributes)
                 {
                     this._attributes.Add(new AttributeMutableCore(currentAttribute));
                 }

@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   The _is multi lingual.
         /// </summary>
-        private readonly TertiaryBool isMultilingual;
+        private readonly TertiaryBool multilingual;
 
         /// <summary>
         ///   The _is sequence.
@@ -149,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             : base(textFormatMutable, parent)
         {
             this._isSequence = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this.isMultilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            this.multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._textType = textFormatMutable.TextType;
             if (textFormatMutable.Sequence != null)
             {
@@ -186,7 +186,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             : base(_textFormatType, parent)
         {
             this._isSequence = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this.isMultilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            this.multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             if (textFormatType.textType != null)
             {
                 this._textType = TextTypeUtil.GetTextType(textFormatType.textType);
@@ -194,7 +194,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (textFormatType.isMultiLingual)
             {
-                this.isMultilingual = TertiaryBool.ParseBoolean(textFormatType.isMultiLingual);
+                this.multilingual = TertiaryBool.ParseBoolean(textFormatType.isMultiLingual);
             }
 
             if (textFormatType.isSequence != null && textFormatType.isSequence.Value)
@@ -283,7 +283,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             : base(_textFormatType, parent)
         {
             this._isSequence = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this.isMultilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            this.multilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             if (textFormat.textType != null)
             {
                 string textType = textFormat.textType;
@@ -472,11 +472,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   Gets the is multi lingual.
         /// </summary>
-        public TertiaryBool IsMultilingual
+        public TertiaryBool Multilingual
         {
             get
             {
-                return this.isMultilingual;
+                return this.multilingual;
             }
         }
 
@@ -589,10 +589,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="sdmxObject">
         /// The dataStructureObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject.StructureType == this.StructureType)
             {
@@ -602,12 +603,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._isSequence, that.IsSequence()))
+                if (!ObjectUtil.Equivalent(this._isSequence, that.Sequence()))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.isMultilingual, that.IsMultilingual))
+                if (!ObjectUtil.Equivalent(this.multilingual, that.Multilingual))
                 {
                     return false;
                 }
@@ -682,7 +683,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///   The is sequence.
         /// </summary>
         /// <returns> The <see cref="TertiaryBool" /> . </returns>
-        public virtual TertiaryBool IsSequence()
+        public virtual TertiaryBool Sequence()
         {
             return this._isSequence;
         }

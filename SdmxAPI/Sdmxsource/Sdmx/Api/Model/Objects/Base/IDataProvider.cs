@@ -14,5 +14,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     /// </summary>
     public interface IDataProvider : IOrganisation, IConstrainableObject
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        new IDataProviderScheme MaintainableParent { get; }
     }
 }

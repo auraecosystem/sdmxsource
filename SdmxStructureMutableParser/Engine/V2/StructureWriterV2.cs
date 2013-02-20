@@ -33,7 +33,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     ///     - Hierarchical Codelists
     ///     - KeyFamilies (DSD)
     /// </remarks>
-    public class StructureWriterV2 : StructureWriterBaseV2, IStructureWritingEngine
+    public class StructureWriterV2 : StructureWriterBaseV2, IStructureWriterEngine
     {
         #region Constructors and Destructors
 

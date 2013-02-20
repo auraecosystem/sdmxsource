@@ -27,7 +27,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
     {
         #region Public Methods and Operators
 
+
         /// <summary>
+        /// Gets the latest version of the maintainable for the given maintainable input
+        /// </summary>
+        /// <param name="maintainableObject"></param>
+        /// <returns></returns>
+        IMaintainableObject GetLatest(IMaintainableObject maintainableObject);
+
+
+       /* /// <summary>
         /// Gets a list of Categorisations that cross reference the given identifiable structure
         /// </summary>
         /// <param name="maintainable">
@@ -36,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <returns>
         /// The <see cref="IList{ICategorisationObject}"/> .
         /// </returns>
-        IList<ICategorisationObject> GetCrossReferencingCategorisations(IMaintainableObject maintainable);
+        IList<ICategorisationObject> GetCrossReferencingCategorisations(IMaintainableObject maintainable);*/
 
         /// <summary>
         /// Gets a set of maintainables that match the given query parameters

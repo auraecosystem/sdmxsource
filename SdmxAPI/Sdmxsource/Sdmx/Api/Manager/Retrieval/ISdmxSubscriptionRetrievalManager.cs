@@ -13,6 +13,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
 
     using System.Collections.Generic;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -53,6 +54,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// if the IStructureReference does not reference a valid Organisation
         /// </exception>
         ISet<ISubscriptionObject> GetSubscriptions(IStructureReference organisationReference);
+
+        /// <summary>
+        /// Gets a set of subscriptions of the given type for the trigger identifiable
+        /// </summary>
+        /// <param name="identifiableObject">The identifiable that triggers this event </param>
+        /// <param name="subscriptionType">This defines the type of subscriptions to return </param>
+        /// <returns></returns>
+        ISet<ISubscriptionObject> GetSubscriptionsForEvent(IIdentifiableObject identifiableObject, SubscriptionType subscriptionType);
 
         #endregion
     }

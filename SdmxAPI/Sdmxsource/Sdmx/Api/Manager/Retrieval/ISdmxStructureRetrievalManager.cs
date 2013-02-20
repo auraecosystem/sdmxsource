@@ -28,7 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetAgencies(IStructureWritingEngine structureWriter);
+        void GetAgencies(IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets the agency with the given Id
@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetAgency(string id, IStructureWritingEngine structureWriter);
+        void GetAgency(string id, IStructureWriterEngine structureWriter);
 
         // FUNC 2.1 add AgencySchemeObject, IDataProviderScheme and IDataConsumerScheme here
 
@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetCategorisation(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetCategorisation(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets CategorisationObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetCategorisationObjects(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetCategorisationObjects(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets a single CategoryScheme , this expects the ref object either to contain
@@ -78,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetCategoryScheme(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetCategoryScheme(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets CategorySchemeObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetCategorySchemeObjects(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetCategorySchemeObjects(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets a single CodeList , this expects the ref object either to contain
@@ -103,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetCodelist(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetCodelist(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets CodelistObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetCodelistObjects(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetCodelistObjects(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets a single ConceptScheme , this expects the ref object either to contain
@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetConceptScheme(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetConceptScheme(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets ConceptSchemeObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -140,7 +140,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetConceptSchemeObjects(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetConceptSchemeObjects(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets a single KeyFamily , this expects the ref object either to contain
@@ -153,7 +153,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetDataStructure(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetDataStructure(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets DataStructureObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -165,7 +165,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetDataStructureObjects(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetDataStructureObjects(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets a single Dataflow , this expects the ref object either to contain
@@ -178,7 +178,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetDataflow(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetDataflow(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets DataflowObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -190,7 +190,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetDataflowObjects(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetDataflowObjects(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets a single HierarchicCodeList , this expects the ref object either to contain
@@ -203,7 +203,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetHierarchicCodeList(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetHierarchicCodeList(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets HierarchicalCodelistObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -215,7 +215,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetHierarchicCodeListObjects(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetHierarchicCodeListObjects(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets a set of maintainables which includes the maintainable being queried for, defined by the StructureQueryObject parameter.
@@ -228,7 +228,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetMaintainable(IStructureReference query, IStructureWritingEngine structureWriter);
+        void GetMaintainable(IStructureReference query, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets a set of maintainables which includes the maintainable(s) being queried for, defined by the StructureQueryObject parameter,
@@ -240,7 +240,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetMaintainableWithReferences(IStructureReference query, IStructureWritingEngine structureWriter);
+        void GetMaintainableWithReferences(IStructureReference query, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets a single MetadataStructure , this expects the ref object either to contain
@@ -253,7 +253,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetMetadataStructure(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetMetadataStructure(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets MetadataStructureObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -265,7 +265,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetMetadataStructureObjects(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetMetadataStructureObjects(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets a single Metadataflow , this expects the ref object either to contain
@@ -278,7 +278,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetMetadataflow(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetMetadataflow(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets MetadataFlowObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -290,7 +290,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetMetadataflowObjects(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetMetadataflowObjects(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets a single organisation scheme, this expects the ref object either to contain
@@ -303,7 +303,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetOrganisationScheme(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetOrganisationScheme(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets OrganisationSchemeObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -315,7 +315,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetOrganisationSchemeObjects(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetOrganisationSchemeObjects(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets a process @object, this expects the ref object either to contain
@@ -328,7 +328,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetProcessObject(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetProcessObject(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets ProcessObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -340,7 +340,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetProcessObjects(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetProcessObjects(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets a reporting taxonomy @object, this expects the ref object either to contain
@@ -353,7 +353,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetReportingTaxonomy(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetReportingTaxonomy(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets ReportingTaxonomyObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -365,7 +365,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetReportingTaxonomyObjects(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetReportingTaxonomyObjects(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets a structure set @object, this expects the ref object either to contain
@@ -378,7 +378,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetStructureSet(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetStructureSet(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets StructureSetObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -390,7 +390,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <param name="structureWriter">
         /// The structure Writer.
         /// </param>
-        void GetStructureSetObjects(IMaintainableRefObject xref, IStructureWritingEngine structureWriter);
+        void GetStructureSetObjects(IMaintainableRefObject xref, IStructureWriterEngine structureWriter);
 
         #endregion
     }

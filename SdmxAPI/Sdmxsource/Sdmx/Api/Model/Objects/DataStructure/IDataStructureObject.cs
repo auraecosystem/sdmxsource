@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         ///     Gets the Attribute List.  The Attribute List is an identifiable container for the DataStructure's attributes.
         /// </summary>
         /// <value> </value>
-        IAttributeList AttribtueList { get; }
+        IAttributeList AttributeList { get; }
 
         /// <summary>
         ///     Gets the attributes that belong to this DataStructure.

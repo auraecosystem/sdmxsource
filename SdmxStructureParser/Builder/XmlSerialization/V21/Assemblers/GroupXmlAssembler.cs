@@ -31,10 +31,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         public virtual void Assemble(GroupType assembleInto, IGroup assembleFrom)
         {
             this.AssembleIdentifiable(assembleInto, assembleFrom);
-            if (assembleFrom.DimensionRef != null)
+            if (assembleFrom.DimensionRefs != null)
             {
                 /* foreach */
-                foreach (string currentDimensionRef in assembleFrom.DimensionRef)
+                foreach (string currentDimensionRef in assembleFrom.DimensionRefs)
                 {
                     var groupDimension = new GroupDimension();
                     assembleInto.GroupDimension.Add(groupDimension);

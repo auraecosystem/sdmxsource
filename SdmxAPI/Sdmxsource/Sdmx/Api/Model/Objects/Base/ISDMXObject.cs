@@ -71,10 +71,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// <param name="sdmxObject">
         /// The sdmxObject.
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> .
         /// </returns>
-        bool DeepEquals(ISdmxObject sdmxObject);
+        bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties);
 
         /// <summary>
         /// Gets any composites of this SdmxObject of the given type

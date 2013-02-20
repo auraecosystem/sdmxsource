@@ -41,7 +41,9 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Builder\IBaseObjectsBuilder.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Builder\IBuilder.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Builder\IConstraintBuilder.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Builder\IDataQueryBuilder.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Builder\IRetrievalBuilder.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Builder\IStructureQueryBuilder.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\ArtifactType.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\AttributeAssignmentStatus.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\AttributeAttachmentLevel.cs" />
@@ -52,6 +54,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\DatasetPosition.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\DataQueryDetail.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\DataType.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\DimensionAtObservation.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\EndpointType.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\ExceptionCode.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\Agency.cs" />
@@ -80,6 +83,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\SdmxErrorCode.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\SdmxSchema.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\SdmxStructureEnumType.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\Severity.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\StructureOutputFormat.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\StructureQueryDetail.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\StructureReferenceDetail.cs" />
@@ -91,9 +95,10 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\TextType.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\TimeFormat.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\ToValue.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\WebServiceType.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Engine\IDataReaderEngine.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Engine\IDataWriterEngine.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Engine\IStructureWritingEngine.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Engine\IStructureWriterEngine.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Engine\IWriterEngine.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\AccessException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\BaseCheckedException.cs" />
@@ -104,10 +109,17 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\StructureException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\UnsupportedException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\ValidationException.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Factory\IDataQueryFactory.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Factory\IDataWriterFactory.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Factory\IReadableDataLocationFactory.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Factory\IStructureQueryFactory.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Factory\IStructureWriterFactory.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Factory\IWriteableDataLocationFactory.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\INotificationManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Notification\INotificationManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Output\IStructureWritingManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Parse\IStructureParsingManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Parse\IStructureVersionIncrementManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Persist\IDataPersistenceManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Persist\IRegistrationPersistenceManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Persist\IStructurePersistenceManager.cs" />
@@ -116,6 +128,8 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Persist\Mutable\ISdmxMutableProvisionPersistenceManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Persist\Mutable\ISdmxMutableRegistrationPersistenceManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Persist\Mutable\ISdmxMutableSubscriptionPersistenceManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Query\IDataQueryBuilderManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Query\IStructureQueryBuilderManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ArtefactUrl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ICategorisationRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IConstraintRetrievalManager.cs" />
@@ -127,9 +141,8 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IProvisionRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IRegistrationRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ISdmxBaseObjectRetrievalManager.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ISdmxDataRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ISdmxRetrievalManager.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ISdmxSimpleDataRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ISdmxStructureContentsInformationManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ISdmxStructureRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ISdmxSubscriptionRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IServiceRetrievalManager.cs" />
@@ -195,7 +208,9 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Header\IParty.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Header\IContact.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\IErrorList.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\IFooterMessage.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\ISdmxReader.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\IStructureFormat.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\IStructureWorkspace.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\IDataKey.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\IMetadata.cs" />
@@ -329,6 +344,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IComponent.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IConceptBaseObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IConstrainableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IContact.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IDataConsumer.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IDataConsumerScheme.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IDataProvider.cs" />
@@ -340,7 +356,6 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IItemObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IMaintainableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\INameableObject.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IOrganisationScheme.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IOrganisation.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IOrganisationUnit.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IOrganisationUnitSchemeObject.cs" />

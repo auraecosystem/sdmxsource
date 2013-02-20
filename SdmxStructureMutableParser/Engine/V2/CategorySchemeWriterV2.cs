@@ -230,6 +230,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             this.TryToWriteElement(
                 this.DefaultPrefix, ElementNameTable.DataflowID, dataflowRef.MaintainableReference.MaintainableId);
             this.TryToWriteElement(this.DefaultPrefix, ElementNameTable.Version, dataflowRef.MaintainableReference.Version);
+            
             this.WriteEndElement();
         }
 

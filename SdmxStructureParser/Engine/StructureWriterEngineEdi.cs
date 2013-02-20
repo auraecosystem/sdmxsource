@@ -1,5 +1,5 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="StructureWritingEngineEDI.cs" company="EUROSTAT">
+// <copyright file="StructureWriterEngineEdi.cs" company="EUROSTAT">
 //   TODO
 // </copyright>
 // <summary>
@@ -18,7 +18,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
     /// <summary>
     ///     Not implemented.
     /// </summary>
-    public class StructureWritingEngineEDI : IStructureWritingEngine
+    public class StructureWriterEngineEdi : IStructureWriterEngine
     {
         ////private EdiParseManager editParseManager;
         #region Fields
@@ -33,12 +33,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureWritingEngineEDI"/> class.
+        /// Initializes a new instance of the <see cref="StructureWriterEngineEdi"/> class.
         /// </summary>
         /// <param name="xout">
         /// The output stream.
         /// </param>
-        public StructureWritingEngineEDI(Stream xout)
+        public StructureWriterEngineEdi(Stream xout)
         {
             this.xout = xout;
         }
@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
 
             ////if (editParseManager == null) {
             ////    throw new Exception(
-            ////            "Required dependancy 'structureReaderEngine' is null, StructureWritingEngineEDI is @Configurable and requires '<context:spring-configured />' to be set");
+            ////            "Required dependancy 'structureReaderEngine' is null, StructureWriterEngineEdi is @Configurable and requires '<context:spring-configured />' to be set");
             ////}
             ////editParseManager.WriteToEDI(beans, xout);
         }

@@ -69,10 +69,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
 
             var attributeRelationship = new AttributeRelationshipType();
             assembleInto.AttributeRelationship = attributeRelationship;
-            if (ObjectUtil.ValidCollection(assembleFrom.DimensionReference))
+            if (ObjectUtil.ValidCollection(assembleFrom.DimensionReferences))
             {
                 /* foreach */
-                foreach (string currentDimensionRef in assembleFrom.DimensionReference)
+                foreach (string currentDimensionRef in assembleFrom.DimensionReferences)
                 {
                     var dimRef = new LocalDimensionReferenceType();
                     attributeRelationship.Dimension.Add(dimRef);

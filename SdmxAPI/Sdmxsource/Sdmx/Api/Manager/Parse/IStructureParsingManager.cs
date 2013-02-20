@@ -46,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Parse
         /// The retrieval manager.
         /// </param>
         /// <returns>
-        /// The <see cref="IStructureWorkspace"/> .
+        /// The <see cref="IStructureWorkspace"/> StructureWorkspace from which structures can be retrieved in any format required.
         /// </returns>
         IStructureWorkspace BuildWorkspace(
             ISdmxObjects sdmxObjects, ResolutionSettings settings, ISdmxObjectRetrievalManager retrievalManager);

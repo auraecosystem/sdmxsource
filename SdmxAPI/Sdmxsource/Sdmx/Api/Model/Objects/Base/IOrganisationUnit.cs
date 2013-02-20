@@ -14,5 +14,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     /// </summary>
     public interface IOrganisationUnit : IItemObject
     {
+        /// <summary>
+        /// Gets the parent organisation unit
+        /// </summary>
+        string ParentUnit { get; }
+
+        /// <summary>
+        /// Gets true if getParentUnit returns a not null object
+        /// </summary>
+        bool HasParentUnit { get; }
     }
 }

@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             this._attachmentLevel = objTarget.AttachmentLevel;
             this._assignmentStatus = objTarget.AssignmentStatus;
             this._attachmentGroup = objTarget.AttachmentGroup;
-            this._dimensionReference = objTarget.DimensionReference;
+            this._dimensionReference = objTarget.DimensionReferences;
             this._primaryMeasureReference = objTarget.PrimaryMeasureReference;
             if (objTarget.ConceptRoles != null)
             {

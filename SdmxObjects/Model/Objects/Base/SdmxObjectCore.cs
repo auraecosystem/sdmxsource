@@ -279,6 +279,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
@@ -286,7 +287,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <exception cref="UnsupportedException">
         /// Throws UnsupportedException.
         /// </exception>
-        public virtual bool DeepEquals(ISdmxObject sdmxObject)
+        public virtual bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             throw new UnsupportedException(string.Empty);
         }
@@ -405,7 +406,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 ISdmxObject thisCurrentObj = list2[i];
                 ISdmxObject thatCurrentObj = list1[i];
 
-                if (!thisCurrentObj.DeepEquals(thatCurrentObj))
+                if (!thisCurrentObj.DeepEquals(thatCurrentObj, TODO))
                 {
                     return false;
                 }
@@ -438,7 +439,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            return obj1.DeepEquals(obj2);
+            return obj1.DeepEquals(obj2, TODO);
         }
 
         /// <summary>

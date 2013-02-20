@@ -49,6 +49,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// </returns>
         bool HasAnnotationType(string annoationType);
 
+        /// <summary>
+        /// Returns the annotations with the given type, returns an empty Set is no annotations exist that have a type which
+        /// matches the given string
+        /// </summary>
+        /// <param name="type"></param>
+        /// <returns></returns>
+        ISet<IAnnotation> GetAnnotationsByType(string type);
+
+        /// <summary>
+        /// Returns the annotations with the given title, returns an empty Set is no annotations exist that have a type which
+        /// matches the given string
+        /// </summary>
+        /// <param name="title"></param>
+        /// <returns></returns>
+        ISet<IAnnotation> GetAnnotationsByTitle(string title);
+
         #endregion
     }
 }

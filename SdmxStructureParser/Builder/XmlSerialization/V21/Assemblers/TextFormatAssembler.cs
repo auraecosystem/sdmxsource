@@ -64,16 +64,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 }
             }
 
-            if (assembleFrom.IsSequence().IsSet())
+            if (assembleFrom.Sequence().IsSet())
             {
                 try
                 {
-                    assembleInto.isSequence = assembleFrom.IsSequence().IsTrue;
+                    assembleInto.isSequence = assembleFrom.Sequence().IsTrue;
                 }
                 catch (Exception e)
                 {
                     assembleInto.isSequence = null; //// was unset but why ?? TODO
-                    this._log.Warn("SDMX 2.1 - Unable to set IsSequence on " + assembleFrom.Parent, e);
+                    this._log.Warn("SDMX 2.1 - Unable to set Sequence on " + assembleFrom.Parent, e);
                 }
             }
 

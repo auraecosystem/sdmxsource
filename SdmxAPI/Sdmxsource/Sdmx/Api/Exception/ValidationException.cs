@@ -14,6 +14,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     using System;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     #endregion
 
@@ -109,6 +110,30 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             get
             {
                 return "Validation Exception";
+            }
+        }
+
+        public override SdmxErrorCode SdmxErrorCode
+        {
+            get
+            {
+                return SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SemanticError);
+            }
+        }
+
+        private static string GetUniqueIdentifiers(IIdentifiableObject identifiableObject)
+        {
+            try
+            {
+                return identifiableObject.Urn.ToString();
+            }
+            catch (Exception)
+            {
+                if (identifiableObject.StructureType.IsMaintainable)
+                    return identifiableObject.StructureType + "=" + identifiableObject.MaintainableParent.AgencyId + ":"
+                           + identifiableObject.Id;
+                return identifiableObject.StructureType + "=" + identifiableObject.MaintainableParent.AgencyId + ":"
+                       + identifiableObject.MaintainableParent.Id + identifiableObject.GetFullIdPath(true);
             }
         }
 

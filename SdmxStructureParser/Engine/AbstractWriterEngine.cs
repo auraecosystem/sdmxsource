@@ -1,5 +1,5 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="AbstractWritingEngine.cs" company="EUROSTAT">
+// <copyright file="AbstractWriterEngine.cs" company="EUROSTAT">
 //   TODO
 // </copyright>
 // <summary>
@@ -21,7 +21,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
     /// <summary>
     ///     The abstract writing engine.
     /// </summary>
-    public abstract class AbstractWritingEngine : IStructureWritingEngine
+    public abstract class AbstractWriterEngine : IStructureWriterEngine
     {
         #region Fields
 
@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="AbstractWritingEngine"/> class.
+        /// Initializes a new instance of the <see cref="AbstractWriterEngine"/> class.
         /// </summary>
         /// <param name="outputStream">
         /// The output stream.
@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
         /// <param name="prettyfy">
         /// controls if output should be pretty (indented and no duplicate namespaces)
         /// </param>
-        protected AbstractWritingEngine(Stream outputStream, bool prettyfy)
+        protected AbstractWriterEngine(Stream outputStream, bool prettyfy)
         {
             this._outputStream = outputStream;
             this._prettyfy = prettyfy;

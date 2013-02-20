@@ -60,9 +60,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 this.textFormat = new TextFormatMutableCore(representation.TextFormat);
             }
 
-            if (representation.RepresentationRef != null)
+            if (representation.Representation != null)
             {
-                this.representationRef = representation.RepresentationRef.CreateMutableInstance();
+                this.representationRef = representation.Representation.CreateMutableInstance();
             }
         }
 

@@ -61,7 +61,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Any type of delimited data
         /// </summary>
-        Csv
+        Csv,
+
+        /// <summary>
+        /// Sdmx Json Format
+        /// </summary>
+        Json
     }
 
     /// <summary>
@@ -114,7 +119,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         BaseDataFormatEnumType.Csv, 
                         new BaseDataFormat(
                         BaseDataFormatEnumType.Csv, null)
+                    },
+                    {
+                          BaseDataFormatEnumType.Json, 
+                          new BaseDataFormat(
+                        BaseDataFormatEnumType.Json, null)
                     }
+
+
                 };
 
         #endregion

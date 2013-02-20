@@ -18,6 +18,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     /// <summary>
     ///     The generic stream data writer.
@@ -238,9 +239,10 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <param name="groupId">
         /// The group id and the element name
         /// </param>
-        public override void StartGroup(string groupId)
+        /// <param name="annotations"> </param>
+        public override void StartGroup(string groupId, params IAnnotation[] annotations)
         {
-            base.StartGroup(groupId);
+            base.StartGroup(groupId, annotations);
             if (this._startedSeries)
             {
                 throw new InvalidOperationException(Resources.ErrorStartGroupAfterStartSeries);
@@ -260,9 +262,10 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         ///     Start a series
         /// </summary>
-        public override void StartSeries()
+        /// <param name="annotations"> </param>
+        public override void StartSeries(params IAnnotation annotations)
         {
-            base.StartSeries();
+            base.StartSeries(annotations);
             this.EndAttribute();
             this.EndKey();
             this.EndGroup();
@@ -276,38 +279,38 @@ namespace Estat.Sri.SdmxDataParser.Engine
         }
 
         /// <summary>
-        /// Write an <paramref name="attribute"/> and the <paramref name="attributeValue"/>
+        /// Write an <paramref name="attribute"/> and the <paramref name="valueRen"/>
         /// </summary>
         /// <param name="attribute">
         /// The attribute concept id
         /// </param>
-        /// <param name="attributeValue">
+        /// <param name="valueRen">
         /// The value
         /// </param>
-        public override void WriteAttributeValue(string attribute, string attributeValue)
+        public override void WriteAttributeValue(string attribute, string valueRen)
         {
-            base.WriteAttributeValue(attribute, attributeValue);
+            base.WriteAttributeValue(attribute, valueRen);
             this.EndKey();
             this.StartAttribute();
-            this.WriteConceptValue(attribute, attributeValue);
+            this.WriteConceptValue(attribute, valueRen);
         }
 
         /// <summary>
-        /// Write a group <paramref name="key"/> and the <paramref name="value"/>
+        /// Write a group <paramref name="key"/> and the <paramref name="valueRen"/>
         /// </summary>
         /// <param name="key">
         /// The key. i.e. the dimension
         /// </param>
-        /// <param name="value">
+        /// <param name="valueRen">
         /// The value
         /// </param>
-        public override void WriteGroupKeyValue(string key, string value)
+        public override void WriteGroupKeyValue(string key, string valueRen)
         {
-            base.WriteGroupKeyValue(key, value);
+            base.WriteGroupKeyValue(key, valueRen);
             if (this._startedGroup)
             {
                 this.StartKey(ElementNameTable.GroupKey);
-                this.WriteConceptValue(key, value);
+                this.WriteConceptValue(key, valueRen);
             }
             else
             {
@@ -318,20 +321,20 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         /// Write the <paramref name="obsIdValue"/> and the <paramref name="primaryMeasureValue"/>
         /// </summary>
-        /// <param name="obsIdValue">
-        /// The time period value or cross sectional concept
-        /// </param>
+        /// <param name="observationConceptId"> </param>
+        /// <param name="obsConceptValue"> </param>
         /// <param name="primaryMeasureValue">
         /// The primary measure value
         /// </param>
-        public override void WriteObservation(string obsIdValue, string primaryMeasureValue)
+        /// <param name="annotations"> </param>
+        public override void WriteObservation(string observationConceptId, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)
         {
-            if (obsIdValue == null)
+            if (observationConceptId == null)
             {
-                throw new ArgumentNullException("obsIdValue");
+                throw new ArgumentNullException("observationConceptId");
             }
 
-            base.WriteObservation(obsIdValue, primaryMeasureValue);
+            base.WriteObservation(observationConceptId, obsConceptValue, primaryMeasureValue, annotations);
 
             this.EndAttribute();
             this.EndKey();
@@ -339,7 +342,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
 
             this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Obs);
             string obsValue = string.IsNullOrEmpty(primaryMeasureValue) ? this.DefaultObs : primaryMeasureValue;
-            this._writeObservationMethod(obsIdValue);
+            this._writeObservationMethod(observationConceptId);
 
             if (!string.IsNullOrEmpty(obsValue))
             {
@@ -367,7 +370,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
             base.WriteSeriesKeyValue(key, value);
             if (!this._startedSeries)
             {
-                this.StartSeries();
+                this.StartSeries(TODO);
             }
 
             this.StartKey(ElementNameTable.SeriesKey);

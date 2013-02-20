@@ -193,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///   Gets the dimension ref.
         /// </summary>
-        public virtual IList<string> DimensionRef
+        public virtual IList<string> DimensionRefs
         {
             get
             {
@@ -214,15 +214,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="sdmxObject">
         /// The agencyScheme. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IGroup)sdmxObject;
-                if (!ObjectUtil.EquivalentCollection(this.dimensionRef, that.DimensionRef))
+                if (!ObjectUtil.EquivalentCollection(this.dimensionRef, that.DimensionRefs))
                 {
                     return false;
                 }
@@ -254,13 +255,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             if (this.attachmentConstraintRef == null && (this.dimensionRef == null || this.dimensionRef.Count == 0))
             {
                 throw new ValidationException(
-                    ExceptionCode.ObjectMissingRequiredElement, "Group", "DimensionRef/AttachmentConstraintRef");
+                    ExceptionCode.ObjectMissingRequiredElement, "Group", "DimensionRefs/AttachmentConstraintRef");
             }
 
             if (this.attachmentConstraintRef != null && this.dimensionRef.Count > 0)
             {
                 throw new ValidationException(
-                    ExceptionCode.ObjectMutuallyExclusive, "DimensionRef", "AttachmentConstraintRef", "Group");
+                    ExceptionCode.ObjectMutuallyExclusive, "DimensionRefs", "AttachmentConstraintRef", "Group");
             }
         }
 

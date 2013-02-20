@@ -491,10 +491,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject.StructureType == this.StructureType)
             {
@@ -652,7 +653,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (this.measureDimension)
             {
-                if (this.Representation == null || this.Representation.RepresentationRef == null)
+                if (this.Representation == null || this.Representation.Representation == null)
                 {
                     throw new ValidationException("Measure Dimension missing representation");
                 }
@@ -663,12 +664,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
                 else
                 {
-                    if (this.Representation.RepresentationRef.TargetReference.EnumType
+                    if (this.Representation.Representation.TargetReference.EnumType
                         != SdmxStructureEnumType.ConceptScheme)
                     {
                         throw new ValidationException(
                             "Measure Dimension representation must reference a concept scheme, currently it references a "
-                            + this.Representation.RepresentationRef.TargetReference.GetType());
+                            + this.Representation.Representation.TargetReference.GetType());
                     }
                 }
             }

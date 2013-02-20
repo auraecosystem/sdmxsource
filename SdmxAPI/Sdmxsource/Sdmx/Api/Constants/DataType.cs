@@ -149,7 +149,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///   The csv dates y axis code id and names.
         /// </summary>
-        CsvDatesYAxisCodeIdAndNames
+        CsvDatesYAxisCodeIdAndNames,
+
+        /// <summary>
+        /// Json
+        /// </summary>
+        Json
     }
 
     /// <summary>
@@ -201,17 +206,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 {
                     DataEnumType.MessageGroup10Compact, 
                     new DataType(
-                    DataEnumType.MessageGroup10Compact, SdmxSchemaEnumType.VersionTwo, BaseDataFormatEnumType.Compact)
+                    DataEnumType.MessageGroup10Compact, SdmxSchemaEnumType.VersionOne, BaseDataFormatEnumType.Compact)
                 }, 
                 {
                     DataEnumType.MessageGroup10Generic, 
                     new DataType(
-                    DataEnumType.MessageGroup10Generic, SdmxSchemaEnumType.VersionTwo, BaseDataFormatEnumType.Generic)
+                    DataEnumType.MessageGroup10Generic, SdmxSchemaEnumType.VersionOne, BaseDataFormatEnumType.Generic)
                 }, 
                 {
                     DataEnumType.MessageGroup10Utility, 
                     new DataType(
-                    DataEnumType.MessageGroup10Utility, SdmxSchemaEnumType.VersionTwo, BaseDataFormatEnumType.Utility)
+                    DataEnumType.MessageGroup10Utility, SdmxSchemaEnumType.VersionOne, BaseDataFormatEnumType.Utility)
                 }, 
                 {
                     DataEnumType.MessageGroup20Compact, 
@@ -255,33 +260,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 {
                     DataEnumType.EdiTs, 
                     new DataType(DataEnumType.EdiTs, SdmxSchemaEnumType.Edi, BaseDataFormatEnumType.Edi)
-                }, 
+                },
                 {
-                    DataEnumType.CsvDatesXAxis, 
-                    new DataType(DataEnumType.CsvDatesXAxis, SdmxSchemaEnumType.Csv, BaseDataFormatEnumType.Csv)
-                }, 
-                {
-                    DataEnumType.CsvDatesYAxis, 
-                    new DataType(DataEnumType.CsvDatesYAxis, SdmxSchemaEnumType.Csv, BaseDataFormatEnumType.Csv)
-                }, 
-                {
-                    DataEnumType.CsvDatesXAxisCodeNames, 
-                    new DataType(DataEnumType.CsvDatesXAxisCodeNames, SdmxSchemaEnumType.Csv, BaseDataFormatEnumType.Csv)
-                }, 
-                {
-                    DataEnumType.CsvDatesYAxisCodeNames, 
-                    new DataType(DataEnumType.CsvDatesYAxisCodeNames, SdmxSchemaEnumType.Csv, BaseDataFormatEnumType.Csv)
-                }, 
-                {
-                    DataEnumType.CsvDatesXAxisCodeIdAndNames, 
-                    new DataType(
-                    DataEnumType.CsvDatesXAxisCodeIdAndNames, SdmxSchemaEnumType.Csv, BaseDataFormatEnumType.Csv)
-                }, 
-                {
-                    DataEnumType.CsvDatesYAxisCodeIdAndNames, 
-                    new DataType(
-                    DataEnumType.CsvDatesYAxisCodeIdAndNames, SdmxSchemaEnumType.Csv, BaseDataFormatEnumType.Csv)
-                }, 
+                    DataEnumType.Json, 
+                    new DataType(DataEnumType.Json, SdmxSchemaEnumType.Json, BaseDataFormatEnumType.Json)
+                }
+
+
             };
 
         #endregion

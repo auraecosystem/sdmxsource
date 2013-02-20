@@ -28,7 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ///     Gets the codelist reference, returns null if there is no reference
         /// </summary>
         /// <value> </value>
-        ICrossReference RepresentationRef { get; }
+        ICrossReference Representation { get; }
 
         /// <summary>
         ///     Gets the text format.

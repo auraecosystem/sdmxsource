@@ -368,7 +368,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             if (this.LocalRepresentation != null)
             {
-                return this.LocalRepresentation.RepresentationRef != null;
+                return this.LocalRepresentation.Representation != null;
             }
 
             return false;

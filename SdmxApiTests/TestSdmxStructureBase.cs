@@ -46,7 +46,7 @@ namespace SdmxApiTests
                 {
                     foreach (T schemeObject in originalArtefact)
                     {
-                        Assert.IsTrue(artefact.DeepEquals(schemeObject), artefact.AsReference().MaintainableReference.ToString());
+                        Assert.IsTrue(artefact.DeepEquals(schemeObject, TODO), artefact.AsReference().MaintainableReference.ToString());
                     }
                 }
             }

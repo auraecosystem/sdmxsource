@@ -413,9 +413,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 textFormatType.startValue = Convert.ToDouble(textFormat.StartValue);
             }
 
-            if (textFormat.IsSequence().IsSet())
+            if (textFormat.Sequence().IsSet())
             {
-                textFormatType.isSequence = textFormat.IsSequence().IsTrue;
+                textFormatType.isSequence = textFormat.Sequence().IsTrue;
             }
         }
 

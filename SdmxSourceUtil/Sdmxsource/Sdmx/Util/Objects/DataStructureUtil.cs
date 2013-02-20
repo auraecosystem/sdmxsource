@@ -57,7 +57,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             {
                 foreach (IGroup currentBean in dataStructureObject.Groups)
                 {
-                    returnMap.Add(currentBean.Id, currentBean.DimensionRef);
+                    returnMap.Add(currentBean.Id, currentBean.DimensionRefs);
                 }
             }
 

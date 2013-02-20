@@ -1,5 +1,5 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="IStructureWritingEngine.cs" company="EUROSTAT">
+// <copyright file="IStructureWriterEngine.cs" company="EUROSTAT">
 //   TODO
 // </copyright>
 // <summary>
@@ -23,7 +23,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
     ///     <p />
     ///     The location and format that the structures are written to and in, are implementation dependent.
     /// </summary>
-    public interface IStructureWritingEngine
+    public interface IStructureWriterEngine
     {
         #region Public Methods and Operators
 

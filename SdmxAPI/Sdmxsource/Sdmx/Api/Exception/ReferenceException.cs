@@ -118,8 +118,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// The args.
         /// </param>
         public ReferenceException(Exception e, ExceptionCode code, params object[] args)
-            : base(code, null, null, args)
+            : base(code, null, e, args)
         {
+        }
+        
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="e"></param>
+        /// <param name="message"></param>
+        public ReferenceException(Exception e, string message) :base(message, e)
+        {
+            
         }
 
         /// <summary>
@@ -159,6 +169,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             get
             {
                 return "Reference Exception";
+            }
+        }
+
+
+        public override SdmxErrorCode SdmxErrorCode
+        {
+            get
+            {
+                return SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.InternalServerError);
             }
         }
 
