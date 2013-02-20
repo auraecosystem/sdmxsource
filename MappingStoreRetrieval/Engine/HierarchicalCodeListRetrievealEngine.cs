@@ -155,6 +155,26 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         }
 
         /// <summary>
+        /// Retrieve details for the specified <paramref name="artefact"/> with MAPPING STORE ARTEFACT.ART_ID equal to
+        ///     <paramref name="sysId"/>
+        /// </summary>
+        /// <param name="artefact">
+        /// The artefact.
+        /// </param>
+        /// <param name="sysId">
+        /// The MAPPING STORE ARTEFACT.ART_ID value
+        /// </param>
+        /// <returns>
+        /// The <see cref="IHierarchicalCodelistMutableObject"/>.
+        /// </returns>
+        protected override IHierarchicalCodelistMutableObject RetrieveDetails(IHierarchicalCodelistMutableObject artefact, long sysId)
+        {
+            this.GetCodelistRefs(sysId, artefact.CodelistRef);
+            this.FillHierarchy(artefact, sysId);
+            return artefact;
+        }
+
+        /// <summary>
         /// Build a string suitable for <see cref="ICodelistRefMutableObject.Alias"/> and
         ///     <see cref="ICodeRefMutableObject.CodelistAliasRef"/>
         /// </summary>
@@ -447,32 +467,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// </returns>
         private ISet<IHierarchicalCodelistMutableObject> HierarchicalCodelistMutableObjects(IMaintainableRefObject maintainableRef, StructureQueryDetail detail, SqlQueryInfo queryInfo)
         {
-            var ret = new HashSet<IHierarchicalCodelistMutableObject>();
-
             var artefactSqlQuery = new ArtefactSqlQuery(queryInfo, maintainableRef);
-            foreach (KeyValuePair<long, IHierarchicalCodelistMutableObject> sysIdArt in this.RetrieveArtefacts(artefactSqlQuery))
-            {
-                long sysId = sysIdArt.Key;
-                IHierarchicalCodelistMutableObject artefact = sysIdArt.Value;
 
-                switch (detail)
-                {
-                    case StructureQueryDetail.Full:
-                    case StructureQueryDetail.ReferencedStubs:
-                        this.GetCodelistRefs(sysId, artefact.CodelistRef);
-                        this.FillHierarchy(artefact, sysId);
-                        break;
-                }
-
-                if (artefact.Name.Count == 0)
-                {
-                    artefact.AddName("en", artefact.Id);
-                }
-
-                ret.Add(artefact);
-            }
-
-            return ret;
+            return this.RetrieveArtefacts(artefactSqlQuery, detail);
         }
 
         #endregion

@@ -21,12 +21,19 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
 
     using Estat.Sri.MappingStoreRetrieval.Config;
 
+    using log4net;
+
     /// <summary>
     ///     The database.
     /// </summary>
     public class Database
     {
         #region Static Fields
+
+        /// <summary>
+        /// The log.
+        /// </summary>
+        private static readonly ILog _log = LogManager.GetLogger(typeof(Database));
 
         /// <summary>
         ///     The database setting collection.
@@ -180,12 +187,14 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
                     connection.ConnectionString = this._connectionStringSettings.ConnectionString;
                 }
             }
-            catch
+            catch (Exception e)
             {
                 if (connection != null)
                 {
                     connection.Dispose();
                 }
+
+                _log.Error("While CreateConnection", e);
 
                 throw;
             }
@@ -282,12 +291,14 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
                 connection.Open();
                 command.Connection = connection;
             }
-            catch
+            catch (Exception e)
             {
                 if (connection != null)
                 {
                     connection.Dispose();
                 }
+
+                _log.Error("While ExecuteReader", e);
 
                 throw;
             }
@@ -335,12 +346,14 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
                     }
                 }
             }
-            catch
+            catch (Exception e)
             {
                 if (cmd != null)
                 {
                     cmd.Dispose();
                 }
+
+                _log.Error("While ExecuteReader", e);
 
                 throw;
             }
@@ -388,6 +401,8 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
                     if (databaseSetting != null && !string.IsNullOrWhiteSpace(databaseSetting.ParameterMarkerFormat))
                     {
                         this._parameterMarkerFormat = databaseSetting.ParameterMarkerFormat;
+
+                        _log.DebugFormat("Got from configuration the parameter marker format '{0}' for provider '{1}'", this._parameterMarkerFormat, providerName);
                     }
                     else
                     {
@@ -397,6 +412,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
                             connection.Open();
                             DataTable dataTable = connection.GetSchema(DbMetaDataCollectionNames.DataSourceInformation);
                             this._parameterMarkerFormat = dataTable.Rows[0][DbMetaDataColumnNames.ParameterMarkerFormat].ToString();
+                            _log.DebugFormat("Got from GetSchema the parameter marker format '{0}' for provider '{1}'", this._parameterMarkerFormat, providerName);
                         }
                     }
 

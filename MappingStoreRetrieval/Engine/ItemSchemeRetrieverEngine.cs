@@ -100,7 +100,8 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// </returns>
         public override ISet<TMaintaible> Retrieve(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
         {
-            return this.GetMutableObjects(new ArtefactSqlQuery(this.SqlQueryInfoForAll, maintainableRef), detail);
+            var sqlQuery = new ArtefactSqlQuery(this.SqlQueryInfoForAll, maintainableRef);
+            return this.RetrieveArtefacts(sqlQuery, detail);
         }
 
         /// <summary>
@@ -117,7 +118,8 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// </returns>
         public override TMaintaible RetrieveLatest(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
         {
-            var mutableObjects = this.GetMutableObjects(new ArtefactSqlQuery(this.SqlQueryInfoForLatest, maintainableRef), detail);
+            var sqlQuery = new ArtefactSqlQuery(this.SqlQueryInfoForLatest, maintainableRef);
+            var mutableObjects = this.RetrieveArtefacts(sqlQuery, detail);
             switch (mutableObjects.Count)
             {
                 case 0:
@@ -161,43 +163,22 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         protected abstract void FillItems(TMaintaible itemScheme, long parentSysId);
 
         /// <summary>
-        /// Returns a set of mutable objects.
+        /// Retrieve details for the specified <paramref name="artefact"/> with MAPPING STORE ARTEFACT.ART_ID equal to
+        ///     <paramref name="sysId"/>
         /// </summary>
-        /// <param name="sqlQuery">
-        /// The SQL query.
+        /// <param name="artefact">
+        /// The artefact.
         /// </param>
-        /// <param name="detail">
-        /// The structure query detail.
+        /// <param name="sysId">
+        /// The MAPPING STORE ARTEFACT.ART_ID value
         /// </param>
         /// <returns>
-        /// The set of mutable objects
+        /// The <see cref="TMaintaible"/>.
         /// </returns>
-        protected ISet<TMaintaible> GetMutableObjects(ArtefactSqlQuery sqlQuery, StructureQueryDetail detail)
+        protected override TMaintaible RetrieveDetails(TMaintaible artefact, long sysId)
         {
-            var ret = new HashSet<TMaintaible>();
-
-            foreach (KeyValuePair<long, TMaintaible> sysIdArt in this.RetrieveArtefacts(sqlQuery))
-            {
-                long sysId = sysIdArt.Key;
-                TMaintaible artefact = sysIdArt.Value;
-
-                switch (detail)
-                {
-                    case StructureQueryDetail.Full:
-                    case StructureQueryDetail.ReferencedStubs:
-                        this.FillItems(artefact, sysId);
-                        break;
-                }
-
-                if (artefact.Name.Count == 0)
-                {
-                    artefact.AddName("en", artefact.Id);
-                }
-
-                ret.Add(artefact);
-            }
-
-            return ret;
+            this.FillItems(artefact, sysId);
+            return artefact;
         }
 
         #endregion

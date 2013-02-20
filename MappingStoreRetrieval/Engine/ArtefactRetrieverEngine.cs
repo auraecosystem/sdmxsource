@@ -26,6 +26,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>
@@ -198,10 +199,10 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// Retrieve the <see cref="IMaintainableMutableObject"/> with the latest version group by ID and AGENCY from Mapping Store.
         /// </summary>
         /// <param name="maintainableRef">
-        ///     The maintainable ref.
+        /// The maintainable ref.
         /// </param>
         /// <param name="detail">
-        ///     The detail.
+        /// The detail.
         /// </param>
         /// <returns>
         /// The <see cref="IMaintainableMutableObject"/>.
@@ -212,9 +213,30 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
 
         #region Methods
 
+        /// <summary>
+        ///     Create a new instance of <see cref="T" />.
+        /// </summary>
+        /// <returns>
+        ///     The <see cref="T" />.
+        /// </returns>
+        protected abstract T CreateArtefact();
 
+        /// <summary>
+        /// Get one or nothing from <paramref name="mutableObjects"/>. If there are more than one throws an
+        ///     <see cref="ArgumentException"/>
+        /// </summary>
+        /// <param name="mutableObjects">
+        /// The mutable objects.
+        /// </param>
+        /// <returns>
+        /// The <see cref="T"/>.
+        /// </returns>
+        /// <exception cref="ArgumentException">
+        /// <paramref name="mutableObjects"/> has more than one item
+        /// </exception>
         protected T GetOneOrNothing(ISet<T> mutableObjects)
         {
+            //// Note do not use SingleOrDefault
             switch (mutableObjects.Count)
             {
                 case 0:
@@ -226,81 +248,87 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             }
         }
 
-
-        /// <summary>
-        ///     Create a new instance of <see cref="T" />.
-        /// </summary>
-        /// <returns>
-        ///     The <see cref="T" />.
-        /// </returns>
-        protected abstract T CreateArtefact();
-
         /// <summary>
         /// Retrieve the common <see cref="IMaintainableMutableObject"/> information from Mapping Store ARTEFACT table. This method does not retrieve the Names and Description
         /// </summary>
         /// <param name="sqlQuery">
         /// The SQL Query for artefacts
+        /// </param>
+        /// <param name="detail">
+        /// The structure query detail
         /// </param>
         /// <returns>
         /// A dictionary with key the primary key in Mapping Store
         /// </returns>
-        protected IEnumerable<KeyValuePair<long, T>> RetrieveArtefacts(ArtefactSqlQuery sqlQuery)
+        protected ISet<T> RetrieveArtefacts(ArtefactSqlQuery sqlQuery, StructureQueryDetail detail)
         {
+            ISet<T> artefacts = new HashSet<T>();
             using (DbCommand command = this.CommandBuilder.Build(sqlQuery))
             {
-                return this.RetrieveArtefacts(command, sqlQuery);
+                using (IDataReader dataReader = this._mappingStoreDb.ExecuteReader(command))
+                {
+                    int sysIdIdx = dataReader.GetOrdinal("SYSID");
+                    int idIdx = dataReader.GetOrdinal("ID");
+                    int versionIdx = dataReader.GetOrdinal("VERSION");
+                    int agencyIdx = dataReader.GetOrdinal("AGENCY");
+                    int validFromIdx = dataReader.GetOrdinal("VALID_FROM");
+                    int validToIdx = dataReader.GetOrdinal("VALID_TO");
+                    int isFinalIdx = dataReader.GetOrdinal("IS_FINAL");
+                    int txtIdx = dataReader.GetOrdinal("TEXT");
+                    int langIdx = dataReader.GetOrdinal("LANGUAGE");
+                    int typeIdx = dataReader.GetOrdinal("TYPE");
+                    long lastSysId = long.MinValue;
+                    T artefact = default(T);
+                    while (dataReader.Read())
+                    {
+                        long sysId = DataReaderHelper.GetInt64(dataReader, sysIdIdx);
+                        if (EqualityComparer<T>.Default.Equals(artefact, default(T)) || sysId != lastSysId)
+                        {
+                            lastSysId = sysId;
+                            artefact = this.CreateArtefact();
+                            artefact.FinalStructure = DataReaderHelper.GetTristate(dataReader, isFinalIdx);
+                            artefact.EndDate = DataReaderHelper.GetStringDate(dataReader, validToIdx);
+                            artefact.StartDate = DataReaderHelper.GetStringDate(dataReader, validFromIdx);
+                            artefact.Version = DataReaderHelper.GetString(dataReader, versionIdx);
+                            artefact.AgencyId = DataReaderHelper.GetString(dataReader, agencyIdx);
+                            artefact.Id = DataReaderHelper.GetString(dataReader, idIdx);
+                            switch (detail)
+                            {
+                                case StructureQueryDetail.ReferencedStubs:
+                                case StructureQueryDetail.Full:
+                                    artefact = this.RetrieveDetails(artefact, sysId);
+                                    break;
+                                case StructureQueryDetail.AllStubs:
+                                    artefact.ExternalReference = SdmxObjectUtil.CreateTertiary(true);
+                                    artefact.Stub = true;
+                                    break;
+                            }
+
+                            artefacts.Add(artefact);
+                        }
+
+                        ReadLocalisedString(artefact, typeIdx, txtIdx, langIdx, dataReader, detail);
+                    }
+                }
             }
+
+            return artefacts;
         }
 
         /// <summary>
-        /// Retrieve the common <see cref="IMaintainableMutableObject"/> information from Mapping Store ARTEFACT table. This method does not retrieve the Names and Description
+        /// Retrieve details for the specified <paramref name="artefact"/> with MAPPING STORE ARTEFACT.ART_ID equal to
+        ///     <paramref name="sysId"/>
         /// </summary>
-        /// <param name="command">
-        /// The command.
+        /// <param name="artefact">
+        /// The artefact.
         /// </param>
-        /// <param name="sqlQuery">
-        /// The SQL Query for artefacts
+        /// <param name="sysId">
+        /// The MAPPING STORE ARTEFACT.ART_ID value
         /// </param>
         /// <returns>
-        /// The retrieved artefacts
+        /// The <see cref="T"/>.
         /// </returns>
-        protected IEnumerable<KeyValuePair<long, T>> RetrieveArtefacts(DbCommand command, ArtefactSqlQuery sqlQuery)
-        {
-            using (IDataReader dataReader = this._mappingStoreDb.ExecuteReader(command))
-            {
-                int sysIdIdx = dataReader.GetOrdinal("SYSID");
-                int idIdx = dataReader.GetOrdinal("ID");
-                int versionIdx = dataReader.GetOrdinal("VERSION");
-                int agencyIdx = dataReader.GetOrdinal("AGENCY");
-                int validFromIdx = dataReader.GetOrdinal("VALID_FROM");
-                int validToIdx = dataReader.GetOrdinal("VALID_TO");
-                int isFinalIdx = dataReader.GetOrdinal("IS_FINAL");
-                int txtIdx = dataReader.GetOrdinal("TEXT");
-                int langIdx = dataReader.GetOrdinal("LANGUAGE");
-                int typeIdx = dataReader.GetOrdinal("TYPE");
-                long lastSysId = long.MinValue;
-                T artefact = default(T);
-                while (dataReader.Read())
-                {
-                    long sysId = DataReaderHelper.GetInt64(dataReader, sysIdIdx);
-                    if (EqualityComparer<T>.Default.Equals(artefact, default(T)) || sysId != lastSysId)
-                    {
-                        lastSysId = sysId;
-                        artefact = this.CreateArtefact();
-                        artefact.FinalStructure = DataReaderHelper.GetTristate(dataReader, isFinalIdx);
-                        artefact.EndDate = DataReaderHelper.GetStringDate(dataReader, validToIdx);
-                        artefact.StartDate = DataReaderHelper.GetStringDate(dataReader, validFromIdx);
-                        artefact.Version = DataReaderHelper.GetString(dataReader, versionIdx);
-                        artefact.AgencyId = DataReaderHelper.GetString(dataReader, agencyIdx);
-                        artefact.Id = DataReaderHelper.GetString(dataReader, idIdx);
-
-                        yield return new KeyValuePair<long, T>(sysId, artefact);
-                    }
-
-                    ReadLocalisedString(artefact, typeIdx, txtIdx, langIdx, dataReader);
-                }
-            }
-        }
+        protected abstract T RetrieveDetails(T artefact, long sysId);
 
         /// <summary>
         /// Generic method for retrieving <see cref="IStructureReference"/> based objects

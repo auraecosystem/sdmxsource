@@ -150,10 +150,29 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         }
 
         /// <summary>
+        /// Retrieve details for the specified <paramref name="artefact"/> with MAPPING STORE ARTEFACT.ART_ID equal to
+        ///     <paramref name="sysId"/>
+        /// </summary>
+        /// <param name="artefact">
+        /// The artefact.
+        /// </param>
+        /// <param name="sysId">
+        /// The MAPPING STORE ARTEFACT.ART_ID value
+        /// </param>
+        /// <returns>
+        /// The <see cref="IDataStructureMutableObject"/>.
+        /// </returns>
+        protected override IDataStructureMutableObject RetrieveDetails(IDataStructureMutableObject artefact, long sysId)
+        {
+            this.PopulateGroups(sysId, artefact);
+            return this.FillComponents(artefact, sysId);
+        }
+
+        /// <summary>
         /// The populate attributes.
         /// </summary>
-        /// <param name="sysIdAttributes">
-        /// The sys id attributes.
+        /// <param name="groupAttributes">
+        /// The group attributes.
         /// </param>
         /// <param name="parent">
         /// The parent.
@@ -167,7 +186,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// <exception cref="UnsupportedException">
         /// Unsupported attachment level at COMPONENT.ATT_ASS_LEVEL
         /// </exception>
-        private static IComponentMutableObject PopulateAttributes(IDictionary<long, IAttributeMutableObject> sysIdAttributes, IDataStructureMutableObject parent, IDataRecord dataReader)
+        private static IComponentMutableObject PopulateAttributes(IDictionary<long, IAttributeMutableObject> groupAttributes, IDataStructureMutableObject parent, IDataRecord dataReader)
         {
             var attribute = new AttributeMutableCore { AssignmentStatus = DataReaderHelper.GetString(dataReader, "ATT_STATUS") };
 
@@ -185,24 +204,13 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                 case AttachmentLevelConstants.Group:
                     attribute.AttachmentLevel = AttributeAttachmentLevel.Group;
                     long sysId = DataReaderHelper.GetInt64(dataReader, "COMP_ID");
-                    sysIdAttributes.Add(sysId, attribute);
+                    groupAttributes.Add(sysId, attribute);
                     break;
                 case AttachmentLevelConstants.Observation:
                     attribute.AttachmentLevel = AttributeAttachmentLevel.Observation;
-                    attribute.PrimaryMeasureReference = parent.PrimaryMeasure.Id;
                     break;
                 case AttachmentLevelConstants.Series:
                     attribute.AttachmentLevel = AttributeAttachmentLevel.DimensionGroup;
-                    {
-                        foreach (IDimensionMutableObject currentDimension in parent.Dimensions)
-                        {
-                            string dimensionId = currentDimension.ConceptRef.ChildReference.Id;
-                            if (!currentDimension.TimeDimension && !attribute.DimensionReference.Contains(dimensionId))
-                            {
-                                attribute.DimensionReference.Add(dimensionId);
-                            }
-                        }
-                    }
 
                     break;
                 default:
@@ -212,6 +220,280 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             IComponentMutableObject component = attribute;
             parent.AddAttribute(attribute);
             return component;
+        }
+
+        /// <summary>
+        /// Retrieve codelist reference.
+        /// </summary>
+        /// <param name="dataReader">
+        /// The data reader.
+        /// </param>
+        /// <param name="component">
+        /// The component.
+        /// </param>
+        private static void RetrieveCodelistReference(IDataRecord dataReader, IComponentMutableObject component)
+        {
+            string codelist = DataReaderHelper.GetString(dataReader, "CODELIST_ID");
+            if (!string.IsNullOrWhiteSpace(codelist))
+            {
+                string codelistAgency = DataReaderHelper.GetString(dataReader, "CODELIST_AGENCY");
+                string codelistVersion = DataReaderHelper.GetString(dataReader, "CODELIST_VERSION");
+                component.Representation = new RepresentationMutableCore { Representation = new StructureReferenceImpl(codelistAgency, codelist, codelistVersion, SdmxStructureEnumType.CodeList) };
+            }
+
+            // TODO : Add support for TextFormat when effort is allocated
+            /*else {
+                                TextFormatTypeBean textFormat = new TextFormatTypeBean();
+                                textFormat.TextType = "String";
+                                component.Representation = new RepresentationMutableCore() { TextFormat = ... }
+                                component.TextFormat= textFormat;
+                            }*/
+        }
+
+        /// <summary>
+        /// Retrieve component type.
+        /// </summary>
+        /// <param name="parent">
+        /// The parent.
+        /// </param>
+        /// <param name="dataReader">
+        /// The data reader.
+        /// </param>
+        /// <param name="groupAttributes">
+        /// The group attributes.
+        /// </param>
+        /// <param name="crossSectionalMeasures">
+        /// The cross sectional measures.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IComponentMutableObject"/>.
+        /// </returns>
+        /// <exception cref="InvalidOperationException">
+        /// Invalid DSD Component type.
+        /// </exception>
+        private static IComponentMutableObject RetrieveComponentType(
+            IDataStructureMutableObject parent, 
+            IDataRecord dataReader, 
+            IDictionary<long, IAttributeMutableObject> groupAttributes, 
+            ICollection<ICrossSectionalMeasureMutableObject> crossSectionalMeasures)
+        {
+            string type = DataReaderHelper.GetString(dataReader, "TYPE");
+            SdmxComponentType componentType;
+            if (!Enum.TryParse(type, out componentType))
+            {
+                componentType = SdmxComponentType.None;
+            }
+
+            IComponentMutableObject component;
+            switch (componentType)
+            {
+                case SdmxComponentType.Dimension:
+                    var dimension = new DimensionMutableCore
+                                        {
+                                            FrequencyDimension = DataReaderHelper.GetBoolean(dataReader, "IS_FREQ_DIM"), 
+                                            MeasureDimension = DataReaderHelper.GetBoolean(dataReader, "IS_MEASURE_DIM")
+                                        };
+                    component = dimension;
+                    parent.AddDimension(dimension);
+                    break;
+                case SdmxComponentType.Attribute:
+                    component = PopulateAttributes(groupAttributes, parent, dataReader);
+
+                    break;
+                case SdmxComponentType.TimeDimension:
+                    var timeDimension = new DimensionMutableCore { TimeDimension = true };
+                    component = timeDimension;
+                    parent.AddDimension(timeDimension);
+                    break;
+                case SdmxComponentType.PrimaryMeasure:
+                    var primaryMeasure = new PrimaryMeasureMutableCore();
+                    component = primaryMeasure;
+                    parent.PrimaryMeasure = primaryMeasure;
+                    break;
+                case SdmxComponentType.CrossSectionalMeasure:
+                    {
+                        var crossSectionalMeasureBean = new CrossSectionalMeasureMutableCore { Code = DataReaderHelper.GetString(dataReader, "XS_MEASURE_CODE") };
+
+                        component = crossSectionalMeasureBean;
+                        crossSectionalMeasures.Add(crossSectionalMeasureBean);
+                    }
+
+                    break;
+                default:
+                    throw new InvalidOperationException(string.Format(CultureInfo.InvariantCulture, "Invalid DSD Component type.  Mapping Store Database,  COMPONENT.TYPE = '{0}'", type));
+            }
+
+            return component;
+        }
+
+        /// <summary>
+        /// Retrieve the concept reference.
+        /// </summary>
+        /// <param name="dataReader">
+        /// The data reader.
+        /// </param>
+        /// <param name="component">
+        /// The component.
+        /// </param>
+        /// <returns>
+        /// The concept reference
+        /// </returns>
+        private static string RetrieveConceptRef(IDataRecord dataReader, IComponentMutableObject component)
+        {
+            string conceptRef = DataReaderHelper.GetString(dataReader, "CONCEPTREF");
+            string conceptSchemeRef = DataReaderHelper.GetString(dataReader, "CONCEPTSCHEME_ID");
+            string conceptSchemeVersion = DataReaderHelper.GetString(dataReader, "CONCEPT_VERSION");
+            string conceptSchemeAgency = DataReaderHelper.GetString(dataReader, "CONCEPT_AGENCY");
+            component.ConceptRef = new StructureReferenceImpl(conceptSchemeAgency, conceptSchemeRef, conceptSchemeVersion, SdmxStructureEnumType.Category, conceptRef);
+            return conceptRef;
+        }
+
+        /// <summary>
+        /// Retrieve cross sectional attachments.
+        /// </summary>
+        /// <param name="dataReader">
+        /// The data reader.
+        /// </param>
+        /// <param name="crossDataSet">
+        /// The list of components attached to cross-sectional data set.
+        /// </param>
+        /// <param name="conceptRef">
+        /// The concept id.
+        /// </param>
+        /// <param name="crossGroup">
+        /// The list of components attached to cross-sectional group.
+        /// </param>
+        /// <param name="crossSection">
+        /// The list of components attached to cross-sectional section.
+        /// </param>
+        /// <param name="crossObs">
+        /// The list of components attached to cross-sectional observation level
+        /// </param>
+        private static void RetrieveCrossSectionalAttachments(
+            IDataReader dataReader, ISet<string> crossDataSet, string conceptRef, ISet<string> crossGroup, ISet<string> crossSection, ISet<string> crossObs)
+        {
+            TertiaryBool crossSectionalAttachDataSet = DataReaderHelper.GetTristate(dataReader, "XS_ATTLEVEL_DS");
+            if (crossSectionalAttachDataSet.IsTrue)
+            {
+                crossDataSet.Add(conceptRef);
+            }
+
+            TertiaryBool crossSectionalAttachGroup = DataReaderHelper.GetTristate(dataReader, "XS_ATTLEVEL_GROUP");
+            if (crossSectionalAttachGroup.IsTrue)
+            {
+                crossGroup.Add(conceptRef);
+            }
+
+            TertiaryBool crossSectionalAttachSection = DataReaderHelper.GetTristate(dataReader, "XS_ATTLEVEL_SECTION");
+            if (crossSectionalAttachSection.IsTrue)
+            {
+                crossSection.Add(conceptRef);
+            }
+
+            TertiaryBool crossSectionalAttachObservation = DataReaderHelper.GetTristate(dataReader, "XS_ATTLEVEL_OBS");
+            if (crossSectionalAttachObservation.IsTrue)
+            {
+                crossObs.Add(conceptRef);
+            }
+        }
+
+        /// <summary>
+        /// Setup attribute attachment level.
+        /// </summary>
+        /// <param name="parent">
+        /// The parent.
+        /// </param>
+        private static void SetupAttributeAttachmentLevel(IDataStructureMutableObject parent)
+        {
+            foreach (IAttributeMutableObject attribute in parent.AttributeList.Attributes)
+            {
+                switch (attribute.AttachmentLevel)
+                {
+                    case AttributeAttachmentLevel.Observation:
+                        attribute.PrimaryMeasureReference = parent.PrimaryMeasure.ConceptRef.ChildReference.Id;
+                        break;
+                    case AttributeAttachmentLevel.DimensionGroup:
+                        {
+                            foreach (IDimensionMutableObject currentDimension in parent.Dimensions)
+                            {
+                                string dimensionId = currentDimension.ConceptRef.ChildReference.Id;
+                                if (!currentDimension.TimeDimension && !attribute.DimensionReference.Contains(dimensionId))
+                                {
+                                    attribute.DimensionReference.Add(dimensionId);
+                                }
+                            }
+                        }
+
+                        break;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Setup cross sectional DSD.
+        /// </summary>
+        /// <param name="parent">
+        /// The parent.
+        /// </param>
+        /// <param name="crossDataSet">
+        /// The list of components attached to cross-sectional data set.
+        /// </param>
+        /// <param name="crossGroup">
+        /// The list of components attached to cross-sectional group.
+        /// </param>
+        /// <param name="crossSection">
+        /// The list of components attached to cross-sectional section.
+        /// </param>
+        /// <param name="crossObs">
+        /// The list of components attached to cross-sectional observation level
+        /// </param>
+        /// <param name="crossSectionalMeasures">
+        /// The cross sectional measures.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IDataStructureMutableObject"/>.
+        /// </returns>
+        private static IDataStructureMutableObject SetupCrossSectionalDsd(
+            IDataStructureMutableObject parent, 
+            ICollection<string> crossDataSet, 
+            ICollection<string> crossGroup, 
+            ICollection<string> crossSection, 
+            ICollection<string> crossObs, 
+            IEnumerable<ICrossSectionalMeasureMutableObject> crossSectionalMeasures)
+        {
+            if (
+                !parent.Dimensions.Any(
+                    o =>
+                    !o.FrequencyDimension && !o.TimeDimension && !o.MeasureDimension && !crossDataSet.Contains(o.ConceptRef.ChildReference.Id) && !crossGroup.Contains(o.ConceptRef.ChildReference.Id)
+                    && !crossSection.Contains(o.ConceptRef.ChildReference.Id) && !crossObs.Contains(o.ConceptRef.ChildReference.Id)))
+            {
+                if (parent.AttributeList == null
+                    || !parent.AttributeList.Attributes.Any(
+                        o =>
+                        !crossDataSet.Contains(o.ConceptRef.ChildReference.Id) && !crossGroup.Contains(o.ConceptRef.ChildReference.Id) && !crossSection.Contains(o.ConceptRef.ChildReference.Id)
+                        && !crossObs.Contains(o.ConceptRef.ChildReference.Id)))
+                {
+                    ICrossSectionalDataStructureMutableObject crossDsd = _crossDsdBuilder.Build(parent);
+                    parent = crossDsd;
+                    crossDsd.CrossSectionalAttachDataSet.AddAll(crossDataSet);
+                    crossDsd.CrossSectionalAttachSection.AddAll(crossSection);
+                    crossDsd.CrossSectionalAttachGroup.AddAll(crossGroup);
+                    crossDsd.CrossSectionalAttachObservation.AddAll(crossObs);
+                    IDimensionMutableObject measure = crossDsd.Dimensions.FirstOrDefault(o => o.MeasureDimension);
+                    if (measure != null)
+                    {
+                        foreach (ICrossSectionalMeasureMutableObject crossSectionalMeasureMutableObject in crossSectionalMeasures)
+                        {
+                            crossSectionalMeasureMutableObject.MeasureDimension = measure.ConceptRef.ChildReference.Id;
+                            crossDsd.CrossSectionalMeasures.Add(crossSectionalMeasureMutableObject);
+                        }
+                    }
+
+                    DataStructureUtil.ConvertMeasureRepresentation(crossDsd);
+                }
+            }
+
+            return parent;
         }
 
         /// <summary>
@@ -241,172 +523,6 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         }
 
         /// <summary>
-        /// The fill component properties.
-        /// </summary>
-        /// <param name="sysIdAttributes">
-        /// The sys id attributes.
-        /// </param>
-        /// <param name="command">
-        /// The DB command.
-        /// </param>
-        /// <param name="parent">
-        /// The parent.
-        /// </param>
-        /// <exception cref="InvalidOperationException">
-        /// Invalid DSD component type
-        /// </exception>
-        /// <returns>
-        /// The <see cref="IDataStructureMutableObject"/>.
-        /// </returns>
-        private IDataStructureMutableObject FillComponentProperties(IDictionary<long, IAttributeMutableObject> sysIdAttributes, DbCommand command, IDataStructureMutableObject parent)
-        {
-            var crossSectionalMeasures = new List<ICrossSectionalMeasureMutableObject>();
-            var crossDataSet = new HashSet<string>();
-            var crossGroup = new HashSet<string>();
-            var crossSection = new HashSet<string>();
-            var crossObs = new HashSet<string>();
-            IDimensionMutableObject measure = null;
-
-            using (IDataReader dataReader = this.MappingStoreDb.ExecuteReader(command))
-            {
-                int isFreqIndex = dataReader.GetOrdinal("IS_FREQ_DIM");
-                int isMeasureIndex = dataReader.GetOrdinal("IS_MEASURE_DIM");
-
-                while (dataReader.Read())
-                {
-                    string type = DataReaderHelper.GetString(dataReader, "TYPE");
-                    SdmxComponentType componentType;
-                    if (!Enum.TryParse(type, out componentType))
-                    {
-                        componentType = SdmxComponentType.None;
-                    }
-
-                    IComponentMutableObject component;
-                    switch (componentType)
-                    {
-                        case SdmxComponentType.Dimension:
-                            var dimension = new DimensionMutableCore
-                                                {
-                                                    FrequencyDimension = DataReaderHelper.GetBoolean(dataReader, isFreqIndex), 
-                                                    MeasureDimension = DataReaderHelper.GetBoolean(dataReader, isMeasureIndex)
-                                                };
-                            if (dimension.MeasureDimension)
-                            {
-                                measure = dimension;
-                            }
-
-                            component = dimension;
-                            parent.AddDimension(dimension);
-                            break;
-                        case SdmxComponentType.Attribute:
-                            component = PopulateAttributes(sysIdAttributes, parent, dataReader);
-
-                            break;
-                        case SdmxComponentType.TimeDimension:
-                            var timeDimension = new DimensionMutableCore { TimeDimension = true };
-                            component = timeDimension;
-                            parent.AddDimension(timeDimension);
-                            break;
-                        case SdmxComponentType.PrimaryMeasure:
-                            var primaryMeasure = new PrimaryMeasureMutableCore();
-                            component = primaryMeasure;
-                            parent.PrimaryMeasure = primaryMeasure;
-                            break;
-                        case SdmxComponentType.CrossSectionalMeasure:
-                            {
-                                var crossSectionalMeasureBean = new CrossSectionalMeasureMutableCore { Code = DataReaderHelper.GetString(dataReader, "XS_MEASURE_CODE") };
-                                if (measure != null)
-                                {
-                                    crossSectionalMeasureBean.MeasureDimension = measure.ConceptRef.ChildReference.Id;
-                                }
-
-                                component = crossSectionalMeasureBean;
-                                crossSectionalMeasures.Add(crossSectionalMeasureBean);
-                            }
-
-                            break;
-                        default:
-                            throw new InvalidOperationException(string.Format(CultureInfo.InvariantCulture, "Invalid DSD Component type.  Mapping Store Database,  COMPONENT.TYPE = '{0}'", type));
-                    }
-
-                    string codelist = DataReaderHelper.GetString(dataReader, "CODELIST_ID");
-                    if (!string.IsNullOrWhiteSpace(codelist))
-                    {
-                        string codelistAgency = DataReaderHelper.GetString(dataReader, "CODELIST_AGENCY");
-                        string codelistVersion = DataReaderHelper.GetString(dataReader, "CODELIST_VERSION");
-                        component.Representation = new RepresentationMutableCore
-                                                       {
-                                                           Representation =
-                                                               new StructureReferenceImpl(codelistAgency, codelist, codelistVersion, SdmxStructureEnumType.CodeList)
-                                                       };
-                    }
-
-                    // TODO : Add support for TextFormat when effort is allocated
-                    /*else {
-                                TextFormatTypeBean textFormat = new TextFormatTypeBean();
-                                textFormat.TextType = "String";
-                                component.Representation = new RepresentationMutableCore() { TextFormat = ... }
-                                component.TextFormat= textFormat;
-                            }*/
-                    string conceptRef = DataReaderHelper.GetString(dataReader, "CONCEPTREF");
-                    string conceptSchemeRef = DataReaderHelper.GetString(dataReader, "CONCEPTSCHEME_ID");
-                    string conceptSchemeVersion = DataReaderHelper.GetString(dataReader, "CONCEPT_VERSION");
-                    string conceptSchemeAgency = DataReaderHelper.GetString(dataReader, "CONCEPT_AGENCY");
-                    component.ConceptRef = new StructureReferenceImpl(conceptSchemeAgency, conceptSchemeRef, conceptSchemeVersion, SdmxStructureEnumType.Category, conceptRef);
-
-                    TertiaryBool crossSectionalAttachDataSet = DataReaderHelper.GetTristate(dataReader, "XS_ATTLEVEL_DS");
-                    if (crossSectionalAttachDataSet.IsTrue)
-                    {
-                        crossDataSet.Add(conceptRef);
-                    }
-
-                    TertiaryBool crossSectionalAttachGroup = DataReaderHelper.GetTristate(dataReader, "XS_ATTLEVEL_GROUP");
-                    if (crossSectionalAttachGroup.IsTrue)
-                    {
-                        crossGroup.Add(conceptRef);
-                    }
-
-                    TertiaryBool crossSectionalAttachSection = DataReaderHelper.GetTristate(dataReader, "XS_ATTLEVEL_SECTION");
-                    if (crossSectionalAttachSection.IsTrue)
-                    {
-                        crossSection.Add(conceptRef);
-                    }
-
-                    TertiaryBool crossSectionalAttachObservation = DataReaderHelper.GetTristate(dataReader, "XS_ATTLEVEL_OBS");
-                    if (crossSectionalAttachObservation.IsTrue)
-                    {
-                        crossObs.Add(conceptRef);
-                    }
-                }
-
-                if (
-                    !parent.Dimensions.Any(
-                        o =>
-                        !o.FrequencyDimension && !o.TimeDimension && !o.MeasureDimension && !crossDataSet.Contains(o.ConceptRef.ChildReference.Id)
-                        && !crossGroup.Contains(o.ConceptRef.ChildReference.Id) && !crossSection.Contains(o.ConceptRef.ChildReference.Id) && !crossObs.Contains(o.ConceptRef.ChildReference.Id)))
-                {
-                    if (parent.AttributeList == null
-                        || !parent.AttributeList.Attributes.Any(
-                            o =>
-                            !crossDataSet.Contains(o.ConceptRef.ChildReference.Id) && !crossGroup.Contains(o.ConceptRef.ChildReference.Id) && !crossSection.Contains(o.ConceptRef.ChildReference.Id)
-                            && !crossObs.Contains(o.ConceptRef.ChildReference.Id)))
-                    {
-                        ICrossSectionalDataStructureMutableObject crossDsd = _crossDsdBuilder.Build(parent);
-                        parent = crossDsd;
-                        crossDsd.CrossSectionalAttachDataSet.AddAll(crossDataSet);
-                        crossDsd.CrossSectionalAttachSection.AddAll(crossSection);
-                        crossDsd.CrossSectionalAttachGroup.AddAll(crossGroup);
-                        crossDsd.CrossSectionalAttachObservation.AddAll(crossObs);
-                        crossDsd.CrossSectionalMeasures.AddAll(crossSectionalMeasures);
-                        DataStructureUtil.ConvertMeasureRepresentation(crossDsd);
-                    }
-                }
-            }
-
-            return parent;
-        }
-
-        /// <summary>
         /// Fill the components of a KeyFamilyBean object
         /// </summary>
         /// <param name="parent">
@@ -420,19 +536,35 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// </returns>
         private IDataStructureMutableObject FillComponents(IDataStructureMutableObject parent, long parentSysId)
         {
-            var sysIdAttributes = new Dictionary<long, IAttributeMutableObject>();
+            var crossSectionalMeasures = new List<ICrossSectionalMeasureMutableObject>();
+            var crossDataSet = new HashSet<string>();
+            var crossGroup = new HashSet<string>();
+            var crossSection = new HashSet<string>();
+            var crossObs = new HashSet<string>();
+            var groupAttributes = new Dictionary<long, IAttributeMutableObject>();
 
             using (DbCommand command = this._commandBuilder.Build(new ItemSqlQuery(this._componentQueryInfo, parentSysId)))
+            using (IDataReader dataReader = this.MappingStoreDb.ExecuteReader(command))
             {
-                parent = this.FillComponentProperties(sysIdAttributes, command, parent);
+                while (dataReader.Read())
+                {
+                    IComponentMutableObject component = RetrieveComponentType(parent, dataReader, groupAttributes, crossSectionalMeasures);
+
+                    RetrieveCodelistReference(dataReader, component);
+                    string conceptRef = RetrieveConceptRef(dataReader, component);
+
+                    RetrieveCrossSectionalAttachments(dataReader, crossDataSet, conceptRef, crossGroup, crossSection, crossObs);
+                }
             }
 
-            foreach (KeyValuePair<long, IAttributeMutableObject> attr in sysIdAttributes)
+            if (parent.AttributeList != null)
             {
-                this.FillAttachmentGroups(attr.Value, attr.Key);
+                this.SetupGroupAttributes(groupAttributes);
 
-                // TODO add support for Attachment Measure when Mapping Store supports it
+                SetupAttributeAttachmentLevel(parent);
             }
+
+            parent = SetupCrossSectionalDsd(parent, crossDataSet, crossGroup, crossSection, crossObs, crossSectionalMeasures);
 
             return parent;
         }
@@ -454,31 +586,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// </returns>
         private ISet<IDataStructureMutableObject> GetDataStructureMutableObjects(IMaintainableRefObject maintainableRef, StructureQueryDetail detail, SqlQueryInfo queryInfo)
         {
-            var dataflowMutableObjects = new HashSet<IDataStructureMutableObject>();
             var artefactSqlQuery = new ArtefactSqlQuery(queryInfo, maintainableRef);
 
-            foreach (KeyValuePair<long, IDataStructureMutableObject> retrieveArtefact in this.RetrieveArtefacts(artefactSqlQuery))
-            {
-                long sysId = retrieveArtefact.Key;
-                IDataStructureMutableObject artefact = retrieveArtefact.Value;
-                switch (detail)
-                {
-                    case StructureQueryDetail.Full:
-                    case StructureQueryDetail.ReferencedStubs:
-                        this.PopulateGroups(sysId, artefact);
-                        artefact = this.FillComponents(artefact, sysId);
-                        break;
-                }
-
-                if (artefact.Name.Count == 0)
-                {
-                    artefact.AddName("en", artefact.Id);
-                }
-
-                dataflowMutableObjects.Add(artefact);
-            }
-
-            return dataflowMutableObjects;
+            return this.RetrieveArtefacts(artefactSqlQuery, detail);
         }
 
         /// <summary>
@@ -511,6 +621,22 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                         group.DimensionRef.Add(DataReaderHelper.GetString(dataReader, "DIMENSION_REF"));
                     }
                 }
+            }
+        }
+
+        /// <summary>
+        /// Setup group attributes.
+        /// </summary>
+        /// <param name="sysIdAttributes">
+        /// The sys id attributes.
+        /// </param>
+        private void SetupGroupAttributes(IEnumerable<KeyValuePair<long, IAttributeMutableObject>> sysIdAttributes)
+        {
+            foreach (KeyValuePair<long, IAttributeMutableObject> attr in sysIdAttributes)
+            {
+                this.FillAttachmentGroups(attr.Value, attr.Key);
+
+                // TODO add support for Attachment Measure when Mapping Store supports it
             }
         }
 

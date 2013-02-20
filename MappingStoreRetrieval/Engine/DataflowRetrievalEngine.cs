@@ -121,33 +121,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             var artefactSqlQuery = new ArtefactSqlQuery(this.SqlQueryInfoForLatest, maintainableRef);
 
             // do a security check. 
-            if (!SecurityHelper.Contains(this._allowedDataflows, maintainableRef))
-            {
-                return dataflowMutableObjects;
-            }
-
-            foreach (KeyValuePair<long, IDataflowMutableObject> retrieveArtefact in this.RetrieveArtefacts(artefactSqlQuery))
-            {
-                long sysId = retrieveArtefact.Key;
-                IDataflowMutableObject artefact = retrieveArtefact.Value;
-
-                switch (detail)
-                {
-                    case StructureQueryDetail.Full:
-                    case StructureQueryDetail.ReferencedStubs:
-                        artefact.DataStructureRef = this.GetKeyFamilyRef(sysId);
-                        break;
-                }
-
-                if (artefact.Name.Count == 0)
-                {
-                    artefact.AddName("en", artefact.Id);
-                }
-
-                dataflowMutableObjects.Add(artefact);
-            }
-
-            return dataflowMutableObjects;
+            return !SecurityHelper.Contains(this._allowedDataflows, maintainableRef) ? dataflowMutableObjects : this.RetrieveArtefacts(artefactSqlQuery, detail);
         }
 
         /// <summary>
@@ -171,6 +145,25 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         #endregion
 
         #region Methods
+
+        /// <summary>
+        /// Retrieve details for the specified <paramref name="artefact"/> with MAPPING STORE ARTEFACT.ART_ID equal to
+        ///     <paramref name="sysId"/>
+        /// </summary>
+        /// <param name="artefact">
+        /// The artefact.
+        /// </param>
+        /// <param name="sysId">
+        /// The MAPPING STORE ARTEFACT.ART_ID value
+        /// </param>
+        /// <returns>
+        /// The <see cref="IDataflowMutableObject"/>.
+        /// </returns>
+        protected override IDataflowMutableObject RetrieveDetails(IDataflowMutableObject artefact, long sysId)
+        {
+            artefact.DataStructureRef = this.GetKeyFamilyRef(sysId);
+            return artefact;
+        }
 
         /// <summary>
         ///     Create a new instance of <see cref="IDataflowMutableObject" />.

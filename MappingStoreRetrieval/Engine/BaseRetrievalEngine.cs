@@ -14,6 +14,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     using Estat.Sri.MappingStoreRetrieval.Constants;
     using Estat.Sri.MappingStoreRetrieval.Helper;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 
     /// <summary>
@@ -39,11 +40,15 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// <param name="dataReader">
         ///     The MASTORE DB <see cref="IDataReader"/> 
         /// </param>
-        protected static void ReadLocalisedString(INameableMutableObject item, int typeIdx, int txtIdx, int langIdx, IDataRecord dataReader)
+        /// <param name="detail">The Structure Query Detail</param>
+        protected static void ReadLocalisedString(INameableMutableObject item, int typeIdx, int txtIdx, int langIdx, IDataRecord dataReader, StructureQueryDetail detail = StructureQueryDetail.Full)
         {
-            //// TODO support SOAP detail CompleteStub versus Stub when Common API supports it. 
+            //// TODO support SDMX-ML Query detail CompleteStub versus Stub when Common API supports it. 
             //// When it is stub then only name should be returned. 
             //// When it is complete stub both name and description.
+            //// Now we use StructureQueryDetail which is for REST queries only.
+            //// According to the http://sdmx.org/wp-content/uploads/2012/05/SDMX_2_1-SECTION_07_WebServicesGuidelines_May2012.pdf
+            //// page 10, footnotes 10-12 REST AllStubs == SDMX-ML Query Stub so in that case we skip description
             var value = DataReaderHelper.GetString(dataReader, txtIdx);
             var locale = DataReaderHelper.GetString(dataReader, langIdx);
             string type = DataReaderHelper.GetString(dataReader, typeIdx);
@@ -54,7 +59,11 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                     item.AddName(locale, value);
                     break;
                 case LocalisedStringType.Desc:
-                    item.AddDescription(locale, value);
+                    if (detail != StructureQueryDetail.AllStubs)
+                    {
+                        item.AddDescription(locale, value);
+                    }
+
                     break;
             }
         } 

@@ -206,6 +206,24 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         }
 
         /// <summary>
+        /// Retrieve details for the specified <paramref name="artefact"/> with MAPPING STORE ARTEFACT.ART_ID equal to
+        ///     <paramref name="sysId"/>
+        /// </summary>
+        /// <param name="artefact">
+        /// The artefact.
+        /// </param>
+        /// <param name="sysId">
+        /// The MAPPING STORE ARTEFACT.ART_ID value
+        /// </param>
+        /// <returns>
+        /// The <see cref="ICategorisationMutableObject"/>.
+        /// </returns>
+        protected override ICategorisationMutableObject RetrieveDetails(ICategorisationMutableObject artefact, long sysId)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// Get category reference.
         /// </summary>
         /// <param name="categoryScheme">
