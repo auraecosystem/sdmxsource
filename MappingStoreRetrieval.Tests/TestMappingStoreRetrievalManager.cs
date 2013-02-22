@@ -265,6 +265,48 @@ namespace MappingStoreRetrieval.Tests
         [TestCase("odp")]
         [TestCase("msoracle")]
         [TestCase("mysql")]
+        [Ignore("For profiling only. Warning they might take a lot of time to complete.")]
+        public void TestGetMutableMaintainablesBurn(string name)
+        {
+             ConnectionStringSettings css = ConfigurationManager.ConnectionStrings[name];
+            ISdmxMutableObjectRetrievalManager api = new MappingStoreRetrievalManager(StructureQueryDetail.Full, css, null);
+         
+            foreach (SdmxStructureType structureType in SdmxStructureType.Values)
+            {
+                if (structureType.IsMaintainable)
+                {
+                    IStructureReference query = new StructureReferenceImpl(new MaintainableRefObjectImpl(), structureType);
+                    switch (structureType.EnumType)
+                    {
+                        case SdmxStructureEnumType.Categorisation:
+                        case SdmxStructureEnumType.CategoryScheme:
+                        case SdmxStructureEnumType.CodeList:
+                        case SdmxStructureEnumType.ConceptScheme:
+                        case SdmxStructureEnumType.Dataflow:
+                        case SdmxStructureEnumType.Dsd:
+                        case SdmxStructureEnumType.HierarchicalCodelist:
+                            for (int i = 0; i < 100; i++)
+                            {
+                                ISet<IMaintainableMutableObject> maintainables = api.GetMutableMaintainables(query);
+                                Assert.IsNotEmpty(maintainables, structureType.ToString());
+                            }
+
+                            break;
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Test unit for <see cref="MappingStoreRetrievalManager.GetMutableMaintainables"/>
+        /// </summary>
+        /// <param name="name">
+        /// The name.
+        /// </param>
+        [TestCase("sqlserver")]
+        [TestCase("odp")]
+        [TestCase("msoracle")]
+        [TestCase("mysql")]
         public void TestGetMutableMaintainables(string name)
         {
             ConnectionStringSettings css = ConfigurationManager.ConnectionStrings[name];
@@ -368,7 +410,7 @@ namespace MappingStoreRetrieval.Tests
         [TestCase("mysql")]
         public void TestGetMutableDataflowAllowedDataflowsOneResult(string name)
         {
-            ConnectionStringSettings css = ConfigurationManager.ConnectionStrings [name];
+            ConnectionStringSettings css = ConfigurationManager.ConnectionStrings[name];
             ISdmxMutableObjectRetrievalManager api = new MappingStoreRetrievalManager(StructureQueryDetail.AllStubs, css, null);
             var mutableDataflowObjects = api.GetMutableDataflowObjects(new MaintainableRefObjectImpl());
             var first = mutableDataflowObjects.First();
@@ -378,7 +420,6 @@ namespace MappingStoreRetrieval.Tests
             Assert.IsNotEmpty(dataflowObjects);
             Assert.AreEqual(1, dataflowObjects.Count);
         }
-
 
         /// <summary>
         /// Test unit for <see cref="MappingStoreRetrievalManager.GetMutableMaintainables"/>

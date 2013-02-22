@@ -78,8 +78,16 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <param name="connectionStringSettings">
         /// The mapping store connection string settings.
         /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="connectionStringSettings"/> is null
+        /// </exception>
         public Database(ConnectionStringSettings connectionStringSettings)
         {
+            if (connectionStringSettings == null)
+            {
+                throw new ArgumentNullException("connectionStringSettings");
+            }
+
             this._connectionStringSettings = connectionStringSettings;
 
             string provider = connectionStringSettings.ProviderName;

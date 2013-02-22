@@ -33,7 +33,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>
-    /// The categorisation retrieval engine.
+    ///     The categorisation retrieval engine.
     /// </summary>
     internal abstract class CategorisationRetrievalEngine : ArtefactRetrieverEngine<ICategorisationMutableObject>
     {
@@ -45,12 +45,12 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         private readonly ICollection<IMaintainableRefObject> _allowedDataflows;
 
         /// <summary>
-        /// The _categorisation command builder.
+        ///     The _categorisation command builder.
         /// </summary>
         private readonly CategorisationCommandBuilder _categorisationCommandBuilder;
 
         /// <summary>
-        /// The _category scheme retrieval engine.
+        ///     The _category scheme retrieval engine.
         /// </summary>
         private readonly CategorySchemeRetrievalEngine _categorySchemeRetrievalEngine;
 
@@ -81,8 +81,12 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             this._categorySchemeRetrievalEngine = new CategorySchemeRetrievalEngine(mappingStoreDb);
         }
 
+        #endregion
+
+        #region Properties
+
         /// <summary>
-        ///   Gets the set of allowed dataflows
+        ///     Gets the set of allowed dataflows
         /// </summary>
         protected ICollection<IMaintainableRefObject> AllowedDataflows
         {
@@ -111,7 +115,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         public override ISet<ICategorisationMutableObject> Retrieve(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
         {
             ISet<ICategorisationMutableObject> categorisations = new HashSet<ICategorisationMutableObject>();
-
+            var categorisationValueObjects = new List<CategorisationValueObject>();
             using (DbCommand command = this._categorisationCommandBuilder.Build(new ArtefactSqlQuery(CategorisationConstant.QueryInfo, maintainableRef)))
             {
                 using (IDataReader resultSet = this.MappingStoreDb.ExecuteReader(command))
@@ -123,6 +127,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                     int csversionPos = resultSet.GetOrdinal("CSVER");
                     int csagencyPos = resultSet.GetOrdinal("CSAGENCY");
                     int categoryIdPos = resultSet.GetOrdinal("CATEGORYID");
+                    int cssysId = resultSet.GetOrdinal("CSSYSID");
 
                     while (resultSet.Read())
                     {
@@ -150,15 +155,16 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                             case StructureQueryDetail.ReferencedStubs:
                                 {
                                     categorisation.StructureReference = new StructureReferenceImpl(dataflowAgencyId, dataflowId, dataflowVersion, SdmxStructureEnumType.Dataflow);
-
-                                    //// TODO accept MutableObjects at ctor that could be used as cache.
+                                    long categorySchemeSysId = DataReaderHelper.GetInt64(resultSet, cssysId);
                                     var categorySchemeRef = new MaintainableRefObjectImpl(csagencyId, csid, csversion);
-                                    ISet<ICategorySchemeMutableObject> categorySchemeMutableObjects = this._categorySchemeRetrievalEngine.Retrieve(categorySchemeRef, StructureQueryDetail.Full);
-                                    ICategorySchemeMutableObject categoryScheme = categorySchemeMutableObjects.FirstOrDefault();
-                                    if (categoryScheme != null)
-                                    {
-                                        categorisation.CategoryReference = GetCategoryReference(categoryScheme, categoryId);
-                                    }
+                                    categorisationValueObjects.Add(
+                                        new CategorisationValueObject
+                                            {
+                                                Categorisation = categorisation, 
+                                                Category = categoryId, 
+                                                CategorySchemeKey = categorySchemeSysId, 
+                                                CategorySchemeRef = categorySchemeRef
+                                            });
                                 }
 
                                 break;
@@ -169,6 +175,8 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                 }
             }
 
+            this.PopulateCategoryReferences(categorisationValueObjects);
+
             return categorisations;
         }
 
@@ -176,17 +184,17 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// Retrieve the <see cref="ICategorisationMutableObject"/> with the latest version group by ID and AGENCY from Mapping Store.
         /// </summary>
         /// <param name="maintainableRef">
-        ///     The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <param name="detail">
-        ///     The <see cref="StructureQueryDetail"/> which controls if the output will include details or not.
+        /// The <see cref="StructureQueryDetail"/> which controls if the output will include details or not.
         /// </param>
         /// <returns>
         /// The <see cref="ISet{ICategorisationMutableObject}"/>.
         /// </returns>
         public override ICategorisationMutableObject RetrieveLatest(IMaintainableRefObject maintainableRef, StructureQueryDetail detail)
         {
-            var mutableObjects = this.Retrieve(maintainableRef, detail);
+            ISet<ICategorisationMutableObject> mutableObjects = this.Retrieve(maintainableRef, detail);
             return this.GetOneOrNothing(mutableObjects);
         }
 
@@ -256,6 +264,68 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             return null;
         }
 
+        /// <summary>
+        /// Populate category references.
+        /// </summary>
+        /// <param name="categorisationValueObjects">
+        /// The categorisation value objects.
+        /// </param>
+        private void PopulateCategoryReferences(IList<CategorisationValueObject> categorisationValueObjects)
+        {
+            var categorySchemeCache = new Dictionary<long, ICategorySchemeMutableObject>();
+            for (int index = 0; index < categorisationValueObjects.Count; index++)
+            {
+                CategorisationValueObject valueObject = categorisationValueObjects[index];
+                ICategorySchemeMutableObject categoryScheme;
+                long categorySchemeSysId = valueObject.CategorySchemeKey;
+                ICategorisationMutableObject categorisation = valueObject.Categorisation;
+                IMaintainableRefObject categorySchemeRef = valueObject.CategorySchemeRef;
+                string categoryId = valueObject.Category;
+                if (!categorySchemeCache.TryGetValue(categorySchemeSysId, out categoryScheme))
+                {
+                    //// TODO accept MutableObjects at CTOR that could be used as cache.
+                    ISet<ICategorySchemeMutableObject> categorySchemeMutableObjects = this._categorySchemeRetrievalEngine.Retrieve(categorySchemeRef, StructureQueryDetail.Full);
+                    categoryScheme = categorySchemeMutableObjects.FirstOrDefault();
+                    categorySchemeCache.Add(categorySchemeSysId, categoryScheme);
+                }
+
+                if (categoryScheme != null)
+                {
+                    categorisation.CategoryReference = GetCategoryReference(categoryScheme, categoryId);
+                }
+            }
+        }
+
         #endregion
+
+        /// <summary>
+        ///     Categorisation value object helper class
+        /// </summary>
+        private class CategorisationValueObject
+        {
+            #region Public Properties
+
+            /// <summary>
+            ///     Gets or sets the categorisation.
+            /// </summary>
+            public ICategorisationMutableObject Categorisation { get; set; }
+
+            /// <summary>
+            ///     Gets or sets the category ID.
+            /// </summary>
+            public string Category { get; set; }
+
+            /// <summary>
+            ///     Gets or sets the category scheme primary key.
+            /// </summary>
+            public long CategorySchemeKey { get; set; }
+
+            /// <summary>
+            ///     Gets or sets the category scheme reference.
+            /// </summary>
+            public IMaintainableRefObject CategorySchemeRef { get; set; }
+
+            #endregion
+        }
     }
 }

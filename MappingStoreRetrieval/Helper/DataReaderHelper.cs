@@ -6,8 +6,8 @@
 //   If you do not accept this license, you are not allowed to make any use of this file.
 // </copyright>
 // <summary>
-//   This class is an wraper class used to extend the functionality of the
-//   <see cref="System.Data.IDataReader" /> by providing methdos that retrieve
+//   This class is an wrapper class used to extend the functionality of the
+//   <see cref="System.Data.IDataReader" /> by providing methods that retrieve
 //   values from the reader and checking them for DBNull values.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
@@ -19,6 +19,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Helper
     using System.Globalization;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
 
     /// <summary>
     /// This class is an wrapper class used to extend the functionality of the
@@ -65,9 +66,10 @@ namespace Estat.Sri.MappingStoreRetrieval.Helper
         {
             bool ret = false;
 
-            if (!dataReader.IsDBNull(index))
+            var value = dataReader.GetValue(index);
+            if (!Convert.IsDBNull(value))
             {
-                ret = Convert.ToBoolean(dataReader.GetValue(index), CultureInfo.InvariantCulture);
+                ret = Convert.ToBoolean(value, CultureInfo.InvariantCulture);
             }
 
             return ret;
@@ -242,17 +244,12 @@ namespace Estat.Sri.MappingStoreRetrieval.Helper
         /// </returns>
         public static string GetString(IDataRecord dataReader, int index)
         {
-            string ret = null;
+            var value = dataReader.GetValue(index);
 
-            if (!dataReader.IsDBNull(index))
-            {
-                // tasos: added this check because it thrown an exception
-                // for fields with double/float type at GetString()
-                // ret = datareader.GetString(index);
-                ret = Convert.ToString(dataReader.GetValue(index), CultureInfo.InvariantCulture);
-            }
-
-            return ret;
+            // tasos: added this check because it thrown an exception
+            // for fields with double/float type at GetString()
+            // ret = datareader.GetString(index);
+            return Convert.ToString(value, CultureInfo.InvariantCulture);
         }
 
         #endregion
@@ -334,7 +331,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Helper
                 ret = Convert.ToBoolean(dataReader.GetValue(index), CultureInfo.InvariantCulture);
             }
 
-            return TertiaryBool.ParseBoolean(ret);
+            return SdmxObjectUtil.CreateTertiary(ret);
         }
     }
 }

@@ -140,10 +140,11 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             // as descriptions. So in case there are no names we move descriptions to names.
             if (child.Name.Count == 0)
             {
-                while (child.Description.Count > 0)
+                var description = child.Description;
+                while (description.Count > 0)
                 {
-                    var last = child.Description.Last();
-                    child.Description.RemoveAt(child.Description.Count - 1);
+                    var last = description.Last();
+                    description.RemoveAt(description.Count - 1);
                     child.Name.Add(last);
                 }
             }

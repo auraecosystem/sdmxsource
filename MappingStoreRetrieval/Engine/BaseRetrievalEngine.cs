@@ -16,6 +16,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 
     /// <summary>
     /// The base retrieval engine from Mapping store.
@@ -49,19 +50,21 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             //// Now we use StructureQueryDetail which is for REST queries only.
             //// According to the http://sdmx.org/wp-content/uploads/2012/05/SDMX_2_1-SECTION_07_WebServicesGuidelines_May2012.pdf
             //// page 10, footnotes 10-12 REST AllStubs == SDMX-ML Query Stub so in that case we skip description
+
             var value = DataReaderHelper.GetString(dataReader, txtIdx);
             var locale = DataReaderHelper.GetString(dataReader, langIdx);
             string type = DataReaderHelper.GetString(dataReader, typeIdx);
+            var textType = new TextTypeWrapperMutableCore() { Locale = locale, Value = value };
 
             switch (type)
             {
                 case LocalisedStringType.Name:
-                    item.AddName(locale, value);
+                    item.Name.Add(textType);
                     break;
                 case LocalisedStringType.Desc:
                     if (detail != StructureQueryDetail.AllStubs)
                     {
-                        item.AddDescription(locale, value);
+                        item.Description.Add(textType);
                     }
 
                     break;

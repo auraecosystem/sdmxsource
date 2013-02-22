@@ -40,3 +40,4 @@ Thumbs.db
 Help/
 ApiDocumentation/*.*_tasos
 packages/*
+*.VisualState.xml
