@@ -16,6 +16,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
     using System.Configuration;
 
     using Estat.Sri.MappingStoreRetrieval.Engine;
+    using Estat.Sri.MappingStoreRetrieval.Model;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -77,6 +78,11 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// </summary>
         private readonly IRetrievalEngine<IHierarchicalCodelistMutableObject> _hclRetrievalEngine;
 
+        /// <summary>
+        ///     The cross reference retrieval manager implementation.
+        /// </summary>
+        private readonly ICrossReferenceMutableRetrievalManager _crossReference;
+
         #endregion
 
         #region Constructors and Destructors
@@ -88,7 +94,21 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// The connection string settings.
         /// </param>
         public MappingStoreRetrievalManager(ConnectionStringSettings connectionStringSettings)
-            : this(StructureQueryDetail.Full, connectionStringSettings)
+            : this(connectionStringSettings, new RetrievalSettings(null))
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MappingStoreRetrievalManager"/> class.
+        /// </summary>
+        /// <param name="connectionStringSettings">
+        /// The connection string settings.
+        /// </param>
+        /// <param name="settings">
+        /// The settings.
+        /// </param>
+        public MappingStoreRetrievalManager(ConnectionStringSettings connectionStringSettings, RetrievalSettings settings)
+            : this(new Database(connectionStringSettings), settings)
         {
         }
 
@@ -96,73 +116,45 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// Initializes a new instance of the <see cref="MappingStoreRetrievalManager"/> class.
         /// </summary>
         /// <param name="detail">
-        /// The <see cref="StructureQueryDetail"/> which controls if the output will include details or not.
+        ///     The <see cref="StructureQueryDetail"/> which controls if the output will include details or not.
         /// </param>
         /// <param name="connectionStringSettings">
-        /// The connection string settings.
-        /// </param>
-        public MappingStoreRetrievalManager(StructureQueryDetail detail, ConnectionStringSettings connectionStringSettings)
-            : this(detail, connectionStringSettings, null)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="MappingStoreRetrievalManager"/> class.
-        /// </summary>
-        /// <param name="connectionStringSettings">
-        /// The connection string settings.
+        ///     The connection string settings.
         /// </param>
         /// <param name="allowedDataflows">
-        /// The allowed dataflows.
+        ///     The allowed dataflows.
         /// </param>
-        public MappingStoreRetrievalManager(ConnectionStringSettings connectionStringSettings, ICollection<IMaintainableRefObject> allowedDataflows)
-            : this(StructureQueryDetail.Full, connectionStringSettings, allowedDataflows)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="MappingStoreRetrievalManager"/> class.
-        /// </summary>
-        /// <param name="detail">
-        /// The <see cref="StructureQueryDetail"/> which controls if the output will include details or not.
-        /// </param>
-        /// <param name="connectionStringSettings">
-        /// The connection string settings.
-        /// </param>
-        /// <param name="allowedDataflows">
-        /// The allowed dataflows.
-        /// </param>
+        ///// [Obsolete("Use either  MappingStoreRetrievalManager(ConnectionStringSettings connectionStringSettings, RetrievalSettings settings) or MappingStoreRetrievalManager(Database mappingStoreDB, RetrievalSettings settings)")]
         public MappingStoreRetrievalManager(StructureQueryDetail detail, ConnectionStringSettings connectionStringSettings, ICollection<IMaintainableRefObject> allowedDataflows)
-            : this(detail, new Database(connectionStringSettings), allowedDataflows)
+            : this(connectionStringSettings, new RetrievalSettings(allowedDataflows, null, detail))
         {
         }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MappingStoreRetrievalManager"/> class.
         /// </summary>
-        /// <param name="detail">
-        /// The <see cref="StructureQueryDetail"/> which controls if the output will include details or not.
-        /// </param>
         /// <param name="mappingStoreDB">
         /// The mapping Store DB.
         /// </param>
-        /// <param name="allowedDataflows">
-        /// The allowed Dataflows.
+        /// <param name="settings">
+        /// The settings.
         /// </param>
-        public MappingStoreRetrievalManager(StructureQueryDetail detail, Database mappingStoreDB, ICollection<IMaintainableRefObject> allowedDataflows)
+        public MappingStoreRetrievalManager(Database mappingStoreDB, RetrievalSettings settings)
         {
             if (mappingStoreDB == null)
             {
                 throw new ArgumentNullException("mappingStoreDB");
             }
 
-            if (detail == StructureQueryDetail.Null)
+            if (settings == null)
             {
-                detail = StructureQueryDetail.Full;
+                throw new ArgumentNullException("settings");
             }
 
-            this._detail = detail;
+            this._detail = settings.QueryDetail == StructureQueryDetail.Null ? StructureQueryDetail.Full : settings.QueryDetail;
 
+            this._crossReference = settings.CrossReference;
+            ICollection<IMaintainableRefObject> allowedDataflows = settings.HasAllowedDataflows ? settings.AllowedDataflows : null;
             this._categorisationFromDataflowRetrievalEngine = new CategorisationFromDataflowRetrievalEngine(mappingStoreDB, allowedDataflows);
             this._categorySchemeRetrievalEngine = new CategorySchemeRetrievalEngine(mappingStoreDB);
             this._codeListRetrievalEngine = new CodeListRetrievalEngine(mappingStoreDB);
@@ -553,7 +545,26 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// </returns>
         public ISet<IMaintainableMutableObject> GetMutableMaintainableWithReferences(IStructureReference query)
         {
-            throw new NotImplementedException();
+            if (query == null)
+            {
+                throw new ArgumentNullException("query");
+            }
+
+            if (this._crossReference == null)
+            {
+                throw new InvalidOperationException(ErrorMessages.CrossReferenceNotSet);
+            }
+
+            // TODO implement a caching 
+            ISet<IMaintainableMutableObject> set = this.GetMutableMaintainables(query);
+
+            ICrossReferenceMutableRetrievalManager crossReference = new CachingCrossReferenceRetrievalManager(set, this._crossReference);
+            foreach (IMaintainableMutableObject maintainableMutableObject in set)
+            {
+                set.UnionWith(crossReference.GetCrossReferencedStructures(maintainableMutableObject));
+            }
+
+            return set;
         }
 
         /// <summary>

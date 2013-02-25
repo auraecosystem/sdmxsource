@@ -178,4 +178,7 @@
   <data name="MoreThanOneArtefact" xml:space="preserve">
     <value>More than one artefact returned</value>
   </data>
+  <data name="CrossReferenceNotSet" xml:space="preserve">
+    <value>CrossReference not set. Set the CrossReference property to a ICrossReferenceMutableRetrievalManager instance before calling this method.</value>
+  </data>
 </root>

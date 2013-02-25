@@ -97,6 +97,15 @@ namespace Estat.Sri.MappingStoreRetrieval {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to CrossReference not set. Set the CrossReference property to a ICrossReferenceMutableRetrievalManager instance before calling this method..
+        /// </summary>
+        internal static string CrossReferenceNotSet {
+            get {
+                return ResourceManager.GetString("CrossReferenceNotSet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cross Sectional Measure &apos;{0}&apos; is not mapped..
         /// </summary>
         internal static string CrossSectionalMeasureNotMappedFormat1 {

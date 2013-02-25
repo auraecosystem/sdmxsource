@@ -101,12 +101,17 @@
     <Compile Include="Helper\DatabaseType.cs" />
     <Compile Include="Helper\DataReaderHelper.cs" />
     <Compile Include="Helper\SecurityHelper.cs" />
+    <Compile Include="Manager\CachingCrossReferenceRetrievalManager.cs" />
     <Compile Include="Manager\Database.cs" />
+    <Compile Include="Manager\ICrossReferenceMutableRetrievalManager.cs" />
+    <Compile Include="Manager\IMutableStructureSearchManager.cs" />
     <Compile Include="Manager\MappingStoreRetrievalManager.cs" />
+    <Compile Include="Manager\MutableStructureSearchManager.cs" />
     <Compile Include="MappingStoreException.cs" />
     <Compile Include="Model\ArtefactSqlQuery.cs" />
     <Compile Include="Model\ItemSqlQuery.cs" />
     <Compile Include="Model\ItemTableInfo.cs" />
+    <Compile Include="Model\RetrievalSettings.cs" />
     <Compile Include="Model\SqlQueryBase.cs" />
     <Compile Include="Model\SqlQueryInfo.cs" />
     <Compile Include="Model\TableInfo.cs" />
