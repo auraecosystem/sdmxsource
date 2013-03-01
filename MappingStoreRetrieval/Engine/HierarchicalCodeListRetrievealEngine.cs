@@ -19,6 +19,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
 
     using Estat.Sri.MappingStoreRetrieval.Builder;
     using Estat.Sri.MappingStoreRetrieval.Constants;
+    using Estat.Sri.MappingStoreRetrieval.Extensions;
     using Estat.Sri.MappingStoreRetrieval.Helper;
     using Estat.Sri.MappingStoreRetrieval.Manager;
     using Estat.Sri.MappingStoreRetrieval.Model;
@@ -136,7 +137,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         {
             SqlQueryInfo queryInfo = this.SqlQueryInfoForLatest;
             ISet<IHierarchicalCodelistMutableObject> mutableObjects = this.HierarchicalCodelistMutableObjects(maintainableRef, detail, queryInfo);
-            return this.GetOneOrNothing(mutableObjects);
+            return mutableObjects.GetOneOrNothing();
         }
 
         #endregion

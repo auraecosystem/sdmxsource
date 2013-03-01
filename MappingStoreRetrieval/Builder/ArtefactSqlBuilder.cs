@@ -95,7 +95,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
         public SqlQueryInfo Build(TableInfo tableInfo)
         {
             string queryFormat = string.Format(CultureInfo.InvariantCulture, this._queryFormat, tableInfo.PrimaryKey, tableInfo.Table);
-            var queryInfo = new SqlQueryInfo { QueryFormat = queryFormat, OrderBy = this._orderBy };
+            var queryInfo = new SqlQueryInfo { QueryFormat = queryFormat, OrderBy = this._orderBy, WhereStatus = WhereState.And };
             return queryInfo;
         }
 

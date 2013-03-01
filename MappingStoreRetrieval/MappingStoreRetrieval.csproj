@@ -50,13 +50,18 @@
     <Compile Include="Builder\ArtefactCommandBuilder.cs" />
     <Compile Include="Builder\ArtefactSqlBuilder.cs" />
     <Compile Include="Builder\CategorisationCommandBuilder.cs" />
+    <Compile Include="Builder\ArtefactParentsSqlBuilder.cs" />
     <Compile Include="Builder\CrossDsdBuilder.cs" />
+    <Compile Include="Builder\CrossReferenceChildBuilder.cs" />
+    <Compile Include="Builder\CrossReferenceParentBuilder.cs" />
+    <Compile Include="Builder\ICrossReferenceSetBuilder.cs" />
     <Compile Include="Builder\ReferencedSqlQueryBuilder.cs" />
     <Compile Include="Builder\DataflowCommandBuilder.cs" />
     <Compile Include="Builder\ICommandBuilder.cs" />
     <Compile Include="Builder\ISqlQueryInfoBuilder.cs" />
     <Compile Include="Builder\ItemCommandBuilder.cs" />
     <Compile Include="Builder\ItemSqlQueryBuilder.cs" />
+    <Compile Include="Builder\StructureReferenceFromMutableBuilder.cs" />
     <Compile Include="Config\ConfigManager.cs" />
     <Compile Include="Config\MastoreProviderMappingSettingCollection.cs" />
     <Compile Include="Config\MastoreProviderMappingSetting.cs" />
@@ -79,6 +84,7 @@
     <Compile Include="Constants\ParameterNameConstants.cs" />
     <Compile Include="Constants\SdmxComponentType.cs" />
     <Compile Include="Constants\VersionQueryType.cs" />
+    <Compile Include="Constants\WhereState.cs" />
     <Compile Include="Engine\ArtefactRetrieverEngine.cs" />
     <Compile Include="Engine\BaseRetrievalEngine.cs" />
     <Compile Include="Engine\CategorisationFromCategoryRetrievalEngine.cs" />
@@ -98,9 +104,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>ErrorMessages.resx</DependentUpon>
     </Compile>
+    <Compile Include="Extensions\SetExtensions.cs" />
     <Compile Include="Helper\DatabaseType.cs" />
     <Compile Include="Helper\DataReaderHelper.cs" />
     <Compile Include="Helper\SecurityHelper.cs" />
+    <Compile Include="Helper\SqlHelper.cs" />
     <Compile Include="Manager\CachingCrossReferenceRetrievalManager.cs" />
     <Compile Include="Manager\Database.cs" />
     <Compile Include="Manager\ICrossReferenceMutableRetrievalManager.cs" />
@@ -111,6 +119,9 @@
     <Compile Include="Model\ArtefactSqlQuery.cs" />
     <Compile Include="Model\ItemSqlQuery.cs" />
     <Compile Include="Model\ItemTableInfo.cs" />
+    <Compile Include="Model\JoinInfo.cs" />
+    <Compile Include="Model\OnPair.cs" />
+    <Compile Include="Model\ReferencingArtefactTableInfo.cs" />
     <Compile Include="Model\RetrievalSettings.cs" />
     <Compile Include="Model\SqlQueryBase.cs" />
     <Compile Include="Model\SqlQueryInfo.cs" />

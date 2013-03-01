@@ -11,11 +11,21 @@ namespace Estat.Sri.MappingStoreRetrieval.Model
 {
     using System.Globalization;
 
+    using Estat.Sri.MappingStoreRetrieval.Constants;
+
     /// <summary>
     /// This class holds information about a SQL Query
     /// </summary>
-    public class SqlQueryInfo
+    internal class SqlQueryInfo
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SqlQueryInfo"/> class. 
+        /// </summary>
+        public SqlQueryInfo()
+        {
+            this.WhereStatus = WhereState.And;
+        }
+
         /// <summary>
         /// Gets or sets the SQL query format.
         /// </summary>
@@ -25,6 +35,11 @@ namespace Estat.Sri.MappingStoreRetrieval.Model
         /// Gets or sets the order by string if any. (Optional).
         /// </summary>
         public string OrderBy { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether it needs a WHERE clause.
+        /// </summary>
+        public WhereState WhereStatus { get; set; }
 
         /// <summary>
         /// Returns a <see cref="T:System.String"/> that represents the current <see cref="SqlQueryInfo"/>.

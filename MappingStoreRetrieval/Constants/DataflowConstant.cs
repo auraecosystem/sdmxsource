@@ -31,7 +31,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Constants
         /// <summary>
         /// Gets the PRODUCTION clause
         /// </summary>
-        public const string ProductionWhereClause = " AND T.PRODUCTION = 1";
+        public const string ProductionWhereClause = " T.PRODUCTION = 1";
 
         /// <summary>
         /// The _table info.

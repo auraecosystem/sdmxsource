@@ -77,41 +77,45 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
         /// Create the WHERE clause from the <paramref name="maintainableRef"/>  and write it to <paramref name="sqlCommand"/>
         /// </summary>
         /// <param name="maintainableRef">
-        /// The maintainable Ref.
+        ///     The maintainable Ref.
         /// </param>
         /// <param name="database">
-        /// The database.
+        ///     The database.
         /// </param>
         /// <param name="sqlCommand">
-        /// The output string buffer
+        ///     The output string buffer
         /// </param>
+        /// <param name="whereState">the current state of the WHERE clause in <paramref name="sqlCommand"/></param>
         /// <returns>
         /// The list of <see cref="DbParameter"/>
         /// </returns>
-        protected override IList<DbParameter> CreateArtefactWhereClause(IMaintainableRefObject maintainableRef, Database database, StringBuilder sqlCommand)
+        protected override IList<DbParameter> CreateArtefactWhereClause(IMaintainableRefObject maintainableRef, Database database, StringBuilder sqlCommand, WhereState whereState)
         {
             var parameters = new List<DbParameter>();
             maintainableRef = maintainableRef ?? new MaintainableRefObjectImpl();
 
             if (maintainableRef.HasMaintainableId())
             {
-                sqlCommand.AppendFormat("AND {1}.ID = {0} ", database.BuildParameterName(ParameterNameConstants.IdParameter), this._tableAlias);
+                SqlHelper.AddWhereClause(sqlCommand, whereState, " {1}.ID = {0} ", database.BuildParameterName(ParameterNameConstants.IdParameter), this._tableAlias);
+                whereState = WhereState.And;
                 parameters.Add(database.CreateInParameter(ParameterNameConstants.IdParameter, DbType.String, maintainableRef.MaintainableId));
             }
 
             if (maintainableRef.HasVersion())
             {
-                sqlCommand.AppendFormat("AND {1}.VERSION = {0} ", database.BuildParameterName(ParameterNameConstants.VersionParameter), this._tableAlias);
+                SqlHelper.AddWhereClause(sqlCommand, whereState, " {1}.VERSION = {0} ", database.BuildParameterName(ParameterNameConstants.VersionParameter), this._tableAlias);
+                whereState = WhereState.And;
                 parameters.Add(database.CreateInParameter(ParameterNameConstants.VersionParameter, DbType.String, maintainableRef.AgencyId));
             }
 
             if (maintainableRef.HasAgencyId())
             {
-                sqlCommand.AppendFormat("AND {1}.AGENCY = {0} ", database.BuildParameterName(ParameterNameConstants.AgencyParameter), this._tableAlias);
+                SqlHelper.AddWhereClause(sqlCommand, whereState, " {1}.AGENCY = {0} ", database.BuildParameterName(ParameterNameConstants.AgencyParameter), this._tableAlias);
+                whereState = WhereState.And;
                 parameters.Add(database.CreateInParameter(ParameterNameConstants.AgencyParameter, DbType.String, maintainableRef.AgencyId));
             }
 
-            return SecurityHelper.AddWhereClauses(maintainableRef, database, sqlCommand, parameters, this._allowedDataflows); 
+            return SecurityHelper.AddWhereClauses(maintainableRef, database, sqlCommand, parameters, this._allowedDataflows, whereState); 
         }
     }
 }

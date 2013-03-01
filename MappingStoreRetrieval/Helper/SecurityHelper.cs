@@ -11,6 +11,7 @@
 // --------------------------------------------------------------------------------------------------------------------
 namespace Estat.Sri.MappingStoreRetrieval.Helper
 {
+    using System;
     using System.Collections.Generic;
     using System.Data;
     using System.Data.Common;
@@ -68,24 +69,25 @@ namespace Estat.Sri.MappingStoreRetrieval.Helper
         /// Add where clauses and populate <paramref name="parameters"/>
         /// </summary>
         /// <param name="maintainableRef">
-        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
+        ///     The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
         /// </param>
         /// <param name="database">
-        /// The database.
+        ///     The database.
         /// </param>
         /// <param name="sqlCommand">
-        /// The SQL command.
+        ///     The SQL command.
         /// </param>
         /// <param name="parameters">
-        /// The parameters.
+        ///     The parameters.
         /// </param>
         /// <param name="allowedDataflows">
-        /// The allowed dataflows.
+        ///     The allowed dataflows.
         /// </param>
+        /// <param name="whereState">the current state of the WHERE clause in <paramref name="sqlCommand"/></param>
         /// <returns>
         /// The <paramref name="parameters"/>
         /// </returns>
-        public static IList<DbParameter> AddWhereClauses(IMaintainableRefObject maintainableRef, Database database, StringBuilder sqlCommand, IList<DbParameter> parameters, ICollection<IMaintainableRefObject> allowedDataflows)
+        public static IList<DbParameter> AddWhereClauses(IMaintainableRefObject maintainableRef, Database database, StringBuilder sqlCommand, IList<DbParameter> parameters, ICollection<IMaintainableRefObject> allowedDataflows, WhereState whereState)
         {
             if (allowedDataflows == null)
             {
@@ -93,8 +95,18 @@ namespace Estat.Sri.MappingStoreRetrieval.Helper
             }
 
             maintainableRef = maintainableRef ?? new MaintainableRefObjectImpl();
+            switch (whereState)
+            {
+                case WhereState.Nothing:
+                    sqlCommand.Append(" WHERE (");
+                    break;
+                case WhereState.Where:
+                    break;
+                case WhereState.And:
+                    sqlCommand.Append(" AND (");
+                    break;
+            }
 
-            sqlCommand.Append(" AND (");
             int lastClause = sqlCommand.Length;
             int count = 0;
             bool addedClauses = false;
@@ -106,6 +118,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Helper
                     string countString = count.ToString(CultureInfo.InvariantCulture);
                     sqlCommand.Append("(");
                     string idParam = ParameterNameConstants.IdParameter + countString;
+                    
                     sqlCommand.AppendFormat(" A.ID = {0} ", database.BuildParameterName(idParam));
                     parameters.Add(database.CreateInParameter(idParam, DbType.String, allowedDataflow.MaintainableId));
 

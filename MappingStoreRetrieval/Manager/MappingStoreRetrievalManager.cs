@@ -558,7 +558,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
             // TODO implement a caching 
             ISet<IMaintainableMutableObject> set = this.GetMutableMaintainables(query);
 
-            ICrossReferenceMutableRetrievalManager crossReference = new CachingCrossReferenceRetrievalManager(set, this._crossReference);
+            ICrossReferenceMutableRetrievalManager crossReference = new CachingCrossReferenceRetrievalManager(set, this);
             foreach (IMaintainableMutableObject maintainableMutableObject in set)
             {
                 set.UnionWith(crossReference.GetCrossReferencedStructures(maintainableMutableObject));

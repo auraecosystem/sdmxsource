@@ -1,0 +1,53 @@
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="SetExtensions.cs" company="Eurostat">
+//   Date Created : 2013-02-25
+//   //   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
+//   //   Licensed under the European Union Public License (EUPL) version 1.1. 
+//   //   If you do not accept this license, you are not allowed to make any use of this file.
+// </copyright>
+// <summary>
+//   The set extensions.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+namespace Estat.Sri.MappingStoreRetrieval.Extensions
+{
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+
+    /// <summary>
+    /// The set extensions.
+    /// </summary>
+    internal static class SetExtensions
+    {
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// Get one or nothing.
+        /// </summary>
+        /// <param name="mutableObjects">
+        /// The mutable objects.
+        /// </param>
+        /// <typeparam name="T">
+        /// The type of the <paramref name="mutableObjects"/>
+        /// </typeparam>
+        /// <returns>
+        /// The <see cref="T"/>.
+        /// </returns>
+        public static T GetOneOrNothing<T>(this ISet<T> mutableObjects)
+        {
+            //// Note do not use SingleOrDefault
+            switch (mutableObjects.Count)
+            {
+                case 0:
+                    return default(T);
+                case 1:
+                    return mutableObjects.First();
+                default:
+                    throw new ArgumentException(ErrorMessages.MoreThanOneArtefact);
+            }
+        }
+
+        #endregion
+    }
+}

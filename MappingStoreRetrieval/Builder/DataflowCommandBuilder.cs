@@ -75,27 +75,33 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
         /// Create the WHERE clause from the <paramref name="maintainableRef"/>  and write it to <paramref name="sqlCommand"/>
         /// </summary>
         /// <param name="maintainableRef">
-        /// The maintainable Ref.
+        ///     The maintainable Ref.
         /// </param>
         /// <param name="database">
-        /// The database.
+        ///     The database.
         /// </param>
         /// <param name="sqlCommand">
-        /// The output string buffer
+        ///     The output string buffer
         /// </param>
+        /// <param name="whereState">the current state of the WHERE clause in <paramref name="sqlCommand"/></param>
         /// <returns>
         /// The list of <see cref="DbParameter"/>
         /// </returns>
-        protected override IList<DbParameter> CreateArtefactWhereClause(IMaintainableRefObject maintainableRef, Database database, StringBuilder sqlCommand)
+        protected override IList<DbParameter> CreateArtefactWhereClause(IMaintainableRefObject maintainableRef, Database database, StringBuilder sqlCommand, WhereState whereState)
         {
-            IList<DbParameter> parameters = base.CreateArtefactWhereClause(maintainableRef, database, sqlCommand);
+            IList<DbParameter> parameters = base.CreateArtefactWhereClause(maintainableRef, database, sqlCommand, whereState);
+            if (parameters.Count > 0)
+            {
+                whereState = WhereState.And;
+            }
 
             if (this._filter == DataflowFilter.Production)
             {
-                sqlCommand.Append(DataflowConstant.ProductionWhereClause);
+                SqlHelper.AddWhereClause(sqlCommand, whereState, DataflowConstant.ProductionWhereClause);
+                whereState = WhereState.And;
             }
 
-            return SecurityHelper.AddWhereClauses(maintainableRef, database, sqlCommand, parameters, this._allowedDataflows);
+            return SecurityHelper.AddWhereClauses(maintainableRef, database, sqlCommand, parameters, this._allowedDataflows, whereState);
         }
 
         #endregion

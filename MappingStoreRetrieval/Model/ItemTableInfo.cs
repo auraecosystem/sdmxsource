@@ -24,7 +24,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Model
         public string ForeignKey { get; set; }
 
         /// <summary>
-        ///     Gets or sets the foreign key.
+        ///     Gets or sets the parent item. If any.
         /// </summary>
         public string ParentItem { get; set; }
 

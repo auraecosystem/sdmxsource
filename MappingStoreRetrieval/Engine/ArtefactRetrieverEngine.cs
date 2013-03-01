@@ -19,6 +19,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
 
     using Estat.Sri.MappingStoreRetrieval.Builder;
     using Estat.Sri.MappingStoreRetrieval.Constants;
+    using Estat.Sri.MappingStoreRetrieval.Extensions;
     using Estat.Sri.MappingStoreRetrieval.Helper;
     using Estat.Sri.MappingStoreRetrieval.Manager;
     using Estat.Sri.MappingStoreRetrieval.Model;
@@ -220,33 +221,6 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         ///     The <see cref="T" />.
         /// </returns>
         protected abstract T CreateArtefact();
-
-        /// <summary>
-        /// Get one or nothing from <paramref name="mutableObjects"/>. If there are more than one throws an
-        ///     <see cref="ArgumentException"/>
-        /// </summary>
-        /// <param name="mutableObjects">
-        /// The mutable objects.
-        /// </param>
-        /// <returns>
-        /// The <see cref="T"/>.
-        /// </returns>
-        /// <exception cref="ArgumentException">
-        /// <paramref name="mutableObjects"/> has more than one item
-        /// </exception>
-        protected T GetOneOrNothing(ISet<T> mutableObjects)
-        {
-            //// Note do not use SingleOrDefault
-            switch (mutableObjects.Count)
-            {
-                case 0:
-                    return default(T);
-                case 1:
-                    return mutableObjects.First();
-                default:
-                    throw new ArgumentException(ErrorMessages.MoreThanOneArtefact);
-            }
-        }
 
         /// <summary>
         /// Retrieve the common <see cref="IMaintainableMutableObject"/> information from Mapping Store ARTEFACT table. This method does not retrieve the Names and Description

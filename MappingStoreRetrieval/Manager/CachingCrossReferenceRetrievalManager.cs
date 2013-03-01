@@ -1,5 +1,5 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="CrossReferenceMutableRetrievalManager.cs" company="Eurostat">
+// <copyright file="CachingCrossReferenceRetrievalManager.cs" company="Eurostat">
 //   Date Created : 2013-02-22
 //   //   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
 //   //   Licensed under the European Union Public License (EUPL) version 1.1. 
@@ -13,28 +13,47 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
+
+    using Estat.Sri.MappingStoreRetrieval.Builder;
+    using Estat.Sri.MappingStoreRetrieval.Extensions;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
 
     /// <summary>
-    /// The cross reference mutable retrieval manager.
+    ///     The cross reference mutable retrieval manager.
     /// </summary>
-    ////// TODO for SRA-313
     public class CachingCrossReferenceRetrievalManager : ICrossReferenceMutableRetrievalManager
     {
+        #region Static Fields
+
+        /// <summary>
+        /// The builder that builds a <see cref="IStructureReference"/> from a <see cref="IMaintainableMutableObject"/>
+        /// </summary>
+        private static readonly StructureReferenceFromMutableBuilder _fromMutable = new StructureReferenceFromMutableBuilder();
+
+        /// <summary>
+        /// The builder that builds a <see cref="ISet{IStructureReference}"/> from a <see cref="IIdentifiableMutableObject"/>
+        /// </summary>
+        private static readonly CrossReferenceChildBuilder _childBuilder = new CrossReferenceChildBuilder();
+
+        #endregion
+
         #region Fields
 
         /// <summary>
-        /// The _maintainable mutable objects.
+        ///     The _maintainable mutable objects used as cache.
         /// </summary>
-        private readonly ISet<IMaintainableMutableObject> _maintainableMutableObjects;
+        private readonly Dictionary<IStructureReference, IMaintainableMutableObject> _maintainableMutableObjects;
 
-        private readonly ICrossReferenceMutableRetrievalManager _crossReference;
+        /// <summary>
+        ///     The _cross reference.
+        /// </summary>
+        private readonly ISdmxMutableObjectRetrievalManager _retrievalManager;
 
         #endregion
 
@@ -46,18 +65,28 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <param name="maintainableMutableObjects">
         /// The maintainable mutable objects.
         /// </param>
-        /// <param name="crossReference">
+        /// <param name="retrievalManager">
         /// The cross Reference.
         /// </param>
-        public CachingCrossReferenceRetrievalManager(ISet<IMaintainableMutableObject> maintainableMutableObjects, ICrossReferenceMutableRetrievalManager crossReference)
+        public CachingCrossReferenceRetrievalManager(IEnumerable<IMaintainableMutableObject> maintainableMutableObjects, ISdmxMutableObjectRetrievalManager retrievalManager)
         {
-            if (crossReference == null)
+            if (maintainableMutableObjects == null)
             {
-                throw new ArgumentNullException("crossReference");
+                throw new ArgumentNullException("maintainableMutableObjects");
             }
 
-            this._maintainableMutableObjects = maintainableMutableObjects ?? new HashSet<IMaintainableMutableObject>();
-            this._crossReference = crossReference;
+            if (retrievalManager == null)
+            {
+                throw new ArgumentNullException("retrievalManager");
+            }
+
+            this._maintainableMutableObjects = new Dictionary<IStructureReference, IMaintainableMutableObject>();
+            foreach (IMaintainableMutableObject mutableObject in maintainableMutableObjects)
+            {
+                this._maintainableMutableObjects.Add(_fromMutable.Build(mutableObject), mutableObject);
+            }
+
+            this._retrievalManager = retrievalManager;
         }
 
         #endregion
@@ -92,7 +121,19 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// </returns>
         public IList<IMaintainableMutableObject> GetCrossReferencedStructures(IStructureReference structureReference, params SdmxStructureType[] structures)
         {
-            throw new NotImplementedException();
+            if (structureReference == null)
+            {
+                throw new ArgumentNullException("structureReference");
+            }
+
+            IMaintainableMutableObject maintainableObject;
+            if (!this._maintainableMutableObjects.TryGetValue(structureReference, out maintainableObject))
+            {
+                maintainableObject = this._retrievalManager.GetMutableMaintainables(structureReference).GetOneOrNothing();
+                this._maintainableMutableObjects.Add(structureReference, maintainableObject);
+            }
+
+            return this.GetCrossReferencedStructures(maintainableObject, structures);
         }
 
         /// <summary>
@@ -109,106 +150,43 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// </returns>
         public IList<IMaintainableMutableObject> GetCrossReferencedStructures(IIdentifiableMutableObject identifiable, params SdmxStructureType[] structures)
         {
-            var structureReferences = new HashSet<IStructureReference>();
-            switch (identifiable.StructureType.EnumType)
+            var structureReferences = _childBuilder.Build(identifiable);
+
+            var structureTypeSet = new HashSet<SdmxStructureType>(structures ?? new SdmxStructureType[0]);
+            var ret = new List<IMaintainableMutableObject>();
+            var missingReferences = new List<IStructureReference>();
+            foreach (IStructureReference structureReference in structureReferences)
             {
-                    case SdmxStructureEnumType.Dataflow:
-                     // TODO categorisations
+                if (structureTypeSet.Count == 0 || structureTypeSet.Contains(structureReference.MaintainableStructureEnumType))
+                {
+                    IMaintainableMutableObject maintainableObject;
+                    if (!this._maintainableMutableObjects.TryGetValue(structureReference, out maintainableObject))
                     {
-                        var dataflow = identifiable as IDataflowMutableObject;
-                        if (dataflow != null)
-                        {
-                            structureReferences.Add(dataflow.DataStructureRef);
-                        }
+                        maintainableObject = structureReference.MaintainableReference.HasVersion()
+                                                 ? this._retrievalManager.GetMutableMaintainables(structureReference).GetOneOrNothing()
+                                                 : this._retrievalManager.GetMutableMaintainable(structureReference);
+
+                        this._maintainableMutableObjects.Add(structureReference, maintainableObject);
                     }
 
-                    break;
-                    case SdmxStructureEnumType.Categorisation:
+                    if (maintainableObject != null)
                     {
-                        var categorisation = identifiable as ICategorisationMutableObject;
-                        if (categorisation != null)
-                        {
-                            structureReferences.Add(categorisation.CategoryReference); 
-                            structureReferences.Add(categorisation.StructureReference);
-                        }
+                        ret.Add(maintainableObject);
                     }
-
-                    break;
-                    case SdmxStructureEnumType.CategoryScheme:
-                    // TODO v2.0 DataflowRef
-                    break;
-                    case SdmxStructureEnumType.Category:
-                    // TODO v2.0 DataflowRef
-                    break;
-                    case SdmxStructureEnumType.Component:
-                    case SdmxStructureEnumType.Dimension:
-                    case SdmxStructureEnumType.PrimaryMeasure:
-                    case SdmxStructureEnumType.MeasureDimension:
-                    case SdmxStructureEnumType.TimeDimension:
-                    case SdmxStructureEnumType.CrossSectionalMeasure:
+                    else
                     {
-                        AddReferences(identifiable as IComponentMutableObject, structureReferences);
+                        missingReferences.Add(structureReference);
                     }
-
-                    break;
-
-                case SdmxStructureEnumType.Dsd:
-                    {
-                        var dsd = identifiable as IDataStructureMutableObject;
-                        if (dsd != null)
-                        {
-                            AddReferences(dsd.Dimensions, structureReferences);
-
-                            if (dsd.AttributeList != null)
-                            {
-                                AddReferences(dsd.AttributeList.Attributes, structureReferences);
-                            }
-
-                            AddReferences(dsd.PrimaryMeasure, structureReferences);
-
-                            var crossDsd = dsd as ICrossSectionalDataStructureMutableObject;
-                            if (crossDsd != null)
-                            {
-                                AddReferences(crossDsd.CrossSectionalMeasures, structureReferences);
-                                structureReferences.UnionWith(crossDsd.MeasureDimensionCodelistMapping.Values);
-                            }
-                        }
-                    }
-
-                    break;
-
-                    case SdmxStructureEnumType.HierarchicalCodelist:
-                    // TODO SRA-313
-                    break;
-
+                }
             }
 
-            List<IMaintainableMutableObject> ret = new List<IMaintainableMutableObject>();
-            foreach (var structureReference in structureReferences)
+            if (missingReferences.Count > 0)
             {
-                ret.AddRange(this.GetCrossReferencedStructures(structureReference, structures));
+                // FIXME TODO verify that we should throw and what.
+                throw new ReferenceException(ExceptionCode.ReferenceErrorUnresolvable, missingReferences.Cast<object>().ToArray());
             }
 
             return ret;
-        }
-
-        private static void AddReferences<T>(IEnumerable<T> components, ICollection<IStructureReference> structureReferences) where T : IComponentMutableObject
-        {
-            foreach (var component in components)
-            {
-                AddReferences(component, structureReferences);
-            }
-        }
-        private static void AddReferences(IComponentMutableObject component, ICollection<IStructureReference> structureReferences)
-        {
-            if (component != null)
-            {
-                structureReferences.Add(component.ConceptRef);
-                if (component.Representation != null && component.Representation.Representation != null)
-                {
-                    structureReferences.Add(component.Representation.Representation);
-                }
-            }
         }
 
         /// <summary>
@@ -246,5 +224,6 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         }
 
         #endregion
+
     }
 }
