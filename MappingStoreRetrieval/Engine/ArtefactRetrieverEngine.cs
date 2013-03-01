@@ -15,11 +15,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     using System.Collections.Generic;
     using System.Data;
     using System.Data.Common;
-    using System.Linq;
 
     using Estat.Sri.MappingStoreRetrieval.Builder;
     using Estat.Sri.MappingStoreRetrieval.Constants;
-    using Estat.Sri.MappingStoreRetrieval.Extensions;
     using Estat.Sri.MappingStoreRetrieval.Helper;
     using Estat.Sri.MappingStoreRetrieval.Manager;
     using Estat.Sri.MappingStoreRetrieval.Model;
@@ -71,6 +69,11 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// </summary>
         private readonly SqlQueryInfo _sqlQueryInfoLatest;
 
+        /// <summary>
+        /// The artefact parents SQL builder.
+        /// </summary>
+        private readonly ArtefactParentsSqlBuilder _artefactParentsSqlBuilder;
+
         #endregion
 
         #region Constructors and Destructors
@@ -105,6 +108,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                 this._artefactSqlBuilder = new ArtefactSqlBuilder(orderBy);
                 this._sqlQueryInfo = this._artefactSqlBuilder.Build(tableInfo);
                 this._sqlQueryInfoLatest = this._latestArtefactSqlBuilder.Build(tableInfo);
+                this._artefactParentsSqlBuilder = new ArtefactParentsSqlBuilder(orderBy);
             }
         }
 
@@ -197,6 +201,47 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         public abstract ISet<T> Retrieve(IMaintainableRefObject maintainableRef, StructureQueryDetail detail);
 
         /// <summary>
+        /// Retrieve the set of <see cref="IMaintainableMutableObject"/> from Mapping Store that references
+        ///     <paramref name="referencedStructure"/>
+        ///     .
+        /// </summary>
+        /// <param name="referencedStructure">
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION. This is the referenced structure.
+        /// </param>
+        /// <param name="detail">
+        /// The <see cref="StructureQueryDetail"/> which controls if the output will include details or not.
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="referencedStructure"/> is null.
+        /// </exception>
+        /// <returns>
+        /// The <see cref="ISet{IMaintainableMutableObject}"/>.
+        /// </returns>
+        public ISet<T> RetrieveFromReferenced(IStructureReference referencedStructure, StructureQueryDetail detail)
+        {
+            if (referencedStructure == null)
+            {
+                throw new ArgumentNullException("referencedStructure");
+            }
+
+            string innerJoin = this.GetReferencedFromInnerJoins(referencedStructure.MaintainableStructureEnumType.EnumType);
+
+            ISet<T> mutableObjects;
+            if (innerJoin != null)
+            {
+                SqlQueryInfo sqlQueryInfo = this._artefactParentsSqlBuilder.Build(innerJoin);
+                var artefactSqlQuery = new ArtefactSqlQuery(sqlQueryInfo, referencedStructure.MaintainableReference);
+                mutableObjects = this.RetrieveArtefacts(artefactSqlQuery, detail);
+            }
+            else
+            {
+                mutableObjects = new HashSet<T>();
+            }
+
+            return mutableObjects;
+        }
+
+        /// <summary>
         /// Retrieve the <see cref="IMaintainableMutableObject"/> with the latest version group by ID and AGENCY from Mapping Store.
         /// </summary>
         /// <param name="maintainableRef">
@@ -221,6 +266,20 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         ///     The <see cref="T" />.
         /// </returns>
         protected abstract T CreateArtefact();
+
+        /// <summary>
+        /// Returns the referenced from inner joins to use with <see cref="ArtefactParentsSqlBuilder"/>
+        /// </summary>
+        /// <param name="structureEnumType">
+        /// The structure  type.
+        /// </param>
+        /// <returns>
+        /// The referenced from inner joins
+        /// </returns>
+        protected virtual string GetReferencedFromInnerJoins(SdmxStructureEnumType structureEnumType)
+        {
+            return null;
+        }
 
         /// <summary>
         /// Retrieve the common <see cref="IMaintainableMutableObject"/> information from Mapping Store ARTEFACT table. This method does not retrieve the Names and Description

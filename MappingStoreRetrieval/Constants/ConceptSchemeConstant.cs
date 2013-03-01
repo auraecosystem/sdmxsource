@@ -9,6 +9,7 @@
 // -----------------------------------------------------------------------
 namespace Estat.Sri.MappingStoreRetrieval.Constants
 {
+    using Estat.Sri.MappingStoreRetrieval.Builder;
     using Estat.Sri.MappingStoreRetrieval.Model;
 
     /// <summary>
@@ -21,6 +22,12 @@ namespace Estat.Sri.MappingStoreRetrieval.Constants
         /// </summary>
         public const string ItemOrderBy = " ORDER BY T.CON_ID";
 
+        /// <summary>
+        ///     The referencing from DSD.P table the "parent" and A is the referenced <see cref="ArtefactParentsSqlBuilder.SqlQueryFormat"/>
+        /// </summary>
+        public const string ReferencingFromDsd =
+            " INNER JOIN COMPONENT C ON C.DSD_ID = P.ART_ID INNER JOIN CONCEPT CON ON C.CON_ID = CON.CON_ID INNER JOIN ARTEFACT A ON CON.CON_SCH_ID = A.ART_ID";
+        
         /// <summary>
         /// The _table info.
         /// </summary>

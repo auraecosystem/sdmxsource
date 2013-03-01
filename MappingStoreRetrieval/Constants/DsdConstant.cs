@@ -9,6 +9,7 @@
 // -----------------------------------------------------------------------
 namespace Estat.Sri.MappingStoreRetrieval.Constants
 {
+    using Estat.Sri.MappingStoreRetrieval.Builder;
     using Estat.Sri.MappingStoreRetrieval.Model;
 
     /// <summary>
@@ -38,6 +39,11 @@ namespace Estat.Sri.MappingStoreRetrieval.Constants
         /// The component order by.
         /// </summary>
         public const string ComponentOrderBy = "ORDER BY COMP.COMP_ID ";
+
+        /// <summary>
+        /// The referenced by dataflow P table the "parent" and A is the referenced <see cref="ArtefactParentsSqlBuilder.SqlQueryFormat"/>.
+        /// </summary>
+        public const string ReferencedByDataflow = " INNER JOIN DATAFLOW D ON D.DF_ID = P.ART_ID INNER JOIN ARTEFACT A ON D.DSD_ID = A.ART_ID ";
 
         /// <summary>
         /// The _table info.

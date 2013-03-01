@@ -109,6 +109,7 @@
     <Compile Include="Helper\DataReaderHelper.cs" />
     <Compile Include="Helper\SecurityHelper.cs" />
     <Compile Include="Helper\SqlHelper.cs" />
+    <Compile Include="Manager\CachedRetrievalManager.cs" />
     <Compile Include="Manager\CachingCrossReferenceRetrievalManager.cs" />
     <Compile Include="Manager\Database.cs" />
     <Compile Include="Manager\ICrossReferenceMutableRetrievalManager.cs" />
@@ -119,9 +120,6 @@
     <Compile Include="Model\ArtefactSqlQuery.cs" />
     <Compile Include="Model\ItemSqlQuery.cs" />
     <Compile Include="Model\ItemTableInfo.cs" />
-    <Compile Include="Model\JoinInfo.cs" />
-    <Compile Include="Model\OnPair.cs" />
-    <Compile Include="Model\ReferencingArtefactTableInfo.cs" />
     <Compile Include="Model\RetrievalSettings.cs" />
     <Compile Include="Model\SqlQueryBase.cs" />
     <Compile Include="Model\SqlQueryInfo.cs" />

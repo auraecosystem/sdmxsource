@@ -56,6 +56,20 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// </returns>
         TMaint RetrieveLatest(IMaintainableRefObject maintainableRef, StructureQueryDetail detail);
 
+        /// <summary>
+        /// Retrieve the set of <see cref="IMaintainableMutableObject"/> from Mapping Store that references <paramref name="referencedStructure"/>.
+        /// </summary>
+        /// <param name="referencedStructure">
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION. This is the referenced structure.
+        /// </param>
+        /// <param name="detail">
+        /// The <see cref="StructureQueryDetail"/> which controls if the output will include details or not.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ISet{IMaintainableMutableObject}"/>.
+        /// </returns>
+        ISet<TMaint> RetrieveFromReferenced(IStructureReference referencedStructure, StructureQueryDetail detail);
+
         #endregion
     }
 }

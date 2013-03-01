@@ -148,6 +148,28 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         #region Methods
 
         /// <summary>
+        /// Returns the referenced from inner joins to use with <see cref="ArtefactParentsSqlBuilder"/>
+        /// </summary>
+        /// <param name="structureEnumType">
+        /// The structure  type.
+        /// </param>
+        /// <returns>
+        /// The referenced from inner joins
+        /// </returns>
+        protected override string GetReferencedFromInnerJoins(SdmxStructureEnumType structureEnumType)
+        {
+            string innerJoin = null;
+            switch (structureEnumType)
+            {
+                    case SdmxStructureEnumType.Dsd:
+                    innerJoin = DsdConstant.ReferencedByDataflow;
+                    break;
+            }
+
+            return innerJoin;
+        }
+
+        /// <summary>
         /// Retrieve details for the specified <paramref name="artefact"/> with MAPPING STORE ARTEFACT.ART_ID equal to
         ///     <paramref name="sysId"/>
         /// </summary>

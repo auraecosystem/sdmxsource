@@ -11,6 +11,7 @@
 // --------------------------------------------------------------------------------------------------------------------
 namespace Estat.Sri.MappingStoreRetrieval.Constants
 {
+    using Estat.Sri.MappingStoreRetrieval.Builder;
     using Estat.Sri.MappingStoreRetrieval.Model;
 
     /// <summary>
@@ -26,13 +27,13 @@ namespace Estat.Sri.MappingStoreRetrieval.Constants
         public const string ItemOrderBy = " ORDER BY T.LCD_ID";
 
         /// <summary>
-        ///     The referencing from HCL
+        ///     The referencing from HCL. P table the "parent" and A is the referenced <see cref="ArtefactParentsSqlBuilder.SqlQueryFormat"/>
         /// </summary>
         public const string ReferencingFromHcl =
             " INNER JOIN HCL ON HCL.HCL_ID = P.ART_ID INNER JOIN HIERARCHY h ON h.HCL_ID = HCL.HCL_ID INNER JOIN HCL_CODE hc ON hc.H_ID = h.H_ID INNER JOIN DSD_CODE dc ON dc.LCD_ID = hc.LCD_ID INNER JOIN ARTEFACT A ON dc.CL_ID = A.ART_ID";
 
         /// <summary>
-        ///     The referencing from HCL
+        ///     The referencing from DSD.P table the "parent" and A is the referenced <see cref="ArtefactParentsSqlBuilder.SqlQueryFormat"/>
         /// </summary>
         public const string ReferencingFromDsd =
             " INNER JOIN COMPONENT C ON C.DSD_ID = P.ART_ID INNER JOIN ARTEFACT A ON C.CL_ID = A.ART_ID";
