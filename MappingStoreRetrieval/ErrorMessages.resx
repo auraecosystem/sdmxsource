@@ -181,4 +181,7 @@
   <data name="CrossReferenceNotSet" xml:space="preserve">
     <value>CrossReference not set. Set the CrossReference property to a ICrossReferenceMutableRetrievalManager instance before calling this method.</value>
   </data>
+    <data name="CrossReferenceIdentifiable" xml:space="preserve">
+    <value>Not implemented getting references from non-maintainable types : </value>
+  </data>
 </root>

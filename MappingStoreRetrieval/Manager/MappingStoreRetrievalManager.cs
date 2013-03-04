@@ -16,10 +16,10 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
     using System.Configuration;
 
     using Estat.Sri.MappingStoreRetrieval.Engine;
+    using Estat.Sri.MappingStoreRetrieval.Helper;
     using Estat.Sri.MappingStoreRetrieval.Model;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
@@ -34,54 +34,28 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
     /// <summary>
     ///     The mapping store retrieval manager.
     /// </summary>
-    public class MappingStoreRetrievalManager : ISdmxMutableObjectRetrievalManager
+    public class MappingStoreRetrievalManager : RetrievalManagerBase
     {
+        /// <summary>
+        /// The allowed dataflows.
+        /// </summary>
+        private readonly ICollection<IMaintainableRefObject> _allowedDataflows;
+
         #region Fields
+        /// <summary>
+        /// The mapping store database
+        /// </summary>
+        private readonly Database _mappingStoreDB;
 
         /// <summary>
-        ///     The categorisation from dataflow retrieval engine.
+        /// The retrieval engine container.
         /// </summary>
-        private readonly IRetrievalEngine<ICategorisationMutableObject> _categorisationFromDataflowRetrievalEngine;
-
-        /// <summary>
-        ///     The category scheme retrieval engine.
-        /// </summary>
-        private readonly IRetrievalEngine<ICategorySchemeMutableObject> _categorySchemeRetrievalEngine;
-
-        /// <summary>
-        ///     The code list retrieval engine.
-        /// </summary>
-        private readonly IRetrievalEngine<ICodelistMutableObject> _codeListRetrievalEngine;
-
-        /// <summary>
-        ///     The concept scheme retrieval engine.
-        /// </summary>
-        private readonly IRetrievalEngine<IConceptSchemeMutableObject> _conceptSchemeRetrievalEngine;
-
-        /// <summary>
-        ///     The dataflow retrieval engine.
-        /// </summary>
-        private readonly IRetrievalEngine<IDataflowMutableObject> _dataflowRetrievalEngine;
+        private readonly RetrievalEngineContainer _retrievalEngineContainer;
 
         /// <summary>
         ///     The _detail.
         /// </summary>
         private readonly StructureQueryDetail _detail;
-
-        /// <summary>
-        ///     The DSD retrieval engine.
-        /// </summary>
-        private readonly IRetrievalEngine<IDataStructureMutableObject> _dsdRetrievalEngine;
-
-        /// <summary>
-        ///     The HCL retrieval engine.
-        /// </summary>
-        private readonly IRetrievalEngine<IHierarchicalCodelistMutableObject> _hclRetrievalEngine;
-
-        /// <summary>
-        ///     The cross reference retrieval manager implementation.
-        /// </summary>
-        private readonly ICrossReferenceMutableRetrievalManager _crossReference;
 
         #endregion
 
@@ -116,17 +90,33 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// Initializes a new instance of the <see cref="MappingStoreRetrievalManager"/> class.
         /// </summary>
         /// <param name="detail">
-        ///     The <see cref="StructureQueryDetail"/> which controls if the output will include details or not.
+        /// The <see cref="StructureQueryDetail"/> which controls if the output will include details or not.
         /// </param>
         /// <param name="connectionStringSettings">
-        ///     The connection string settings.
+        /// The connection string settings.
         /// </param>
         /// <param name="allowedDataflows">
-        ///     The allowed dataflows.
+        /// The allowed dataflows.
         /// </param>
-        ///// [Obsolete("Use either  MappingStoreRetrievalManager(ConnectionStringSettings connectionStringSettings, RetrievalSettings settings) or MappingStoreRetrievalManager(Database mappingStoreDB, RetrievalSettings settings)")]
         public MappingStoreRetrievalManager(StructureQueryDetail detail, ConnectionStringSettings connectionStringSettings, ICollection<IMaintainableRefObject> allowedDataflows)
             : this(connectionStringSettings, new RetrievalSettings(allowedDataflows, null, detail))
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MappingStoreRetrievalManager"/> class.
+        /// </summary>
+        /// <param name="mappingStoreDB">
+        /// The mapping Store DB.
+        /// </param>
+        /// <param name="detail">
+        /// The <see cref="StructureQueryDetail"/> which controls if the output will include details or not.
+        /// </param>
+        /// <param name="allowedDataflows">
+        /// The allowed dataflows.
+        /// </param>
+        public MappingStoreRetrievalManager(Database mappingStoreDB, StructureQueryDetail detail, ICollection<IMaintainableRefObject> allowedDataflows)
+            : this(mappingStoreDB, new RetrievalSettings(allowedDataflows, null, detail))
         {
         }
 
@@ -151,17 +141,12 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
                 throw new ArgumentNullException("settings");
             }
 
+            this._mappingStoreDB = mappingStoreDB;
             this._detail = settings.QueryDetail == StructureQueryDetail.Null ? StructureQueryDetail.Full : settings.QueryDetail;
-
-            this._crossReference = settings.CrossReference;
             ICollection<IMaintainableRefObject> allowedDataflows = settings.HasAllowedDataflows ? settings.AllowedDataflows : null;
-            this._categorisationFromDataflowRetrievalEngine = new CategorisationFromDataflowRetrievalEngine(mappingStoreDB, allowedDataflows);
-            this._categorySchemeRetrievalEngine = new CategorySchemeRetrievalEngine(mappingStoreDB);
-            this._codeListRetrievalEngine = new CodeListRetrievalEngine(mappingStoreDB);
-            this._conceptSchemeRetrievalEngine = new ConceptSchemeRetrievalEngine(mappingStoreDB);
-            this._dataflowRetrievalEngine = new DataflowRetrievalEngine(mappingStoreDB, allowedDataflows);
-            this._dsdRetrievalEngine = new DsdRetrievalEngine(mappingStoreDB);
-            this._hclRetrievalEngine = new HierarchicalCodeListRetrievealEngine(mappingStoreDB);
+            this._allowedDataflows = allowedDataflows;
+
+            this._retrievalEngineContainer = new RetrievalEngineContainer(mappingStoreDB, allowedDataflows);
         }
 
         #endregion
@@ -179,7 +164,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IAgencySchemeMutableObject"/> .
         /// </returns>
-        public IAgencySchemeMutableObject GetMutableAgencyScheme(IMaintainableRefObject xref)
+        public override IAgencySchemeMutableObject GetMutableAgencyScheme(IMaintainableRefObject xref)
         {
             throw new NotImplementedException();
         }
@@ -194,7 +179,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IAgencySchemeMutableObject> GetMutableAgencySchemeObjects(IMaintainableRefObject xref)
+        public override ISet<IAgencySchemeMutableObject> GetMutableAgencySchemeObjects(IMaintainableRefObject xref)
         {
             throw new NotImplementedException();
         }
@@ -210,10 +195,10 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="ICategorisationMutableObject"/> .
         /// </returns>
-        public ICategorisationMutableObject GetMutableCategorisation(IMaintainableRefObject xref)
+        public override ICategorisationMutableObject GetMutableCategorisation(IMaintainableRefObject xref)
         {
             //// TODO Change this when mapping store is modified to host proper categorisation artefacts
-            return this._categorisationFromDataflowRetrievalEngine.RetrieveLatest(xref, this._detail);
+            return this._retrievalEngineContainer.CategorisationFromDataflowRetrievalEngine.RetrieveLatest(xref, this._detail);
         }
 
         /// <summary>
@@ -226,10 +211,10 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<ICategorisationMutableObject> GetMutableCategorisationObjects(IMaintainableRefObject xref)
+        public override ISet<ICategorisationMutableObject> GetMutableCategorisationObjects(IMaintainableRefObject xref)
         {
             //// TODO Change this when mapping store is modified to host proper categorisation artefacts
-            return this._categorisationFromDataflowRetrievalEngine.Retrieve(xref, this._detail);
+            return this._retrievalEngineContainer.CategorisationFromDataflowRetrievalEngine.Retrieve(xref, this._detail);
         }
 
         /// <summary>
@@ -243,9 +228,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="ICategorySchemeMutableObject"/> .
         /// </returns>
-        public ICategorySchemeMutableObject GetMutableCategoryScheme(IMaintainableRefObject xref)
+        public override ICategorySchemeMutableObject GetMutableCategoryScheme(IMaintainableRefObject xref)
         {
-            return this._categorySchemeRetrievalEngine.RetrieveLatest(xref, this._detail);
+            return this._retrievalEngineContainer.CategorySchemeRetrievalEngine.RetrieveLatest(xref, this._detail);
         }
 
         /// <summary>
@@ -258,9 +243,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<ICategorySchemeMutableObject> GetMutableCategorySchemeObjects(IMaintainableRefObject xref)
+        public override ISet<ICategorySchemeMutableObject> GetMutableCategorySchemeObjects(IMaintainableRefObject xref)
         {
-            return this._categorySchemeRetrievalEngine.Retrieve(xref, this._detail);
+            return this._retrievalEngineContainer.CategorySchemeRetrievalEngine.Retrieve(xref, this._detail);
         }
 
         /// <summary>
@@ -274,9 +259,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="ICodelistMutableObject"/> .
         /// </returns>
-        public ICodelistMutableObject GetMutableCodelist(IMaintainableRefObject xref)
+        public override ICodelistMutableObject GetMutableCodelist(IMaintainableRefObject xref)
         {
-            return this._codeListRetrievalEngine.RetrieveLatest(xref, this._detail);
+            return this._retrievalEngineContainer.CodeListRetrievalEngine.RetrieveLatest(xref, this._detail);
         }
 
         /// <summary>
@@ -289,9 +274,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<ICodelistMutableObject> GetMutableCodelistObjects(IMaintainableRefObject xref)
+        public override ISet<ICodelistMutableObject> GetMutableCodelistObjects(IMaintainableRefObject xref)
         {
-            return this._codeListRetrievalEngine.Retrieve(xref, this._detail);
+            return this._retrievalEngineContainer.CodeListRetrievalEngine.Retrieve(xref, this._detail);
         }
 
         /// <summary>
@@ -305,9 +290,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IConceptSchemeMutableObject"/> .
         /// </returns>
-        public IConceptSchemeMutableObject GetMutableConceptScheme(IMaintainableRefObject xref)
+        public override IConceptSchemeMutableObject GetMutableConceptScheme(IMaintainableRefObject xref)
         {
-            return this._conceptSchemeRetrievalEngine.RetrieveLatest(xref, this._detail);
+            return this._retrievalEngineContainer.ConceptSchemeRetrievalEngine.RetrieveLatest(xref, this._detail);
         }
 
         /// <summary>
@@ -320,9 +305,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IConceptSchemeMutableObject> GetMutableConceptSchemeObjects(IMaintainableRefObject xref)
+        public override ISet<IConceptSchemeMutableObject> GetMutableConceptSchemeObjects(IMaintainableRefObject xref)
         {
-            return this._conceptSchemeRetrievalEngine.Retrieve(xref, this._detail);
+            return this._retrievalEngineContainer.ConceptSchemeRetrievalEngine.Retrieve(xref, this._detail);
         }
 
         /// <summary>
@@ -336,7 +321,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IDataConsumerSchemeMutableObject"/> .
         /// </returns>
-        public IDataConsumerSchemeMutableObject GetMutableDataConsumerScheme(IMaintainableRefObject xref)
+        public override IDataConsumerSchemeMutableObject GetMutableDataConsumerScheme(IMaintainableRefObject xref)
         {
             throw new NotImplementedException();
         }
@@ -351,7 +336,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IDataConsumerSchemeMutableObject> GetMutableDataConsumerSchemeObjects(IMaintainableRefObject xref)
+        public override ISet<IDataConsumerSchemeMutableObject> GetMutableDataConsumerSchemeObjects(IMaintainableRefObject xref)
         {
             throw new NotImplementedException();
         }
@@ -367,7 +352,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IDataProviderSchemeMutableObject"/> .
         /// </returns>
-        public IDataProviderSchemeMutableObject GetMutableDataProviderScheme(IMaintainableRefObject xref)
+        public override IDataProviderSchemeMutableObject GetMutableDataProviderScheme(IMaintainableRefObject xref)
         {
             throw new NotImplementedException();
         }
@@ -382,7 +367,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IDataProviderSchemeMutableObject> GetMutableDataProviderSchemeObjects(IMaintainableRefObject xref)
+        public override ISet<IDataProviderSchemeMutableObject> GetMutableDataProviderSchemeObjects(IMaintainableRefObject xref)
         {
             throw new NotImplementedException();
         }
@@ -398,9 +383,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IDataStructureMutableObject"/> .
         /// </returns>
-        public IDataStructureMutableObject GetMutableDataStructure(IMaintainableRefObject xref)
+        public override IDataStructureMutableObject GetMutableDataStructure(IMaintainableRefObject xref)
         {
-            return this._dsdRetrievalEngine.RetrieveLatest(xref, this._detail);
+            return this._retrievalEngineContainer.DSDRetrievalEngine.RetrieveLatest(xref, this._detail);
         }
 
         /// <summary>
@@ -413,9 +398,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IDataStructureMutableObject> GetMutableDataStructureObjects(IMaintainableRefObject xref)
+        public override ISet<IDataStructureMutableObject> GetMutableDataStructureObjects(IMaintainableRefObject xref)
         {
-            return this._dsdRetrievalEngine.Retrieve(xref, this._detail);
+            return this._retrievalEngineContainer.DSDRetrievalEngine.Retrieve(xref, this._detail);
         }
 
         /// <summary>
@@ -429,9 +414,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IDataflowMutableObject"/> .
         /// </returns>
-        public IDataflowMutableObject GetMutableDataflow(IMaintainableRefObject xref)
+        public override IDataflowMutableObject GetMutableDataflow(IMaintainableRefObject xref)
         {
-            return this._dataflowRetrievalEngine.RetrieveLatest(xref, this._detail);
+            return this._retrievalEngineContainer.DataflowRetrievalEngine.RetrieveLatest(xref, this._detail);
         }
 
         /// <summary>
@@ -444,9 +429,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IDataflowMutableObject> GetMutableDataflowObjects(IMaintainableRefObject xref)
+        public override ISet<IDataflowMutableObject> GetMutableDataflowObjects(IMaintainableRefObject xref)
         {
-            return this._dataflowRetrievalEngine.Retrieve(xref, this._detail);
+            return this._retrievalEngineContainer.DataflowRetrievalEngine.Retrieve(xref, this._detail);
         }
 
         /// <summary>
@@ -460,9 +445,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IHierarchicalCodelistMutableObject"/> .
         /// </returns>
-        public IHierarchicalCodelistMutableObject GetMutableHierarchicCodeList(IMaintainableRefObject xref)
+        public override IHierarchicalCodelistMutableObject GetMutableHierarchicCodeList(IMaintainableRefObject xref)
         {
-            return this._hclRetrievalEngine.RetrieveLatest(xref, this._detail);
+            return this._retrievalEngineContainer.HclRetrievalEngine.RetrieveLatest(xref, this._detail);
         }
 
         /// <summary>
@@ -475,62 +460,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IHierarchicalCodelistMutableObject> GetMutableHierarchicCodeListObjects(IMaintainableRefObject xref)
+        public override ISet<IHierarchicalCodelistMutableObject> GetMutableHierarchicCodeListObjects(IMaintainableRefObject xref)
         {
-            return this._hclRetrievalEngine.Retrieve(xref, this._detail);
-        }
-
-        /// <summary>
-        /// Gets a set of maintainable objects which includes the maintainable being queried for, defined by the StructureQueryObject parameter.
-        ///     <p/>
-        ///     Expects only ONE maintainable to be returned from this query
-        /// </summary>
-        /// <param name="query">
-        /// The query.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IMaintainableMutableObject"/> .
-        /// </returns>
-        public IMaintainableMutableObject GetMutableMaintainable(IStructureReference query)
-        {
-            IMaintainableRefObject xref = query.MaintainableReference;
-            switch (query.MaintainableStructureEnumType.EnumType)
-            {
-                case SdmxStructureEnumType.AgencyScheme:
-                    return this.GetMutableAgencyScheme(xref);
-                case SdmxStructureEnumType.DataConsumerScheme:
-                    return this.GetMutableDataConsumerScheme(xref);
-                case SdmxStructureEnumType.DataProviderScheme:
-                    return this.GetMutableDataProviderScheme(xref);
-                case SdmxStructureEnumType.Categorisation:
-                    return this.GetMutableCategorisation(xref);
-                case SdmxStructureEnumType.CategoryScheme:
-                    return this.GetMutableCategoryScheme(xref);
-                case SdmxStructureEnumType.CodeList:
-                    return this.GetMutableCodelist(xref);
-                case SdmxStructureEnumType.ConceptScheme:
-                    return this.GetMutableConceptScheme(xref);
-                case SdmxStructureEnumType.Dataflow:
-                    return this.GetMutableDataflow(xref);
-                case SdmxStructureEnumType.HierarchicalCodelist:
-                    return this.GetMutableHierarchicCodeList(xref);
-                case SdmxStructureEnumType.Dsd:
-                    return this.GetMutableDataStructure(xref);
-                case SdmxStructureEnumType.MetadataFlow:
-                    return this.GetMutableMetadataflow(xref);
-                case SdmxStructureEnumType.Msd:
-                    return this.GetMutableMetadataStructure(xref);
-                case SdmxStructureEnumType.OrganisationUnitScheme:
-                    return this.GetMutableOrganisationUnitScheme(xref);
-                case SdmxStructureEnumType.Process:
-                    return this.GetMutableProcessObject(xref);
-                case SdmxStructureEnumType.ReportingTaxonomy:
-                    return this.GetMutableReportingTaxonomy(xref);
-                case SdmxStructureEnumType.StructureSet:
-                    return this.GetMutableStructureSet(xref);
-                default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, query.TargetReference);
-            }
+            return this._retrievalEngineContainer.HclRetrievalEngine.Retrieve(xref, this._detail);
         }
 
         /// <summary>
@@ -543,79 +475,27 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="ISet{IMaintainableMutableObject}"/> .
         /// </returns>
-        public ISet<IMaintainableMutableObject> GetMutableMaintainableWithReferences(IStructureReference query)
+        public override ISet<IMaintainableMutableObject> GetMutableMaintainableWithReferences(IStructureReference query)
         {
             if (query == null)
             {
                 throw new ArgumentNullException("query");
             }
 
-            if (this._crossReference == null)
-            {
-                throw new InvalidOperationException(ErrorMessages.CrossReferenceNotSet);
-            }
-
-            // TODO implement a caching 
             ISet<IMaintainableMutableObject> set = this.GetMutableMaintainables(query);
+            //// decorate this class with a caching retrieval manager to reduce SQL Queries for artefacts already retrieved.
+            ISdmxMutableObjectRetrievalManager manager = this._detail == StructureQueryDetail.ReferencedStubs ? new MappingStoreRetrievalManager(this._mappingStoreDB, StructureQueryDetail.AllStubs, this._allowedDataflows) : this;
 
-            ICrossReferenceMutableRetrievalManager crossReference = new CachingCrossReferenceRetrievalManager(set, this);
+            ISdmxMutableObjectRetrievalManager cachedRetrievalManager = new CachedRetrievalManager(set, manager);
+
+            var engine = new CrossReferenceResolverMutableEngine(null);
+
             foreach (IMaintainableMutableObject maintainableMutableObject in set)
             {
-                set.UnionWith(crossReference.GetCrossReferencedStructures(maintainableMutableObject));
+                engine.ResolveReferences(maintainableMutableObject, 1, cachedRetrievalManager);
             }
 
             return set;
-        }
-
-        /// <summary>
-        /// Gets a set of maintainable objects which includes the maintainable being queried for, defined by the StructureQueryObject parameter.
-        /// </summary>
-        /// <param name="query">
-        /// The query.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet{IMaintainableMutableObject}"/> .
-        /// </returns>
-        public ISet<IMaintainableMutableObject> GetMutableMaintainables(IStructureReference query)
-        {
-            IMaintainableRefObject xref = query.MaintainableReference;
-            switch (query.MaintainableStructureEnumType.EnumType)
-            {
-                case SdmxStructureEnumType.AgencyScheme:
-                    return new HashSet<IMaintainableMutableObject>(this.GetMutableAgencySchemeObjects(xref));
-                case SdmxStructureEnumType.DataConsumerScheme:
-                    return new HashSet<IMaintainableMutableObject>(this.GetMutableDataConsumerSchemeObjects(xref));
-                case SdmxStructureEnumType.DataProviderScheme:
-                    return new HashSet<IMaintainableMutableObject>(this.GetMutableDataProviderSchemeObjects(xref));
-                case SdmxStructureEnumType.Categorisation:
-                    return new HashSet<IMaintainableMutableObject>(this.GetMutableCategorisationObjects(xref));
-                case SdmxStructureEnumType.CategoryScheme:
-                    return new HashSet<IMaintainableMutableObject>(this.GetMutableCategorySchemeObjects(xref));
-                case SdmxStructureEnumType.CodeList:
-                    return new HashSet<IMaintainableMutableObject>(this.GetMutableCodelistObjects(xref));
-                case SdmxStructureEnumType.ConceptScheme:
-                    return new HashSet<IMaintainableMutableObject>(this.GetMutableConceptSchemeObjects(xref));
-                case SdmxStructureEnumType.Dataflow:
-                    return new HashSet<IMaintainableMutableObject>(this.GetMutableDataflowObjects(xref));
-                case SdmxStructureEnumType.HierarchicalCodelist:
-                    return new HashSet<IMaintainableMutableObject>(this.GetMutableHierarchicCodeListObjects(xref));
-                case SdmxStructureEnumType.Dsd:
-                    return new HashSet<IMaintainableMutableObject>(this.GetMutableDataStructureObjects(xref));
-                case SdmxStructureEnumType.MetadataFlow:
-                    return new HashSet<IMaintainableMutableObject>(this.GetMutableMetadataflowObjects(xref));
-                case SdmxStructureEnumType.Msd:
-                    return new HashSet<IMaintainableMutableObject>(this.GetMutableMetadataStructureObjects(xref));
-                case SdmxStructureEnumType.OrganisationUnitScheme:
-                    return new HashSet<IMaintainableMutableObject>(this.GetMutableOrganisationUnitSchemeObjects(xref));
-                case SdmxStructureEnumType.Process:
-                    return new HashSet<IMaintainableMutableObject>(this.GetMutableProcessObjects(xref));
-                case SdmxStructureEnumType.ReportingTaxonomy:
-                    return new HashSet<IMaintainableMutableObject>(this.GetMutableReportingTaxonomyObjects(xref));
-                case SdmxStructureEnumType.StructureSet:
-                    return new HashSet<IMaintainableMutableObject>(this.GetMutableStructureSetObjects(xref));
-                default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, query.TargetReference);
-            }
         }
 
         /// <summary>
@@ -629,7 +509,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IMetadataStructureDefinitionMutableObject"/> .
         /// </returns>
-        public IMetadataStructureDefinitionMutableObject GetMutableMetadataStructure(IMaintainableRefObject xref)
+        public override IMetadataStructureDefinitionMutableObject GetMutableMetadataStructure(IMaintainableRefObject xref)
         {
             throw new NotImplementedException();
         }
@@ -644,7 +524,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IMetadataStructureDefinitionMutableObject> GetMutableMetadataStructureObjects(IMaintainableRefObject xref)
+        public override ISet<IMetadataStructureDefinitionMutableObject> GetMutableMetadataStructureObjects(IMaintainableRefObject xref)
         {
             throw new NotImplementedException();
         }
@@ -660,7 +540,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IMetadataFlowMutableObject"/> .
         /// </returns>
-        public IMetadataFlowMutableObject GetMutableMetadataflow(IMaintainableRefObject xref)
+        public override IMetadataFlowMutableObject GetMutableMetadataflow(IMaintainableRefObject xref)
         {
             throw new NotImplementedException();
         }
@@ -675,7 +555,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IMetadataFlowMutableObject> GetMutableMetadataflowObjects(IMaintainableRefObject xref)
+        public override ISet<IMetadataFlowMutableObject> GetMutableMetadataflowObjects(IMaintainableRefObject xref)
         {
             throw new NotImplementedException();
         }
@@ -691,7 +571,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IOrganisationUnitSchemeMutableObject"/> .
         /// </returns>
-        public IOrganisationUnitSchemeMutableObject GetMutableOrganisationUnitScheme(IMaintainableRefObject xref)
+        public override IOrganisationUnitSchemeMutableObject GetMutableOrganisationUnitScheme(IMaintainableRefObject xref)
         {
             throw new NotImplementedException();
         }
@@ -706,7 +586,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IOrganisationUnitSchemeMutableObject> GetMutableOrganisationUnitSchemeObjects(IMaintainableRefObject xref)
+        public override ISet<IOrganisationUnitSchemeMutableObject> GetMutableOrganisationUnitSchemeObjects(IMaintainableRefObject xref)
         {
             throw new NotImplementedException();
         }
@@ -722,7 +602,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IProcessMutableObject"/> .
         /// </returns>
-        public IProcessMutableObject GetMutableProcessObject(IMaintainableRefObject xref)
+        public override IProcessMutableObject GetMutableProcessObject(IMaintainableRefObject xref)
         {
             throw new NotImplementedException();
         }
@@ -737,7 +617,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IProcessMutableObject> GetMutableProcessObjects(IMaintainableRefObject xref)
+        public override ISet<IProcessMutableObject> GetMutableProcessObjects(IMaintainableRefObject xref)
         {
             throw new NotImplementedException();
         }
@@ -753,7 +633,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IReportingTaxonomyMutableObject"/> .
         /// </returns>
-        public IReportingTaxonomyMutableObject GetMutableReportingTaxonomy(IMaintainableRefObject xref)
+        public override IReportingTaxonomyMutableObject GetMutableReportingTaxonomy(IMaintainableRefObject xref)
         {
             throw new NotImplementedException();
         }
@@ -768,7 +648,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IReportingTaxonomyMutableObject> GetMutableReportingTaxonomyObjects(IMaintainableRefObject xref)
+        public override ISet<IReportingTaxonomyMutableObject> GetMutableReportingTaxonomyObjects(IMaintainableRefObject xref)
         {
             throw new NotImplementedException();
         }
@@ -784,7 +664,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IStructureSetMutableObject"/> .
         /// </returns>
-        public IStructureSetMutableObject GetMutableStructureSet(IMaintainableRefObject xref)
+        public override IStructureSetMutableObject GetMutableStructureSet(IMaintainableRefObject xref)
         {
             throw new NotImplementedException();
         }
@@ -799,7 +679,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IStructureSetMutableObject> GetMutableStructureSetObjects(IMaintainableRefObject xref)
+        public override ISet<IStructureSetMutableObject> GetMutableStructureSetObjects(IMaintainableRefObject xref)
         {
             throw new NotImplementedException();
         }

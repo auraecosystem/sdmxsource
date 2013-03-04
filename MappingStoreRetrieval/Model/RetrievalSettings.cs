@@ -13,7 +13,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Model
 {
     using System.Collections.Generic;
 
-    using Estat.Sri.MappingStoreRetrieval.Manager;
+    using Estat.Sri.MappingStoreRetrieval.Builder;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -29,7 +29,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Model
         /// <param name="crossReference">
         /// The cross Reference resolve manager. This has to match the <see cref="StructureQueryDetail.Full"/>
         /// </param>
-        public RetrievalSettings(ICrossReferenceMutableRetrievalManager crossReference)
+        public RetrievalSettings(ICrossReferenceRetrievalBuilder crossReference)
             : this(crossReference, StructureQueryDetail.Full)
         {
         }
@@ -43,7 +43,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Model
         /// <param name="queryDetail">
         /// The query Detail. This has to match the <paramref name="crossReference"/>
         /// </param>
-        public RetrievalSettings(ICrossReferenceMutableRetrievalManager crossReference, StructureQueryDetail queryDetail)
+        public RetrievalSettings(ICrossReferenceRetrievalBuilder crossReference, StructureQueryDetail queryDetail)
             : this(null, crossReference, queryDetail)
         {
         }
@@ -60,10 +60,10 @@ namespace Estat.Sri.MappingStoreRetrieval.Model
         /// <param name="queryDetail">
         /// The query Detail. This has to match the <paramref name="crossReference"/>
         /// </param>
-        public RetrievalSettings(ICollection<IMaintainableRefObject> allowedDataflows, ICrossReferenceMutableRetrievalManager crossReference, StructureQueryDetail queryDetail)
+        public RetrievalSettings(ICollection<IMaintainableRefObject> allowedDataflows, ICrossReferenceRetrievalBuilder crossReference, StructureQueryDetail queryDetail)
         {
             this.QueryDetail = queryDetail;
-            this.CrossReference = crossReference;
+            this.CrossReferenceBuilder = crossReference;
             this.AllowedDataflows = allowedDataflows;
         }
 
@@ -77,7 +77,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Model
         /// <summary>
         /// Gets the cross Reference resolve manager.
         /// </summary>
-        public ICrossReferenceMutableRetrievalManager CrossReference { get; private set; }
+        public ICrossReferenceRetrievalBuilder CrossReferenceBuilder { get; private set; }
 
         /// <summary>
         /// Gets a value indicating whether has allowed dataflows.

@@ -20,5 +20,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Util
     /// </typeparam>
     public interface IDictionaryOfSets<TKey, TSetValue> : IDictionary<TKey, ISet<TSetValue>>
     {
+        /// <summary>
+        /// Adds the specified value to the <paramref name="value"/> to the set corresponding to the specified <paramref name="key"/>
+        /// </summary>
+        /// <param name="key">
+        /// The key.
+        /// </param>
+        /// <param name="value">
+        /// The value.
+        /// </param>
+        void AddToSet(TKey key, TSetValue value);
     }
 }

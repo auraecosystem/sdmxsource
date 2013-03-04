@@ -1,20 +1,25 @@
-﻿// -----------------------------------------------------------------------
+﻿// --------------------------------------------------------------------------------------------------------------------
 // <copyright file="CachedRetrievalManager.cs" company="Eurostat">
 //   Date Created : 2013-03-01
-//   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
-// 
-//   Licensed under the European Union Public License (EUPL) version 1.1. 
-//   If you do not accept this license, you are not allowed to make any use of this file.
+//   //   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
+//   //   Licensed under the European Union Public License (EUPL) version 1.1. 
+//   //   If you do not accept this license, you are not allowed to make any use of this file.
 // </copyright>
-// -----------------------------------------------------------------------
+// <summary>
+//   The cached retrieval manager.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
 namespace Estat.Sri.MappingStoreRetrieval.Manager
 {
+    using System;
     using System.Collections.Generic;
+    using System.Linq;
 
     using Estat.Sri.MappingStoreRetrieval.Builder;
+    using Estat.Sri.MappingStoreRetrieval.Engine;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
@@ -24,26 +29,42 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>
-    /// The cached retrieval manager.
+    ///     The cached retrieval manager.
     /// </summary>
-    public class CachedRetrievalManager : ISdmxMutableObjectRetrievalManager
+    public class CachedRetrievalManager : RetrievalManagerBase
     {
+        #region Static Fields
+
         /// <summary>
-        /// The retrieval manager.
+        ///     The builder that builds a <see cref="IStructureReference" /> from a <see cref="IMaintainableMutableObject" />
         /// </summary>
-        private readonly ISdmxMutableObjectRetrievalManager _retrievalManager;
+        private static readonly StructureReferenceFromMutableBuilder _fromMutable = new StructureReferenceFromMutableBuilder();
+
+        #endregion
+
+        #region Fields
+
+        /// <summary>
+        /// The _request to artefacts.
+        /// </summary>
+        private readonly Dictionary<IStructureReference, ISet<IMaintainableMutableObject>> _requestToArtefacts;
 
         /// <summary>
         ///     The _maintainable mutable objects used as cache.
         /// </summary>
-        private readonly Dictionary<IMaintainableRefObject, IMaintainableMutableObject> _maintainableMutableObjects;
+        private readonly Dictionary<IStructureReference, IMaintainableMutableObject> _requestToLatestArtefacts;
 
         /// <summary>
-        /// The builder that builds a <see cref="IStructureReference"/> from a <see cref="IMaintainableMutableObject"/>
+        ///     The retrieval manager.
         /// </summary>
-        private static readonly StructureReferenceFromMutableBuilder _fromMutable = new StructureReferenceFromMutableBuilder();
+        private readonly ISdmxMutableObjectRetrievalManager _retrievalManager;
+
+        #endregion
+
+        #region Constructors and Destructors
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CachedRetrievalManager"/> class.
@@ -54,15 +75,21 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <param name="retrievalManager">
         /// The retrieval manager.
         /// </param>
-        public CachedRetrievalManager(IEnumerable<IMaintainableMutableObject> maintainableMutableObjects, ISdmxMutableObjectRetrievalManager retrievalManager)
+        public CachedRetrievalManager(
+            IEnumerable<IMaintainableMutableObject> maintainableMutableObjects, ISdmxMutableObjectRetrievalManager retrievalManager)
         {
             this._retrievalManager = retrievalManager;
-            this._maintainableMutableObjects = new Dictionary<IMaintainableRefObject, IMaintainableMutableObject>();
+            this._requestToLatestArtefacts = new Dictionary<IStructureReference, IMaintainableMutableObject>();
+            this._requestToArtefacts = new Dictionary<IStructureReference, ISet<IMaintainableMutableObject>>();
             foreach (IMaintainableMutableObject mutableObject in maintainableMutableObjects)
             {
-                this._maintainableMutableObjects.Add(_fromMutable.Build(mutableObject).MaintainableReference, mutableObject);
+                this._requestToArtefacts.Add(_fromMutable.Build(mutableObject), new HashSet<IMaintainableMutableObject> { mutableObject });
             }
         }
+
+        #endregion
+
+        #region Public Methods and Operators
 
         /// <summary>
         /// Gets a single Agency Scheme, this expects the ref object either to contain
@@ -75,13 +102,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IAgencySchemeMutableObject"/> .
         /// </returns>
-        public IAgencySchemeMutableObject GetMutableAgencyScheme(IMaintainableRefObject xref)
+        public override IAgencySchemeMutableObject GetMutableAgencyScheme(IMaintainableRefObject xref)
         {
-            IMaintainableMutableObject mutableObject;
-            if (this._maintainableMutableObjects.TryGetValue(xref, out mutableObject))
-            {
-                
-            }
+            return this.GetLatest(xref, SdmxStructureEnumType.AgencyScheme, this._retrievalManager.GetMutableAgencyScheme);
         }
 
         /// <summary>
@@ -94,9 +117,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IAgencySchemeMutableObject> GetMutableAgencySchemeObjects(IMaintainableRefObject xref)
+        public override ISet<IAgencySchemeMutableObject> GetMutableAgencySchemeObjects(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetArtefacts(xref, SdmxStructureEnumType.AgencyScheme, this._retrievalManager.GetMutableAgencySchemeObjects);
         }
 
         /// <summary>
@@ -110,9 +133,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="ICategorisationMutableObject"/> .
         /// </returns>
-        public ICategorisationMutableObject GetMutableCategorisation(IMaintainableRefObject xref)
+        public override ICategorisationMutableObject GetMutableCategorisation(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetLatest(xref, SdmxStructureEnumType.Categorisation, this._retrievalManager.GetMutableCategorisation);
         }
 
         /// <summary>
@@ -125,9 +148,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<ICategorisationMutableObject> GetMutableCategorisationObjects(IMaintainableRefObject xref)
+        public override ISet<ICategorisationMutableObject> GetMutableCategorisationObjects(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetArtefacts(xref, SdmxStructureEnumType.Categorisation, this._retrievalManager.GetMutableCategorisationObjects);
         }
 
         /// <summary>
@@ -141,9 +164,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="ICategorySchemeMutableObject"/> .
         /// </returns>
-        public ICategorySchemeMutableObject GetMutableCategoryScheme(IMaintainableRefObject xref)
+        public override ICategorySchemeMutableObject GetMutableCategoryScheme(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetLatest(xref, SdmxStructureEnumType.CategoryScheme, this._retrievalManager.GetMutableCategoryScheme);
         }
 
         /// <summary>
@@ -156,9 +179,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<ICategorySchemeMutableObject> GetMutableCategorySchemeObjects(IMaintainableRefObject xref)
+        public override ISet<ICategorySchemeMutableObject> GetMutableCategorySchemeObjects(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetArtefacts(xref, SdmxStructureEnumType.CategoryScheme, this._retrievalManager.GetMutableCategorySchemeObjects);
         }
 
         /// <summary>
@@ -172,9 +195,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="ICodelistMutableObject"/> .
         /// </returns>
-        public ICodelistMutableObject GetMutableCodelist(IMaintainableRefObject xref)
+        public override ICodelistMutableObject GetMutableCodelist(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetLatest(xref, SdmxStructureEnumType.CodeList, this._retrievalManager.GetMutableCodelist);
         }
 
         /// <summary>
@@ -187,9 +210,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<ICodelistMutableObject> GetMutableCodelistObjects(IMaintainableRefObject xref)
+        public override ISet<ICodelistMutableObject> GetMutableCodelistObjects(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetArtefacts(xref, SdmxStructureEnumType.CodeList, this._retrievalManager.GetMutableCodelistObjects);
         }
 
         /// <summary>
@@ -203,9 +226,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IConceptSchemeMutableObject"/> .
         /// </returns>
-        public IConceptSchemeMutableObject GetMutableConceptScheme(IMaintainableRefObject xref)
+        public override IConceptSchemeMutableObject GetMutableConceptScheme(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetLatest(xref, SdmxStructureEnumType.ConceptScheme, this._retrievalManager.GetMutableConceptScheme);
         }
 
         /// <summary>
@@ -218,9 +241,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IConceptSchemeMutableObject> GetMutableConceptSchemeObjects(IMaintainableRefObject xref)
+        public override ISet<IConceptSchemeMutableObject> GetMutableConceptSchemeObjects(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetArtefacts(xref, SdmxStructureEnumType.ConceptScheme, this._retrievalManager.GetMutableConceptSchemeObjects);
         }
 
         /// <summary>
@@ -234,9 +257,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IDataConsumerSchemeMutableObject"/> .
         /// </returns>
-        public IDataConsumerSchemeMutableObject GetMutableDataConsumerScheme(IMaintainableRefObject xref)
+        public override IDataConsumerSchemeMutableObject GetMutableDataConsumerScheme(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetLatest(xref, SdmxStructureEnumType.DataConsumerScheme, this._retrievalManager.GetMutableDataConsumerScheme);
         }
 
         /// <summary>
@@ -249,9 +272,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IDataConsumerSchemeMutableObject> GetMutableDataConsumerSchemeObjects(IMaintainableRefObject xref)
+        public override ISet<IDataConsumerSchemeMutableObject> GetMutableDataConsumerSchemeObjects(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetArtefacts(xref, SdmxStructureEnumType.DataConsumerScheme, this._retrievalManager.GetMutableDataConsumerSchemeObjects);
         }
 
         /// <summary>
@@ -265,9 +288,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IDataProviderSchemeMutableObject"/> .
         /// </returns>
-        public IDataProviderSchemeMutableObject GetMutableDataProviderScheme(IMaintainableRefObject xref)
+        public override IDataProviderSchemeMutableObject GetMutableDataProviderScheme(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetLatest(xref, SdmxStructureEnumType.DataProviderScheme, this._retrievalManager.GetMutableDataProviderScheme);
         }
 
         /// <summary>
@@ -280,9 +303,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IDataProviderSchemeMutableObject> GetMutableDataProviderSchemeObjects(IMaintainableRefObject xref)
+        public override ISet<IDataProviderSchemeMutableObject> GetMutableDataProviderSchemeObjects(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetArtefacts(xref, SdmxStructureEnumType.DataProviderScheme, this._retrievalManager.GetMutableDataProviderSchemeObjects);
         }
 
         /// <summary>
@@ -296,9 +319,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IDataStructureMutableObject"/> .
         /// </returns>
-        public IDataStructureMutableObject GetMutableDataStructure(IMaintainableRefObject xref)
+        public override IDataStructureMutableObject GetMutableDataStructure(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetLatest(xref, SdmxStructureEnumType.Dsd, this._retrievalManager.GetMutableDataStructure);
         }
 
         /// <summary>
@@ -311,9 +334,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IDataStructureMutableObject> GetMutableDataStructureObjects(IMaintainableRefObject xref)
+        public override ISet<IDataStructureMutableObject> GetMutableDataStructureObjects(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetArtefacts(xref, SdmxStructureEnumType.Dsd, this._retrievalManager.GetMutableDataStructureObjects);
         }
 
         /// <summary>
@@ -327,9 +350,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IDataflowMutableObject"/> .
         /// </returns>
-        public IDataflowMutableObject GetMutableDataflow(IMaintainableRefObject xref)
+        public override IDataflowMutableObject GetMutableDataflow(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetLatest(xref, SdmxStructureEnumType.Dataflow, this._retrievalManager.GetMutableDataflow);
         }
 
         /// <summary>
@@ -342,9 +365,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IDataflowMutableObject> GetMutableDataflowObjects(IMaintainableRefObject xref)
+        public override ISet<IDataflowMutableObject> GetMutableDataflowObjects(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetArtefacts(xref, SdmxStructureEnumType.Dataflow, this._retrievalManager.GetMutableDataflowObjects);
         }
 
         /// <summary>
@@ -358,9 +381,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IHierarchicalCodelistMutableObject"/> .
         /// </returns>
-        public IHierarchicalCodelistMutableObject GetMutableHierarchicCodeList(IMaintainableRefObject xref)
+        public override IHierarchicalCodelistMutableObject GetMutableHierarchicCodeList(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetLatest(xref, SdmxStructureEnumType.HierarchicalCodelist, this._retrievalManager.GetMutableHierarchicCodeList);
         }
 
         /// <summary>
@@ -373,25 +396,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IHierarchicalCodelistMutableObject> GetMutableHierarchicCodeListObjects(IMaintainableRefObject xref)
+        public override ISet<IHierarchicalCodelistMutableObject> GetMutableHierarchicCodeListObjects(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
-        }
-
-        /// <summary>
-        /// Gets a set of maintainable objects which includes the maintainable being queried for, defined by the StructureQueryObject parameter.
-        ///     <p/>
-        ///     Expects only ONE maintainable to be returned from this query
-        /// </summary>
-        /// <param name="query">
-        /// The query.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IMaintainableMutableObject"/> .
-        /// </returns>
-        public IMaintainableMutableObject GetMutableMaintainable(IStructureReference query)
-        {
-            throw new System.NotImplementedException();
+            return this.GetArtefacts(xref, SdmxStructureEnumType.HierarchicalCodelist, this._retrievalManager.GetMutableHierarchicCodeListObjects);
         }
 
         /// <summary>
@@ -404,23 +411,23 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="ISet{IMaintainableMutableObject}"/> .
         /// </returns>
-        public ISet<IMaintainableMutableObject> GetMutableMaintainableWithReferences(IStructureReference query)
+        public override ISet<IMaintainableMutableObject> GetMutableMaintainableWithReferences(IStructureReference query)
         {
-            throw new System.NotImplementedException();
-        }
+            if (query == null)
+            {
+                throw new ArgumentNullException("query");
+            }
 
-        /// <summary>
-        /// Gets a set of maintainable objects which includes the maintainable being queried for, defined by the StructureQueryObject parameter.
-        /// </summary>
-        /// <param name="query">
-        /// The query.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet{IMaintainableMutableObject}"/> .
-        /// </returns>
-        public ISet<IMaintainableMutableObject> GetMutableMaintainables(IStructureReference query)
-        {
-            throw new System.NotImplementedException();
+            ISet<IMaintainableMutableObject> set = this.GetMutableMaintainables(query);
+            var engine = new CrossReferenceResolverMutableEngine(null);
+
+
+            foreach (IMaintainableMutableObject maintainableMutableObject in set)
+            {
+                engine.ResolveReferences(maintainableMutableObject, 1, this);
+            }
+
+            return set;
         }
 
         /// <summary>
@@ -434,9 +441,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IMetadataStructureDefinitionMutableObject"/> .
         /// </returns>
-        public IMetadataStructureDefinitionMutableObject GetMutableMetadataStructure(IMaintainableRefObject xref)
+        public override IMetadataStructureDefinitionMutableObject GetMutableMetadataStructure(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetLatest(xref, SdmxStructureEnumType.Msd, this._retrievalManager.GetMutableMetadataStructure);
         }
 
         /// <summary>
@@ -449,9 +456,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IMetadataStructureDefinitionMutableObject> GetMutableMetadataStructureObjects(IMaintainableRefObject xref)
+        public override ISet<IMetadataStructureDefinitionMutableObject> GetMutableMetadataStructureObjects(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetArtefacts(xref, SdmxStructureEnumType.Msd, this._retrievalManager.GetMutableMetadataStructureObjects);
         }
 
         /// <summary>
@@ -465,9 +472,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IMetadataFlowMutableObject"/> .
         /// </returns>
-        public IMetadataFlowMutableObject GetMutableMetadataflow(IMaintainableRefObject xref)
+        public override IMetadataFlowMutableObject GetMutableMetadataflow(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetLatest(xref, SdmxStructureEnumType.MetadataFlow, this._retrievalManager.GetMutableMetadataflow);
         }
 
         /// <summary>
@@ -480,9 +487,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IMetadataFlowMutableObject> GetMutableMetadataflowObjects(IMaintainableRefObject xref)
+        public override ISet<IMetadataFlowMutableObject> GetMutableMetadataflowObjects(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetArtefacts(xref, SdmxStructureEnumType.MetadataFlow, this._retrievalManager.GetMutableMetadataflowObjects);
         }
 
         /// <summary>
@@ -496,9 +503,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IOrganisationUnitSchemeMutableObject"/> .
         /// </returns>
-        public IOrganisationUnitSchemeMutableObject GetMutableOrganisationUnitScheme(IMaintainableRefObject xref)
+        public override IOrganisationUnitSchemeMutableObject GetMutableOrganisationUnitScheme(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetLatest(xref, SdmxStructureEnumType.OrganisationUnitScheme, this._retrievalManager.GetMutableOrganisationUnitScheme);
         }
 
         /// <summary>
@@ -511,9 +518,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IOrganisationUnitSchemeMutableObject> GetMutableOrganisationUnitSchemeObjects(IMaintainableRefObject xref)
+        public override ISet<IOrganisationUnitSchemeMutableObject> GetMutableOrganisationUnitSchemeObjects(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetArtefacts(xref, SdmxStructureEnumType.OrganisationUnitScheme, this._retrievalManager.GetMutableOrganisationUnitSchemeObjects);
         }
 
         /// <summary>
@@ -527,9 +534,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IProcessMutableObject"/> .
         /// </returns>
-        public IProcessMutableObject GetMutableProcessObject(IMaintainableRefObject xref)
+        public override IProcessMutableObject GetMutableProcessObject(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetLatest(xref, SdmxStructureEnumType.Process, this._retrievalManager.GetMutableProcessObject);
         }
 
         /// <summary>
@@ -542,9 +549,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IProcessMutableObject> GetMutableProcessObjects(IMaintainableRefObject xref)
+        public override ISet<IProcessMutableObject> GetMutableProcessObjects(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetArtefacts(xref, SdmxStructureEnumType.Process, this._retrievalManager.GetMutableProcessObjects);
         }
 
         /// <summary>
@@ -558,9 +565,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IReportingTaxonomyMutableObject"/> .
         /// </returns>
-        public IReportingTaxonomyMutableObject GetMutableReportingTaxonomy(IMaintainableRefObject xref)
+        public override IReportingTaxonomyMutableObject GetMutableReportingTaxonomy(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetLatest(xref, SdmxStructureEnumType.ReportingTaxonomy, this._retrievalManager.GetMutableReportingTaxonomy);
         }
 
         /// <summary>
@@ -573,9 +580,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IReportingTaxonomyMutableObject> GetMutableReportingTaxonomyObjects(IMaintainableRefObject xref)
+        public override ISet<IReportingTaxonomyMutableObject> GetMutableReportingTaxonomyObjects(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetArtefacts(xref, SdmxStructureEnumType.ReportingTaxonomy, this._retrievalManager.GetMutableReportingTaxonomyObjects);
         }
 
         /// <summary>
@@ -589,9 +596,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IStructureSetMutableObject"/> .
         /// </returns>
-        public IStructureSetMutableObject GetMutableStructureSet(IMaintainableRefObject xref)
+        public override IStructureSetMutableObject GetMutableStructureSet(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetLatest(xref, SdmxStructureEnumType.StructureSet, this._retrievalManager.GetMutableStructureSet);
         }
 
         /// <summary>
@@ -604,9 +611,88 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        public ISet<IStructureSetMutableObject> GetMutableStructureSetObjects(IMaintainableRefObject xref)
+        public override ISet<IStructureSetMutableObject> GetMutableStructureSetObjects(IMaintainableRefObject xref)
         {
-            throw new System.NotImplementedException();
+            return this.GetArtefacts(xref, SdmxStructureEnumType.StructureSet, this._retrievalManager.GetMutableStructureSetObjects);
         }
+
+        #endregion
+
+        #region Methods
+
+        /// <summary>
+        /// Returns the artefacts of <typeparamref name="T"/> that match <paramref name="xref"/>
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference. ID, Agency and/or Version can have a value or null. Null is considered a wildcard.
+        /// </param>
+        /// <param name="sdmxStructure">
+        /// The SDMX structure type.
+        /// </param>
+        /// <param name="getter">
+        /// The getter method to retrieve the artefacts if <see cref="_requestToArtefacts"/> doesn't not contain them.
+        /// </param>
+        /// <typeparam name="T">
+        /// The type of the returned artefacts.
+        /// </typeparam>
+        /// <returns>
+        /// The <see cref="ISet{T}"/>.
+        /// </returns>
+        private ISet<T> GetArtefacts<T>(IMaintainableRefObject xref, SdmxStructureEnumType sdmxStructure, Func<IMaintainableRefObject, ISet<T>> getter) where T : class, IMaintainableMutableObject
+        {
+            ISet<IMaintainableMutableObject> mutableObjects;
+            ISet<T> retrievedObjects;
+            IStructureReference structureReference = new StructureReferenceImpl(xref, sdmxStructure);
+            if (!this._requestToArtefacts.TryGetValue(structureReference, out mutableObjects))
+            {
+                retrievedObjects = getter(xref);
+                this._requestToArtefacts.Add(structureReference, new HashSet<IMaintainableMutableObject>(retrievedObjects));
+                foreach (T retrievedObject in retrievedObjects)
+                {
+                    this._requestToArtefacts.Add(_fromMutable.Build(retrievedObject), new HashSet<IMaintainableMutableObject> { retrievedObject });
+                }
+            }
+            else
+            {
+                retrievedObjects = new HashSet<T>(mutableObjects.Cast<T>());
+            }
+
+            return retrievedObjects;
+        }
+
+        /// <summary>
+        /// Return the latest artefact of type <typeparamref name="T"/> that matches the <paramref name="xref"/>.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference. The version must be null.
+        /// </param>
+        /// <param name="sdmxStructure">
+        /// The SDMX structure type.
+        /// </param>
+        /// <param name="getter">
+        /// The getter method to retrieve the artefact if <see cref="_requestToLatestArtefacts"/> doesn't not contain it.
+        /// </param>
+        /// <typeparam name="T">
+        /// The type of the requested artefact
+        /// </typeparam>
+        /// <returns>
+        /// The <see cref="IMaintainableMutableObject"/> of type <typeparamref name="T"/>; otherwise null
+        /// </returns>
+        private T GetLatest<T>(IMaintainableRefObject xref, SdmxStructureEnumType sdmxStructure, Func<IMaintainableRefObject, T> getter) where T : class, IMaintainableMutableObject
+        {
+            IMaintainableMutableObject mutableObject;
+            IStructureReference structureReference = new StructureReferenceImpl(xref, sdmxStructure);
+            if (!this._requestToLatestArtefacts.TryGetValue(structureReference, out mutableObject))
+            {
+                T retrievedObject = getter(xref);
+                this._requestToLatestArtefacts.Add(structureReference, retrievedObject);
+                this._requestToArtefacts.Add(_fromMutable.Build(retrievedObject), new HashSet<IMaintainableMutableObject> { retrievedObject });
+                return retrievedObject;
+            }
+
+            return mutableObject as T;
+        }
+
+        #endregion
     }
 }

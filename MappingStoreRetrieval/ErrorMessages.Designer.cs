@@ -97,6 +97,15 @@ namespace Estat.Sri.MappingStoreRetrieval {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Not implemented getting references from non-maintainable types : .
+        /// </summary>
+        internal static string CrossReferenceIdentifiable {
+            get {
+                return ResourceManager.GetString("CrossReferenceIdentifiable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to CrossReference not set. Set the CrossReference property to a ICrossReferenceMutableRetrievalManager instance before calling this method..
         /// </summary>
         internal static string CrossReferenceNotSet {

@@ -109,5 +109,26 @@ namespace Org.Sdmxsource.Util.Collections
         }
 
         #endregion
+
+        /// <summary>
+        /// Adds the specified value to the <paramref name="value"/> to the set corresponding to the specified <paramref name="key"/>
+        /// </summary>
+        /// <param name="key">
+        /// The key.
+        /// </param>
+        /// <param name="value">
+        /// The value.
+        /// </param>
+        public void AddToSet(TKey key, TValue value)
+        {
+            ISet<TValue> set;
+            if (!this.TryGetValue(key, out set))
+            {
+                set = new HashSet<TValue>();
+                this.Add(key, set);
+            }
+
+            set.Add(value);
+        }
     }
 }

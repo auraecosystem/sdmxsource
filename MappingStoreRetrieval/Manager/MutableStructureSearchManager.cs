@@ -276,7 +276,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         {
             var original = new HashSet<IMaintainableMutableObject>(mutableObjects.AllMaintinables);
             var cached = new HashSet<IMaintainableMutableObject>(original);
-            ICrossReferenceMutableRetrievalManager crossReference = new CachingCrossReferenceRetrievalManager(cached, reference);
+            ICrossReferenceMutableRetrievalManager crossReference = new CrossReferenceRetrievalManager(cached, reference);
 
             int count = 0;
             foreach (IMaintainableMutableObject resolveFor in original)
