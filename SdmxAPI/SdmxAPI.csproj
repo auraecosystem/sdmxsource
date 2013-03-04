@@ -92,6 +92,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\SubscriptionType.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\TertiaryBool.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\TextFormat.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\TextSearch.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\TextType.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\TimeFormat.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\ToValue.cs" />
@@ -362,7 +363,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IRepresentation.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\ISDMXObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IItemSchemeObject.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IStructureUseage.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IStructureUsage.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\ITextFormat.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\ITextTypeWrapper.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\ITimeRange.cs" />
@@ -424,6 +425,14 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Process\IProcessObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Process\IProcessStepObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Process\ITransition.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\Complex\IComplexAnnotationReference.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\Complex\IComplexIdentifiableReferenceObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\Complex\IComplexNameableReference.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\Complex\IComplexStructureQuery.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\Complex\IComplexStructureReferenceObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\Complex\IComplexTextReference.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\Complex\IComplexVersionReference.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\Complex\ITimeRange.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\ICrossReference.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\ICrossReferencingTree.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IDataAndMetadataSetReference.cs" />
