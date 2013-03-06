@@ -16,7 +16,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Constants
     /// <summary>
     ///     The categorisation constant.
     /// </summary>
-    public static class CategorisationConstant
+    internal static class CategorisationConstant
     {
         #region Constants
 

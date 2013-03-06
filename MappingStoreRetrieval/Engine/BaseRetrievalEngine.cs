@@ -10,6 +10,7 @@
 namespace Estat.Sri.MappingStoreRetrieval.Engine
 {
     using System.Data;
+    using System.Globalization;
 
     using Estat.Sri.MappingStoreRetrieval.Constants;
     using Estat.Sri.MappingStoreRetrieval.Helper;
@@ -23,6 +24,11 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     /// </summary>
     internal abstract class BaseRetrievalEngine
     {
+        /// <summary>
+        /// The log.
+        /// </summary>
+        private static readonly log4net.ILog _log = log4net.LogManager.GetLogger(typeof(BaseRetrievalEngine));
+
         /// <summary>
         /// Read the localized string from <paramref name="dataReader"/>
         /// </summary>
@@ -54,7 +60,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             var value = DataReaderHelper.GetString(dataReader, txtIdx);
             var locale = DataReaderHelper.GetString(dataReader, langIdx);
             string type = DataReaderHelper.GetString(dataReader, typeIdx);
-            var textType = new TextTypeWrapperMutableCore() { Locale = locale, Value = value };
+            var textType = new TextTypeWrapperMutableCore { Locale = locale, Value = value };
 
             switch (type)
             {
@@ -67,6 +73,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                         item.Description.Add(textType);
                     }
 
+                    break;
+                default:
+                    _log.WarnFormat(CultureInfo.InvariantCulture, "Unknown type at LOCALISATION.TYPE : {0}", type);
                     break;
             }
         } 

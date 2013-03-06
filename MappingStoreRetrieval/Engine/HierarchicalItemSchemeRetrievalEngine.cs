@@ -64,7 +64,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         ///     Create an item.
         /// </summary>
         /// <returns>
-        ///     The <see cref="TItem" />.
+        ///     The <typeparamref name="TItem"/>
         /// </returns>
         protected abstract TItem CreateItem();
 

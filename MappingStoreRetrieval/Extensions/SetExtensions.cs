@@ -32,7 +32,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Extensions
         /// The type of the <paramref name="mutableObjects"/>
         /// </typeparam>
         /// <returns>
-        /// The <see cref="T"/>.
+        /// The <typeparamref name="T"/>.
         /// </returns>
         public static T GetOneOrNothing<T>(this ISet<T> mutableObjects)
         {

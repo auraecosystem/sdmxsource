@@ -57,6 +57,14 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// <summary>
         /// Initializes a new instance of the <see cref="CrossReferenceResolverMutableEngine"/> class.
         /// </summary>
+        public CrossReferenceResolverMutableEngine()
+            : this(null)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CrossReferenceResolverMutableEngine"/> class.
+        /// </summary>
         /// <param name="structures">
         /// The structures.
         /// </param>
