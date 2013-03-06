@@ -15,6 +15,8 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     using System.Collections.Generic;
     using System.Data;
     using System.Data.Common;
+    using System.Diagnostics;
+    using System.Globalization;
 
     using Estat.Sri.MappingStoreRetrieval.Builder;
     using Estat.Sri.MappingStoreRetrieval.Constants;
@@ -38,6 +40,13 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         where T : IMaintainableMutableObject
     {
         #region Fields
+
+        /// <summary>
+        /// The _log.
+        /// </summary>
+// ReSharper disable StaticFieldInGenericType
+        private static readonly log4net.ILog _log = log4net.LogManager.GetLogger(typeof(ArtefactRetrieverEngine<T>));
+// ReSharper restore StaticFieldInGenericType
 
         /// <summary>
         ///     The artefact command builder
@@ -174,7 +183,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// <summary>
         ///     Gets the SQL query info for latest versions
         /// </summary>
-        protected SqlQueryInfo SqlQueryInfoForLatest
+        protected virtual SqlQueryInfo SqlQueryInfoForLatest
         {
             get
             {
@@ -260,10 +269,10 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         #region Methods
 
         /// <summary>
-        ///     Create a new instance of <see cref="T" />.
+        ///     Create a new instance of <typeparamref name="T"/>.
         /// </summary>
         /// <returns>
-        ///     The <see cref="T" />.
+        ///     The <typeparamref name="T"/>.
         /// </returns>
         protected abstract T CreateArtefact();
 
@@ -298,6 +307,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             ISet<T> artefacts = new HashSet<T>();
             using (DbCommand command = this.CommandBuilder.Build(sqlQuery))
             {
+                _log.InfoFormat(CultureInfo.InvariantCulture, "Executing Query: '{0}' with '{1}'", command.CommandText, sqlQuery.MaintainableRef);
                 using (IDataReader dataReader = this._mappingStoreDb.ExecuteReader(command))
                 {
                     int sysIdIdx = dataReader.GetOrdinal("SYSID");
@@ -345,6 +355,11 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                 }
             }
 
+            if (artefacts.Count < 1)
+            {
+                _log.InfoFormat(CultureInfo.InvariantCulture, "No artefacts retrieved for : '{0}'", sqlQuery.MaintainableRef);
+            }
+
             return artefacts;
         }
 
@@ -359,7 +374,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// The MAPPING STORE ARTEFACT.ART_ID value
         /// </param>
         /// <returns>
-        /// The <see cref="T"/>.
+        /// The <typeparamref name="T"/>
         /// </returns>
         protected abstract T RetrieveDetails(T artefact, long sysId);
 
