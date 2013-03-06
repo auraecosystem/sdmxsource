@@ -83,9 +83,13 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
             this._retrievalManager = retrievalManager;
             this._requestToLatestArtefacts = new Dictionary<IStructureReference, IMaintainableMutableObject>();
             this._requestToArtefacts = new DictionaryOfSets<IStructureReference, IMaintainableMutableObject>();
-            foreach (IMaintainableMutableObject mutableObject in maintainableMutableObjects)
+
+            if (maintainableMutableObjects != null)
             {
-                this._requestToArtefacts.Add(_fromMutable.Build(mutableObject), new HashSet<IMaintainableMutableObject> { mutableObject });
+                foreach (IMaintainableMutableObject mutableObject in maintainableMutableObjects)
+                {
+                    this._requestToArtefacts.Add(_fromMutable.Build(mutableObject), new HashSet<IMaintainableMutableObject> { mutableObject });
+                }
             }
         }
 
@@ -689,7 +693,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
             {
                 T retrievedObject = getter(xref);
                 this._requestToLatestArtefacts.Add(structureReference, retrievedObject);
-                this._requestToArtefacts.Add(_fromMutable.Build(retrievedObject), new HashSet<IMaintainableMutableObject> { retrievedObject });
+                this._requestToArtefacts.AddToSet(_fromMutable.Build(retrievedObject), retrievedObject);
                 return retrievedObject;
             }
 
