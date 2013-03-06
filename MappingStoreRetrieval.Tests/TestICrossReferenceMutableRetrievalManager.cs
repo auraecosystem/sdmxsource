@@ -10,9 +10,14 @@
 
 namespace MappingStoreRetrieval.Tests
 {
+    using System.Configuration;
+
     using Estat.Sri.MappingStoreRetrieval.Manager;
 
     using NUnit.Framework;
+
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable;
 
     /// <summary>
     /// Test unit for <see cref="ICrossReferenceMutableRetrievalManager"/>
@@ -20,14 +25,20 @@ namespace MappingStoreRetrieval.Tests
     [TestFixture]
     public class TestICrossReferenceMutableRetrievalManager
     {
-
         /// <summary>
         /// Test unit for <see cref="ICrossReferenceMutableRetrievalManager.GetCrossReferencedStructures(Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.IStructureReference,Org.Sdmxsource.Sdmx.Api.Constants.SdmxStructureType[])"/> 
         /// </summary>
-        [Test]
-        public void TestGetCrossReferencedStructures()
+        [TestCase("sqlserver")]
+        [TestCase("odp")]
+        [TestCase("msoracle")]
+        [TestCase("mysql")]
+        public void TestGetCrossReferencedStructures(string name)
         {
-            
+            ConnectionStringSettings css = ConfigurationManager.ConnectionStrings [name];
+            ISdmxMutableObjectRetrievalManager oapi = new MappingStoreRetrievalManager(StructureQueryDetail.Full, css, null);
+            ISdmxMutableObjectRetrievalManager api = new CachedRetrievalManager(null, oapi);
+            ICrossReferenceMutableRetrievalManager crossReferenceMutableRetrieval = new CrossReferenceRetrievalManager(api, css, null, StructureQueryDetail.Full);
+
         }
     }
 }
