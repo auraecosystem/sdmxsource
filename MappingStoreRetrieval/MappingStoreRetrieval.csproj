@@ -53,6 +53,7 @@
     <Compile Include="Builder\ArtefactParentsSqlBuilder.cs" />
     <Compile Include="Builder\CrossDsdBuilder.cs" />
     <Compile Include="Builder\CrossReferenceChildBuilder.cs" />
+    <Compile Include="Builder\CrossReferenceRetrievalBuilder.cs" />
     <Compile Include="Builder\ICrossReferenceRetrievalBuilder.cs" />
     <Compile Include="Builder\ICrossReferenceSetBuilder.cs" />
     <Compile Include="Builder\ReferencedSqlQueryBuilder.cs" />
