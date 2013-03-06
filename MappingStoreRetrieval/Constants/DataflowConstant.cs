@@ -34,6 +34,11 @@ namespace Estat.Sri.MappingStoreRetrieval.Constants
         public const string ProductionWhereClause = " T.PRODUCTION = 1";
 
         /// <summary>
+        /// Gets the PRODUCTION clause
+        /// </summary>
+        public const string ProductionWhereLatestClause = " AND T2.PRODUCTION = 1";
+
+        /// <summary>
         /// The _table info.
         /// </summary>
         private static readonly TableInfo _tableInfo = new TableInfo { Table = "DATAFLOW", PrimaryKey = "DF_ID" };
