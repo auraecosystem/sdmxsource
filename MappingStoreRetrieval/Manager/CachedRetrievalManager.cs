@@ -29,7 +29,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util.Collections;
 
     /// <summary>
     ///     The cached retrieval manager.
@@ -50,7 +52,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <summary>
         /// The _request to artefacts.
         /// </summary>
-        private readonly Dictionary<IStructureReference, ISet<IMaintainableMutableObject>> _requestToArtefacts;
+        private readonly IDictionaryOfSets<IStructureReference, IMaintainableMutableObject> _requestToArtefacts;
 
         /// <summary>
         ///     The _maintainable mutable objects used as cache.
@@ -80,7 +82,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         {
             this._retrievalManager = retrievalManager;
             this._requestToLatestArtefacts = new Dictionary<IStructureReference, IMaintainableMutableObject>();
-            this._requestToArtefacts = new Dictionary<IStructureReference, ISet<IMaintainableMutableObject>>();
+            this._requestToArtefacts = new DictionaryOfSets<IStructureReference, IMaintainableMutableObject>();
             foreach (IMaintainableMutableObject mutableObject in maintainableMutableObjects)
             {
                 this._requestToArtefacts.Add(_fromMutable.Build(mutableObject), new HashSet<IMaintainableMutableObject> { mutableObject });
@@ -649,7 +651,8 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
                 this._requestToArtefacts.Add(structureReference, new HashSet<IMaintainableMutableObject>(retrievedObjects));
                 foreach (T retrievedObject in retrievedObjects)
                 {
-                    this._requestToArtefacts.Add(_fromMutable.Build(retrievedObject), new HashSet<IMaintainableMutableObject> { retrievedObject });
+                    var reference = _fromMutable.Build(retrievedObject);
+                    this._requestToArtefacts.AddToSet(reference, retrievedObject);
                 }
             }
             else
