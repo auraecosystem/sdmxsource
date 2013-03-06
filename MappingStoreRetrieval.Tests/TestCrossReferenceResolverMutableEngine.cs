@@ -154,7 +154,7 @@ namespace MappingStoreRetrieval.Tests
                             components.Add(dsd.PrimaryMeasure);
 
                             // CL
-                            IEnumerable<IStructureReference> codelistsUsed = from componentMutableObject in components
+                            var codelistsUsed = from componentMutableObject in components
                                                                              where
                                                                                  componentMutableObject.Representation != null && componentMutableObject.Representation.Representation != null
                                                                                   && componentMutableObject.Representation.Representation.MaintainableStructureEnumType.EnumType
@@ -165,8 +165,14 @@ namespace MappingStoreRetrieval.Tests
                                                                                select
                                                                                    new StructureReferenceImpl(
                                                                                    mutableObject.AgencyId, mutableObject.Id, mutableObject.Version, mutableObject.StructureType);
+                            var codelistUsedSet = new HashSet<IStructureReference>(codelistsUsed);
+                            var cross = dsd as ICrossSectionalDataStructureMutableObject;
+                            if (cross != null)
+                            {
+                                codelistUsedSet.UnionWith(cross.MeasureDimensionCodelistMapping.Values);
+                            }
 
-                            CollectionAssert.AreEquivalent(codelistsUsed.Distinct(), gotCodelists.Distinct());
+                            CollectionAssert.AreEquivalent(codelistUsedSet, gotCodelists.Distinct());
 
                             // Concept Scheme
                             IEnumerable<IMaintainableRefObject> conceptsUsed = from c in components select c.ConceptRef.MaintainableReference;
