@@ -47,8 +47,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="TestCachedRetrievalManager.cs" />
+    <Compile Include="TestCrossReferenceResolverMutableEngine.cs" />
     <Compile Include="TestDatabase.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TestICrossReferenceMutableRetrievalManager.cs" />
     <Compile Include="TestMappingStoreRetrievalManager.cs" />
   </ItemGroup>
   <ItemGroup>
