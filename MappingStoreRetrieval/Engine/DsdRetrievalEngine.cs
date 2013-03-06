@@ -370,7 +370,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             string conceptSchemeRef = DataReaderHelper.GetString(dataReader, "CONCEPTSCHEME_ID");
             string conceptSchemeVersion = DataReaderHelper.GetString(dataReader, "CONCEPT_VERSION");
             string conceptSchemeAgency = DataReaderHelper.GetString(dataReader, "CONCEPT_AGENCY");
-            component.ConceptRef = new StructureReferenceImpl(conceptSchemeAgency, conceptSchemeRef, conceptSchemeVersion, SdmxStructureEnumType.Category, conceptRef);
+            component.ConceptRef = new StructureReferenceImpl(conceptSchemeAgency, conceptSchemeRef, conceptSchemeVersion, SdmxStructureEnumType.Concept, conceptRef);
             return conceptRef;
         }
 
