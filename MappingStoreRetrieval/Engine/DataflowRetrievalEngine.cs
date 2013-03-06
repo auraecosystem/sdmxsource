@@ -54,6 +54,11 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// </summary>
         private readonly SqlQueryInfo _keyFamilyRefQuery;
 
+        /// <summary>
+        ///     The SQL query info for getting the latest version only.
+        /// </summary>
+        private readonly SqlQueryInfo _sqlQueryInfoLatest;
+
         #endregion
 
         #region Constructors and Destructors
@@ -81,6 +86,8 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             var sqlQueryBuilder = new ReferencedSqlQueryBuilder(this.MappingStoreDb, null);
             this._keyFamilyRefQuery = sqlQueryBuilder.Build(DataflowConstant.KeyFamilyRefQueryFormat);
             this._keyFamilyRefCommandBuilder = new ItemCommandBuilder(this.MappingStoreDb);
+            var latestArtefactSqlBuilder = new ArtefactSqlBuilder(null, VersionQueryType.Latest, DataflowConstant.ProductionWhereLatestClause);
+            this._sqlQueryInfoLatest = latestArtefactSqlBuilder.Build(DataflowConstant.TableInfo);
         }
 
         #endregion
@@ -95,6 +102,17 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             get
             {
                 return this._artefactCommandBuilder;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the SQL query info for latest versions
+        /// </summary>
+        protected override SqlQueryInfo SqlQueryInfoForLatest
+        {
+            get
+            {
+                return this._sqlQueryInfoLatest;
             }
         }
 

@@ -28,13 +28,13 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
         ///     The SQL query format to retrieve artefacts.
         /// </summary>
         private const string SqlQueryFormat =
-            "SELECT T.{0} as SYSID, A.ID,  A.AGENCY, A.VERSION, A.VALID_FROM, A.VALID_TO, A.IS_FINAL, LN.TEXT, LN.LANGUAGE, LN.TYPE FROM {1} T, ARTEFACT A  LEFT OUTER JOIN LOCALISED_STRING LN ON LN.ART_ID = A.ART_ID  WHERE (T.{0} = A.ART_ID) ";
+            "SELECT T.{0} as SYSID, A.ID,  A.AGENCY, A.VERSION, A.VALID_FROM, A.VALID_TO, A.IS_FINAL, LN.TEXT, LN.LANGUAGE, LN.TYPE FROM {1} T INNER JOIN ARTEFACT A ON T.{0} = A.ART_ID LEFT OUTER JOIN LOCALISED_STRING LN ON LN.ART_ID = A.ART_ID";
 
         /// <summary>
         ///     The SQL query format to retrieve the latest versions of artefact.
         /// </summary>
         private const string SqlLatestQueryFormat =
-            " SELECT T.{0} as SYSID, A.ID,  A.AGENCY, A.VERSION, A.VALID_FROM, A.VALID_TO, A.IS_FINAL, LN.TEXT, LN.LANGUAGE, LN.TYPE FROM   {1} T   INNER JOIN ARTEFACT A ON T.{0} = A.ART_ID  INNER JOIN LOCALISED_STRING LN ON LN.ART_ID = A.ART_ID   where  (select count(*)  from artefact a2   inner join {1} t2 on a2.art_id = t2.{0}   WHERE a2.id=a.id and a2.agency=a.agency and a2.version > a.version) = 0 ";
+            SqlQueryFormat + " WHERE (SELECT COUNT(*) FROM ARTEFACT A2 INNER JOIN {1} T2 ON A2.ART_ID = T2.{0} where A2.ID=A.ID AND A2.AGENCY=A.AGENCY AND A2.VERSION > A.VERSION {2} ) = 0 ";
 
         #endregion
 
@@ -46,9 +46,20 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
         private readonly string _orderBy;
 
         /// <summary>
+        /// The latest Constraint. Additional SQL WHERE clause which is used only with <see cref="SqlLatestQueryFormat"/> . 
+        /// Needs to start with the operator <c>AND</c>.
+        /// </summary>
+        private readonly string _latestConstraint;
+
+        /// <summary>
         /// The query format.
         /// </summary>
         private readonly string _queryFormat = SqlQueryFormat;
+
+        /// <summary>
+        /// The where state depends whether <see cref="SqlQueryFormat"/> or <see cref="SqlLatestQueryFormat"/> is used.
+        /// </summary>
+        private readonly WhereState _whereStatus;
 
         #endregion
 
@@ -63,16 +74,23 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
         /// <param name="versionQueryType">
         /// The version Query Type.
         /// </param>
-        public ArtefactSqlBuilder(string orderBy = null, VersionQueryType versionQueryType = VersionQueryType.All)
+        /// <param name="latestConstraint">
+        /// The latest Constraint. Additional SQL WHERE clause which is used only when <paramref name="versionQueryType"/> equals <see cref="VersionQueryType.Latest"/>. 
+        /// Needs to start with the operator <c>AND</c>.
+        /// </param>
+        public ArtefactSqlBuilder(string orderBy = null, VersionQueryType versionQueryType = VersionQueryType.All, string latestConstraint = null)
         {
             this._orderBy = orderBy;
+            this._latestConstraint = latestConstraint;
             switch (versionQueryType)
             {
                 case VersionQueryType.All:
                     this._queryFormat = SqlQueryFormat;
+                    this._whereStatus = WhereState.Nothing;
                     break;
                 case VersionQueryType.Latest:
                     this._queryFormat = SqlLatestQueryFormat;
+                    this._whereStatus = WhereState.And;
                     break;
                 default:
                     throw new ArgumentOutOfRangeException("versionQueryType");
@@ -94,8 +112,8 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
         /// </returns>
         public SqlQueryInfo Build(TableInfo tableInfo)
         {
-            string queryFormat = string.Format(CultureInfo.InvariantCulture, this._queryFormat, tableInfo.PrimaryKey, tableInfo.Table);
-            var queryInfo = new SqlQueryInfo { QueryFormat = queryFormat, OrderBy = this._orderBy, WhereStatus = WhereState.And };
+            string queryFormat = string.Format(CultureInfo.InvariantCulture, this._queryFormat, tableInfo.PrimaryKey, tableInfo.Table, this._latestConstraint);
+            var queryInfo = new SqlQueryInfo { QueryFormat = queryFormat, OrderBy = this._orderBy, WhereStatus = this._whereStatus };
             return queryInfo;
         }
 
