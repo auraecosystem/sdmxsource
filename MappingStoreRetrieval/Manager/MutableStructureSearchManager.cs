@@ -15,6 +15,8 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
     using System.Collections.Generic;
     using System.Globalization;
 
+    using Estat.Sri.MappingStoreRetrieval.Builder;
+
     using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -45,7 +47,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <summary>
         ///     The _cross reference manager.
         /// </summary>
-        private readonly ICrossReferenceMutableRetrievalManager _crossReferenceManager;
+        private readonly ICrossReferenceRetrievalBuilder _crossReferenceManager;
 
         /// <summary>
         ///     The _full retrieval manager.
@@ -55,7 +57,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <summary>
         /// The _stub cross reference manager.
         /// </summary>
-        private readonly ICrossReferenceMutableRetrievalManager _stubCrossReferenceManager;
+        private readonly ICrossReferenceRetrievalBuilder _stubCrossReferenceManager;
 
         /// <summary>
         ///     The _stub retrieval manager.
@@ -88,9 +90,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// </param>
         public MutableStructureSearchManager(
             ISdmxMutableObjectRetrievalManager fullRetrievalManager, 
-            ISdmxMutableObjectRetrievalManager stubRetrievalManager, 
-            ICrossReferenceMutableRetrievalManager crossReferenceManager, 
-            ICrossReferenceMutableRetrievalManager stubCrossReferenceManager)
+            ISdmxMutableObjectRetrievalManager stubRetrievalManager,
+            ICrossReferenceRetrievalBuilder crossReferenceManager,
+            ICrossReferenceRetrievalBuilder stubCrossReferenceManager)
         {
             if (fullRetrievalManager == null)
             {
@@ -150,20 +152,20 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
 
             IMutableObjects mutableObjects = new MutableObjectsImpl();
             ISdmxMutableObjectRetrievalManager retrievalManager;
-            ICrossReferenceMutableRetrievalManager crossReference;
+            ICrossReferenceRetrievalBuilder builder;
             switch (structureQuery.StructureQueryDetail)
             {
                 case StructureQueryDetail.Full:
                     retrievalManager = this._fullRetrievalManager;
-                    crossReference = this._crossReferenceManager;
+                    builder = this._crossReferenceManager;
                     break;
                 case StructureQueryDetail.AllStubs:
                     retrievalManager = this._stubRetrievalManager;
-                    crossReference = this._stubCrossReferenceManager;
+                    builder = this._stubCrossReferenceManager;
                     break;
                 case StructureQueryDetail.ReferencedStubs:
                     retrievalManager = this._fullRetrievalManager;
-                    crossReference = this._stubCrossReferenceManager;
+                    builder = this._stubCrossReferenceManager;
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
@@ -186,6 +188,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
                 ISet<IMaintainableMutableObject> mutables = retrievalManager.GetMutableMaintainables(structureQuery.StructureReference);
                 mutableObjects.AddIdentifiables(mutables);
             }
+
+            var cachedRetrievalManager = new CachedRetrievalManager(mutableObjects.AllMaintinables, retrievalManager);
+            ICrossReferenceMutableRetrievalManager crossReference = builder.Build(cachedRetrievalManager);
 
             _log.InfoFormat("Reference detail: {0}", structureQuery.StructureReferenceDetail);
 
@@ -275,16 +280,13 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
             Func<ICrossReferenceMutableRetrievalManager, IMaintainableMutableObject, IList<IMaintainableMutableObject>> getReference)
         {
             var original = new HashSet<IMaintainableMutableObject>(mutableObjects.AllMaintinables);
-            var cached = new HashSet<IMaintainableMutableObject>(original);
-            ICrossReferenceMutableRetrievalManager crossReference = new CrossReferenceRetrievalManager(cached, reference);
-
+           
             int count = 0;
             foreach (IMaintainableMutableObject resolveFor in original)
             {
-                IList<IMaintainableMutableObject> referencingStructures = getReference(crossReference, resolveFor);
+                IList<IMaintainableMutableObject> referencingStructures = getReference(reference, resolveFor);
                 count += referencingStructures.Count;
                 mutableObjects.AddIdentifiables(referencingStructures);
-                cached.UnionWith(referencingStructures);
             }
 
             _log.InfoFormat(CultureInfo.InvariantCulture, "Found {0} references.", count);
