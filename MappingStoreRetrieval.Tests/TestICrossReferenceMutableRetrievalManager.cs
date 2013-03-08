@@ -123,7 +123,7 @@ namespace MappingStoreRetrieval.Tests
                                     var list = crossReference.GetCrossReferencingStructures(mutableObject);
 
                                     // DSD or HCL
-                                    Assert.True(list.Any(o => o.StructureType.EnumType != SdmxStructureEnumType.Dsd && o.StructureType.EnumType != SdmxStructureEnumType.HierarchicalCodelist));
+                                    Assert.False(list.Any(o => o.StructureType.EnumType != SdmxStructureEnumType.Dsd && o.StructureType.EnumType != SdmxStructureEnumType.HierarchicalCodelist));
                                 }
                                 
                             }
