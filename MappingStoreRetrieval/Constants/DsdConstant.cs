@@ -43,7 +43,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Constants
         /// <summary>
         /// The referenced by dataflow P table the "parent" and A is the referenced <see cref="ArtefactParentsSqlBuilder.SqlQueryFormat"/>.
         /// </summary>
-        public const string ReferencedByDataflow = " INNER JOIN DATAFLOW D ON D.DF_ID = P.ART_ID INNER JOIN ARTEFACT A ON D.DSD_ID = A.ART_ID ";
+        public const string ReferencedByDataflow = " INNER JOIN DATAFLOW T ON T.DF_ID = P.ART_ID INNER JOIN ARTEFACT A ON T.DSD_ID = A.ART_ID ";
 
         /// <summary>
         /// The _table info.
