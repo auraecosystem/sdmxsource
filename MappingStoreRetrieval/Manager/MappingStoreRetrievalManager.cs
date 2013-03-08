@@ -30,6 +30,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
     /// <summary>
     ///     The mapping store retrieval manager.
@@ -483,16 +484,17 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
             }
 
             ISet<IMaintainableMutableObject> set = this.GetMutableMaintainables(query);
-            //// decorate this class with a caching retrieval manager to reduce SQL Queries for artefacts already retrieved.
-            ISdmxMutableObjectRetrievalManager manager = this._detail == StructureQueryDetail.ReferencedStubs ? new MappingStoreRetrievalManager(this._mappingStoreDB, StructureQueryDetail.AllStubs, this._allowedDataflows) : this;
-
-            ISdmxMutableObjectRetrievalManager cachedRetrievalManager = new CachedRetrievalManager(set, manager);
-
-            var engine = new CrossReferenceResolverMutableEngine(null);
-
-            foreach (IMaintainableMutableObject maintainableMutableObject in set)
+            if (this._detail != StructureQueryDetail.AllStubs)
             {
-                engine.ResolveReferences(maintainableMutableObject, 1, cachedRetrievalManager);
+                //// decorate this class with a caching retrieval manager to reduce SQL Queries for artefacts already retrieved.
+                ISdmxMutableObjectRetrievalManager manager = this._detail == StructureQueryDetail.ReferencedStubs ? new MappingStoreRetrievalManager(this._mappingStoreDB, StructureQueryDetail.AllStubs, this._allowedDataflows) : this;
+
+                var engine = new CrossReferenceResolverMutableEngine(set);
+                var resolved = engine.ResolveReferences(new MutableObjectsImpl(set), 1, manager);
+                foreach (var resolvedObject in resolved.Values)
+                {
+                    set.UnionWith(resolvedObject);
+                }
             }
 
             return set;

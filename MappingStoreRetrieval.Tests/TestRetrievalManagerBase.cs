@@ -15,6 +15,8 @@ namespace MappingStoreRetrieval.Tests
     using System.Collections.Generic;
     using System.Linq;
 
+    using Estat.Sri.MappingStoreRetrieval.Builder;
+
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -22,8 +24,6 @@ namespace MappingStoreRetrieval.Tests
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -48,6 +48,11 @@ namespace MappingStoreRetrieval.Tests
         private const string DummyUrl = "http://dummy/url";
 
         #endregion
+
+        /// <summary>
+        /// The _from mutable.
+        /// </summary>
+        private static readonly StructureReferenceFromMutableBuilder _fromMutable = new StructureReferenceFromMutableBuilder();
 
         #region Methods
 
@@ -267,23 +272,17 @@ namespace MappingStoreRetrieval.Tests
                             {
                                 ISet<IMaintainableMutableObject> list = api.GetMutableMaintainableWithReferences(query);
                                 Assert.IsNotEmpty(list);
-                                var categorisation = (from m in list where (m.StructureType.EnumType == SdmxStructureEnumType.Categorisation) select m).First() as ICategorisationMutableObject;
-                                Assert.NotNull(categorisation);
+                                var mutables = new MutableObjectsImpl(list);
+                                foreach (var categorisation in mutables.Categorisations)
+                                {
+                                    // DF
+                                    var referebcedDataflows = from dataflow in mutables.Dataflows select _fromMutable.Build(dataflow);
+                                    CollectionAssert.Contains(referebcedDataflows, categorisation.StructureReference);
 
-                                // DF
-                                StructureReferenceImpl [] dataflow =
-                                    (from m in list
-                                     where m.StructureType.EnumType == SdmxStructureEnumType.Dataflow
-                                     select new StructureReferenceImpl(m.AgencyId, m.Id, m.Version, m.StructureType)).ToArray();
-                                Assert.AreEqual(1, dataflow.Length);
-                                CollectionAssert.Contains(dataflow, categorisation.StructureReference);
-
-                                // Category Scheme
-                                MaintainableRefObjectImpl [] categoryScheme =
-                                    (from m in list where m.StructureType.EnumType == SdmxStructureEnumType.Dataflow select new MaintainableRefObjectImpl(m.AgencyId, m.Id, m.Version))
-                                        .ToArray();
-                                Assert.AreEqual(1, categoryScheme.Length);
-                                CollectionAssert.Contains(categoryScheme, categorisation.StructureReference.MaintainableReference);
+                                    // Category Scheme
+                                    var categoryScheme = (from m in mutables.CategorySchemes select _fromMutable.Build(m)).ToArray();
+                                    CollectionAssert.Contains(categoryScheme, new StructureReferenceImpl(categorisation.CategoryReference.MaintainableReference, categorisation.CategoryReference.MaintainableStructureEnumType));
+                                }
                             }
 
                             break;
@@ -292,87 +291,84 @@ namespace MappingStoreRetrieval.Tests
                         case SdmxStructureEnumType.ConceptScheme:
                             {
                                 ISet<IMaintainableMutableObject> list = api.GetMutableMaintainableWithReferences(query);
-                                Assert.AreEqual(1, list.Count);
+                                var objects = (from l in list where l.StructureType.EnumType == structureType.EnumType select l).ToArray();
+                                Assert.AreEqual(objects.Length, list.Count);
                             }
 
                             break;
                         case SdmxStructureEnumType.Dataflow:
                             {
                                 ISet<IMaintainableMutableObject> list = api.GetMutableMaintainableWithReferences(query);
-                                var dataflow = (from m in list where (m.StructureType.EnumType == SdmxStructureEnumType.Dataflow) select m).First() as IDataflowMutableObject;
-                                Assert.NotNull(dataflow);
-
-                                // DSD
-                                var dsds = (from m in list where m.StructureType.EnumType == SdmxStructureEnumType.Dsd select m).Distinct().ToArray();
-                                Assert.AreEqual(1, dsds.Length);
-                                IMaintainableMutableObject dsd = dsds[0];
-                                Assert.AreEqual(SdmxStructureEnumType.Dsd, dsd.StructureType.EnumType);
-                                Assert.IsTrue(dataflow.DataStructureRef.MaintainableReference.Equals(new MaintainableRefObjectImpl(dsd.AgencyId, dsd.Id, dsd.Version)));
+                                var mutables = new MutableObjectsImpl(list);
+                                foreach (var dataflow in mutables.Dataflows)
+                                {
+                                    // DSD
+                                    var dsds = (from m in list where m.StructureType.EnumType == SdmxStructureEnumType.Dsd select _fromMutable.Build(m)).Distinct().ToArray();
+                                    CollectionAssert.Contains(dsds, dataflow.DataStructureRef);
+                                }
                             }
+
                             break;
                         case SdmxStructureEnumType.Dsd:
                             {
                                 ISet<IMaintainableMutableObject> list = api.GetMutableMaintainableWithReferences(query);
-                                var dsd = (from m in list where (m.StructureType.EnumType == SdmxStructureEnumType.Dsd) select m).First() as IDataStructureMutableObject;
-                                Assert.NotNull(dsd);
-                                var components = new List<IComponentMutableObject>(dsd.Dimensions);
-                                if (dsd.AttributeList != null)
+                                var mutables = new MutableObjectsImpl(list);
+                                foreach (var dsd in mutables.DataStructures)
                                 {
-                                    components.AddRange(dsd.AttributeList.Attributes);
+                                    var components = new List<IComponentMutableObject>(dsd.Dimensions);
+                                    if (dsd.AttributeList != null)
+                                    {
+                                        components.AddRange(dsd.AttributeList.Attributes);
+                                    }
+
+                                    components.Add(dsd.PrimaryMeasure);
+
+                                    // CL
+                                    var codelistsUsed = from componentMutableObject in components
+                                                        where
+                                                            componentMutableObject.Representation != null && componentMutableObject.Representation.Representation != null
+                                                             && componentMutableObject.Representation.Representation.MaintainableStructureEnumType.EnumType
+                                                             == SdmxStructureEnumType.CodeList
+                                                        select componentMutableObject.Representation.Representation;
+                                    IEnumerable<StructureReferenceImpl> gotCodelists = from mutableObject in list
+                                                                                       where mutableObject.StructureType.EnumType == SdmxStructureEnumType.CodeList
+                                                                                       select
+                                                                                           new StructureReferenceImpl(
+                                                                                           mutableObject.AgencyId, mutableObject.Id, mutableObject.Version, mutableObject.StructureType);
+                                    var codelistUsedSet = new HashSet<IStructureReference>(codelistsUsed);
+                                    var cross = dsd as ICrossSectionalDataStructureMutableObject;
+                                    if (cross != null)
+                                    {
+                                        codelistUsedSet.UnionWith(cross.MeasureDimensionCodelistMapping.Values);
+                                    }
+
+                                    CollectionAssert.IsSubsetOf(codelistUsedSet, gotCodelists.Distinct());
+
+                                    // Concept Scheme
+                                    IEnumerable<IMaintainableRefObject> conceptsUsed = from c in components select c.ConceptRef.MaintainableReference;
+                                    IEnumerable<MaintainableRefObjectImpl> gotConceptSchemes = from mutableObject in list
+                                                                                               where mutableObject.StructureType.EnumType == SdmxStructureEnumType.ConceptScheme
+                                                                                               select new MaintainableRefObjectImpl(mutableObject.AgencyId, mutableObject.Id, mutableObject.Version);
+
+                                    CollectionAssert.IsSubsetOf(conceptsUsed.Distinct(), gotConceptSchemes.Distinct());
                                 }
-
-                                components.Add(dsd.PrimaryMeasure);
-
-                                // CL
-                                var codelistsUsed = from componentMutableObject in components
-                                                    where
-                                                        componentMutableObject.Representation != null && componentMutableObject.Representation.Representation != null
-                                                         && componentMutableObject.Representation.Representation.MaintainableStructureEnumType.EnumType
-                                                         == SdmxStructureEnumType.CodeList
-                                                    select componentMutableObject.Representation.Representation;
-                                IEnumerable<StructureReferenceImpl> gotCodelists = from mutableObject in list
-                                                                                   where mutableObject.StructureType.EnumType == SdmxStructureEnumType.CodeList
-                                                                                   select
-                                                                                       new StructureReferenceImpl(
-                                                                                       mutableObject.AgencyId, mutableObject.Id, mutableObject.Version, mutableObject.StructureType);
-                                var codelistUsedSet = new HashSet<IStructureReference>(codelistsUsed);
-                                var cross = dsd as ICrossSectionalDataStructureMutableObject;
-                                if (cross != null)
-                                {
-                                    codelistUsedSet.UnionWith(cross.MeasureDimensionCodelistMapping.Values);
-                                }
-
-                                CollectionAssert.AreEquivalent(codelistUsedSet, gotCodelists.Distinct());
-
-                                // Concept Scheme
-                                IEnumerable<IMaintainableRefObject> conceptsUsed = from c in components select c.ConceptRef.MaintainableReference;
-                                IEnumerable<MaintainableRefObjectImpl> gotConceptSchemes = from mutableObject in list
-                                                                                           where mutableObject.StructureType.EnumType == SdmxStructureEnumType.ConceptScheme
-                                                                                           select new MaintainableRefObjectImpl(mutableObject.AgencyId, mutableObject.Id, mutableObject.Version);
-
-                                CollectionAssert.AreEquivalent(conceptsUsed.Distinct(), gotConceptSchemes.Distinct());
                             }
 
                             break;
                         case SdmxStructureEnumType.HierarchicalCodelist:
                             {
-                                ISet<IMaintainableMutableObject> list = api.GetMutableMaintainables(query);
-                                {
-                                    var hcl = (from m in list where (m.StructureType.EnumType == SdmxStructureEnumType.HierarchicalCodelist) select m).First() as IHierarchicalCodelistMutableObject;
-                                    Assert.NotNull(hcl);
+                                ISet<IMaintainableMutableObject> list = api.GetMutableMaintainableWithReferences(query);
+                                var mutables = new MutableObjectsImpl(list);
 
-                                    // CL
-                                    IEnumerable<IStructureReference> codelistsUsed = (from cl in hcl.CodelistRef select cl.CodelistReference).Distinct();
+                                // CL
+                                IEnumerable<IStructureReference> codelistsUsed = (from hcl in mutables.HierarchicalCodelists from cl in hcl.CodelistRef select cl.CodelistReference).Distinct();
 
-                                    IEnumerable<StructureReferenceImpl> gotCodelists = (from mutableObject in list
-                                                                                        where mutableObject.StructureType.EnumType == SdmxStructureEnumType.CodeList
-                                                                                        select
-                                                                                            new StructureReferenceImpl(
-                                                                                            mutableObject.AgencyId, mutableObject.Id, mutableObject.Version, mutableObject.StructureType)).Distinct();
+                                IEnumerable<StructureReferenceImpl> gotCodelists = (from mutableObject in mutables.Codelists
+                                                                                    select
+                                                                                        new StructureReferenceImpl(
+                                                                                        mutableObject.AgencyId, mutableObject.Id, mutableObject.Version, mutableObject.StructureType)).Distinct();
 
-                                    CollectionAssert.AreEquivalent(codelistsUsed, gotCodelists);
-                                }
-
+                                CollectionAssert.AreEquivalent(codelistsUsed, gotCodelists);
                             }
 
                             break;

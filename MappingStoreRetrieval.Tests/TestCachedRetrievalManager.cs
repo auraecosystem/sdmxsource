@@ -58,7 +58,7 @@ namespace MappingStoreRetrieval.Tests
         public void TestGetMutableMaintainableWithReferences(string name)
         {
             ConnectionStringSettings css = ConfigurationManager.ConnectionStrings [name];
-            ISdmxMutableObjectRetrievalManager oapi = new MappingStoreRetrievalManager(StructureQueryDetail.AllStubs, css, null);
+            ISdmxMutableObjectRetrievalManager oapi = new MappingStoreRetrievalManager(StructureQueryDetail.Full, css, null);
             ISdmxMutableObjectRetrievalManager api = new CachedRetrievalManager(null, oapi);
             ValidateGetMutableMaintableResolve(api);
         }

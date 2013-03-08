@@ -11,7 +11,6 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
 {
     using System.Collections.Generic;
 
-    using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
@@ -90,7 +89,6 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
             return structureReferences;
         }
 
-
         /// <summary>
         /// Add references to <paramref name="structureReferences"/>
         /// </summary>
@@ -102,7 +100,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
         /// </param>
         private static void AddReferences(IHierarchicalCodelistMutableObject hcl, ISet<IStructureReference> structureReferences)
         {
-            if (hcl != null)
+            if (hcl != null && !hcl.Stub)
             {
                 foreach (ICodelistRefMutableObject codelistRefMutableObject in hcl.CodelistRef)
                 {
@@ -122,7 +120,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
         /// </param>
         private static void AddReferences(IDataStructureMutableObject dsd, ISet<IStructureReference> structureReferences)
         {
-            if (dsd != null)
+            if (dsd != null && !dsd.Stub)
             {
                 AddReferences(dsd.Dimensions, structureReferences);
 
@@ -153,7 +151,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
         /// </param>
         private static void AddReferences(ICategorisationMutableObject categorisation, ISet<IStructureReference> structureReferences)
         {
-            if (categorisation != null)
+            if (categorisation != null && !categorisation.Stub)
             {
                 structureReferences.Add(categorisation.CategoryReference);
                 structureReferences.Add(categorisation.StructureReference);
@@ -171,7 +169,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
         /// </param>
         private static void AddReferences(IDataflowMutableObject dataflow, ISet<IStructureReference> structureReferences)
         {
-            if (dataflow != null)
+            if (dataflow != null && !dataflow.Stub)
             {
                 structureReferences.Add(dataflow.DataStructureRef);
             }

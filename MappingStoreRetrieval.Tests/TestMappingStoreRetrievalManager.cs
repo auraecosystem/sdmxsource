@@ -133,7 +133,7 @@ namespace MappingStoreRetrieval.Tests
         public void TestGetMutableMaintainableWithReferences(string name)
         {
             ConnectionStringSettings css = ConfigurationManager.ConnectionStrings [name];
-            ISdmxMutableObjectRetrievalManager api = new MappingStoreRetrievalManager(StructureQueryDetail.AllStubs, css, null);
+            ISdmxMutableObjectRetrievalManager api = new MappingStoreRetrievalManager(StructureQueryDetail.Full, css, null);
             ValidateGetMutableMaintableResolve(api);
         }
 

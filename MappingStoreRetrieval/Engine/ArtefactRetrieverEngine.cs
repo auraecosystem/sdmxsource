@@ -15,7 +15,6 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     using System.Collections.Generic;
     using System.Data;
     using System.Data.Common;
-    using System.Diagnostics;
     using System.Globalization;
 
     using Estat.Sri.MappingStoreRetrieval.Builder;

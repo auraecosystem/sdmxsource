@@ -31,6 +31,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>
@@ -168,6 +169,10 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                                             });
                                 }
 
+                                break;
+                                case StructureQueryDetail.AllStubs:
+                                categorisation.Stub = true;
+                                categorisation.ExternalReference = SdmxObjectUtil.CreateTertiary(true);
                                 break;
                         }
 

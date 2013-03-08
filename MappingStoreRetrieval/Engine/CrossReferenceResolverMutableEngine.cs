@@ -11,7 +11,6 @@
 // --------------------------------------------------------------------------------------------------------------------
 namespace Estat.Sri.MappingStoreRetrieval.Engine
 {
-    using System;
     using System.Collections.Generic;
 
     using Estat.Sri.MappingStoreRetrieval.Builder;
@@ -41,6 +40,11 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// </summary>
         private static readonly CrossReferenceChildBuilder _childBuilder = new CrossReferenceChildBuilder();
 
+        /// <summary>
+        /// The _from mutable.
+        /// </summary>
+        private static readonly StructureReferenceFromMutableBuilder _fromMutable = new StructureReferenceFromMutableBuilder();
+
         #endregion
 
         #region Fields
@@ -50,6 +54,11 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// </summary>
         private readonly HashSet<SdmxStructureType> _structureTypeSet;
 
+        /// <summary>
+        /// The cache.
+        /// </summary>
+        private readonly Dictionary<IStructureReference, IMaintainableMutableObject> _cache = new Dictionary<IStructureReference, IMaintainableMutableObject>();
+
         #endregion
 
         #region Constructors and Destructors
@@ -58,8 +67,30 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// Initializes a new instance of the <see cref="CrossReferenceResolverMutableEngine"/> class.
         /// </summary>
         public CrossReferenceResolverMutableEngine()
-            : this(null)
+            : this(null, null)
         {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CrossReferenceResolverMutableEngine"/> class.
+        /// </summary>
+        /// <param name="objects">
+        /// The objects.
+        /// </param>
+        /// <param name="sdmxStructureTypes">
+        /// The SDMX structure types.
+        /// </param>
+        public CrossReferenceResolverMutableEngine(IEnumerable<IMaintainableMutableObject> objects, params SdmxStructureType[] sdmxStructureTypes)
+            : this(sdmxStructureTypes)
+        {
+            if (objects != null)
+            {
+                foreach (var mutableObject in objects)
+                {
+                    IStructureReference reference = _fromMutable.Build(mutableObject);
+                    this._cache.Add(reference, mutableObject);
+                }
+            }
         }
 
         /// <summary>
@@ -99,7 +130,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         public MaintainableReferenceDictionary GetMissingCrossReferences(
             IMutableObjects beans, int numberLevelsDeep, ISdmxMutableObjectRetrievalManager retrievalManager)
         {
-            throw new NotImplementedException();
+            var missingReferences = new MaintainableReferenceDictionary();
+            this.ResolveReferencesInternal(beans, numberLevelsDeep, retrievalManager, missingReferences);
+            return missingReferences;
         }
 
         /// <summary>
@@ -206,27 +239,28 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                 while (outerLevel.Count > 0)
                 {
                     IMaintainableMutableObject parent = outerLevel.Dequeue();
-                    ISet<IStructureReference> structureReferences = _childBuilder.Build(parent);
-
-                    foreach (IStructureReference structureReference in structureReferences)
+                    if (!parent.Stub)
                     {
-                        if (this._structureTypeSet.Count == 0 || this._structureTypeSet.Contains(structureReference.MaintainableStructureEnumType))
-                        {
-                            IMaintainableMutableObject resolved = structureReference.MaintainableReference.HasVersion()
-                                                                                ? retrievalManager.GetMutableMaintainables(structureReference).GetOneOrNothing()
-                                                                                : retrievalManager.GetMutableMaintainable(structureReference);
+                        ISet<IStructureReference> structureReferences = _childBuilder.Build(parent);
 
-                            if (resolved != null)
+                        foreach (IStructureReference structureReference in structureReferences)
+                        {
+                            if (this._structureTypeSet.Count == 0 || this._structureTypeSet.Contains(structureReference.MaintainableStructureEnumType))
                             {
-                                returnMap.AddToSet(parent, resolved);
-                                if (numberLevelsDeep == 0 && numberLevelsDeep > count)
+                                IMaintainableMutableObject resolved = this.GetMutableObject(retrievalManager, structureReference);
+
+                                if (resolved != null)
                                 {
-                                    innerLevel.Enqueue(resolved);
+                                    returnMap.AddToSet(parent, resolved);
+                                    if (numberLevelsDeep == 0 && numberLevelsDeep > count)
+                                    {
+                                        innerLevel.Enqueue(resolved);
+                                    }
                                 }
-                            }
-                            else if (missingReferences != null)
-                            {
-                                missingReferences.AddToSet(parent, structureReference);
+                                else if (missingReferences != null)
+                                {
+                                    missingReferences.AddToSet(parent, structureReference);
+                                }
                             }
                         }
                     }
@@ -238,6 +272,36 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             while (count < numberLevelsDeep);
 
             return returnMap;
+        }
+
+        /// <summary>
+        /// Returns a mutable object that matches <paramref name="structureReference"/> from either <see cref="_cache"/> or <paramref name="retrievalManager"/>
+        /// </summary>
+        /// <param name="retrievalManager">
+        /// The retrieval manager.
+        /// </param>
+        /// <param name="structureReference">
+        /// The structure reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IMaintainableMutableObject"/>.
+        /// </returns>
+        private IMaintainableMutableObject GetMutableObject(ISdmxMutableObjectRetrievalManager retrievalManager, IStructureReference structureReference)
+        {
+            IMaintainableMutableObject resolved;
+            if (!this._cache.TryGetValue(structureReference, out resolved))
+            {
+                resolved = structureReference.MaintainableReference.HasVersion()
+                               ? retrievalManager.GetMutableMaintainables(structureReference).GetOneOrNothing()
+                               : retrievalManager.GetMutableMaintainable(structureReference);
+
+                if (resolved != null)
+                {
+                    this._cache.Add(structureReference, resolved);
+                }
+            }
+
+            return resolved;
         }
 
         #endregion

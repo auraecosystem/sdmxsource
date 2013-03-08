@@ -30,6 +30,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util.Collections;
 
@@ -425,12 +426,13 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
             }
 
             ISet<IMaintainableMutableObject> set = this.GetMutableMaintainables(query);
-            var engine = new CrossReferenceResolverMutableEngine(null);
+            
+            var engine = new CrossReferenceResolverMutableEngine(set);
 
-
-            foreach (IMaintainableMutableObject maintainableMutableObject in set)
+            var resolved = engine.ResolveReferences(new MutableObjectsImpl(set), 1, this);
+            foreach (var resolvedObject in resolved.Values)
             {
-                engine.ResolveReferences(maintainableMutableObject, 1, this);
+                set.UnionWith(resolvedObject);
             }
 
             return set;
