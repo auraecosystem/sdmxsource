@@ -49,18 +49,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
         /// <exception cref="StructureException"> Throws StructureException.
         /// </exception>
-        public KeyDescriptorValuesTargetCore(IMetadataTarget parent, IKeyDescriptorValuesTargetMutableObject agencyMutableObject)
-            : base(agencyMutableObject, parent)
+        public KeyDescriptorValuesTargetCore(IMetadataTarget parent, IKeyDescriptorValuesTargetMutableObject itemMutableObject)
+            : base(itemMutableObject, parent)
         {
             this.textType = TextType.GetFromEnum(TextEnumType.KeyValues);
             try
             {
-                this.textType = agencyMutableObject.TextType;
+                this.textType = itemMutableObject.TextType;
             }
             catch (Exception th)
             {

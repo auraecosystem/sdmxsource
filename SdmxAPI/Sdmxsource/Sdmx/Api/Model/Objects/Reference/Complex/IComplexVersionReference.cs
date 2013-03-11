@@ -33,12 +33,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
         /// <summary>
         /// Gets the period from which the version should be valid from - this can be null
         /// </summary>
-        TimeRange VersionValidFrom{ get; }
+        ITimeRange VersionValidFrom{ get; }
 
         
         /// <summary>
         /// Gets the period from which the version should be valid to - this can be null
         /// </summary>
-        TimeRange VersionValidTo{ get; }
+        ITimeRange VersionValidTo{ get; }
     }
 }

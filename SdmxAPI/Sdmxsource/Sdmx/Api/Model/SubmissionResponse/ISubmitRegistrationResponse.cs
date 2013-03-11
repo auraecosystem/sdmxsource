@@ -16,7 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SubmissionResponse
     #endregion
 
     /// <summary>
-    ///     The SubmitRegistrationResponse interface.
+    ///     Response from a SDMX Registry for a Registration submission
     /// </summary>
     public interface ISubmitRegistrationResponse
     {

@@ -11,6 +11,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
     using System.Linq;
     using System.Text;
 
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
     /// <summary>
     /// Responsible for building a Structure Query that can be used to query services external to the 
     /// SdmxSource framework
@@ -22,6 +24,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
         /// </summary>
         /// <param name="query"></param>
         /// <returns></returns>
-        T BuildStructureQuery(StructureQuery query);
+        T BuildStructureQuery(IStructureQuery query);
     }
 }

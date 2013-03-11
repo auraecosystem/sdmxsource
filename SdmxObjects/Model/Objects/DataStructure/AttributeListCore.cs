@@ -47,19 +47,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         /// Initializes a new instance of the <see cref="AttributeListCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        public AttributeListCore(IAttributeListMutableObject agencyMutableObject, IDataStructureObject parent)
-            : base(agencyMutableObject, parent)
+        public AttributeListCore(IAttributeListMutableObject itemMutableObject, IDataStructureObject parent)
+            : base(itemMutableObject, parent)
         {
             this.attributes = new List<IAttributeObject>();
-            if (agencyMutableObject.Attributes != null)
+            if (itemMutableObject.Attributes != null)
             {
-                foreach (IAttributeMutableObject currentAttribute in agencyMutableObject.Attributes)
+                foreach (IAttributeMutableObject currentAttribute in itemMutableObject.Attributes)
                 {
                     this.attributes.Add(new AttributeObjectCore(currentAttribute, this));
                 }

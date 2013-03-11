@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///   The is defining actual data present.
         /// </summary>
-        private readonly bool isDefiningActualDataPresent; // Default Value
+        private readonly bool isIsDefiningActualDataPresent; // Default Value
 
         /// <summary>
         ///   The excluded cube region.
@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public ContentConstraintObjectCore(IContentConstraintObject agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
-            this.isDefiningActualDataPresent = true;
+            this.isIsDefiningActualDataPresent = true;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -109,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public ContentConstraintObjectCore(IContentConstraintMutableObject mutable)
             : base(mutable)
         {
-            this.isDefiningActualDataPresent = true;
+            this.isIsDefiningActualDataPresent = true;
             if (mutable.IncludedCubeRegion != null)
             {
                 this.includedCubeRegion = new CubeRegionCore(mutable.IncludedCubeRegion, this);
@@ -130,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 this.releaseCalendar = new ReleaseCalendarCore(mutable.ReleaseCalendar, this);
             }
 
-            this.isDefiningActualDataPresent = mutable.IsDefiningActualDataPresent;
+            this.isIsDefiningActualDataPresent = mutable.IsDefiningActualDataPresent;
 
             try
             {
@@ -162,10 +162,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public ContentConstraintObjectCore(ContentConstraintType type)
             : base(type, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ContentConstraint))
         {
-            this.isDefiningActualDataPresent = true;
+            this.isIsDefiningActualDataPresent = true;
             if (type.type != null)
             {
-                this.isDefiningActualDataPresent = type.type == ContentConstraintTypeCodeTypeConstants.Actual;
+                this.isIsDefiningActualDataPresent = type.type == ContentConstraintTypeCodeTypeConstants.Actual;
             }
 
             if (ObjectUtil.ValidCollection(type.MetadataKeySet))
@@ -214,11 +214,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///   Gets a value indicating whether defining actual data present.
         /// </summary>
-        public virtual bool DefiningActualDataPresent
+        public virtual bool IsDefiningActualDataPresent
         {
             get
             {
-                return this.isDefiningActualDataPresent;
+                return this.isIsDefiningActualDataPresent;
             }
         }
 
@@ -316,7 +316,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     return false;
                 }
 
-                if (this.isDefiningActualDataPresent != that.DefiningActualDataPresent)
+                if (this.isIsDefiningActualDataPresent != that.IsDefiningActualDataPresent)
                 {
                     return false;
                 }

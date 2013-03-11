@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return new DataConsumerSchemeObjectCore(this);
+                return new DataConsumerSchemeCore(this);
             }
         }
 

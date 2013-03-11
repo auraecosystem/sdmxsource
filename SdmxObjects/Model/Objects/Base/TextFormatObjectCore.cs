@@ -291,9 +291,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                         // TODO java 0.9.9 bug. No Integer case
                         // http://www.metadatatechnology.com/mantis/view.php?id=1425
-                    case TextTypeTypeConstants.Integer:
-                        this._textType = TextType.GetFromEnum(TextEnumType.Integer);
-                        break;
                     case TextTypeTypeConstants.BigInteger:
                         this._textType = TextType.GetFromEnum(TextEnumType.BigInteger);
                         break;
@@ -332,6 +329,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                         break;
                     case TextTypeTypeConstants.Incremental:
                         this._textType = TextType.GetFromEnum(TextEnumType.Incremental);
+                        break;
+                    case TextTypeTypeConstants.Integer:
+                        this._textType = TextType.GetFromEnum(TextEnumType.Integer);
                         break;
                     case TextTypeTypeConstants.Long:
                         this._textType = TextType.GetFromEnum(TextEnumType.Long);
@@ -595,6 +595,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if(sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ITextFormat)sdmxObject;

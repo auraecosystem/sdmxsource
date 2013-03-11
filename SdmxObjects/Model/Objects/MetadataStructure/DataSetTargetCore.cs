@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         /// Initializes a new instance of the <see cref="DataSetTargetCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
         /// <param name="parent">
@@ -56,13 +56,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public DataSetTargetCore(IDataSetTargetMutableObject agencyMutableObject, IMetadataTarget parent)
-            : base(agencyMutableObject, parent)
+        public DataSetTargetCore(IDataSetTargetMutableObject itemMutableObject, IMetadataTarget parent)
+            : base(itemMutableObject, parent)
         {
             this.textType = TextType.GetFromEnum(TextEnumType.DataSetReference);
             try
             {
-                this.textType = agencyMutableObject.TextType;
+                this.textType = itemMutableObject.TextType;
             }
             catch (Exception th)
             {

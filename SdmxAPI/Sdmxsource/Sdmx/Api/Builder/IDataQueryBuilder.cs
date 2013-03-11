@@ -11,6 +11,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
     using System.Linq;
     using System.Text;
 
+    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+
     /// <summary>
     /// Responsible for building a Data Query that can be used to query services external to the SdmxSource framework
     /// </summary>
@@ -21,6 +23,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
         /// </summary>
         /// <param name="query">The query</param>
         /// <returns></returns>
-        T BuildDataQuery(DataQuery query);
+        T BuildDataQuery(IDataQuery query);
     }
 }

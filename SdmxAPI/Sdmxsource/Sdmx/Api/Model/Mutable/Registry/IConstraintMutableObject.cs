@@ -37,6 +37,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
         /// </summary>
         IConstraintDataKeySetMutableObject IncludedSeriesKeys { get; set; }
 
+        /// <summary>
+        /// Gets or sets the metadata keys that this constraint defines at ones that either have data, or are allowed to have data (depending on IsDefiningActualDataPresent value)
+        /// </summary>
+        IConstraintDataKeySetMutableObject IncludedMetadataKeys { get; set; }
+
+        /// <summary>
+        /// Gets or sets the metadata keys that this constraint defines at ones that either do not have data, or are not allowed to have data (depending on IsDefiningActualDataPresent value)
+        /// </summary>
+        IConstraintDataKeySetMutableObject ExcludedMetadataKeys { get; set; }
+
         #endregion
     }
 }

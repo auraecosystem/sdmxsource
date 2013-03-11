@@ -79,6 +79,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         ISdmxDate LastUpdatedDate { get; }
 
         /// <summary>
+        /// Gets the last 'n' observations, for each series key, to return as a result of a data query.  
+        /// Last 'n' observations or null if unspecified
+        /// </summary>
+        int LastNObservations { get; }
+
+        /// <summary>
+        /// Gets the first 'n' observations, for each series key,  to return as a result of a data query.
+        /// First 'n' observations or null if unspecified
+        /// </summary>
+        int FirstNObservations { get; }
+
+        /// <summary>
         ///     Gets the maximum number of observations to return for each series key.
         ///     <p />
         ///     Depending on the order (<c>isOrderAsc</c>) specified, this will either return the last N observations or the first N observations

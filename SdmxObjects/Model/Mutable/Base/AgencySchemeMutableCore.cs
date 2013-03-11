@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /*
          public override IAgencyScheme ImmutableInstance {
           get {
-                return new AgencySchemeObjectCore(this);
+                return new AgencySchemeCore(this);
             }
         }
 
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return new AgencySchemeObjectCore(this);
+                return new AgencySchemeCore(this);
             }
         }
 

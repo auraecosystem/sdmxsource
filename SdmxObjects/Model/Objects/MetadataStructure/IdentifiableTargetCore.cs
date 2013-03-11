@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         /// Initializes a new instance of the <see cref="IdentifiableTargetCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
         /// <param name="parent">
@@ -54,10 +54,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public IdentifiableTargetCore(IIdentifiableTargetMutableObject agencyMutableObject, IMetadataTarget parent)
-            : base(agencyMutableObject, parent)
+        public IdentifiableTargetCore(IIdentifiableTargetMutableObject itemMutableObject, IMetadataTarget parent)
+            : base(itemMutableObject, parent)
         {
-            this.referencedStructureType = agencyMutableObject.ReferencedStructureType;
+            this.referencedStructureType = itemMutableObject.ReferencedStructureType;
             try
             {
                 this.Validate();

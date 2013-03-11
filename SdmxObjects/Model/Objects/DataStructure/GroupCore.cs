@@ -52,24 +52,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         /// Initializes a new instance of the <see cref="GroupCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        public GroupCore(IGroupMutableObject agencyMutableObject, ISdmxStructure parent)
-            : base(agencyMutableObject, parent)
+        public GroupCore(IGroupMutableObject itemMutableObject, ISdmxStructure parent)
+            : base(itemMutableObject, parent)
         {
             this.dimensionRef = new List<string>();
-            if (agencyMutableObject.AttachmentConstraintRef != null)
+            if (itemMutableObject.AttachmentConstraintRef != null)
             {
-                this.attachmentConstraintRef = new CrossReferenceImpl(this, agencyMutableObject.AttachmentConstraintRef);
+                this.attachmentConstraintRef = new CrossReferenceImpl(this, itemMutableObject.AttachmentConstraintRef);
             }
 
-            if (agencyMutableObject.DimensionRef != null)
+            if (itemMutableObject.DimensionRef != null)
             {
-                this.dimensionRef = new List<string>(agencyMutableObject.DimensionRef);
+                this.dimensionRef = new List<string>(itemMutableObject.DimensionRef);
             }
 
             this.ValidateGroupAttributes();

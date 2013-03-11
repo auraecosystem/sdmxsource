@@ -12,30 +12,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using System;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Util;
 
     /// <summary>
     ///   The organisation unit core.
     /// </summary>
     [Serializable]
-    public class OrganisationUnitCore : ItemCore, IOrganisationUnit
+    public class OrganisationUnitCore : OrganisationCore<IOrganisationUnit>, IOrganisationUnit
     {
+        private readonly string _parentId;
+
         #region Constructors and Destructors
 
         /// <summary>
         /// Initializes a new instance of the <see cref="OrganisationUnitCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="organisationUnitMutableObject">
         /// The sdmxObject. 
         /// </param>
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        public OrganisationUnitCore(IItemMutableObject agencyMutableObject, IOrganisationUnitSchemeObject parent)
-            : base(agencyMutableObject, parent)
+        public OrganisationUnitCore(IOrganisationUnitMutableObject organisationUnitMutableObject, IOrganisationUnitSchemeObject parent)
+            : base(organisationUnitMutableObject, parent)
         {
+            this._parentId = organisationUnitMutableObject.ParentUnit;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -54,6 +59,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public OrganisationUnitCore(OrganisationUnitType type, IOrganisationUnitSchemeObject parent)
             : base(type, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnit), parent)
         {
+            this._parentId = type.Parent != null ? type.Parent.Ref.id : null;
         }
 
         #endregion
@@ -75,14 +81,40 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null)
+            {
+                return false;
+            }
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsNameable((IOrganisationUnit)sdmxObject);
+                var that = (IOrganisationUnit)sdmxObject;
+                if (!ObjectUtil.Equivalent(_parentId, that.ParentUnit))
+                {
+                    return false;
+                }
+                return this.DeepEqualsInternal((IOrganisationUnit)sdmxObject, includeFinalProperties);
             }
 
             return false;
         }
 
         #endregion
+
+
+        public bool HasParentUnit
+        {
+            get
+            {
+                return ParentUnit != null;
+            }
+        }
+
+        public string ParentUnit
+        {
+            get
+            {
+                return this._parentId;
+            }
+        }
     }
 }

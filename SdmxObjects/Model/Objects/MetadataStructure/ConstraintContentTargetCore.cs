@@ -38,11 +38,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
-        public ConstraintContentTargetCore(IMetadataTarget parent, IConstraintContentTargetMutableObject agencyMutableObject)
-            : base(agencyMutableObject, parent)
+        public ConstraintContentTargetCore(IMetadataTarget parent, IConstraintContentTargetMutableObject itemMutableObject)
+            : base(itemMutableObject, parent)
         {
             this.Validate();
         }

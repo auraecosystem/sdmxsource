@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         /// Initializes a new instance of the <see cref="CodelistMapCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
         /// <param name="parent">
@@ -60,20 +60,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public CodelistMapCore(ICodelistMapMutableObject agencyMutableObject, IStructureSetObject parent)
-            : base(agencyMutableObject, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeListMap), parent)
+        public CodelistMapCore(ICodelistMapMutableObject itemMutableObject, IStructureSetObject parent)
+            : base(itemMutableObject, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeListMap), parent)
         {
-            this.srcAlias = agencyMutableObject.SrcAlias;
-            this.targetAlias = agencyMutableObject.TargetAlias;
+            this.srcAlias = itemMutableObject.SrcAlias;
+            this.targetAlias = itemMutableObject.TargetAlias;
 
-            if (agencyMutableObject.TargetRef != null)
+            if (itemMutableObject.TargetRef != null)
             {
-                this.TargetRef = new CrossReferenceImpl(this, agencyMutableObject.TargetRef);
+                this.TargetRef = new CrossReferenceImpl(this, itemMutableObject.TargetRef);
             }
 
-            if (agencyMutableObject.SourceRef != null)
+            if (itemMutableObject.SourceRef != null)
             {
-                this.SourceRef = new CrossReferenceImpl(this, agencyMutableObject.SourceRef);
+                this.SourceRef = new CrossReferenceImpl(this, itemMutableObject.SourceRef);
             }
 
             try

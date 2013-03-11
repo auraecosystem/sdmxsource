@@ -25,12 +25,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// <summary>
         ///     Gets the description.
         /// </summary>
-        IList<ITextTypeWrapperMutableObject> Description { get; }
+        IList<ITextTypeWrapperMutableObject> Descriptions { get; set; }
 
         /// <summary>
         ///     Gets the name.
         /// </summary>
-        IList<ITextTypeWrapperMutableObject> Name { get; }
+        IList<ITextTypeWrapperMutableObject> Names { get; set; }
 
         #endregion
 

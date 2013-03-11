@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// Initializes a new instance of the <see cref="MaintainableObjectCore{T,TK}"/> class.
         /// </summary>
         /// <param name="agencyScheme">
-        /// The agencyMutableObject. 
+        /// The itemMutableObject. 
         /// </param>
         /// <param name="actualLocation">
         /// The actual location. 
@@ -124,7 +124,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (actualLocation == null)
             {
                 throw new ValidationException(
-                    "Stub Objects require a Url defining the actual service to obtain the full Sdmx artefact from");
+                    "Stub Objects require a Uri defining the actual service to obtain the full Sdmx artefact from");
             }
 
             if (isServiceUrl)
@@ -179,46 +179,46 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         /// Initializes a new instance of the <see cref="MaintainableObjectCore{T,TK}"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
-        /// The agencyMutableObject. 
+        /// <param name="itemMutableObject">
+        /// The itemMutableObject. 
         /// </param>
-        protected internal MaintainableObjectCore(IMaintainableMutableObject agencyMutableObject)
-            : base(agencyMutableObject, null)
+        protected internal MaintainableObjectCore(IMaintainableMutableObject itemMutableObject)
+            : base(itemMutableObject, null)
         {
             this._isFinal = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._isExternalReference = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._agencyId = agencyMutableObject.AgencyId;
-            if (agencyMutableObject.StartDate != null)
+            this._agencyId = itemMutableObject.AgencyId;
+            if (itemMutableObject.StartDate != null)
             {
-                this._startDate = new SdmxDateCore(agencyMutableObject.StartDate, TimeFormatEnumType.DateTime);
+                this._startDate = new SdmxDateCore(itemMutableObject.StartDate, TimeFormatEnumType.DateTime);
             }
 
-            if (agencyMutableObject.EndDate != null)
+            if (itemMutableObject.EndDate != null)
             {
-                this._endDate = new SdmxDateCore(agencyMutableObject.EndDate, TimeFormatEnumType.DateTime);
+                this._endDate = new SdmxDateCore(itemMutableObject.EndDate, TimeFormatEnumType.DateTime);
             }
 
-            if (agencyMutableObject.FinalStructure != null)
+            if (itemMutableObject.FinalStructure != null)
             {
-                this._isFinal = agencyMutableObject.FinalStructure;
+                this._isFinal = itemMutableObject.FinalStructure;
             }
 
-            if (agencyMutableObject.ExternalReference != null)
+            if (itemMutableObject.ExternalReference != null)
             {
-                this._isExternalReference = agencyMutableObject.ExternalReference;
+                this._isExternalReference = itemMutableObject.ExternalReference;
             }
 
-            if (agencyMutableObject.ServiceURL != null)
+            if (itemMutableObject.ServiceURL != null)
             {
-                this.ServiceUrl = agencyMutableObject.ServiceURL;
+                this.ServiceUrl = itemMutableObject.ServiceURL;
             }
 
-            if (agencyMutableObject.StructureURL != null)
+            if (itemMutableObject.StructureURL != null)
             {
-                this.StructureUrl = agencyMutableObject.StructureURL;
+                this.StructureUrl = itemMutableObject.StructureURL;
             }
 
-            this._version = agencyMutableObject.Version;
+            this._version = itemMutableObject.Version;
             this.ValidateMaintainableAttributes();
         }
 
@@ -688,7 +688,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// The actual Location. 
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is Service Url. 
+        /// The is Service Uri. 
         /// </param>
         /// <summary>
         /// from org.sdmxsource.sdmx.api.model.sdmxObjects.base.IMaintainableObject
@@ -727,12 +727,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// The deep equals internal.
         /// </summary>
         /// <param name="maintainableObject">
-        /// The agencyMutableObject. 
+        /// The itemMutableObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        protected internal bool DeepEqualsInternal(IMaintainableObject maintainableObject)
+        protected internal bool DeepEqualsInternal(IMaintainableObject maintainableObject, bool includeFinalProperties)
         {
             // NOTE end date is no verified
             if (!ObjectUtil.Equivalent(this._startDate, maintainableObject.StartDate))
@@ -765,7 +766,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            return base.DeepEqualsNameable(maintainableObject);
+            return base.DeepEqualsNameable(maintainableObject, includeFinalProperties);
         }
 
         /// <summary>

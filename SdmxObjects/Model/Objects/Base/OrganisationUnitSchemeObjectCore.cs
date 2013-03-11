@@ -10,6 +10,9 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Exception;
 
     using log4net;
 
@@ -41,7 +44,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////    
-
+        /// <summary>
+        /// Initializes a new instance of the <see cref="OrganisationUnitSchemeObjectCore"/> class.
+        /// </summary>
+        /// <param name="agencyScheme">
+        /// The sdmxObject. 
+        /// </param>
+        /// <param name="actualLocation">
+        /// The actual location. 
+        /// </param>
+        /// <param name="isServiceUrl">
+        /// The is service url. 
+        /// </param>
+        private OrganisationUnitSchemeObjectCore(
+            IOrganisationUnitSchemeObject agencyScheme, Uri actualLocation, bool isServiceUrl)
+            : base(agencyScheme, actualLocation, isServiceUrl)
+        {
+            Log.Debug("Stub IOrganisationUnitSchemeObject Built");
+            try
+            {
+                Validate();
+            }
+            catch (ValidationException ex)
+            {
+                throw new ValidationException(ex, ExceptionCode.FailValidation, this);
+            }
+        }
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -50,16 +78,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         /// Initializes a new instance of the <see cref="OrganisationUnitSchemeObjectCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
-        public OrganisationUnitSchemeObjectCore(IOrganisationUnitSchemeMutableObject agencyMutableObject)
-            : base(agencyMutableObject)
+        public OrganisationUnitSchemeObjectCore(IOrganisationUnitSchemeMutableObject itemMutableObject)
+            : base(itemMutableObject)
         {
             Log.Debug("Building IOrganisationUnitSchemeObject from Mutable Object");
-            if (agencyMutableObject.Items != null)
+            if (itemMutableObject.Items != null)
             {
-                foreach (IOrganisationUnitMutableObject oumb in agencyMutableObject.Items)
+                foreach (IOrganisationUnitMutableObject oumb in itemMutableObject.Items)
                 {
                     this.AddInternalItem(new OrganisationUnitCore(oumb, this));
                 }
@@ -68,6 +96,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (Log.IsDebugEnabled)
             {
                 Log.Debug("IOrganisationUnitSchemeObject Built " + base.Urn);
+            }
+            try
+            {
+                Validate();
+            }
+            catch (ValidationException ex)
+            {
+                throw new ValidationException(ex, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -97,25 +133,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 Log.Debug("IOrganisationUnitSchemeObject Built " + this.Urn);
             }
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="OrganisationUnitSchemeObjectCore"/> class.
-        /// </summary>
-        /// <param name="agencyScheme">
-        /// The sdmxObject. 
-        /// </param>
-        /// <param name="actualLocation">
-        /// The actual location. 
-        /// </param>
-        /// <param name="isServiceUrl">
-        /// The is service url. 
-        /// </param>
-        private OrganisationUnitSchemeObjectCore(
-            IOrganisationUnitSchemeObject agencyScheme, Uri actualLocation, bool isServiceUrl)
-            : base(agencyScheme, actualLocation, isServiceUrl)
-        {
-            Log.Debug("Stub IOrganisationUnitSchemeObject Built");
+            try
+            {
+                Validate();
+            }
+            catch (ValidationException ex)
+            {
+                throw new ValidationException(ex, ExceptionCode.FailValidation, this);
+            }
         }
 
         #endregion
@@ -163,13 +188,67 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if(sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((IOrganisationUnitSchemeObject)sdmxObject);
+                return this.DeepEqualsInternal((IOrganisationUnitSchemeObject)sdmxObject, includeFinalProperties);
             }
 
             return false;
         }
+
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION							 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        private void Validate()
+        {
+            //CHECK FOR DUPLICATION OF URN & ILLEGAL PARENTING
+            IDictionary<IOrganisationUnit, ISet<IOrganisationUnit>> parentChildMap = new Dictionary<IOrganisationUnit, ISet<IOrganisationUnit>>();
+            /* foreach */
+            foreach (IOrganisationUnit currentUnit in this.Items)
+            {
+                if (ObjectUtil.ValidString(currentUnit.ParentUnit))
+                {
+                    IOrganisationUnit parentUnit = GetUnit(currentUnit.ParentUnit);
+
+                    ISet<IOrganisationUnit> children;
+                    if (parentChildMap.ContainsKey(parentUnit))
+                    {
+                        children = parentChildMap[parentUnit];
+                    }
+                    else
+                    {
+                        children = new HashSet<IOrganisationUnit>();
+                        parentChildMap.Add(parentUnit, children);
+                    }
+                    children.Add(currentUnit);
+                    //Check that the parent code is not directly or indirectly a child of the code it is parenting
+                    RecurseParentMap(parentChildMap[currentUnit], parentUnit, parentChildMap);
+                }
+            }
+        }
+
+        	private IOrganisationUnit GetUnit(string id) {
+		foreach(IOrganisationUnit organisationUnitBean in this.Items) {
+			if(organisationUnitBean.Id.Equals(id)) {
+				return organisationUnitBean;
+			}
+		}
+		throw new ValidationException(ExceptionCode.CanNotResolveParent, id);
+	}
+
+        private void RecurseParentMap(ISet<IOrganisationUnit> children, IOrganisationUnit parentBean, IDictionary<IOrganisationUnit, ISet<IOrganisationUnit>> parentChildMap) {
+		//If the child is also a parent
+		if(children != null) {
+			if(children.Contains(parentBean)) {
+				throw new ValidationException(ExceptionCode.ParentRecursiveLoop, parentBean.Id);
+			}
+			foreach(IOrganisationUnit currentChild in children) {
+				RecurseParentMap(parentChildMap[currentChild], parentBean, parentChildMap);
+			}
+		}
+	}
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////GETTERS                                 //////////////////////////////////////////////////

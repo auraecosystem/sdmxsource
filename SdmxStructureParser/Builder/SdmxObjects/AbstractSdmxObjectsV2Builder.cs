@@ -597,7 +597,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     {
                         try
                         {
-                            this.AddIfNotDuplicateURN(beans, urns, new AgencySchemeObjectCore(currentType10));
+                            this.AddIfNotDuplicateURN(beans, urns, new AgencySchemeCore(currentType10));
                         }
                         catch (Exception th11)
                         {
@@ -614,7 +614,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     {
                         try
                         {
-                            this.AddIfNotDuplicateURN(beans, urns, new DataConsumerSchemeObjectCore(currentType10));
+                            this.AddIfNotDuplicateURN(beans, urns, new DataConsumerSchemeCore(currentType10));
                         }
                         catch (Exception th12)
                         {
@@ -631,7 +631,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     {
                         try
                         {
-                            this.AddIfNotDuplicateURN(beans, urns, new DataProviderSchemeObjectCore(currentType10));
+                            this.AddIfNotDuplicateURN(beans, urns, new DataProviderSchemeCore(currentType10));
                         }
                         catch (Exception th13)
                         {

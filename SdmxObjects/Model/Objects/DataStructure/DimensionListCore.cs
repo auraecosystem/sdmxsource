@@ -49,21 +49,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         /// Initializes a new instance of the <see cref="DimensionListCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        public DimensionListCore(IDimensionListMutableObject agencyMutableObject, IDataStructureObject parent)
-            : base(agencyMutableObject, parent)
+        public DimensionListCore(IDimensionListMutableObject itemMutableObject, IDataStructureObject parent)
+            : base(itemMutableObject, parent)
         {
             this.dimensions = new List<IDimension>();
-            if (agencyMutableObject.Dimensions != null)
+            if (itemMutableObject.Dimensions != null)
             {
                 int pos = 1;
 
-                foreach (IDimensionMutableObject currentDimension in agencyMutableObject.Dimensions)
+                foreach (IDimensionMutableObject currentDimension in itemMutableObject.Dimensions)
                 {
                     this.dimensions.Add(new DimensionCore(currentDimension, pos, this));
                     pos++;
@@ -304,7 +304,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 if (idList.Contains(dimension.Id))
                 {
-                    throw new ValidationException("Duplicate Dimension Id : " + dimension.Id);
+                    throw new ValidationException("Duplicate Dimensions Id : " + dimension.Id);
                 }
             }
         }

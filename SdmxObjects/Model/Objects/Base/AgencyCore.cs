@@ -11,7 +11,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+    using V21 = Org.Sdmx.Resources.SdmxMl.Schemas.V21;
+    using V20 = Org.Sdmx.Resources.SdmxMl.Schemas.V20;
+    using V10 = Org.Sdmx.Resources.SdmxMl.Schemas.V10;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -23,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     ///   The agency core.
     /// </summary>
     [Serializable]
-    public class AgencyCore : ItemCore, IAgency
+    public class AgencyCore : OrganisationCore<IAgency>, IAgency
     {
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
@@ -57,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        public AgencyCore(AgencyType agency, IAgencyScheme parent)
+        public AgencyCore(V21.Structure.AgencyType agency, IAgencyScheme parent)
             : base(agency, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency), parent)
         {
         }
@@ -75,15 +78,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        public AgencyCore(OrganisationType organisationType, IAgencyScheme parent)
+        public AgencyCore(V20.structure.OrganisationType organisationType, IAgencyScheme parent)
             : base(
                 organisationType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency), 
+                organisationType.CollectorContact, 
                 organisationType.id, 
                 organisationType.uri, 
                 organisationType.Name, 
                 organisationType.Description, 
-                organisationType.Annotations, 
+                organisationType.Annotations,
                 parent)
         {
         }
@@ -101,13 +105,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        public AgencyCore(Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.AgencyType agencyType, IAgencyScheme parent)
+        public AgencyCore(V10.structure.AgencyType agencyType, IAgencyScheme parent)
             : base(
                 agencyType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency), 
+                agencyType.CollectorContact, 
                 agencyType.id, 
                 agencyType.uri, 
-                agencyType.Name, 
+                agencyType.Name,
                 null, 
                 null, 
                 parent)
@@ -138,6 +143,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        public IAgencyScheme GetMaintainableParent
+        {
+            get
+            {
+                return (IAgencyScheme)base.MaintainableParent;
+            }
+        }
+
         /// <summary>
         ///   Gets the urn.
         /// </summary>
@@ -147,6 +160,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 return new Uri(this.StructureType.UrnPrefix + this.FullId);
             }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        new public IAgencyScheme MaintainableParent
+        { 
+            get
+            {
+                return (IAgencyScheme)base.MaintainableParent;
+            } 
         }
 
         #endregion
@@ -165,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject.StructureType.EnumType == SdmxStructureEnumType.Agency)
+            if (sdmxObject != null && sdmxObject.StructureType.EnumType == SdmxStructureEnumType.Agency)
             {
                 var that = (IAgency)sdmxObject;
                 if (!ObjectUtil.Equivalent(this.FullId, that.FullId))
@@ -173,7 +197,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that);
+                return base.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;
@@ -197,6 +221,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             // Not allowed to start with an integer
             base.ValidateId(false);
         }
+
 
         #endregion
     }

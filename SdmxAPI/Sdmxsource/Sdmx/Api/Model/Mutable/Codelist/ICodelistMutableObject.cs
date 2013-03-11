@@ -30,6 +30,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist
         /// <value> </value>
         new ICodelistObject ImmutableInstance { get; }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        new bool IsPartial { get; set; }
+
         #endregion
+
+        /// <summary>
+        /// Returns the code with the given id, returns null if no such code exists
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
+        ICodeMutableObject GetCodeById(string id);
     }
 }

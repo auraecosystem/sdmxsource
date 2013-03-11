@@ -794,7 +794,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                     this.WriteStartElement(this.Namespaces.Common, ElementNameTable.Annotation);
                     this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationTitle, annotation.Title);
                     this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationType, annotation.Type);
-                    this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationURL, annotation.Url);
+                    this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationURL, annotation.Uri);
                     foreach (ITextTypeWrapper text in annotation.Text)
                     {
                         this.WriteTextType(this.Namespaces.Common, text, ElementNameTable.AnnotationText);
@@ -826,7 +826,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                     this.WriteStartElement(this.Namespaces.Common, ElementNameTable.Annotation);
                     this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationTitle, annotation.Title);
                     this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationType, annotation.Type);
-                    this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationURL, annotation.Url);
+                    this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationURL, annotation.Uri);
                     foreach (var text in annotation.Text)
                     {
                         this.WriteTextType(this.Namespaces.Common, text, ElementNameTable.AnnotationText);

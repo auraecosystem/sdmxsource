@@ -23,10 +23,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         #region Public Properties
 
         /// <summary>
-        ///     Gets the dimension Id that the code selection(s) are for
+        ///   Gets the component Id that the code selection(s) are for.  
+        /// The component Id is either a referenece to a dimension or an attribute
         /// </summary>
         /// <value> </value>
-        string DimensionId { get; }
+        string ComponentId { get; }
 
         /// <summary>
         ///     Gets the value of the code that has been selected for the dimension.
@@ -45,16 +46,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
 
         #endregion
 
-        #region Public Methods and Operators
-
+     
         /// <summary>
         ///     Gets a value indicating whether the more then one value exists for this dimension
         /// </summary>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        bool HasMultipleValues();
+        bool HasMultipleValues { get; }
 
-        #endregion
     }
 }

@@ -179,17 +179,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 {
                     foreach (AgencySchemeType type10 in structures.OrganisationSchemes.AgencyScheme)
                     {
-                        this.objects.AddAgencyScheme(new AgencySchemeObjectCore(type10));
+                        this.objects.AddAgencyScheme(new AgencySchemeCore(type10));
                     }
 
                     foreach (DataConsumerSchemeType type11 in structures.OrganisationSchemes.DataConsumerScheme)
                     {
-                        this.objects.AddDataConsumerScheme(new DataConsumerSchemeObjectCore(type11));
+                        this.objects.AddDataConsumerScheme(new DataConsumerSchemeCore(type11));
                     }
 
                     foreach (DataProviderSchemeType type12 in structures.OrganisationSchemes.DataProviderScheme)
                     {
-                        this.objects.AddDataProviderScheme(new DataProviderSchemeObjectCore(type12));
+                        this.objects.AddDataProviderScheme(new DataProviderSchemeCore(type12));
                     }
 
                     foreach (OrganisationUnitSchemeType type13 in structures.OrganisationSchemes.OrganisationUnitScheme)

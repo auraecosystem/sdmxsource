@@ -31,8 +31,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     ///   The data consumer scheme object core.
     /// </summary>
     [Serializable]
-    public sealed class DataConsumerSchemeObjectCore :
-        OrganisationSchemeObjectCore<IDataConsumer, IDataConsumerScheme, IDataConsumerSchemeMutableObject, IDataConsumerMutableObject>, 
+    public sealed class DataConsumerSchemeCore :
+        OrganisationSchemeCore<IDataConsumer, IDataConsumerScheme, IDataConsumerSchemeMutableObject, IDataConsumerMutableObject>, 
         IDataConsumerScheme
     {
         #region Static Fields
@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   The log.
         /// </summary>
-        private static readonly ILog LOG = LogManager.GetLogger(typeof(DataConsumerSchemeObjectCore));
+        private static readonly ILog LOG = LogManager.GetLogger(typeof(DataConsumerSchemeCore));
 
         #endregion
 
@@ -54,18 +54,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataConsumerSchemeObjectCore"/> class.
+        /// Initializes a new instance of the <see cref="DataConsumerSchemeCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
-        public DataConsumerSchemeObjectCore(IDataConsumerSchemeMutableObject agencyMutableObject)
-            : base(agencyMutableObject)
+        public DataConsumerSchemeCore(IDataConsumerSchemeMutableObject itemMutableObject)
+            : base(itemMutableObject)
         {
             LOG.Debug("Building IDataConsumerScheme from Mutable Object");
-            if (agencyMutableObject.Items != null)
+            if (itemMutableObject.Items != null)
             {
-                foreach (IDataConsumerMutableObject item in agencyMutableObject.Items)
+                foreach (IDataConsumerMutableObject item in itemMutableObject.Items)
                 {
                     this.AddInternalItem(new DataConsumerCore(item, this));
                 }
@@ -82,12 +82,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataConsumerSchemeObjectCore"/> class.
+        /// Initializes a new instance of the <see cref="DataConsumerSchemeCore"/> class.
         /// </summary>
         /// <param name="type">
         /// The type. 
         /// </param>
-        public DataConsumerSchemeObjectCore(DataConsumerSchemeType type)
+        public DataConsumerSchemeCore(DataConsumerSchemeType type)
             : base(type, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataConsumerScheme))
         {
             LOG.Debug("Building IDataConsumerScheme from 2.1");
@@ -110,14 +110,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataConsumerSchemeObjectCore"/> class.
+        /// Initializes a new instance of the <see cref="DataConsumerSchemeCore"/> class.
         /// </summary>
         /// <param name="organisationScheme">
         /// The agencyScheme. 
         /// </param>
         /// <exception cref="StructureException"> Throws StructureException.
         /// </exception>
-        public DataConsumerSchemeObjectCore(OrganisationSchemeType organisationScheme)
+        public DataConsumerSchemeCore(OrganisationSchemeType organisationScheme)
             : base(
                 organisationScheme, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataConsumerScheme), 
@@ -159,7 +159,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataConsumerSchemeObjectCore"/> class.
+        /// Initializes a new instance of the <see cref="DataConsumerSchemeCore"/> class.
         /// </summary>
         /// <param name="agencyScheme">
         /// The agencyScheme. 
@@ -170,7 +170,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="isServiceUrl">
         /// The is service url. 
         /// </param>
-        private DataConsumerSchemeObjectCore(IDataConsumerScheme agencyScheme, Uri actualLocation, bool isServiceUrl)
+        private DataConsumerSchemeCore(IDataConsumerScheme agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
             LOG.Debug("Stub IDataConsumerScheme Built");
@@ -254,7 +254,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public override IDataConsumerScheme GetStub(Uri actualLocation, bool isServiceUrl)
         {
-            return new DataConsumerSchemeObjectCore(this, actualLocation, isServiceUrl);
+            return new DataConsumerSchemeCore(this, actualLocation, isServiceUrl);
         }
 
         #endregion

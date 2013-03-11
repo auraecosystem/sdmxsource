@@ -57,7 +57,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.DataStructure
         /// <summary>
         ///     Gets the dimension reference.
         /// </summary>
-        IList<string> DimensionReference { get; }
+        IList<string> DimensionReferences { get; }
 
         /// <summary>
         ///     Gets a value indicating whether the attribute is mandayory

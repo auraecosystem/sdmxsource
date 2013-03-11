@@ -100,7 +100,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
                 this._releaseCalendar = objTarget.ReleaseCalendar.CreateMutableObject();
             }
 
-            this._isDefiningActualDataPresent = objTarget.DefiningActualDataPresent;
+            this._isDefiningActualDataPresent = objTarget.IsDefiningActualDataPresent;
         }
 
         #endregion

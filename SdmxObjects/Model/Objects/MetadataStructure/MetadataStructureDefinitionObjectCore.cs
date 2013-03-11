@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         /// Initializes a new instance of the <see cref="MetadataStructureDefinitionObjectCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
         /// <exception cref="StructureException"> Throws StructureException.
@@ -78,25 +78,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public MetadataStructureDefinitionObjectCore(IMetadataStructureDefinitionMutableObject agencyMutableObject)
-            : base(agencyMutableObject)
+        public MetadataStructureDefinitionObjectCore(IMetadataStructureDefinitionMutableObject itemMutableObject)
+            : base(itemMutableObject)
         {
             this.reportStructures = new List<IReportStructure>();
             this.metadataTarget = new List<IMetadataTarget>();
             Log.Debug("Building IMetadataStructureDefinitionObject from Mutable Object");
             try
             {
-                if (agencyMutableObject.ReportStructures != null)
+                if (itemMutableObject.ReportStructures != null)
                 {
-                    foreach (IReportStructureMutableObject current in agencyMutableObject.ReportStructures)
+                    foreach (IReportStructureMutableObject current in itemMutableObject.ReportStructures)
                     {
                         this.reportStructures.Add(new ReportStructureCore(this, current));
                     }
                 }
 
-                if (agencyMutableObject.MetadataTargets != null)
+                if (itemMutableObject.MetadataTargets != null)
                 {
-                    foreach (IMetadataTargetMutableObject m in agencyMutableObject.MetadataTargets)
+                    foreach (IMetadataTargetMutableObject m in itemMutableObject.MetadataTargets)
                     {
                         this.metadataTarget.Add(new MetadataTargetCore(this, m));
                     }

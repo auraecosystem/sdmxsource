@@ -747,7 +747,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 if (!Uri.IsWellFormedUriString(currentHttp, UriKind.RelativeOrAbsolute))
                 {
-                    throw new ValidationException("'" + currentHttp + "' is not a valid Url");
+                    throw new ValidationException("'" + currentHttp + "' is not a valid Uri");
                 }
             }
 

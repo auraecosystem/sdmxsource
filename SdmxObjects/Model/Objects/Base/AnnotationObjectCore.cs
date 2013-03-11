@@ -11,6 +11,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
     using System.Collections.Generic;
+    using System.Text;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -60,9 +61,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         private readonly string _type;
 
         /// <summary>
-        ///   The _url.
+        ///   The uri.
         /// </summary>
-        private Uri _url;
+        private Uri uri;
 
         #endregion
 
@@ -101,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
             }
 
-            this.Url = annotationMutable.Url;
+            this.Uri = annotationMutable.Uri;
             try
             {
                 this.Validate();
@@ -172,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._type = annotation.AnnotationType1;
             this._id = annotation.id;
             this._text = TextTypeUtil.WrapTextTypeV21(annotation.AnnotationText, this);
-            this.Url = annotation.AnnotationURL;
+            this.Uri = annotation.AnnotationURL;
             try
             {
                 this.Validate();
@@ -207,7 +208,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._title = annotation.AnnotationTitle;
             this._type = annotation.AnnotationType1; // $$$ 1 ?
             this._text = TextTypeUtil.WrapTextTypeV2(annotation.AnnotationText, this);
-            this.Url = annotation.AnnotationURL;
+            this.Uri = annotation.AnnotationURL;
             try
             {
                 this.Validate();
@@ -242,7 +243,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._title = annotation.AnnotationTitle;
             this._type = annotation.AnnotationType1;
             this._text = TextTypeUtil.WrapTextTypeV1(annotation.AnnotationText, this);
-            this.Url = annotation.AnnotationURL;
+            this.Uri = annotation.AnnotationURL;
             try
             {
                 this.Validate();
@@ -305,24 +306,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///   Gets the url.
         /// </summary>
         /// <exception cref="ValidationException">Throws Validate exception.</exception>
-        public Uri Url
+        public Uri Uri
         {
             get
             {
-                return this._url;
+                return this.uri;
             }
 
             private set
             {
                 if (value == null)
                 {
-                    this._url = null;
+                    this.uri = null;
                     return;
                 }
 
                 try
                 {
-                    this._url = value;
+                    this.uri = value;
                 }
                 catch (Exception)
                 {
@@ -368,12 +369,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._url, annotation.Url))
+                if (!ObjectUtil.Equivalent(this.uri, annotation.Uri))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._text, annotation.Text))
+                if (!base.Equivalent(this._text, annotation.Text, includeFinalProperties))
                 {
                     return false;
                 }
@@ -400,5 +401,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         #endregion
+
+        public override string ToString()
+        {
+            var sb = new StringBuilder();
+            sb.Append("Title:" + Title);
+            sb.Append("Type:" + Type);
+            sb.Append("URI:" + Uri);
+
+            return sb.ToString();
+        }
     }
 }

@@ -3,7 +3,7 @@
 //   TODO
 // </copyright>
 // <summary>
-//   Structure is used in a Dataset header, where there is a one to one mapping between a Structure (which defines the DSD/Flow/or Provision and the Dimension at the observation level)
+//   Structure is used in a Dataset header, where there is a one to one mapping between a Structure (which defines the DSD/Flow/or Provision and the Dimensions at the observation level)
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Header
     #endregion
 
     /// <summary>
-    ///     Structure is used in a Dataset header, where there is a one to one mapping between a Structure (which defines the DSD/Flow/or Provision and the Dimension at the observation level)
+    ///     Structure is used in a Dataset header, where there is a one to one mapping between a Structure (which defines the DSD/Flow/or Provision and the Dimensions at the observation level)
     /// </summary>
     public interface IDatasetStructureReference
     {
@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Header
         string Id { get; }
 
         /// <summary>
-        ///     Gets the serviceURL attribute indicates the Url of an SDMX SOAP web service from which the
+        ///     Gets the serviceURL attribute indicates the Uri of an SDMX SOAP web service from which the
         ///     details of the object can be retrieved.
         ///     <p />
         ///     Note that this can be a registry or and SDMX structural metadata repository, as they both implement that same web service interface.
@@ -55,10 +55,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Header
         IStructureReference StructureReference { get; }
 
         /// <summary>
-        ///     Gets the structureURL attribute indicates the Url of a SDMX-ML structure message
+        ///     Gets the structureURL attribute indicates the Uri of a SDMX-ML structure message
         ///     (in the same version as the source document) in which the externally referenced object is contained.
         ///     <p />
-        ///     Note that this may be a Url of an SDMX <c>RESTful</c> web service which will return the referenced object.
+        ///     Note that this may be a Uri of an SDMX <c>RESTful</c> web service which will return the referenced object.
         /// </summary>
         /// <value> </value>
         Uri StructureUrl { get; }

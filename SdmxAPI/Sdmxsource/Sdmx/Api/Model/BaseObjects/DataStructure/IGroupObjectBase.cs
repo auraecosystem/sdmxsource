@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.DataStructure
         /// <summary>
         ///     Gets the dimension.
         /// </summary>
-        IList<IDimensionObjectBase> Dimension { get; }
+        IList<IDimensionObjectBase> Dimensions { get; }
 
         #endregion
 

@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   The name.
         /// </summary>
-        private IList<ITextTypeWrapper> name;
+        protected IList<ITextTypeWrapper> name;
 
         #endregion
 
@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// Initializes a new instance of the <see cref="NameableCore"/> class.
         /// </summary>
         /// <param name="agencyScheme">
-        /// The agencyMutableObject. 
+        /// The itemMutableObject. 
         /// </param>
         protected internal NameableCore(INameableObject agencyScheme)
             : base(agencyScheme)
@@ -73,21 +73,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         /// Initializes a new instance of the <see cref="NameableCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
-        /// The agencyMutableObject. 
+        /// <param name="itemMutableObject">
+        /// The itemMutableObject. 
         /// </param>
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        protected internal NameableCore(INameableMutableObject agencyMutableObject, IIdentifiableObject parent)
-            : base(agencyMutableObject, parent)
+        protected internal NameableCore(INameableMutableObject itemMutableObject, IIdentifiableObject parent)
+            : base(itemMutableObject, parent)
         {
             this.name = new List<ITextTypeWrapper>();
             this.description = new List<ITextTypeWrapper>();
 
-            if (agencyMutableObject.Name != null)
+            if (itemMutableObject.Names != null)
             {
-                foreach (ITextTypeWrapperMutableObject mutable in agencyMutableObject.Name)
+                foreach (ITextTypeWrapperMutableObject mutable in itemMutableObject.Names)
                 {
                     if (!string.IsNullOrWhiteSpace(mutable.Value))
                     {
@@ -96,9 +96,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
             }
 
-            if (agencyMutableObject.Description != null)
+            if (itemMutableObject.Descriptions != null)
             {
-                foreach (ITextTypeWrapperMutableObject mutable0 in agencyMutableObject.Description)
+                foreach (ITextTypeWrapperMutableObject mutable0 in itemMutableObject.Descriptions)
                 {
                     if (!string.IsNullOrWhiteSpace(mutable0.Value))
                     {
@@ -338,31 +338,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// The deep equals internal.
         /// </summary>
         /// <param name="nameableObject">
-        /// The agencyMutableObject. 
+        /// The itemMutableObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        protected internal bool DeepEqualsNameable(INameableObject nameableObject)
+        protected internal bool DeepEqualsNameable(INameableObject nameableObject, bool includeFinalProperties)
         {
-            if (!this.Equivalent(this.name, nameableObject.Names))
+            if(nameableObject == null) return false;
+
+            if (!this.Equivalent(this.name, nameableObject.Names, includeFinalProperties))
             {
                 return false;
             }
 
-            if (!this.Equivalent(this.description, nameableObject.Descriptions))
+            if (!this.Equivalent(this.description, nameableObject.Descriptions, includeFinalProperties))
             {
                 return false;
             }
 
-            return this.DeepEqualsInternal(nameableObject);
+            return this.DeepEqualsInternal(nameableObject, includeFinalProperties);
         }
 
         /// <summary>
         ///   The validate nameable attributes.
         /// </summary>
         /// <exception cref="ValidationException">Throws Validate exception.</exception>
-        private void ValidateNameableAttributes()
+        protected virtual void ValidateNameableAttributes()
         {
             if (this.StructureType.EnumType != SdmxStructureEnumType.Subscription
                 && this.StructureType.EnumType != SdmxStructureEnumType.Registration)

@@ -80,7 +80,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write a KeyFamily/Components/Dimension element from a IDimensionMutableObject object
+        /// Write a KeyFamily/Components/Dimensions element from a IDimensionMutableObject object
         /// </summary>
         /// <param name="dimension">
         /// The IDimensionMutableObject object to write

@@ -65,16 +65,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         /// Initializes a new instance of the <see cref="DataflowObjectCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
-        public DataflowObjectCore(IDataflowMutableObject agencyMutableObject)
-            : base(agencyMutableObject)
+        public DataflowObjectCore(IDataflowMutableObject itemMutableObject)
+            : base(itemMutableObject)
         {
             Log.Debug("Building IDataflowObject from Mutable Object");
-            if (agencyMutableObject.DataStructureRef != null)
+            if (itemMutableObject.DataStructureRef != null)
             {
-                this.keyFamilyRef = new CrossReferenceImpl(this, agencyMutableObject.DataStructureRef);
+                this.keyFamilyRef = new CrossReferenceImpl(this, itemMutableObject.DataStructureRef);
             }
 
             if (Log.IsDebugEnabled)

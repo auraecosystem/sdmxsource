@@ -82,9 +82,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                     annotation.AnnotationType1 = currentAnnotationBean.Type;
                 }
 
-                if (currentAnnotationBean.Url != null)
+                if (currentAnnotationBean.Uri != null)
                 {
-                    annotation.AnnotationURL = currentAnnotationBean.Url;
+                    annotation.AnnotationURL = currentAnnotationBean.Uri;
                 }
             }
 

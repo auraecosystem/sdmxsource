@@ -78,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, base.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -87,12 +87,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, base.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.Debug("IReportingTaxonomyObject Built " + base.Urn);
+                LOG.Debug("IReportingTaxonomyObject Built " + this);
             }
         }
 
@@ -127,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -136,12 +136,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.Debug("IReportingTaxonomyObject Built " + this.Urn);
+                LOG.Debug("IReportingTaxonomyObject Built " + this);
             }
         }
 
@@ -189,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -198,12 +198,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.Debug("IReportingTaxonomyObject Built " + this.Urn);
+                LOG.Debug("IReportingTaxonomyObject Built " + this);
             }
         }
 
@@ -270,9 +270,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((IReportingTaxonomyObject)sdmxObject);
+                return this.DeepEqualsInternal((IReportingTaxonomyObject)sdmxObject, includeFinalProperties);
             }
 
             return false;

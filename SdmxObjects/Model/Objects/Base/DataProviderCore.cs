@@ -13,6 +13,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -24,7 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     ///   The data provider core.
     /// </summary>
     [Serializable]
-    public class DataProviderCore : ItemCore, IDataProvider
+    public class DataProviderCore : OrganisationCore<IDataProvider>, IDataProvider
     {
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
@@ -34,14 +35,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         /// Initializes a new instance of the <see cref="DataProviderCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        public DataProviderCore(IDataProviderMutableObject agencyMutableObject, IDataProviderScheme parent)
-            : base(agencyMutableObject, parent)
+        public DataProviderCore(IDataProviderMutableObject itemMutableObject, IDataProviderScheme parent)
+            : base(itemMutableObject, parent)
         {
         }
 
@@ -129,6 +130,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
 
             return false;
+        }
+
+        #endregion
+
+        #region Implementation of IDataProvider
+
+        new public IDataProviderScheme MaintainableParent 
+        { 
+            get
+            {
+                return (IDataProviderScheme)base.MaintainableParent;
+            }
         }
 
         #endregion

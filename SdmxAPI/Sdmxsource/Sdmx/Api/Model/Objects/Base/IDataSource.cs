@@ -25,7 +25,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         #region Public Properties
 
         /// <summary>
-        ///     Gets the Url of the datasource, this can never be null
+        ///     Gets the Uri of the datasource, this can never be null
         /// </summary>
         /// <value> </value>
         Uri DataUrl { get; }
@@ -43,13 +43,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         bool SimpleDatasource { get; }
 
         /// <summary>
-        ///     Gets the Url of the WSDL - will return null if no WSDL location has been defined
+        ///     Gets the Uri of the WSDL - will return null if no WSDL location has been defined
         /// </summary>
         /// <value> </value>
         Uri WsdlUrl { get; }
 
         /// <summary>
-        ///     Gets the WADL Url - will return null if no WADL location has been defined
+        ///     Gets the WADL Uri - will return null if no WADL location has been defined
         /// </summary>
         /// <value> </value>
         Uri WadlUrl { get; }

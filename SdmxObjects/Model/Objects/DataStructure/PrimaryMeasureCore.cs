@@ -46,14 +46,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         /// Initializes a new instance of the <see cref="PrimaryMeasureCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        public PrimaryMeasureCore(IPrimaryMeasureMutableObject agencyMutableObject, IMeasureList parent)
-            : base(agencyMutableObject, parent)
+        public PrimaryMeasureCore(IPrimaryMeasureMutableObject itemMutableObject, IMeasureList parent)
+            : base(itemMutableObject, parent)
         {
             this.Validate();
         }

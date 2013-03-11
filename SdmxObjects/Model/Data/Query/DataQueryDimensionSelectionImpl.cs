@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <summary>
         ///   Gets the dimension id.
         /// </summary>
-        public virtual string DimensionId
+        public virtual string ComponentId
         {
             get
             {
@@ -173,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             var that = obj as IDataQuerySelection;
             if (that != null)
             {
-                if (this.DimensionId.Equals(that.DimensionId))
+                if (this.ComponentId.Equals(that.ComponentId))
                 {
                     return this.Values.SequenceEqual(that.Values);
                 }

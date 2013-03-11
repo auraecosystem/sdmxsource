@@ -12,6 +12,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Query
     using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
     /// <summary>
     /// TODO: Update summary.

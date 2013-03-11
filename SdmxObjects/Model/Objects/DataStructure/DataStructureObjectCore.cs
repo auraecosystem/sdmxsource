@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         /// Initializes a new instance of the <see cref="DataStructureObjectCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
         /// <exception cref="StructureException"> Throws StructureException.
@@ -104,34 +104,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public DataStructureObjectCore(IDataStructureMutableObject agencyMutableObject)
-            : base(agencyMutableObject)
+        public DataStructureObjectCore(IDataStructureMutableObject itemMutableObject)
+            : base(itemMutableObject)
         {
             this._groups = new List<IGroup>();
             Log.Debug("Building DataStructureObject from Mutable Object");
             try
             {
-                if (agencyMutableObject.Groups != null)
+                if (itemMutableObject.Groups != null)
                 {
-                    foreach (IGroupMutableObject mutable in agencyMutableObject.Groups)
+                    foreach (IGroupMutableObject mutable in itemMutableObject.Groups)
                     {
                         this._groups.Add(new GroupCore(mutable, this));
                     }
                 }
 
-                if (agencyMutableObject.MeasureList != null)
+                if (itemMutableObject.MeasureList != null)
                 {
-                    this._measureList = new MeasureListCore(agencyMutableObject.MeasureList, this);
+                    this._measureList = new MeasureListCore(itemMutableObject.MeasureList, this);
                 }
 
-                if (agencyMutableObject.DimensionList != null)
+                if (itemMutableObject.DimensionList != null)
                 {
-                    this._dimensionList = new DimensionListCore(agencyMutableObject.DimensionList, this);
+                    this._dimensionList = new DimensionListCore(itemMutableObject.DimensionList, this);
                 }
 
-                if (agencyMutableObject.AttributeList != null)
+                if (itemMutableObject.AttributeList != null)
                 {
-                    this.attributeList = new AttributeListCore(agencyMutableObject.AttributeList, this);
+                    this.attributeList = new AttributeListCore(itemMutableObject.AttributeList, this);
                 }
 
                 this.PopulateComponentDic();

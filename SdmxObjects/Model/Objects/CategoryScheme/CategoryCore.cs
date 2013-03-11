@@ -45,16 +45,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
-        public CategoryCore(IIdentifiableObject parent, ICategoryMutableObject agencyMutableObject)
-            : base(agencyMutableObject, parent)
+        public CategoryCore(IIdentifiableObject parent, ICategoryMutableObject itemMutableObject)
+            : base(itemMutableObject, parent)
         {
             this._categories = new List<ICategoryObject>();
-            if (agencyMutableObject.Items != null)
+            if (itemMutableObject.Items != null)
             {
-                foreach (ICategoryMutableObject currentCat in agencyMutableObject.Items)
+                foreach (ICategoryMutableObject currentCat in itemMutableObject.Items)
                 {
                     this._categories.Add(new CategoryCore(this, currentCat));
                 }
@@ -156,15 +156,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            
+            if(sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ICategoryObject)sdmxObject;
-                if (!this.Equivalent(this._categories, that.Items))
+                if (!this.Equivalent(this._categories, that.Items, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that);
+                return this.DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;

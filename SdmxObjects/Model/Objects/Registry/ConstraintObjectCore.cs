@@ -75,27 +75,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         /// Initializes a new instance of the <see cref="ConstraintObjectCore{T,K}"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The agencySchemeMutable. 
         /// </param>
-        public ConstraintObjectCore(IConstraintMutableObject agencyMutableObject)
-            : base(agencyMutableObject)
+        public ConstraintObjectCore(IConstraintMutableObject itemMutableObject)
+            : base(itemMutableObject)
         {
-            if (agencyMutableObject.IncludedSeriesKeys != null && agencyMutableObject.IncludedSeriesKeys.ConstrainedDataKeys != null
-                && agencyMutableObject.IncludedSeriesKeys.ConstrainedDataKeys.Count > 0)
+            if (itemMutableObject.IncludedSeriesKeys != null && itemMutableObject.IncludedSeriesKeys.ConstrainedDataKeys != null
+                && itemMutableObject.IncludedSeriesKeys.ConstrainedDataKeys.Count > 0)
             {
-                this._includedSeriesKeys = new ConstraintDataKeySetCore(agencyMutableObject.IncludedSeriesKeys, this);
+                this._includedSeriesKeys = new ConstraintDataKeySetCore(itemMutableObject.IncludedSeriesKeys, this);
             }
 
-            if (agencyMutableObject.ExcludedSeriesKeys != null && agencyMutableObject.ExcludedSeriesKeys.ConstrainedDataKeys != null
-                && agencyMutableObject.ExcludedSeriesKeys.ConstrainedDataKeys.Count > 0)
+            if (itemMutableObject.ExcludedSeriesKeys != null && itemMutableObject.ExcludedSeriesKeys.ConstrainedDataKeys != null
+                && itemMutableObject.ExcludedSeriesKeys.ConstrainedDataKeys.Count > 0)
             {
-                this._excludedSeriesKeys = new ConstraintDataKeySetCore(agencyMutableObject.ExcludedSeriesKeys, this);
+                this._excludedSeriesKeys = new ConstraintDataKeySetCore(itemMutableObject.ExcludedSeriesKeys, this);
             }
 
-            if (agencyMutableObject.ConstraintAttachment != null)
+            if (itemMutableObject.ConstraintAttachment != null)
             {
-                this._constraintAttachment = new ConstraintAttachmentCore(agencyMutableObject.ConstraintAttachment, this);
+                this._constraintAttachment = new ConstraintAttachmentCore(itemMutableObject.ConstraintAttachment, this);
             }
         }
 

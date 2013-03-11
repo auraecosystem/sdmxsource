@@ -24,9 +24,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         #region Public Properties
 
         /// <summary>
-        ///     Gets the id.
+        ///     Gets or sets the id.
         /// </summary>
-        string Id { get; }
+        string Id { get; set; }
 
         /// <summary>
         ///     Gets the text.
@@ -46,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// <summary>
         ///     Gets or sets the url.
         /// </summary>
-         Uri Url { get; set; }
+         Uri Uri { get; set; }
 
         #endregion
 

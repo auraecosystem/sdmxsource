@@ -1,0 +1,123 @@
+﻿// -----------------------------------------------------------------------
+// <copyright file="IContactMutableObject.cs" company="">
+// TODO: Update copyright text.
+// </copyright>
+// -----------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
+{
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Text;
+
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+
+    /// <summary>
+    /// TODO: Update summary.
+    /// </summary>
+    public interface IContactMutableObject : IMutableObject
+    {
+        /// <summary>
+        /// Returns or sets the id of the contact
+        /// </summary>
+        string Id { get; set; }
+
+        /**
+         * Returns the names of the contact
+         * @return list of names, or an empty list if none exist
+         */
+        /// <summary>
+        /// 
+        /// </summary>
+        List<ITextTypeWrapperMutableObject> Name  { get; set; }
+
+        /// <summary>
+        /// Adds a new name to the list, creates a new list if it is null
+        /// </summary>
+        /// <param name="name"></param>
+        void AddName(ITextTypeWrapperMutableObject name);
+
+       
+        /// <summary>
+        /// Returns  or sets the roles of the contact
+        /// </summary>
+        IList<ITextTypeWrapperMutableObject> Role { get; set; }
+
+        /// <summary>
+        /// Adds a new role to the list, creates a new list if it is null
+        /// </summary>
+        /// <param name="role"></param>
+        void AddRole(ITextTypeWrapperMutableObject role);
+
+
+        /// <summary>
+        /// Gets or sets the departments of the contact
+        /// </summary>
+        List<ITextTypeWrapperMutableObject> Departments { get; set; }
+
+        /// <summary>
+        /// Adds a new department to the list, creates a new list if it is null
+        /// </summary>
+        /// <param name="role"></param>
+        void AddDepartment(ITextTypeWrapperMutableObject role);
+
+        /// <summary>
+        /// Gets the email of the contact
+        /// </summary>
+        List<string> Email { get; set; } 
+
+        /// <summary>
+        /// Adds a new email to the list, creates a new list if it is null
+        /// </summary>
+        /// <param name="email"></param>
+        void AddEmail(string email);
+
+        /// <summary>
+        /// Gets the fax of the contact
+        /// </summary>
+        List<string> Fax { get; set; }
+
+        /// <summary>
+        /// Adds a new fax to the list, creates a new list if it is null
+        /// </summary>
+        /// <param name="fax"></param>
+        void AddFax(string fax);
+
+        /// <summary>
+        /// Gets the telephone of the contact
+        /// </summary>
+        List<string> Telephone { get; set; }
+
+        /// <summary>
+        /// Adds a new telephone to the list, creates a new list if it is null
+        /// </summary>
+        /// <param name="telephone"></param>
+        void AddTelephone(string telephone);
+        /**
+         * Returns the uris of the contact
+         * @return list of uris, or an empty list if none exist
+         */
+        /// <summary>
+        /// 
+        /// </summary>
+        List<string> Uri { get; set; }
+
+        /// <summary>
+        /// Adds a new uri to the list, creates a new list if it is null
+        /// </summary>
+        /// <param name="uri"></param>
+        void AddUri(string uri);
+
+        /// <summary>
+        /// Returns the x400 of the contact
+        /// </summary>
+        List<string> X400 { get; set; }
+
+        /// <summary>
+        /// Adds a new X400 to the list, creates a new list if it is null
+        /// </summary>
+        /// <param name="uri"></param>
+        void AddX400(string uri);
+    }
+}

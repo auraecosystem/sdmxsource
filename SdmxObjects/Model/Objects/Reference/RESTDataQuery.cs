@@ -92,11 +92,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
         /// <summary>
         /// Initializes a new instance of the <see cref="RESTDataQuery"/> class.
-        ///     Constructs a data query off a full or partial REST Url - the Url must start before the Data segment and be complete, example input:
+        ///     Constructs a data query off a full or partial REST Uri - the Uri must start before the Data segment and be complete, example input:
         ///     /Data/IMF,PGI,1.0/156.BCA.BOP.LB.Q?detail=full
         /// </summary>
         /// <param name="restString">
-        /// Rest Url 
+        /// Rest Uri 
         /// </param>
         public RESTDataQuery(string restString)
         {

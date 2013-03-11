@@ -3,7 +3,7 @@
 //   TODO
 // </copyright>
 // <summary>
-//   The REST Structure Query Manager is responsible for sending a REST query message to a REST Url
+//   The REST Structure Query Manager is responsible for sending a REST query message to a REST Uri
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
@@ -19,20 +19,20 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Webservive
     #endregion
 
     /// <summary>
-    ///     The REST Structure Query Manager is responsible for sending a REST query message to a REST Url
+    ///     The REST Structure Query Manager is responsible for sending a REST query message to a REST Uri
     /// </summary>
     public interface IRestStructureQueryManager
     {
         #region Public Methods and Operators
 
         /// <summary>
-        /// Brokers a Structure Query to the REST Url returning the resulting SdmxObjects
+        /// Brokers a Structure Query to the REST Uri returning the resulting SdmxObjects
         /// </summary>
         /// <param name="query">
         /// The query.
         /// </param>
         /// <param name="restUrl">
-        /// The REST Url.
+        /// The REST Uri.
         /// </param>
         /// <returns>
         /// The <see cref="ISdmxObjects"/> .

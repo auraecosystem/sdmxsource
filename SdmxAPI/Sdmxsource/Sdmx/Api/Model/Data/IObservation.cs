@@ -29,6 +29,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data
         #region Public Properties
 
         /// <summary>
+        /// Returns the parent series key for this observation.  The returned object can not be null.
+        /// </summary>
+        IKeyable SeriesKey { get; }
+	
+        /// <summary>
         ///     Gets a value indicating whether the is a cross sectional observation,
         ///     the call to get the obs time will still return the observation time of the cross section, also
         ///     available on the series key, however there is an additional cross sectional attribute available

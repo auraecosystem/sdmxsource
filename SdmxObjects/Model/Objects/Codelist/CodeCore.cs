@@ -54,13 +54,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
-        public CodeCore(ICodelistObject parent, ICodeMutableObject agencyMutableObject)
-            : base(agencyMutableObject, parent)
+        public CodeCore(ICodelistObject parent, ICodeMutableObject itemMutableObject)
+            : base(itemMutableObject, parent)
         {
-            this.parentCode = string.IsNullOrWhiteSpace(agencyMutableObject.ParentCode) ? null : agencyMutableObject.ParentCode;
+            this.parentCode = string.IsNullOrWhiteSpace(itemMutableObject.ParentCode) ? null : itemMutableObject.ParentCode;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////

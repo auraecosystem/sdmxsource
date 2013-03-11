@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base
         string Type { get; }
 
         /// <summary>
-        ///     Gets the Url of the annotation
+        ///     Gets the Uri of the annotation
         /// </summary>
         /// <value> </value>
         Uri Url { get; }

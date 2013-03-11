@@ -64,24 +64,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
-        public ConceptCore(IConceptSchemeObject parent, IConceptMutableObject agencyMutableObject)
-            : base(agencyMutableObject, parent)
+        public ConceptCore(IConceptSchemeObject parent, IConceptMutableObject itemMutableObject)
+            : base(itemMutableObject, parent)
         {
-            if (agencyMutableObject.CoreRepresentation != null)
+            if (itemMutableObject.CoreRepresentation != null)
             {
-                this.coreRepresentation = new RepresentationCore(agencyMutableObject.CoreRepresentation, this);
+                this.coreRepresentation = new RepresentationCore(itemMutableObject.CoreRepresentation, this);
             }
 
-            if (agencyMutableObject.IsoConceptReference != null)
+            if (itemMutableObject.IsoConceptReference != null)
             {
-                this.isoConceptReference = new CrossReferenceImpl(this, agencyMutableObject.IsoConceptReference);
+                this.isoConceptReference = new CrossReferenceImpl(this, itemMutableObject.IsoConceptReference);
             }
 
-            this.parentConcept = agencyMutableObject.ParentConcept;
-            this.parentAgency = agencyMutableObject.ParentAgency;
+            this.parentConcept = itemMutableObject.ParentConcept;
+            this.parentAgency = itemMutableObject.ParentAgency;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////

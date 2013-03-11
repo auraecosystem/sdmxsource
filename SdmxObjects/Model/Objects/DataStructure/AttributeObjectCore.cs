@@ -639,7 +639,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 if (!ObjectUtil.ValidCollection(this.dimensionReferences))
                 {
                     throw new ValidationException(
-                        "Attribute specifies attachment level of 'Dimension Group' but does not specify any dimensions");
+                        "Attribute specifies attachment level of 'Dimensions Group' but does not specify any dimensions");
                 }
             }
         }

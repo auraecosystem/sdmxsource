@@ -83,14 +83,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         /// Initializes a new instance of the <see cref="CrossSectionalDataStructureObjectCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
-        /// The agencyMutableObject.
+        /// <param name="itemMutableObject">
+        /// The itemMutableObject.
         /// </param>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public CrossSectionalDataStructureObjectCore(ICrossSectionalDataStructureMutableObject agencyMutableObject)
-            : base(agencyMutableObject)
+        public CrossSectionalDataStructureObjectCore(ICrossSectionalDataStructureMutableObject itemMutableObject)
+            : base(itemMutableObject)
         {
             this._crossSectionalMeasures = new List<ICrossSectionalMeasure>();
             this._crossSectionalAttachDataSet = new List<IComponent>();
@@ -101,23 +101,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             this._measureDimensions = new List<string>();
             this._codelistMap = new Dictionary<string, ICrossReference>();
 
-            if (agencyMutableObject.CrossSectionalMeasures != null)
+            if (itemMutableObject.CrossSectionalMeasures != null)
             {
-                foreach (ICrossSectionalMeasureMutableObject currentMeasure in agencyMutableObject.CrossSectionalMeasures)
+                foreach (ICrossSectionalMeasureMutableObject currentMeasure in itemMutableObject.CrossSectionalMeasures)
                 {
                     this._crossSectionalMeasures.Add(new CrossSectionalMeasureCore(currentMeasure, this));
                 }
             }
 
-            if (agencyMutableObject.MeasureDimensionCodelistMapping != null)
+            if (itemMutableObject.MeasureDimensionCodelistMapping != null)
             {
-                foreach (KeyValuePair<string, IStructureReference> pair in agencyMutableObject.MeasureDimensionCodelistMapping)
+                foreach (KeyValuePair<string, IStructureReference> pair in itemMutableObject.MeasureDimensionCodelistMapping)
                 {
                     this._codelistMap.Add(pair.Key, new CrossReferenceImpl(this, pair.Value));
                 }
             }
 
-            foreach (IDimensionMutableObject dim in agencyMutableObject.Dimensions)
+            foreach (IDimensionMutableObject dim in itemMutableObject.Dimensions)
             {
                 if (dim.MeasureDimension)
                 {
@@ -125,41 +125,41 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
 
-            if (agencyMutableObject.CrossSectionalAttachDataSet != null)
+            if (itemMutableObject.CrossSectionalAttachDataSet != null)
             {
-                foreach (string componentId in agencyMutableObject.CrossSectionalAttachDataSet)
+                foreach (string componentId in itemMutableObject.CrossSectionalAttachDataSet)
                 {
                     this.AddComponentToList(componentId, this._crossSectionalAttachDataSet);
                 }
             }
 
-            if (agencyMutableObject.CrossSectionalAttachGroup != null)
+            if (itemMutableObject.CrossSectionalAttachGroup != null)
             {
-                foreach (string componentId0 in agencyMutableObject.CrossSectionalAttachGroup)
+                foreach (string componentId0 in itemMutableObject.CrossSectionalAttachGroup)
                 {
                     this.AddComponentToList(componentId0, this._crossSectionalAttachGroup);
                 }
             }
 
-            if (agencyMutableObject.CrossSectionalAttachSection != null)
+            if (itemMutableObject.CrossSectionalAttachSection != null)
             {
-                foreach (string componentId1 in agencyMutableObject.CrossSectionalAttachSection)
+                foreach (string componentId1 in itemMutableObject.CrossSectionalAttachSection)
                 {
                     this.AddComponentToList(componentId1, this._crossSectionalAttachSection);
                 }
             }
 
-            if (agencyMutableObject.CrossSectionalAttachObservation != null)
+            if (itemMutableObject.CrossSectionalAttachObservation != null)
             {
-                foreach (string componentId2 in agencyMutableObject.CrossSectionalAttachObservation)
+                foreach (string componentId2 in itemMutableObject.CrossSectionalAttachObservation)
                 {
                     this.AddComponentToList(componentId2, this._crossSectionalAttachObservation);
                 }
             }
 
-            if (agencyMutableObject.AttributeToMeasureMap != null)
+            if (itemMutableObject.AttributeToMeasureMap != null)
             {
-                foreach (KeyValuePair<string, IList<string>> pair in agencyMutableObject.AttributeToMeasureMap)
+                foreach (KeyValuePair<string, IList<string>> pair in itemMutableObject.AttributeToMeasureMap)
                 {
                     this.SetAttributeMeasures(pair.Key, pair.Value);
                 }
@@ -179,7 +179,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// Initializes a new instance of the <see cref="CrossSectionalDataStructureObjectCore"/> class.
         /// </summary>
         /// <param name="keyFamilyType">
-        /// The agencyMutableObject.
+        /// The itemMutableObject.
         /// </param>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.

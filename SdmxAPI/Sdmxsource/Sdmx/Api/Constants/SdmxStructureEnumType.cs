@@ -994,8 +994,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new SdmxStructureType(
                         SdmxStructureEnumType.Dimension, 
                         "datastructure", 
-                        "Dimension", 
-                        "Dimension", 
+                        "Dimensions", 
+                        "Dimensions", 
                         SdmxStructureEnumType.Dsd)
                     }, 
                     {
@@ -1004,7 +1004,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.Group, 
                         "datastructure", 
                         "GroupDimensionDescriptor", 
-                        "Group Dimension Descriptor", 
+                        "Group Dimensions Descriptor", 
                         SdmxStructureEnumType.Dsd)
                     }, 
                     {
@@ -1022,7 +1022,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.DimensionDescriptor, 
                         "datastructure", 
                         "DimensionDescriptor", 
-                        "Dimension Descriptor", 
+                        "Dimensions Descriptor", 
                         SdmxStructureEnumType.Dsd)
                     }, 
                     {
@@ -1031,7 +1031,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.MeasureDimension, 
                         "datastructure", 
                         "MeasureDimension", 
-                        "Measure Dimension", 
+                        "Measure Dimensions", 
                         SdmxStructureEnumType.Dsd)
                     }, 
                     {
@@ -1058,7 +1058,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.TimeDimension, 
                         "datastructure", 
                         "TimeDimension", 
-                        "Time Dimension", 
+                        "Time Dimensions", 
                         SdmxStructureEnumType.Dsd)
                     }, 
                     {
@@ -1141,7 +1141,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         .DimensionDescriptorValuesTarget, 
                         "metadatastructure", 
                         "DimensionDescriptorValuesTarget", 
-                        "Dimension Descriptor Values Target", 
+                        "Dimensions Descriptor Values Target", 
                         SdmxStructureEnumType.MetadataTarget)
                     }, 
                     {

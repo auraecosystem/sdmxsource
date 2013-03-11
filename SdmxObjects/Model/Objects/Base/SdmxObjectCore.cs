@@ -273,6 +273,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return SdmxObjectUtil.CreateTertiary(isSet, valueren);
         }
 
+        protected bool DeepEqualsInternal(ISdmxObject bean, bool includeFinalProperties)
+        {
+            if (bean.StructureType == this.StructureType)
+            {
+                return true;
+            }
+            return false;
+        }
+
         /// <summary>
         /// The deep equals.
         /// </summary>
@@ -384,12 +393,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="list2">
         /// The list 2. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <typeparam name="T">Generic type param of type ISdmxObject
         /// </typeparam>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        protected internal bool Equivalent<T>(IList<T> list1, IList<T> list2) where T : ISdmxObject
+        protected internal bool Equivalent<T>(IList<T> list1, IList<T> list2, bool includeFinalProperties) where T : ISdmxObject
         {
             if (list1.Count != list2.Count)
             {
@@ -406,7 +416,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 ISdmxObject thisCurrentObj = list2[i];
                 ISdmxObject thatCurrentObj = list1[i];
 
-                if (!thisCurrentObj.DeepEquals(thatCurrentObj, TODO))
+                if (!thisCurrentObj.DeepEquals(thatCurrentObj, includeFinalProperties))
                 {
                     return false;
                 }
@@ -424,10 +434,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="obj2">
         /// The obj 2. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        protected internal bool Equivalent(ISdmxObject obj1, ISdmxObject obj2)
+        protected internal bool Equivalent(ISdmxObject obj1, ISdmxObject obj2, bool includeFinalProperties)
         {
             if (obj1 == null)
             {
@@ -439,7 +450,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            return obj1.DeepEquals(obj2, TODO);
+            return obj1.DeepEquals(obj2, includeFinalProperties);
         }
 
         /// <summary>

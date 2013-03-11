@@ -65,10 +65,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist
         /// The <see cref="ICodelistObject"/> .
         /// </returns>
         /// <param name="actualLocation">
-        /// the Url indicating where the full structure can be returned from
+        /// the Uri indicating where the full structure can be returned from
         /// </param>
         /// <param name="isServiceUrl">
-        /// if true this Url will be present on the serviceURL attribute, otherwise it will be treated as a structureURL attribute
+        /// if true this Uri will be present on the serviceURL attribute, otherwise it will be treated as a structureURL attribute
         /// </param>
         new ICodelistObject GetStub(Uri actualLocation, bool isServiceUrl);
 

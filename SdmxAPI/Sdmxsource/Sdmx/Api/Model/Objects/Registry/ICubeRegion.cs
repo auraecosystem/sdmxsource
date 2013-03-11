@@ -34,6 +34,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         /// </summary>
         IList<IKeyValues> KeyValues { get; }
 
+
+        /// <summary>
+        /// Gets a set of values for the given component id.  Returns an empty set if there are no values specified for the given component
+        /// </summary>
+        /// <param name="componentId">The component Id.</param>
+        /// <returns></returns>
+        ISet<string> GetValues(string componentId);
+
         #endregion
     }
 }

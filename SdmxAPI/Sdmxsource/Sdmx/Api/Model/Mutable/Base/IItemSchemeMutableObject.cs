@@ -48,6 +48,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// </param>
         void AddItem(T item);
 
+        /// <summary>
+        /// Creates an item and adds it to the scheme
+        /// </summary>
+        /// <param name="id">The id to set</param>
+        /// <param name="name">The name to set in the 'en' lang</param>
+        /// <returns>The created item</returns>
+        T CreateItem(string id, string name);
+
         #endregion
     }
 }

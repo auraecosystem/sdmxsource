@@ -16,6 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 
     #endregion
 
@@ -26,6 +27,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data
     public interface IKeyable : IAttributable
     {
         #region Public Properties
+        
+        /// <summary>
+        /// Gets the data structure to which this key belongs, this will not be null
+        /// </summary>
+        IDataStructureObject DataStructure { get; }
+
+        /// <summary>
+        /// Gets the dataflow to which this key belongs.  This may be null
+        /// if the dataflow is unknown or not applicable.
+        /// </summary>
+        IDataflowObject Dataflow { get; }
+	
 
         /// <summary>
         ///     Gets the concept that is being cross sectionalised on , this is only relevant if isTimeSeries() is false.

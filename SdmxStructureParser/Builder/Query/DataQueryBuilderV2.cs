@@ -237,7 +237,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 /* foreach */
                 foreach (IDataQuerySelection selection in selections)
                 {
-                    if (selection.DimensionId.Equals(conceptId))
+                    if (selection.ComponentId.Equals(conceptId))
                     {
                         ((DataQueryDimensionSelectionImpl)selection).AddValue(valueren);
                         return;
@@ -281,7 +281,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             ///     Multiple Time selection on DataWhere.And not supported
             /// </exception>
             /// <exception cref="ModelException">
-            /// Query Selection Illegal And Codes In Same Dimension
+            /// Query Selection Illegal And Codes In Same Dimensions
             /// </exception>
             /// <exception cref="ValidationException">
             /// Multiple Data Structure Ids not supported on DataWhere
@@ -308,7 +308,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                             foreach (IDataQuerySelection selection in selections)
                             {
                                 // CAN NOT AND TWO DIMENSIONS WITH DIFFERNT VALUES
-                                if (selection.DimensionId.Equals(currentDimension.id))
+                                if (selection.ComponentId.Equals(currentDimension.id))
                                 {
                                     throw new ModelException(
                                         ExceptionCode.QuerySelectionIllegalAndCodesInSameDimension, currentDimension.id);
@@ -328,7 +328,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                             foreach (IDataQuerySelection selection in selections)
                             {
                                 // CAN NOT AND TWO DIMENSIONS WITH DIFFERNT VALUES
-                                if (selection.DimensionId.Equals(currentDimension.id))
+                                if (selection.ComponentId.Equals(currentDimension.id))
                                 {
                                     throw new ModelException(
                                         ExceptionCode.QuerySelectionIllegalAndCodesInSameDimension, currentDimension.id);

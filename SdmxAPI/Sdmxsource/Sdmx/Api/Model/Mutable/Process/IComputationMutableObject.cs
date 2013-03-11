@@ -27,7 +27,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process
         /// <summary>
         ///     Gets the description.
         /// </summary>
-        IList<ITextTypeWrapperMutableObject> Description { get; }
+        IList<ITextTypeWrapperMutableObject> Descriptions { get; set; }
 
         /// <summary>
         ///     Gets or sets the local id.

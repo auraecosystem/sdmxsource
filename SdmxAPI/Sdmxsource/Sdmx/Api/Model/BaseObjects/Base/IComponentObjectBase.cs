@@ -4,7 +4,7 @@
 // </copyright>
 // <summary>
 //   A component is something that can be conceptualised and where the values of the component
-//   can also be taken from a Codelist, an example is a Dimension
+//   can also be taken from a Codelist, an example is a Dimensions
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
@@ -20,7 +20,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base
 
     /// <summary>
     ///     A component is something that can be conceptualised and where the values of the component
-    ///     can also be taken from a Codelist, an example is a Dimension
+    ///     can also be taken from a Codelist, an example is a Dimensions
     /// </summary>
     public interface IComponentObjectBase : IIdentifiableObjectBase
     {

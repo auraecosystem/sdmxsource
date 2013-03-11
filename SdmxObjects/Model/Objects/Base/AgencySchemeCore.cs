@@ -1,9 +1,9 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="DataProviderSchemeBeanImpl.cs" company="EUROSTAT">
+// <copyright file="AgencySchemeBeanImpl.cs" company="EUROSTAT">
 //   TODO
 // </copyright>
 // <summary>
-//   The data provider scheme object core.
+//   The agency scheme object core.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
@@ -11,39 +11,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
 
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-
-    using log4net;
-
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Util;
 
+    using Agency = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.Agency;
     using OrganisationSchemeType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.OrganisationSchemeType;
     using OrganisationType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.OrganisationType;
 
     /// <summary>
-    ///   The data provider scheme object core.
+    ///   The agency scheme object core.
     /// </summary>
     [Serializable]
-    public class DataProviderSchemeObjectCore :
-        OrganisationSchemeObjectCore<IDataProvider, IDataProviderScheme, IDataProviderSchemeMutableObject, IDataProviderMutableObject>, 
-        IDataProviderScheme
+    public class AgencySchemeCore :
+        OrganisationSchemeCore<IAgency, IAgencyScheme, IAgencySchemeMutableObject, IAgencyMutableObject>, 
+        IAgencyScheme
     {
-        #region Static Fields
-
-        /// <summary>
-        ///   The log.
-        /// </summary>
-        private static readonly ILog LOG = LogManager.GetLogger(typeof(DataProviderSchemeObjectCore));
-
-        #endregion
-
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////    
@@ -54,26 +43,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataProviderSchemeObjectCore"/> class.
+        /// Initializes a new instance of the <see cref="AgencySchemeCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
-        /// The sdmxObject. 
+        /// <param name="itemMutableObject">
+        /// The agencyScheme. 
         /// </param>
-        public DataProviderSchemeObjectCore(IDataProviderSchemeMutableObject agencyMutableObject)
-            : base(agencyMutableObject)
+        public AgencySchemeCore(IAgencySchemeMutableObject itemMutableObject)
+            : base(itemMutableObject)
         {
-            LOG.Debug("Building IDataProviderScheme from Mutable Object");
-            if (agencyMutableObject.Items != null)
+            if (itemMutableObject.Items != null)
             {
-                foreach (IDataProviderMutableObject dataProviderMutableObject in agencyMutableObject.Items)
+                foreach (IAgencyMutableObject item in itemMutableObject.Items)
                 {
-                    this.AddInternalItem(new DataProviderCore(dataProviderMutableObject, this));
+                    this.AddInternalItem(new AgencyCore(item, this));
                 }
-            }
-
-            if (LOG.IsDebugEnabled)
-            {
-                LOG.Debug("IDataProviderScheme Built " + base.Urn);
             }
         }
 
@@ -82,26 +65,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataProviderSchemeObjectCore"/> class.
+        /// Initializes a new instance of the <see cref="AgencySchemeCore"/> class.
         /// </summary>
         /// <param name="type">
         /// The type. 
         /// </param>
-        public DataProviderSchemeObjectCore(DataProviderSchemeType type)
-            : base(type, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProviderScheme))
+        public AgencySchemeCore(AgencySchemeType type)
+            : base(type, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AgencyScheme))
         {
-            LOG.Debug("Building IDataProviderScheme from 2.1 SDMX");
             if (ObjectUtil.ValidCollection(type.Organisation))
             {
-                foreach (DataProvider currentDataProvider in type.Organisation)
+                foreach (Agency currentAgency in type.Organisation)
                 {
-                    this.AddInternalItem(new DataProviderCore(currentDataProvider.Content, this));
+                    this.AddInternalItem(new AgencyCore(currentAgency.Content, this));
                 }
-            }
-
-            if (LOG.IsDebugEnabled)
-            {
-                LOG.Debug("IDataProviderScheme Built " + this.Urn);
             }
         }
 
@@ -110,39 +87,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataProviderSchemeObjectCore"/> class.
+        /// Initializes a new instance of the <see cref="AgencySchemeCore"/> class.
         /// </summary>
-        /// <param name="organisationScheme">
+        /// <param name="organisationSchemeType">
         /// The agencyScheme. 
         /// </param>
         /// <exception cref="StructureException"> Throws StructureException.
         /// </exception>
-        public DataProviderSchemeObjectCore(OrganisationSchemeType organisationScheme)
+        public AgencySchemeCore(OrganisationSchemeType organisationSchemeType)
             : base(
-                organisationScheme, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProviderScheme), 
-                organisationScheme.validTo, 
-                organisationScheme.validFrom, 
-                DataProviderScheme.FixedVersion, 
+                organisationSchemeType, 
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AgencyScheme), 
+                organisationSchemeType.validTo, 
+                organisationSchemeType.validFrom, 
+                AgencyScheme.FixedVersion, 
                 TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False), 
-                organisationScheme.agencyID, 
-                DataProviderScheme.FixedId, 
-                organisationScheme.uri, 
-                organisationScheme.Name, 
-                organisationScheme.Description, 
-                CreateTertiary(organisationScheme.isExternalReference), 
-                organisationScheme.Annotations)
+                AgencyScheme.DefaultScheme, 
+                AgencyScheme.FixedId, 
+                organisationSchemeType.uri, 
+                organisationSchemeType.Name, 
+                organisationSchemeType.Description, 
+                CreateTertiary(organisationSchemeType.isExternalReference), 
+                organisationSchemeType.Annotations)
         {
-            LOG.Debug("Building IDataProviderScheme from 2.0 SDMX");
             try
             {
-                if (organisationScheme.DataProviders != null)
+                if (organisationSchemeType.Agencies != null)
                 {
-                    foreach (DataProvidersType dataProvidersType in organisationScheme.DataProviders)
+                    foreach (AgenciesType agenciesType in organisationSchemeType.Agencies)
                     {
-                        foreach (OrganisationType dataProvider in dataProvidersType.DataProvider)
+                        foreach (OrganisationType agencyType in agenciesType.Agency)
                         {
-                            this.AddInternalItem(new DataProviderCore(dataProvider, this));
+                            this.AddInternalItem(new AgencyCore(agencyType, this));
                         }
                     }
                 }
@@ -151,15 +127,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
-
-            if (LOG.IsDebugEnabled)
-            {
-                LOG.Debug("IDataProviderScheme Built " + this.Urn);
-            }
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataProviderSchemeObjectCore"/> class.
+        /// Initializes a new instance of the <see cref="AgencySchemeCore"/> class.
         /// </summary>
         /// <param name="agencyScheme">
         /// The agencyScheme. 
@@ -170,40 +141,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="isServiceUrl">
         /// The is service url. 
         /// </param>
-        private DataProviderSchemeObjectCore(IDataProviderScheme agencyScheme, Uri actualLocation, bool isServiceUrl)
+        private AgencySchemeCore(IAgencyScheme agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
-            LOG.Debug("Stub IDataProviderScheme Built");
         }
 
         #endregion
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP VALIDATION                         //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
         #region Public Properties
-
-        /// <summary>
-        ///   Gets the id.
-        /// </summary>
-        public override string Id
-        {
-            get
-            {
-                return DataProviderScheme.FixedId;
-            }
-        }
-
-        /// <summary>
-        ///   Gets the mutable instance.
-        /// </summary>
-        public override IDataProviderSchemeMutableObject MutableInstance
-        {
-            get
-            {
-                return new DataProviderSchemeMutableCore(this);
-            }
-        }
 
         /// <summary>
         /// Gets the Urn
@@ -217,19 +162,75 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
+        ///   Gets a value indicating whether default scheme.
+        /// </summary>
+        public bool DefaultScheme
+        {
+            get
+            {
+                return this.AgencyId.Equals(AgencyScheme.DefaultScheme);
+            }
+        }
+
+        /// <summary>
+        ///   Gets the id.
+        /// </summary>
+        public override string Id
+        {
+            get
+            {
+                return AgencyScheme.FixedId;
+            }
+        }
+
+        /// <summary>
+        ///   Gets the mutable instance.
+        /// </summary>
+        public override IAgencySchemeMutableObject MutableInstance
+        {
+            get
+            {
+                return new AgencySchemeMutableCore(this);
+            }
+        }
+
+        /// <summary>
         ///   Gets the version.
         /// </summary>
         public override string Version
         {
             get
             {
-                return DataProviderScheme.FixedVersion;
+                return AgencyScheme.FixedVersion;
             }
         }
 
         #endregion
 
         #region Public Methods and Operators
+
+        /// <summary>
+        ///   The create default scheme.
+        /// </summary>
+        /// <returns> The <see cref="IAgencyScheme" /> . </returns>
+        public static IAgencyScheme CreateDefaultScheme()
+        {
+            IAgencySchemeMutableObject mutable = new AgencySchemeMutableCore();
+
+            mutable.AgencyId = AgencyScheme.DefaultScheme;
+            mutable.Id = AgencyScheme.FixedId;
+            mutable.Version = AgencyScheme.FixedVersion;
+            mutable.AddName("en", "SDMX Agency Scheme");
+            IAgencyMutableObject agencyMutableCore = new AgencyMutableCore();
+            agencyMutableCore.AddName("en", Api.Constants.InterfaceConstant.Agency.DefaultAgency);
+            agencyMutableCore.Id = Api.Constants.InterfaceConstant.Agency.DefaultAgency;
+            mutable.AddItem(agencyMutableCore);
+            return mutable.ImmutableInstance;
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP VALIDATION                         //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
         /// The deep equals.
@@ -243,9 +244,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject !=null &&  sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((IDataProviderScheme)sdmxObject);
+                return this.DeepEqualsInternal((IAgencyScheme)sdmxObject);
             }
 
             return false;
@@ -261,11 +262,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// The is service url. 
         /// </param>
         /// <returns>
-        /// The <see cref="IDataProviderScheme"/> . 
+        /// The <see cref="IAgencyScheme"/> . 
         /// </returns>
-        public override IDataProviderScheme GetStub(Uri actualLocation, bool isServiceUrl)
+        public override IAgencyScheme GetStub(Uri actualLocation, bool isServiceUrl)
         {
-            return new DataProviderSchemeObjectCore(this, actualLocation, isServiceUrl);
+            return new AgencySchemeCore(this, actualLocation, isServiceUrl);
         }
 
         #endregion

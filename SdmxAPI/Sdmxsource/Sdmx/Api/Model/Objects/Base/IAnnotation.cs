@@ -65,12 +65,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         string Type { get; }
 
         /// <summary>
-        ///     Gets the URI - typically a Url - which points to an external resource which may contain or supplement the annotation.
+        ///     Gets the URI - typically a Uri - which points to an external resource which may contain or supplement the annotation.
         ///     <p />
         ///     If a specific behaviour is desired, an annotation type should be defined which specifies the use of this field more exactly.
         /// </summary>
         /// <value> </value>
-        Uri Url { get; }
+        Uri Uri { get; }
 
         #endregion
     }

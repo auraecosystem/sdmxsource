@@ -11,6 +11,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     using System.Linq;
     using System.Text;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+
     /// <summary>
     /// TODO: Update summary.
     /// </summary>
@@ -43,10 +45,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                      {
                          DimensionAtObservationEnumType.Time,
                          new DimensionAtObservation(
-                         DimensionAtObservationEnumType.Time, DimensionBean.TIME_DIMENSION_FIXED_ID)
+                         DimensionAtObservationEnumType.Time, DimensionObject.TimeDimensionFixedId)
                      }
                  };
 
+         /// <summary>
+         /// 
+         /// </summary>
+         /// <param name="enumType"></param>
+         /// <param name="value"></param>
          public DimensionAtObservation(DimensionAtObservationEnumType enumType, string value)
              : base(enumType)
          {

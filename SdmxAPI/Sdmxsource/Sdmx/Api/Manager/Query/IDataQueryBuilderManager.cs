@@ -12,6 +12,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Query
     using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+    using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
     /// <summary>
     /// Builds a DataQuery in the required format 

@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <summary>
         /// Initializes a new instance of the <see cref="CategorisationObjectCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
         /// <exception cref="StructureException"> Throws StructureException.
@@ -72,26 +72,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public CategorisationObjectCore(ICategorisationMutableObject agencyMutableObject)
-            : base(agencyMutableObject)
+        public CategorisationObjectCore(ICategorisationMutableObject itemMutableObject)
+            : base(itemMutableObject)
         {
             try
             {
-                if (agencyMutableObject.CategoryReference != null)
+                if (itemMutableObject.CategoryReference != null)
                 {
-                    this.categoryReference = new CrossReferenceImpl(this, agencyMutableObject.CategoryReference);
+                    this.categoryReference = new CrossReferenceImpl(this, itemMutableObject.CategoryReference);
                 }
 
-                if (agencyMutableObject.StructureReference != null)
+                if (itemMutableObject.StructureReference != null)
                 {
-                    this.structureReference = new CrossReferenceImpl(this, agencyMutableObject.StructureReference);
+                    this.structureReference = new CrossReferenceImpl(this, itemMutableObject.StructureReference);
                 }
             }
             catch (Exception th)
             {
                 // TODO bug in Java 0.9.4. this.Urn may not be constructed because of validation errors
                 // so we should use the mutable one
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, agencyMutableObject.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, itemMutableObject.Urn);
             }
 
             try
@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             {
                 // TODO bug in Java 0.9.4. this.Urn may not be constructed because of validation errors
                 // so we should use the mutable one
-                throw new ValidationException(e, ExceptionCode.FailValidation, agencyMutableObject.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, itemMutableObject.Urn);
             }
         }
 
@@ -121,6 +121,51 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         {
             this.structureReference = RefUtil.CreateReference(this, cs.Source);
             this.categoryReference = RefUtil.CreateReference(this, cs.Target);
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="category"></param>
+        /// <param name="mdf"></param>
+        public CategorisationObjectCore(ICategoryObject category, MetadataflowRefType mdf)
+            : base(null, _sdmxStructure, null, null, 
+				null,
+                null, category.MaintainableParent.AgencyId, null, null,
+                null,
+                null,
+                null,
+                null)
+        {
+            try
+            {
+                this.name = category.Names;
+                if (mdf.URN != null)
+                {
+                    this.structureReference = new CrossReferenceImpl(this, mdf.URN);
+                }
+                else
+                {
+                    this.structureReference = new CrossReferenceImpl(this, mdf.AgencyID, mdf.MetadataflowID, mdf.Version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
+                }
+                this.categoryReference = new CrossReferenceImpl(this, category.Urn);
+                this.GenerateId();
+            }
+            catch (Exception e)
+            {
+                
+                throw new StructureException(e, ExceptionCode.ObjectStructureConstructionError, this)
+            }
+
+            try
+            {
+                this.Validate();
+            }
+            catch(Exception ex)
+            {
+                throw new ValidationException(ex, ExceptionCode.FailValidation, this);
+            }
+            
         }
 
         /// <summary>
@@ -169,7 +214,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -178,7 +223,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -225,7 +270,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -310,6 +355,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ICategorisationObject)sdmxObject;
@@ -323,7 +370,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;
@@ -392,6 +439,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
 
             base.ValidateId(true);
+            base.ValidateNameableAttributes();
+        }
+
+        protected override void ValidateNameableAttributes()
+        {
+            //Do nothing yet, not yet fully built
         }
 
         #endregion

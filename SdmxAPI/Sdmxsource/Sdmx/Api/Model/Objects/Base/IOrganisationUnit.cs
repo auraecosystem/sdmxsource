@@ -12,7 +12,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     /// <summary>
     ///     Represents an SDMX OrganisationUnit
     /// </summary>
-    public interface IOrganisationUnit : IItemObject
+    public interface IOrganisationUnit : IOrganisation
     {
         /// <summary>
         /// Gets the parent organisation unit

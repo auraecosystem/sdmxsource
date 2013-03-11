@@ -61,20 +61,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <summary>
         /// Initializes a new instance of the <see cref="TransitionCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        public TransitionCore(ITransitionMutableObject agencyMutableObject, ISdmxStructure parent)
-            : base(agencyMutableObject, parent)
+        public TransitionCore(ITransitionMutableObject itemMutableObject, ISdmxStructure parent)
+            : base(itemMutableObject, parent)
         {
             this.condition = new List<ITextTypeWrapper>();
-            this.targetStep = agencyMutableObject.TargetStep;
-            if (agencyMutableObject.Condition != null)
+            this.targetStep = itemMutableObject.TargetStep;
+            if (itemMutableObject.Condition != null)
             {
-                foreach (ITextTypeWrapperMutableObject textTypeWrapperMutableObject in agencyMutableObject.Condition)
+                foreach (ITextTypeWrapperMutableObject textTypeWrapperMutableObject in itemMutableObject.Condition)
                 {
                     if (!string.IsNullOrWhiteSpace(textTypeWrapperMutableObject.Value))
                     {
@@ -83,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 }
             }
 
-            this.localId = agencyMutableObject.LocalId;
+            this.localId = itemMutableObject.LocalId;
             this.Validate();
         }
 

@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         /// Initializes a new instance of the <see cref="HierarchicalCodelistObjectCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
         /// <exception cref="ValidationException">
@@ -69,24 +69,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// </exception>
         /// <exception cref="StructureException"> Throws StructureException.
         /// </exception>
-        public HierarchicalCodelistObjectCore(IHierarchicalCodelistMutableObject agencyMutableObject)
-            : base(agencyMutableObject)
+        public HierarchicalCodelistObjectCore(IHierarchicalCodelistMutableObject itemMutableObject)
+            : base(itemMutableObject)
         {
             this._hierarchies = new List<IHierarchy>();
             this._codelistRef = new List<ICodelistRef>();
             try
             {
-                if (agencyMutableObject.CodelistRef != null)
+                if (itemMutableObject.CodelistRef != null)
                 {
-                    foreach (ICodelistRefMutableObject currentRef in agencyMutableObject.CodelistRef)
+                    foreach (ICodelistRefMutableObject currentRef in itemMutableObject.CodelistRef)
                     {
                         this._codelistRef.Add(new CodelistRefCore(currentRef, this));
                     }
                 }
 
-                if (agencyMutableObject.Hierarchies != null)
+                if (itemMutableObject.Hierarchies != null)
                 {
-                    foreach (IHierarchyMutableObject currentHierarchy in agencyMutableObject.Hierarchies)
+                    foreach (IHierarchyMutableObject currentHierarchy in itemMutableObject.Hierarchies)
                     {
                         this._hierarchies.Add(new HierarchyCore(this, currentHierarchy));
                     }

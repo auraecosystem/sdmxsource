@@ -3,7 +3,7 @@
 //   TODO
 // </copyright>
 // <summary>
-//   Represents an SDMX Dimension List
+//   Represents an SDMX Dimensions List
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
     #endregion
 
     /// <summary>
-    ///     Represents an SDMX Dimension List
+    ///     Represents an SDMX Dimensions List
     /// </summary>
     public interface IDimensionList : IIdentifiableObject
     {

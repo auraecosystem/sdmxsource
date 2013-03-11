@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     /// <typeparam name="TItemMutable">Generic type param of type: IItemMutableObject
     /// </typeparam>
     [Serializable]
-    public abstract class OrganisationSchemeObjectCore<TItem, TMaint, TMaintMutable, TItemMutable> :
+    public abstract class OrganisationSchemeCore<TItem, TMaint, TMaintMutable, TItemMutable> :
         ItemSchemeObjectCore<TItem, TMaint, TMaintMutable, TItemMutable>, 
         IOrganisationScheme<TItem>
         where TItem : IOrganisation
@@ -48,10 +48,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="OrganisationSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}"/> class.
+        /// Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}"/> class.
         /// </summary>
         /// <param name="agencyScheme">
-        /// The agencyMutableObject. 
+        /// The itemMutableObject. 
         /// </param>
         /// <param name="actualLocation">
         /// The actual location. 
@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="isServiceUrl">
         /// The is service url. 
         /// </param>
-        protected internal OrganisationSchemeObjectCore(
+        protected internal OrganisationSchemeCore(
             IItemSchemeObject<TItem> agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
@@ -72,15 +72,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /* @SuppressWarnings("rawtypes")*/
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="OrganisationSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}"/> class. 
+        /// Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}"/> class. 
         ///   The organisation scheme object core.
         /// </summary>
-        /// <param name="agencyMutableObject">
-        /// The agencyMutableObject. 
+        /// <param name="itemMutableObject">
+        /// The itemMutableObject. 
         /// </param>
         /// $$$ ??? IItemSchemeMutableObject whitout T?
-        protected internal OrganisationSchemeObjectCore(IItemSchemeMutableObject<TItemMutable> agencyMutableObject)
-            : base(agencyMutableObject)
+        protected internal OrganisationSchemeCore(IItemSchemeMutableObject<TItemMutable> itemMutableObject)
+            : base(itemMutableObject)
         {
             this.ValidateOrganisationSchemeAttributes();
         }
@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="OrganisationSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}"/> class.
+        /// Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}"/> class.
         /// </summary>
         /// <param name="createdFrom">
         /// The created from. 
@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="structureType">
         /// The structure type. 
         /// </param>
-        protected internal OrganisationSchemeObjectCore(
+        protected internal OrganisationSchemeCore(
             OrganisationSchemeType createdFrom, SdmxStructureType structureType)
             : base(createdFrom, structureType)
         {
@@ -110,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="OrganisationSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}"/> class.
+        /// Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}"/> class.
         /// </summary>
         /// <param name="createdFrom">
         /// The created from. 
@@ -151,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="annotationsType">
         /// The annotations type. 
         /// </param>
-        protected internal OrganisationSchemeObjectCore(
+        protected internal OrganisationSchemeCore(
             IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 
             object endDate, 
@@ -188,7 +188,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="OrganisationSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}"/> class.
+        /// Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}"/> class.
         /// </summary>
         /// <param name="createdFrom">
         /// The created from. 
@@ -217,7 +217,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="annotationsType">
         /// The annotations type. 
         /// </param>
-        protected internal OrganisationSchemeObjectCore(
+        protected internal OrganisationSchemeCore(
             IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 
             string version, 
@@ -250,6 +250,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ValidationException("Organisation Schemes can not be set to final");
             }
         }
+
+        #endregion
+
+        #region Implementation of IOrganisationScheme<TItem>
+
+        new public  IOrganisationSchemeMutableObject<TItem> MutableInstance { get; private set; }
 
         #endregion
     }

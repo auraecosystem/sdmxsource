@@ -46,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         /// Initializes a new instance of the <see cref="CategorySchemeMapCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
         /// <param name="parent">
@@ -55,15 +55,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public CategorySchemeMapCore(ICategorySchemeMapMutableObject agencyMutableObject, IStructureSetObject parent)
-            : base(agencyMutableObject, parent)
+        public CategorySchemeMapCore(ICategorySchemeMapMutableObject itemMutableObject, IStructureSetObject parent)
+            : base(itemMutableObject, parent)
         {
             this.categoryMaps = new List<ICategoryMap>();
-            if (agencyMutableObject.CategoryMaps != null)
+            if (itemMutableObject.CategoryMaps != null)
             {
                 this.categoryMaps = new List<ICategoryMap>();
 
-                foreach (ICategoryMapMutableObject catMap in agencyMutableObject.CategoryMaps)
+                foreach (ICategoryMapMutableObject catMap in itemMutableObject.CategoryMaps)
                 {
                     ICategoryMap categoryMap = new CategoryMapCore(catMap, this);
                     this.categoryMaps.Add(categoryMap);

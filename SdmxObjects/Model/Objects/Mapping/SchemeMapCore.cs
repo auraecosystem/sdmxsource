@@ -54,23 +54,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         /// Initializes a new instance of the <see cref="SchemeMapCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        internal SchemeMapCore(ISchemeMapMutableObject agencyMutableObject, IIdentifiableObject parent)
-            : base(agencyMutableObject, parent)
+        internal SchemeMapCore(ISchemeMapMutableObject itemMutableObject, IIdentifiableObject parent)
+            : base(itemMutableObject, parent)
         {
-            if (agencyMutableObject.SourceRef != null)
+            if (itemMutableObject.SourceRef != null)
             {
-                this.sourceRef = new CrossReferenceImpl(this, agencyMutableObject.SourceRef);
+                this.sourceRef = new CrossReferenceImpl(this, itemMutableObject.SourceRef);
             }
 
-            if (agencyMutableObject.TargetRef != null)
+            if (itemMutableObject.TargetRef != null)
             {
-                this.targetRef = new CrossReferenceImpl(this, agencyMutableObject.TargetRef);
+                this.targetRef = new CrossReferenceImpl(this, itemMutableObject.TargetRef);
             }
         }
 

@@ -101,13 +101,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         /// Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The dataStructureObject. 
         /// </param>
-        protected internal ItemSchemeObjectCore(IItemSchemeMutableObject<TItemMutable> agencyMutableObject)
-            : base(agencyMutableObject)
+        protected internal ItemSchemeObjectCore(IItemSchemeMutableObject<TItemMutable> itemMutableObject)
+            : base(itemMutableObject)
         {
-            this._isPartial = agencyMutableObject.IsPartial;
+            this._isPartial = itemMutableObject.IsPartial;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -327,12 +327,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="itemSchemeObject">
         /// The dataStructureObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        protected internal bool DeepEqualsInternal(IItemSchemeObject<TItem> itemSchemeObject)
+        protected internal bool DeepEqualsInternal(IItemSchemeObject<TItem> itemSchemeObject, bool includeFinalProperties)
         {
-            if (!this.Equivalent(itemSchemeObject.Items, this.Items))
+            if(itemSchemeObject == null) return false;
+
+            if (!this.Equivalent(itemSchemeObject.Items, this.Items, includeFinalProperties))
             {
                 return false;
             }

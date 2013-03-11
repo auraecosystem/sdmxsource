@@ -3,7 +3,7 @@
 //   TODO
 // </copyright>
 // <summary>
-//   The artefact Url contains the url to resolve the artefact, and a boolean defining if it is a service Url or a structure Url
+//   The artefact Uri contains the url to resolve the artefact, and a boolean defining if it is a service Uri or a structure Uri
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
     #endregion
 
     /// <summary>
-    ///     The artefact Url contains the url to resolve the artefact, and a boolean defining if it is a service Url or a structure Url
+    ///     The artefact Uri contains the url to resolve the artefact, and a boolean defining if it is a service Uri or a structure Uri
     /// </summary>
     public class ArtefactUrl
     {

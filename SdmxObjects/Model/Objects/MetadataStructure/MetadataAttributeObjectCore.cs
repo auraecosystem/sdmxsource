@@ -64,38 +64,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public MetadataAttributeObjectCore(IIdentifiableObject parent, IMetadataAttributeMutableObject agencyMutableObject)
-            : base(agencyMutableObject, parent)
+        public MetadataAttributeObjectCore(IIdentifiableObject parent, IMetadataAttributeMutableObject itemMutableObject)
+            : base(itemMutableObject, parent)
         {
             this.metadataAttributes = new List<IMetadataAttributeObject>();
             this.presentational = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             try
             {
-                if (agencyMutableObject.MetadataAttributes != null)
+                if (itemMutableObject.MetadataAttributes != null)
                 {
-                    foreach (IMetadataAttributeMutableObject currentMa in agencyMutableObject.MetadataAttributes)
+                    foreach (IMetadataAttributeMutableObject currentMa in itemMutableObject.MetadataAttributes)
                     {
                         this.metadataAttributes.Add(new MetadataAttributeObjectCore(this, currentMa));
                     }
                 }
 
-                if (agencyMutableObject.MinOccurs != null)
+                if (itemMutableObject.MinOccurs != null)
                 {
-                    this.minOccurs = agencyMutableObject.MinOccurs;
+                    this.minOccurs = itemMutableObject.MinOccurs;
                 }
 
-                if (agencyMutableObject.MaxOccurs != null)
+                if (itemMutableObject.MaxOccurs != null)
                 {
-                    this.maxOccurs = agencyMutableObject.MaxOccurs;
+                    this.maxOccurs = itemMutableObject.MaxOccurs;
                 }
 
-                this.presentational = agencyMutableObject.Presentational;
+                this.presentational = itemMutableObject.Presentational;
             }
             catch (Exception th)
             {

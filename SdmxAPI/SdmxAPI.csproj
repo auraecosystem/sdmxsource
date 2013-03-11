@@ -62,6 +62,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\AttributeListObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\ConceptSchemeObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\ConstraintContentTarget.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\ContentConstraintObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\DataConsumerScheme.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\DataProviderScheme.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\InterfaceConstant\DatasetStructureReference.cs" />
@@ -90,6 +91,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\StructureType.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\SubscriptionEnumType.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\SubscriptionType.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\TargetType.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\TertiaryBool.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\TextFormat.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\TextSearch.cs" />
@@ -208,6 +210,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Header\IHeader.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Header\IParty.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Header\IContact.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\IContentConstraintModel.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\IErrorList.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\IFooterMessage.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\ISdmxReader.cs" />
@@ -252,6 +255,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IAnnotationMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IComponentMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IConceptBaseMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IContactMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IDataConsumerMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IDataConsumerSchemeMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IDataProviderMutableObject.cs" />
@@ -266,6 +270,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\INameableMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IOrganisationMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IOrganisationSchemeMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IOrganisationUnitMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IOrganisationUnitSchemeMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Base\IRepresentationMutableObject.cs" />
@@ -325,14 +330,19 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Process\IProcessStepMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Reference\ICodelistRefMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Reference\ICodeRefMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Reference\ICrossReferenceTreeMutable.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Reference\IDataAndMetadataSetMutableReference.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IAttachmentConstraintMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IConstrainedDataKeyMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IConstraintAttachmentMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IConstraintDataKeySetMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IConstraintMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IContentConstraintMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\ICubeRegionMutableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IDataSetReferenceMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IKeyValuesMutable.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IMetadataTargetKeyValuesMutable.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IMetadataTargetRegionMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IProvisionAgreementMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IReferencePeriodMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IRegistrationMutableObject.cs" />
@@ -353,6 +363,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IDataSource.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IHierarchicalItemObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IIdentifiableObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IOrganisationSchemeObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\ISdmxStructure.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IItemObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IMaintainableObject.cs" />
@@ -439,6 +450,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IIdentifiableRefObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IMaintainableRefObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IStructureQuery.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IStructureQueryMetadata.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IStructureReference.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IAttachmentConstraintAttachment.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IAttachmentConstraintObject.cs" />
@@ -448,13 +460,18 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IConstraintObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IContentConstraintObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\ICubeRegion.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IDataSetReference.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IKeyValues.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IMetadataTargetKeyValues.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IMetadataTargetRegion.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\INotificationEvent.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IProvisionAgreementObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IReferencePeriod.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IRegistrationObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IReleaseCalendar.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\ISubscriptionObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Query\IDataQueryFormat.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Query\IStructureQueryFormat.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\ResolutionSettings.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\ResolveCrossReferences.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\ResolveExternalSetting.cs" />
