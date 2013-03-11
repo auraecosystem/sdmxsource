@@ -65,6 +65,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
                 case SdmxStructureEnumType.MeasureDimension:
                 case SdmxStructureEnumType.TimeDimension:
                 case SdmxStructureEnumType.CrossSectionalMeasure:
+                case SdmxStructureEnumType.DataAttribute:
                     {
                         AddReferences(identifiable as IComponentMutableObject, structureReferences);
                     }

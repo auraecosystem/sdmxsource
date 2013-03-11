@@ -266,7 +266,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Helper
         /// <returns>
         /// The extracted value as <see cref="DateTime"/>
         /// </returns>
-        public static DateTime? GetStringDate(IDataReader dataReader, int ordinal)
+        public static DateTime? GetStringDate(IDataRecord dataReader, int ordinal)
         {
             DateTime? ret = null;
             var value = dataReader.GetValue(ordinal);
@@ -303,7 +303,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Helper
         /// <returns>
         /// The extracted value as <see cref="TertiaryBool"/>
         /// </returns>
-        public static TertiaryBool GetTristate(IDataReader dataReader, string fieldName)
+        public static TertiaryBool GetTristate(IDataRecord dataReader, string fieldName)
         {
             var ordinal = dataReader.GetOrdinal(fieldName);
             return GetTristate(dataReader, ordinal);
@@ -321,7 +321,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Helper
         /// <returns>
         /// The extracted value as <see cref="TertiaryBool"/>
         /// </returns>
-        public static TertiaryBool GetTristate(IDataReader dataReader, int index)
+        public static TertiaryBool GetTristate(IDataRecord dataReader, int index)
         {
             bool? ret = null;
 

@@ -16,6 +16,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Model
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Util;
 
     /// <summary>
     /// The maintainable reference map.
@@ -48,7 +49,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Model
         /// <param name="dictionary">
         /// The dictionary.
         /// </param>
-        public MaintainableReferenceDictionary(IDictionary<IMaintainableMutableObject, ISet<IStructureReference>> dictionary)
+        public MaintainableReferenceDictionary(IDictionaryOfSets<IMaintainableMutableObject, IStructureReference> dictionary)
             : base(dictionary)
         {
         }

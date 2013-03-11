@@ -15,6 +15,8 @@ namespace Estat.Sri.MappingStoreRetrieval.Extensions
     using System.Collections.Generic;
     using System.Linq;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+
     /// <summary>
     /// The set extensions.
     /// </summary>
@@ -46,6 +48,41 @@ namespace Estat.Sri.MappingStoreRetrieval.Extensions
                 default:
                     throw new ArgumentException(ErrorMessages.MoreThanOneArtefact);
             }
+        }
+
+        /// <summary>
+        /// Check if the specified <paramref name="structureEnumType"/> is in <paramref name="sdmxStructureTypes"/>. 
+        /// </summary>
+        /// <param name="sdmxStructureTypes">
+        /// The SDMX structure types.
+        /// </param>
+        /// <param name="structureEnumType">
+        /// The structure type as an ENUM.
+        /// </param>
+        /// <returns>
+        /// True if <paramref name="structureEnumType"/> is in <paramref name="sdmxStructureTypes"/> or if <paramref name="sdmxStructureTypes"/> is empty; otherwise false.  
+        /// </returns>
+        public static bool HasStructure(this ISet<SdmxStructureType> sdmxStructureTypes, SdmxStructureEnumType structureEnumType)
+        {
+            return sdmxStructureTypes.Count == 0 || sdmxStructureTypes.Contains(SdmxStructureType.GetFromEnum(structureEnumType));
+        }
+
+
+        /// <summary>
+        /// Check if the specified <paramref name="structureEnumType"/> is in <paramref name="sdmxStructureTypes"/>. 
+        /// </summary>
+        /// <param name="sdmxStructureTypes">
+        /// The SDMX structure types.
+        /// </param>
+        /// <param name="structureEnumType">
+        /// The structure type.
+        /// </param>
+        /// <returns>
+        /// True if <paramref name="structureEnumType"/> is in <paramref name="sdmxStructureTypes"/> or if <paramref name="sdmxStructureTypes"/> is empty; otherwise false.  
+        /// </returns>
+        public static bool HasStructure(this ISet<SdmxStructureType> sdmxStructureTypes, SdmxStructureType structureEnumType)
+        {
+            return sdmxStructureTypes.Count == 0 || sdmxStructureTypes.Contains(structureEnumType);
         }
 
         #endregion

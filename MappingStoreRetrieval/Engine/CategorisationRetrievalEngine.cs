@@ -173,6 +173,8 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                                 case StructureQueryDetail.AllStubs:
                                 categorisation.Stub = true;
                                 categorisation.ExternalReference = SdmxObjectUtil.CreateTertiary(true);
+                                categorisation.StructureURL = DefaultUri;
+
                                 break;
                         }
 
@@ -202,6 +204,33 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         {
             ISet<ICategorisationMutableObject> mutableObjects = this.Retrieve(maintainableRef, detail);
             return mutableObjects.GetOneOrNothing();
+        }
+
+        /// <summary>
+        /// Retrieve the set of <see cref="IMaintainableMutableObject"/> from Mapping Store that references
+        ///     <paramref name="referencedStructure"/>
+        ///     .
+        /// </summary>
+        /// <param name="referencedStructure">
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION. This is the referenced structure.
+        /// </param>
+        /// <param name="detail">
+        /// The <see cref="StructureQueryDetail"/> which controls if the output will include details or not.
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="referencedStructure"/> is null.
+        /// </exception>
+        /// <returns>
+        /// The <see cref="ISet{IMaintainableMutableObject}"/>.
+        /// </returns>
+        public override ISet<ICategorisationMutableObject> RetrieveFromReferenced(IStructureReference referencedStructure, StructureQueryDetail detail)
+        {
+            if (referencedStructure == null)
+            {
+                throw new ArgumentNullException("referencedStructure");
+            }
+
+            return this.Retrieve(referencedStructure.MaintainableReference, detail);
         }
 
         #endregion

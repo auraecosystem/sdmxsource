@@ -173,7 +173,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// The MAPPING STORE ARTEFACT.ART_ID value
         /// </param>
         /// <returns>
-        /// The <see cref="TMaintaible"/>.
+        /// The <typeparamref name="TMaintaible"/>.
         /// </returns>
         protected override TMaintaible RetrieveDetails(TMaintaible artefact, long sysId)
         {

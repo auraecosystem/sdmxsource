@@ -225,7 +225,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// <returns>
         /// The <see cref="ISet{IMaintainableMutableObject}"/>.
         /// </returns>
-        public ISet<T> RetrieveFromReferenced(IStructureReference referencedStructure, StructureQueryDetail detail)
+        public virtual ISet<T> RetrieveFromReferenced(IStructureReference referencedStructure, StructureQueryDetail detail)
         {
             if (referencedStructure == null)
             {
@@ -343,6 +343,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                                 case StructureQueryDetail.AllStubs:
                                     artefact.ExternalReference = SdmxObjectUtil.CreateTertiary(true);
                                     artefact.Stub = true;
+                                    artefact.StructureURL = DefaultUri;
                                     break;
                             }
 

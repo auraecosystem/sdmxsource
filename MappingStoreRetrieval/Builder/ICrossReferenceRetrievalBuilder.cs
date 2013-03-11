@@ -19,5 +19,15 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
     /// </summary>
     public interface ICrossReferenceRetrievalBuilder : IBuilder<ICrossReferenceMutableRetrievalManager, ISdmxMutableObjectRetrievalManager>
     {
+        /// <summary>
+        /// Build a <see cref="ICrossReferenceMutableRetrievalManager"/> from the specified <paramref name="retrievalManager"/> for retrieving stub artefacts
+        /// </summary>
+        /// <param name="retrievalManager">
+        /// The retrieval manager.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ICrossReferenceMutableRetrievalManager"/>.
+        /// </returns>
+        ICrossReferenceMutableRetrievalManager BuildStub(ISdmxMutableObjectRetrievalManager retrievalManager);
     }
 }

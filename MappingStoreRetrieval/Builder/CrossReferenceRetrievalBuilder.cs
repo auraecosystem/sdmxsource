@@ -38,11 +38,6 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
         /// </summary>
         private readonly ConnectionStringSettings _connectionString;
 
-        /// <summary>
-        /// The _detail.
-        /// </summary>
-        private readonly StructureQueryDetail _detail;
-
         #endregion
 
         #region Constructors and Destructors
@@ -56,14 +51,10 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
         /// <param name="allowedDataflows">
         /// The allowed Dataflows.
         /// </param>
-        /// <param name="detail">
-        /// The detail.
-        /// </param>
-        public CrossReferenceRetrievalBuilder(ConnectionStringSettings connectionString, ICollection<IMaintainableRefObject> allowedDataflows, StructureQueryDetail detail)
+        public CrossReferenceRetrievalBuilder(ConnectionStringSettings connectionString, ICollection<IMaintainableRefObject> allowedDataflows)
         {
             this._connectionString = connectionString;
             this._allowedDataflows = allowedDataflows;
-            this._detail = detail;
         }
 
         #endregion
@@ -84,7 +75,21 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
         /// </exception>
         public ICrossReferenceMutableRetrievalManager Build(ISdmxMutableObjectRetrievalManager buildFrom)
         {
-            return new CrossReferenceRetrievalManager(buildFrom, this._connectionString, this._allowedDataflows, this._detail);
+            return new CrossReferenceRetrievalManager(buildFrom, this._connectionString, this._allowedDataflows, StructureQueryDetail.Full);
+        }
+
+        /// <summary>
+        /// Build a <see cref="ICrossReferenceMutableRetrievalManager"/> from the specified <paramref name="retrievalManager"/> for retrieving stub artefacts
+        /// </summary>
+        /// <param name="retrievalManager">
+        /// The retrieval manager.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ICrossReferenceMutableRetrievalManager"/>.
+        /// </returns>
+        public ICrossReferenceMutableRetrievalManager BuildStub(ISdmxMutableObjectRetrievalManager retrievalManager)
+        {
+            return new CrossReferenceRetrievalManager(retrievalManager, this._connectionString, this._allowedDataflows, StructureQueryDetail.AllStubs);
         }
 
         #endregion

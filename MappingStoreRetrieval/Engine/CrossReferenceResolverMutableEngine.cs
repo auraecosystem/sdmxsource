@@ -245,7 +245,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
 
                         foreach (IStructureReference structureReference in structureReferences)
                         {
-                            if (this._structureTypeSet.Count == 0 || this._structureTypeSet.Contains(structureReference.MaintainableStructureEnumType))
+                            if (this._structureTypeSet.HasStructure(structureReference.MaintainableStructureEnumType))
                             {
                                 IMaintainableMutableObject resolved = this.GetMutableObject(retrievalManager, structureReference);
 

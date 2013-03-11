@@ -13,9 +13,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
 {
     using System;
     using System.Collections.Generic;
-    using System.Data;
     using System.Data.Common;
-    using System.Globalization;
     using System.Text;
 
     using Estat.Sri.MappingStoreRetrieval.Constants;

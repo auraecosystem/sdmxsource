@@ -168,7 +168,14 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// </returns>
         public IList<IMaintainableMutableObject> GetCrossReferencingStructures(IStructureReference structureReference, params SdmxStructureType[] structures)
         {
-            throw new NotImplementedException();
+            if (structureReference == null)
+            {
+                throw new ArgumentNullException("structureReference");
+            }
+
+            IMaintainableMutableObject maintainableObject = this._retrievalManager.GetMutableMaintainables(structureReference).GetOneOrNothing();
+
+            return this.GetCrossReferencingStructures(maintainableObject, structures);
         }
 
         /// <summary>
@@ -191,47 +198,67 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
                 throw new NotImplementedException("Only maintainable are supported by this implementation.");
             }
 
+            var structureSet = new HashSet<SdmxStructureType>(structures ?? new SdmxStructureType[0]);
             IStructureReference structureReference = this._fromMutable.Build(maintainable);
             var mutableObjects = new List<IMaintainableMutableObject>();
             switch (identifiable.StructureType.EnumType)
             {
                 case SdmxStructureEnumType.Dataflow:
                     {
-                        ISet<ICategorisationMutableObject> referenced = this._retrievalEngineContainer.CategorisationFromDataflowRetrievalEngine.RetrieveFromReferenced(
-                            structureReference, this._detail);
-                        mutableObjects.AddRange(referenced);
+                        if (structureSet.HasStructure(SdmxStructureEnumType.Categorisation))
+                        {
+                            ISet<ICategorisationMutableObject> referenced = this._retrievalEngineContainer.CategorisationFromDataflowRetrievalEngine.RetrieveFromReferenced(
+                                structureReference, this._detail);
+                            mutableObjects.AddRange(referenced);
+                        }
                     }
 
                     break;
                 case SdmxStructureEnumType.CodeList:
                     {
-                        ISet<IDataStructureMutableObject> referenced = this._retrievalEngineContainer.DSDRetrievalEngine.RetrieveFromReferenced(structureReference, this._detail);
-                        mutableObjects.AddRange(referenced);
-                        ISet<IHierarchicalCodelistMutableObject> referenced2 = this._retrievalEngineContainer.HclRetrievalEngine.RetrieveFromReferenced(structureReference, this._detail);
-                        mutableObjects.AddRange(referenced2);
+                        if (structureSet.HasStructure(SdmxStructureEnumType.Dsd))
+                        {
+                            ISet<IDataStructureMutableObject> referenced = this._retrievalEngineContainer.DSDRetrievalEngine.RetrieveFromReferenced(structureReference, this._detail);
+                            mutableObjects.AddRange(referenced);
+                        }
+
+                        if (structureSet.HasStructure(SdmxStructureEnumType.HierarchicalCodelist))
+                        {
+                            ISet<IHierarchicalCodelistMutableObject> referenced2 = this._retrievalEngineContainer.HclRetrievalEngine.RetrieveFromReferenced(structureReference, this._detail);
+                            mutableObjects.AddRange(referenced2);
+                        }
                     }
 
                     break;
                 case SdmxStructureEnumType.ConceptScheme:
                     {
-                        ISet<IDataStructureMutableObject> referenced = this._retrievalEngineContainer.DSDRetrievalEngine.RetrieveFromReferenced(structureReference, this._detail);
-                        mutableObjects.AddRange(referenced);
+                        if (structureSet.HasStructure(SdmxStructureEnumType.Dsd))
+                        {
+                            ISet<IDataStructureMutableObject> referenced = this._retrievalEngineContainer.DSDRetrievalEngine.RetrieveFromReferenced(structureReference, this._detail);
+                            mutableObjects.AddRange(referenced);
+                        }
                     }
 
                     break;
                 case SdmxStructureEnumType.CategoryScheme:
                     {
-                        ISet<ICategorisationMutableObject> referenced = this._retrievalEngineContainer.CategorisationFromCategoryRetrievalEngine.RetrieveFromReferenced(
-                            structureReference, this._detail);
-                        mutableObjects.AddRange(referenced);
+                        if (structureSet.HasStructure(SdmxStructureEnumType.Categorisation))
+                        {
+                            ISet<ICategorisationMutableObject> referenced = this._retrievalEngineContainer.CategorisationFromCategoryRetrievalEngine.RetrieveFromReferenced(
+                                structureReference, this._detail);
+                            mutableObjects.AddRange(referenced);
+                        }
                     }
 
                     break;
 
                 case SdmxStructureEnumType.Dsd:
                     {
-                        ISet<IDataflowMutableObject> referenced = this._retrievalEngineContainer.DataflowRetrievalEngine.RetrieveFromReferenced(structureReference, this._detail);
-                        mutableObjects.AddRange(referenced);
+                        if (structureSet.HasStructure(SdmxStructureEnumType.Dataflow))
+                        {
+                            ISet<IDataflowMutableObject> referenced = this._retrievalEngineContainer.DataflowRetrievalEngine.RetrieveFromReferenced(structureReference, this._detail);
+                            mutableObjects.AddRange(referenced);
+                        }
                     }
 
                     break;

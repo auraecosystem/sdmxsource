@@ -11,7 +11,6 @@
 // --------------------------------------------------------------------------------------------------------------------
 namespace Estat.Sri.MappingStoreRetrieval.Model
 {
-    using System.Collections.Generic;
     using System.Runtime.Serialization;
 
     using Estat.Sri.MappingStoreRetrieval.Helper;
@@ -66,7 +65,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Model
         /// <exception cref="T:System.ArgumentException">
         /// <paramref name="dictionary"/> contains one or more duplicate keys.
         /// </exception>
-        public MaintainableDictionary(IDictionary<IMaintainableMutableObject, ISet<TValue>> dictionary)
+        public MaintainableDictionary(IDictionaryOfSets<IMaintainableMutableObject, TValue> dictionary)
             : base(dictionary, MaintainableMutableComparer.Instance)
         {
         }

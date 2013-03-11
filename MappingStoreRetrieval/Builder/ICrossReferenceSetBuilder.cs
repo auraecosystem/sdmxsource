@@ -18,7 +18,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
     /// <summary>
     /// The CrossReference set Builder interface.
     /// </summary>
-    public interface ICrossReferenceSetBuilder : IBuilder<ISet<IStructureReference>, IIdentifiableMutableObject>
+    internal interface ICrossReferenceSetBuilder : IBuilder<ISet<IStructureReference>, IIdentifiableMutableObject>
     {
     }
 }

@@ -62,9 +62,9 @@ namespace MappingStoreRetrieval.Tests
         /// <param name="api">
         /// The <see cref="ISdmxMutableObjectRetrievalManager"/> implementation to test.
         /// </param>
-        protected static void Burn(ISdmxMutableObjectRetrievalManager api)
+        protected static void Burn(ISdmxMutableObjectRetrievalManager api, SdmxStructureEnumType structureEnumType)
         {
-            foreach (SdmxStructureType structureType in SdmxStructureType.Values)
+            var structureType = SdmxStructureType.GetFromEnum(structureEnumType);
             {
                 if (structureType.IsMaintainable)
                 {
@@ -96,9 +96,9 @@ namespace MappingStoreRetrieval.Tests
         /// <param name="api">
         /// The <see cref="ISdmxMutableObjectRetrievalManager"/> implementation to test.
         /// </param>
-        protected static void ValidateGetMaintainables(ISdmxMutableObjectRetrievalManager api)
+        protected static void ValidateGetMaintainables(ISdmxMutableObjectRetrievalManager api, SdmxStructureEnumType structureEnumType)
         {
-            foreach (SdmxStructureType structureType in SdmxStructureType.Values)
+            var structureType = SdmxStructureType.GetFromEnum(structureEnumType);
             {
                 if (structureType.IsMaintainable)
                 {
@@ -173,9 +173,9 @@ namespace MappingStoreRetrieval.Tests
         /// <param name="api">
         /// The <see cref="ISdmxMutableObjectRetrievalManager"/> implementation to test.
         /// </param>
-        protected static void ValidateGetMaintainablesStub(ISdmxMutableObjectRetrievalManager api)
+        protected static void ValidateGetMaintainablesStub(ISdmxMutableObjectRetrievalManager api, SdmxStructureEnumType structureEnumType)
         {
-            foreach (SdmxStructureType structureType in SdmxStructureType.Values)
+            var structureType = SdmxStructureType.GetFromEnum(structureEnumType);
             {
                 if (structureType.IsMaintainable)
                 {
@@ -259,9 +259,9 @@ namespace MappingStoreRetrieval.Tests
         /// <param name="api">
         /// The <see cref="ISdmxMutableObjectRetrievalManager"/> to test
         /// </param>
-        protected static void ValidateGetMutableMaintableResolve(ISdmxMutableObjectRetrievalManager api)
+        protected static void ValidateGetMutableMaintableResolve(ISdmxMutableObjectRetrievalManager api, SdmxStructureEnumType structureEnumType)
         {
-            foreach (SdmxStructureType structureType in SdmxStructureType.Values)
+            var structureType = SdmxStructureType.GetFromEnum(structureEnumType);
             {
                 if (structureType.IsMaintainable)
                 {
@@ -393,9 +393,9 @@ namespace MappingStoreRetrieval.Tests
         /// <param name="api">
         /// The <see cref="ISdmxMutableObjectRetrievalManager"/> implementation to test.
         /// </param>
-        protected static void ValidateGetMutableMaintainable(ISdmxMutableObjectRetrievalManager api)
+        protected static void ValidateGetMutableMaintainable(ISdmxMutableObjectRetrievalManager api, SdmxStructureEnumType structureEnumType)
         {
-            foreach (SdmxStructureType structureType in SdmxStructureType.Values)
+            var structureType = SdmxStructureType.GetFromEnum(structureEnumType);
             {
                 if (structureType.IsMaintainable)
                 {
@@ -489,9 +489,9 @@ namespace MappingStoreRetrieval.Tests
         /// <param name="api">
         /// The <see cref="ISdmxMutableObjectRetrievalManager"/> implementation to test.
         /// </param>
-        protected static void ValidateGetMutableMaintainableStub(ISdmxMutableObjectRetrievalManager api)
+        protected static void ValidateGetMutableMaintainableStub(ISdmxMutableObjectRetrievalManager api, SdmxStructureEnumType structureEnumType)
         {
-            foreach (SdmxStructureType structureType in SdmxStructureType.Values)
+            var structureType = SdmxStructureType.GetFromEnum(structureEnumType);
             {
                 if (structureType.IsMaintainable)
                 {

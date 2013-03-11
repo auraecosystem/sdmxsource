@@ -15,9 +15,14 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
 
     using Org.Sdmxsource.Sdmx.Api.Builder;
 
-    internal interface ICommandBuilder<T>: IBuilder<DbCommand, T>
+    /// <summary>
+    /// The CommandBuilder interface.
+    /// </summary>
+    /// <typeparam name="T">
+    /// The <see cref="SqlQueryBase"/> based type
+    /// </typeparam>
+    internal interface ICommandBuilder<in T> : IBuilder<DbCommand, T>
         where T : SqlQueryBase
     {
-         
     }
 }

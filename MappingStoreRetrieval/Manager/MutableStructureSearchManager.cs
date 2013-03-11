@@ -55,11 +55,6 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         private readonly ISdmxMutableObjectRetrievalManager _fullRetrievalManager;
 
         /// <summary>
-        /// The _stub cross reference manager.
-        /// </summary>
-        private readonly ICrossReferenceRetrievalBuilder _stubCrossReferenceManager;
-
-        /// <summary>
         ///     The _stub retrieval manager.
         /// </summary>
         private readonly ISdmxMutableObjectRetrievalManager _stubRetrievalManager;
@@ -83,16 +78,10 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         ///     <see cref="StructureQueryDetail.Full"/>
         ///     .
         /// </param>
-        /// <param name="stubCrossReferenceManager">
-        /// The cross reference manager. Set it to be able to retrieve cross references. Used for
-        ///     <see cref="StructureQueryDetail.AllStubs"/>
-        ///     or <see cref="StructureQueryDetail.ReferencedStubs"/>.
-        /// </param>
         public MutableStructureSearchManager(
             ISdmxMutableObjectRetrievalManager fullRetrievalManager, 
-            ISdmxMutableObjectRetrievalManager stubRetrievalManager,
-            ICrossReferenceRetrievalBuilder crossReferenceManager,
-            ICrossReferenceRetrievalBuilder stubCrossReferenceManager)
+            ISdmxMutableObjectRetrievalManager stubRetrievalManager, 
+            ICrossReferenceRetrievalBuilder crossReferenceManager)
         {
             if (fullRetrievalManager == null)
             {
@@ -102,7 +91,6 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
             this._fullRetrievalManager = fullRetrievalManager;
             this._stubRetrievalManager = stubRetrievalManager;
             this._crossReferenceManager = crossReferenceManager;
-            this._stubCrossReferenceManager = stubCrossReferenceManager;
         }
 
         #endregion
@@ -152,23 +140,23 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
 
             IMutableObjects mutableObjects = new MutableObjectsImpl();
             ISdmxMutableObjectRetrievalManager retrievalManager;
-            ICrossReferenceRetrievalBuilder builder;
+            Func<ISdmxMutableObjectRetrievalManager, ICrossReferenceMutableRetrievalManager> builder;
             switch (structureQuery.StructureQueryDetail)
             {
                 case StructureQueryDetail.Full:
                     retrievalManager = this._fullRetrievalManager;
-                    builder = this._crossReferenceManager;
+                    builder = this._crossReferenceManager.Build;
                     break;
                 case StructureQueryDetail.AllStubs:
                     retrievalManager = this._stubRetrievalManager;
-                    builder = this._stubCrossReferenceManager;
+                    builder = this._crossReferenceManager.Build;
                     break;
                 case StructureQueryDetail.ReferencedStubs:
                     retrievalManager = this._fullRetrievalManager;
-                    builder = this._stubCrossReferenceManager;
+                    builder = this._crossReferenceManager.Build;
                     break;
                 default:
-                    throw new ArgumentOutOfRangeException();
+                    throw new ArgumentOutOfRangeException("Unknown StructureQueryDetail " + structureQuery.StructureQueryDetail);
             }
 
             if (retrievalManager == null)
@@ -190,33 +178,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
             }
 
             var cachedRetrievalManager = new CachedRetrievalManager(mutableObjects.AllMaintinables, retrievalManager);
-            ICrossReferenceMutableRetrievalManager crossReference = builder.Build(cachedRetrievalManager);
+            ICrossReferenceMutableRetrievalManager crossReference = builder(cachedRetrievalManager);
 
-            _log.InfoFormat("Reference detail: {0}", structureQuery.StructureReferenceDetail);
-
-            switch (structureQuery.StructureReferenceDetail.EnumType)
-            {
-                case StructureReferenceDetailEnumType.Null:
-                case StructureReferenceDetailEnumType.None:
-                    break;
-                case StructureReferenceDetailEnumType.Parents:
-                    ResolveParents(mutableObjects, crossReference);
-                    break;
-                case StructureReferenceDetailEnumType.ParentsSiblings:
-                    throw new NotImplementedException("Reference detail ParentsSiblings is not supported");
-                case StructureReferenceDetailEnumType.Children:
-                    ResolveChildren(mutableObjects, crossReference);
-                    break;
-                case StructureReferenceDetailEnumType.Descendants:
-                    throw new NotImplementedException("Reference detail Descendants is not supported");
-                case StructureReferenceDetailEnumType.All:
-                    throw new NotImplementedException("Reference detail All is not supported");
-                case StructureReferenceDetailEnumType.Specific:
-                    ResolveSpecific(mutableObjects, crossReference, structureQuery.SpecificStructureReference);
-                    break;
-                default:
-                    throw new ArgumentOutOfRangeException();
-            }
+            GetDetails(structureQuery, mutableObjects, crossReference);
 
             return mutableObjects;
         }
@@ -261,6 +225,57 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         #region Methods
 
         /// <summary>
+        /// Get details specified in <paramref name="structureQuery"/> of the specified <paramref name="mutableObjects"/> using the
+        ///     <paramref name="crossReference"/>
+        /// </summary>
+        /// <param name="structureQuery">
+        /// The structure query.
+        /// </param>
+        /// <param name="mutableObjects">
+        /// The mutable objects.
+        /// </param>
+        /// <param name="crossReference">
+        /// The cross reference.
+        /// </param>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented value at <see cref="IStructureQuery.StructureReferenceDetail"/> of <paramref name="structureQuery"/>
+        /// </exception>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// Invalid value at <see cref="IStructureQuery.StructureReferenceDetail"/> of <paramref name="structureQuery"/>
+        /// </exception>
+        private static void GetDetails(IStructureQuery structureQuery, IMutableObjects mutableObjects, ICrossReferenceMutableRetrievalManager crossReference)
+        {
+            _log.InfoFormat("Reference detail: {0}", structureQuery.StructureReferenceDetail);
+
+            switch (structureQuery.StructureReferenceDetail.EnumType)
+            {
+                case StructureReferenceDetailEnumType.Null:
+                case StructureReferenceDetailEnumType.None:
+                    break;
+                case StructureReferenceDetailEnumType.Parents:
+                    ResolveParents(mutableObjects, crossReference);
+                    break;
+                case StructureReferenceDetailEnumType.ParentsSiblings:
+                    //// TODO in the v2.1 alignment 
+                    throw new NotImplementedException("Reference detail ParentsSiblings is not supported");
+                case StructureReferenceDetailEnumType.Children:
+                    ResolveChildren(mutableObjects, crossReference);
+                    break;
+                case StructureReferenceDetailEnumType.Descendants:
+                    //// TODO in the v2.1 alignment 
+                    throw new NotImplementedException("Reference detail Descendants is not supported");
+                case StructureReferenceDetailEnumType.All:
+                    //// TODO in the v2.1 alignment 
+                    throw new NotImplementedException("Reference detail All is not supported");
+                case StructureReferenceDetailEnumType.Specific:
+                    ResolveSpecific(mutableObjects, crossReference, structureQuery.SpecificStructureReference);
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(structureQuery.StructureReferenceDetail.ToString());
+            }
+        }
+
+        /// <summary>
         /// Resolve references of the specified <paramref name="mutableObjects"/> using the specified
         ///     <paramref name="reference"/>
         ///     and <paramref name="getReference"/>
@@ -280,7 +295,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
             Func<ICrossReferenceMutableRetrievalManager, IMaintainableMutableObject, IList<IMaintainableMutableObject>> getReference)
         {
             var original = new HashSet<IMaintainableMutableObject>(mutableObjects.AllMaintinables);
-           
+
             int count = 0;
             foreach (IMaintainableMutableObject resolveFor in original)
             {
@@ -323,7 +338,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         }
 
         /// <summary>
-        /// Resolve the specified <paramref name="specificStructureReference"/> only reference from <paramref name="mutableObjects"/> using the specified <paramref name="crossReference"/>
+        /// Resolve the specified <paramref name="specificStructureReference"/> only reference from
+        ///     <paramref name="mutableObjects"/>
+        ///     using the specified <paramref name="crossReference"/>
         /// </summary>
         /// <param name="mutableObjects">
         /// The mutable objects.

@@ -38,15 +38,39 @@ namespace MappingStoreRetrieval.Tests
         /// <param name="name">
         /// The name.
         /// </param>
-        [TestCase("sqlserver")]
-        [TestCase("odp")]
-        [TestCase("msoracle")]
-        [TestCase("mysql")]
-        public void TestGetMutableMaintainable(string name)
+        [TestCase("sqlserver", SdmxStructureEnumType.CodeList)]
+        [TestCase("sqlserver", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("sqlserver", SdmxStructureEnumType.Dataflow)]
+        [TestCase("sqlserver", SdmxStructureEnumType.Dsd)]
+        [TestCase("sqlserver", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("sqlserver", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("sqlserver", SdmxStructureEnumType.Categorisation)]
+        [TestCase("odp", SdmxStructureEnumType.CodeList)]
+        [TestCase("odp", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("odp", SdmxStructureEnumType.Dataflow)]
+        [TestCase("odp", SdmxStructureEnumType.Dsd)]
+        [TestCase("odp", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("odp", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("odp", SdmxStructureEnumType.Categorisation)]
+        [TestCase("msoracle", SdmxStructureEnumType.CodeList)]
+        [TestCase("msoracle", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("msoracle", SdmxStructureEnumType.Dataflow)]
+        [TestCase("msoracle", SdmxStructureEnumType.Dsd)]
+        [TestCase("msoracle", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("msoracle", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("msoracle", SdmxStructureEnumType.Categorisation)]
+        [TestCase("mysql", SdmxStructureEnumType.CodeList)]
+        [TestCase("mysql", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("mysql", SdmxStructureEnumType.Dataflow)]
+        [TestCase("mysql", SdmxStructureEnumType.Dsd)]
+        [TestCase("mysql", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("mysql", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("mysql", SdmxStructureEnumType.Categorisation)]
+        public void TestGetMutableMaintainable(string name, SdmxStructureEnumType structureEnumType)
         {
             ConnectionStringSettings css = ConfigurationManager.ConnectionStrings[name];
             ISdmxMutableObjectRetrievalManager api = new MappingStoreRetrievalManager(StructureQueryDetail.Full, css, null);
-            ValidateGetMutableMaintainable(api);
+            ValidateGetMutableMaintainable(api, structureEnumType);
         }
 
         /// <summary>
@@ -55,15 +79,39 @@ namespace MappingStoreRetrieval.Tests
         /// <param name="name">
         /// The name.
         /// </param>
-        [TestCase("sqlserver")]
-        [TestCase("odp")]
-        [TestCase("msoracle")]
-        [TestCase("mysql")]
-        public void TestGetMutableMaintainableStub(string name)
+        [TestCase("sqlserver", SdmxStructureEnumType.CodeList)]
+        [TestCase("sqlserver", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("sqlserver", SdmxStructureEnumType.Dataflow)]
+        [TestCase("sqlserver", SdmxStructureEnumType.Dsd)]
+        [TestCase("sqlserver", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("sqlserver", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("sqlserver", SdmxStructureEnumType.Categorisation)]
+        [TestCase("odp", SdmxStructureEnumType.CodeList)]
+        [TestCase("odp", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("odp", SdmxStructureEnumType.Dataflow)]
+        [TestCase("odp", SdmxStructureEnumType.Dsd)]
+        [TestCase("odp", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("odp", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("odp", SdmxStructureEnumType.Categorisation)]
+        [TestCase("msoracle", SdmxStructureEnumType.CodeList)]
+        [TestCase("msoracle", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("msoracle", SdmxStructureEnumType.Dataflow)]
+        [TestCase("msoracle", SdmxStructureEnumType.Dsd)]
+        [TestCase("msoracle", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("msoracle", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("msoracle", SdmxStructureEnumType.Categorisation)]
+        [TestCase("mysql", SdmxStructureEnumType.CodeList)]
+        [TestCase("mysql", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("mysql", SdmxStructureEnumType.Dataflow)]
+        [TestCase("mysql", SdmxStructureEnumType.Dsd)]
+        [TestCase("mysql", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("mysql", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("mysql", SdmxStructureEnumType.Categorisation)]
+        public void TestGetMutableMaintainableStub(string name, SdmxStructureEnumType structureEnumType)
         {
             ConnectionStringSettings css = ConfigurationManager.ConnectionStrings[name];
             ISdmxMutableObjectRetrievalManager api = new MappingStoreRetrievalManager(StructureQueryDetail.AllStubs, css, null);
-            ValidateGetMutableMaintainableStub(api);
+            ValidateGetMutableMaintainableStub(api, structureEnumType);
         }
 
         /// <summary>
@@ -72,17 +120,41 @@ namespace MappingStoreRetrieval.Tests
         /// <param name="name">
         /// The name.
         /// </param>
-        [TestCase("sqlserver")]
-        [TestCase("odp")]
-        [TestCase("msoracle")]
-        [TestCase("mysql")]
+        [TestCase("sqlserver", SdmxStructureEnumType.CodeList)]
+        [TestCase("sqlserver", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("sqlserver", SdmxStructureEnumType.Dataflow)]
+        [TestCase("sqlserver", SdmxStructureEnumType.Dsd)]
+        [TestCase("sqlserver", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("sqlserver", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("sqlserver", SdmxStructureEnumType.Categorisation)]
+        [TestCase("odp", SdmxStructureEnumType.CodeList)]
+        [TestCase("odp", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("odp", SdmxStructureEnumType.Dataflow)]
+        [TestCase("odp", SdmxStructureEnumType.Dsd)]
+        [TestCase("odp", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("odp", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("odp", SdmxStructureEnumType.Categorisation)]
+        [TestCase("msoracle", SdmxStructureEnumType.CodeList)]
+        [TestCase("msoracle", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("msoracle", SdmxStructureEnumType.Dataflow)]
+        [TestCase("msoracle", SdmxStructureEnumType.Dsd)]
+        [TestCase("msoracle", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("msoracle", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("msoracle", SdmxStructureEnumType.Categorisation)]
+        [TestCase("mysql", SdmxStructureEnumType.CodeList)]
+        [TestCase("mysql", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("mysql", SdmxStructureEnumType.Dataflow)]
+        [TestCase("mysql", SdmxStructureEnumType.Dsd)]
+        [TestCase("mysql", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("mysql", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("mysql", SdmxStructureEnumType.Categorisation)]
         [Ignore("For profiling only. Warning they might take a lot of time to complete.")]
-        public void TestGetMutableMaintainablesBurn(string name)
+        public void TestGetMutableMaintainablesBurn(string name, SdmxStructureEnumType structureEnumType)
         {
              ConnectionStringSettings css = ConfigurationManager.ConnectionStrings[name];
             ISdmxMutableObjectRetrievalManager api = new MappingStoreRetrievalManager(StructureQueryDetail.Full, css, null);
          
-            Burn(api);
+            Burn(api, structureEnumType);
         }
 
         /// <summary>
@@ -91,15 +163,39 @@ namespace MappingStoreRetrieval.Tests
         /// <param name="name">
         /// The name.
         /// </param>
-        [TestCase("sqlserver")]
-        [TestCase("odp")]
-        [TestCase("msoracle")]
-        [TestCase("mysql")]
-        public void TestGetMutableMaintainables(string name)
+        [TestCase("sqlserver", SdmxStructureEnumType.CodeList)]
+        [TestCase("sqlserver", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("sqlserver", SdmxStructureEnumType.Dataflow)]
+        [TestCase("sqlserver", SdmxStructureEnumType.Dsd)]
+        [TestCase("sqlserver", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("sqlserver", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("sqlserver", SdmxStructureEnumType.Categorisation)]
+        [TestCase("odp", SdmxStructureEnumType.CodeList)]
+        [TestCase("odp", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("odp", SdmxStructureEnumType.Dataflow)]
+        [TestCase("odp", SdmxStructureEnumType.Dsd)]
+        [TestCase("odp", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("odp", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("odp", SdmxStructureEnumType.Categorisation)]
+        [TestCase("msoracle", SdmxStructureEnumType.CodeList)]
+        [TestCase("msoracle", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("msoracle", SdmxStructureEnumType.Dataflow)]
+        [TestCase("msoracle", SdmxStructureEnumType.Dsd)]
+        [TestCase("msoracle", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("msoracle", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("msoracle", SdmxStructureEnumType.Categorisation)]
+        [TestCase("mysql", SdmxStructureEnumType.CodeList)]
+        [TestCase("mysql", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("mysql", SdmxStructureEnumType.Dataflow)]
+        [TestCase("mysql", SdmxStructureEnumType.Dsd)]
+        [TestCase("mysql", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("mysql", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("mysql", SdmxStructureEnumType.Categorisation)]
+        public void TestGetMutableMaintainables(string name, SdmxStructureEnumType structureEnumType)
         {
             ConnectionStringSettings css = ConfigurationManager.ConnectionStrings[name];
             ISdmxMutableObjectRetrievalManager api = new MappingStoreRetrievalManager(StructureQueryDetail.Full, css, null);
-            ValidateGetMaintainables(api);
+            ValidateGetMaintainables(api, structureEnumType);
         }
 
         /// <summary>
@@ -126,15 +222,39 @@ namespace MappingStoreRetrieval.Tests
         /// <param name="name">
         /// The name.
         /// </param>
-        [TestCase("sqlserver")]
-        [TestCase("odp")]
-        [TestCase("msoracle")]
-        [TestCase("mysql")]
-        public void TestGetMutableMaintainableWithReferences(string name)
+        [TestCase("sqlserver", SdmxStructureEnumType.CodeList)]
+        [TestCase("sqlserver", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("sqlserver", SdmxStructureEnumType.Dataflow)]
+        [TestCase("sqlserver", SdmxStructureEnumType.Dsd)]
+        [TestCase("sqlserver", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("sqlserver", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("sqlserver", SdmxStructureEnumType.Categorisation)]
+        [TestCase("odp", SdmxStructureEnumType.CodeList)]
+        [TestCase("odp", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("odp", SdmxStructureEnumType.Dataflow)]
+        [TestCase("odp", SdmxStructureEnumType.Dsd)]
+        [TestCase("odp", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("odp", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("odp", SdmxStructureEnumType.Categorisation)]
+        [TestCase("msoracle", SdmxStructureEnumType.CodeList)]
+        [TestCase("msoracle", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("msoracle", SdmxStructureEnumType.Dataflow)]
+        [TestCase("msoracle", SdmxStructureEnumType.Dsd)]
+        [TestCase("msoracle", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("msoracle", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("msoracle", SdmxStructureEnumType.Categorisation)]
+        [TestCase("mysql", SdmxStructureEnumType.CodeList)]
+        [TestCase("mysql", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("mysql", SdmxStructureEnumType.Dataflow)]
+        [TestCase("mysql", SdmxStructureEnumType.Dsd)]
+        [TestCase("mysql", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("mysql", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("mysql", SdmxStructureEnumType.Categorisation)]
+        public void TestGetMutableMaintainableWithReferences(string name, SdmxStructureEnumType structureEnumType)
         {
             ConnectionStringSettings css = ConfigurationManager.ConnectionStrings [name];
             ISdmxMutableObjectRetrievalManager api = new MappingStoreRetrievalManager(StructureQueryDetail.Full, css, null);
-            ValidateGetMutableMaintableResolve(api);
+            ValidateGetMutableMaintableResolve(api, structureEnumType);
         }
 
         /// <summary>
@@ -166,15 +286,39 @@ namespace MappingStoreRetrieval.Tests
         /// <param name="name">
         /// The name.
         /// </param>
-        [TestCase("sqlserver")]
-        [TestCase("odp")]
-        [TestCase("msoracle")]
-        [TestCase("mysql")]
-        public void TestGetMutableMaintainablesStub(string name)
+        [TestCase("sqlserver", SdmxStructureEnumType.CodeList)]
+        [TestCase("sqlserver", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("sqlserver", SdmxStructureEnumType.Dataflow)]
+        [TestCase("sqlserver", SdmxStructureEnumType.Dsd)]
+        [TestCase("sqlserver", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("sqlserver", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("sqlserver", SdmxStructureEnumType.Categorisation)]
+        [TestCase("odp", SdmxStructureEnumType.CodeList)]
+        [TestCase("odp", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("odp", SdmxStructureEnumType.Dataflow)]
+        [TestCase("odp", SdmxStructureEnumType.Dsd)]
+        [TestCase("odp", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("odp", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("odp", SdmxStructureEnumType.Categorisation)]
+        [TestCase("msoracle", SdmxStructureEnumType.CodeList)]
+        [TestCase("msoracle", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("msoracle", SdmxStructureEnumType.Dataflow)]
+        [TestCase("msoracle", SdmxStructureEnumType.Dsd)]
+        [TestCase("msoracle", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("msoracle", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("msoracle", SdmxStructureEnumType.Categorisation)]
+        [TestCase("mysql", SdmxStructureEnumType.CodeList)]
+        [TestCase("mysql", SdmxStructureEnumType.ConceptScheme)]
+        [TestCase("mysql", SdmxStructureEnumType.Dataflow)]
+        [TestCase("mysql", SdmxStructureEnumType.Dsd)]
+        [TestCase("mysql", SdmxStructureEnumType.HierarchicalCodelist)]
+        [TestCase("mysql", SdmxStructureEnumType.CategoryScheme)]
+        [TestCase("mysql", SdmxStructureEnumType.Categorisation)]
+        public void TestGetMutableMaintainablesStub(string name, SdmxStructureEnumType structureEnumType)
         {
             ConnectionStringSettings css = ConfigurationManager.ConnectionStrings[name];
             ISdmxMutableObjectRetrievalManager api = new MappingStoreRetrievalManager(StructureQueryDetail.AllStubs, css, null);
-            ValidateGetMaintainablesStub(api);
+            ValidateGetMaintainablesStub(api, structureEnumType);
         }
 
         #endregion

@@ -72,15 +72,12 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// Fill the specified <paramref name="itemSchemeBean"/> with parent items.
         /// </summary>
         /// <param name="itemSchemeBean">
-        /// The parent <see cref="IItemSchemeMutableObject{T}"/>
-        /// </param>
-        /// <param name="parentSysId">
-        /// The parent ItemScheme primary key in Mapping Store
+        ///     The parent <see cref="IItemSchemeMutableObject{T}"/>
         /// </param>
         /// <param name="itemQuery">
-        /// The item Query.
+        ///     The item Query.
         /// </param>
-        protected void FillItemWithParent(TMaintaible itemSchemeBean, long parentSysId, ItemSqlQuery itemQuery)
+        protected void FillItemWithParent(TMaintaible itemSchemeBean, ItemSqlQuery itemQuery)
         {
             var allItems = new Dictionary<long, TItem>();
             var orderedItems = new List<KeyValuePair<long, TItem>>();

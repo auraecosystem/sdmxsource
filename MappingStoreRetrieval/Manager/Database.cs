@@ -270,7 +270,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// <returns>
         /// The <see cref="IDataReader"/>.
         /// </returns>
-        public IDataReader ExecuteReader(DbConnection connection, DbCommand command)
+        public static IDataReader ExecuteReader(DbConnection connection, DbCommand command)
         {
             if ((connection.State & ConnectionState.Open) != ConnectionState.Open)
             {

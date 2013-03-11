@@ -9,6 +9,7 @@
 // -----------------------------------------------------------------------
 namespace Estat.Sri.MappingStoreRetrieval.Engine
 {
+    using System;
     using System.Data;
     using System.Globalization;
 
@@ -28,6 +29,22 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         /// The log.
         /// </summary>
         private static readonly log4net.ILog _log = log4net.LogManager.GetLogger(typeof(BaseRetrievalEngine));
+
+        /// <summary>
+        /// The default URI.
+        /// </summary>
+        private static readonly Uri _defaultUri = new Uri("http://need/to/changeit");
+
+        /// <summary>
+        /// Gets the default URI.
+        /// </summary>
+        protected static Uri DefaultUri
+        {
+            get
+            {
+                return _defaultUri;
+            }
+        }
 
         /// <summary>
         /// Read the localized string from <paramref name="dataReader"/>

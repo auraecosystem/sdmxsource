@@ -100,7 +100,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
         protected override void FillItems(ICodelistMutableObject itemScheme, long parentSysId)
         {
             var itemQuery = new ItemSqlQuery(this._itemSqlQueryInfo, parentSysId);
-            this.FillItemWithParent(itemScheme, parentSysId, itemQuery);
+            this.FillItemWithParent(itemScheme, itemQuery);
         }
 
         /// <summary>
