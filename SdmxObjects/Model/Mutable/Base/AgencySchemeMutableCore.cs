@@ -10,7 +10,9 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
     using System;
+    using System.Collections.Generic;
 
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -80,6 +82,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
         #region Overrides of ItemSchemeMutableCore<IAgencyMutableObject,IAgency,IAgencyScheme>
 
+       
         public override IAgencyMutableObject CreateItem(string id, string name)
         {
             IAgencyMutableObject acy = new AgencyMutableCore();
@@ -91,22 +94,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
         #endregion
 
-        #region Implementation of IOrganisationSchemeMutableObject<IAgencyMutableObject>
-
-       
-
-        #endregion
-
-        #region Implementation of IOrganisationSchemeMutableObject<IAgencyMutableObject>
-
-        IOrganisationScheme<IOrganisation> IOrganisationSchemeMutableObject<IAgencyMutableObject>.ImmutableInstance
-        {
-            get
-            {
-                return this.ImmutableInstance;
-            }
-        }
-
-        #endregion
+        
     }
 }

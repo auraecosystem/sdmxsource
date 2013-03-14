@@ -61,7 +61,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Mutable.Base
             this.x400 = new List<string>(contact.X400);
         }
 
-        private void CopyTextTypes(IList<ITextTypeWrapper> textType, List<ITextTypeWrapperMutableObject> copyTo)
+        private void CopyTextTypes(IList<ITextTypeWrapper> textType, IList<ITextTypeWrapperMutableObject> copyTo)
         {
             if (textType != null)
             {

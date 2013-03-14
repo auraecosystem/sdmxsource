@@ -277,32 +277,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IMetadataTarget)sdmxObject;
-                if (!this.Equivalent(this.constraintContentTarget, that.ConstraintContentTarget))
+                if (!this.Equivalent(this.constraintContentTarget, that.ConstraintContentTarget, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.dataSetTarget, that.DataSetTarget))
+                if (!this.Equivalent(this.dataSetTarget, that.DataSetTarget, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.keyDescriptorValuesTarget, that.KeyDescriptorValuesTarget))
+                if (!this.Equivalent(this.keyDescriptorValuesTarget, that.KeyDescriptorValuesTarget, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.reportPeriodTarget, that.ReportPeriodTarget))
+                if (!this.Equivalent(this.reportPeriodTarget, that.ReportPeriodTarget, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.identifiableTarget, that.IdentifiableTarget))
+                if (!this.Equivalent(this.identifiableTarget, that.IdentifiableTarget, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;

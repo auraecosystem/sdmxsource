@@ -330,7 +330,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <returns>
         /// The <see cref="ICategoryObject"/> . 
         /// </returns>
-        private ICategoryObject GetCategory(string id, IList<ICategoryObject> categories)
+        private ICategoryObject GetCategory(string id, IEnumerable<ICategoryObject> categories)
         {
             foreach (ICategoryObject currentCategory in categories)
             {
@@ -358,7 +358,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <returns>
         /// The <see cref="ICategoryObject"/> . 
         /// </returns>
-        private ICategoryObject GetCategory(IList<ICategoryObject> categories, string[] ids, int position)
+        private ICategoryObject GetCategory(IEnumerable<ICategoryObject> categories, string[] ids, int position)
         {
             string categoryId = ids[position];
 
@@ -393,7 +393,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                         throw new ValidationException(ExceptionCode.DuplicateUrn, category);
                     }
 
-                    urns.Add(category);
+                    urns.Add(category.Urn);
                 }
             }
         }

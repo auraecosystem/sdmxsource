@@ -266,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   Gets the items.
         /// </summary>
-        public IEnumerable<TItem> Items
+        public IList<TItem> Items
         {
             get
             {

@@ -136,9 +136,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 this._provisionAgreementRef = new CrossReferenceImpl(this, registrationMutable.ProvisionAgreementRef);
             }
 
-            if (registrationMutable.IndexAttribtues != null)
+            if (registrationMutable.IndexAttributes != null)
             {
-                this._indexAttribtues = registrationMutable.IndexAttribtues;
+                this._indexAttribtues = registrationMutable.IndexAttributes;
             }
 
             if (registrationMutable.IndexDataset != null)

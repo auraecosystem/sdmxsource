@@ -18,7 +18,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
     /// <summary>
     ///     The DataProviderSchemeMutableObject interface.
     /// </summary>
-    public interface IDataProviderSchemeMutableObject : IOrganisationSchemeMutableObject<IDataProviderMutableObject>
+    public interface IDataProviderSchemeMutableObject : IOrganisationSchemeMutableObject
     {
         #region Public Properties
 

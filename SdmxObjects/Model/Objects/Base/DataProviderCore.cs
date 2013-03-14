@@ -81,6 +81,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             : base(
                 organisation, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider), 
+                organisation.CollectorContact,
                 organisation.id, 
                 organisation.uri, 
                 organisation.Name, 
@@ -124,9 +125,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsNameable((IDataProvider)sdmxObject);
+                return this.DeepEqualsNameable((IDataProvider)sdmxObject, includeFinalProperties);
             }
 
             return false;

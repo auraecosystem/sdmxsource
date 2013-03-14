@@ -153,8 +153,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
             catch (Exception e)
             {
-                
-                throw new StructureException(e, ExceptionCode.ObjectStructureConstructionError, this)
+
+                throw new StructureException(e, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try

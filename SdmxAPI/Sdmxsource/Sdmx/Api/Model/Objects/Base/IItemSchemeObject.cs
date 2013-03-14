@@ -21,7 +21,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     /// <typeparam name="T">
     /// The item type. Which is a <see cref="IItemObject"/> based class
     /// </typeparam>
-    public interface IItemSchemeObject<out T> : IMaintainableObject
+    public interface IItemSchemeObject<T> : IMaintainableObject
         where T : IItemObject
     {
         #region Public Properties
@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ///     be reflected in the IItemSchemeObject instance
         /// </summary>
         //// TODO Use ReadOnlyCollection<T> to avoid copying the list.
-        IEnumerable<T> Items { get; } 
+        IList<T> Items { get; } 
 
         /// <summary>
         ///     Gets a value indicating whether this is a partial item scheme.

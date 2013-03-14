@@ -86,18 +86,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
         #endregion
 
-        #region Implementation of IOrganisationSchemeMutableObject<out IDataProviderMutableObject>
-        /// <summary>
-        ///   Gets the immutable instance.
-        /// </summary>
-        IOrganisationScheme<IOrganisation> IOrganisationSchemeMutableObject<IDataProviderMutableObject>.ImmutableInstance
-        {
-            get
-            {
-                this.ImmutableInstance;
-            }
-        }
-
-        #endregion
+        
     }
 }

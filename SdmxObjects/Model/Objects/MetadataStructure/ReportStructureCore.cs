@@ -269,7 +269,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IReportStructure)sdmxObject;
-                if (!this.Equivalent(this.metadataAttributes, that.MetadataAttributes))
+                if (!this.Equivalent(this.metadataAttributes, that.MetadataAttributes, includeFinalProperties))
                 {
                     return false;
                 }
@@ -279,7 +279,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;

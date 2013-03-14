@@ -340,17 +340,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IMetadataStructureDefinitionObject)sdmxObject;
-                if (!this.Equivalent(this.reportStructures, that.ReportStructures))
+                if (!this.Equivalent(this.reportStructures, that.ReportStructures, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.metadataTarget, that.MetadataTargets))
+                if (!this.Equivalent(this.metadataTarget, that.MetadataTargets, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;
