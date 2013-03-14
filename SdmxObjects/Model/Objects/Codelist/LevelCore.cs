@@ -178,20 +178,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ILevelObject)sdmxObject;
-                if (!this.Equivalent(this.childLevel, that.ChildLevel))
+                if (!this.Equivalent(this.childLevel, that.ChildLevel, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.textFormat, that.CodingFormat))
+                if (!this.Equivalent(this.textFormat, that.CodingFormat, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that);
+                return this.DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;

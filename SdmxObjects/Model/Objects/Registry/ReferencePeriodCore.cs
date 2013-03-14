@@ -26,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     ///   The reference period core.
     /// </summary>
     [Serializable]
-    public class ReferencePeriodCore : SdmxObjectStructureCore, IReferencePeriod
+    public class ReferencePeriodCore : SdmxStructureCore, IReferencePeriod
     {
         #region Fields
 
@@ -170,6 +170,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IReferencePeriod)sdmxObject;

@@ -96,26 +96,26 @@ namespace SdmxApiTests
                 mutable.AddDimension(
                     new DimensionMutableCore
                         {
-                            ConceptRef = freqConcept.AsReference(), 
+                            ConceptRef = freqConcept.AsReference, 
                             FrequencyDimension = true, 
-                            Representation = new RepresentationMutableCore { Representation = freqCl.AsReference() }
+                            Representation = new RepresentationMutableCore { Representation = freqCl.AsReference }
                         });
-                mutable.AddDimension(new DimensionMutableCore { ConceptRef = adjustmentConcept.AsReference(), Representation = new RepresentationMutableCore { Representation = adjCl.AsReference() } });
-                mutable.AddDimension(new DimensionMutableCore { ConceptRef = activityConcpet.AsReference(), Representation = new RepresentationMutableCore { Representation = actCl.AsReference() } });
-                mutable.AddDimension(new DimensionMutableCore { ConceptRef = timeDimensionConcpet.AsReference(), TimeDimension = true });
+                mutable.AddDimension(new DimensionMutableCore { ConceptRef = adjustmentConcept.AsReference, Representation = new RepresentationMutableCore { Representation = adjCl.AsReference } });
+                mutable.AddDimension(new DimensionMutableCore { ConceptRef = activityConcpet.AsReference, Representation = new RepresentationMutableCore { Representation = actCl.AsReference } });
+                mutable.AddDimension(new DimensionMutableCore { ConceptRef = timeDimensionConcpet.AsReference, TimeDimension = true });
 
                 IList<string> dimList = new List<string> { freqConcept.Id, adjustmentConcept.Id, adjustmentConcept.Id };
                 var attributeMutableCore = new AttributeMutableCore
                                                {
-                                                   ConceptRef = decimalsConcept.AsReference(), 
-                                                   Representation = new RepresentationMutableCore { Representation = deciCl.AsReference() }, 
+                                                   ConceptRef = decimalsConcept.AsReference, 
+                                                   Representation = new RepresentationMutableCore { Representation = deciCl.AsReference }, 
                                                    AttachmentLevel = AttributeAttachmentLevel.DimensionGroup, 
                                                    AssignmentStatus = AttributeAssignmentStatus.Mandatory.ToString()
                                                };
                 attributeMutableCore.DimensionReference.AddAll(dimList);
                 mutable.AddAttribute(attributeMutableCore);
 
-                mutable.PrimaryMeasure = new PrimaryMeasureMutableCore { ConceptRef = obsConcept.AsReference() };
+                mutable.PrimaryMeasure = new PrimaryMeasureMutableCore { ConceptRef = obsConcept.AsReference };
 
                 IDataWriterEngine dataWriter;
 
@@ -134,7 +134,7 @@ namespace SdmxApiTests
                 }
 
                 IDataStructureObject dataStructureObject = mutable.ImmutableInstance;
-                IList<IDatasetStructureReference> structures = new List<IDatasetStructureReference> { new DatasetStructureReferenceCore(dataStructureObject.AsReference()) };
+                IList<IDatasetStructureReference> structures = new List<IDatasetStructureReference> { new DatasetStructureReferenceCore(dataStructureObject.AsReference) };
                 IList<IParty> receiver = new List<IParty> { new PartyCore(new Dictionary<string, string>(), "ZZ9", new List<IContact>(), null) };
                 var sender = new PartyCore(new Dictionary<string, string> { { "en", "TEST SENDER" } }, "ZZ1", null, null);
                 IHeader header = new HeaderImpl(
@@ -265,16 +265,16 @@ namespace SdmxApiTests
             IDataStructureMutableObject mutable = new DataStructureMutableCore { Id = "TEST_DSD", AgencyId = "TEST" };
             mutable.AddName("en", "FOO BAR");
             mutable.AddDimension(
-                new DimensionMutableCore { ConceptRef = freqConcept.AsReference(), FrequencyDimension = true, Representation = new RepresentationMutableCore { Representation = freqCl.AsReference() } });
-            mutable.AddDimension(new DimensionMutableCore { ConceptRef = adjustmentConcept.AsReference(), Representation = new RepresentationMutableCore { Representation = adjCl.AsReference() } });
-            mutable.AddDimension(new DimensionMutableCore { ConceptRef = activityConcpet.AsReference(), Representation = new RepresentationMutableCore { Representation = actCl.AsReference() } });
-            mutable.AddDimension(new DimensionMutableCore { ConceptRef = timeDimensionConcpet.AsReference(), TimeDimension = true });
+                new DimensionMutableCore { ConceptRef = freqConcept.AsReference, FrequencyDimension = true, Representation = new RepresentationMutableCore { Representation = freqCl.AsReference } });
+            mutable.AddDimension(new DimensionMutableCore { ConceptRef = adjustmentConcept.AsReference, Representation = new RepresentationMutableCore { Representation = adjCl.AsReference } });
+            mutable.AddDimension(new DimensionMutableCore { ConceptRef = activityConcpet.AsReference, Representation = new RepresentationMutableCore { Representation = actCl.AsReference } });
+            mutable.AddDimension(new DimensionMutableCore { ConceptRef = timeDimensionConcpet.AsReference, TimeDimension = true });
 
             IList<string> dimList = new List<string> { freqConcept.Id, adjustmentConcept.Id, adjustmentConcept.Id };
             var attributeMutableCore = new AttributeMutableCore
                                            {
-                                               ConceptRef = decimalsConcept.AsReference(), 
-                                               Representation = new RepresentationMutableCore { Representation = deciCl.AsReference() }, 
+                                               ConceptRef = decimalsConcept.AsReference, 
+                                               Representation = new RepresentationMutableCore { Representation = deciCl.AsReference }, 
                                                AttachmentLevel = AttributeAttachmentLevel.DimensionGroup, 
                                                AssignmentStatus = AttributeAssignmentStatus.Mandatory.ToString()
                                            };
@@ -283,16 +283,16 @@ namespace SdmxApiTests
 
             var obsStatusMutable = new AttributeMutableCore
                                        {
-                                           ConceptRef = obsStatusConcept.AsReference(), 
-                                           Representation = new RepresentationMutableCore { Representation = obsStatusCl.AsReference() }, 
+                                           ConceptRef = obsStatusConcept.AsReference, 
+                                           Representation = new RepresentationMutableCore { Representation = obsStatusCl.AsReference }, 
                                            AttachmentLevel = AttributeAttachmentLevel.Observation, 
                                            AssignmentStatus = AttributeAssignmentStatus.Mandatory.ToString()
                                        };
             mutable.AddAttribute(obsStatusMutable);
 
-            mutable.PrimaryMeasure = new PrimaryMeasureMutableCore { ConceptRef = obsConcept.AsReference() };
+            mutable.PrimaryMeasure = new PrimaryMeasureMutableCore { ConceptRef = obsConcept.AsReference };
             IDataStructureObject dataStructureObject = mutable.ImmutableInstance;
-            IList<IDatasetStructureReference> structures = new List<IDatasetStructureReference> { new DatasetStructureReferenceCore(dataStructureObject.AsReference()) };
+            IList<IDatasetStructureReference> structures = new List<IDatasetStructureReference> { new DatasetStructureReferenceCore(dataStructureObject.AsReference) };
             IList<IParty> receiver = new List<IParty> { new PartyCore(new Dictionary<string, string>(), "ZZ9", new List<IContact>(), null) };
             var sender = new PartyCore(new Dictionary<string, string> { { "en", "TEST SENDER" } }, "ZZ1", null, null);
             IHeader header = new HeaderImpl(

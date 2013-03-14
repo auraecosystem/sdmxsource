@@ -11,12 +11,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
     using System.Linq;
     using System.Text;
 
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     /// <summary>
     /// TODO: Update summary.
     /// </summary>
-    public interface IDataSetReference
+    public interface IDataSetReference :ISdmxObject
     {
         /// <summary>
         /// Gets the dataset id

@@ -95,7 +95,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -151,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -234,7 +234,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -305,15 +305,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IHierarchy)sdmxObject;
-                if (!this.Equivalent(this._codeRefs, that.HierarchicalCodeObjects))
+                if (!this.Equivalent(this._codeRefs, that.HierarchicalCodeObjects, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._level, that.Level))
+                if (!this.Equivalent(this._level, that.Level, includeFinalProperties))
                 {
                     return false;
                 }
@@ -323,7 +324,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that);
+                return this.DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;

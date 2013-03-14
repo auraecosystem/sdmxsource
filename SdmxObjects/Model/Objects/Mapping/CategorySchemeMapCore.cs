@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -202,7 +202,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -240,15 +240,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ICategorySchemeMapObject)sdmxObject;
-                if (!this.Equivalent(this.categoryMaps, that.CategoryMaps))
+                if (!this.Equivalent(this.categoryMaps, that.CategoryMaps, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that);
+                return this.DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;

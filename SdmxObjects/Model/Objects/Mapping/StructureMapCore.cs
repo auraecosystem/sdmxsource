@@ -318,10 +318,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IStructureMapObject)sdmxObject;
-                if (!this.Equivalent(this.components, that.Components))
+                if (!this.Equivalent(this.components, that.Components, includeFinalProperties))
                 {
                     return false;
                 }
@@ -331,7 +332,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that);
+                return this.DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;

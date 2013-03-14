@@ -20,7 +20,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Util;
@@ -41,22 +43,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <summary>
         ///   The _additional attribtues.
         /// </summary>
-        private readonly IDictionary<string, string> _additionalAttribtues;
+        private readonly IDictionary<string, string> _additionalAttributes;
 
         /// <summary>
         ///   The _data provider reference.
         /// </summary>
-        private readonly IStructureReference _dataProviderReference;
+        private IStructureReference _dataProviderReference;
 
         /// <summary>
         ///   The _dataset action.
         /// </summary>
-        private readonly DatasetAction _datasetAction;
+        private DatasetAction _datasetAction;
 
         /// <summary>
         ///   The _dataset id.
         /// </summary>
-        private readonly string _datasetId;
+        private string _datasetId;
 
         /// <summary>
         ///   The _embargo date.
@@ -71,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <summary>
         ///   The _name.
         /// </summary>
-        private readonly IDictionary<string, string> _name;
+        private readonly IList<ITextTypeWrapper> _name;
 
         /// <summary>
         ///   The _receiver.
@@ -81,22 +83,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <summary>
         ///   The _reporting begin.
         /// </summary>
-        private readonly DateTime? _reportingBegin;
+        private DateTime? _reportingBegin;
 
         /// <summary>
         ///   The _reporting end.
         /// </summary>
-        private readonly DateTime? _reportingEnd;
+        private DateTime? _reportingEnd;
 
         /// <summary>
         ///   The _sender.
         /// </summary>
-        private readonly IParty _sender;
+        private IParty _sender;
 
         /// <summary>
         ///   The _source.
         /// </summary>
-        private readonly IDictionary<string, string> _source;
+        private readonly IList<ITextTypeWrapper> _source;
 
         /// <summary>
         ///   The _structure references.
@@ -106,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <summary>
         ///   The _test.
         /// </summary>
-        private readonly bool _test;
+        private bool _test;
 
         /// <summary>
         ///   The _id.
@@ -133,9 +135,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </param>
         public HeaderImpl(string id, string senderId)
         {
-            this._additionalAttribtues = new Dictionary<string, string>();
-            this._name = new Dictionary<string, string>();
-            this._source = new Dictionary<string, string>();
+            this._additionalAttributes = new Dictionary<string, string>();
+            this._name = new List<ITextTypeWrapper>();
+            this._source = new List<ITextTypeWrapper>();
             this._receiver = new List<IParty>();
             this._structureReferences = new List<IDatasetStructureReference>();
             this._id = id;
@@ -159,23 +161,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </param>
         /// <param name="sender">Sender list
         /// </param>
-        public HeaderImpl(string id, DateTime prepared, IList<IParty> receiver, IParty sender)
+        public HeaderImpl(string id, DateTime prepared, DateTime reportingBegin, DateTime reportingEnd, IList<IParty> receiver, IParty sender)
             : this(
-                null, 
-                null, 
-                null, 
-                default(DatasetAction), 
-                id, 
-                null, 
-                null, 
-                null, 
-                prepared, 
-                null, 
-                null, 
-                null, 
-                null, 
-                receiver, 
-                sender, 
+                null,
+                null,
+                null,
+               null,
+                id,
+                null,
+                null,
+                null,
+                prepared,
+                reportingBegin,
+                reportingEnd,
+                null,
+                null,
+                receiver,
+                sender,
                 false)
         {
         }
@@ -183,7 +185,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <summary>
         /// Initializes a new instance of the <see cref="HeaderImpl"/> class.
         /// </summary>
-        /// <param name="additionalAttribtues">
+        /// <param name="additionalAttributes">
         /// The additional attribtues. 
         /// </param>
         /// <param name="structures">
@@ -232,31 +234,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// The test. 
         /// </param>
         public HeaderImpl(
-            IDictionary<string, string> additionalAttribtues, 
-            IList<IDatasetStructureReference> structures, 
-            IStructureReference dataProviderReference, 
-            DatasetAction datasetAction, 
-            string id, 
-            string datasetId, 
-            DateTime? embargoDate, 
-            DateTime? extracted, 
-            DateTime? prepared, 
-            DateTime? reportingBegin, 
-            DateTime? reportingEnd, 
-            IDictionary<string, string> name, 
-            IDictionary<string, string> source, 
-            IList<IParty> receiver, 
-            IParty sender, 
+            IDictionary<string, string> additionalAttributes,
+            IList<IDatasetStructureReference> structures,
+            IStructureReference dataProviderReference,
+            DatasetAction datasetAction,
+            string id,
+            string datasetId,
+            DateTime? embargoDate,
+            DateTime? extracted,
+            DateTime? prepared,
+            DateTime? reportingBegin,
+            DateTime? reportingEnd,
+            IList<ITextTypeWrapper> name,
+            IList<ITextTypeWrapper> source,
+            IList<IParty> receiver,
+            IParty sender,
             bool test)
         {
-            this._additionalAttribtues = new Dictionary<string, string>();
-            this._name = new Dictionary<string, string>();
-            this._source = new Dictionary<string, string>();
+            this._additionalAttributes = new Dictionary<string, string>();
+            this._name = new List<ITextTypeWrapper>();
+            this._source = new List<ITextTypeWrapper>();
             this._receiver = new List<IParty>();
             this._structureReferences = new List<IDatasetStructureReference>();
-            if (additionalAttribtues != null)
+            if (additionalAttributes != null)
             {
-                this._additionalAttribtues = new Dictionary<string, string>(additionalAttribtues);
+                this._additionalAttributes = new Dictionary<string, string>(additionalAttributes);
             }
 
             if (structures != null)
@@ -295,12 +297,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             if (name != null)
             {
-                this._name = new Dictionary<string, string>(name);
+                this._name = new List<ITextTypeWrapper>(name);
             }
 
             if (source != null)
             {
-                this._source = new Dictionary<string, string>(source);
+                this._source = new List<ITextTypeWrapper>(source);
             }
 
             if (receiver != null)
@@ -325,9 +327,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </param>
         public HeaderImpl(BaseHeaderType headerType)
         {
-            this._additionalAttribtues = new Dictionary<string, string>();
-            this._name = new Dictionary<string, string>();
-            this._source = new Dictionary<string, string>();
+            this._additionalAttributes = new Dictionary<string, string>();
+            this._name = new List<ITextTypeWrapper>();
+            this._source = new List<ITextTypeWrapper>();
             this._receiver = new List<IParty>();
             this._structureReferences = new List<IDatasetStructureReference>();
             this._test = headerType.Test;
@@ -372,7 +374,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 foreach (Name tt in headerType.Name)
                 {
-                    this._name.Add(tt.Content.lang, tt.Content.TypedValue);
+                    this._name.Add(new TextTypeWrapperImpl(tt, null));
                 }
             }
 
@@ -392,12 +394,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             if (headerType.ReportingBegin != null)
             {
-                this._reportingBegin = DateUtil.FormatDate(headerType.ReportingBegin);
+                this._reportingBegin = DateUtil.FormatDate(headerType.ReportingBegin, true);
             }
 
             if (headerType.ReportingEnd != null)
             {
-                this._reportingEnd = DateUtil.FormatDate(headerType.ReportingEnd);
+                this._reportingEnd = DateUtil.FormatDate(headerType.ReportingEnd, true);
             }
 
             if (headerType.Sender != null)
@@ -407,9 +409,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             if (ObjectUtil.ValidCollection(headerType.Source))
             {
-                foreach (TextType tt0 in headerType.Source)
+                foreach (TextType textType in headerType.Source)
                 {
-                    this._source.Add(tt0.lang, tt0.TypedValue);
+                    this._source.Add(new TextTypeWrapperImpl(textType, null));
                 }
             }
 
@@ -436,9 +438,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </param>
         public HeaderImpl(HeaderType headerType)
         {
-            this._additionalAttribtues = new Dictionary<string, string>();
-            this._name = new Dictionary<string, string>();
-            this._source = new Dictionary<string, string>();
+            this._additionalAttributes = new Dictionary<string, string>();
+            this._name = new List<ITextTypeWrapper>();
+            this._source = new List<ITextTypeWrapper>();
+
             this._receiver = new List<IParty>();
             this._structureReferences = new List<IDatasetStructureReference>();
             this._test = headerType.Test;
@@ -470,9 +473,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType tt in headerType.Name)
                 {
-                    // Default to English if lang is missing
-                    string lang = tt.lang ?? CultureInfo.CreateSpecificCulture("en").TwoLetterISOLanguageName;
-                    this._name.Add(lang, tt.TypedValue);
+                    this._name.Add(new TextTypeWrapperImpl(tt, null));
                 }
             }
 
@@ -492,12 +493,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             if (headerType.ReportingBegin != null)
             {
-                this._reportingBegin = DateUtil.FormatDate(headerType.ReportingBegin);
+                this._reportingBegin = DateUtil.FormatDate(headerType.ReportingBegin, true);
             }
 
             if (headerType.ReportingEnd != null)
             {
-                this._reportingEnd = DateUtil.FormatDate(headerType.ReportingEnd);
+                this._reportingEnd = DateUtil.FormatDate(headerType.ReportingEnd, true);
             }
 
             if (ObjectUtil.ValidCollection(headerType.Sender))
@@ -507,20 +508,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             if (ObjectUtil.ValidCollection(headerType.Source))
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType tt0 in headerType.Source)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType textType in headerType.Source)
                 {
-                    this._source.Add(tt0.lang, tt0.TypedValue);
+                    this._source.Add(new TextTypeWrapperImpl(textType, null));
                 }
             }
 
             if (!string.IsNullOrWhiteSpace(headerType.KeyFamilyAgency))
             {
-                this._additionalAttribtues.Add(Header.DsdAgencyRef, headerType.KeyFamilyAgency);
+                this._additionalAttributes.Add(Header.DsdAgencyRef, headerType.KeyFamilyAgency);
             }
 
             if (!string.IsNullOrWhiteSpace(headerType.KeyFamilyRef))
             {
-                this._additionalAttribtues.Add(Header.DsdRef, headerType.KeyFamilyRef);
+                this._additionalAttributes.Add(Header.DsdRef, headerType.KeyFamilyRef);
             }
 
             this.Validate();
@@ -538,9 +539,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </param>
         public HeaderImpl(Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.HeaderType headerType)
         {
-            this._additionalAttribtues = new Dictionary<string, string>();
-            this._name = new Dictionary<string, string>();
-            this._source = new Dictionary<string, string>();
+            this._additionalAttributes = new Dictionary<string, string>();
+            this._name = new List<ITextTypeWrapper>();
+            this._source = new List<ITextTypeWrapper>();
             this._receiver = new List<IParty>();
             this._structureReferences = new List<IDatasetStructureReference>();
             this._test = headerType.Test;
@@ -568,7 +569,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType tt in headerType.Name)
                 {
-                    this._name.Add(tt.lang, tt.TypedValue);
+                    this._name.Add(new TextTypeWrapperImpl(tt, null));
                 }
             }
 
@@ -588,12 +589,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             if (headerType.ReportingBegin != null)
             {
-                this._reportingBegin = DateUtil.FormatDate(headerType.ReportingBegin);
+                this._reportingBegin = DateUtil.FormatDate(headerType.ReportingBegin, true);
             }
 
             if (headerType.ReportingEnd != null)
             {
-                this._reportingEnd = DateUtil.FormatDate(headerType.ReportingEnd);
+                this._reportingEnd = DateUtil.FormatDate(headerType.ReportingEnd, true);
             }
 
             if (headerType.Sender != null)
@@ -603,20 +604,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             if (ObjectUtil.ValidCollection(headerType.Source))
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType tt0 in headerType.Source)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType textType in headerType.Source)
                 {
-                    this._source.Add(tt0.lang, tt0.TypedValue);
+                    this._source.Add(new TextTypeWrapperImpl(textType, null));
                 }
             }
 
             if (!string.IsNullOrWhiteSpace(headerType.KeyFamilyAgency))
             {
-                this._additionalAttribtues.Add(Header.DsdAgencyRef, headerType.KeyFamilyAgency);
+                this._additionalAttributes.Add(Header.DsdAgencyRef, headerType.KeyFamilyAgency);
             }
 
             if (!string.IsNullOrWhiteSpace(headerType.KeyFamilyRef))
             {
-                this._additionalAttribtues.Add(Header.DsdRef, headerType.KeyFamilyRef);
+                this._additionalAttributes.Add(Header.DsdRef, headerType.KeyFamilyRef);
             }
 
             this.Validate();
@@ -638,6 +639,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 return this._datasetAction;
             }
+
+            set
+            {
+                this._datasetAction = value;
+            }
         }
 
         /// <summary>
@@ -647,7 +653,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return new Dictionary<string, string>(this._additionalAttribtues);
+                return new Dictionary<string, string>(this._additionalAttributes);
             }
         }
 
@@ -660,16 +666,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 return this._dataProviderReference;
             }
+
+            set
+            {
+                if (value != null)
+                {
+                    if (value.TargetReference.EnumType != SdmxStructureEnumType.DataProvider)
+                    {
+                        throw new ValidationException("Header.setDataProviderReference - structure type does not reference a data provider, it references a " + value.TargetReference.Type);
+                    }
+                    if (value.TargetUrn == null)
+                    {
+                        throw new ValidationException("Header.setDataProviderReference - data provider reference incomplete");
+                    }
+                }
+                this._dataProviderReference = value;
+            }
         }
 
         /// <summary>
-        ///   Gets the dataset id.
+        ///   Gets or sets the dataset id.
         /// </summary>
         public virtual string DatasetId
         {
             get
             {
                 return this._datasetId;
+            }
+
+            set
+            {
+                this._datasetId = value;
             }
         }
 
@@ -706,7 +733,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///   Gets the id.
+        ///   Gets or sets the id.
         /// </summary>
         public virtual string Id
         {
@@ -714,16 +741,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 return this._id;
             }
+            set
+            {
+                this._id = value;
+                this.Validate();
+            }
         }
 
         /// <summary>
         ///   Gets the name.
         /// </summary>
-        public virtual IDictionary<string, string> Name
+        public virtual IList<ITextTypeWrapper> Name
         {
             get
             {
-                return new Dictionary<string, string>(this._name, StringComparer.Ordinal);
+                return new List<ITextTypeWrapper>(this._name);
             }
         }
 
@@ -750,23 +782,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///   Gets the reporting begin.
+        ///   Gets or sets the reporting begin.
         /// </summary>
         public virtual DateTime? ReportingBegin
         {
             get
             {
-                if (this._reportingBegin != null)
-                {
-                    return this._reportingBegin;
-                }
+                return this._reportingBegin;
+            }
 
-                return null;
+            set
+            {
+                this._reportingBegin = value;
             }
         }
 
         /// <summary>
-        ///   Gets the reporting end.
+        ///   Gets or sets the reporting end.
         /// </summary>
         public virtual DateTime? ReportingEnd
         {
@@ -779,10 +811,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
                 return null;
             }
+            set
+            {
+                this._reportingEnd = value;
+            }
         }
 
         /// <summary>
-        ///   Gets the sender.
+        ///   Gets or sets the sender.
         /// </summary>
         public virtual IParty Sender
         {
@@ -790,16 +826,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 return this._sender;
             }
+
+            set
+            {
+                this._sender = value;
+                this.Validate();
+            }
         }
 
         /// <summary>
         ///   Gets the source.
         /// </summary>
-        public virtual IDictionary<string, string> Source
+        public virtual IList<ITextTypeWrapper> Source
         {
             get
             {
-                return new Dictionary<string, string>(this._source);
+                return new List<ITextTypeWrapper>(this._source);
             }
         }
 
@@ -823,6 +865,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 return this._test;
             }
+
+            set
+            {
+                this._test = value;
+            }
         }
 
         #endregion
@@ -840,7 +887,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </returns>
         public virtual string GetAdditionalAttribtue(string headerField)
         {
-            return this._additionalAttribtues[headerField];
+            return this._additionalAttributes[headerField];
         }
 
         /// <summary>
@@ -876,29 +923,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </returns>
         public virtual bool HasAdditionalAttribtue(string headerField)
         {
-            return this._additionalAttribtues.ContainsKey(headerField);
+            return this._additionalAttributes.ContainsKey(headerField);
+        }
+
+        public void AddReciever(IParty recevier)
+        {
+            this._receiver.Add(recevier);
+        }
+
+        public void AddSource(ITextTypeWrapper source)
+        {
+            this._source.Add(source);
+        }
+
+        public void AddStructure(IDatasetStructureReference datasetStructureReference)
+        {
+            this._structureReferences.Add(datasetStructureReference);
         }
 
         #endregion
 
         #region Methods
 
-        /// <summary>
-        /// For a map containing locale,value.  Replaces any null keys and replaces them with Locale.ENGLISH.getLanguage()
-        /// </summary>
-        /// <param name="map">Map dictionary
-        /// </param>
-        private static void ReplaceNullKeyWithDefaultLocale(IDictionary<string, string> map)
-        {
-            //// DUPLICATE code (see PartyBeanImpl)
-            //// in .NET Dictionary<TKey,TValue> you cannot use null as a key. TODO remove this.
-            //// 
-            ////if (map.ContainsKey(null)) {
-            ////    string defaultName = map[null];
-            ////    map.Remove(null);
-            ////    map.Add(System.Globalization.CultureInfo.CreateSpecificCulture("en").TwoLetterISOLanguageName, defaultName);
-            ////}
-        }
 
         /// <summary>
         ///   The validate.
@@ -923,9 +969,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                     throw new ValidationException("Header missing sender");
                 }
             }
-
-            ReplaceNullKeyWithDefaultLocale(this._name);
-            ReplaceNullKeyWithDefaultLocale(this._source);
         }
 
         #endregion

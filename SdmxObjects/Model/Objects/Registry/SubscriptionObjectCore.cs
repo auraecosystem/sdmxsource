@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Email;
 
+    using AgencyScheme = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.AgencyScheme;
     using SubscriptionType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.SubscriptionType;
 
     /// <summary>
@@ -407,9 +408,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 if (this._owner.TargetReference == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency))
                 {
-                    return this._owner.ChildReference.Id;
-                }
+                    if(_owner.MaintainableReference.AgencyId.Equals(AgencyScheme.DefaultScheme))
+                        return this._owner.ChildReference.Id;
 
+                    return this._owner.IdentifiableIds.Aggregate(this._owner.MaintainableReference.AgencyId, (current, currentIdentId) => current + ("." + currentIdentId));
+                }
+              
                 return this._owner.MaintainableReference.AgencyId;
             }
         }

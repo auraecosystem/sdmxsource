@@ -23,7 +23,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     ///   The time range core.
     /// </summary>
     [Serializable]
-    public class TimeRangeCore : SdmxObjectStructureCore, ITimeRange
+    public class TimeRangeCore : SdmxStructureCore, ITimeRange
     {
         #region Fields
 

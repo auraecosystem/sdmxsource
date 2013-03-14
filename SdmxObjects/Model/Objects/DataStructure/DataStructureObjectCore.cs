@@ -212,7 +212,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new ValidationException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -221,7 +221,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, dataStructure.urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
 
             if (Log.IsDebugEnabled)
@@ -297,7 +297,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -306,7 +306,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
 
             if (Log.IsDebugEnabled)
@@ -378,12 +378,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
 
             if (Log.IsDebugEnabled)
             {
-                Log.Debug("DataStructureObject Built " + this.Urn);
+                Log.Debug("DataStructureObject Built " + this);
             }
         }
 
@@ -636,30 +636,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IDataStructureObject)sdmxObject;
-                if (!this.Equivalent(this._groups, that.Groups))
+                if (!this.Equivalent(this._groups, that.Groups, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._dimensionList, that.DimensionList))
+                if (!this.Equivalent(this._dimensionList, that.DimensionList, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.attributeList, that.AttributeList))
+                if (!this.Equivalent(this.attributeList, that.AttributeList, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._measureList, that.MeasureList))
+                if (!this.Equivalent(this._measureList, that.MeasureList, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;

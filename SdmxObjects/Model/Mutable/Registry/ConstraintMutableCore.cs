@@ -20,8 +20,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
     ///   The constraint mutable core.
     /// </summary>
     [Serializable]
-    public abstract class ConstraintMutableCore : MaintainableMutableCore<IContentConstraintObject>, 
-                                                  IConstraintMutableObject
+    public abstract class ConstraintMutableCore<T> : MaintainableMutableCore<T>,
+                                                  IConstraintMutableObject 
+        where T : IConstraintObject
     {
         #region Fields
 
@@ -39,6 +40,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         ///   The _included series keys.
         /// </summary>
         private IConstraintDataKeySetMutableObject _includedSeriesKeys;
+
+        private IConstraintDataKeySetMutableObject _includedMetadataKeys;
+        private IConstraintDataKeySetMutableObject _excludedMetadataKeys;
+
 
         #endregion
 
@@ -131,6 +136,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             set
             {
                 this._includedSeriesKeys = value;
+            }
+        }
+
+        public IConstraintDataKeySetMutableObject IncludedMetadataKeys
+        {
+            get
+            {
+                return this._includedMetadataKeys;
+            }
+            set
+            {
+                this._includedMetadataKeys = value;
+            }
+        }
+
+        public IConstraintDataKeySetMutableObject ExcludedMetadataKeys
+        {
+            get
+            {
+                return this._excludedMetadataKeys;
+            }
+            set
+            {
+                this._excludedMetadataKeys = value;
             }
         }
 

@@ -130,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -198,7 +198,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -250,13 +250,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 this.validTo = new SdmxDateCore(codeRef.ValidTo.ToString());
             }
 
+            if (codeRef.LevelRef != null)
+            {
+                var hierarchy = this.GetParent<IHierarchy>(false);
+			    ILevelObject lvl = hierarchy.Level;
+			    levelRef = "";
+                while (!lvl.Id.Equals(codeRef.LevelRef))
+                {
+                    levelRef += lvl.Id + ".";
+                    level = lvl.ChildLevel;
+			}
+                levelRef += lvl.Id;
+            }
+
             try
             {
                 this.Validate();
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, codeRef.URN);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -373,10 +386,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IHierarchicalCode)sdmxObject;
-                if (!this.Equivalent(this.codeRefs, that.CodeRefs))
+                if (!this.Equivalent(this.codeRefs, that.CodeRefs, includeFinalProperties))
                 {
                     return false;
                 }
@@ -414,7 +429,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;
@@ -725,7 +740,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 var heirarchy = this.GetParent<IHierarchy>(false);
 
                 string[] levelSplit = this.levelRef.Split('.');
-                this.level = heirarchy.GetLevelAtPosition(levelSplit.Length - 1);
+                this.level = heirarchy.GetLevelAtPosition(levelSplit.Length);
                 if (this.level == null)
                 {
                     throw new ValidationException(

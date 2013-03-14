@@ -59,6 +59,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         #region Constructors and Destructors
 
+        public TimeRangeMutableCore() : 
+            base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TimeRange))
+        {}
+
         /// <summary>
         /// Initializes a new instance of the <see cref="TimeRangeMutableCore"/> class.
         /// </summary>
@@ -101,28 +105,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 this._isIsRange = false;
 
                 // FUNC 2.1 ObservationalTimePeriodType - does this work?
-                this.endDate = DateUtil.FormatDate(type.AfterPeriod.TypedValue);
+                this.endDate = DateUtil.FormatDate(type.AfterPeriod.TypedValue, true);
                 this.isEndInclusive = type.AfterPeriod.isInclusive;
             }
 
             if (type.BeforePeriod != null)
             {
                 this._isIsRange = false;
-                this.startDate = DateUtil.FormatDate(type.BeforePeriod.TypedValue);
+                this.startDate = DateUtil.FormatDate(type.BeforePeriod.TypedValue, true);
                 this.isStartInclusive = type.BeforePeriod.isInclusive;
             }
 
             if (type.StartPeriod != null)
             {
                 this._isIsRange = true;
-                this.startDate = DateUtil.FormatDate(type.StartPeriod.TypedValue);
+                this.startDate = DateUtil.FormatDate(type.StartPeriod.TypedValue, true);
                 this.isStartInclusive = type.StartPeriod.isInclusive;
             }
 
             if (type.EndPeriod != null)
             {
                 this._isIsRange = true;
-                this.startDate = DateUtil.FormatDate(type.EndPeriod.TypedValue);
+                this.startDate = DateUtil.FormatDate(type.EndPeriod.TypedValue, true);
                 this.isEndInclusive = type.EndPeriod.isInclusive;
             }
 

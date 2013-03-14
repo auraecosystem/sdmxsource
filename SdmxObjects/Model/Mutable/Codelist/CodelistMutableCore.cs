@@ -10,6 +10,7 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
 {
     using System;
+    using System.Linq;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -101,6 +102,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             }
         }
 
+        public ICodeMutableObject GetCodeById(string id)
+        {
+            return this.Items.FirstOrDefault(currentCode => currentCode.Id.Equals(id));
+        }
+
         #endregion
 
         #region Methods
@@ -167,6 +173,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
 
                 this.AddItem(newCode);
             }
+        }
+
+        #endregion
+
+        #region Overrides of ItemSchemeMutableCore<ICodeMutableObject,ICode,ICodelistObject>
+
+        public override ICodeMutableObject CreateItem(string id, string name)
+        {
+            ICodeMutableObject code = new CodeMutableCore();
+            code.Id = id;
+            code.AddName("en", name);
+            AddItem(code);
+            return code;
         }
 
         #endregion

@@ -78,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </param>
         public NotificationEventCore(NotifyRegistryEventType notification)
         {
-            this._eventTime = notification.EventTime;
+            this._eventTime = notification.EventTime; //TODO: True param DateUtil
             this._objectUrn = notification.ObjectURN;
             this._subscriptionUrn = notification.SubscriptionURN;
             this._action = (DatasetAction)Enum.Parse(typeof(DatasetAction), notification.EventAction.ToUpperInvariant());

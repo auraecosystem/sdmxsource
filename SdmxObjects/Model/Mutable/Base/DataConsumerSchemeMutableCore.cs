@@ -65,5 +65,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         #endregion
+
+        #region Overrides of ItemSchemeMutableCore<IDataConsumerMutableObject,IDataConsumer,IDataConsumerScheme>
+
+        public override IDataConsumerMutableObject CreateItem(string id, string name)
+        {
+            IDataConsumerMutableObject consumerMutableCore = new DataConsumerMutableCore();
+            consumerMutableCore.Id = id;
+            consumerMutableCore.AddName("en", name);
+            AddItem(consumerMutableCore);
+            return consumerMutableCore;
+        }
+
+        #endregion
+
+        #region Implementation of IOrganisationSchemeMutableObject<IDataConsumerMutableObject>
+
+        IOrganisationScheme<IOrganisation> IOrganisationSchemeMutableObject<IDataConsumerMutableObject>.ImmutableInstance
+        {
+            get
+            {
+                return this.ImmutableInstance;
+            }
+        }
+
+        #endregion
     }
 }

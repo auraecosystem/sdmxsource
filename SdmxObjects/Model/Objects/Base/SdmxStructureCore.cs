@@ -1,5 +1,5 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="SdmxObjectStructureCore.cs" company="EUROSTAT">
+// <copyright file="SdmxStructureCore.cs" company="EUROSTAT">
 //   TODO
 // </copyright>
 // <summary>
@@ -20,7 +20,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     ///   The sdmx object structure core.
     /// </summary>
     [Serializable]
-    public abstract class SdmxObjectStructureCore : SdmxObjectCore, ISdmxStructure
+    public abstract class SdmxStructureCore : SdmxObjectCore, ISdmxStructure
     {
         #region Fields
 
@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxObjectStructureCore"/> class.
+        /// Initializes a new instance of the <see cref="SdmxStructureCore"/> class.
         /// </summary>
         /// <param name="structureType">
         /// The structure type. 
@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        protected internal SdmxObjectStructureCore(SdmxStructureType structureType, ISdmxStructure parent)
+        protected internal SdmxStructureCore(SdmxStructureType structureType, ISdmxStructure parent)
             : base(structureType, parent)
         {
             this.StructureType = structureType;
@@ -53,12 +53,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxObjectStructureCore"/> class.
+        /// Initializes a new instance of the <see cref="SdmxStructureCore"/> class.
         /// </summary>
         /// <param name="agencyScheme">
         /// The agencyScheme. 
         /// </param>
-        protected internal SdmxObjectStructureCore(ISdmxStructure agencyScheme)
+        protected internal SdmxStructureCore(ISdmxStructure agencyScheme)
             : base(agencyScheme)
         {
             this.StructureType = agencyScheme.StructureType;
@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxObjectStructureCore"/> class.
+        /// Initializes a new instance of the <see cref="SdmxStructureCore"/> class.
         /// </summary>
         /// <param name="mutableObject">
         /// The mutable object. 
@@ -78,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        protected SdmxObjectStructureCore(IMutableObject mutableObject, ISdmxStructure parent)
+        protected SdmxStructureCore(IMutableObject mutableObject, ISdmxStructure parent)
             : base(mutableObject, parent)
         {
             this._parent = parent;

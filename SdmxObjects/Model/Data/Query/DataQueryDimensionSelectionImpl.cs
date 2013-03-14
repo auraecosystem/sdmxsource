@@ -144,6 +144,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             }
         }
 
+        public virtual bool HasMultipleValues
+        {
+            get
+            {
+                return _values.Count > 0;
+            }
+        }
+
         #endregion
 
         #region Public Methods and Operators
@@ -191,15 +199,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             return this.ToString().GetHashCode();
         }
 
-        /// <summary>
-        ///   The has multiple values.
-        /// </summary>
-        /// <returns> The <see cref="bool" /> . </returns>
-        public virtual bool HasMultipleValues()
-        {
-            return this._values.Count > 1;
-        }
-
+        
         /// <summary>
         ///   The to string.
         /// </summary>

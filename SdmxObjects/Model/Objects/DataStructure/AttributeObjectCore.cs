@@ -97,9 +97,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 this.attachmentLevel = attribute.AttachmentLevel;
                 this.assignmentStatus = attribute.AssignmentStatus;
                 this.attachmentGroup = attribute.AttachmentGroup;
-                if (attribute.DimensionReference != null)
+                if (attribute.DimensionReferences != null)
                 {
-                    this.dimensionReferences = new List<string>(attribute.DimensionReference);
+                    this.dimensionReferences = new List<string>(attribute.DimensionReferences);
                 }
 
                 if (attribute.ConceptRoles != null)
@@ -513,6 +513,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IAttributeObject)sdmxObject;
@@ -546,7 +548,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;
@@ -621,7 +623,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             if (string.IsNullOrWhiteSpace(this.attachmentGroup) && this.attachmentLevel == AttributeAttachmentLevel.Group)
             {
                 throw new ValidationException(
-                    "Attribute does not have attachment level specified as Group, but specifies the attachment groups. Either change the attachment level to group, or remove the attachment groups off the attributeObject : "
+                    "Attribute has specified attachment level specified as Group, but specifies the attachment groups. Either change the attachment level to group, or remove the attachment groups off the attributeObject : "
                     + this.Id);
             }
 
@@ -640,6 +642,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 {
                     throw new ValidationException(
                         "Attribute specifies attachment level of 'Dimensions Group' but does not specify any dimensions");
+                }
+            }
+
+            foreach (ICrossReference conceptRole in conceptRoles)
+            {
+                if (conceptRole.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept))
+                {
+                    throw new ValidationException("Illegal concept role '" + conceptRole.TargetUrn + "'.  Concept Role must reference a concept.");
                 }
             }
         }

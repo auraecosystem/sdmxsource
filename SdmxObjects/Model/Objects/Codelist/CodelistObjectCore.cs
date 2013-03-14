@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, base.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, base.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -139,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, base.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -148,7 +148,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, base.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -192,7 +192,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, base.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -201,7 +201,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, base.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -232,7 +232,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, base.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -241,7 +241,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, base.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -307,9 +307,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((ICodelistObject)sdmxObject);
+                return this.DeepEqualsInternal((ICodelistObject)sdmxObject, includeFinalProperties);
             }
 
             return false;

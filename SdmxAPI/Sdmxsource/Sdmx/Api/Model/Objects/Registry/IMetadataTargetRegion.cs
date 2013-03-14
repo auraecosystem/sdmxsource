@@ -11,10 +11,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
     using System.Linq;
     using System.Text;
 
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
     /// <summary>
     /// TODO: Update summary.
     /// </summary>
-    public interface IMetadataTargetRegion
+    public interface IMetadataTargetRegion : ISdmxStructure
     {
         /// <summary>
         /// Gets true if the information reported is to be included or excluded 

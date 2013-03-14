@@ -171,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -303,7 +303,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -716,7 +716,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.ToString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -729,7 +729,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </summary>
         private void Validate()
         {
-            ISet<IComponent> crossSectionalAttached = new HashSet<IComponent>(this._crossSectionalAttachDataSet);
+            /* ISet<IComponent> crossSectionalAttached = new HashSet<IComponent>(this._crossSectionalAttachDataSet);
             crossSectionalAttached.UnionWith(this._crossSectionalAttachGroup);
             crossSectionalAttached.UnionWith(this._crossSectionalAttachSection);
             crossSectionalAttached.UnionWith(this._crossSectionalAttachObservation);
@@ -749,6 +749,44 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 if (!crossSectionalAttached.Contains(attribute))
                 {
                     throw new ValidationException(string.Format(CultureInfo.InvariantCulture, "Can not create Cross Sectional Data Structure, attribute '{0}' doesn't have cross sectional attachment level.", attribute.Id));
+                }
+            }*/
+
+            foreach (IDimension dim in GetDimensions(SdmxStructureEnumType.Dimension))
+            {
+                if (!dim.FrequencyDimension)
+                {
+                    if (!_crossSectionalAttachDataSet.Contains(dim) && !_crossSectionalAttachGroup.Contains(dim)
+                        && !_crossSectionalAttachSection.Contains(dim)
+                        && !_crossSectionalAttachObservation.Contains(dim))
+                    {
+                        string[] identifiableIds = dim.ConceptRef.IdentifiableIds.ToArray();
+                        string conceptId = "";
+
+                        if (identifiableIds.Length >= 1)
+                        {
+                            conceptId = identifiableIds[0];
+                        }
+                        throw new ValidationException(
+                            "Can not craete Cross Sectional Data Structure, dimension '" + conceptId
+                            + "' doesn't have cross sectional attachement level.");
+                    }
+                }
+            }
+            foreach (IAttributeObject att in Attributes)
+            {
+                if (!_crossSectionalAttachDataSet.Contains(att) && !_crossSectionalAttachGroup.Contains(att)
+                    && !_crossSectionalAttachSection.Contains(att) && !_crossSectionalAttachObservation.Contains(att))
+                {
+                    string[] identifiableIds = att.ConceptRef.IdentifiableIds.ToArray();
+                    string conceptId = "";
+                    if (identifiableIds.Length >= 1)
+                    {
+                        conceptId = identifiableIds[0];
+                    }
+                    throw new ValidationException(
+                        "Can not craete Cross Sectional Data Structure, attribute '" + conceptId
+                        + "' doesn't have cross sectional attachement level.");
                 }
             }
         }

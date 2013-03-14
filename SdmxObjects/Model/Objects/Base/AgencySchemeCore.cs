@@ -10,6 +10,7 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
+    using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
@@ -194,6 +195,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        
         /// <summary>
         ///   Gets the version.
         /// </summary>
@@ -246,7 +248,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             if (sdmxObject !=null &&  sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((IAgencyScheme)sdmxObject);
+                return this.DeepEqualsInternal((IAgencyScheme)sdmxObject, includeFinalProperties);
             }
 
             return false;
@@ -270,5 +272,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         #endregion
+
+     
     }
 }

@@ -11,13 +11,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 {
     using System;
     using System.Collections.Generic;
-
+    using System.Linq;
+    using System.Linq.Expressions;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
     using Org.Sdmxsource.Util;
+
 
     /// <summary>
     ///   The cube region mutable core.
@@ -130,9 +132,46 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <param name="keyvalue">
         /// The keyvalue. 
         /// </param>
-        public virtual void AddKeyValue(IKeyValuesMutable keyvalue)
+        public virtual void AddKeyValue(IKeyValuesMutable inputValue)
         {
-            this._keyValues.Add(keyvalue);
+            	if (inputValue == null) {
+			return;
+		}
+		
+		IKeyValuesMutable foundKvm = null;
+		foreach (IKeyValuesMutable kvm in _keyValues) {
+			if (kvm.Id != null && kvm.Id.Equals(inputValue.Id)) {
+				foundKvm = kvm;
+				break;
+			}
+		}
+		
+		if (foundKvm == null) {
+			// This id doesn't already exist so just add the KeyValuesMutable
+			this._keyValues.Add(inputValue);
+		} else {
+			// A KeyValuesMutable with this id does already exist so merge the inputVlaue
+
+		   
+
+		    var q = (from x in inputValue.KeyValues select x).Distinct();
+		    foreach (var itm in q)
+		    {
+		        foundKvm.AddValue(itm);
+		    }
+		    
+		    /*foreach (String val in inputValue.KeyValues) {
+				
+                    foreach (String str in foundKvm.KeyValues) {
+                        if (str.Equals(val))
+                        {
+                            break;
+                        }
+				
+                    foundKvm.AddValue(val);
+                }
+            }*/
+		}
         }
 
         /// <summary>

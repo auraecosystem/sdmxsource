@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     ///   The constraint attachment core.
     /// </summary>
     [Serializable]
-    public class ConstraintAttachmentCore : SdmxObjectStructureCore, IConstraintAttachment
+    public class ConstraintAttachmentCore : SdmxStructureCore, IConstraintAttachment
     {
         #region Fields
 
@@ -222,6 +222,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IConstraintAttachment)sdmxObject;
@@ -235,7 +236,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     return false;
                 }
 
-                if (!this.Equivalent(this.dataSources, that.DataSources))
+                if (!this.Equivalent(this.dataSources, that.DataSources, includeFinalProperties))
                 {
                     return false;
                 }

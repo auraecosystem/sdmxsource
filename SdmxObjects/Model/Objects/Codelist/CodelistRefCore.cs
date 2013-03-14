@@ -25,7 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     ///   The codelist ref core.
     /// </summary>
     [Serializable]
-    public class CodelistRefCore : SdmxObjectStructureCore, ICodelistRef
+    public class CodelistRefCore : SdmxStructureCore, ICodelistRef
     {
         #region Fields
 
@@ -157,6 +157,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ICodelistRef)sdmxObject;

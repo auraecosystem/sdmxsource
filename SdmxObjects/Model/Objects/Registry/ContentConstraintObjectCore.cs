@@ -12,6 +12,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using System;
     using System.Collections.Generic;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data;
+    using Org.Sdmxsource.Util.Extensions;
+
     using log4net;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
@@ -68,6 +72,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </summary>
         private ICubeRegion includedCubeRegion;
 
+        private IMetadataTargetRegion _metadataTargetRegionBean;
+
         #endregion
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -110,12 +116,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             : base(mutable)
         {
             this.isIsDefiningActualDataPresent = true;
-            if (mutable.IncludedCubeRegion != null)
+            if (mutable.IncludedCubeRegion != null && 
+                (ObjectUtil.ValidCollection(mutable.IncludedCubeRegion.KeyValues) ||
+                ObjectUtil.ValidCollection(mutable.IncludedCubeRegion.AttributeValues)))
             {
                 this.includedCubeRegion = new CubeRegionCore(mutable.IncludedCubeRegion, this);
             }
 
-            if (mutable.ExcludedCubeRegion != null)
+            if (mutable.ExcludedCubeRegion != null &&
+                (ObjectUtil.ValidCollection(mutable.ExcludedCubeRegion.KeyValues) ||
+                ObjectUtil.ValidCollection(mutable.ExcludedCubeRegion.AttributeValues)))
             {
                 this.excludedCubeRegion = new CubeRegionCore(mutable.ExcludedCubeRegion, this);
             }
@@ -129,6 +139,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 this.releaseCalendar = new ReleaseCalendarCore(mutable.ReleaseCalendar, this);
             }
+            if (mutable.MetadataTargetRegion != null) this._metadataTargetRegionBean = new MetadataTargetRegionObjectCore(mutable.MetadataTargetRegion, this);
 
             this.isIsDefiningActualDataPresent = mutable.IsDefiningActualDataPresent;
 
@@ -210,6 +221,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         #endregion
 
         #region Public Properties
+
+        public virtual IMetadataTargetRegion MetadataTargetRegion
+        {
+            get
+            {
+                return _metadataTargetRegionBean;
+            }
+        }
 
         /// <summary>
         ///   Gets a value indicating whether defining actual data present.
@@ -293,25 +312,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IContentConstraintObject)sdmxObject;
-                if (!this.Equivalent(this.IncludedCubeRegion, that.IncludedCubeRegion))
+                if (!this.Equivalent(this.IncludedCubeRegion, that.IncludedCubeRegion, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.ExcludedCubeRegion, that.ExcludedCubeRegion))
+                if (!this.Equivalent(this.ExcludedCubeRegion, that.ExcludedCubeRegion, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.referencePeriod, that.ReferencePeriod))
+                if (!this.Equivalent(this.referencePeriod, that.ReferencePeriod, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.releaseCalendar, that.ReleaseCalendar))
+                if (!this.Equivalent(this.releaseCalendar, that.ReleaseCalendar, includeFinalProperties))
                 {
                     return false;
                 }
@@ -321,7 +342,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;
@@ -359,13 +380,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             foreach (CubeRegionType cubeRegionType in cubeRegionsTypes)
             {
                 bool isExcluded = false;
+                bool negate = false;
+                if (cubeRegionType.include)
+                {
+                    isExcluded = !cubeRegionType.include;
+                }
+
                 if (cubeRegionType.Attribute != null)
                 {
                     foreach (ComponentValueSetType currentKey in cubeRegionType.Attribute)
                     {
                         if (currentKey.include && currentKey.include == false)
                         {
-                            isExcluded = true;
+                            negate = true;
                             break;
                         }
                     }
@@ -379,14 +406,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                         {
                             if (currentKey0.include && currentKey0.include == false)
                             {
-                                isExcluded = true;
+                                negate = true;
                                 break;
                             }
                         }
                     }
                 }
 
-                this.StoreCubeRegion(new CubeRegionCore(cubeRegionType, isExcluded, this), isExcluded);
+                this.StoreCubeRegion(new CubeRegionCore(cubeRegionType, negate, this), isExcluded);
             }
         }
 
@@ -559,28 +586,68 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </summary>
         private void Validate()
         {
-            this.ValidateMaintainableAttributes();
-            if (this.IncludedCubeRegion != null)
-            {
-                if (this.ExcludedCubeRegion != null)
-                {
-                    foreach (IKeyValues kvs in this.IncludedCubeRegion.KeyValues)
-                    {
-                        this.ValidateNoKeyValuesDuplicates(kvs, this.ExcludedCubeRegion.KeyValues);
-                    }
-                }
-            }
+            base.ValidateMaintainableAttributes();
 
-            if (this.ExcludedCubeRegion != null)
+           	IDictionary<String, ISet<String>> includedCodesForKey = new Dictionary<string, ISet<string>>();
+		ISet<String> wildcardedConcepts = new HashSet<String>();
+
+		
+		if(IncludedSeriesKeys != null) {
+			foreach(IConstrainedDataKey cdkb in IncludedSeriesKeys.ConstrainedDataKeys) 
             {
-                if (this.IncludedCubeRegion != null)
-                {
-                    foreach (IKeyValues kvs0 in this.IncludedCubeRegion.KeyValues)
+				foreach(IKeyValue kv in cdkb.KeyValues) {
+					if(ContainsKey(excludedCubeRegion, kv)) {
+						throw new ValidationException("Constraint is in conflict with itself.  Included series key contains component '"+kv.getConcept()+"' with value '"+kv.getCode()+"'.  This code has also been specified as excluded by the constraint's CubeRegion");
+					}
+					if(kv.Code.Equals(ContentConstraintObject.WildcardCode)) 
                     {
-                        this.ValidateNoKeyValuesDuplicates(kvs0, this.ExcludedCubeRegion.KeyValues);
-                    }
-                }
-            }
+						wildcardedConcepts.Add(kv.Concept);
+						includedCodesForKey.Remove(kv.Concept);
+					} else if(!wildcardedConcepts.Contains(kv.Concept)){
+						ISet<String> includedCodes = includedCodesForKey[kv.Concept];
+						if(includedCodes == null) {
+							includedCodes = new HashSet<String>();
+							includedCodesForKey.Add(kv.Concept, includedCodes);
+						}
+						includedCodes.Add(kv.Code);
+					}
+				}
+			}
+		}
+		if(IncludedCubeRegion != null) {
+			//Check we are not including any more / less then the series includes
+			foreach(IKeyValues kvs in IncludedCubeRegion.KeyValues) {
+				ISet<String> allIncludes = includedCodesForKey[kvs.Id];
+				if(allIncludes != null) {
+                    if (!allIncludes.ContainsAll(kvs.Values) || !kvs.Values.ContainsAll(allIncludes))
+                    {
+						throw new ValidationException("Constraint is in conflict with itself. The constraint defines valid series, this can not be further restricted by the cube region.  The " +
+								"Cube Region has further restricted dimension '"+kvs.Id+"' by not including all the codes defined by the keyset.");
+					}
+				}
+				if(ExcludedCubeRegion != null) {
+					ValidateNoKeyValuesDuplicates(kvs, ExcludedCubeRegion.KeyValues);
+				}
+			}
+		}
+		if(ExcludedCubeRegion != null) {
+			foreach(IKeyValues kvs in ExcludedCubeRegion.KeyValues) {
+				ISet<String> allIncludes = includedCodesForKey[kvs.Id];
+				if(allIncludes != null) {
+					throw new ValidationException("Constraint is in conflict with itself. The constraint defines valid series, the dimension  '"+kvs.getId()+"' can not be further restriced by the cube region to " +
+							"exclude codes which are already marked for inclusion by the keyset"); 
+				}
+				if(IncludedCubeRegion != null) {
+					ValidateNoKeyValuesDuplicates(kvs, IncludedCubeRegion.KeyValues);
+				}
+			}
+		}
+        }
+
+        private bool ContainsKey(ICubeRegion cubeRegion, IKeyValue kv)
+        {
+            if (cubeRegion != null) return cubeRegion.GetValues(kv.Concept).Contains(kv.Code);
+            return false;
         }
 
         /// <summary>

@@ -28,7 +28,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     ///   The annotable core.
     /// </summary>
     [Serializable]
-    public abstract class AnnotableCore : SdmxObjectStructureCore, IAnnotableObject
+    public abstract class AnnotableCore : SdmxStructureCore, IAnnotableObject
     {
         #region Fields
 

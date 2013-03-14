@@ -11,6 +11,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
     using System;
 
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -19,7 +20,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     ///   The data consumer mutable core.
     /// </summary>
     [Serializable]
-    public class DataConsumerMutableCore : ItemMutableCore, IDataConsumerMutableObject
+    public class DataConsumerMutableCore : OrganisationMutableObjectCore, IDataConsumerMutableObject
     {
         #region Constructors and Destructors
 

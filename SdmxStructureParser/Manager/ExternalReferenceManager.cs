@@ -259,7 +259,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                     {
                         IMaintainableObject resolvedReference =
                             MaintainableUtil<T0>.ResolveReference(
-                                retrievedStructures.Codelists, currentBean.AsReference());
+                                retrievedStructures.Codelists, currentBean.AsReference);
                         if (resolvedReference == null)
                         {
                             if (_log.IsDebugEnabled)

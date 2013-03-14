@@ -1,5 +1,5 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="RelatedObjectStructuresCore.cs" company="EUROSTAT">
+// <copyright file="RelatedStructuresCore.cs" company="EUROSTAT">
 //   TODO
 // </copyright>
 // <summary>
@@ -35,7 +35,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     ///   The related object structures core.
     /// </summary>
     [Serializable]
-    public class RelatedObjectStructuresCore : SdmxObjectStructureCore, IRelatedStructures
+    public class RelatedStructuresCore : SdmxStructureCore, IRelatedStructures
     {
         #region Fields
 
@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RelatedObjectStructuresCore"/> class.
+        /// Initializes a new instance of the <see cref="RelatedStructuresCore"/> class.
         /// </summary>
         /// <param name="relatedStructuresMutableObject">
         /// The sdmxObject. 
@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        public RelatedObjectStructuresCore(IRelatedStructuresMutableObject relatedStructuresMutableObject, ISdmxStructure parent)
+        public RelatedStructuresCore(IRelatedStructuresMutableObject relatedStructuresMutableObject, ISdmxStructure parent)
             : base(relatedStructuresMutableObject, parent)
         {
             this._keyFamilyRef = new List<ICrossReference>();
@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RelatedObjectStructuresCore"/> class.
+        /// Initializes a new instance of the <see cref="RelatedStructuresCore"/> class.
         /// </summary>
         /// <param name="relStrucTypeList">
         /// The rel struc type list. 
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public RelatedObjectStructuresCore(IList<StructureOrUsageReferenceType> relStrucTypeList, ISdmxStructure parent)
+        public RelatedStructuresCore(IList<StructureOrUsageReferenceType> relStrucTypeList, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.RelatedStructures), parent)
         {
             this._keyFamilyRef = new List<ICrossReference>();
@@ -163,7 +163,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RelatedObjectStructuresCore"/> class.
+        /// Initializes a new instance of the <see cref="RelatedStructuresCore"/> class.
         /// </summary>
         /// <param name="relStrucType">
         /// The rel struc type. 
@@ -171,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        public RelatedObjectStructuresCore(RelatedStructuresType relStrucType, ISdmxStructure parent)
+        public RelatedStructuresCore(RelatedStructuresType relStrucType, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.RelatedStructures), parent)
         {
             this._keyFamilyRef = new List<ICrossReference>();
@@ -404,6 +404,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IRelatedStructures)sdmxObject;

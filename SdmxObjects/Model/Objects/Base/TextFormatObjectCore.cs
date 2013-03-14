@@ -605,7 +605,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._isSequence, that.Sequence()))
+                if (!ObjectUtil.Equivalent(this._isSequence, that.Sequence))
                 {
                     return false;
                 }
@@ -684,10 +684,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   The is sequence.
         /// </summary>
-        /// <returns> The <see cref="TertiaryBool" /> . </returns>
-        public virtual TertiaryBool Sequence()
+        /// <value> The &lt; see cref= &quot; TertiaryBool &quot; / &gt; . </value>
+        public virtual TertiaryBool Sequence
         {
-            return this._isSequence;
+            get
+            {
+                return this._isSequence;
+            }
         }
 
         #endregion

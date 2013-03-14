@@ -234,22 +234,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             if (parser.GetAttribute("reportingBeginDate") != null)
             {
-                this._reportingBeginDate = DateUtil.FormatDate(parser.GetAttribute("reportingBeginDate"));
+                this._reportingBeginDate = DateUtil.FormatDate(parser.GetAttribute("reportingBeginDate"), true);
             }
 
             if (parser.GetAttribute("reportingEndDate") != null)
             {
-                this._reportingEndDate = DateUtil.FormatDate(parser.GetAttribute("reportingEndDate"));
+                this._reportingEndDate = DateUtil.FormatDate(parser.GetAttribute("reportingEndDate"), true);
             }
 
             if (parser.GetAttribute("validFromDate") != null)
             {
-                this._validFrom = DateUtil.FormatDate(parser.GetAttribute("validFromDate"));
+                this._validFrom = DateUtil.FormatDate(parser.GetAttribute("validFromDate"), true);
             }
 
             if (parser.GetAttribute("validToDate") != null)
             {
-                this._validTo = DateUtil.FormatDate(parser.GetAttribute("validToDate"));
+                this._validTo = DateUtil.FormatDate(parser.GetAttribute("validToDate"), true);
             }
         }
 

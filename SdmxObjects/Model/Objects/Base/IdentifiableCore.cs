@@ -292,12 +292,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The as reference.
         /// </summary>
-        /// <returns>
-        ///     The <see cref="IStructureReference" /> .
-        /// </returns>
-        public virtual IStructureReference AsReference()
+        /// <value> The &lt; see cref= &quot; IStructureReference &quot; / &gt; . </value>
+        public virtual IStructureReference AsReference
         {
-            return new StructureReferenceImpl(this);
+            get
+            {
+                return new StructureReferenceImpl(this);
+            }
         }
 
         /// <summary>
@@ -519,7 +520,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The validate identifiable attributes.
         /// </summary>
         /// <exception cref="ValidationException">Throws Validate exception.</exception>
-        protected internal void ValidateIdentifiableAttributes()
+        protected virtual internal void ValidateIdentifiableAttributes()
         {
             if (this.Parent == null && !this.StructureType.IsMaintainable)
             {

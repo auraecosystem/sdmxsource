@@ -125,6 +125,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             this._items.Add(item);
         }
 
+        public abstract TItemMutable CreateItem(string id, string name);
+
+
         #endregion
     }
 }

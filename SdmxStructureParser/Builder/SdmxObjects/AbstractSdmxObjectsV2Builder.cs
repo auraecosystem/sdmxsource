@@ -125,7 +125,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     ICategorisationMutableObject mutable = new CategorisationMutableCore();
                     mutable.AgencyId = categoryBean.MaintainableParent.AgencyId;
 
-                    mutable.CategoryReference = categoryBean.AsReference();
+                    mutable.CategoryReference = categoryBean.AsReference;
 
                     // TODO create specialized collections for TextTypeWrapperMutable and TextTypeWrapper 
                     foreach (ITextTypeWrapper name in categoryBean.Names)
@@ -233,7 +233,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                                     mutable.Name.Add(new TextTypeWrapperMutableCore(name));
                                 }
 
-                                mutable.StructureReference = currentDataflow.AsReference();
+                                mutable.StructureReference = currentDataflow.AsReference;
                                 mutable.Id = string.Format(
                                     CultureInfo.InvariantCulture, 
                                     "{0}_{1}", 

@@ -29,26 +29,26 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         #region Public Methods and Operators
 
         /// <summary>
-        /// Build the <see cref="IDataQuery"/> from <paramref name="dataQuery"/>.
+        /// Build the <see cref="IDataQuery"/> from <paramref name="dataQueryCore"/>.
         /// </summary>
-        /// <param name="dataQuery">
+        /// <param name="dataQueryCore">
         /// The REST data query.
         /// </param>
         /// <param name="retrievalManager">
         /// The retrieval manager.
         /// </param>
         /// <returns>
-        /// the <see cref="IDataQuery"/> from <paramref name="dataQuery"/>.
+        /// the <see cref="IDataQuery"/> from <paramref name="dataQueryCore"/>.
         /// </returns>
         /// <exception cref="ValidationException">
-        /// Data Flow could not be found for <paramref name="dataQuery"/>
+        /// Data Flow could not be found for <paramref name="dataQueryCore"/>
         /// </exception>
-        public IDataQuery BuildDataQuery(RESTDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager)
+        public IDataQuery BuildDataQuery(RESTDataQueryCore dataQueryCore, ISdmxObjectRetrievalManager retrievalManager)
         {
-            IDataflowObject dataflow = retrievalManager.GetDataflow(dataQuery.GetFlowRef().MaintainableReference);
+            IDataflowObject dataflow = retrievalManager.GetDataflow(dataQueryCore.GetFlowRef().MaintainableReference);
             if (dataflow == null)
             {
-                throw new ValidationException("Data Flow could not be found for query : " + dataQuery.GetFlowRef());
+                throw new ValidationException("Data Flow could not be found for query : " + dataQueryCore.GetFlowRef());
             }
 
             IDataStructureObject keyFamily =
@@ -59,10 +59,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             }
 
             ISet<IDataProvider> dataProviders = new HashSet<IDataProvider>();
-            if (dataQuery.ProviderRef != null)
+            if (dataQueryCore.ProviderRef != null)
             {
                 ISet<IDataProviderScheme> dataProviderSchemes =
-                    retrievalManager.GetDataProviderSchemeObjects(dataQuery.ProviderRef.MaintainableReference);
+                    retrievalManager.GetDataProviderSchemeObjects(dataQueryCore.ProviderRef.MaintainableReference);
 
                 /* foreach */
                 foreach (IDataProviderScheme currentDpScheme in dataProviderSchemes)
@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     /* foreach */
                     foreach (IDataProvider dataProvider in currentDpScheme.Items)
                     {
-                        if (dataProvider.Id.Equals(dataQuery.ProviderRef.ChildReference.Id))
+                        if (dataProvider.Id.Equals(dataQueryCore.ProviderRef.ChildReference.Id))
                         {
                             dataProviders.Add(dataProvider);
                         }
@@ -79,7 +79,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             }
 
             ISet<IDataQuerySelection> selections = new HashSet<IDataQuerySelection>();
-            if (dataQuery.QueryList.Count > 0)
+            if (dataQueryCore.QueryList.Count > 0)
             {
                 int i = 0;
 
@@ -88,14 +88,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 foreach (IDimension dimension in
                     dimensions)
                 {
-                    if (dataQuery.QueryList.Count <= i)
+                    if (dataQueryCore.QueryList.Count <= i)
                     {
                         throw new ValidationException(
                             "Not enough key values in query, expecting " + dimensions.Count + " got "
-                            + dataQuery.QueryList.Count);
+                            + dataQueryCore.QueryList.Count);
                     }
 
-                    ISet<string> queriesForDimension = dataQuery.QueryList[i];
+                    ISet<string> queriesForDimension = dataQueryCore.QueryList[i];
                     if (queriesForDimension != null && queriesForDimension.Count > 0)
                     {
                         IDataQuerySelection selectionsForDimension =
@@ -111,22 +111,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 
             IDataQuerySelectionGroup selectionGroup = null;
 
-            if (ObjectUtil.ValidCollection(selections) || dataQuery.GetStartPeriod() != null
-                || dataQuery.GetEndPeriod() != null)
+            if (ObjectUtil.ValidCollection(selections) || dataQueryCore.GetStartPeriod() != null
+                || dataQueryCore.GetEndPeriod() != null)
             {
                 selectionGroup = new DataQuerySelectionGroupImpl(
-                    selections, dataQuery.GetStartPeriod(), dataQuery.GetEndPeriod());
+                    selections, dataQueryCore.GetStartPeriod(), dataQueryCore.GetEndPeriod());
             }
 
             return new DataQueryImpl(
                 keyFamily, 
-                dataQuery.UpdatedAfter, 
-                dataQuery.QueryDetail, 
-                dataQuery.MaxObs, 
-                dataQuery.IsOrderAsc, 
+                dataQueryCore.UpdatedAfter, 
+                dataQueryCore.QueryDetail, 
+                dataQueryCore.MaxObs, 
+                dataQueryCore.IsOrderAsc, 
                 dataProviders, 
                 dataflow, 
-                dataQuery.DimensionAtObservation, 
+                dataQueryCore.DimensionAtObservation, 
                 selectionGroup);
         }
 

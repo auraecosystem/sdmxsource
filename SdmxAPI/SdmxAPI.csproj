@@ -209,7 +209,6 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Header\IDatasetStructureReference.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Header\IHeader.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Header\IParty.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Model\Header\IContact.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\IContentConstraintModel.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\IErrorList.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\IFooterMessage.cs" />
@@ -449,6 +448,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IDataAndMetadataSetReference.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IIdentifiableRefObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IMaintainableRefObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IRestDataQuery.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IStructureQuery.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IStructureQueryMetadata.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IStructureReference.cs" />

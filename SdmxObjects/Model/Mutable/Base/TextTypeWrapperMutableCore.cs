@@ -45,6 +45,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
         }
 
+        public TextTypeWrapperMutableCore(string locale, string value) : 
+            base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextType))
+        {
+            this.locale = locale;
+            this.valueren = value;
+        }
+
         /// <summary>
         /// Initializes a new instance of the <see cref="TextTypeWrapperMutableCore"/> class.
         /// </summary>

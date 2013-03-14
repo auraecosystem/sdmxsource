@@ -29,7 +29,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     ///   The representation core.
     /// </summary>
     [Serializable]
-    public class RepresentationCore : SdmxObjectStructureCore, IRepresentation
+    public class RepresentationCore : SdmxStructureCore, IRepresentation
     {
         #region Static Fields
 

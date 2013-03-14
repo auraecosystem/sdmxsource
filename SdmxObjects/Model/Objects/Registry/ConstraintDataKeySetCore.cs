@@ -19,12 +19,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Util;
 
     /// <summary>
     ///   The constraint data key set core.
     /// </summary>
     [Serializable]
-    public class ConstraintDataKeySetCore : SdmxObjectStructureCore, IConstraintDataKeySet
+    public class ConstraintDataKeySetCore : SdmxStructureCore, IConstraintDataKeySet
     {
         #region Fields
 
@@ -56,7 +57,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             foreach (IConstrainedDataKeyMutableObject each in mutable.ConstrainedDataKeys)
             {
-                this.contstrainedKeys.Add(new ConstrainedDataKeyCore(each, this));
+                IConstrainedDataKey cdk = new ConstrainedDataKeyCore(each, this);
+                if (ObjectUtil.ValidCollection(cdk.KeyValues))
+                {
+                    this.contstrainedKeys.Add(cdk);
+                }
             }
         }
 
@@ -81,7 +86,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (DistinctKeyType currentKey in dataKeySetType.Key)
                 {
-                    this.contstrainedKeys.Add(new ConstrainedDataKeyCore(currentKey, this));
+                    IConstrainedDataKey cdk = new ConstrainedDataKeyCore(currentKey, this);
+                    if (ObjectUtil.ValidCollection(cdk.KeyValues))
+                    {
+                        this.contstrainedKeys.Add(cdk);
+                    }
+                }
+            }
+        }
+
+
+        public ConstraintDataKeySetCore(MetadataKeySetType mdKeySetType, IConstraintObject parent)
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKeyset), parent)
+        {
+            if (mdKeySetType.Key != null)
+            {
+                foreach (DistinctKeyType currentKey in mdKeySetType.Key)
+                {
+                    IConstrainedDataKey cdk = new ConstrainedDataKeyCore(currentKey, this);
+                    if (ObjectUtil.ValidCollection(cdk.KeyValues))
+                    {
+                        contstrainedKeys.Add(cdk);
+                    }
                 }
             }
         }
@@ -120,10 +146,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IConstraintDataKeySet)sdmxObject;
-                if (!this.Equivalent(this.contstrainedKeys, that.ConstrainedDataKeys))
+                if (!this.Equivalent(this.contstrainedKeys, that.ConstrainedDataKeys, includeFinalProperties))
                 {
                     return false;
                 }

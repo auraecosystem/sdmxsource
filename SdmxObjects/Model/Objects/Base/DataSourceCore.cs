@@ -24,7 +24,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     ///   The data source core.
     /// </summary>
     [Serializable]
-    public class DataSourceCore : SdmxObjectStructureCore, IDataSource
+    public class DataSourceCore : SdmxStructureCore, IDataSource
     {
         #region Fields
 

@@ -256,6 +256,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IComponentMapObject)sdmxObject;
@@ -269,12 +270,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                     return false;
                 }
 
-                if (!this.Equivalent(this.repMapRef, that.RepMapRef))
+                if (!this.Equivalent(this.repMapRef, that.RepMapRef, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternalAnnotable(that);
+                return this.DeepEqualsInternalAnnotable(that, includeFinalProperties);
             }
 
             return false;

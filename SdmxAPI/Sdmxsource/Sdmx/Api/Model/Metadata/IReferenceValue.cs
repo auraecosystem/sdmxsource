@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Metadata
         ///     Gets a value indicating whether the is a content constraint reference, if true getContentConstraintReference() will return a not null value
         /// </summary>
         /// <value> </value>
-        bool ContentConstriantReference { get; }
+        bool IsContentConstriantReference { get; }
 
         /// <summary>
         ///     Gets a list of data keys, will return an empty list if isDatasetReference() is false

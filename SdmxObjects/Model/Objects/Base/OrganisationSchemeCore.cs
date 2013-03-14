@@ -255,7 +255,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
         #region Implementation of IOrganisationScheme<TItem>
 
-        new public  IOrganisationSchemeMutableObject<TItem> MutableInstance { get; private set; }
+        IOrganisationSchemeMutableObject<IOrganisationMutableObject> IOrganisationScheme<TItem>.MutableInstance
+        {
+            get
+            {
+                throw new NotImplementedException();
+            }
+        }
 
         #endregion
     }

@@ -161,9 +161,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((IPrimaryMeasure)sdmxObject);
+                return this.DeepEqualsInternal((IPrimaryMeasure)sdmxObject, includeFinalProperties);
             }
 
             return false;

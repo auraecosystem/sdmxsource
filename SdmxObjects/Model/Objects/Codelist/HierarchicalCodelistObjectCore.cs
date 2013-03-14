@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (ValidationException e0)
             {
-                throw new ValidationException(e0, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e0, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -165,11 +165,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -178,7 +178,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (ValidationException e0)
             {
-                throw new ValidationException(e0, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e0, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -269,11 +269,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
             catch (Exception th1)
             {
-                throw new StructureException(th1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new StructureException(th1, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -282,7 +282,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (ValidationException e2)
             {
-                throw new ValidationException(e2, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e2, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -372,20 +372,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IHierarchicalCodelistObject)sdmxObject;
-                if (!this.Equivalent(this._hierarchies, that.Hierarchies))
+                if (!this.Equivalent(this._hierarchies, that.Hierarchies, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._codelistRef, that.CodelistRef))
+                if (!this.Equivalent(this._codelistRef, that.CodelistRef, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;
@@ -456,7 +458,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     {
                         if (hierarchyUrns.Contains(currentHierarhy.Urn))
                         {
-                            throw new ValidationException(ExceptionCode.DuplicateUrn, currentHierarhy.Urn);
+                            throw new ValidationException(ExceptionCode.DuplicateUrn, currentHierarhy);
                         }
 
                         hierarchyUrns.Add(currentHierarhy.Urn);
@@ -464,7 +466,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     catch (ValidationException e)
                     {
                         throw new ValidationException(
-                            e, ExceptionCode.FailValidation, new object[] { currentHierarhy.ToString() });
+                            e, ExceptionCode.FailValidation,  currentHierarhy);
                     }
                 }
             }

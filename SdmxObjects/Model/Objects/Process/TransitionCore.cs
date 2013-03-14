@@ -72,9 +72,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             this.condition = new List<ITextTypeWrapper>();
             this.targetStep = itemMutableObject.TargetStep;
-            if (itemMutableObject.Condition != null)
+            if (itemMutableObject.Conditions != null)
             {
-                foreach (ITextTypeWrapperMutableObject textTypeWrapperMutableObject in itemMutableObject.Condition)
+                foreach (ITextTypeWrapperMutableObject textTypeWrapperMutableObject in itemMutableObject.Conditions)
                 {
                     if (!string.IsNullOrWhiteSpace(textTypeWrapperMutableObject.Value))
                     {
@@ -217,10 +217,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ITransition)sdmxObject;
-                if (!this.Equivalent(this.condition, that.Condition))
+                if (!this.Equivalent(this.condition, that.Condition, includeFinalProperties))
                 {
                     return false;
                 }
@@ -235,7 +236,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;

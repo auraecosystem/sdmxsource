@@ -81,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Metadata
         /// Returns a list of data keys, will return an empty list if IsDatasetReference is false
         /// This will search the Target.IReportedAttribute for any that contain data keys, and will return null if none do.
         /// </summary>
-        List<IDataKey> TargetDataKeys { get; }
+        IList<IDataKey> TargetDataKeys { get; }
 
         #endregion
     }

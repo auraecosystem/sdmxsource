@@ -287,6 +287,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IConceptObject)sdmxObject;
@@ -305,12 +307,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                     return false;
                 }
 
-                if (!this.Equivalent(this.coreRepresentation, that.CoreRepresentation))
+                if (!this.Equivalent(this.coreRepresentation, that.CoreRepresentation, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that);
+                return this.DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;

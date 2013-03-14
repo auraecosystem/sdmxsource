@@ -24,7 +24,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     ///   The cube region core.
     /// </summary>
     [Serializable]
-    public class CubeRegionCore : SdmxObjectStructureCore, ICubeRegion
+    public class CubeRegionCore : SdmxStructureCore, ICubeRegion
     {
         #region Fields
 
@@ -64,7 +64,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (IKeyValuesMutable keyValuesMutable in mutable.KeyValues)
                 {
-                    this.keyValues.Add(new KeyValuesCore(keyValuesMutable, this));
+                    if (ObjectUtil.ValidCollection(keyValuesMutable.KeyValues))
+                    {
+                        this.keyValues.Add(new KeyValuesCore(keyValuesMutable, this));    
+                    }
+                    
                 }
             }
 
@@ -73,7 +77,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 foreach (IKeyValuesMutable keyValuesMutable in mutable.AttributeValues)
                 {
-                    this.attributeValues.Add(new KeyValuesCore(keyValuesMutable, this));
+                    if (ObjectUtil.ValidCollection(keyValuesMutable.KeyValues))
+                    {
+                        this.attributeValues.Add(new KeyValuesCore(keyValuesMutable, this));    
+                    }
                 }
             }
         }
@@ -166,6 +173,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        public ISet<string> GetValues(string componentId)
+        {
+           foreach(IKeyValues kvs in keyValues) {
+			if(kvs.Id.Equals(componentId)) {
+				return new HashSet<string>(kvs.Values);
+			}
+		}
+		foreach(IKeyValues kvs in attributeValues) 
+        {
+			if(kvs.Id.Equals(componentId)) {
+				return new HashSet<String>(kvs.Values);
+			}
+		}
+		    return new HashSet<String>();
+        }
+
         #endregion
 
         #region Public Methods and Operators
@@ -182,6 +205,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ICubeRegion)sdmxObject;

@@ -16,18 +16,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
     /// <summary>
     /// TODO: Update summary.
     /// </summary>
-    public interface IMetadataTargetKeyValues
+    public interface IMetadataTargetKeyValues : IKeyValues
     {
         /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>
-        List<ICrossReference> ObjectReferences { get; }
+        IList<ICrossReference> ObjectReferences { get; }
 
         /// <summary>
         /// 
         /// </summary>
         /// <returns></returns>
-        List<IDataSetReference> DatasetReferences { get; }
+        IList<IDataSetReference> DatasetReferences { get; }
     }
 }

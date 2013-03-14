@@ -30,7 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         /// <summary>
         ///   The description.
         /// </summary>
-        private readonly IList<ITextTypeWrapperMutableObject> _description;
+        private IList<ITextTypeWrapperMutableObject> _descriptions;
 
         /// <summary>
         ///   The local id.
@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         public ComputationMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Computation))
         {
-            this._description = new List<ITextTypeWrapperMutableObject>();
+            this._descriptions = new List<ITextTypeWrapperMutableObject>();
         }
 
         /// <summary>
@@ -74,18 +74,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         public ComputationMutableCore(IComputationObject objTarget)
             : base(objTarget)
         {
-            this._description = new List<ITextTypeWrapperMutableObject>();
+            this._descriptions = new List<ITextTypeWrapperMutableObject>();
             this._localId = objTarget.LocalId;
             this._softwareLanguage = objTarget.SoftwareLanguage;
             this._softwarePackage = objTarget.SoftwarePackage;
             this._softwareVersion = objTarget.SoftwareVersion;
             if (objTarget.Description != null)
             {
-                this._description = new List<ITextTypeWrapperMutableObject>();
+                this._descriptions = new List<ITextTypeWrapperMutableObject>();
 
                 foreach (ITextTypeWrapper currentTextType in objTarget.Description)
                 {
-                    this._description.Add(new TextTypeWrapperMutableCore(currentTextType));
+                    this._descriptions.Add(new TextTypeWrapperMutableCore(currentTextType));
                 }
             }
         }
@@ -97,11 +97,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         /// <summary>
         ///   Gets the description.
         /// </summary>
-        public virtual IList<ITextTypeWrapperMutableObject> Description
+        public virtual IList<ITextTypeWrapperMutableObject> Descriptions
         {
             get
             {
-                return this._description;
+                return this._descriptions;
+            }
+            set
+            {
+                this._descriptions = value;
             }
         }
 

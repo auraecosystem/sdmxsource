@@ -108,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         public CategorySchemeObjectCore(CategorySchemeType categoryScheme)
             : base(categoryScheme, _sdmxStructure)
         {
-            // base(categoryScheme, _sdmxStructure, categoryScheme.validTo, categoryScheme.validFrom, categoryScheme.version, Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base.SdmxObjectStructureCore.CreateTertiary(categoryScheme.IsSetIsFinal(),categoryScheme.IsFinal), categoryScheme.agencyID, categoryScheme.Id, categoryScheme.uri.ToString(), categoryScheme.Name, categoryScheme.Description, Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base.SdmxObjectStructureCore.CreateTertiary(categoryScheme.IsSetIsExternalReference(),categoryScheme.isExternalReference), categoryScheme.Annotations) {
+            // base(categoryScheme, _sdmxStructure, categoryScheme.validTo, categoryScheme.validFrom, categoryScheme.version, Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base.SdmxStructureCore.CreateTertiary(categoryScheme.IsSetIsFinal(),categoryScheme.IsFinal), categoryScheme.agencyID, categoryScheme.Id, categoryScheme.uri.ToString(), categoryScheme.Name, categoryScheme.Description, Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base.SdmxStructureCore.CreateTertiary(categoryScheme.IsSetIsExternalReference(),categoryScheme.isExternalReference), categoryScheme.Annotations) {
             try
             {
                 foreach (Category currentcategory in categoryScheme.Item)

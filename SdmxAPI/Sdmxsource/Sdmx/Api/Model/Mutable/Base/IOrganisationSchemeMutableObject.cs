@@ -16,7 +16,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
     /// <summary>
     /// TODO: Update summary.
     /// </summary>
-    public interface IOrganisationSchemeMutableObject<T> : IItemSchemeMutableObject<T> where T: IOrganisationMutableObject
+    public interface IOrganisationSchemeMutableObject<T> : IItemSchemeMutableObject<T>
+        where T : IOrganisationMutableObject
     {
         /// <summary>
         /// Returns a representation of itself in a bean which can not be modified, modifications to the mutable bean

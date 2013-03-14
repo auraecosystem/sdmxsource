@@ -133,10 +133,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ///     <p />
         ///     If null, then interpret as N/A
         /// </summary>
-        /// <returns>
-        ///     The <see cref="TertiaryBool" /> .
-        /// </returns>
-        TertiaryBool Sequence();
+        /// <value> The &lt; see cref= &quot; TertiaryBool &quot; / &gt; . </value>
+        TertiaryBool Sequence { get; }
 
         #endregion
     }

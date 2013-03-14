@@ -266,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   Gets the items.
         /// </summary>
-        public IList<TItem> Items
+        public IEnumerable<TItem> Items
         {
             get
             {
@@ -345,7 +345,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            return base.DeepEqualsInternal(itemSchemeObject);
+            return base.DeepEqualsInternal(itemSchemeObject, includeFinalProperties);
         }
 
         #endregion

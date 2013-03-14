@@ -85,5 +85,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         }
 
         #endregion
+
+        #region Overrides of ItemSchemeMutableCore<IReportingCategoryMutableObject,IReportingCategoryObject,IReportingTaxonomyObject>
+
+        public override IReportingCategoryMutableObject CreateItem(string id, string name)
+        {
+            IReportingCategoryMutableObject rcMut = new ReportingCategoryMutableCore();
+            rcMut.Id = id;
+            rcMut.AddName("en", name);
+            AddItem(rcMut);
+            return rcMut;
+        }
+
+        #endregion
     }
 }

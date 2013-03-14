@@ -68,14 +68,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
         #region Explicit Interface Properties
 
+       
+       
+
+        #endregion
+
+        #region Overrides of ItemSchemeMutableCore<IDataProviderMutableObject,IDataProvider,IDataProviderScheme>
+
+        public override IDataProviderMutableObject CreateItem(string id, string name)
+        {
+            IDataProviderMutableObject dataProviderMutableCore = new DataProviderMutableCore();
+            dataProviderMutableCore.Id = id;
+            dataProviderMutableCore.AddName("en", name);
+            AddItem(dataProviderMutableCore);
+            return dataProviderMutableCore;
+        }
+
+        #endregion
+
+        #region Implementation of IOrganisationSchemeMutableObject<out IDataProviderMutableObject>
         /// <summary>
         ///   Gets the immutable instance.
         /// </summary>
-        IMaintainableObject IMaintainableMutableObject.ImmutableInstance
+        IOrganisationScheme<IOrganisation> IOrganisationSchemeMutableObject<IDataProviderMutableObject>.ImmutableInstance
         {
             get
             {
-                return this.ImmutableInstance;
+                this.ImmutableInstance;
             }
         }
 

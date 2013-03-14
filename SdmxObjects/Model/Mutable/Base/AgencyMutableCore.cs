@@ -11,6 +11,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
     using System;
 
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -19,7 +20,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     ///   The agency mutable core.
     /// </summary>
     [Serializable]
-    public class AgencyMutableCore : ItemMutableCore, IAgencyMutableObject
+    public class AgencyMutableCore : OrganisationMutableObjectCore, IAgencyMutableObject
     {
         #region Constructors and Destructors
 

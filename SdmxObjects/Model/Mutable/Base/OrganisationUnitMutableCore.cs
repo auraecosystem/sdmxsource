@@ -11,6 +11,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
     using System;
 
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -19,8 +20,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     ///   The organisation unit mutable core.
     /// </summary>
     [Serializable]
-    public class OrganisationUnitMutableCore : ItemMutableCore, IOrganisationUnitMutableObject
+    public class OrganisationUnitMutableCore : OrganisationMutableObjectCore, IOrganisationUnitMutableObject
     {
+        private string _parentUnit; //TODO: Empty
+
         #region Constructors and Destructors
 
         /// <summary>
@@ -40,6 +43,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         public OrganisationUnitMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnit))
         {
+        }
+
+        #endregion
+
+        #region Implementation of IOrganisationUnitMutableObject
+
+        public string ParentUnit
+        {
+            get
+            {
+                return _parentUnit;
+            }
         }
 
         #endregion

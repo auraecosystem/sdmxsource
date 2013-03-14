@@ -672,7 +672,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             /* foreach */
             foreach (IMaintainableObject maint in maintainableObjects)
             {
-                ProcessMaintainable(returnType, maint.AsReference(), null);
+                ProcessMaintainable(returnType, maint.AsReference, null);
             }
         }
 

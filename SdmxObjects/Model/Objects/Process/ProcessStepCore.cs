@@ -135,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -207,7 +207,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -382,35 +382,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IProcessStepObject)sdmxObject;
-                if (!this.Equivalent(this.input, that.Input))
+                if (!this.Equivalent(this.input, that.Input, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.output, that.Output))
+                if (!this.Equivalent(this.output, that.Output, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.transitions, that.Transitions))
+                if (!this.Equivalent(this.transitions, that.Transitions, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.processSteps, that.ProcessSteps))
+                if (!this.Equivalent(this.processSteps, that.ProcessSteps, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.computation, that.Computation))
+                if (!this.Equivalent(this.computation, that.Computation, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that);
+                return this.DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;

@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     ///   The representation map ref core.
     /// </summary>
     [Serializable]
-    public class RepresentationMapRefCore : SdmxObjectStructureCore, IRepresentationMapRef
+    public class RepresentationMapRefCore : SdmxStructureCore, IRepresentationMapRef
     {
         #region Fields
 
@@ -315,6 +315,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IRepresentationMapRef)sdmxObject;

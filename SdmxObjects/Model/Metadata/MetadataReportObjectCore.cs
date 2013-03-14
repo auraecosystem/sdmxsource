@@ -9,15 +9,23 @@
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 {
+    #region Using directives
+
     using System;
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
+
+    using TargetType = Org.Sdmxsource.Sdmx.Api.Constants.TargetType;
+
+    #endregion
 
     /// <summary>
     ///   The metadata report dataStructureObject core.
@@ -38,26 +46,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         private readonly IList<IReportedAttributeObject> reportedAttributes;
 
         /// <summary>
-        ///   The target.
+        ///   The _target.
         /// </summary>
-        private readonly ITarget target;
+        private readonly ITarget _target;
 
         #endregion
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
+
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MetadataReportObjectCore"/> class.
+        ///   Initializes a new instance of the <see cref="MetadataReportObjectCore" /> class.
         /// </summary>
-        /// <param name="parent">
-        /// The parent. 
-        /// </param>
-        /// <param name="report">
-        /// The dataStructureObject. 
-        /// </param>
+        /// <param name="parent"> The parent. </param>
+        /// <param name="report"> The dataStructureObject. </param>
         public MetadataReportObjectCore(IMetadataSet parent, ReportType report)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataReport), parent)
         {
@@ -65,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             this.id = report.id;
             if (report.Target != null)
             {
-                this.target = new TargetObjectCore(this, report.Target);
+                this._target = new TargetObjectCore(this, report.Target);
             }
 
             if (report.AttributeSet != null)
@@ -89,6 +94,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////VALIDATION                             //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
+
         #region Public Properties
 
         /// <summary>
@@ -114,13 +120,101 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         }
 
         /// <summary>
-        ///   Gets the target.
+        ///   Gets the _target.
         /// </summary>
         public virtual ITarget Target
         {
             get
             {
-                return this.target;
+                return this._target;
+            }
+        }
+
+        public ISet<TargetType> Targets
+        {
+            get
+            {
+                ISet<TargetType> targets = new HashSet<TargetType>();
+                foreach (IReferenceValue rv in _target.ReferenceValues)
+                {
+                    targets.Add(rv.TargetType);
+                }
+                return targets;
+            }
+        }
+
+        public string TargetDatasetId
+        {
+            get
+            {
+                foreach (IReferenceValue rv in _target.ReferenceValues)
+                {
+                    if (rv.TargetType == TargetType.Dataset)
+                    {
+                        return rv.DatasetId;
+                    }
+                }
+                return null;
+            }
+        }
+
+        public ISdmxDate TargetReportPeriod
+        {
+            get
+            {
+                foreach (IReferenceValue rv in _target.ReferenceValues)
+                {
+                    if (rv.TargetType == TargetType.ReportPeriod)
+                    {
+                        return rv.ReportPeriod;
+                    }
+                }
+                return null;
+            }
+        }
+
+        public ICrossReference TargetIdentifiableReference
+        {
+            get
+            {
+                foreach (IReferenceValue rv in _target.ReferenceValues)
+                {
+                    if (rv.TargetType == TargetType.Identifiable)
+                    {
+                        return rv.IdentifiableReference;
+                    }
+                }
+                return null;
+            }
+        }
+
+        public ICrossReference TargetContentConstraintReference
+        {
+            get
+            {
+                foreach (IReferenceValue rv in _target.ReferenceValues)
+                {
+                    if (rv.TargetType == TargetType.Constraint)
+                    {
+                        return rv.ContentConstraintReference;
+                    }
+                }
+                return null;
+            }
+        }
+
+        public IList<IDataKey> TargetDataKeys
+        {
+            get
+            {
+                foreach (IReferenceValue rv in _target.ReferenceValues)
+                {
+                    if (rv.TargetType == TargetType.DataKey)
+                    {
+                        return rv.DataKeys;
+                    }
+                }
+                return null;
             }
         }
 
@@ -139,7 +233,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 throw new ValidationException("Metadata Report must have an Id");
             }
 
-            if (this.target == null)
+            if (this._target == null)
             {
                 throw new ValidationException("Metadata Report must have a Target");
             }

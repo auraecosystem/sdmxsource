@@ -75,6 +75,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
         }
 
+     
+        #endregion
+
+        #region Overrides of ItemSchemeMutableCore<IAgencyMutableObject,IAgency,IAgencyScheme>
+
+        public override IAgencyMutableObject CreateItem(string id, string name)
+        {
+            IAgencyMutableObject acy = new AgencyMutableCore();
+            acy.Id = id;
+            acy.AddName("en", name);
+            this.AddItem(acy);
+            return acy;
+        }
+
+        #endregion
+
+        #region Implementation of IOrganisationSchemeMutableObject<IAgencyMutableObject>
+
+       
+
+        #endregion
+
+        #region Implementation of IOrganisationSchemeMutableObject<IAgencyMutableObject>
+
+        IOrganisationScheme<IOrganisation> IOrganisationSchemeMutableObject<IAgencyMutableObject>.ImmutableInstance
+        {
+            get
+            {
+                return this.ImmutableInstance;
+            }
+        }
+
         #endregion
     }
 }

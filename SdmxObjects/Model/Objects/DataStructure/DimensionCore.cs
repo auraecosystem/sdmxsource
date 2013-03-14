@@ -114,9 +114,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                 this.ValidateDimension();
             }
-            catch (Exception)
+            catch (Exception e)
             {
-                throw new ValidationException("IsError creating structure: " + this);
+                throw new ValidationException(e, "IsError creating structure: " + this);
             }
         }
 
@@ -497,6 +497,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IDimension)sdmxObject;
@@ -520,7 +521,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;
@@ -653,6 +654,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (this.measureDimension)
             {
+                base.StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MeasureDimension);
+
                 if (this.Representation == null || this.Representation.Representation == null)
                 {
                     throw new ValidationException("Measure Dimensions missing representation");

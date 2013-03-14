@@ -249,9 +249,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             this.id = queryString[3];
 
-            if (queryString.Length < 5)
+            if (queryString.Length > 4)
             {
-                throw new ValidationException("Schema query expected to contain Version as the fifth argument");
+                version = queryString[4];
+                if (version.Equals("latest", StringComparison.InvariantCultureIgnoreCase))
+                {
+                    version = null;
+                }
             }
 
             this.version = queryString[4];

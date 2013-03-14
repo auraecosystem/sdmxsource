@@ -167,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                 }
             }
 
-            var dataQuery = new RESTDataQuery(queryPrefix.Split('/'), queryParameters);
+            var dataQuery = new RESTDataQueryCore(queryPrefix.Split('/'), queryParameters);
             return this._dataQueryBuilder.BuildDataQuery(dataQuery, beanRetrievalManager);
         }
 

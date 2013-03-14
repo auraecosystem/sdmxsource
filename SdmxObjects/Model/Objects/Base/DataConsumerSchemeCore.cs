@@ -234,7 +234,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((IDataConsumerScheme)sdmxObject);
+                return this.DeepEqualsInternal((IDataConsumerScheme)sdmxObject, includeFinalProperties);
             }
 
             return false;

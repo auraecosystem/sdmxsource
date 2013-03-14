@@ -24,7 +24,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     ///   The item map core.
     /// </summary>
     [Serializable]
-    public class ItemMapCore : SdmxObjectStructureCore, IItemMap
+    public class ItemMapCore : SdmxStructureCore, IItemMap
     {
         #region Fields
 
@@ -158,6 +158,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IItemMap)sdmxObject;

@@ -29,7 +29,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         /// <summary>
         ///   The key family ref.
         /// </summary>
-        private IStructureReference keyFamilyRef;
+        private IStructureReference dataStructureReference;
 
         #endregion
 
@@ -43,6 +43,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
         }
 
+        public DataflowMutableCore(IDataStructureObject dataStructure) : base(dataStructure)
+        {
+            base.StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow);
+            this.dataStructureReference = dataStructure.AsReference;
+        }
+
         /// <summary>
         /// Initializes a new instance of the <see cref="DataflowMutableCore"/> class.
         /// </summary>
@@ -54,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             if (objTarget.DataStructureRef != null)
             {
-                this.keyFamilyRef = objTarget.DataStructureRef.CreateMutableInstance();
+                this.dataStructureReference = objTarget.DataStructureRef.CreateMutableInstance();
             }
         }
 
@@ -69,12 +75,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this.keyFamilyRef;
+                return this.dataStructureReference;
             }
 
             set
             {
-                this.keyFamilyRef = value;
+                this.dataStructureReference = value;
             }
         }
 

@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new ValidationException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -114,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
 
             if (LOG.IsDebugEnabled)
@@ -158,7 +158,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new ValidationException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -167,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
 
             if (LOG.IsDebugEnabled)
@@ -273,7 +273,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new ValidationException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -282,7 +282,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
 
             if (LOG.IsDebugEnabled)
@@ -406,6 +406,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IProvisionAgreementObject)sdmxObject;
@@ -419,7 +420,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;
@@ -481,6 +482,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             base.ValidateAgencyId();
         }
 
+        protected internal override void ValidateIdentifiableAttributes()
+        {
+            if (this.Id == null)
+            {
+                this.Id = Guid.NewGuid().ToString();
+            }
+            base.ValidateIdentifiableAttributes();
+        }
+
+        protected internal override void ValidateId(bool startWithIntAllowed)
+        {
+            if (!ObjectUtil.ValidString(Id))
+            {
+                Id = Guid.NewGuid().ToString();
+            }
+            base.ValidateId(startWithIntAllowed);
+        }
         #endregion
     }
 }

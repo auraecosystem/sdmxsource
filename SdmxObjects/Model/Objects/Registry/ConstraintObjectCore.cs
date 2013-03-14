@@ -9,7 +9,10 @@
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 {
+    #region Using directives
+
     using System;
+    using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
@@ -22,17 +25,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
 
+    #endregion
+
     /// <summary>
-    /// The constraint object core.
+    ///   The constraint object core.
     /// </summary>
-    /// <typeparam name="T">Generic type param of type IMaintainableObject
-    /// </typeparam>
-    /// <typeparam name="K">Generic type param of type IMaintainableMutableObject
-    /// </typeparam>
+    /// <typeparam name="T"> Generic type param of type IMaintainableObject </typeparam>
+    /// <typeparam name="K"> Generic type param of type IMaintainableMutableObject </typeparam>
     [Serializable]
     public abstract class ConstraintObjectCore<T, K> : MaintainableObjectCore<T, K>, IConstraintObject
-        where T : IMaintainableObject 
-        where K : IMaintainableMutableObject
+        where T : IMaintainableObject where K : IMaintainableMutableObject
     {
         #region Fields
 
@@ -44,74 +46,82 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///   The _excluded series keys.
         /// </summary>
-        private readonly IConstraintDataKeySet _excludedSeriesKeys;
+        private IConstraintDataKeySet _excludedSeriesKeys;
 
         /// <summary>
         ///   The _included series keys.
         /// </summary>
-        private readonly IConstraintDataKeySet _includedSeriesKeys;
+        private IConstraintDataKeySet _includedSeriesKeys;
+
+        private readonly IConstraintDataKeySet _includedMetadataKeys;
+
+        private readonly IConstraintDataKeySet _excludedMetadataKeys;
 
         #endregion
 
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConstraintObjectCore{T,K}"/> class.
+        ///   Initializes a new instance of the <see cref="ConstraintObjectCore{T,K}" /> class.
         /// </summary>
-        /// <param name="agencyScheme">
-        /// The agencySchemeMutable. 
-        /// </param>
-        /// <param name="actualLocation">
-        /// The actual location. 
-        /// </param>
-        /// <param name="isServiceUrl">
-        /// The is service url. 
-        /// </param>
+        /// <param name="agencyScheme"> The agencySchemeMutable. </param>
+        /// <param name="actualLocation"> The actual location. </param>
+        /// <param name="isServiceUrl"> The is service url. </param>
         public ConstraintObjectCore(IMaintainableObject agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConstraintObjectCore{T,K}"/> class.
+        ///   Initializes a new instance of the <see cref="ConstraintObjectCore{T,K}" /> class.
         /// </summary>
-        /// <param name="itemMutableObject">
-        /// The agencySchemeMutable. 
-        /// </param>
+        /// <param name="itemMutableObject"> The agencySchemeMutable. </param>
         public ConstraintObjectCore(IConstraintMutableObject itemMutableObject)
             : base(itemMutableObject)
         {
-            if (itemMutableObject.IncludedSeriesKeys != null && itemMutableObject.IncludedSeriesKeys.ConstrainedDataKeys != null
+            if (itemMutableObject.IncludedSeriesKeys != null
+                && itemMutableObject.IncludedSeriesKeys.ConstrainedDataKeys != null
                 && itemMutableObject.IncludedSeriesKeys.ConstrainedDataKeys.Count > 0)
             {
                 this._includedSeriesKeys = new ConstraintDataKeySetCore(itemMutableObject.IncludedSeriesKeys, this);
             }
 
-            if (itemMutableObject.ExcludedSeriesKeys != null && itemMutableObject.ExcludedSeriesKeys.ConstrainedDataKeys != null
+            if (itemMutableObject.ExcludedSeriesKeys != null
+                && itemMutableObject.ExcludedSeriesKeys.ConstrainedDataKeys != null
                 && itemMutableObject.ExcludedSeriesKeys.ConstrainedDataKeys.Count > 0)
             {
                 this._excludedSeriesKeys = new ConstraintDataKeySetCore(itemMutableObject.ExcludedSeriesKeys, this);
+            }
+
+            if (itemMutableObject.IncludedMetadataKeys != null
+                && itemMutableObject.IncludedMetadataKeys.ConstrainedDataKeys != null
+                && itemMutableObject.IncludedMetadataKeys.ConstrainedDataKeys.Count > 0)
+            {
+                this._includedMetadataKeys = new ConstraintDataKeySetCore(itemMutableObject.IncludedSeriesKeys, this);
+            }
+
+            if (itemMutableObject.ExcludedMetadataKeys != null
+                && itemMutableObject.ExcludedMetadataKeys.ConstrainedDataKeys != null
+                && itemMutableObject.ExcludedMetadataKeys.ConstrainedDataKeys.Count > 0)
+            {
+                this._excludedMetadataKeys = new ConstraintDataKeySetCore(itemMutableObject.ExcludedSeriesKeys, this);
             }
 
             if (itemMutableObject.ConstraintAttachment != null)
             {
                 this._constraintAttachment = new ConstraintAttachmentCore(itemMutableObject.ConstraintAttachment, this);
             }
+
+            Validate();
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConstraintObjectCore{T,K}"/> class.
+        ///   Initializes a new instance of the <see cref="ConstraintObjectCore{T,K}" /> class.
         /// </summary>
-        /// <param name="createdFrom">
-        /// The created from. 
-        /// </param>
-        /// <param name="structureType">
-        /// The structure type. 
-        /// </param>
+        /// <param name="createdFrom"> The created from. </param>
+        /// <param name="structureType"> The structure type. </param>
         /// ///
-        /// <exception cref="UnsupportedException">
-        /// Throws UnsupportedException.
-        /// </exception>
+        /// <exception cref="UnsupportedException">Throws UnsupportedException.</exception>
         public ConstraintObjectCore(ConstraintType createdFrom, SdmxStructureType structureType)
             : base(createdFrom, structureType)
         {
@@ -120,43 +130,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 var includedKeySet = new DataKeySetType();
                 var excludedKeySet = new DataKeySetType();
 
-                foreach (DataKeySetType currentDataKeySet in createdFrom.DataKeySet)
-                {
-                    if (currentDataKeySet.isIncluded)
-                    {
-                        foreach (DistinctKeyType currentKey in currentDataKeySet.Key)
-                        {
-                            if (currentKey.include && currentKey.include != true)
-                            {
-                                excludedKeySet.Key.Add(currentKey);
-                            }
-                            else
-                            {
-                                includedKeySet.Key.Add(currentKey);
-                            }
-                        }
-                    }
-                    else
-                    {
-                        foreach (DistinctKeyType currentKey0 in currentDataKeySet.Key)
-                        {
-                            if (currentKey0.include && currentKey0.include != true)
-                            {
-                                excludedKeySet.Key.Add(currentKey0);
-                            }
-                            else
-                            {
-                                includedKeySet.Key.Add(currentKey0);
-                            }
-                        }
-                    }
-                }
+                PopulateKeySets(createdFrom.DataKeySet, includedKeySet, excludedKeySet);
 
                 if (includedKeySet.Key.Count > 0)
                 {
                     this._includedSeriesKeys = new ConstraintDataKeySetCore(includedKeySet, this);
                 }
-
                 if (excludedKeySet.Key.Count > 0)
                 {
                     this._excludedSeriesKeys = new ConstraintDataKeySetCore(excludedKeySet, this);
@@ -165,13 +144,109 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (ObjectUtil.ValidCollection(createdFrom.MetadataKeySet))
             {
-                // FUNC Unsupported 2.1 MetadataKeySet
-                throw new UnsupportedException(ExceptionCode.Unsupported, "AttachmentConstraint - MetadataKeySet");
-            }
+                var includedMetadataKeySet = new DataKeySetType();
+                var excludedMetadataKeySet = new DataKeySetType();
 
+                PopulateMetadataKeySets(createdFrom.MetadataKeySet, includedMetadataKeySet, excludedMetadataKeySet);
+
+                if (includedMetadataKeySet.Key.Count > 0)
+                {
+                    this._includedMetadataKeys = new ConstraintDataKeySetCore(includedMetadataKeySet, this);
+                }
+                if (excludedMetadataKeySet.Key.Count > 0)
+                {
+                    this._excludedMetadataKeys = new ConstraintDataKeySetCore(excludedMetadataKeySet, this);
+                }
+            }
             if (createdFrom.ConstraintAttachment != null)
             {
                 this._constraintAttachment = new ConstraintAttachmentCore(createdFrom.ConstraintAttachment, this);
+            }
+
+            Validate();
+        }
+
+        private void PopulateMetadataKeySets(
+            IList<MetadataKeySetType> allKeys, DataKeySetType includedKeySet, DataKeySetType excludedKeySet)
+        {
+            foreach (MetadataKeySetType currentDataKeySet in allKeys)
+            {
+                if (currentDataKeySet.isIncluded)
+                {
+                    foreach (DistinctKeyType currentKey in currentDataKeySet.Key)
+                    {
+                        if (!currentKey.include)
+                        {
+                            excludedKeySet.Key.Add(currentKey);
+                        }
+                        else
+                        {
+                            includedKeySet.Key.Add(currentKey);
+                        }
+                    }
+                }
+                else
+                {
+                    foreach (DistinctKeyType currentKey in currentDataKeySet.Key)
+                    {
+                        if (!currentKey.include)
+                        {
+                            excludedKeySet.Key.Add(currentKey);
+                        }
+                        else
+                        {
+                            includedKeySet.Key.Add(currentKey);
+                        }
+                    }
+                }
+            }
+        }
+
+        private void PopulateKeySets(
+            IList<DataKeySetType> allKeys, DataKeySetType includedKeySet, DataKeySetType excludedKeySet)
+        {
+            foreach (DataKeySetType currentDataKeySet in allKeys)
+            {
+                if (currentDataKeySet.isIncluded)
+                {
+                    foreach (DistinctKeyType currentKey in currentDataKeySet.Key)
+                    {
+                        if (!currentKey.include)
+                        {
+                            excludedKeySet.Key.Add(currentKey);
+                        }
+                        else
+                        {
+                            includedKeySet.Key.Add(currentKey);
+                        }
+                    }
+                }
+                else
+                {
+                    foreach (DistinctKeyType currentKey in currentDataKeySet.Key)
+                    {
+                        if (!currentKey.include)
+                        {
+                            excludedKeySet.Key.Add(currentKey);
+                        }
+                        else
+                        {
+                            includedKeySet.Key.Add(currentKey);
+                        }
+                    }
+                }
+            }
+        }
+
+        private void Validate()
+        {
+            if (_includedSeriesKeys != null && !ObjectUtil.ValidCollection(_includedSeriesKeys.ConstrainedDataKeys))
+            {
+                this._includedSeriesKeys = null;
+            }
+            if (_excludedSeriesKeys != null && !ObjectUtil.ValidCollection(_excludedSeriesKeys.ConstrainedDataKeys))
+            {
+                this._excludedSeriesKeys = null;
             }
         }
 
@@ -212,40 +287,58 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        public IConstraintDataKeySet IncludedMetadataKeys
+        {
+            get
+            {
+                return _includedMetadataKeys;
+            }
+        }
+
+        public IConstraintDataKeySet ExcludedMetadataKeys
+        {
+            get
+            {
+                return _excludedMetadataKeys;
+            }
+        }
+
         #endregion
 
         #region Methods
 
         /// <summary>
-        /// The deep equals internal.
+        ///   The deep equals internal.
         /// </summary>
-        /// <param name="constraintObject">
-        /// The agencySchemeMutable. 
-        /// </param>
-        /// <returns>
-        /// The <see cref="bool"/> . 
-        /// </returns>
-        protected internal bool DeepEqualsInternal(IConstraintObject constraintObject)
+        /// <param name="constraintObject"> The agencySchemeMutable. </param>
+        /// <param name="includeFinalProperties"> </param>
+        /// <returns> The <see cref="bool" /> . </returns>
+        protected internal bool DeepEqualsInternal(IConstraintObject constraintObject, bool includeFinalProperties)
         {
+            if (constraintObject == null)
+            {
+                return false;
+            }
+
             if (constraintObject.StructureType == this.StructureType)
             {
                 IConstraintObject that = constraintObject;
-                if (!this.Equivalent(this._includedSeriesKeys, that.IncludedSeriesKeys))
+                if (!this.Equivalent(this._includedSeriesKeys, that.IncludedSeriesKeys, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._excludedSeriesKeys, that.ExcludedSeriesKeys))
+                if (!this.Equivalent(this._excludedSeriesKeys, that.ExcludedSeriesKeys, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._constraintAttachment, that.ConstraintAttachment))
+                if (!this.Equivalent(this._constraintAttachment, that.ConstraintAttachment, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return DeepEqualsInternal(that);
+                return DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;

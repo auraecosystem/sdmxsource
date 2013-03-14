@@ -13,8 +13,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
 
@@ -244,6 +246,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             }
 
             this._dimensionList.AddDimension(dimension);
+        }
+
+        public IDimensionMutableObject AddDimension(IStructureReference conceptRef, IStructureReference codelistRef)
+        {
+            IDimensionMutableObject newDimension = new DimensionMutableCore();
+            newDimension.ConceptRef = conceptRef;
+            if (codelistRef != null)
+            {
+                IRepresentationMutableObject representation = new RepresentationMutableCore();
+                representation.Representation = codelistRef;
+                newDimension.Representation = representation;
+            }
+            this.AddDimension(newDimension);
+            return newDimension;
+        }
+
+        public IPrimaryMeasureMutableObject AddPrimaryMeasure(IStructureReference conceptRef)
+        {
+            IPrimaryMeasureMutableObject primaryMeasure = new PrimaryMeasureMutableCore();
+            primaryMeasure.ConceptRef = conceptRef;
+            PrimaryMeasure = primaryMeasure;
+            return primaryMeasure;
         }
 
         /// <summary>

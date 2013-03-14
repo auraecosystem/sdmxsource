@@ -77,7 +77,7 @@ namespace SdmxApiTests.UtilTests
         {
             Action<IMaintainableObject, ISet<IMaintainableObject>> action = (maintainableObject, maintainableObjects) =>
                 {
-                    Assert.AreEqual(1, MaintainableUtil<IMaintainableObject>.FindMatches(maintainableObjects, maintainableObject.AsReference()).Count);
+                    Assert.AreEqual(1, MaintainableUtil<IMaintainableObject>.FindMatches(maintainableObjects, maintainableObject.AsReference).Count);
                     Assert.AreEqual(
                         1, 
                         MaintainableUtil<IMaintainableObject>.FindMatches(maintainableObjects, new StructureReferenceImpl(maintainableObject.AgencyId, maintainableObject.Id, maintainableObject.Version, maintainableObject.StructureType)).Count);
@@ -117,7 +117,7 @@ namespace SdmxApiTests.UtilTests
         {
             Action<IMaintainableObject, ISet<IMaintainableObject>> action = (maintainableObject, maintainableObjects) =>
                 {
-                    Assert.AreEqual(1, MaintainableUtil<IMaintainableObject>.FindMatches(maintainableObjects, maintainableObject.AsReference()).Count);
+                    Assert.AreEqual(1, MaintainableUtil<IMaintainableObject>.FindMatches(maintainableObjects, maintainableObject.AsReference).Count);
                     Assert.AreEqual(
                         1, 
                         MaintainableUtil<IMaintainableObject>.FindMatches(
@@ -162,9 +162,9 @@ namespace SdmxApiTests.UtilTests
         {
             Action<IMaintainableObject, ISet<IMaintainableObject>> action = (maintainableObject, maintainableObjects) =>
                 {
-                    IMaintainableObject resolveReference = MaintainableUtil<IMaintainableObject>.ResolveReference(maintainableObjects, maintainableObject.AsReference());
+                    IMaintainableObject resolveReference = MaintainableUtil<IMaintainableObject>.ResolveReference(maintainableObjects, maintainableObject.AsReference);
                     Assert.AreEqual(maintainableObject, resolveReference);
-                    resolveReference = MaintainableUtil<IMaintainableObject>.ResolveReference(maintainableObjects, maintainableObject.AsReference().MaintainableReference);
+                    resolveReference = MaintainableUtil<IMaintainableObject>.ResolveReference(maintainableObjects, maintainableObject.AsReference.MaintainableReference);
                     Assert.AreEqual(maintainableObject, resolveReference);
                 };
 
@@ -186,9 +186,9 @@ namespace SdmxApiTests.UtilTests
         {
             Action<IMaintainableObject, ISet<IMaintainableObject>> action = (maintainableObject, maintainableObjects) =>
                 {
-                    IMaintainableObject resolveReference = MaintainableUtil<IMaintainableObject>.ResolveReference(maintainableObjects, maintainableObject.AsReference());
+                    IMaintainableObject resolveReference = MaintainableUtil<IMaintainableObject>.ResolveReference(maintainableObjects, maintainableObject.AsReference);
                     Assert.AreEqual(maintainableObject, resolveReference);
-                    resolveReference = MaintainableUtil<IMaintainableObject>.ResolveReference(maintainableObjects, maintainableObject.AsReference().MaintainableReference);
+                    resolveReference = MaintainableUtil<IMaintainableObject>.ResolveReference(maintainableObjects, maintainableObject.AsReference.MaintainableReference);
                     Assert.AreEqual(maintainableObject, resolveReference);
                 };
 

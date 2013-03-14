@@ -15,6 +15,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 
@@ -34,6 +35,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         #region Constructors and Destructors
+
+        public AttachmentConstraintObjectCore(IAttachmentConstraintMutableObject attachment) : base(attachment)
+        {
+            
+        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AttachmentConstraintObjectCore"/> class.
@@ -103,9 +109,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((IAttachmentConstraintObject)sdmxObject);
+                return this.DeepEqualsInternal((IAttachmentConstraintObject)sdmxObject, includeFinalProperties);
             }
 
             return false;

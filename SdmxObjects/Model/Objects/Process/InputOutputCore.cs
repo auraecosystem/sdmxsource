@@ -139,6 +139,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IInputOutputObject)sdmxObject;
@@ -152,7 +153,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                     return false;
                 }
 
-                return this.DeepEqualsInternalAnnotable(that);
+                return this.DeepEqualsInternalAnnotable(that, includeFinalProperties);
             }
 
             return false;

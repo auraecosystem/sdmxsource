@@ -16,6 +16,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Util;
 
@@ -26,6 +27,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     {
         #region Fields
 
+        private IDataStructureObject _dataStructure;
+        private IDataflowObject _dataflow;
+        
         /// <summary>
         ///   The _attribute map.
         /// </summary>
@@ -98,36 +102,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <summary>
         /// Initializes a new instance of the <see cref="KeyableImpl"/> class.
         /// </summary>
-        /// <param name="key0">
+        /// <param name="key">
         /// The key 0. 
         /// </param>
-        /// <param name="attributes1">
+        /// <param name="attributes">
         /// The attributes 1. 
         /// </param>
-        /// <param name="timeFormat2">
+        /// <param name="timeFormat">
         /// The time format 2. 
         /// </param>
-        /// <param name="crossSectionConcept3">
+        /// <param name="crossSectionConcept">
         /// The cross section concept 3. 
         /// </param>
-        /// <param name="obsTime4">
+        /// <param name="obsTime">
         /// The obs time 4. 
         /// </param>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
         public KeyableImpl(
-            IList<IKeyValue> key0, 
-            IList<IKeyValue> attributes1, 
-            TimeFormat timeFormat2, 
-            string crossSectionConcept3, 
-            string obsTime4)
-            : this(key0, attributes1, null, timeFormat2)
+            IDataflowObject dataflowObject, 
+            IDataStructureObject dataStructureObject,
+            IList<IKeyValue> key, IList<IKeyValue> attributes, 
+            TimeFormat timeFormat, 
+            string crossSectionConcept, 
+            string obsTime)
+            : this(dataflowObject, dataStructureObject, key, attributes, null, timeFormat)
         {
             this._isTimeSeries = false;
-            this._crossSectionConcept = crossSectionConcept3;
-            this._obsTime = obsTime4;
-            if (obsTime4 == null)
+            this._crossSectionConcept = crossSectionConcept;
+            this._obsTime = obsTime;
+            if (obsTime == null)
             {
                 throw new ValidationException("Cross sectional dataset missing time value for key : " + this);
             }
@@ -136,83 +141,94 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <summary>
         /// Initializes a new instance of the <see cref="KeyableImpl"/> class.
         /// </summary>
-        /// <param name="key0">
+        /// <param name="key">
         /// The key 0. 
         /// </param>
-        /// <param name="attributes1">
+        /// <param name="attributes">
         /// The attributes 1. 
         /// </param>
-        /// <param name="timeFormat2">
+        /// <param name="timeFormat">
         /// The time format 2. 
         /// </param>
-        public KeyableImpl(IList<IKeyValue> key0, IList<IKeyValue> attributes1, TimeFormat timeFormat2)
-            : this(key0, attributes1, null, timeFormat2)
+        public KeyableImpl(IDataflowObject dataflowObject,
+            IDataStructureObject dataStructureObject, IList<IKeyValue> key, IList<IKeyValue> attributes, TimeFormat timeFormat)
+            : this(dataflowObject, dataStructureObject, key, attributes, null, timeFormat)
         {
         }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="KeyableImpl"/> class.
         /// </summary>
-        /// <param name="key0">
+        /// <param name="key">
         /// The key 0. 
         /// </param>
-        /// <param name="attributes1">
+        /// <param name="attributes">
         /// The attributes 1. 
         /// </param>
-        /// <param name="groupName2">
+        /// <param name="groupName">
         /// The group name 2. 
         /// </param>
-        public KeyableImpl(IList<IKeyValue> key0, IList<IKeyValue> attributes1, string groupName2)
-            : this(key0, attributes1, groupName2, default(TimeFormat))
+        public KeyableImpl(IDataflowObject dataflowObject,
+            IDataStructureObject dataStructureObject, IList<IKeyValue> key, IList<IKeyValue> attributes, string groupName)
+            : this(dataflowObject, dataStructureObject, key, attributes, groupName, default(TimeFormat))
         {
         }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="KeyableImpl"/> class.
         /// </summary>
-        /// <param name="key0">
+        /// <param name="key">
         /// The key 0. 
         /// </param>
-        /// <param name="attributes1">
+        /// <param name="attributes">
         /// The attributes 1. 
         /// </param>
-        /// <param name="groupName2">
+        /// <param name="groupName">
         /// The group name 2. 
         /// </param>
-        /// <param name="timeFormat3">
+        /// <param name="timeFormat">
         /// The time format 3. 
         /// </param>
-        public KeyableImpl(
-            IList<IKeyValue> key0, IList<IKeyValue> attributes1, string groupName2, TimeFormat timeFormat3)
+        public KeyableImpl(IDataflowObject dataflowObject,
+            IDataStructureObject dataStructureObject,
+            IList<IKeyValue> key, IList<IKeyValue> attributes, string groupName, TimeFormat timeFormat)
         {
+            this._dataStructure = dataStructureObject;
+            this._dataflow = dataflowObject;
             this._attributes = new List<IKeyValue>();
             this._key = new List<IKeyValue>();
             this._attributeMap = new Dictionary<string, IKeyValue>();
             this._keyMap = new Dictionary<string, string>();
             this._isTimeSeries = true;
-            this._series = string.IsNullOrWhiteSpace(groupName2);
 
-            if (attributes1 != null)
+            if (_dataStructure == null)
             {
-                this._attributes = attributes1;
+                throw new ArgumentException("Data Structure can not be null");
+            }
 
-                foreach (IKeyValue currentKv in attributes1)
+            this._series = string.IsNullOrWhiteSpace(groupName);
+
+            if (attributes != null)
+            {
+                this._attributes = new List<IKeyValue>(attributes);
+
+                foreach (IKeyValue currentKv in attributes)
                 {
                     this._attributeMap.Add(currentKv.Concept, currentKv);
                 }
             }
 
-            if (key0 != null)
+            if (key != null)
             {
-                this._key = key0;
-                foreach (IKeyValue currentKv4 in key0)
+                this._key = new List<IKeyValue>(key);
+                foreach (IKeyValue currentKv4 in key)
                 {
                     this._keyMap.Add(currentKv4.Concept, currentKv4.Code);
                 }
             }
 
-            this._groupName = groupName2;
-            this._timeFormat = timeFormat3;
+            this._groupName = groupName;
+            this._timeFormat = timeFormat;
         }
 
         #endregion
@@ -227,6 +243,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             get
             {
                 return new List<IKeyValue>(this._attributes);
+            }
+        }
+
+        public IDataStructureObject DataStructure
+        {
+            get
+            {
+                return _dataStructure;
+            }
+        }
+
+        public IDataflowObject Dataflow
+        {
+            get
+            {
+                return _dataflow;
             }
         }
 
@@ -429,11 +461,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             var sb = new StringBuilder();
             if (this._series)
             {
-                sb.Append("Series : \n");
+                sb.Append("series  ");
             }
             else
             {
-                sb.Append("Group : " + this._groupName + " \n");
+                sb.Append("Group  " + this._groupName + "  ");
             }
 
             string concat = string.Empty;
@@ -453,7 +485,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 sb.Append(this.ObsTime);
             }
 
-            return "Key " + sb;
+            return sb.ToString();
         }
 
         #endregion

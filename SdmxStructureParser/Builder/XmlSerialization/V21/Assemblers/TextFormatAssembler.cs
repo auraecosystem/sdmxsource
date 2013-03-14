@@ -64,11 +64,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 }
             }
 
-            if (assembleFrom.Sequence().IsSet())
+            if (assembleFrom.Sequence.IsSet())
             {
                 try
                 {
-                    assembleInto.isSequence = assembleFrom.Sequence().IsTrue;
+                    assembleInto.isSequence = assembleFrom.Sequence.IsTrue;
                 }
                 catch (Exception e)
                 {

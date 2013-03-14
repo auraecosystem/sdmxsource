@@ -47,6 +47,14 @@
   <ItemGroup>
     <Compile Include="Exception\ModelException.cs" />
     <Compile Include="Exception\SDMXObjectValidationException.cs" />
+    <Compile Include="Model\Data\FooterMessageCore.cs" />
+    <Compile Include="Model\Data\SdmxDataFormatCore.cs" />
+    <Compile Include="Model\Mutable\Base\ContactMutableObjectCore.cs" />
+    <Compile Include="Model\Mutable\Base\OrganisationMutableObjectCore.cs" />
+    <Compile Include="Model\Mutable\Registry\AttachmentConstraintMutableObjectCore.cs" />
+    <Compile Include="Model\Mutable\Registry\DataSetReferenceMutableObjectCore.cs" />
+    <Compile Include="Model\Mutable\Registry\MetadataTargetKeyValuesMutableObjectCore.cs" />
+    <Compile Include="Model\Mutable\Registry\MetadataTargetRegionMutableObjectCore.cs" />
     <Compile Include="Model\Objects\Base\AgencyCore.cs" />
     <Compile Include="Model\Objects\Base\AgencySchemeCore.cs" />
     <Compile Include="Model\Objects\Base\AnnotableCore.cs" />
@@ -70,7 +78,7 @@
     <Compile Include="Model\Objects\Base\RepresentationCore.cs" />
     <Compile Include="Model\Objects\Base\SdmxObjectCore.cs" />
     <Compile Include="Model\Objects\Base\SdmxDateCore.cs" />
-    <Compile Include="Model\Objects\Base\SdmxObjectStructureCore.cs" />
+    <Compile Include="Model\Objects\Base\SdmxStructureCore.cs" />
     <Compile Include="Model\Objects\Base\TextFormatObjectCore.cs" />
     <Compile Include="Model\Objects\Base\TextTypeWrapperImpl.cs" />
     <Compile Include="Model\Objects\Base\TimeRangeCore.cs" />
@@ -107,7 +115,7 @@
     <Compile Include="Model\Objects\Mapping\ItemMapCore.cs" />
     <Compile Include="Model\Objects\Mapping\ItemSchemeMapCore.cs" />
     <Compile Include="Model\Objects\Mapping\OrganisationSchemeMapCore.cs" />
-    <Compile Include="Model\Objects\Mapping\RelatedObjectStructuresCore.cs" />
+    <Compile Include="Model\Objects\Mapping\RelatedStructuresCore.cs" />
     <Compile Include="Model\Objects\Mapping\RepresentationMapRefCore.cs" />
     <Compile Include="Model\Objects\Mapping\SchemeMapCore.cs" />
     <Compile Include="Model\Objects\Mapping\StructureMapCore.cs" />
@@ -129,9 +137,10 @@
     <Compile Include="Model\Objects\Process\TransitionCore.cs" />
     <Compile Include="Model\Objects\Reference\CrossReferencingTreeCore.cs" />
     <Compile Include="Model\Objects\Reference\DataAndMetadataSetReferenceCore.cs" />
-    <Compile Include="Model\Objects\Reference\RESTDataQuery.cs" />
+    <Compile Include="Model\Objects\Reference\RESTDataQueryCore.cs" />
     <Compile Include="Model\Objects\Reference\RESTSchemaQuery.cs" />
     <Compile Include="Model\Objects\Reference\RESTStructureQuery.cs" />
+    <Compile Include="Model\Objects\Reference\StructureQueryMetadataCore.cs" />
     <Compile Include="Model\Objects\Registry\AttachmentConstraintAttachmentCore.cs" />
     <Compile Include="Model\Objects\Registry\AttachmentConstraintObjectCore.cs" />
     <Compile Include="Model\Objects\Registry\ConstrainedDataKeyCore.cs" />
@@ -140,7 +149,10 @@
     <Compile Include="Model\Objects\Registry\ConstraintDataKeySetCore.cs" />
     <Compile Include="Model\Objects\Registry\ContentConstraintObjectCore.cs" />
     <Compile Include="Model\Objects\Registry\CubeRegionCore.cs" />
+    <Compile Include="Model\Objects\Registry\DataSetReferenceCore.cs" />
     <Compile Include="Model\Objects\Registry\KeyValuesCore.cs" />
+    <Compile Include="Model\Objects\Registry\MetadataTargetKeyValuesCore.cs" />
+    <Compile Include="Model\Objects\Registry\MetadataTargetRegionCore.cs" />
     <Compile Include="Model\Objects\Registry\NotificationEventCore.cs" />
     <Compile Include="Model\Objects\Registry\ProvisionAgreementObjectCore.cs" />
     <Compile Include="Model\Objects\Registry\ReferencePeriodCore.cs" />
@@ -240,7 +252,7 @@
     <Compile Include="Model\Mutable\Process\TransitionMutableCore.cs" />
     <Compile Include="Model\Mutable\Reference\CodelistRefMutableCore.cs" />
     <Compile Include="Model\Mutable\Reference\CodeRefMutableCore.cs" />
-    <Compile Include="Model\Mutable\Reference\CrossReferenceTreeMutable.cs" />
+    <Compile Include="Model\Mutable\Reference\CrossReferenceTreeMutableCore.cs" />
     <Compile Include="Model\Mutable\Reference\DataAndMetadataSetMutableReferenceImpl.cs" />
     <Compile Include="Model\Mutable\Registry\ConstrainedDataKeyMutableCore.cs" />
     <Compile Include="Model\Mutable\Registry\ConstraintDataKeySetMutableCore.cs" />
