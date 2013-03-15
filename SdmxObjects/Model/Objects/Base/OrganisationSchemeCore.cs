@@ -36,10 +36,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     [Serializable]
     public abstract class OrganisationSchemeCore<TItem, TMaint, TMaintMutable, TItemMutable> :
         ItemSchemeObjectCore<TItem, TMaint, TMaintMutable, TItemMutable>,
-        IOrganisationScheme<TMaintMutable>
+        IOrganisationScheme<TItem>
         where TItem : IOrganisation
         where TMaint : IMaintainableObject
-        where TMaintMutable : IOrganisationSchemeMutableObject
+        where TMaintMutable : IItemSchemeMutableObject<TItemMutable>
         where TItemMutable : IItemMutableObject
     {
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -263,20 +263,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
         #region Implementation of IOrganisationScheme
 
+        IOrganisationSchemeMutableObject<IOrganisationScheme<TItem>, IOrganisationMutableObject> IOrganisationScheme<TItem>.MutableInstance
+        {
+            get
+            {
+                //TODO: Redesign
+                return (IOrganisationSchemeMutableObject<IOrganisationScheme<TItem>, IOrganisationMutableObject>)this.MutableInstance;
+             
+            }
+        }
+
         public abstract override TMaintMutable MutableInstance { get; }
 
         #endregion
 
-        #region Implementation of IItemSchemeObject<IOrganisation>
-
-        public new abstract IList<IOrganisation> Items { get; }
-
-        #endregion
-
-        #region Implementation of IOrganisationScheme
-
-       
-
-        #endregion
+        
     }
 }

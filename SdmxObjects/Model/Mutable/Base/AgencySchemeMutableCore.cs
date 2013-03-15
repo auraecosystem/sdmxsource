@@ -80,9 +80,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
      
         #endregion
 
-        #region Overrides of ItemSchemeMutableCore<IAgencyMutableObject,IAgency,IAgencyScheme>
-
-       
         public override IAgencyMutableObject CreateItem(string id, string name)
         {
             IAgencyMutableObject acy = new AgencyMutableCore();
@@ -91,9 +88,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             this.AddItem(acy);
             return acy;
         }
-
-        #endregion
-
-        
     }
 }

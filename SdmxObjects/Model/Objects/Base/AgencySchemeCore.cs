@@ -195,15 +195,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-         IOrganisationSchemeMutableObject IOrganisationScheme.MutableInstance
-        {
-            get
-            {
-                return this.MutableInstance;
-            }
-        }
-
-        
         /// <summary>
         ///   Gets the version.
         /// </summary>

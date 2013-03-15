@@ -18,7 +18,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     /// <summary>
     ///     Represents an SDMX Data Provider Scheme
     /// </summary>
-    public interface IDataProviderScheme : IOrganisationScheme<IDataProviderSchemeMutableObject>
+    public interface IDataProviderScheme : IOrganisationScheme<IDataProvider>
     {
         #region Public Properties
 

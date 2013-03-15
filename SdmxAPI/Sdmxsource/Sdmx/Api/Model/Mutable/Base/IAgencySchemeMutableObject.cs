@@ -18,7 +18,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
     /// <summary>
     ///     The AgencySchemeMutableObject interface.
     /// </summary>
-    public interface IAgencySchemeMutableObject : IOrganisationSchemeMutableObject<IAgency, IAgencyScheme, IAgencyMutableObject>
+    public interface IAgencySchemeMutableObject : IOrganisationSchemeMutableObject<IAgencyScheme, IAgencyMutableObject>
     {
         #region Public Properties
 

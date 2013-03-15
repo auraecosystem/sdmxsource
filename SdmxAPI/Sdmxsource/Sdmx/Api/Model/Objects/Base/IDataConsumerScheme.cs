@@ -18,7 +18,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     /// <summary>
     ///     Represents an SDMX Data Consumer Scheme
     /// </summary>
-    public interface IDataConsumerScheme : IOrganisationScheme<IDataConsumerSchemeMutableObject>
+    public interface IDataConsumerScheme : IOrganisationScheme<IDataConsumer>
     {
         #region Public Properties
 

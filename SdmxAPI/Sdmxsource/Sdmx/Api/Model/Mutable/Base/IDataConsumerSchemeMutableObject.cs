@@ -18,7 +18,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
     /// <summary>
     ///     The DataConsumerSchemeMutableObject interface.
     /// </summary>
-    public interface IDataConsumerSchemeMutableObject : IOrganisationSchemeMutableObject
+    public interface IDataConsumerSchemeMutableObject : IOrganisationSchemeMutableObject<IDataConsumerScheme, IDataConsumerMutableObject>
     {
         #region Public Properties
 
