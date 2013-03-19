@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         ///     Gets an empty list if this attribute does not reference any dimensions
         /// </summary>
         /// <value> </value>
-        IList<string> DimensionReference { get; }
+        IList<string> DimensionReferences { get; }
 
         /// <summary>
         ///     Gets a value indicating whether the getAssignmentStatus()==MANDATORY

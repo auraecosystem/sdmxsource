@@ -64,24 +64,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
-        public ConceptCore(IConceptSchemeObject parent, IConceptMutableObject agencyMutableObject)
-            : base(agencyMutableObject, parent)
+        public ConceptCore(IConceptSchemeObject parent, IConceptMutableObject itemMutableObject)
+            : base(itemMutableObject, parent)
         {
-            if (agencyMutableObject.CoreRepresentation != null)
+            if (itemMutableObject.CoreRepresentation != null)
             {
-                this.coreRepresentation = new RepresentationCore(agencyMutableObject.CoreRepresentation, this);
+                this.coreRepresentation = new RepresentationCore(itemMutableObject.CoreRepresentation, this);
             }
 
-            if (agencyMutableObject.IsoConceptReference != null)
+            if (itemMutableObject.IsoConceptReference != null)
             {
-                this.isoConceptReference = new CrossReferenceImpl(this, agencyMutableObject.IsoConceptReference);
+                this.isoConceptReference = new CrossReferenceImpl(this, itemMutableObject.IsoConceptReference);
             }
 
-            this.parentConcept = agencyMutableObject.ParentConcept;
-            this.parentAgency = agencyMutableObject.ParentAgency;
+            this.parentConcept = itemMutableObject.ParentConcept;
+            this.parentAgency = itemMutableObject.ParentAgency;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -281,11 +281,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IConceptObject)sdmxObject;
@@ -304,12 +307,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                     return false;
                 }
 
-                if (!this.Equivalent(this.coreRepresentation, that.CoreRepresentation))
+                if (!this.Equivalent(this.coreRepresentation, that.CoreRepresentation, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that);
+                return this.DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;

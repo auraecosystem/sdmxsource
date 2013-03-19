@@ -12,6 +12,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.DataStructure
 {
     #region Using directives
 
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -46,6 +47,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.DataStructure
         /// <summary>
         ///     Gets the i data structure object.
         /// </summary>
+        [Obsolete]
         IDataStructureObject DataStructureObject { get; }
 
         /// <summary>
@@ -117,6 +119,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.DataStructure
         /// </summary>
         /// <value> The time dimension @object </value>
         IDimensionObjectBase TimeDimension { get; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        new IDataStructureObject BuiltFrom { get; }
 
         #endregion
 

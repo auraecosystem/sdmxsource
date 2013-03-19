@@ -6287,12 +6287,12 @@
 <structure:TimeDimension  conceptRef="TIME_PERIOD" conceptSchemeAgency="ESTAT" conceptSchemeVersion="1.0" conceptSchemeRef="STS_SCHEME">
 </structure:TimeDimension>
 <structure:Group id="Sibling">
-<structure:DimensionRef>STS_BASE_YEAR</structure:DimensionRef>
-<structure:DimensionRef>STS_INSTITUTION</structure:DimensionRef>
-<structure:DimensionRef>STS_ACTIVITY</structure:DimensionRef>
-<structure:DimensionRef>STS_INDICATOR</structure:DimensionRef>
-<structure:DimensionRef>ADJUSTMENT</structure:DimensionRef>
-<structure:DimensionRef>REF_AREA</structure:DimensionRef>
+<structure:DimensionRefs>STS_BASE_YEAR</structure:DimensionRefs>
+<structure:DimensionRefs>STS_INSTITUTION</structure:DimensionRefs>
+<structure:DimensionRefs>STS_ACTIVITY</structure:DimensionRefs>
+<structure:DimensionRefs>STS_INDICATOR</structure:DimensionRefs>
+<structure:DimensionRefs>ADJUSTMENT</structure:DimensionRefs>
+<structure:DimensionRefs>REF_AREA</structure:DimensionRefs>
 </structure:Group>
 <structure:PrimaryMeasure  conceptRef="OBS_VALUE" conceptSchemeAgency="ESTAT" conceptSchemeRef="STS_SCHEME" conceptSchemeVersion="1.0">
 </structure:PrimaryMeasure>

@@ -24,7 +24,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     ///   The release calendar core.
     /// </summary>
     [Serializable]
-    public class ReleaseCalendarCore : SdmxObjectStructureCore, IReleaseCalendar
+    public class ReleaseCalendarCore : SdmxStructureCore, IReleaseCalendar
     {
         #region Fields
 
@@ -150,11 +150,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IReleaseCalendar)sdmxObject;

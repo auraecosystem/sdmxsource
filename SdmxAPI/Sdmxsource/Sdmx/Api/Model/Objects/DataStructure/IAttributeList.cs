@@ -30,7 +30,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         ///     The returned list will be a copy of the underlying list, and is expected to have at least one AttributeObject
         /// </summary>
         /// <value> </value>
-        IList<IAttributeObject> Attribtues { get; }
+        IList<IAttributeObject> Attributes { get; }
 
         #endregion
     }

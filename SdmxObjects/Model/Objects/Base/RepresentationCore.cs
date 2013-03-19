@@ -29,7 +29,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     ///   The representation core.
     /// </summary>
     [Serializable]
-    public class RepresentationCore : SdmxObjectStructureCore, IRepresentation
+    public class RepresentationCore : SdmxStructureCore, IRepresentation
     {
         #region Static Fields
 
@@ -46,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   The representation ref.
         /// </summary>
-        private readonly ICrossReference representationRef;
+        private readonly ICrossReference representation;
 
         /// <summary>
         ///   The text format.
@@ -79,7 +79,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (representationMutableObject.Representation != null)
             {
-                this.representationRef = new CrossReferenceImpl(this, representationMutableObject.Representation);
+                this.representation = new CrossReferenceImpl(this, representationMutableObject.Representation);
             }
 
             this.Validate();
@@ -108,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (conceptRepresentation.Enumeration != null)
             {
-                this.representationRef = RefUtil.CreateReference(this, conceptRepresentation.Enumeration);
+                this.representation = RefUtil.CreateReference(this, conceptRepresentation.Enumeration);
                 if (conceptRepresentation.EnumerationFormat != null)
                 {
                     this.textFormat = new TextFormatObjectCore(conceptRepresentation.EnumerationFormat, this);
@@ -147,7 +147,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (reference != null)
             {
-                this.representationRef = RefUtil.CreateReference(this, reference);
+                this.representation = RefUtil.CreateReference(this, reference);
                 if (representationType.EnumerationFormat != null)
                 {
                     this.textFormat = new TextFormatObjectCore(representationType.EnumerationFormat, this);
@@ -211,7 +211,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     }
                 }
 
-                this.representationRef = new CrossReferenceImpl(
+                this.representation = new CrossReferenceImpl(
                     this, codelistAgency, codelistId, codelistVersion, structureType);
             }
 
@@ -236,7 +236,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             if (!string.IsNullOrWhiteSpace(codelistId))
             {
-                this.representationRef = new CrossReferenceImpl(
+                this.representation = new CrossReferenceImpl(
                     this, 
                     parent.MaintainableParent.AgencyId, 
                     codelistId, 
@@ -254,11 +254,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   Gets the representation ref.
         /// </summary>
-        public virtual ICrossReference RepresentationRef
+        public virtual ICrossReference Representation
         {
             get
             {
-                return this.representationRef;
+                return this.representation;
             }
         }
 
@@ -286,21 +286,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if(sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IRepresentation)sdmxObject;
 
-                if (!this.Equivalent(this.representationRef, that.RepresentationRef))
+                if (!this.Equivalent(this.representation, that.Representation))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.textFormat, that.TextFormat))
+                if (!this.Equivalent(this.textFormat, that.TextFormat, includeFinalProperties))
                 {
                     return false;
                 }
@@ -324,7 +327,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <exception cref="ValidationException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (this.representationRef == null && this.textFormat == null)
+            if (this.representation == null && this.textFormat == null)
             {
                 throw new ValidationException("Representation must have a codelist reference or text format");
             }

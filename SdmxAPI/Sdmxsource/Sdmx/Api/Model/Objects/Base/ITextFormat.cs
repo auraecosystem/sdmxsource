@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// <summary>
         ///     Gets the is multi lingual.
         /// </summary>
-        TertiaryBool IsMultilingual { get; }
+        TertiaryBool Multilingual { get; }
 
         /// <summary>
         ///     Gets the maximum length of text field that the value must take
@@ -133,10 +133,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ///     <p />
         ///     If null, then interpret as N/A
         /// </summary>
-        /// <returns>
-        ///     The <see cref="TertiaryBool" /> .
-        /// </returns>
-        TertiaryBool IsSequence();
+        /// <value> The &lt; see cref= &quot; TertiaryBool &quot; / &gt; . </value>
+        TertiaryBool Sequence { get; }
 
         #endregion
     }

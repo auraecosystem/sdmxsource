@@ -23,6 +23,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
         #region Public Properties
 
         /// <summary>
+        /// Gets or sets the metadata target region
+        /// </summary>
+        IMetadataTargetRegionMutableObject MetadataTargetRegion { get; set; }
+
+        /// <summary>
         ///     Gets or sets the excluded cube region.
         /// </summary>
         ICubeRegionMutableObject ExcludedCubeRegion { get; set; }

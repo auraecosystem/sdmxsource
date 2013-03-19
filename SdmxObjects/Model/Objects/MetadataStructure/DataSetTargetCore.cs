@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         /// Initializes a new instance of the <see cref="DataSetTargetCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
         /// <param name="parent">
@@ -56,17 +56,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public DataSetTargetCore(IDataSetTargetMutableObject agencyMutableObject, IMetadataTarget parent)
-            : base(agencyMutableObject, parent)
+        public DataSetTargetCore(IDataSetTargetMutableObject itemMutableObject, IMetadataTarget parent)
+            : base(itemMutableObject, parent)
         {
             this.textType = TextType.GetFromEnum(TextEnumType.DataSetReference);
             try
             {
-                this.textType = agencyMutableObject.TextType;
+                this.textType = itemMutableObject.TextType;
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, this.StructureType);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.StructureType);
             }
 
             try
@@ -148,14 +148,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="sdmxObject">
         /// The agencyScheme. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((IDataSetTarget)sdmxObject);
+                return this.DeepEqualsInternal((IDataSetTarget)sdmxObject, includeFinalProperties);
             }
 
             return false;

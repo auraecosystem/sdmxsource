@@ -19,6 +19,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
 
+    using TargetType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic.TargetType;
+
     /// <summary>
     ///   The target object core.
     /// </summary>

@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, this.Urn);
+                throw new ValidationException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -134,7 +134,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, this.Urn);
+                throw new ValidationException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -198,7 +198,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, this.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
 
             try
@@ -285,20 +285,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <param name="sdmxObject">
         /// The agencyScheme. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IProcessObject)sdmxObject;
-                if (!this.Equivalent(this._processSteps, that.ProcessSteps))
+                if (!this.Equivalent(this._processSteps, that.ProcessSteps, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;

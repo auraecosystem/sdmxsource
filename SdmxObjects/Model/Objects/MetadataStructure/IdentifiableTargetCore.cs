@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         /// Initializes a new instance of the <see cref="IdentifiableTargetCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
         /// <param name="parent">
@@ -54,10 +54,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public IdentifiableTargetCore(IIdentifiableTargetMutableObject agencyMutableObject, IMetadataTarget parent)
-            : base(agencyMutableObject, parent)
+        public IdentifiableTargetCore(IIdentifiableTargetMutableObject itemMutableObject, IMetadataTarget parent)
+            : base(itemMutableObject, parent)
         {
-            this.referencedStructureType = agencyMutableObject.ReferencedStructureType;
+            this.referencedStructureType = itemMutableObject.ReferencedStructureType;
             try
             {
                 this.Validate();
@@ -141,10 +141,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject.StructureType == this.StructureType)
             {
@@ -154,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;
@@ -177,7 +178,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             string objIdEnum = XmlobjectsEnumUtil.BuildV21(this.referencedStructureType);
             this.referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureType(objIdEnum);
 
-            if (this.LocalRepresentation.RepresentationRef == null)
+            if (this.LocalRepresentation.Representation == null)
             {
                 // Create a local representation if one doesn't exist. The schema insists on there being an Identifiable Reference 
                 if (this.LocalRepresentation == null || this.LocalRepresentation.TextFormat == null

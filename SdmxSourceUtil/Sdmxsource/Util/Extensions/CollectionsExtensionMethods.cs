@@ -80,6 +80,37 @@ namespace Org.Sdmxsource.Util.Extensions
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="collection"></param>
+        /// <param name="items"></param>
+        /// <typeparam name="T"></typeparam>
+        /// <returns></returns>
+        /// <exception cref="ArgumentNullException"></exception>
+        public static bool ContainsAll<T>(this ICollection<T> collection, IEnumerable<T> items)
+        {
+            if (items == null)
+            {
+                throw new ArgumentNullException("items", "New collection cannot be null");
+            }
+
+            if (collection == null)
+            {
+                throw new ArgumentNullException("collection", "Parameter cannot be null");
+            }
+
+            foreach (T item in items)
+            {
+                if (!collection.Contains(item))
+                    return false;
+            }
+
+            return true;
+        }
+
+
+
         #endregion
     }
 }

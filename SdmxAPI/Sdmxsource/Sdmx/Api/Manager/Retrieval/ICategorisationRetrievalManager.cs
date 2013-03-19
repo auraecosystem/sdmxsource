@@ -28,13 +28,30 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         #region Public Methods and Operators
 
         /// <summary>
+        /// Gets categorisations for a given identifiable
+        /// </summary>
+        /// <param name="identifiable">Identifiable Object
+        /// </param>
+        /// <returns>
+        /// The <see cref="ISet{ICategorisationObject}"/> .
+        /// </returns>
+        ISet<ICategorisationObject> GetCategorisations(IIdentifiableObject identifiable);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="category"></param>
+        /// <returns></returns>
+        ISet<ICategorisationObject> GetCategorisationsForCategory(ICategoryObject category);
+
+        /// <summary>
         /// Gets the categorisation base objects for a given identifiable
         /// </summary>
         /// <param name="identifiable">Identifiable Object </param>
         /// <returns>
         /// The <see cref="ISet{ICategorisationObjectBase}"/> .
         /// </returns>
-        ISet<ICategorisationObjectBase> GetCategorisationBaseObject(IIdentifiableObject identifiable);
+        ISet<ICategorisationObjectBase> GetCategorisationBaseObjectForCategory(IIdentifiableObject identifiable);
 
         /// <summary>
         /// Gets the categorisation base objects for a given category, optionally a filter of allowable categorised
@@ -49,17 +66,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <returns>
         /// The <see cref="ISet{ICategorisationObjectBase}"/> .
         /// </returns>
-        ISet<ICategorisationObjectBase> GetCategorisationBaseObject(ICategoryObject category, params SdmxStructureType[] includeTypes);
+        ISet<ICategorisationObjectBase> GetCategorisationBaseObjectForCategory(ICategoryObject category, params SdmxStructureType[] includeTypes);
 
-        /// <summary>
-        /// Gets categorisations for a given identifiable
-        /// </summary>
-        /// <param name="identifiable">Identifiable Object
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet{ICategorisationObject}"/> .
-        /// </returns>
-        ISet<ICategorisationObject> GetCategorisations(IIdentifiableObject identifiable);
+
 
         #endregion
     }

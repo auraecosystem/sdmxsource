@@ -27,7 +27,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     ///   The attachment constraint attachment core.
     /// </summary>
     [Serializable]
-    public class AttachmentConstraintAttachmentCore : SdmxObjectStructureCore, IAttachmentConstraintAttachment
+    public class AttachmentConstraintAttachmentCore : SdmxStructureCore, IAttachmentConstraintAttachment
     {
         #region Fields
 
@@ -190,11 +190,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IAttachmentConstraintAttachment)sdmxObject;
@@ -203,7 +206,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     return false;
                 }
 
-                if (!this.Equivalent(this.dataSources, that.Datasources))
+                if (!this.Equivalent(this.dataSources, that.Datasources, includeFinalProperties))
                 {
                     return false;
                 }

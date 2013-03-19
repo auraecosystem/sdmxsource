@@ -10,7 +10,7 @@
 namespace Org.Sdmxsource.Sdmx.Api.Model.SubmissionResponse
 {
     /// <summary>
-    ///     The SubmitSubscriptionResponse interface.
+    ///     Response from a SDMX Registry for a Subscription submission
     /// </summary>
     public interface ISubmitSubscriptionResponse : ISubmitStructureResponse
     {

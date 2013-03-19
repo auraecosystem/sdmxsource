@@ -38,11 +38,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
-        public ConstraintContentTargetCore(IMetadataTarget parent, IConstraintContentTargetMutableObject agencyMutableObject)
-            : base(agencyMutableObject, parent)
+        public ConstraintContentTargetCore(IMetadataTarget parent, IConstraintContentTargetMutableObject itemMutableObject)
+            : base(itemMutableObject, parent)
         {
             this.Validate();
         }
@@ -106,14 +106,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((IConstraintContentTarget)sdmxObject);
+                return this.DeepEqualsInternal((IConstraintContentTarget)sdmxObject, includeFinalProperties);
             }
 
             return false;

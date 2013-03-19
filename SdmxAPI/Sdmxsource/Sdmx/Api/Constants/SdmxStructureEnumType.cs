@@ -73,6 +73,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         CodeListRef, 
 
         /// <summary>
+        /// Contact
+        /// </summary>
+        Contact,
+
+        /// <summary>
         ///     The component.
         /// </summary>
         Component, 
@@ -81,6 +86,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     The dataset.
         /// </summary>
         Dataset, 
+
+        /// <summary>
+        /// Data reference
+        /// </summary>
+        DatasetReference,
 
         /// <summary>
         ///     The item map.
@@ -528,7 +538,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The hybrid code.
         /// </summary>
-        HybridCode
+        HybridCode,
+
+        /// <summary>
+        /// Target region
+        /// </summary>
+        MetadataTargetRegion
     }
 
     /// <summary>
@@ -599,7 +614,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new SdmxStructureType(
                         SdmxStructureEnumType.CodeListRef, 
                         "CodelistRef")
-                    }, 
+                    },
+                    {
+                      SdmxStructureEnumType.Contact,
+                      new SdmxStructureType(SdmxStructureEnumType.Contact,
+                          "Contact")
+                    },
                     {
                         SdmxStructureEnumType.Component, 
                         new SdmxStructureType(
@@ -610,6 +630,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new SdmxStructureType(
                         SdmxStructureEnumType.Dataset, "DataSet")
                     }, 
+                     {
+                      SdmxStructureEnumType.DatasetReference,
+                      new SdmxStructureType(SdmxStructureEnumType.DatasetReference,
+                          "Dataset Reference")
+                    },
                     {
                         SdmxStructureEnumType.ItemMap, 
                         new SdmxStructureType(
@@ -731,6 +756,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new SdmxStructureType(
                         SdmxStructureEnumType.MetadataReportAttribute, 
                         "Metadata Reported Attribute")
+                    }, 
+                        {
+                        SdmxStructureEnumType.MetadataTargetRegion, 
+                        new SdmxStructureType(
+                        SdmxStructureEnumType.MetadataTargetRegion, 
+                        "Metadata Target Region")
                     }, 
                     {
                         // BASE        
@@ -963,8 +994,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         new SdmxStructureType(
                         SdmxStructureEnumType.Dimension, 
                         "datastructure", 
-                        "Dimension", 
-                        "Dimension", 
+                        "Dimensions", 
+                        "Dimensions", 
                         SdmxStructureEnumType.Dsd)
                     }, 
                     {
@@ -973,7 +1004,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.Group, 
                         "datastructure", 
                         "GroupDimensionDescriptor", 
-                        "Group Dimension Descriptor", 
+                        "Group Dimensions Descriptor", 
                         SdmxStructureEnumType.Dsd)
                     }, 
                     {
@@ -991,7 +1022,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.DimensionDescriptor, 
                         "datastructure", 
                         "DimensionDescriptor", 
-                        "Dimension Descriptor", 
+                        "Dimensions Descriptor", 
                         SdmxStructureEnumType.Dsd)
                     }, 
                     {
@@ -1000,7 +1031,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.MeasureDimension, 
                         "datastructure", 
                         "MeasureDimension", 
-                        "Measure Dimension", 
+                        "Measure Dimensions", 
                         SdmxStructureEnumType.Dsd)
                     }, 
                     {
@@ -1027,7 +1058,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         SdmxStructureEnumType.TimeDimension, 
                         "datastructure", 
                         "TimeDimension", 
-                        "Time Dimension", 
+                        "Time Dimensions", 
                         SdmxStructureEnumType.Dsd)
                     }, 
                     {
@@ -1110,7 +1141,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         .DimensionDescriptorValuesTarget, 
                         "metadatastructure", 
                         "DimensionDescriptorValuesTarget", 
-                        "Dimension Descriptor Values Target", 
+                        "Dimensions Descriptor Values Target", 
                         SdmxStructureEnumType.MetadataTarget)
                     }, 
                     {
@@ -1874,6 +1905,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 // %%% Hardcoded the 1.0  as we cannot have const on interfaces 
                 // %%% version = IMaintainableObject.DEFAULT_VERSION;
                 version = DefaultVersion;
+            }
+
+            if (this.EnumType == SdmxStructureEnumType.Agency && identifiableIds != null)
+            {
+                if(agencyId.Equals(InterfaceConstant.AgencyScheme.DefaultScheme)) {
+				    return new Uri(this._urnPrefix + identifiableIds[0]);
+			    }
+
+			    string id = identifiableIds.Aggregate("", (current, currentIdentId) => current + ("." + currentIdentId));
+                    return new Uri(this._urnPrefix + agencyId + id);
             }
 
             if (identifiableIds != null && identifiableIds.Length > 0)

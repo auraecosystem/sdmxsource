@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///   The dimension reference.
         /// </summary>
-        private readonly IList<string> dimensionReference;
+        private readonly IList<string> dimensionReferences;
 
         /// <summary>
         ///   The attachment level.
@@ -90,16 +90,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public AttributeObjectCore(IAttributeMutableObject attribute, IAttributeList parent)
             : base(attribute, parent)
         {
-            this.dimensionReference = new List<string>();
+            this.dimensionReferences = new List<string>();
             this.conceptRoles = new List<ICrossReference>();
             try
             {
                 this.attachmentLevel = attribute.AttachmentLevel;
                 this.assignmentStatus = attribute.AssignmentStatus;
                 this.attachmentGroup = attribute.AttachmentGroup;
-                if (attribute.DimensionReference != null)
+                if (attribute.DimensionReferences != null)
                 {
-                    this.dimensionReference = new List<string>(attribute.DimensionReference);
+                    this.dimensionReferences = new List<string>(attribute.DimensionReferences);
                 }
 
                 if (attribute.ConceptRoles != null)
@@ -138,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public AttributeObjectCore(AttributeType attribute, IAttributeList parent)
             : base(attribute, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataAttribute), parent)
         {
-            this.dimensionReference = new List<string>();
+            this.dimensionReferences = new List<string>();
             this.conceptRoles = new List<ICrossReference>();
             if (attribute.AttributeRelationship != null)
             {
@@ -156,14 +156,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                     foreach (LocalDimensionReferenceType dim in attRelationShip.Dimension)
                     {
-                        this.dimensionReference.Add(RefUtil.CreateLocalIdReference(dim));
+                        this.dimensionReferences.Add(RefUtil.CreateLocalIdReference(dim));
                     }
 
                     var parentDsd = (IDataStructureObject)this.MaintainableParent;
 
                     foreach (IDimension currentDimension in parentDsd.GetDimensions())
                     {
-                        if (this.dimensionReference.Contains(currentDimension.Id))
+                        if (this.dimensionReferences.Contains(currentDimension.Id))
                         {
                             if (currentDimension.TimeDimension)
                             {
@@ -247,7 +247,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 attribute.conceptRef, 
                 parent)
         {
-            this.dimensionReference = new List<string>();
+            this.dimensionReferences = new List<string>();
             this.conceptRoles = new List<ICrossReference>();
 
             if (attribute.AttachmentGroup != null)
@@ -284,9 +284,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     {
                         foreach (IDimension currentDimension in parentDsd.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension))
                         {
-                            if (!this.dimensionReference.Contains(currentDimension.Id))
+                            if (!this.dimensionReferences.Contains(currentDimension.Id))
                             {
-                                this.dimensionReference.Add(currentDimension.Id);
+                                this.dimensionReferences.Add(currentDimension.Id);
                             }
                         }
                     }
@@ -339,7 +339,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 attribute.concept, 
                 parent)
         {
-            this.dimensionReference = new List<string>();
+            this.dimensionReferences = new List<string>();
             this.conceptRoles = new List<ICrossReference>();
 
             if (attribute.AttachmentGroup != null)
@@ -376,9 +376,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     {
                         foreach (IDimension currentDimension in parentDsd.GetDimensions(SdmxStructureEnumType.Dimension))
                         {
-                            if (!this.dimensionReference.Contains(currentDimension.Id))
+                            if (!this.dimensionReferences.Contains(currentDimension.Id))
                             {
-                                this.dimensionReference.Add(currentDimension.Id);
+                                this.dimensionReferences.Add(currentDimension.Id);
                             }
                         }
                     }
@@ -456,11 +456,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///   Gets the dimension reference.
         /// </summary>
-        public virtual IList<string> DimensionReference
+        public virtual IList<string> DimensionReferences
         {
             get
             {
-                return this.dimensionReference;
+                return this.dimensionReferences;
             }
         }
 
@@ -507,11 +507,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="sdmxObject">
         /// The agencyScheme. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IAttributeObject)sdmxObject;
@@ -530,7 +533,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(this.dimensionReference, that.DimensionReference))
+                if (!ObjectUtil.EquivalentCollection(this.dimensionReferences, that.DimensionReferences))
                 {
                     return false;
                 }
@@ -545,7 +548,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;
@@ -585,7 +588,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (this.attachmentLevel == AttributeAttachmentLevel.Observation)
             {
-                if (!ObjectUtil.ValidCollection(this.dimensionReference))
+                if (!ObjectUtil.ValidCollection(this.dimensionReferences))
                 {
                     // Ensure that the primary measure reference is set if the dimension references are empty
                     this.primaryMeasureReference = PrimaryMeasure.FixedId;
@@ -602,7 +605,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     else
                     {
                         string timeDimensionId = timeDimension.Id;
-                        if (!this.dimensionReference.Contains(timeDimensionId))
+                        if (!this.dimensionReferences.Contains(timeDimensionId))
                         {
                             // This is not an observation attributeObject as it does not include the time dimension
                             this.attachmentLevel = AttributeAttachmentLevel.DimensionGroup;
@@ -620,7 +623,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             if (string.IsNullOrWhiteSpace(this.attachmentGroup) && this.attachmentLevel == AttributeAttachmentLevel.Group)
             {
                 throw new ValidationException(
-                    "Attribute does not have attachment level specified as Group, but specifies the attachment groups. Either change the attachment level to group, or remove the attachment groups off the attributeObject : "
+                    "Attribute has specified attachment level specified as Group, but specifies the attachment groups. Either change the attachment level to group, or remove the attachment groups off the attributeObject : "
                     + this.Id);
             }
 
@@ -635,10 +638,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (this.attachmentLevel == AttributeAttachmentLevel.DimensionGroup)
             {
-                if (!ObjectUtil.ValidCollection(this.dimensionReference))
+                if (!ObjectUtil.ValidCollection(this.dimensionReferences))
                 {
                     throw new ValidationException(
-                        "Attribute specifies attachment level of 'Dimension Group' but does not specify any dimensions");
+                        "Attribute specifies attachment level of 'Dimensions Group' but does not specify any dimensions");
+                }
+            }
+
+            foreach (ICrossReference conceptRole in conceptRoles)
+            {
+                if (conceptRole.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept))
+                {
+                    throw new ValidationException("Illegal concept role '" + conceptRole.TargetUrn + "'.  Concept Role must reference a concept.");
                 }
             }
         }

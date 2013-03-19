@@ -11,6 +11,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 {
     using System;
 
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
@@ -20,7 +21,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
     ///   The content constraint mutable core.
     /// </summary>
     [Serializable]
-    public class ContentConstraintMutableCore : ConstraintMutableCore, IContentConstraintMutableObject
+    public class ContentConstraintMutableCore : ConstraintMutableCore<IContentConstraintObject>, IContentConstraintMutableObject
     {
         #region Fields
 
@@ -48,6 +49,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         ///   The _release calendar.
         /// </summary>
         private IReleaseCalendarMutableObject _releaseCalendar;
+
+        private IMetadataTargetRegionMutableObject _metadataTargetRegionBean;
 
         #endregion
 
@@ -99,13 +102,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             {
                 this._releaseCalendar = objTarget.ReleaseCalendar.CreateMutableObject();
             }
+            if (objTarget.MetadataTargetRegion != null) 
+                this._metadataTargetRegionBean = new MetadataTargetRegionMutableObjectCore(objTarget.MetadataTargetRegion);
 
-            this._isDefiningActualDataPresent = objTarget.DefiningActualDataPresent;
+            this._isDefiningActualDataPresent = objTarget.IsDefiningActualDataPresent;
         }
 
         #endregion
 
         #region Public Properties
+
+        public IMetadataTargetRegionMutableObject MetadataTargetRegion
+        {
+            get
+            {
+                return _metadataTargetRegionBean;
+            }
+            set
+            {
+                _metadataTargetRegionBean = value;
+            }
+        }
 
         /// <summary>
         ///   Gets or sets the excluded cube region.
@@ -200,4 +217,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 
         #endregion
     }
+
+    
 }

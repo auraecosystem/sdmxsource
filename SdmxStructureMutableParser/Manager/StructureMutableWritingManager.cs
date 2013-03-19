@@ -192,12 +192,12 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
         /// The outputStream.
         /// </param>
         /// <returns>
-        /// The <see cref="IStructureWritingEngine"/>.
+        /// The <see cref="IStructureWriterEngine"/>.
         /// </returns>
         /// <exception cref="UnsupportedException">
         /// Unsupported Sdmx Version at <paramref name="outputStream"/>
         /// </exception>
-        private static IStructureWritingEngine GetBeanEngine(BaseConstantType<SdmxSchemaEnumType> schemaVersion, ISdmxXmlStream outputStream)
+        private static IStructureWriterEngine GetBeanEngine(BaseConstantType<SdmxSchemaEnumType> schemaVersion, ISdmxXmlStream outputStream)
         {
             switch (schemaVersion.EnumType)
             {

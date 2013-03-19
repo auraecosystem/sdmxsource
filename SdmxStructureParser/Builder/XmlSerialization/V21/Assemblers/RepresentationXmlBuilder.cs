@@ -44,13 +44,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         /// </param>
         public virtual void Assemble(TRepresenation assembleInto, IRepresentation assembleFrom)
         {
-            if (assembleFrom.RepresentationRef != null)
+            if (assembleFrom.Representation != null)
             {
                 var itemSchemeRefType = new ItemSchemeReferenceType();
                 assembleInto.Enumeration = itemSchemeRefType;
                 var schemeRefType = new ItemSchemeRefType();
                 itemSchemeRefType.SetTypedRef(schemeRefType);
-                this.SetReference(schemeRefType, assembleFrom.RepresentationRef);
+                this.SetReference(schemeRefType, assembleFrom.Representation);
                 if (assembleFrom.TextFormat != null)
                 {
                     var codededTextFormatType = new CodededTextFormatType();

@@ -67,11 +67,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
         /// <summary>
         /// Initializes a new instance of the <see cref="RESTSchemaQuery"/> class. 
-        ///   Constructs a data query from a full or partial REST Url.
-        ///   The Url must start before the Schema segment and be complete, example input:
+        ///   Constructs a data query from a full or partial REST Uri.
+        ///   The Uri must start before the Schema segment and be complete, example input:
         ///   /schema/provision/IMF/PGI/1.0?dimensionAtObservation=freq
         /// </summary>
-        /// <param name="restString">REst Url
+        /// <param name="restString">REst Uri
         /// </param>
         public RESTSchemaQuery(string restString)
         {
@@ -249,9 +249,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             this.id = queryString[3];
 
-            if (queryString.Length < 5)
+            if (queryString.Length > 4)
             {
-                throw new ValidationException("Schema query expected to contain Version as the fifth argument");
+                version = queryString[4];
+                if (version.Equals("latest", StringComparison.InvariantCultureIgnoreCase))
+                {
+                    version = null;
+                }
             }
 
             this.version = queryString[4];

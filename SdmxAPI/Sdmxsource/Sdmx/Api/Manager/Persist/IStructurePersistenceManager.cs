@@ -12,6 +12,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Persist
     #region Using directives
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     #endregion
 
@@ -23,11 +24,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Persist
         #region Public Methods and Operators
 
         /// <summary>
-        /// Deletes the maintainable structures in the supplied sdmxObjects
+        /// Saves the maintainable 
         /// </summary>
-        /// <param name="sdmxObjects">SDMX objects
-        /// </param>
-        void DeleteStructures(ISdmxObjects sdmxObjects);
+        /// <param name="maintainable"></param>
+        void SaveStructure(IMaintainableObject maintainable);
 
         /// <summary>
         /// Saves the maintainable structures in the supplied sdmxObjects
@@ -35,6 +35,20 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Persist
         /// <param name="sdmxObjects"> SDMX objects
         /// </param>
         void SaveStructures(ISdmxObjects sdmxObjects);
+
+        /// <summary>
+        /// Deletes the maintainable structures in the supplied sdmxObjects
+        /// </summary>
+        /// <param name="sdmxObjects">SDMX objects
+        /// </param>
+        void DeleteStructures(ISdmxObjects sdmxObjects);
+
+        /// <summary>
+        /// Deletes the maintainable structures in the supplied objects
+        /// </summary>
+        /// <param name="maintainable"></param>
+        void DeleteStructure(IMaintainableObject maintainable);
+
 
         #endregion
     }

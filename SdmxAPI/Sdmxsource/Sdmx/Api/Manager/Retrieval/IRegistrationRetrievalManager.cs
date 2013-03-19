@@ -62,11 +62,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         ///     <p/>
         ///     The structure reference can either be referencing a Provision structure, a Data or MetdataFlow, or a DataProvider.
         /// </summary>
-        /// <param name="provisionRefs">
+        /// <param name="structureRef">
         /// The provision Refs.
         /// </param>
         /// <returns>  A set containing the registration objects.</returns>
-        ISet<IRegistrationObject> GetRegistrations(IStructureReference provisionRefs);
+        ISet<IRegistrationObject> GetRegistrations(IStructureReference structureRef);
 
         /// <summary>
         /// Gets all the registrations against the provision

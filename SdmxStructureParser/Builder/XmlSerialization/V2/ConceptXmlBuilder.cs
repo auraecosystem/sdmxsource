@@ -82,10 +82,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             if (buildFrom.CoreRepresentation != null)
             {
-                if (buildFrom.CoreRepresentation.RepresentationRef != null)
+                if (buildFrom.CoreRepresentation.Representation != null)
                 {
                     IMaintainableRefObject maintRef =
-                        buildFrom.CoreRepresentation.RepresentationRef.MaintainableReference;
+                        buildFrom.CoreRepresentation.Representation.MaintainableReference;
                     builtObj.coreRepresentation = maintRef.MaintainableId;
                     builtObj.coreRepresentationAgency = maintRef.AgencyId;
                 }

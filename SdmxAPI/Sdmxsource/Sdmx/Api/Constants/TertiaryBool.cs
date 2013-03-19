@@ -16,7 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     #endregion
 
     /// <summary>
-    ///     The tertiary bool enum type.
+    ///     An alternative to Boolean which supplements the true and false values with a third value of "UNSET".
     /// </summary>
     public enum TertiaryBoolEnumType
     {
@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     }
 
     /// <summary>
-    ///     Can be used instead of Boolean, to specify true/false and unset
+    ///     An alternative to Boolean which supplements the true and false values with a third value of "UNSET".
     /// </summary>
     public class TertiaryBool : BaseConstantType<TertiaryBoolEnumType>
     {

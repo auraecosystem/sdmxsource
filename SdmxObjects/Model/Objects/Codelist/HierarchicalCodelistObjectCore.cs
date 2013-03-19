@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         /// Initializes a new instance of the <see cref="HierarchicalCodelistObjectCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
         /// <exception cref="ValidationException">
@@ -69,24 +69,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// </exception>
         /// <exception cref="StructureException"> Throws StructureException.
         /// </exception>
-        public HierarchicalCodelistObjectCore(IHierarchicalCodelistMutableObject agencyMutableObject)
-            : base(agencyMutableObject)
+        public HierarchicalCodelistObjectCore(IHierarchicalCodelistMutableObject itemMutableObject)
+            : base(itemMutableObject)
         {
             this._hierarchies = new List<IHierarchy>();
             this._codelistRef = new List<ICodelistRef>();
             try
             {
-                if (agencyMutableObject.CodelistRef != null)
+                if (itemMutableObject.CodelistRef != null)
                 {
-                    foreach (ICodelistRefMutableObject currentRef in agencyMutableObject.CodelistRef)
+                    foreach (ICodelistRefMutableObject currentRef in itemMutableObject.CodelistRef)
                     {
                         this._codelistRef.Add(new CodelistRefCore(currentRef, this));
                     }
                 }
 
-                if (agencyMutableObject.Hierarchies != null)
+                if (itemMutableObject.Hierarchies != null)
                 {
-                    foreach (IHierarchyMutableObject currentHierarchy in agencyMutableObject.Hierarchies)
+                    foreach (IHierarchyMutableObject currentHierarchy in itemMutableObject.Hierarchies)
                     {
                         this._hierarchies.Add(new HierarchyCore(this, currentHierarchy));
                     }
@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, this.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (ValidationException e0)
             {
-                throw new ValidationException(e0, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e0, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -165,11 +165,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, this.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -178,7 +178,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (ValidationException e0)
             {
-                throw new ValidationException(e0, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e0, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -269,11 +269,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
             catch (Exception th1)
             {
-                throw new StructureException(th1, ExceptionCode.ObjectStructureConstrucutionError, this.Urn);
+                throw new StructureException(th1, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -282,7 +282,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (ValidationException e2)
             {
-                throw new ValidationException(e2, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e2, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -366,25 +366,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <param name="sdmxObject">
         /// The agencyScheme. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IHierarchicalCodelistObject)sdmxObject;
-                if (!this.Equivalent(this._hierarchies, that.Hierarchies))
+                if (!this.Equivalent(this._hierarchies, that.Hierarchies, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this._codelistRef, that.CodelistRef))
+                if (!this.Equivalent(this._codelistRef, that.CodelistRef, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;
@@ -455,7 +458,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     {
                         if (hierarchyUrns.Contains(currentHierarhy.Urn))
                         {
-                            throw new ValidationException(ExceptionCode.DuplicateUrn, currentHierarhy.Urn);
+                            throw new ValidationException(ExceptionCode.DuplicateUrn, currentHierarhy);
                         }
 
                         hierarchyUrns.Add(currentHierarhy.Urn);
@@ -463,7 +466,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     catch (ValidationException e)
                     {
                         throw new ValidationException(
-                            e, ExceptionCode.FailValidation, new object[] { currentHierarhy.ToString() });
+                            e, ExceptionCode.FailValidation,  currentHierarhy);
                     }
                 }
             }

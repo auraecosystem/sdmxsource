@@ -47,8 +47,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         /// Initializes a new instance of the <see cref="CrossSectionalMeasureCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
-        /// The agencyMutableObject. 
+        /// <param name="itemMutableObject">
+        /// The itemMutableObject. 
         /// </param>
         /// <param name="parent">
         /// The parent. 
@@ -57,18 +57,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// Throws Validate exception.
         /// </exception>
         public CrossSectionalMeasureCore(
-            ICrossSectionalMeasureMutableObject agencyMutableObject, ICrossSectionalDataStructureObject parent)
-            : base(agencyMutableObject, parent)
+            ICrossSectionalMeasureMutableObject itemMutableObject, ICrossSectionalDataStructureObject parent)
+            : base(itemMutableObject, parent)
         {
-            this.measureDimension = agencyMutableObject.MeasureDimension;
-            this.code = agencyMutableObject.Code;
+            this.measureDimension = itemMutableObject.MeasureDimension;
+            this.code = itemMutableObject.Code;
             try
             {
                 this.Validate();
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -112,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -188,19 +188,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             if (this.measureDimension == null)
             {
                 throw new ValidationException(
-                    "Cross Sectional Measure Dimension missing mandatory Measure Dimension reference");
+                    "Cross Sectional Measure Dimensions missing mandatory Measure Dimensions reference");
             }
 
             if (this.code == null)
             {
-                throw new ValidationException("Cross Sectional Measure Dimension missing mandatory Code reference");
+                throw new ValidationException("Cross Sectional Measure Dimensions missing mandatory Code reference");
             }
 
             if (((ICrossSectionalDataStructureObject)this.MaintainableParent).GetDimension(this.measureDimension)
                 == null)
             {
                 throw new ValidationException(
-                    "Cross Sectional Measure Dimension references non-existent dimension " + this.measureDimension);
+                    "Cross Sectional Measure Dimensions references non-existent dimension " + this.measureDimension);
             }
         }
 

@@ -52,24 +52,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         /// Initializes a new instance of the <see cref="GroupCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        public GroupCore(IGroupMutableObject agencyMutableObject, ISdmxStructure parent)
-            : base(agencyMutableObject, parent)
+        public GroupCore(IGroupMutableObject itemMutableObject, ISdmxStructure parent)
+            : base(itemMutableObject, parent)
         {
             this.dimensionRef = new List<string>();
-            if (agencyMutableObject.AttachmentConstraintRef != null)
+            if (itemMutableObject.AttachmentConstraintRef != null)
             {
-                this.attachmentConstraintRef = new CrossReferenceImpl(this, agencyMutableObject.AttachmentConstraintRef);
+                this.attachmentConstraintRef = new CrossReferenceImpl(this, itemMutableObject.AttachmentConstraintRef);
             }
 
-            if (agencyMutableObject.DimensionRef != null)
+            if (itemMutableObject.DimensionRef != null)
             {
-                this.dimensionRef = new List<string>(agencyMutableObject.DimensionRef);
+                this.dimensionRef = new List<string>(itemMutableObject.DimensionRef);
             }
 
             this.ValidateGroupAttributes();
@@ -193,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///   Gets the dimension ref.
         /// </summary>
-        public virtual IList<string> DimensionRef
+        public virtual IList<string> DimensionRefs
         {
             get
             {
@@ -214,15 +214,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="sdmxObject">
         /// The agencyScheme. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IGroup)sdmxObject;
-                if (!ObjectUtil.EquivalentCollection(this.dimensionRef, that.DimensionRef))
+                if (!ObjectUtil.EquivalentCollection(this.dimensionRef, that.DimensionRefs))
                 {
                     return false;
                 }
@@ -232,7 +234,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;
@@ -254,13 +256,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             if (this.attachmentConstraintRef == null && (this.dimensionRef == null || this.dimensionRef.Count == 0))
             {
                 throw new ValidationException(
-                    ExceptionCode.ObjectMissingRequiredElement, "Group", "DimensionRef/AttachmentConstraintRef");
+                    ExceptionCode.ObjectMissingRequiredElement, "Group", "DimensionRefs/AttachmentConstraintRef");
             }
 
             if (this.attachmentConstraintRef != null && this.dimensionRef.Count > 0)
             {
                 throw new ValidationException(
-                    ExceptionCode.ObjectMutuallyExclusive, "DimensionRef", "AttachmentConstraintRef", "Group");
+                    ExceptionCode.ObjectMutuallyExclusive, "DimensionRefs", "AttachmentConstraintRef", "Group");
             }
         }
 

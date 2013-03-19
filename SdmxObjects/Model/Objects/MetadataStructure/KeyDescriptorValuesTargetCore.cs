@@ -49,22 +49,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
         /// <exception cref="StructureException"> Throws StructureException.
         /// </exception>
-        public KeyDescriptorValuesTargetCore(IMetadataTarget parent, IKeyDescriptorValuesTargetMutableObject agencyMutableObject)
-            : base(agencyMutableObject, parent)
+        public KeyDescriptorValuesTargetCore(IMetadataTarget parent, IKeyDescriptorValuesTargetMutableObject itemMutableObject)
+            : base(itemMutableObject, parent)
         {
             this.textType = TextType.GetFromEnum(TextEnumType.KeyValues);
             try
             {
-                this.textType = agencyMutableObject.TextType;
+                this.textType = itemMutableObject.TextType;
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, this.StructureType);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.StructureType);
             }
 
             this.Validate();
@@ -141,14 +141,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="sdmxObject">
         /// The agencyScheme. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((IKeyDescriptorValuesTarget)sdmxObject);
+                return this.DeepEqualsInternal((IKeyDescriptorValuesTarget)sdmxObject, includeFinalProperties);
             }
 
             return false;

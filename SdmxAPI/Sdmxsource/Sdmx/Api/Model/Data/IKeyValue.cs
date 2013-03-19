@@ -3,7 +3,7 @@
 //   TODO
 // </copyright>
 // <summary>
-//   A Dimension point ties a code and concept together to represent an identifier
+//   A Dimensions point ties a code and concept together to represent an identifier
 //   for an item of data
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
@@ -17,7 +17,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data
     #endregion
 
     /// <summary>
-    ///     A Dimension point ties a code and concept together to represent an identifier
+    ///     A Dimensions point ties a code and concept together to represent an identifier
     ///     for an item of data
     /// </summary>
     public interface IKeyValue : IComparable<IKeyValue>

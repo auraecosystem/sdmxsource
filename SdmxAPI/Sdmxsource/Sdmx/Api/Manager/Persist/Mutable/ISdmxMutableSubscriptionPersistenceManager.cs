@@ -16,7 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Persist.Mutable
     #endregion
 
     /// <summary>
-    ///     The SdmxMutableSubscriptionPersistenceManager interface.
+    ///     	Saves and deletes subsscriptions
     /// </summary>
     public interface ISdmxMutableSubscriptionPersistenceManager
     {

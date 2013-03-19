@@ -10,7 +10,9 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
     using System;
+    using System.Collections.Generic;
 
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -53,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /*
          public override IAgencyScheme ImmutableInstance {
           get {
-                return new AgencySchemeObjectCore(this);
+                return new AgencySchemeCore(this);
             }
         }
 
@@ -71,10 +73,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return new AgencySchemeObjectCore(this);
+                return new AgencySchemeCore(this);
             }
         }
 
+     
         #endregion
+
+        public override IAgencyMutableObject CreateItem(string id, string name)
+        {
+            IAgencyMutableObject acy = new AgencyMutableCore();
+            acy.Id = id;
+            acy.AddName("en", name);
+            this.AddItem(acy);
+            return acy;
+        }
     }
 }

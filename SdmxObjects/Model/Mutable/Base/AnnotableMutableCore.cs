@@ -28,7 +28,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///   The annotations.
         /// </summary>
-        private readonly IList<IAnnotationMutableObject> _annotations;
+        private IList<IAnnotationMutableObject> _annotations;
 
         #endregion
 
@@ -92,7 +92,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </param>
         public virtual void AddAnnotation(IAnnotationMutableObject annotation)
         {
-            this._annotations.Add(annotation);
+            if (annotation == null) _annotations = new List<IAnnotationMutableObject>();
+                this._annotations.Add(annotation);
+        }
+
+        new public IAnnotationMutableObject AddAnnotation(string title, string type, string url)
+        {
+            IAnnotationMutableObject mutable = new AnnotationMutableCore();
+            mutable.Title = title;
+            mutable.Type = type;
+            mutable.Uri = new Uri(url);
+            AddAnnotation(mutable);
+            return mutable;
         }
 
         #endregion

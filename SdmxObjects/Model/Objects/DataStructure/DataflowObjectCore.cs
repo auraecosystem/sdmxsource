@@ -13,6 +13,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
 
     using log4net;
 
@@ -65,18 +66,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         /// Initializes a new instance of the <see cref="DataflowObjectCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
-        public DataflowObjectCore(IDataflowMutableObject agencyMutableObject)
-            : base(agencyMutableObject)
+        public DataflowObjectCore(IDataflowMutableObject itemMutableObject)
+            : base(itemMutableObject)
         {
             Log.Debug("Building IDataflowObject from Mutable Object");
-            if (agencyMutableObject.DataStructureRef != null)
+            if (itemMutableObject.DataStructureRef != null)
             {
-                this.keyFamilyRef = new CrossReferenceImpl(this, agencyMutableObject.DataStructureRef);
+                this.keyFamilyRef = new CrossReferenceImpl(this, itemMutableObject.DataStructureRef);
             }
+            try
+            {
+                this.Validate();
+            }
+            catch (ValidationException e)
+            {
 
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+            }
             if (Log.IsDebugEnabled)
             {
                 Log.Debug("IDataflowObject Built " + base.Urn);
@@ -102,7 +111,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 this.keyFamilyRef = RefUtil.CreateReference(this, dataStructureReferenceType);
             }
+            try
+            {
+                this.Validate();
+            }
+            catch (ValidationException e)
+            {
 
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+            }
             if (Log.IsDebugEnabled)
             {
                 Log.Debug("IDataflowObject Built " + base.Urn);
@@ -153,7 +170,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                         SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd));
                 }
             }
+            try
+            {
+                this.Validate();
+            }
+            catch (ValidationException e)
+            {
 
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+            }
             if (Log.IsDebugEnabled)
             {
                 Log.Debug("IDataflowObject Built " + this.Urn);
@@ -241,10 +266,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject.StructureType == this.StructureType)
             {
@@ -254,11 +280,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;
         }
+
+        private void Validate()  
+        {
+		    if(keyFamilyRef == null) {
+			    throw new ValidationException("Dataflow must reference a Data Structure Definition");
+		}
+	}
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////GETTERS                                 //////////////////////////////////////////////////

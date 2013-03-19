@@ -177,11 +177,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 
         #endregion
 
-        // //Dimension@MT@DsdIn@10@A
+        // //Dimensions@MT@DsdIn@10@A
         // private ICrossReference getCrossReferenceFromV2Ref(ICrossReference dsdRef, string ref) {
         // string[] split = ref.split("@");
         // if(split.length != 2) {
-        // throw new ValidationException("Version 2.0 ComponentMap expecting conceptRef to be a reference to the component in the format 'Class@ComponentId'   Exmaple:Dimension@FREQ");
+        // throw new ValidationException("Version 2.0 ComponentMap expecting conceptRef to be a reference to the component in the format 'Class@ComponentId'   Exmaple:Dimensions@FREQ");
         // }
         // SdmxStructureType structureType = SdmxStructureType.parseClass(split[0]);
         // string agencyId = dsdRef.getMaintainableReference().getAgencyId();
@@ -250,11 +250,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IComponentMapObject)sdmxObject;
@@ -268,12 +270,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                     return false;
                 }
 
-                if (!this.Equivalent(this.repMapRef, that.RepMapRef))
+                if (!this.Equivalent(this.repMapRef, that.RepMapRef, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternalAnnotable(that);
+                return this.DeepEqualsInternalAnnotable(that, includeFinalProperties);
             }
 
             return false;

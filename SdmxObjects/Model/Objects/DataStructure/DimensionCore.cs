@@ -83,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         /// Initializes a new instance of the <see cref="DimensionCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
         /// <param name="position0">
@@ -95,18 +95,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public DimensionCore(IDimensionMutableObject agencyMutableObject, int position0, IDimensionList parent)
-            : base(agencyMutableObject, parent)
+        public DimensionCore(IDimensionMutableObject itemMutableObject, int position0, IDimensionList parent)
+            : base(itemMutableObject, parent)
         {
             this.conceptRole = new List<ICrossReference>();
             try
             {
                 this.position = position0;
-                this.measureDimension = agencyMutableObject.MeasureDimension;
-                this.timeDimension = agencyMutableObject.TimeDimension;
-                if (agencyMutableObject.ConceptRole != null)
+                this.measureDimension = itemMutableObject.MeasureDimension;
+                this.timeDimension = itemMutableObject.TimeDimension;
+                if (itemMutableObject.ConceptRole != null)
                 {
-                    foreach (IStructureReference currentConceptRole in agencyMutableObject.ConceptRole)
+                    foreach (IStructureReference currentConceptRole in itemMutableObject.ConceptRole)
                     {
                         this.conceptRole.Add(new CrossReferenceImpl(this, currentConceptRole));
                     }
@@ -114,9 +114,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                 this.ValidateDimension();
             }
-            catch (Exception)
+            catch (Exception e)
             {
-                throw new ValidationException("IsError creating structure: " + this);
+                throw new ValidationException(e, "IsError creating structure: " + this);
             }
         }
 
@@ -491,11 +491,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IDimension)sdmxObject;
@@ -519,7 +521,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;
@@ -617,7 +619,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 this.Id = DimensionObject.TimeDimensionFixedId;
                 if (this.HasCodedRepresentation())
                 {
-                    throw new ValidationException("Time Dimension can not have coded representation");
+                    throw new ValidationException("Time Dimensions can not have coded representation");
                 }
 
                 if (this.LocalRepresentation == null || this.LocalRepresentation.TextFormat == null)
@@ -632,7 +634,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     {
                         // STRIP THE INVALID TEXT FORMAT
                         LOG.Warn(
-                            "Invalid Text Format found on Time Dimension, removing Text Format : "
+                            "Invalid Text Format found on Time Dimensions, removing Text Format : "
                             + this.LocalRepresentation.TextFormat.TextType);
                         IRepresentationMutableObject representationMutableCore = new RepresentationMutableCore();
                         representationMutableCore.TextFormat = new TextFormatMutableCore();
@@ -645,16 +647,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 if (this.Id.Equals(DimensionObject.TimeDimensionFixedId))
                 {
                     throw new ValidationException(
-                        "Only the Time Dimension can have the id: "
+                        "Only the Time Dimensions can have the id: "
                         + DimensionObject.TimeDimensionFixedId);
                 }
             }
 
             if (this.measureDimension)
             {
-                if (this.Representation == null || this.Representation.RepresentationRef == null)
+                base.StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MeasureDimension);
+
+                if (this.Representation == null || this.Representation.Representation == null)
                 {
-                    throw new ValidationException("Measure Dimension missing representation");
+                    throw new ValidationException("Measure Dimensions missing representation");
                 }
 
                 if (this.MaintainableParent is ICrossSectionalDataStructureObject)
@@ -663,19 +667,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
                 else
                 {
-                    if (this.Representation.RepresentationRef.TargetReference.EnumType
+                    if (this.Representation.Representation.TargetReference.EnumType
                         != SdmxStructureEnumType.ConceptScheme)
                     {
                         throw new ValidationException(
-                            "Measure Dimension representation must reference a concept scheme, currently it references a "
-                            + this.Representation.RepresentationRef.TargetReference.GetType());
+                            "Measure Dimensions representation must reference a concept scheme, currently it references a "
+                            + this.Representation.Representation.TargetReference.GetType());
                     }
                 }
             }
 
             if (this.measureDimension && this.timeDimension)
             {
-                throw new ValidationException("Dimension can not be both a measure dimension and a time dimension");
+                throw new ValidationException("Dimensions can not be both a measure dimension and a time dimension");
             }
         }
 

@@ -9,6 +9,8 @@
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 {
+    #region Using directives
+
     using System;
     using System.Collections.Generic;
 
@@ -16,11 +18,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Util;
+
+    using TargetType = Org.Sdmxsource.Sdmx.Api.Constants.TargetType;
+
+    #endregion
 
     /// <summary>
     ///   The reference value object core.
@@ -29,6 +36,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
     public class ReferenceValueObjectCore : SdmxObjectCore, IReferenceValue
     {
         #region Fields
+
+        private readonly ISdmxDate reportPeriod;
 
         /// <summary>
         ///   The constraint reference.
@@ -60,17 +69,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
+
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReferenceValueObjectCore"/> class.
+        ///   Initializes a new instance of the <see cref="ReferenceValueObjectCore" /> class.
         /// </summary>
-        /// <param name="parent">
-        /// The parent. 
-        /// </param>
-        /// <param name="type">
-        /// The type. 
-        /// </param>
+        /// <param name="parent"> The parent. </param>
+        /// <param name="type"> The type. </param>
         public ReferenceValueObjectCore(ITarget parent, ReferenceValueType type)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataReferenceValue), parent)
         {
@@ -100,6 +106,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 }
             }
 
+            if (type.ReportPeriod != null)
+            {
+                reportPeriod = new SdmxDateCore(type.ReportPeriod);
+            }
+
             this.Validate();
         }
 
@@ -108,6 +119,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////VALIDATE                             //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
+
         #region Public Properties
 
         /// <summary>
@@ -124,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///   Gets a value indicating whether content constriant reference.
         /// </summary>
-        public bool ContentConstriantReference
+        public bool IsContentConstriantReference
         {
             get
             {
@@ -162,6 +174,43 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             get
             {
                 return this.datasetId;
+            }
+        }
+
+        public ISdmxDate ReportPeriod
+        {
+            get
+            {
+                return reportPeriod;
+            }
+        }
+
+        public TargetType TargetType
+        {
+            get
+            {
+                if (constraintReference != null)
+                {
+                    return TargetType.Constraint;
+                }
+                if (identifiableReference != null)
+                {
+                    return TargetType.Identifiable;
+                }
+                if (ObjectUtil.ValidString(datasetId))
+                {
+                    return TargetType.Dataset;
+                }
+                if (dataKeys.Count > 0)
+                {
+                    return TargetType.DataKey;
+                }
+                if (reportPeriod != null)
+                {
+                    return TargetType.ReportPeriod;
+                }
+                //THIS POINT SHOULD NEVER BE REACHED AND PICKED UP BY THE VALIDATE METHOD
+                throw new Exception("Reference value is not referencing anything");
             }
         }
 
@@ -219,37 +268,149 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <exception cref="ValidationException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (string.IsNullOrWhiteSpace(this.id))
+            if (!ObjectUtil.ValidString(id))
             {
                 throw new ValidationException("Metadata Report must have an Id");
             }
-
-            if (!string.IsNullOrWhiteSpace(this.datasetId))
+            if (ObjectUtil.ValidString(datasetId))
             {
-                if (this.identifiableReference == null)
-                {
-                    throw new ValidationException("A dataset id was provided without reference to a data provider");
-                }
-
-                if (this.dataKeys.Count > 0)
+                if (identifiableReference != null)
                 {
                     throw new ValidationException(
-                        "Metadata Refernce Value can not reference both a data key and a dataset");
+                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
+                        + id + "' references both a dataset, and an Identifiable");
                 }
-            }
-            else if (this.dataKeys.Count > 0)
-            {
-                if (this.identifiableReference != null)
+                if (dataKeys.Count > 0)
                 {
                     throw new ValidationException(
-                        "Metadata Refernce Value can not reference both a data key and an identifiable reference");
+                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
+                        + id + "' references both a dataset, and a DataKey");
+                }
+                if (reportPeriod != null)
+                {
+                    throw new ValidationException(
+                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
+                        + id + "' references both a dataset, and a Report Period");
+                }
+                if (constraintReference != null)
+                {
+                    throw new ValidationException(
+                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
+                        + id + "' references both a dataset, and a Constraint");
                 }
             }
-            else if (this.identifiableReference == null)
+            else if (dataKeys.Count > 0)
             {
-                // FUNC NOT strictly true, can also reference a report period
+                if (identifiableReference != null)
+                {
+                    throw new ValidationException(
+                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
+                        + id + "' references both a DataKey, and an Identifiable");
+                }
+                if (ObjectUtil.ValidString(datasetId))
+                {
+                    throw new ValidationException(
+                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
+                        + id + "' references both a DataKey, and a dataset");
+                }
+                if (reportPeriod != null)
+                {
+                    throw new ValidationException(
+                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
+                        + id + "' references both a DataKey, and a Report Period");
+                }
+                if (constraintReference != null)
+                {
+                    throw new ValidationException(
+                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
+                        + id + "' references both a DataKey, and a Constraint");
+                }
+            }
+            else if (identifiableReference != null)
+            {
+                if (dataKeys.Count > 0)
+                {
+                    throw new ValidationException(
+                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
+                        + id + "' references both an Identifiable, and a DataKey");
+                }
+                if (ObjectUtil.ValidString(datasetId))
+                {
+                    throw new ValidationException(
+                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
+                        + id + "' references both an Identifiable, and a dataset");
+                }
+                if (reportPeriod != null)
+                {
+                    throw new ValidationException(
+                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
+                        + id + "' references both an Identifiable, and a Report Period");
+                }
+                if (constraintReference != null)
+                {
+                    throw new ValidationException(
+                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
+                        + id + "' references both an Identifiable, and a Constraint");
+                }
+            }
+            else if (reportPeriod != null)
+            {
+                if (identifiableReference != null)
+                {
+                    throw new ValidationException(
+                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
+                        + id + "' references both a Report Period, and an Identifiable");
+                }
+                if (dataKeys.Count > 0)
+                {
+                    throw new ValidationException(
+                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
+                        + id + "' references both a Report Period, and a DataKey");
+                }
+                if (ObjectUtil.ValidString(datasetId))
+                {
+                    throw new ValidationException(
+                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
+                        + id + "' references both a Report Period, and a dataset");
+                }
+                if (constraintReference != null)
+                {
+                    throw new ValidationException(
+                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
+                        + id + "' references both a Report Period, and a Constraint");
+                }
+            }
+            else if (constraintReference != null)
+            {
+                if (identifiableReference != null)
+                {
+                    throw new ValidationException(
+                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
+                        + id + "' references both a Constraint, and an Identifiable");
+                }
+                if (ObjectUtil.ValidString(datasetId))
+                {
+                    throw new ValidationException(
+                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
+                        + id + "' references both a Constraint, and a dataset");
+                }
+                if (dataKeys.Count > 0)
+                {
+                    throw new ValidationException(
+                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
+                        + id + "' references both a Constraint, and a DataKey");
+                }
+                if (reportPeriod != null)
+                {
+                    throw new ValidationException(
+                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
+                        + id + "' references both a Constraint, and a Report Period");
+                }
+            }
+            else
+            {
                 throw new ValidationException(
-                    "Metadata Refernce Value must refernece either a datakey, dataset or an identifiable");
+                    "Metadata Reference Value must referenece either a datakey, dataset, report period, or an identifiable");
             }
         }
 

@@ -60,10 +60,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return new DataConsumerSchemeObjectCore(this);
+                return new DataConsumerSchemeCore(this);
             }
         }
 
         #endregion
+
+        #region Overrides of ItemSchemeMutableCore<IDataConsumerMutableObject,IDataConsumer,IDataConsumerScheme>
+
+        public override IDataConsumerMutableObject CreateItem(string id, string name)
+        {
+            IDataConsumerMutableObject consumerMutableCore = new DataConsumerMutableCore();
+            consumerMutableCore.Id = id;
+            consumerMutableCore.AddName("en", name);
+            AddItem(consumerMutableCore);
+            return consumerMutableCore;
+        }
+
+        #endregion
+
+     
     }
 }

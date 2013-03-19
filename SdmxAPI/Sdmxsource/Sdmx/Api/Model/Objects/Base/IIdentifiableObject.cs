@@ -65,10 +65,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ///     Builds a IStructureReference that is a representation of this IIdentifiableObject as a reference.  The
         ///     returned IStructureReference can be used to uniquely identify this identifiable @object.
         /// </summary>
-        /// <returns>
-        ///     The <see cref="IStructureReference" /> .
-        /// </returns>
-        IStructureReference AsReference();
+        /// <value> The &lt; see cref= &quot; IStructureReference &quot; / &gt; . </value>
+        IStructureReference AsReference { get; }
 
         /// <summary>
         /// Gets a period separated id of this identifiable, starting from the non-maintainable top level ancestor to this identifiable.

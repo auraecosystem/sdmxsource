@@ -88,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             if (buildFrom.HasCodedRepresentation())
             {
-                IMaintainableRefObject maintRef = buildFrom.Representation.RepresentationRef.MaintainableReference;
+                IMaintainableRefObject maintRef = buildFrom.Representation.Representation.MaintainableReference;
                 string str1 = maintRef.MaintainableId;
                 if (!string.IsNullOrWhiteSpace(str1))
                 {

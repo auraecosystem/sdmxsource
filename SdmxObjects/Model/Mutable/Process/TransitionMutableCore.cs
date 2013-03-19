@@ -29,7 +29,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         /// <summary>
         ///   The condition.
         /// </summary>
-        private readonly IList<ITextTypeWrapperMutableObject> _condition;
+        private IList<ITextTypeWrapperMutableObject> _conditions;
 
         /// <summary>
         ///   The local id.
@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         public TransitionMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Transition))
         {
-            this._condition = new List<ITextTypeWrapperMutableObject>();
+            this._conditions = new List<ITextTypeWrapperMutableObject>();
         }
 
         /// <summary>
@@ -63,13 +63,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         public TransitionMutableCore(ITransition transitionType)
             : base(transitionType)
         {
-            this._condition = new List<ITextTypeWrapperMutableObject>();
+            this._conditions = new List<ITextTypeWrapperMutableObject>();
             this._targetStep = transitionType.TargetStep.Id;
             if (transitionType.Condition != null)
             {
                 foreach (ITextTypeWrapper textTypeWrapper in transitionType.Condition)
                 {
-                    this._condition.Add(new TextTypeWrapperMutableCore(textTypeWrapper));
+                    this._conditions.Add(new TextTypeWrapperMutableCore(textTypeWrapper));
                 }
             }
 
@@ -83,11 +83,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         /// <summary>
         ///   Gets the condition.
         /// </summary>
-        public virtual IList<ITextTypeWrapperMutableObject> Condition
+        public virtual IList<ITextTypeWrapperMutableObject> Conditions
         {
             get
             {
-                return this._condition;
+                return this._conditions;
+            }
+            set
+            {
+                this._conditions = value;
             }
         }
 

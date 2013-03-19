@@ -19,8 +19,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
 
@@ -31,6 +33,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
     public class MetadataSetObjectCore : SdmxObjectCore, IMetadataSet
     {
         #region Fields
+
+        private string setId;
 
         /// <summary>
         ///   The data provider reference.
@@ -60,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///   The reports.
         /// </summary>
-        private readonly IList<IMetadataReport> reports;
+        private readonly IList<IMetadataReport> reports = new List<IMetadataReport>();
 
         /// <summary>
         ///   The structure ref.
@@ -77,7 +81,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// </summary>
         private readonly ISdmxDate validToDate;
 
+        private IList<ITextTypeWrapper> names = new List<ITextTypeWrapper>();
+
         #endregion
+
+        private MetadataSetObjectCore(MetadataSetObjectCore metadataSet, IMetadataReport report) : 
+            base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataSet), null)
+        {
+            this.setId = metadataSet.setId;
+            this.structureRef = metadataSet.structureRef;
+            this.reportingBeginDate = metadataSet.reportingBeginDate;
+            this.reportingEndDate = metadataSet.reportingEndDate;
+            this.publicationYear = metadataSet.publicationYear;
+            this.validFromDate = metadataSet.validFromDate;
+            this.validToDate = metadataSet.validToDate;
+            this.publicationPeriod = metadataSet.publicationPeriod;
+            this.dataProviderReference = metadataSet.dataProviderReference;
+            this.names = metadataSet.names;
+            this.reports.Add(report);
+        }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
@@ -104,10 +126,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             {
                 throw new ArgumentNullException("createdFrom");
             }
+            this.setId = createdFrom.setID;
 
-            this.reports = new List<IMetadataReport>();
-
-            foreach (IDatasetStructureReference structurereference in parent.Header.Structures)
+           foreach (IDatasetStructureReference structurereference in parent.Header.Structures)
             {
                 if (structurereference.Id.Equals(createdFrom.structureRef))
                 {
@@ -115,6 +136,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                     break;
                 }
             }
+           if (createdFrom.Name != null)
+           {
+               this.names = TextTypeUtil.WrapTextTypeV21(createdFrom.Name, this);
+           }
 
             var reportingDate = createdFrom.reportingBeginDate as DateTime?;
 
@@ -150,20 +175,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 
             if (createdFrom.DataProvider != null)
             {
-                if (createdFrom.DataProvider.URN != null && createdFrom.DataProvider.URN.Count > 0)
-                {
-                    this.dataProviderReference = new CrossReferenceImpl(this, createdFrom.DataProvider.URN[0]);
-                }
-                else
-                {
-                    RefBaseType baseType = createdFrom.DataProvider.Ref;
-                    this.dataProviderReference = new CrossReferenceImpl(
-                        this, 
-                        baseType.agencyID, 
-                        baseType.id, 
-                        baseType.version, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider));
-                }
+                this.dataProviderReference = RefUtil.CreateReference(this, createdFrom.DataProvider);
             }
 
             if (ObjectUtil.ValidCollection(createdFrom.Report))
@@ -180,6 +192,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         #endregion
 
         #region Public Properties
+
+        public IList<IMetadataSet> SplitReports
+        {
+            get
+            {
+                var returnList = new List<IMetadataSet>();
+                foreach (IMetadataReport report in reports)
+                {
+                    returnList.Add(new MetadataSetObjectCore(this, report));
+                }
+                return returnList;
+            }
+        }
+
+        public string SetId
+        {
+            get
+            {
+                return setId;
+            }
+        }
+
+        public IList<ITextTypeWrapper> getNames()
+        {
+            return names;
+        }
 
         /// <summary>
         ///   Gets the data provider reference.
@@ -294,19 +332,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <exception cref="ValidationException">Throws Validate exception.</exception>
         private void Validate()
         {
+            string setId = this.setId ?? string.Empty;
+
             if (!ObjectUtil.ValidCollection(this.reports))
             {
-                throw new ValidationException("Metadata Set requires at least one Report");
+                throw new ValidationException("Metadata Set "+ setId +"requires at least one Report");
             }
 
             if (this.structureRef == null)
             {
-                throw new ValidationException("Metadata Set requires a reference to an MSD");
+                throw new ValidationException("Metadata Set " + setId + "requires a reference to an MSD");
             }
 
             if (this.structureRef.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd))
             {
-                throw new ValidationException("Metadata Set reference must be a reference to an MSD");
+                throw new ValidationException("Metadata Set " + setId + "reference must be a reference to an MSD");
             }
         }
 

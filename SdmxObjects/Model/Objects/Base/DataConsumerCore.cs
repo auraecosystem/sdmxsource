@@ -12,6 +12,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using System;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -22,7 +23,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     ///   The data consumer core.
     /// </summary>
     [Serializable]
-    public class DataConsumerCore : ItemCore, IDataConsumer
+    public class DataConsumerCore : OrganisationCore<IDataConsumer>, IDataConsumer
     {
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
@@ -32,14 +33,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         /// Initializes a new instance of the <see cref="DataConsumerCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        public DataConsumerCore(IDataConsumerMutableObject agencyMutableObject, IDataConsumerScheme parent)
-            : base(agencyMutableObject, parent)
+        public DataConsumerCore(IDataConsumerMutableObject itemMutableObject, IDataConsumerScheme parent)
+            : base(itemMutableObject, parent)
         {
         }
 
@@ -79,6 +80,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 base(
                 organisationType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataConsumer), 
+                organisationType.CollectorContact,
                 organisationType.id, 
                 organisationType.uri, 
                 organisationType.Name, 
@@ -101,17 +103,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsNameable((IDataConsumer)sdmxObject);
+                return this.DeepEqualsNameable((IDataConsumer)sdmxObject, includeFinalProperties);
             }
 
             return false;
+        }
+
+        public new IDataConsumerScheme MaintainableParent
+        {
+            get
+            {
+                return (IDataConsumerScheme)base.MaintainableParent;
+            }
         }
 
         #endregion

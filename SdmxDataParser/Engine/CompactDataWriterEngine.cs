@@ -19,6 +19,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Objects;
 
@@ -208,18 +209,20 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         /// Starts a dataset with the data conforming to the DSD
         /// </summary>
+        /// <param name="dataflow"> </param>
         /// <param name="dsd">
         /// The <see cref="IDataStructureObject"/> for which the dataset will be created
         /// </param>
         /// <param name="header">
         /// The <see cref="IHeader"/> of the dataset
         /// </param>
+        /// <param name="annotations"> </param>
         /// <exception cref="System.ArgumentNullException">
         /// if the <paramref name="dsd"/> is null
         /// </exception>
-        public override void StartDataset(IDataStructureObject dsd, IDatasetHeader header)
+        public override void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
         {
-            base.StartDataset(dsd, header);
+            base.StartDataset(dataflow, dsd, header, annotations);
             this._compactNs = this.TargetSchema.EnumType != SdmxSchemaEnumType.VersionTwoPointOne
                                   ? this.Namespaces.DataSetStructureSpecific
                                   : NamespacePrefixPair.Empty;
@@ -234,12 +237,13 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <param name="groupId">
         /// The group id and the element name
         /// </param>
+        /// <param name="annotations"> </param>
         /// <exception cref="InvalidOperationException">
         /// Cannot call a StartGroup after StartSeries
         /// </exception>
-        public override void StartGroup(string groupId)
+        public override void StartGroup(string groupId, params IAnnotation[] annotations)
         {
-            base.StartGroup(groupId);
+            base.StartGroup(groupId, annotations);
             if (this._startedSeries)
             {
                 throw new InvalidOperationException(Resources.ErrorStartGroupAfterStartSeries);
@@ -267,9 +271,10 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         ///     Start a series
         /// </summary>
-        public override void StartSeries()
+        /// <param name="annotations"> </param>
+        public override void StartSeries(params IAnnotation annotations)
         {
-            base.StartSeries();
+            base.StartSeries(annotations);
             this.EndGroup();
 
             // check if there is an already open series element
@@ -283,35 +288,35 @@ namespace Estat.Sri.SdmxDataParser.Engine
         }
 
         /// <summary>
-        /// Write an <paramref name="attribute"/> and the <paramref name="attributeValue"/>
+        /// Write an <paramref name="attribute"/> and the <paramref name="valueRen"/>
         /// </summary>
         /// <param name="attribute">
         /// The attribute concept id
         /// </param>
-        /// <param name="attributeValue">
+        /// <param name="valueRen">
         /// The value
         /// </param>
-        public override void WriteAttributeValue(string attribute, string attributeValue)
+        public override void WriteAttributeValue(string attribute, string valueRen)
         {
-            base.WriteAttributeValue(attribute, attributeValue);
-            this.WriteAttributeString(attribute, attributeValue);
+            base.WriteAttributeValue(attribute, valueRen);
+            this.WriteAttributeString(attribute, valueRen);
         }
 
         /// <summary>
-        /// Write a group <paramref name="key"/> and the <paramref name="value"/>
+        /// Write a group <paramref name="key"/> and the <paramref name="valueRen"/>
         /// </summary>
         /// <param name="key">
         /// The key. i.e. the dimension
         /// </param>
-        /// <param name="value">
+        /// <param name="valueRen">
         /// The value
         /// </param>
-        public override void WriteGroupKeyValue(string key, string value)
+        public override void WriteGroupKeyValue(string key, string valueRen)
         {
-            base.WriteGroupKeyValue(key, value);
+            base.WriteGroupKeyValue(key, valueRen);
             if (this._startedGroup)
             {
-                this.WriteAttributeString(key, value);
+                this.WriteAttributeString(key, valueRen);
             }
             else
             {
@@ -322,15 +327,15 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         /// Write the <paramref name="obsIdValue"/> and the <paramref name="primaryMeasureValue"/>
         /// </summary>
-        /// <param name="obsIdValue">
-        /// The time period value
-        /// </param>
+        /// <param name="observationConceptId"> </param>
+        /// <param name="obsConceptValue"> </param>
         /// <param name="primaryMeasureValue">
         /// The primary measure value
         /// </param>
-        public override void WriteObservation(string obsIdValue, string primaryMeasureValue)
+        /// <param name="annotations"> </param>
+        public override void WriteObservation(string observationConceptId, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)
         {
-            base.WriteObservation(obsIdValue, primaryMeasureValue);
+            base.WriteObservation(observationConceptId, obsConceptValue, primaryMeasureValue, annotations);
             if (!this._startedSeries && this.TargetSchema.EnumType != SdmxSchemaEnumType.VersionTwoPointOne)
             {
                 throw new InvalidOperationException(Resources.ErrorStartSeriesNotCalled);
@@ -339,7 +344,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
             this.EndObservation();
 
             this.WriteStartElement(this._compactNs, ElementNameTable.Obs);
-            this.WriteAttributeString(this._obsConcept, obsIdValue);
+            this.WriteAttributeString(this._obsConcept, observationConceptId);
             string obsValue = string.IsNullOrEmpty(primaryMeasureValue) ? this.DefaultObs : primaryMeasureValue;
             this.TryWriteAttribute(this.KeyFamily.PrimaryMeasure.Id, obsValue);
             this._startedObservation = true;
@@ -360,7 +365,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
             base.WriteSeriesKeyValue(key, value);
             if (!this._startedSeries)
             {
-                this.StartSeries();
+                this.StartSeries(TODO);
             }
 
             this.WriteAttributeString(key, value);

@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 builtObj.Annotations = this.GetAnnotationsType(buildFrom);
             }
 
-            IList<string> dimensionRefs = buildFrom.DimensionRef;
+            IList<string> dimensionRefs = buildFrom.DimensionRefs;
             if (ObjectUtil.ValidCollection(dimensionRefs))
             {
                 /* foreach */

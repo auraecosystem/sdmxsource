@@ -15,6 +15,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     #endregion
 
@@ -81,6 +82,21 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
         /// The dimension.
         /// </param>
         void AddDimension(IDimensionMutableObject dimension);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="conceptRef"></param>
+        /// <param name="codelistRef"></param>
+        /// <returns></returns>
+        IDimensionMutableObject AddDimension(IStructureReference conceptRef, IStructureReference codelistRef);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="conceptRef"></param>
+        /// <returns></returns>
+        IPrimaryMeasureMutableObject AddPrimaryMeasure(IStructureReference conceptRef);
 
         /// <summary>
         /// The add group.

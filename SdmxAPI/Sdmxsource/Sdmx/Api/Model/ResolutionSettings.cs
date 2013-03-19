@@ -15,7 +15,7 @@
 //   <li>Resolve External References</li>
 //   </ol>
 //   Cross References are declared by structures such as Key Families also known as a Data Structure Definition (DSD) (see <c>DataStructureObject</c>).  A DSD
-//   contains a number of Dimensions (<c>IDimension</c>) a Dimension may declare a reference to a Codelist and a Concept through reference parameters.
+//   contains a number of Dimensions (<c>IDimension</c>) a Dimensions may declare a reference to a Codelist and a Concept through reference parameters.
 //   <p />
 //   If a system is to resolve the cross references, then it can do this by either of the following ways:
 //   <ul>
@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
     ///         <li>Resolve External References</li>
     ///     </ol>
     ///     Cross References are declared by structures such as Key Families also known as a Data Structure Definition (DSD) (see <c>DataStructureObject</c>).  A DSD
-    ///     contains a number of Dimensions (<c>IDimension</c>) a Dimension may declare a reference to a Codelist and a Concept through reference parameters.
+    ///     contains a number of Dimensions (<c>IDimension</c>) a Dimensions may declare a reference to a Codelist and a Concept through reference parameters.
     ///     <p />
     ///     If a system is to resolve the cross references, then it can do this by either of the following ways:
     ///     <ul>
@@ -266,6 +266,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
             return new ResolutionSettings(this._resolveExternal, this._resolveCrossRef, this._resolutionDepth);
         }
 
+        public override string ToString()
+        {
+            return "Resolve external=" + _resolveExternal + ", resolve cross references=" + _resolveCrossRef + ", resolution depth=" + _resolutionDepth;
+        }
         #endregion
     }
 }

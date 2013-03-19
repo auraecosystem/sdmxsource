@@ -85,9 +85,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             this.softwareLanguage = mutableObject.SoftwareLanguage;
             this.softwarePackage = mutableObject.SoftwarePackage;
             this.softwareVersion = mutableObject.SoftwareVersion;
-            if (mutableObject.Description != null)
+            if (mutableObject.Descriptions != null)
             {
-                foreach (ITextTypeWrapperMutableObject currentTT in mutableObject.Description)
+                foreach (ITextTypeWrapperMutableObject currentTT in mutableObject.Descriptions)
                 {
                     if (!string.IsNullOrWhiteSpace(currentTT.Value))
                     {
@@ -249,15 +249,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IComputationObject)sdmxObject;
-                if (!this.Equivalent(this.description, that.Description))
+                if (!this.Equivalent(this.description, that.Description, includeFinalProperties))
                 {
                     return false;
                 }
@@ -282,7 +284,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                     return false;
                 }
 
-                return this.DeepEqualsInternalAnnotable(that);
+                return this.DeepEqualsInternalAnnotable(that, includeFinalProperties);
             }
 
             return false;
@@ -303,7 +305,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             if (this.description == null)
             {
-                throw new ValidationException("Computation missing mandatory feild 'description'");
+                throw new ValidationException("Computation missing mandatory field 'description'");
             }
         }
 

@@ -14,6 +14,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
@@ -25,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     ///   The key values impl.
     /// </summary>
     [Serializable]
-    public class KeyValuesCore : SdmxObjectStructureCore, IKeyValues
+    public class KeyValuesCore : SdmxStructureCore, IKeyValues
     {
         #region Fields
 
@@ -85,6 +86,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 this.timeRange = new TimeRangeCore(mutable.TimeRange, this);
             }
+            Validate();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -124,6 +126,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 this.timeRange = new TimeRangeCore(keyValueType.TimeRange, this);
             }
+            Validate();
+        }
+
+        private void Validate()
+        {
+            if(!ObjectUtil.ValidString(id))
+                throw new ValidationException("KeyValues requires an id");
         }
 
         #endregion
@@ -170,17 +179,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
         #region Public Methods and Operators
 
+
         /// <summary>
         /// The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IKeyValues)sdmxObject;
@@ -202,7 +215,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     return false;
                 }
 
-                if (!this.Equivalent(this.timeRange, that.TimeRange))
+                if (!this.Equivalent(this.timeRange, that.TimeRange, includeFinalProperties))
                 {
                     return false;
                 }

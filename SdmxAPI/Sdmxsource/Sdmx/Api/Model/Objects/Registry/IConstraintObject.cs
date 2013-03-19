@@ -40,6 +40,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         /// <value> </value>
         IConstraintDataKeySet IncludedSeriesKeys { get; }
 
+        /// <summary>
+        /// Gets the Metadata keys that this constraint defines as ones that either 
+        /// have data, or are allowed to have data (depending on isDefiningActualDataPresent() value)
+        /// </summary>
+        IConstraintDataKeySet IncludedMetadataKeys { get; }
+
+        /// <summary>
+        /// Gets the Metadata keys that this constraint defines as ones that either 
+        /// do not have data, or are not allowed to have data (depending on isDefiningActualDataPresent() value)
+        /// </summary>
+        IConstraintDataKeySet ExcludedMetadataKeys { get; }
+
         #endregion
     }
 }

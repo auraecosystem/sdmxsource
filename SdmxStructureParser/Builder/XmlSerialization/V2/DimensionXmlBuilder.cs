@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             if (buildFrom.HasCodedRepresentation())
             {
-                IMaintainableRefObject maintRef = buildFrom.Representation.RepresentationRef.MaintainableReference;
+                IMaintainableRefObject maintRef = buildFrom.Representation.Representation.MaintainableReference;
                 if (!string.IsNullOrWhiteSpace(maintRef.MaintainableId))
                 {
                     builtObj.codelist = maintRef.MaintainableId;

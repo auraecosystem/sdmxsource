@@ -54,13 +54,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
-        public CodeCore(ICodelistObject parent, ICodeMutableObject agencyMutableObject)
-            : base(agencyMutableObject, parent)
+        public CodeCore(ICodelistObject parent, ICodeMutableObject itemMutableObject)
+            : base(itemMutableObject, parent)
         {
-            this.parentCode = string.IsNullOrWhiteSpace(agencyMutableObject.ParentCode) ? null : agencyMutableObject.ParentCode;
+            this.parentCode = string.IsNullOrWhiteSpace(itemMutableObject.ParentCode) ? null : itemMutableObject.ParentCode;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -168,11 +168,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ICode)sdmxObject;
@@ -181,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that);
+                return this.DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;

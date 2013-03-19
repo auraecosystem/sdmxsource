@@ -25,7 +25,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     /// <summary>
     ///     This class writes a SDMX Model IMutableObjects object to a stream
     /// </summary>
-    public class RegistryInterfaceWriterV2 : RegistryInterfaceWriterBaseV2, IStructureWritingEngine
+    public class RegistryInterfaceWriterV2 : RegistryInterfaceWriterBaseV2, IStructureWriterEngine
     {
         #region Fields
 

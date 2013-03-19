@@ -39,7 +39,7 @@ namespace SdmxApiTests.UtilTests
         {
             ICodelistObject immutableInstance = CreateSampleCodelist();
             var cross = new CrossReferenceImpl(immutableInstance, urn);
-            Assert.IsTrue(immutableInstance.DeepEquals(cross.ReferencedFrom));
+            Assert.IsTrue(immutableInstance.DeepEquals(cross.ReferencedFrom, TODO));
         }
 
         /// <summary>
@@ -270,7 +270,7 @@ namespace SdmxApiTests.UtilTests
             Assert.AreEqual(expectedResult, impl.IsMatch(immutableInstance));
             if (expectedResult)
             {
-                Assert.IsTrue(immutableInstance.DeepEquals(impl.GetMatch(immutableInstance)));
+                Assert.IsTrue(immutableInstance.DeepEquals(impl.GetMatch(immutableInstance), TODO));
             }
             else
             {
@@ -278,7 +278,7 @@ namespace SdmxApiTests.UtilTests
             }
 
             var cross = new CrossReferenceImpl(immutableInstance, impl);
-            Assert.IsTrue(cross.ReferencedFrom.DeepEquals(immutableInstance));
+            Assert.IsTrue(cross.ReferencedFrom.DeepEquals(immutableInstance, TODO));
             Assert.AreEqual(cross.CreateMutableInstance().TargetUrn, impl.TargetUrn);
         }
 

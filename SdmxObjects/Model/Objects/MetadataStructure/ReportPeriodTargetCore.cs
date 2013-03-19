@@ -61,29 +61,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public ReportPeriodTargetCore(IIdentifiableObject parent, IReportPeriodTargetMutableObject agencyMutableObject)
-            : base(agencyMutableObject, parent)
+        public ReportPeriodTargetCore(IIdentifiableObject parent, IReportPeriodTargetMutableObject itemMutableObject)
+            : base(itemMutableObject, parent)
         {
             this.textType = TextType.GetFromEnum(TextEnumType.ObservationalTimePeriod);
-            if (agencyMutableObject.StartTime != null)
+            if (itemMutableObject.StartTime != null)
             {
-                this.startTime = new SdmxDateCore(agencyMutableObject.StartTime, TimeFormatEnumType.DateTime);
+                this.startTime = new SdmxDateCore(itemMutableObject.StartTime, TimeFormatEnumType.DateTime);
             }
 
-            if (agencyMutableObject.EndTime != null)
+            if (itemMutableObject.EndTime != null)
             {
-                this.endTime = new SdmxDateCore(agencyMutableObject.EndTime, TimeFormatEnumType.DateTime);
+                this.endTime = new SdmxDateCore(itemMutableObject.EndTime, TimeFormatEnumType.DateTime);
             }
 
-            if (agencyMutableObject.TextType != null)
+            if (itemMutableObject.TextType != null)
             {
-                this.textType = agencyMutableObject.TextType;
+                this.textType = itemMutableObject.TextType;
             }
 
             try
@@ -210,10 +210,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject.StructureType == this.StructureType)
             {
@@ -228,7 +229,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;

@@ -26,6 +26,27 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Metadata
     {
         #region Public Properties
 
+
+        /// <summary>
+        /// Gets a list of metadata sets, built from this metadata set and metadata reports.  Each metadata set has one metadata report in it.
+        /// </summary>
+        IList<IMetadataSet> SplitReports { get; }
+
+        /// <summary>
+        /// Gets an identification for the metadata set
+        /// </summary>
+        string SetId { get; }
+
+        /// <summary>
+        /// Gets a list of names for this component - will return an empty list if no Names exist.
+        /// <remarks>
+        /// The list is a copy so modifying the returned list will not be reflected in the IdentifiableBean instance
+        /// </remarks>
+        /// </summary>
+        /// <returns></returns>
+        IList<ITextTypeWrapper> getNames();
+
+
         /// <summary>
         ///     Gets reference to the DataProvider
         /// </summary>

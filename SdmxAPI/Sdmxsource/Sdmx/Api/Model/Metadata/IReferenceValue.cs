@@ -16,6 +16,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Metadata
 
     using System.Collections.Generic;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
@@ -41,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Metadata
         ///     Gets a value indicating whether the is a content constraint reference, if true getContentConstraintReference() will return a not null value
         /// </summary>
         /// <value> </value>
-        bool ContentConstriantReference { get; }
+        bool IsContentConstriantReference { get; }
 
         /// <summary>
         ///     Gets a list of data keys, will return an empty list if isDatasetReference() is false
@@ -59,6 +61,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Metadata
         ///     Gets the dataset id.
         /// </summary>
         string DatasetId { get; }
+
+        /// <summary>
+        /// Gets the date for which this report is relevant
+        /// </summary>
+        ISdmxDate ReportPeriod { get; }
+
+        /// <summary>
+        /// Gets an enum defining what this reference value is referencing
+        /// </summary>
+        TargetType TargetType { get; }
 
         /// <summary>
         ///      Gets a value indicating whether this is a dataset reference, if true GetIdentifiableReference() AND getDatasetId() will NOT be null

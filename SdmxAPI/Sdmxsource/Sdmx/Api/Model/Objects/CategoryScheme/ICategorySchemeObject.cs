@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme
         /// The actual Location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is Service Url.
+        /// The is Service Uri.
         /// </param>
         /// <returns>
         /// The <see cref="ICategorySchemeObject"/> .

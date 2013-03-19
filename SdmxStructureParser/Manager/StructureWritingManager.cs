@@ -106,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                     throw new UnsupportedException(
                         "Writing structures as  " + outputFormat + " not currently supported");
                 case StructureOutputFormatEnumType.SdmxV2RegistryQueryResponseDocument:
-                    new RegistryQueryResponseWritingEngineV2(outputStream).WriteStructures(sdmxObjects);
+                    new RegistryQueryResponseWriterEngineV2(outputStream).WriteStructures(sdmxObjects);
                     return;
                 case StructureOutputFormatEnumType.SdmxV2RegistrySubmitDocument:
                     throw new UnsupportedException(
@@ -128,24 +128,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// The outputStream.
         /// </param>
         /// <returns>
-        /// The <see cref="IStructureWritingEngine"/>.
+        /// The <see cref="IStructureWriterEngine"/>.
         /// </returns>
         /// <exception cref="UnsupportedException">
         /// Unsupported value at <paramref name="schemaVersion"/>
         /// </exception>
-        private static IStructureWritingEngine GetBeanEngine(
+        private static IStructureWriterEngine GetBeanEngine(
             BaseConstantType<SdmxSchemaEnumType> schemaVersion, Stream outputStream)
         {
             switch (schemaVersion.EnumType)
             {
                 case SdmxSchemaEnumType.VersionOne:
-                    return new StructureWritingEngineV1(outputStream);
+                    return new StructureWriterEngineV1(outputStream);
                 case SdmxSchemaEnumType.VersionTwo:
-                    return new StructureWritingEngineV2(outputStream);
+                    return new StructureWriterEngineV2(outputStream);
                 case SdmxSchemaEnumType.Edi:
-                    return new StructureWritingEngineEDI(outputStream);
+                    return new StructureWriterEngineEdi(outputStream);
                 case SdmxSchemaEnumType.VersionTwoPointOne:
-                    return new StructureWritingEngineV21(outputStream);
+                    return new StructureWriterEngineV21(outputStream);
                 default:
                     throw new UnsupportedException(
                         ExceptionCode.Unsupported, schemaVersion + " - StructureWritingManager.writeStructure");

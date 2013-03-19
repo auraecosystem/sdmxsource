@@ -88,7 +88,7 @@ namespace ReUsingExamples.DataQuery
                     foreach (var selection in selectionGroup.Selections)
                     {
                         var s = selection.HasMultipleValues() ? string.Join(" OR ", selection.Values) : selection.Value;
-                        Console.WriteLine("{0} = ( {1} )", selection.DimensionId, s);
+                        Console.WriteLine("{0} = ( {1} )", selection.ComponentId, s);
                         Console.WriteLine(" AND ");
                     }
                 }

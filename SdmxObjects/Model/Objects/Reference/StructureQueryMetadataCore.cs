@@ -1,0 +1,153 @@
+﻿// -----------------------------------------------------------------------
+// <copyright file="StructureQueryMetadataCore.cs" company="">
+// TODO: Update copyright text.
+// </copyright>
+// -----------------------------------------------------------------------
+
+namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Reference
+{
+    #region Using directives
+
+    using System;
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+
+    #endregion
+
+    /// <summary>
+    ///   TODO: Update summary.
+    /// </summary>
+    public class StructureQueryMetadataCore : IStructureQueryMetadata
+    {
+        private StructureQueryDetail structureQueryDetail = StructureQueryDetail.Full;
+
+        private StructureReferenceDetail structureReferenceDetail =
+            StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None);
+
+        private SdmxStructureType specificStructureReference;
+
+        private bool isReturnLatest;
+
+        #region Implementation of IStructureQueryMetadata
+
+        public bool IsReturnLatest
+        {
+            get
+            {
+                return isReturnLatest;
+            }
+        }
+
+        public StructureQueryDetail StructureQueryDetail
+        {
+            get
+            {
+                return structureQueryDetail;
+            }
+        }
+
+        public StructureReferenceDetail StructureReferenceDetail
+        {
+            get
+            {
+                return structureReferenceDetail;
+            }
+        }
+
+        public SdmxStructureType SpecificStructureReference
+        {
+            get
+            {
+                return specificStructureReference;
+            }
+        }
+
+        #endregion
+
+        public StructureQueryMetadataCore(
+            StructureQueryDetail structureQueryDetail,
+            StructureReferenceDetail structureReferenceDetail,
+            SdmxStructureType specificStructureReference,
+            bool isReturnLatest)
+        {
+            if (structureQueryDetail != StructureQueryDetail.Null)
+            {
+                this.structureQueryDetail = structureQueryDetail;
+            }
+
+            if (structureReferenceDetail != null)
+            {
+                this.structureReferenceDetail = structureReferenceDetail;
+            }
+
+            if (specificStructureReference != null)
+            {
+                this.specificStructureReference = specificStructureReference;
+            }
+
+            this.isReturnLatest = isReturnLatest;
+        }
+
+        public StructureQueryMetadataCore(string[] querystring, IDictionary<string, string> queryParameters)
+        {
+            ParserQuerystring(querystring);
+            ParserQueryParameters(queryParameters);
+        }
+
+        private void ParserQuerystring(string[] querystring)
+        {
+            if (querystring.Length >= 4)
+            {
+                if (querystring[3].Equals("LATEST", StringComparison.InvariantCultureIgnoreCase))
+                {
+                    this.isReturnLatest = true;
+                }
+            }
+            else
+            {
+                this.isReturnLatest = true;
+            }
+        }
+
+        private void ParserQueryParameters(IDictionary<string, string> queryParameters)
+        {
+            if (queryParameters != null)
+            {
+                foreach (string key in queryParameters.Keys)
+                {
+                    string value = queryParameters[key];
+                    if (key.Equals("detail", StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        if (!Enum.TryParse(value, out structureQueryDetail))
+                        {
+                            throw new ValidationException("unable to parse value for key " + key);
+                        }
+                    }
+                    else if (key.Equals("references", StringComparison.InvariantCultureIgnoreCase))
+                    {
+                        try
+                        {
+                            structureReferenceDetail = StructureReferenceDetail.ParseString(value);
+
+                            if (structureReferenceDetail.EnumType == StructureReferenceDetailEnumType.Specific)
+                            {
+                                specificStructureReference = SdmxStructureType.ParseClass(value);
+                            }
+                        }
+                        catch (ValidationException e)
+                        {
+                            throw new ValidationException(e, "unable to parse value for key " + key);
+                        }
+                    }
+                    else
+                    {
+                        throw new ValidationException("Unknown query parameter : " + key);
+                    }
+                }
+            }
+        }
+    }
+}

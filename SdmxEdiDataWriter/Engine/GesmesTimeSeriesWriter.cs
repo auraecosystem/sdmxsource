@@ -313,16 +313,18 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <summary>
         /// Starts a dataset with the data conforming to the DSD
         /// </summary>
+        /// <param name="dataflow"> </param>
         /// <param name="dsd">
         /// The data structure object.
         /// </param>
         /// <param name="header">
         /// Dataset header
         /// </param>
+        /// <param name="annotations"> </param>
         /// <exception cref="System.ArgumentException">
         /// if the <paramref name="dsd"/> is null
         /// </exception>
-        public void StartDataset(IDataStructureObject dsd, IDatasetHeader header)
+        public void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
         {
             this.ParseAction(this._header.Action ?? header.Action);
             this._headerWriter = new GesmesHeaderWriter(this._writer, dsd, this._header);
@@ -337,7 +339,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <param name="groupId">
         /// The group id and the element name
         /// </param>
-        public void StartGroup(string groupId)
+        /// <param name="annotations"> </param>
+        public void StartGroup(string groupId, params IAnnotation[] annotations)
         {
             this.EndGroup();
             if (this._siblingGroups.ContainsKey(groupId))
@@ -349,7 +352,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <summary>
         ///     Start a series
         /// </summary>
-        public void StartSeries()
+        /// <param name="annotations"> </param>
+        public void StartSeries(params IAnnotation annotations)
         {
             this.StartDataSet();
             this.EndGroup();
@@ -361,17 +365,17 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Write an <paramref name="attribute"/> and the <paramref name="value"/>
+        /// Write an <paramref name="attribute"/> and the <paramref name="valueRen"/>
         /// </summary>
         /// <param name="attribute">
         /// The attribute concept id
         /// </param>
-        /// <param name="value">
+        /// <param name="valueRen">
         /// The value
         /// </param>
-        public void WriteAttributeValue(string attribute, string value)
+        public void WriteAttributeValue(string attribute, string valueRen)
         {
-            string escapedValue = GesmesHelper.EdiEscape(value);
+            string escapedValue = GesmesHelper.EdiEscape(valueRen);
             GesmesAttributeGroup targetGroup = null;
             if (this._startedObservation)
             {
@@ -407,24 +411,24 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             if (targetGroup != null)
             {
                 // We don't escape now because it might be an uncoded value
-                targetGroup.AddAttributeValue(attribute, value);
+                targetGroup.AddAttributeValue(attribute, valueRen);
             }
         }
 
         /// <summary>
-        /// Write a group <paramref name="key"/> and the <paramref name="value"/>
+        /// Write a group <paramref name="key"/> and the <paramref name="valueRen"/>
         /// </summary>
         /// <param name="key">
         /// The key. i.e. the dimension
         /// </param>
-        /// <param name="value">
+        /// <param name="valueRen">
         /// The value
         /// </param>
-        public void WriteGroupKeyValue(string key, string value)
+        public void WriteGroupKeyValue(string key, string valueRen)
         {
             if (this._startedGroup)
             {
-                this._groupStream.CurrentGroup.AddDimensionValue(key, value);
+                this._groupStream.CurrentGroup.AddDimensionValue(key, valueRen);
             }
         }
 
@@ -445,10 +449,12 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <param name="timeValue">
         /// The time period value
         /// </param>
+        /// <param name="obsConceptValue"> </param>
         /// <param name="primaryMeasureValue">
         /// The primary measure value
         /// </param>
-        public void WriteObservation(string timeValue, string primaryMeasureValue)
+        /// <param name="annotations"> </param>
+        public void WriteObservation(string timeValue, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)
         {
             this.EndObservation();
 
@@ -492,7 +498,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// </param>
         public void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat)
         {
-            this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat.EnumType), obsValue);
+            this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat.EnumType), TODO, obsValue, TODO);
         }
 
         /// <summary>
@@ -696,8 +702,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         {
             foreach (IGroup groupBean in keyFamily.Groups)
             {
-                if (groupBean.DimensionRef.Count == (keyFamily.DimensionList.Dimensions.Count - 1)
-                    && !groupBean.DimensionRef.Contains(frequencyDimension.Id))
+                if (groupBean.DimensionRefs.Count == (keyFamily.DimensionList.Dimensions.Count - 1)
+                    && !groupBean.DimensionRefs.Contains(frequencyDimension.Id))
                 {
                     this._siblingGroups.Add(groupBean.Id, null);
                 }

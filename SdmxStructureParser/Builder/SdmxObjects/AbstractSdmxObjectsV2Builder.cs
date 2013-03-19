@@ -125,7 +125,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     ICategorisationMutableObject mutable = new CategorisationMutableCore();
                     mutable.AgencyId = categoryBean.MaintainableParent.AgencyId;
 
-                    mutable.CategoryReference = categoryBean.AsReference();
+                    mutable.CategoryReference = categoryBean.AsReference;
 
                     // TODO create specialized collections for TextTypeWrapperMutable and TextTypeWrapper 
                     foreach (ITextTypeWrapper name in categoryBean.Names)
@@ -233,7 +233,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                                     mutable.Name.Add(new TextTypeWrapperMutableCore(name));
                                 }
 
-                                mutable.StructureReference = currentDataflow.AsReference();
+                                mutable.StructureReference = currentDataflow.AsReference;
                                 mutable.Id = string.Format(
                                     CultureInfo.InvariantCulture, 
                                     "{0}_{1}", 
@@ -597,7 +597,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     {
                         try
                         {
-                            this.AddIfNotDuplicateURN(beans, urns, new AgencySchemeObjectCore(currentType10));
+                            this.AddIfNotDuplicateURN(beans, urns, new AgencySchemeCore(currentType10));
                         }
                         catch (Exception th11)
                         {
@@ -614,7 +614,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     {
                         try
                         {
-                            this.AddIfNotDuplicateURN(beans, urns, new DataConsumerSchemeObjectCore(currentType10));
+                            this.AddIfNotDuplicateURN(beans, urns, new DataConsumerSchemeCore(currentType10));
                         }
                         catch (Exception th12)
                         {
@@ -631,7 +631,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     {
                         try
                         {
-                            this.AddIfNotDuplicateURN(beans, urns, new DataProviderSchemeObjectCore(currentType10));
+                            this.AddIfNotDuplicateURN(beans, urns, new DataProviderSchemeCore(currentType10));
                         }
                         catch (Exception th13)
                         {

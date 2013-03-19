@@ -82,17 +82,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         /// Initializes a new instance of the <see cref="IdentifiableCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The agencySchemeMutable.
         /// </param>
         /// <param name="parent">
         /// The parent.
         /// </param>
-        protected internal IdentifiableCore(IIdentifiableMutableObject agencyMutableObject, ISdmxStructure parent)
-            : base(agencyMutableObject, parent)
+        protected internal IdentifiableCore(IIdentifiableMutableObject itemMutableObject, ISdmxStructure parent)
+            : base(itemMutableObject, parent)
         {
-            this._id = agencyMutableObject.Id;
-            this.SetUri(agencyMutableObject.Uri);
+            this._id = itemMutableObject.Id;
+            this.SetUri(itemMutableObject.Uri);
             this.ValidateIdentifiableAttributes();
         }
 
@@ -292,12 +292,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The as reference.
         /// </summary>
-        /// <returns>
-        ///     The <see cref="IStructureReference" /> .
-        /// </returns>
-        public virtual IStructureReference AsReference()
+        /// <value> The &lt; see cref= &quot; IStructureReference &quot; / &gt; . </value>
+        public virtual IStructureReference AsReference
         {
-            return new StructureReferenceImpl(this);
+            get
+            {
+                return new StructureReferenceImpl(this);
+            }
         }
 
         /// <summary>
@@ -429,27 +430,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="identifiableObject">
         /// The agencySchemeMutable.
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> .
         /// </returns>
-        protected internal bool DeepEqualsInternal(IIdentifiableObject identifiableObject)
+        protected internal bool DeepEqualsInternal(IIdentifiableObject identifiableObject, bool includeFinalProperties)
         {
+            if (identifiableObject == null) return false;
+
             if (!ObjectUtil.Equivalent(this._id, identifiableObject.Id))
             {
                 return false;
             }
-
-            if (!ObjectUtil.Equivalent(this._uri, identifiableObject.Uri))
+            if (includeFinalProperties)
             {
-                return false;
+                //If we don't want to test the final properties, then the URI can be ignored, as this can change
+                if (!ObjectUtil.Equivalent(this._uri, identifiableObject.Uri))
+                {
+                    return false;
+                }
             }
-
             if (!ObjectUtil.Equivalent(this.Urn, identifiableObject.Urn))
             {
                 return false;
             }
 
-            return this.DeepEqualsInternalAnnotable(identifiableObject);
+            return this.DeepEqualsInternalAnnotable(identifiableObject, includeFinalProperties);
         }
 
         /// <summary>
@@ -514,7 +520,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The validate identifiable attributes.
         /// </summary>
         /// <exception cref="ValidationException">Throws Validate exception.</exception>
-        protected internal void ValidateIdentifiableAttributes()
+        protected virtual internal void ValidateIdentifiableAttributes()
         {
             if (this.Parent == null && !this.StructureType.IsMaintainable)
             {

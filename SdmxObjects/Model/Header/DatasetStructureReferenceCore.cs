@@ -215,7 +215,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                return this._dimensionAtObservation.Equals(PrimaryMeasure.FixedId);
+                return this._dimensionAtObservation.Equals(DimensionObject.TimeDimensionFixedId);
             }
         }
 

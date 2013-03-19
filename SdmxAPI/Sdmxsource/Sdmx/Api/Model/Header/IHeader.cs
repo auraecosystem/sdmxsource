@@ -16,6 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Header
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     #endregion
@@ -29,9 +30,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Header
         #region Public Properties
 
         /// <summary>
-        ///     Gets the action.
+        ///     Gets or sets the action.
         /// </summary>
-        DatasetAction Action { get; }
+        DatasetAction Action { get; set; }
 
         /// <summary>
         ///     Gets a map of any additional attributes that are stored in the header - the key is the field, such as Header.DSD_REF, the value is the value of that field
@@ -40,14 +41,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Header
         IDictionary<string, string> AdditionalAttribtues { get; }
 
         /// <summary>
-        ///     Gets the data provider reference.
+        ///     Gets or sets the data provider reference.
         /// </summary>
-        IStructureReference DataProviderReference { get; }
+        IStructureReference DataProviderReference { get; set; }
 
         /// <summary>
-        ///     Gets the dataset id.
+        ///     Gets or sets the dataset id.
         /// </summary>
-        string DatasetId { get; }
+        string DatasetId { get; set; }
 
         /// <summary>
         ///     Gets the embargo date.
@@ -60,14 +61,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Header
         DateTime? Extracted { get; }
 
         /// <summary>
-        ///     Gets the id.
+        ///     Gets or sets the id.
         /// </summary>
-        string Id { get; }
+        string Id { get; set; }
 
         /// <summary>
         ///     Gets the name.
         /// </summary>
-        IDictionary<string, string> Name { get; }
+        IList<ITextTypeWrapper> Name { get; }
 
         /// <summary>
         ///     Gets the prepared.
@@ -80,24 +81,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Header
         IList<IParty> Receiver { get; }
 
         /// <summary>
-        ///     Gets the reporting begin.
+        ///     Gets or sets the reporting begin.
         /// </summary>
-        DateTime? ReportingBegin { get; }
+        DateTime? ReportingBegin { get; set; }
 
         /// <summary>
-        ///     Gets the reporting end.
+        ///     Gets or sets the reporting end.
         /// </summary>
-        DateTime? ReportingEnd { get; }
+        DateTime? ReportingEnd { get; set; }
 
         /// <summary>
-        ///     Gets the sender.
+        ///     Gets or sets the sender.
         /// </summary>
-        IParty Sender { get; }
+        IParty Sender { get; set; }
 
         /// <summary>
         ///     Gets the source.
         /// </summary>
-        IDictionary<string, string> Source { get; }
+        IList<ITextTypeWrapper> Source { get; }
 
         /// <summary>
         ///     Gets the structures.
@@ -105,9 +106,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Header
         IList<IDatasetStructureReference> Structures { get; }
 
         /// <summary>
-        ///     Gets a value indicating whether test.
+        ///     Gets or sets a value indicating whether test.
         /// </summary>
-        bool Test { get; }
+        bool Test { get; set; }
 
         #endregion
 
@@ -142,6 +143,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Header
         /// The <see cref="bool"/> .
         /// </returns>
         bool HasAdditionalAttribtue(string headerField);
+
+        /// <summary>
+        /// Adds a receiver to the list of recivers
+        /// </summary>
+        /// <param name="recevier"></param>
+        void AddReciever(IParty recevier);
+
+        /// <summary>
+        /// Adds a source to the list of sources
+        /// </summary>
+        /// <param name="recevier"></param>
+        void AddSource(ITextTypeWrapper source);
+
+        /// <summary>
+        /// Adds a dataset structure reference to the list
+        /// </summary>
+        /// <param name="datasetStructureReference"></param>
+        void AddStructure(IDatasetStructureReference datasetStructureReference);
 
         #endregion
     }

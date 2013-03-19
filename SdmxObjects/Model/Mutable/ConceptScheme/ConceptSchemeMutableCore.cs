@@ -69,5 +69,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
         }
 
         #endregion
+
+        #region Overrides of ItemSchemeMutableCore<IConceptMutableObject,IConceptObject,IConceptSchemeObject>
+
+        public override IConceptMutableObject CreateItem(string id, string name)
+        {
+            IConceptMutableObject concept = new ConceptMutableCore();
+            concept.Id = id;
+            concept.AddName("en", name);
+            AddItem(concept);
+            return concept;
+        }
+
+        #endregion
     }
 }

@@ -46,14 +46,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         /// Initializes a new instance of the <see cref="PrimaryMeasureCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        public PrimaryMeasureCore(IPrimaryMeasureMutableObject agencyMutableObject, IMeasureList parent)
-            : base(agencyMutableObject, parent)
+        public PrimaryMeasureCore(IPrimaryMeasureMutableObject itemMutableObject, IMeasureList parent)
+            : base(itemMutableObject, parent)
         {
             this.Validate();
         }
@@ -155,14 +155,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((IPrimaryMeasure)sdmxObject);
+                return this.DeepEqualsInternal((IPrimaryMeasure)sdmxObject, includeFinalProperties);
             }
 
             return false;

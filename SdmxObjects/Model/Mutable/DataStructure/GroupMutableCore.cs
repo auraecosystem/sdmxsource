@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 this._attachmentConstraintRef = objTarget.AttachmentConstraintRef;
             }
 
-            this._dimensionRef = objTarget.DimensionRef;
+            this._dimensionRef = objTarget.DimensionRefs;
         }
 
         #endregion

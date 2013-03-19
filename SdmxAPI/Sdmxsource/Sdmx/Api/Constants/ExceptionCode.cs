@@ -366,7 +366,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The _ object structure construcution error.
         /// </summary>
-        private static ExceptionCode _objectStructureConstrucutionError = new ExceptionCode("1207");
+        private static ExceptionCode _objectStructureConstructionError = new ExceptionCode("1207");
 
         /// <summary>
         ///     The _ can not resolve parent.
@@ -511,7 +511,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The _ duplicate referance.
         /// </summary>
-        private static ExceptionCode _duplicateReferance = new ExceptionCode("718");
+        private static ExceptionCode _duplicateReference = new ExceptionCode("718");
 
         /// <summary>
         ///     The _ duplicate urn.
@@ -631,7 +631,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The _ maintinable ref incomplete.
         /// </summary>
-        private static ExceptionCode _maintinableRefIncomplete = new ExceptionCode("707");
+        private static ExceptionCode _maintainableRefIncomplete = new ExceptionCode("707");
 
         /// <summary>
         ///     The _ parent recursive loop.
@@ -809,16 +809,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Gets or sets the object structure construcution error.
         /// </summary>
-        public static ExceptionCode ObjectStructureConstrucutionError
+        public static ExceptionCode ObjectStructureConstructionError
         {
             get
             {
-                return _objectStructureConstrucutionError;
+                return _objectStructureConstructionError;
             }
 
             set
             {
-                _objectStructureConstrucutionError = value;
+                _objectStructureConstructionError = value;
             }
         }
 
@@ -1273,16 +1273,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Gets or sets the duplicate referance.
         /// </summary>
-        public static ExceptionCode DuplicateReferance
+        public static ExceptionCode DuplicateReference
         {
             get
             {
-                return _duplicateReferance;
+                return _duplicateReference;
             }
 
             set
             {
-                _duplicateReferance = value;
+                _duplicateReference = value;
             }
         }
 
@@ -1657,16 +1657,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Gets or sets the maintinable ref incomplete.
         /// </summary>
-        public static ExceptionCode MaintinableRefIncomplete
+        public static ExceptionCode MaintainableRefIncomplete
         {
             get
             {
-                return _maintinableRefIncomplete;
+                return _maintainableRefIncomplete;
             }
 
             set
             {
-                _maintinableRefIncomplete = value;
+                _maintainableRefIncomplete = value;
             }
         }
 

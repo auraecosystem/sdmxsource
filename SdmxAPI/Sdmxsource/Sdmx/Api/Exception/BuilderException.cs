@@ -109,6 +109,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             }
         }
 
+        public override SdmxErrorCode SdmxErrorCode
+        {
+            get
+            {
+                return SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.InternalServerError);
+            }
+        }
+
         #endregion
     }
 }

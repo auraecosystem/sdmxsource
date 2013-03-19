@@ -71,13 +71,13 @@ namespace ReUsingExamples.DataWriting
                 dataWriterEngine.WriteHeader(new HeaderImpl("ZZ9", "ZZ9"));
 
                 // start dataset
-                dataWriterEngine.StartDataset(dataStructure, null);
+                dataWriterEngine.StartDataset(TODO, dataStructure, null, TODO);
 
                 // write dataset attributes
                 dataWriterEngine.WriteAttributeValue("TITLE", "GESMES test");
 
                 // write 2 group entries
-                dataWriterEngine.StartGroup("SIBLING");
+                dataWriterEngine.StartGroup("SIBLING", TODO);
                 dataWriterEngine.WriteGroupKeyValue("REF_AREA", "EL");
                 dataWriterEngine.WriteGroupKeyValue("STS_INDICATOR", "PROD");
                 dataWriterEngine.WriteGroupKeyValue("STS_ACTIVITY", "NS0030");
@@ -85,7 +85,7 @@ namespace ReUsingExamples.DataWriting
                 dataWriterEngine.WriteGroupKeyValue("ADJUSTMENT", "N");
                 dataWriterEngine.WriteAttributeValue("COMPILATION", "test");
 
-                dataWriterEngine.StartGroup("SIBLING");
+                dataWriterEngine.StartGroup("SIBLING", TODO);
                 dataWriterEngine.WriteGroupKeyValue("REF_AREA", "EL");
                 dataWriterEngine.WriteGroupKeyValue("STS_INDICATOR", "IND");
                 dataWriterEngine.WriteGroupKeyValue("STS_ACTIVITY", "NS0030");
@@ -94,7 +94,7 @@ namespace ReUsingExamples.DataWriting
                 dataWriterEngine.WriteAttributeValue("COMPILATION", "test2");
 
                 // write a series entry
-                dataWriterEngine.StartSeries();
+                dataWriterEngine.StartSeries(TODO);
                 dataWriterEngine.WriteSeriesKeyValue("FREQ", "A");
                 dataWriterEngine.WriteSeriesKeyValue("REF_AREA", "EL");
                 dataWriterEngine.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
@@ -103,16 +103,16 @@ namespace ReUsingExamples.DataWriting
                 dataWriterEngine.WriteGroupKeyValue("ADJUSTMENT", "N");
 
                 // write 2 observations for the abose series
-                dataWriterEngine.WriteObservation("2001", "1.23");
+                dataWriterEngine.WriteObservation("2001", TODO, "1.23", TODO);
                 dataWriterEngine.WriteAttributeValue("OBS_STATUS", "A");
                 dataWriterEngine.WriteAttributeValue("OBS_CONF", "F");
 
-                dataWriterEngine.WriteObservation("2002", "4.56");
+                dataWriterEngine.WriteObservation("2002", TODO, "4.56", TODO);
                 dataWriterEngine.WriteAttributeValue("OBS_STATUS", "A");
                 dataWriterEngine.WriteAttributeValue("OBS_CONF", "F");
 
                 // write another series entry
-                dataWriterEngine.StartSeries();
+                dataWriterEngine.StartSeries(TODO);
                 dataWriterEngine.WriteSeriesKeyValue("FREQ", "A");
                 dataWriterEngine.WriteSeriesKeyValue("REF_AREA", "EL");
                 dataWriterEngine.WriteSeriesKeyValue("STS_INDICATOR", "IND");
@@ -121,7 +121,7 @@ namespace ReUsingExamples.DataWriting
                 dataWriterEngine.WriteGroupKeyValue("ADJUSTMENT", "N");
 
                 // write 1 observation for the abose series
-                dataWriterEngine.WriteObservation("2001", "7.89");
+                dataWriterEngine.WriteObservation("2001", TODO, "7.89", TODO);
                 dataWriterEngine.WriteAttributeValue("OBS_STATUS", "A");
                 dataWriterEngine.WriteAttributeValue("OBS_CONF", "F");
 

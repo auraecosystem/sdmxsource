@@ -697,7 +697,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.AnnotationURL))
             {
-                annotation.Url = Helper.TrySetUri(this.Text);
+                annotation.Uri = Helper.TrySetUri(this.Text);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.AnnotationText))
             {

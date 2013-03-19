@@ -80,7 +80,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write a KeyFamily/Components/Dimension element from a IDimensionMutableObject object
+        /// Write a KeyFamily/Components/Dimensions element from a IDimensionMutableObject object
         /// </summary>
         /// <param name="dimension">
         /// The IDimensionMutableObject object to write
@@ -278,7 +278,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 this.TryToWriteElement(this.DefaultPrefix, ElementNameTable.DimensionRef, dim);
             }
 
-            ////TryToWriteElement(this.DefaultPrefix, ElementNameTable.DimensionRef, group.AttachmentConstraintRef);
+            ////TryToWriteElement(this.DefaultPrefix, ElementNameTable.DimensionRefs, group.AttachmentConstraintRef);
             this.WriteEndElement();
         }
 

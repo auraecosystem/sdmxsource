@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
 
             if (buildFrom.HasCodedRepresentation())
             {
-                builtObj.codelist = buildFrom.Representation.RepresentationRef.MaintainableReference.MaintainableId;
+                builtObj.codelist = buildFrom.Representation.Representation.MaintainableReference.MaintainableId;
             }
 
             if (buildFrom.ConceptRef != null)

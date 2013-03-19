@@ -39,6 +39,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// </param>
         void AddAnnotation(IAnnotationMutableObject annotation);
 
+
+        /// <summary>
+        /// Adds an annotation and returns it 
+        /// </summary>
+        /// <param name="title">The title</param>
+        /// <param name="type">The type</param>
+        /// <param name="url">The URL</param>
+        /// <returns></returns>
+        IAnnotationMutableObject AddAnnotation(string title, string type, string url);
         #endregion
     }
 }

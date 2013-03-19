@@ -35,14 +35,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         /// Initializes a new instance of the <see cref="ItemCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
-        /// The agencyMutableObject. 
+        /// <param name="itemMutableObject">
+        /// The itemMutableObject. 
         /// </param>
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        public ItemCore(IItemMutableObject agencyMutableObject, IIdentifiableObject parent)
-            : base(agencyMutableObject, parent)
+        public ItemCore(IItemMutableObject itemMutableObject, IIdentifiableObject parent)
+            : base(itemMutableObject, parent)
         {
         }
 

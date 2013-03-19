@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         IMaintainableMutableObject MutableInstance { get; }
 
         /// <summary>
-        ///     Gets the serviceURL attribute indicates the Url of an SDMX SOAP web service from which the details of the object can be retrieved.
+        ///     Gets the serviceURL attribute indicates the Uri of an SDMX SOAP web service from which the details of the object can be retrieved.
         ///     Note that this can be a registry or and SDMX structural metadata repository,
         ///     as they both implement that same web service interface.
         ///     Optional.
@@ -75,9 +75,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ISdmxDate StartDate { get; set; }
 
         /// <summary>
-        ///     Gets the structureURL attribute indicates the Url of a SDMX-ML structure message
+        ///     Gets the structureURL attribute indicates the Uri of a SDMX-ML structure message
         ///     (in the same version as the source document) in which the externally referenced object is contained.
-        ///     Note that this my be a Url of an SDMX <c>RESTful</c> web service which will return the referenced object.
+        ///     Note that this my be a Uri of an SDMX <c>RESTful</c> web service which will return the referenced object.
         ///     Optional.
         /// </summary>
         /// <value> </value>
@@ -124,10 +124,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// The <see cref="IMaintainableObject"/> .
         /// </returns>
         /// <param name="actualLocation">
-        /// the Url indicating where the full structure can be returned from
+        /// the Uri indicating where the full structure can be returned from
         /// </param>
         /// <param name="isServiceUrl">
-        /// if true this Url will be present on the serviceURL attribute, otherwise it will be treated as a structureURL attribute
+        /// if true this Uri will be present on the serviceURL attribute, otherwise it will be treated as a structureURL attribute
         /// </param>
         IMaintainableObject GetStub(Uri actualLocation, bool isServiceUrl);
 

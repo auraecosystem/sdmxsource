@@ -3,7 +3,7 @@
 //   TODO
 // </copyright>
 // <summary>
-//   Gives the ability to retrieve the structure, or the service Url for the application, allowing Objects to be built as a stub
+//   Gives the ability to retrieve the structure, or the service Uri for the application, allowing Objects to be built as a stub
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
@@ -16,7 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
     #endregion
 
     /// <summary>
-    ///     Gives the ability to retrieve the structure, or the service Url for the application, allowing Objects to be built as a stub
+    ///     Gives the ability to retrieve the structure, or the service Uri for the application, allowing Objects to be built as a stub
     /// </summary>
     public interface IServiceRetrievalManager
     {
@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         IMaintainableObject CreateStub(IMaintainableObject maintainableObject);
 
         /// <summary>
-        /// Gets the Url to obtain structures from, this will be either a service Url
+        /// Gets the Uri to obtain structures from, this will be either a service Uri
         /// </summary>
         /// <param name="maintainableObject">
         /// The maintainableObject.

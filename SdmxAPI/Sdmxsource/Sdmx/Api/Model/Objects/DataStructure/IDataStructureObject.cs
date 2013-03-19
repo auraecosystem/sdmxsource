@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         ///     Gets the Attribute List.  The Attribute List is an identifiable container for the DataStructure's attributes.
         /// </summary>
         /// <value> </value>
-        IAttributeList AttribtueList { get; }
+        IAttributeList AttributeList { get; }
 
         /// <summary>
         ///     Gets the attributes that belong to this DataStructure.
@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         IList<IAttributeObject> DimensionGroupAttributes { get; }
 
         /// <summary>
-        ///     Gets the Dimension List.  The Dimension List is an identifiable container for the DataStructure's dimensions.
+        ///     Gets the Dimensions List.  The Dimensions List is an identifiable container for the DataStructure's dimensions.
         /// </summary>
         /// <value> </value>
         IDimensionList DimensionList { get; }
@@ -258,10 +258,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         /// The <see cref="IDataStructureObject"/> .
         /// </returns>
         /// <param name="actualLocation">
-        /// the Url indicating where the full structure can be returned from
+        /// the Uri indicating where the full structure can be returned from
         /// </param>
         /// <param name="isServiceUrl">
-        /// if true this Url will be present on the serviceURL attribute, otherwise it will be treated as a structureURL attribute
+        /// if true this Uri will be present on the serviceURL attribute, otherwise it will be treated as a structureURL attribute
         /// </param>
         new IDataStructureObject GetStub(Uri actualLocation, bool isServiceUrl);
 

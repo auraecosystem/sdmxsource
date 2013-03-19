@@ -103,6 +103,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
             {
                 return this.metadataTargets;
             }
+            set
+            {
+                this.MetadataTargets = value;
+            }
         }
 
         /// <summary>
@@ -113,6 +117,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
             get
             {
                 return this.reportStructures;
+            }
+            set
+            {
+                this.reportStructures = value;
             }
         }
 

@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, this.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -108,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         public CategorySchemeObjectCore(CategorySchemeType categoryScheme)
             : base(categoryScheme, _sdmxStructure)
         {
-            // base(categoryScheme, _sdmxStructure, categoryScheme.validTo, categoryScheme.validFrom, categoryScheme.version, Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base.SdmxObjectStructureCore.CreateTertiary(categoryScheme.IsSetIsFinal(),categoryScheme.IsFinal), categoryScheme.agencyID, categoryScheme.Id, categoryScheme.uri.ToString(), categoryScheme.Name, categoryScheme.Description, Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base.SdmxObjectStructureCore.CreateTertiary(categoryScheme.IsSetIsExternalReference(),categoryScheme.isExternalReference), categoryScheme.Annotations) {
+            // base(categoryScheme, _sdmxStructure, categoryScheme.validTo, categoryScheme.validFrom, categoryScheme.version, Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base.SdmxStructureCore.CreateTertiary(categoryScheme.IsSetIsFinal(),categoryScheme.IsFinal), categoryScheme.agencyID, categoryScheme.Id, categoryScheme.uri.ToString(), categoryScheme.Name, categoryScheme.Description, Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base.SdmxStructureCore.CreateTertiary(categoryScheme.IsSetIsExternalReference(),categoryScheme.isExternalReference), categoryScheme.Annotations) {
             try
             {
                 foreach (Category currentcategory in categoryScheme.Item)
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, this.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -127,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -172,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, this.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -256,14 +256,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <param name="sdmxObject">
         /// The agencyScheme. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
-                return this.DeepEqualsInternal((ICategorySchemeObject)sdmxObject);
+                return this.DeepEqualsInternal((ICategorySchemeObject)sdmxObject, includeFinalProperties);
             }
 
             return false;
@@ -327,7 +330,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <returns>
         /// The <see cref="ICategoryObject"/> . 
         /// </returns>
-        private ICategoryObject GetCategory(string id, IList<ICategoryObject> categories)
+        private ICategoryObject GetCategory(string id, IEnumerable<ICategoryObject> categories)
         {
             foreach (ICategoryObject currentCategory in categories)
             {
@@ -355,7 +358,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <returns>
         /// The <see cref="ICategoryObject"/> . 
         /// </returns>
-        private ICategoryObject GetCategory(IList<ICategoryObject> categories, string[] ids, int position)
+        private ICategoryObject GetCategory(IEnumerable<ICategoryObject> categories, string[] ids, int position)
         {
             string categoryId = ids[position];
 
@@ -387,7 +390,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 {
                     if (urns.Contains(category.Urn))
                     {
-                        throw new ValidationException(ExceptionCode.DuplicateUrn, category.Urn);
+                        throw new ValidationException(ExceptionCode.DuplicateUrn, category);
                     }
 
                     urns.Add(category.Urn);

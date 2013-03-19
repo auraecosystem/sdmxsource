@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         /// Initializes a new instance of the <see cref="CodelistMapCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
         /// <param name="parent">
@@ -60,20 +60,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public CodelistMapCore(ICodelistMapMutableObject agencyMutableObject, IStructureSetObject parent)
-            : base(agencyMutableObject, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeListMap), parent)
+        public CodelistMapCore(ICodelistMapMutableObject itemMutableObject, IStructureSetObject parent)
+            : base(itemMutableObject, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeListMap), parent)
         {
-            this.srcAlias = agencyMutableObject.SrcAlias;
-            this.targetAlias = agencyMutableObject.TargetAlias;
+            this.srcAlias = itemMutableObject.SrcAlias;
+            this.targetAlias = itemMutableObject.TargetAlias;
 
-            if (agencyMutableObject.TargetRef != null)
+            if (itemMutableObject.TargetRef != null)
             {
-                this.TargetRef = new CrossReferenceImpl(this, agencyMutableObject.TargetRef);
+                this.TargetRef = new CrossReferenceImpl(this, itemMutableObject.TargetRef);
             }
 
-            if (agencyMutableObject.SourceRef != null)
+            if (itemMutableObject.SourceRef != null)
             {
-                this.SourceRef = new CrossReferenceImpl(this, agencyMutableObject.SourceRef);
+                this.SourceRef = new CrossReferenceImpl(this, itemMutableObject.SourceRef);
             }
 
             try
@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, base.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, base.Urn);
             }
 
             try
@@ -270,7 +270,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, base.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, base.Urn);
             }
 
             try
@@ -322,11 +322,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="sdmxObject">
         /// The agencyScheme. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ICodelistMapObject)sdmxObject;
@@ -340,7 +342,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that);
+                return this.DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;

@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         /// Initializes a new instance of the <see cref="ItemSchemeMapCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
         /// <param name="structureType">
@@ -54,13 +54,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        protected ItemSchemeMapCore(IItemSchemeMapMutableObject agencyMutableObject, SdmxStructureType structureType, IIdentifiableObject parent)
-            : base(agencyMutableObject, parent)
+        protected ItemSchemeMapCore(IItemSchemeMapMutableObject itemMutableObject, SdmxStructureType structureType, IIdentifiableObject parent)
+            : base(itemMutableObject, parent)
         {
             this._items = new List<IItemMap>();
-            if (agencyMutableObject.Items != null)
+            if (itemMutableObject.Items != null)
             {
-                foreach (IItemMapMutableObject item in agencyMutableObject.Items)
+                foreach (IItemMapMutableObject item in itemMutableObject.Items)
                 {
                     this._items.Add(new ItemMapCore(item, this));
                 }
@@ -162,20 +162,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IItemSchemeMapObject)sdmxObject;
-                if (!this.Equivalent(this._items, that.Items))
+                if (!this.Equivalent(this._items, that.Items, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that);
+                return this.DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;

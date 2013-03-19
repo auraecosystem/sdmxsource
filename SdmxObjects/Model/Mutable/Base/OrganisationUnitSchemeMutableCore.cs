@@ -67,5 +67,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         #endregion
+
+        #region Overrides of ItemSchemeMutableCore<IOrganisationUnitMutableObject,IOrganisationUnit,IOrganisationUnitSchemeObject>
+
+        public override IOrganisationUnitMutableObject CreateItem(string id, string name)
+        {
+            IOrganisationUnitMutableObject orgUnit = new OrganisationUnitMutableCore();
+            orgUnit.Id = id;
+            orgUnit.AddName("en", name);
+            AddItem(orgUnit);
+            return orgUnit;
+        }
+
+        #endregion
     }
 }

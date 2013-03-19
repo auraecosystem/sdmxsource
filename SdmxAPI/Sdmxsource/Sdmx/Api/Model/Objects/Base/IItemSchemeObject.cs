@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ///     be reflected in the IItemSchemeObject instance
         /// </summary>
         //// TODO Use ReadOnlyCollection<T> to avoid copying the list.
-        IList<T> Items { get; }
+        IList<T> Items { get; } 
 
         /// <summary>
         ///     Gets a value indicating whether this is a partial item scheme.

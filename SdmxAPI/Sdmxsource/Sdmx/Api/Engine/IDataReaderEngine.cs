@@ -46,6 +46,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         IKeyable CurrentKey { get; }
 
         /// <summary>
+        /// Gets the dataflow that this reader engine is currently reading data for.
+        /// This is not guaranteed to return a DataflowBean, as it may be unknown or not applicable, in this case null will be returned
+        /// Note this will return null unless there has been a call to moveNextDataset(), this Dataflow returned by this method call may change when reading a new dataset
+        /// </summary>
+        IDataflowObject Dataflow { get; }
+
+        /// <summary>
         ///     Gets the current Observation for the current Keyable.
         ///     <p />
         ///     Gets null if any of the following conditions are met:

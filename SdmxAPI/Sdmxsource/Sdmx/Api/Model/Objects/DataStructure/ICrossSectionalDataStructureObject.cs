@@ -138,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         /// <summary>
         /// Gets a value indicating whether the the given dimension is to be treated as the measure dimension
         /// </summary>
-        /// <param name="dim">Dimension object
+        /// <param name="dim">Dimensions object
         /// </param>
         /// <returns>
         /// The <see cref="bool"/> .

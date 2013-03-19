@@ -35,7 +35,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///   The _index attribtues.
         /// </summary>
-        private TertiaryBool _indexAttribtues;
+        private TertiaryBool _indexAttributes;
 
         /// <summary>
         ///   The _index dataset.
@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             this.indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            this._indexAttributes = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
         }
 
@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         {
             this.indexTimeseries = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexDataset = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this._indexAttribtues = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
+            this._indexAttributes = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._indexReportingPeriod = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             if (registration.DataSource != null)
             {
@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 
             this.indexTimeseries = registration.IndexTimeseries;
             this._indexDataset = registration.IndexDataset;
-            this._indexAttribtues = registration.IndexAttribtues;
+            this._indexAttributes = registration.IndexAttribtues;
             this._indexReportingPeriod = registration.IndexReportingPeriod;
         }
 
@@ -166,16 +166,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <summary>
         ///   Gets or sets the index attribtues.
         /// </summary>
-        public virtual TertiaryBool IndexAttribtues
+        public virtual TertiaryBool IndexAttributes
         {
             get
             {
-                return this._indexAttribtues;
+                return this._indexAttributes;
             }
 
             set
             {
-                this._indexAttribtues = value;
+                this._indexAttributes = value;
             }
         }
 

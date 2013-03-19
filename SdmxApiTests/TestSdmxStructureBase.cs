@@ -41,12 +41,12 @@ namespace SdmxApiTests
         {
             foreach (T artefact in newArtefacts)
             {
-                ISet<T> originalArtefact = getOriginal(artefact.AsReference().MaintainableReference);
+                ISet<T> originalArtefact = getOriginal(artefact.AsReference.MaintainableReference);
                 if (originalArtefact.Count == 1)
                 {
                     foreach (T schemeObject in originalArtefact)
                     {
-                        Assert.IsTrue(artefact.DeepEquals(schemeObject), artefact.AsReference().MaintainableReference.ToString());
+                        Assert.IsTrue(artefact.DeepEquals(schemeObject, TODO), artefact.AsReference.MaintainableReference.ToString());
                     }
                 }
             }

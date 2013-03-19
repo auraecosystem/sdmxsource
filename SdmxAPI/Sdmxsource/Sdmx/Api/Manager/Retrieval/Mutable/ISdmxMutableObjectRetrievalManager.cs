@@ -21,6 +21,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     #endregion
@@ -171,6 +172,23 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         IDataConsumerSchemeMutableObject GetMutableDataConsumerScheme(IMaintainableRefObject xref);
 
         /// <summary>
+        /// Returns a single Content Constraint, this expects the ref object either to contain
+        /// a URN or all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref"></param>
+        /// <returns></returns>
+        IContentConstraintMutableObject GetMutableContentConstraint(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Returns ContentConstraintBeans that match the parameters in the ref bean.  If the ref bean is null or 
+        /// has no attributes set, then this will be interpreted as a search for all ContentConstraintObjects
+        /// </summary>
+        /// <param name="xref">the reference object defining the search parameters, can be empty or null</param>
+        /// <returns>list of objects that match the search criteria</returns>
+        ISet<IContentConstraintMutableObject> GetMutableContentConstraintObjects(IMaintainableRefObject xref);
+
+        /// <summary>
         /// Gets DataConsumerSchemeMutableObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
         /// </summary>
@@ -181,6 +199,33 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// list of sdmxObjects that match the search criteria
         /// </returns>
         ISet<IDataConsumerSchemeMutableObject> GetMutableDataConsumerSchemeObjects(IMaintainableRefObject xref);
+
+
+          /// <summary>
+        /// Gets a single Dataflow , this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IDataflowMutableObject"/> .
+        /// </returns>
+        IDataflowMutableObject GetMutableDataflow(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets DataflowObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all DataflowObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// list of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IDataflowMutableObject> GetMutableDataflowObjects(IMaintainableRefObject xref);
+
 
         /// <summary>
         /// Gets a single Data Provider Scheme, this expects the ref object either to contain
@@ -231,31 +276,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// list of sdmxObjects that match the search criteria
         /// </returns>
         ISet<IDataStructureMutableObject> GetMutableDataStructureObjects(IMaintainableRefObject xref);
-
-        /// <summary>
-        /// Gets a single Dataflow , this expects the ref object either to contain
-        ///     a URN or all the attributes required to uniquely identify the object.  If version information
-        ///     is missing then the latest version is assumed.
-        /// </summary>
-        /// <param name="xref">
-        /// The maintainable reference.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IDataflowMutableObject"/> .
-        /// </returns>
-        IDataflowMutableObject GetMutableDataflow(IMaintainableRefObject xref);
-
-        /// <summary>
-        /// Gets DataflowObjects that match the parameters in the ref @object.  If the ref @object is null or
-        ///     has no attributes set, then this will be interpreted as a search for all DataflowObjects
-        /// </summary>
-        /// <param name="xref">
-        /// The maintainable reference.
-        /// </param>
-        /// <returns>
-        /// list of sdmxObjects that match the search criteria
-        /// </returns>
-        ISet<IDataflowMutableObject> GetMutableDataflowObjects(IMaintainableRefObject xref);
 
         /// <summary>
         /// Gets a single HierarchicCodeList , this expects the ref object either to contain
@@ -417,6 +437,23 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// list of sdmxObjects that match the search criteria
         /// </returns>
         ISet<IProcessMutableObject> GetMutableProcessObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Returns a provision agreement bean, this expects the ref object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref"></param>
+        /// <returns></returns>
+        IProvisionAgreementMutableObject GetMutableProvisionAgreement(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Returns ProvisionAgreement beans that match the parameters in the ref bean. If the ref bean is null or 
+        /// has no attributes set, then this will be interpreted as a search for all ProvisionAgreement beans.
+        /// </summary>
+        /// <param name="xref">the reference object defining the search parameters, can be empty or null</param>
+        /// <returns>list of objects that match the search criteria</returns>
+        ISet<IProvisionAgreementMutableObject> GetMutableProvisionAgreementBeans(IMaintainableRefObject xref);
 
         /// <summary>
         /// Gets a reporting taxonomy @object, this expects the ref object either to contain

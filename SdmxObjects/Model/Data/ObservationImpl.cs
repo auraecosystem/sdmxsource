@@ -16,6 +16,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Util.Date;
+    using Org.Sdmxsource.Util;
 
     /// <summary>
     ///   The observation impl.
@@ -23,6 +24,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     public class ObservationImpl : IObservation
     {
         #region Fields
+
+        private IKeyable _seriesKey;
 
         /// <summary>
         ///   The attribute map.
@@ -83,16 +86,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <param name="crossSectionValue">
         /// The cross section value 3. 
         /// </param>
-        public ObservationImpl(
+        public ObservationImpl(IKeyable seriesKey,
             string obsTime, string obsValue, IList<IKeyValue> attributes, IKeyValue crossSectionValue)
         {
+            this._seriesKey = seriesKey;
             this.attributes = new List<IKeyValue>();
             this.attributeMap = new Dictionary<string, IKeyValue>();
             this.obsValue = obsValue;
             this.obsTime = obsTime;
+
+            if(seriesKey == null)
+                throw  new ArgumentException("Series Key can not be null");
+
             if (attributes != null)
             {
-                this.attributes = attributes;
+                this.attributes = new List<IKeyValue>(attributes);
 
                 foreach (IKeyValue currentKv in attributes)
                 {
@@ -116,22 +124,39 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <param name="attributes">
         /// The attributes 2. 
         /// </param>
-        public ObservationImpl(string obsTime, string obsValue, IList<IKeyValue> attributes)
+        public ObservationImpl(IKeyable seriesKey, string obsTime, string obsValue, IList<IKeyValue> attributes)
         {
-            this.attributes = new List<IKeyValue>();
-            this.attributeMap = new Dictionary<string, IKeyValue>();
             this.obsValue = obsValue;
+            this._seriesKey = seriesKey;
+
+            if (seriesKey == null)
+            {
+                throw new ArgumentException("Series Key can not be null");
+            }
+            if (!ObjectUtil.ValidString(obsTime))
+            {
+                if (seriesKey.TimeSeries)
+                {
+                    throw new ArgumentException(
+                        "Observation for Key '" + seriesKey + "' must be reporting a value for time");
+                }
+                throw new ArgumentException(
+                    "Observation for Key '" + seriesKey + "' must be reporting a value for "
+                    + seriesKey.CrossSectionConcept);
+            }
+            if (!ObjectUtil.ValidString(obsValue))
+            {
+                this.obsValue = SdmxConstants.MissingDataValue;
+            }
             this.obsTime = obsTime;
             if (attributes != null)
             {
-                this.attributes = attributes;
-
+                this.attributes = new List<IKeyValue>(attributes);
                 foreach (IKeyValue currentKv in attributes)
                 {
-                    this.attributeMap.Add(currentKv.Concept, currentKv);
+                    attributeMap.Add(currentKv.Concept, currentKv);
                 }
             }
-
             this.isCrossSection = false;
         }
 
@@ -147,6 +172,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             get
             {
                 return new List<IKeyValue>(this.attributes);
+            }
+        }
+
+        public IKeyable SeriesKey
+        {
+            get
+            {
+                return _seriesKey;
             }
         }
 
@@ -184,7 +217,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                     return null;
                 }
 
-                return this.date ?? (this.date = DateUtil.FormatDate(this.obsTime));
+                return this.date ?? (this.date = DateUtil.FormatDate(this.obsTime, true)); //TODO: Copy paste
             }
         }
 
@@ -306,6 +339,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             }
 
             return "Obs " + this.obsTime + " = " + this.obsValue + " - Attributes : " + sb;
+        }
+
+        public override int GetHashCode()
+        {
+            return this.ToString().GetHashCode();
+        }
+        public override bool Equals(object obj)
+        {
+            return obj.ToString().Equals(this.ToString());
         }
 
         #endregion

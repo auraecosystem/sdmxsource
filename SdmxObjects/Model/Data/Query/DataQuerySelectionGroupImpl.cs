@@ -81,16 +81,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
             this._selections = selections0;
 
-            // Add each of the Dimension Selections to the selection concept map. 
+            // Add each of the Dimensions Selections to the selection concept map. 
             foreach (IDataQuerySelection dimSel in selections0)
             {
-                if (this._selectionForConcept.ContainsKey(dimSel.DimensionId))
+                if (this._selectionForConcept.ContainsKey(dimSel.ComponentId))
                 {
                     // TODO Does this require a exception, or can the code selections be merged?
                     throw new ArgumentException("Duplicate concept");
                 }
 
-                this._selectionForConcept.Add(dimSel.DimensionId, dimSel);
+                this._selectionForConcept.Add(dimSel.ComponentId, dimSel);
             }
         }
 
@@ -176,7 +176,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             string concat = string.Empty;
             foreach (IDataQuerySelection dqs in this._selections)
             {
-                sb.AppendFormat(CultureInfo.InvariantCulture, "{0}{1} = (", concat, dqs.DimensionId);
+                sb.AppendFormat(CultureInfo.InvariantCulture, "{0}{1} = (", concat, dqs.ComponentId);
                 concat = string.Empty;
 
                 foreach (string val in dqs.Values)

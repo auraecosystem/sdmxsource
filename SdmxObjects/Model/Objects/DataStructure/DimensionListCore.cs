@@ -49,21 +49,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         /// Initializes a new instance of the <see cref="DimensionListCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        public DimensionListCore(IDimensionListMutableObject agencyMutableObject, IDataStructureObject parent)
-            : base(agencyMutableObject, parent)
+        public DimensionListCore(IDimensionListMutableObject itemMutableObject, IDataStructureObject parent)
+            : base(itemMutableObject, parent)
         {
             this.dimensions = new List<IDimension>();
-            if (agencyMutableObject.Dimensions != null)
+            if (itemMutableObject.Dimensions != null)
             {
                 int pos = 1;
 
-                foreach (IDimensionMutableObject currentDimension in agencyMutableObject.Dimensions)
+                foreach (IDimensionMutableObject currentDimension in itemMutableObject.Dimensions)
                 {
                     this.dimensions.Add(new DimensionCore(currentDimension, pos, this));
                     pos++;
@@ -167,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, this.Urn);
+                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
 
             this.ValidateDimensionList();
@@ -264,20 +264,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="sdmxObject">
         /// The agencyScheme. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IDimensionList)sdmxObject;
-                if (!this.Equivalent(this.Dimensions, that.Dimensions))
+                if (!this.Equivalent(this.Dimensions, that.Dimensions, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;
@@ -303,7 +305,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 if (idList.Contains(dimension.Id))
                 {
-                    throw new ValidationException("Duplicate Dimension Id : " + dimension.Id);
+                    throw new ValidationException("Duplicate Dimensions Id : " + dimension.Id);
                 }
             }
         }

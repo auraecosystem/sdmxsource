@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
         /// <summary>
         ///     Gets the dimension reference.
         /// </summary>
-        IList<string> DimensionReference { get; }
+        IList<string> DimensionReferences { get; set; }
 
         /// <summary>
         ///     Gets or sets the primary measure reference.
@@ -60,5 +60,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
         string PrimaryMeasureReference { get; set; }
 
         #endregion
+
+        /// <summary>
+        /// Adds a concept Role to the existing list of concept roles
+        /// </summary>
+        /// <param name="structureReference"></param>
+        void AddConceptRole(IStructureReference structureReference);
     }
 }

@@ -67,39 +67,39 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.Throws Validate exception.
         /// </exception>
-        public MetadataTargetCore(IIdentifiableObject parent, IMetadataTargetMutableObject agencyMutableObject)
-            : base(agencyMutableObject, parent)
+        public MetadataTargetCore(IIdentifiableObject parent, IMetadataTargetMutableObject itemMutableObject)
+            : base(itemMutableObject, parent)
         {
             this.identifiableTarget = new List<IIdentifiableTarget>();
-            if (agencyMutableObject.ConstraintContentTarget != null)
+            if (itemMutableObject.ConstraintContentTarget != null)
             {
-                this.constraintContentTarget = new ConstraintContentTargetCore(this, agencyMutableObject.ConstraintContentTarget);
+                this.constraintContentTarget = new ConstraintContentTargetCore(this, itemMutableObject.ConstraintContentTarget);
             }
 
-            if (agencyMutableObject.KeyDescriptorValuesTarget != null)
+            if (itemMutableObject.KeyDescriptorValuesTarget != null)
             {
-                this.keyDescriptorValuesTarget = new KeyDescriptorValuesTargetCore(this, agencyMutableObject.KeyDescriptorValuesTarget);
+                this.keyDescriptorValuesTarget = new KeyDescriptorValuesTargetCore(this, itemMutableObject.KeyDescriptorValuesTarget);
             }
 
-            if (agencyMutableObject.DataSetTarget != null)
+            if (itemMutableObject.DataSetTarget != null)
             {
-                this.dataSetTarget = new DataSetTargetCore(agencyMutableObject.DataSetTarget, this);
+                this.dataSetTarget = new DataSetTargetCore(itemMutableObject.DataSetTarget, this);
             }
 
-            if (agencyMutableObject.ReportPeriodTarget != null)
+            if (itemMutableObject.ReportPeriodTarget != null)
             {
-                this.reportPeriodTarget = new ReportPeriodTargetCore(this, agencyMutableObject.ReportPeriodTarget);
+                this.reportPeriodTarget = new ReportPeriodTargetCore(this, itemMutableObject.ReportPeriodTarget);
             }
 
-            if (agencyMutableObject.IdentifiableTarget != null)
+            if (itemMutableObject.IdentifiableTarget != null)
             {
-                foreach (IIdentifiableTargetMutableObject identifiableTargetMutableObject in agencyMutableObject.IdentifiableTarget)
+                foreach (IIdentifiableTargetMutableObject identifiableTargetMutableObject in itemMutableObject.IdentifiableTarget)
                 {
                     this.identifiableTarget.Add(new IdentifiableTargetCore(identifiableTargetMutableObject, this));
                 }
@@ -268,40 +268,41 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IMetadataTarget)sdmxObject;
-                if (!this.Equivalent(this.constraintContentTarget, that.ConstraintContentTarget))
+                if (!this.Equivalent(this.constraintContentTarget, that.ConstraintContentTarget, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.dataSetTarget, that.DataSetTarget))
+                if (!this.Equivalent(this.dataSetTarget, that.DataSetTarget, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.keyDescriptorValuesTarget, that.KeyDescriptorValuesTarget))
+                if (!this.Equivalent(this.keyDescriptorValuesTarget, that.KeyDescriptorValuesTarget, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.reportPeriodTarget, that.ReportPeriodTarget))
+                if (!this.Equivalent(this.reportPeriodTarget, that.ReportPeriodTarget, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.identifiableTarget, that.IdentifiableTarget))
+                if (!this.Equivalent(this.identifiableTarget, that.IdentifiableTarget, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;

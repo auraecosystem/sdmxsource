@@ -28,7 +28,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///   The textValue.
         /// </summary>
-        private readonly IList<ITextTypeWrapperMutableObject> _text  = new List<ITextTypeWrapperMutableObject>();
+        private IList<ITextTypeWrapperMutableObject> _text  = new List<ITextTypeWrapperMutableObject>();
 
         /// <summary>
         ///   The id.
@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///   The url.
         /// </summary>
-        private Uri _url;
+        private Uri uri;
 
         #endregion
 
@@ -74,9 +74,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             this._id = annotation.Id;
             this._title = annotation.Title;
             this._type = annotation.Type;
-            if (annotation.Url != null)
+            if (annotation.Uri != null)
             {
-                this._url = annotation.Url;
+                this.uri = annotation.Uri;
             }
 
             if (annotation.Text != null)
@@ -172,16 +172,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///   Gets or sets the url.
         /// </summary>
-        public virtual Uri Url
+        public virtual Uri Uri
         {
             get
             {
-                return this._url;
+                return this.uri;
             }
 
             set
             {
-                this._url = value;
+                this.uri = value;
             }
         }
 
@@ -197,6 +197,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </param>
         public virtual void AddText(ITextTypeWrapperMutableObject textType)
         {
+            if(this._text == null)
+                this._text = new List<ITextTypeWrapperMutableObject>();
+
             this._text.Add(textType);
         }
 
@@ -252,7 +255,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
             if (reader.CurrentElement.Equals("AnnotationURL"))
             {
-                this._url = new Uri(reader.CurrentElementValue);
+                this.uri = new Uri(reader.CurrentElementValue);
                 return true;
             }
 

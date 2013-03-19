@@ -64,16 +64,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         /// Initializes a new instance of the <see cref="MetadataflowObjectCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
-        public MetadataflowObjectCore(IMetadataFlowMutableObject agencyMutableObject)
-            : base(agencyMutableObject)
+        public MetadataflowObjectCore(IMetadataFlowMutableObject itemMutableObject)
+            : base(itemMutableObject)
         {
             Log.Debug("Building IMetadataFlow from Mutable Object");
-            if (agencyMutableObject.MetadataStructureRef != null)
+            if (itemMutableObject.MetadataStructureRef != null)
             {
-                this.metadataStructureRef = new CrossReferenceImpl(this, agencyMutableObject.MetadataStructureRef);
+                this.metadataStructureRef = new CrossReferenceImpl(this, itemMutableObject.MetadataStructureRef);
             }
 
             if (Log.IsDebugEnabled)
@@ -223,10 +223,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject.StructureType == this.StructureType)
             {
@@ -236,7 +237,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;

@@ -14,5 +14,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     /// </summary>
     public interface IDataConsumer : IOrganisation
     {
+        /// <summary>
+        /// Gets the Maintainable Parent
+        /// </summary>
+        new IDataConsumerScheme MaintainableParent { get; }
     }
 }

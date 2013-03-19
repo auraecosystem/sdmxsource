@@ -29,12 +29,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <summary>
         ///   The concept roles.
         /// </summary>
-        private readonly IList<IStructureReference> _conceptRoles;
+        private IList<IStructureReference> _conceptRoles;
 
         /// <summary>
         ///   The dimension reference.
         /// </summary>
-        private readonly IList<string> _dimensionReference;
+        private IList<string> _dimensionReferences;
 
         /// <summary>
         ///   The assignment status.
@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public AttributeMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataAttribute))
         {
-            this._dimensionReference = new List<string>();
+            this._dimensionReferences = new List<string>();
             this._conceptRoles = new List<IStructureReference>();
         }
 
@@ -79,12 +79,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         public AttributeMutableCore(IAttributeObject objTarget)
             : base(objTarget)
         {
-            this._dimensionReference = new List<string>();
+            this._dimensionReferences = new List<string>();
             this._conceptRoles = new List<IStructureReference>();
             this._attachmentLevel = objTarget.AttachmentLevel;
             this._assignmentStatus = objTarget.AssignmentStatus;
             this._attachmentGroup = objTarget.AttachmentGroup;
-            this._dimensionReference = objTarget.DimensionReference;
+            this._dimensionReferences = objTarget.DimensionReferences;
             this._primaryMeasureReference = objTarget.PrimaryMeasureReference;
             if (objTarget.ConceptRoles != null)
             {
@@ -161,11 +161,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <summary>
         ///   Gets the dimension reference.
         /// </summary>
-        public IList<string> DimensionReference
+        public IList<string> DimensionReferences
         {
             get
             {
-                return this._dimensionReference;
+                return this._dimensionReferences;
+            }
+            set
+            {
+                this._dimensionReferences = value;
             }
         }
 
@@ -183,6 +187,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             {
                 this._primaryMeasureReference = value;
             }
+        }
+
+        public void AddConceptRole(IStructureReference structureReference)
+        {
+            if (_conceptRoles == null)
+            {
+                _conceptRoles = new List<IStructureReference>();
+            }
+            _conceptRoles.Add(structureReference);
         }
 
         #endregion

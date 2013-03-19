@@ -18,6 +18,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Date;
 
@@ -106,16 +107,18 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         /// Starts a dataset with the data conforming to the DSD
         /// </summary>
+        /// <param name="dataflow"> </param>
         /// <param name="dsd">
         /// The <see cref="IDataStructureObject"/> for which the dataset will be created
         /// </param>
         /// <param name="header">
         /// The <see cref="IDatasetHeader"/> of the dataset
         /// </param>
+        /// <param name="annotations"> </param>
         /// <exception cref="System.ArgumentNullException">
         /// if the <paramref name="dsd"/> is null
         /// </exception>
-        public override void StartDataset(IDataStructureObject dsd, IDatasetHeader header)
+        public override void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
         {
             base.StartDataset(dsd, header);
             if (dsd == null)
@@ -155,7 +158,8 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <param name="groupId">
         /// The Group ID
         /// </param>
-        public virtual void StartGroup(string groupId)
+        /// <param name="annotations"> </param>
+        public virtual void StartGroup(string groupId, params IAnnotation[] annotations)
         {
             this.CheckDataSet("Can not StartGroup, no call has been made to StartDataset");
             this._startedGroup = true;
@@ -164,7 +168,8 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         ///     Starts a new series, closes off any existing series keys or attribute/observations.
         /// </summary>
-        public virtual void StartSeries()
+        /// <param name="annotations"> </param>
+        public virtual void StartSeries(params IAnnotation annotations)
         {
             this.CheckDataSet("Can not StartSeries, no call has been made to StartDataset");
         }
@@ -180,10 +185,10 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <param name="id">
         /// the id of the given value for example 'OBS_STATUS'
         /// </param>
-        /// <param name="attributeValue">
+        /// <param name="valueRen">
         /// The attribute value.
         /// </param>
-        public virtual void WriteAttributeValue(string id, string attributeValue)
+        public virtual void WriteAttributeValue(string id, string valueRen)
         {
             this.CheckDataSet("Can not WriteAttributeValue, no call has been made to StartDataset");
         }
@@ -198,10 +203,10 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <param name="id">
         /// the id of the concept or dimension
         /// </param>
-        /// <param name="value">
+        /// <param name="valueRen">
         /// The attribute value.
         /// </param>
-        public virtual void WriteGroupKeyValue(string id, string value)
+        public virtual void WriteGroupKeyValue(string id, string valueRen)
         {
             this.CheckDataSet("Can not WriteGroupKeyValue, no call has been made to StartDataset");
             if (!this._startedGroup)
@@ -218,13 +223,13 @@ namespace Estat.Sri.SdmxDataParser.Engine
         ///     If this is a time series dataset then the <paramref name="obsIdValue"/> is expected to be the observation time - for example 2006-12-12
         ///     <p/>
         /// </summary>
-        /// <param name="obsIdValue">
-        /// may be time, or the cross section value
-        /// </param>
+        /// <param name="observationConceptId"> </param>
+        /// <param name="obsConceptValue"> </param>
         /// <param name="obsValue">
         /// the observation value - can be numerical
         /// </param>
-        public virtual void WriteObservation(string obsIdValue, string obsValue)
+        /// <param name="annotations"> </param>
+        public virtual void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
             this.CheckDataSet("Can not WriteObservation, no call has been made to StartDataset");
         }
@@ -246,7 +251,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// </param>
         public void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat)
         {
-            this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat.EnumType), obsValue);
+            this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat.EnumType), TODO, obsValue, TODO);
         }
 
         /// <summary>

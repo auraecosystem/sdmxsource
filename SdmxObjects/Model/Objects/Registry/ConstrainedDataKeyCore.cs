@@ -11,9 +11,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
@@ -27,7 +29,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     ///   The constrained data key core.
     /// </summary>
     [Serializable]
-    public class ConstrainedDataKeyCore : SdmxObjectStructureCore, IConstrainedDataKey
+    public class ConstrainedDataKeyCore : SdmxStructureCore, IConstrainedDataKey
     {
         #region Fields
 
@@ -130,11 +132,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="sdmxObject">
         /// The agencySchemeMutable. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IConstrainedDataKey)sdmxObject;
@@ -238,6 +243,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         private void Validate()
         {
             ISet<string> idSet = new HashSet<string>();
+            int count = 0;
+            int coundWildCard = 0;
 
             foreach (IKeyValue kv in this._keyValues)
             {
@@ -248,7 +255,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 }
 
                 idSet.Add(kv.Concept);
+                if (!kv.Code.Equals(ContentConstraintObject.WildcardCode, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    count++;
+                }
+                else
+                {
+                    coundWildCard++;
+                }
             }
+            if(count == 1 && coundWildCard == 1)
+                throw new ValidationException("Can not define a datakey set with only one code.  Please use Cube Region instead to mark code for inclusion or exclusion");
+        }
+
+        public IKeyValue GetKeyValue(string dimensionId)
+        {
+            return this.KeyValues.FirstOrDefault(kv => kv.Concept.Equals(dimensionId));
         }
 
         #endregion

@@ -24,7 +24,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     ///   The data source core.
     /// </summary>
     [Serializable]
-    public class DataSourceCore : SdmxObjectStructureCore, IDataSource
+    public class DataSourceCore : SdmxStructureCore, IDataSource
     {
         #region Fields
 
@@ -277,14 +277,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="sdmxObject">
         /// The agencyScheme. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+            
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IDataSource)sdmxObject;
+
                 if (!ObjectUtil.Equivalent(this._dataUrl, that.DataUrl))
                 {
                     return false;
@@ -336,7 +340,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             if (this._dataUrl == null)
             {
-                throw new ValidationException(ExceptionCode.ObjectMissingRequiredAttribute, "DataSource", "Url");
+                throw new ValidationException(ExceptionCode.ObjectMissingRequiredAttribute, "DataSource", "Uri");
             }
 
             // HACK The schema does not allow a constraint to be attached to both a provision and a simple datasource, so here we are setting simple datasouce to false, so that 
@@ -380,7 +384,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
             catch (Exception)
             {
-                throw new ValidationException("Invalid Url '" + urlString + "'");
+                throw new ValidationException("Invalid Uri '" + urlString + "'");
             }
 
             return null;

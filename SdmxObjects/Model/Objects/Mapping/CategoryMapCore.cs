@@ -27,7 +27,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     ///   The category map core.
     /// </summary>
     [Serializable]
-    public class CategoryMapCore : SdmxObjectStructureCore, ICategoryMap
+    public class CategoryMapCore : SdmxStructureCore, ICategoryMap
     {
         #region Fields
 
@@ -175,11 +175,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="sdmxObject">
         /// The agencyScheme. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ICategoryMap)sdmxObject;

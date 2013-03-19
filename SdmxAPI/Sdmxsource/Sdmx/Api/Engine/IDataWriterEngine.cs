@@ -18,7 +18,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
     using System;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 
     #endregion
@@ -39,27 +41,30 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         #region Public Methods and Operators
 
         /// <summary>
-        ///     Completes the XML document, closes off all the tags, closes any resources.
-        ///     <b>NOTE</b> It is very important to close off a completed DataWriterEngine, as this ensures any output is written to the given location, and any resources are closed.  If this call
+        ///    Writes the footer message (if supported by the writer implementation), and then completes the XML document, closes off all the tags, closes any resources.
+        ///     <b>NOTE</b> It is very important to close off a completed DataWriterEngine, 
+        /// as this ensures any output is written to the given location, and any resources are closed.  If this call
         ///     is not made, the output document may be incomplete.
-        ///     Validates the following
-        ///     <ul>
-        ///         <li>The last series key or group key has been completed</li>
-        ///     </ul>
+        ///    <p> 
+        /// <b> NOTE: </b> If writing a footer is not supported, then the footer will be silently ignored           
+        /// </p>
+        ///     Close also validates that the last series key or group key has been completed.
         /// </summary>
-        void Close();
+        void Close(params IFooterMessage[] footer);
 
         /// <summary>
         /// Starts a dataset with the data conforming to the DSD
         /// </summary>
-        /// <param name="dsd">The datastructure object.
+        /// <param name="dataflow"> Optional. The dataflow can be provided to give extra information about the dataset.</param>
+        /// <param name="dsd">The data structure is used to know the dimenisonality of the data </param>
+        /// <param name="header" remarks="Optional">Datset header containing, amongst others, the dataset action, reporting dates, 
+        /// dimension at observation if null then the dimension at observation is assumed to be TIME_PERIOD and the dataset action is assumed to be INFORMATION
         /// </param>
-        /// <param name="header">Datset header
-        /// </param>
+        /// <param name="annotations" remarks="Optional">Any additional annotations that are attached to the dataset, can be null if no annotations exist </param>
         /// <exception cref="System.ArgumentException">
         /// if the dsd is null
         /// </exception>
-        void StartDataset(IDataStructureObject dsd, IDatasetHeader header);
+        void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations);
 
         /// <summary>
         /// Starts a group with the given id, the subsequent calls to <c>writeGroupKeyValue</c> will write the id/values to this group.  After
@@ -79,12 +84,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         /// </summary>
         /// <param name="groupId">Group Id
         /// </param>
-        void StartGroup(string groupId);
+        /// <param name="annotations"> Annotations any additional annotations that are attached to the group, can be null if no annotations exist</param>
+        void StartGroup(string groupId, params IAnnotation[] annotations);
 
         /// <summary>
         ///     Starts a new series, closes off any existing series keys or attribute/observations.
         /// </summary>
-        void StartSeries();
+        /// <param name="annotations">Any additional annotations that are attached to the series, can be null if no annotations exist </param>
+        void StartSeries(params IAnnotation[] annotations);
 
         /// <summary>
         /// Writes an attribute value for the given id.
@@ -97,10 +104,19 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         /// <param name="id">
         /// the id of the given value for example 'OBS_STATUS'
         /// </param>
-        /// <param name="value_ren">
+        /// <param name="valueRen">
         /// The value_ren.
         /// </param>
-        void WriteAttributeValue(string id, string value_ren);
+        void WriteAttributeValue(string id, string valueRen);
+
+
+        /// <summary>
+        /// Writes an observation, the observation concept is assumed to be that which has been defined to be at the observation level (as declared in the start dataset method DatasetHeaderObject).
+        /// </summary>
+        /// <param name="obsConceptValue">May be the observation time, or the cross section value </param>
+        /// <param name="obsValue">The observation value - can be numerical</param>
+        /// <param name="annotations">Any additional annotations that are attached to the observation, can be null if no annotations exist</param>
+        void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations);
 
         /// <summary>
         /// Writes a group key value, for example 'Country' is 'France'.  A group may contain multiple id/value pairs in the key, so this method may be called consecutively with an id / value for each key item.
@@ -112,10 +128,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         /// <param name="id">
         /// the id of the concept or dimension
         /// </param>
-        /// <param name="value_ren">
+        /// <param name="valueRen">
         /// The value_ren.
         /// </param>
-        void WriteGroupKeyValue(string id, string value_ren);
+        void WriteGroupKeyValue(string id, string valueRen);
 
         /// <summary>
         /// Writes an Observation value against the current series.
@@ -130,13 +146,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         ///         <li>The obsTime does not replicate a previously reported obsTime for the current series</li>
         ///     </ul>
         /// </summary>
-        /// <param name="obsIdValue">
-        /// may be time, or the cross section value
+        /// <param name="observationConceptId">the concept id for the observation, for example 'COUNTRY'.  If this is a Time Series, then the id will be DimensionBean.TIME_DIMENSION_FIXED_ID. </param>
+        /// <param name="obsConceptValue">may be the observation time, or the cross section value </param>
+        /// <param name="obsValue"> The observation value - can be numerical
         /// </param>
-        /// <param name="obsValue">
-        /// the observation value - can be numerical
-        /// </param>
-        void WriteObservation(string obsIdValue, string obsValue);
+        /// <param name="annotations">Any additional annotations that are attached to the observation, can be null if no annotations exist </param>
+        void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations);
 
         /// <summary>
         /// Writes an Observation value against the current series
@@ -173,5 +188,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         void WriteSeriesKeyValue(string id, string value_ren);
 
         #endregion
+
     }
 }

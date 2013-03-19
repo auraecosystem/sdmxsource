@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme
         /// the URL indicating where the full structure can be returned from
         /// </param>
         /// <param name="isServiceUrl">
-        /// if true this Url will be present on the serviceURL attribute, otherwise it will be treated as a structureURL attribute
+        /// if true this Uri will be present on the serviceURL attribute, otherwise it will be treated as a structureURL attribute
         /// </param>
         /// <returns>
         /// The <see cref="ICategorisationObject"/> .

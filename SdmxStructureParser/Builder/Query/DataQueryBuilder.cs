@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <summary>
         /// Builds a data query from a REST GET
         /// </summary>
-        /// <param name="dataQuery">
+        /// <param name="dataQueryCore">
         /// The REST data query
         /// </param>
         /// <param name="retrievalManager">
@@ -49,9 +49,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         /// a data query from a REST GET
         /// </returns>
-        public virtual IDataQuery BuildDataQuery(RESTDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager)
+        public virtual IDataQuery BuildDataQuery(RESTDataQueryCore dataQueryCore, ISdmxObjectRetrievalManager retrievalManager)
         {
-            return this._dataQueryBuilderRest.BuildDataQuery(dataQuery, retrievalManager);
+            return this._dataQueryBuilderRest.BuildDataQuery(dataQueryCore, retrievalManager);
         }
 
         /// <summary>

@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         {
             var returnType = new ContentConstraintType();
             this.Assemble(returnType, buildFrom);
-            returnType.type = buildFrom.DefiningActualDataPresent
+            returnType.type = buildFrom.IsDefiningActualDataPresent
                                   ? ContentConstraintTypeCodeTypeConstants.Actual
                                   : ContentConstraintTypeCodeTypeConstants.Allowed;
 

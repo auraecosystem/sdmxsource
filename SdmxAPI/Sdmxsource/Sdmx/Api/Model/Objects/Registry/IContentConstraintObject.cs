@@ -23,6 +23,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         #region Public Properties
 
         /// <summary>
+        /// Gets the metadata target region, or null if this is undefined.
+        /// </summary>
+        IMetadataTargetRegion MetadataTargetRegion { get; }
+
+        /// <summary>
         ///     Gets the constraint attachment.
         /// </summary>
         new IConstraintAttachment ConstraintAttachment { get; }
@@ -32,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         ///     allowed data
         /// </summary>
         /// <value> </value>
-        bool DefiningActualDataPresent { get; }
+        bool IsDefiningActualDataPresent { get; }
 
         /// <summary>
         ///     Gets a CubeRegion where the Keys and Attributes are defining data is is not present or disallowed (depending on isDefiningActualDataPresent() value)

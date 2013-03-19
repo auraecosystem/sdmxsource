@@ -770,7 +770,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 
                         if (structQuery28.Dimension != null)
                         {
-                            throw new BuilderException(ExceptionCode.Unsupported, "KeyFamilyWhere/Dimension");
+                            throw new BuilderException(ExceptionCode.Unsupported, "KeyFamilyWhere/Dimensions");
                         }
 
                         if (structQuery28.Attribute != null)

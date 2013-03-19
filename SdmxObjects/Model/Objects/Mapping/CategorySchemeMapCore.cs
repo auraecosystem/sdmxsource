@@ -46,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         /// Initializes a new instance of the <see cref="CategorySchemeMapCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
         /// <param name="parent">
@@ -55,15 +55,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public CategorySchemeMapCore(ICategorySchemeMapMutableObject agencyMutableObject, IStructureSetObject parent)
-            : base(agencyMutableObject, parent)
+        public CategorySchemeMapCore(ICategorySchemeMapMutableObject itemMutableObject, IStructureSetObject parent)
+            : base(itemMutableObject, parent)
         {
             this.categoryMaps = new List<ICategoryMap>();
-            if (agencyMutableObject.CategoryMaps != null)
+            if (itemMutableObject.CategoryMaps != null)
             {
                 this.categoryMaps = new List<ICategoryMap>();
 
-                foreach (ICategoryMapMutableObject catMap in agencyMutableObject.CategoryMaps)
+                foreach (ICategoryMapMutableObject catMap in itemMutableObject.CategoryMaps)
                 {
                     ICategoryMap categoryMap = new CategoryMapCore(catMap, this);
                     this.categoryMaps.Add(categoryMap);
@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -202,7 +202,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -234,20 +234,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="sdmxObject">
         /// The agencyScheme. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ICategorySchemeMapObject)sdmxObject;
-                if (!this.Equivalent(this.categoryMaps, that.CategoryMaps))
+                if (!this.Equivalent(this.categoryMaps, that.CategoryMaps, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsNameable(that);
+                return this.DeepEqualsNameable(that, includeFinalProperties);
             }
 
             return false;

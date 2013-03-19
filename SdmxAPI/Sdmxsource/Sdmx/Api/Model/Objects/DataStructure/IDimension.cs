@@ -3,7 +3,7 @@
 //   TODO
 // </copyright>
 // <summary>
-//   Represents an SDMX Dimension in a Data Structure.
+//   Represents an SDMX Dimensions in a Data Structure.
 //   <p />
 //   Each break down described above is an example of a dimension, which links semantic with codeded/uncodeed values.
 //   <p />
@@ -25,7 +25,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
     #endregion
 
     /// <summary>
-    ///     Represents an SDMX Dimension in a Data Structure.
+    ///     Represents an SDMX Dimensions in a Data Structure.
     ///     <p />
     ///     Each break down described above is an example of a dimension, which links semantic with codeded/uncodeed values.
     ///     <p />

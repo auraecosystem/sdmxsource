@@ -28,12 +28,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///   The _description.
         /// </summary>
-        private readonly IList<ITextTypeWrapperMutableObject> _description = new List<ITextTypeWrapperMutableObject>();
+        private IList<ITextTypeWrapperMutableObject> _descriptions = new List<ITextTypeWrapperMutableObject>();
 
         /// <summary>
         ///   The _name.
         /// </summary>
-        private readonly IList<ITextTypeWrapperMutableObject> _name = new List<ITextTypeWrapperMutableObject>();
+        private IList<ITextTypeWrapperMutableObject> _names = new List<ITextTypeWrapperMutableObject>();
 
         #endregion
 
@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             {
                 foreach (ITextTypeWrapper currentTextType in objTarget.Names)
                 {
-                    this._name.Add(new TextTypeWrapperMutableCore(currentTextType));
+                    this._names.Add(new TextTypeWrapperMutableCore(currentTextType));
                 }
             }
 
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             {
                 foreach (ITextTypeWrapper currentTextType0 in objTarget.Descriptions)
                 {
-                    this._description.Add(new TextTypeWrapperMutableCore(currentTextType0));
+                    this._descriptions.Add(new TextTypeWrapperMutableCore(currentTextType0));
                 }
             }
         }
@@ -83,22 +83,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///   Gets the description.
         /// </summary>
-        public virtual IList<ITextTypeWrapperMutableObject> Description
+        public virtual IList<ITextTypeWrapperMutableObject> Descriptions
         {
             get
             {
-                return this._description;
+                return this._descriptions;
+            }
+            set
+            {
+                this._descriptions = value;
             }
         }
 
         /// <summary>
         ///   Gets the name.
         /// </summary>
-        public virtual IList<ITextTypeWrapperMutableObject> Name
+        public virtual IList<ITextTypeWrapperMutableObject> Names
         {
             get
             {
-                return this._name;
+                return this._names;
+            }
+            set
+            {
+                this._names = value;
             }
         }
 
@@ -117,7 +125,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </param>
         public virtual void AddDescription(string locale, string name)
         {
-            foreach (ITextTypeWrapperMutableObject textType in this._description)
+            foreach (ITextTypeWrapperMutableObject textType in this._descriptions)
             {
                 if (textType.Locale.Equals(locale))
                 {
@@ -129,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             ITextTypeWrapperMutableObject tt = new TextTypeWrapperMutableCore();
             tt.Locale = locale;
             tt.Value = name;
-            this._description.Add(tt);
+            this._descriptions.Add(tt);
         }
 
         /// <summary>
@@ -143,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </param>
         public virtual void AddName(string locale, string name)
         {
-            foreach (ITextTypeWrapperMutableObject textType in this._name)
+            foreach (ITextTypeWrapperMutableObject textType in this._names)
             {
                 if (textType.Locale.Equals(locale))
                 {
@@ -155,7 +163,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             ITextTypeWrapperMutableObject tt = new TextTypeWrapperMutableCore();
             tt.Locale = locale;
             tt.Value = name;
-            this._name.Add(tt);
+            this._names.Add(tt);
         }
 
         /// <summary>
@@ -170,7 +178,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         public virtual string GetName(bool defaultIfNull)
         {
             // HACK This does not work properly
-            foreach (ITextTypeWrapperMutableObject mutable in this.Name)
+            foreach (ITextTypeWrapperMutableObject mutable in this._names)
             {
                 return mutable.Value;
             }

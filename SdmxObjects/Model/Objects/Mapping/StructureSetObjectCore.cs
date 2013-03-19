@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 if (structureSet.RelatedStructures != null)
                 {
-                    this.relatedStructures = new RelatedObjectStructuresCore(structureSet.RelatedStructures, this);
+                    this.relatedStructures = new RelatedStructuresCore(structureSet.RelatedStructures, this);
                 }
 
                 if (structureSet.StructureMapList != null)
@@ -152,7 +152,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, this.Urn);
+                throw new ValidationException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -198,7 +198,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 if (structureSet.RelatedStructure != null)
                 {
-                    this.relatedStructures = new RelatedObjectStructuresCore(structureSet.RelatedStructure, this);
+                    this.relatedStructures = new RelatedStructuresCore(structureSet.RelatedStructure, this);
                 }
 
                 if (structureSet.StructureMap != null)
@@ -253,7 +253,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, this.Urn);
+                throw new ValidationException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -312,7 +312,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 if (structureSet.RelatedStructures != null)
                 {
-                    this.relatedStructures = new RelatedObjectStructuresCore(structureSet.RelatedStructures, this);
+                    this.relatedStructures = new RelatedStructuresCore(structureSet.RelatedStructures, this);
                 }
 
                 if (structureSet.StructureMap != null)
@@ -347,7 +347,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstrucutionError, this.Urn);
+                throw new ValidationException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -521,45 +521,47 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="sdmxObject">
         /// The agencyScheme. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IStructureSetObject)sdmxObject;
-                if (!this.Equivalent(this.relatedStructures, that.RelatedStructures))
+                if (!this.Equivalent(this.relatedStructures, that.RelatedStructures, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.structureMapList, that.StructureMapList))
+                if (!this.Equivalent(this.structureMapList, that.StructureMapList, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.codelistMapList, that.CodelistMapList))
+                if (!this.Equivalent(this.codelistMapList, that.CodelistMapList, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.categorySchemeMapList, that.CategorySchemeMapList))
+                if (!this.Equivalent(this.categorySchemeMapList, that.CategorySchemeMapList, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.conceptSchemeMapList, that.ConceptSchemeMapList))
+                if (!this.Equivalent(this.conceptSchemeMapList, that.ConceptSchemeMapList, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.organisationSchemeMapList, that.OrganisationSchemeMapList))
+                if (!this.Equivalent(this.organisationSchemeMapList, that.OrganisationSchemeMapList, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;

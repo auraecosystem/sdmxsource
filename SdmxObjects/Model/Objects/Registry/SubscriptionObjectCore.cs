@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Email;
 
+    using AgencyScheme = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.AgencyScheme;
     using SubscriptionType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.SubscriptionType;
 
     /// <summary>
@@ -407,9 +408,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 if (this._owner.TargetReference == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency))
                 {
-                    return this._owner.ChildReference.Id;
-                }
+                    if(_owner.MaintainableReference.AgencyId.Equals(AgencyScheme.DefaultScheme))
+                        return this._owner.ChildReference.Id;
 
+                    return this._owner.IdentifiableIds.Aggregate(this._owner.MaintainableReference.AgencyId, (current, currentIdentId) => current + ("." + currentIdentId));
+                }
+              
                 return this._owner.MaintainableReference.AgencyId;
             }
         }
@@ -516,6 +520,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
@@ -523,7 +528,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <exception cref="UnsupportedException">
         /// Throws UnsupportedException.
         /// </exception>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             throw new UnsupportedException("deepEquals on subscription");
         }
@@ -746,7 +751,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 if (!Uri.IsWellFormedUriString(currentHttp, UriKind.RelativeOrAbsolute))
                 {
-                    throw new ValidationException("'" + currentHttp + "' is not a valid Url");
+                    throw new ValidationException("'" + currentHttp + "' is not a valid Uri");
                 }
             }
 

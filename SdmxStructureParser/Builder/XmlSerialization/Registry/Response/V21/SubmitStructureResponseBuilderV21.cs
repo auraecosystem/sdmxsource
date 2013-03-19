@@ -165,7 +165,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         {
             foreach (IMaintainableObject maint in maintainableObjects)
             {
-                this.AddSubmissionResult(returnType, maint.AsReference(), null);
+                this.AddSubmissionResult(returnType, maint.AsReference, null);
             }
         }
 

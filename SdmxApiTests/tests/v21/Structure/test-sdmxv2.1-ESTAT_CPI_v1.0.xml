@@ -2666,24 +2666,24 @@
           </DimensionList>
           <Group id="Sibling" urn="urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:CPI(1.0).Sibling">
             <GroupDimension>
-              <DimensionReference>
+              <DimensionReferences>
                 <Ref id="REF_AREA" xmlns="" />
-              </DimensionReference>
+              </DimensionReferences>
             </GroupDimension>
             <GroupDimension>
-              <DimensionReference>
+              <DimensionReferences>
                 <Ref id="CPI_ITEM" xmlns="" />
-              </DimensionReference>
+              </DimensionReferences>
             </GroupDimension>
             <GroupDimension>
-              <DimensionReference>
+              <DimensionReferences>
                 <Ref id="CPI_SUFFIX" xmlns="" />
-              </DimensionReference>
+              </DimensionReferences>
             </GroupDimension>
             <GroupDimension>
-              <DimensionReference>
+              <DimensionReferences>
                 <Ref id="IND_REF_YEAR" xmlns="" />
-              </DimensionReference>
+              </DimensionReferences>
             </GroupDimension>
           </Group>
           <AttributeList id="AttributeDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.AttributeDescriptor=ESTAT:CPI(1.0).AttributeDescriptor">

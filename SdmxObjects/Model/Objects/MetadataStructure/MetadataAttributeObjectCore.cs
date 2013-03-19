@@ -64,38 +64,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public MetadataAttributeObjectCore(IIdentifiableObject parent, IMetadataAttributeMutableObject agencyMutableObject)
-            : base(agencyMutableObject, parent)
+        public MetadataAttributeObjectCore(IIdentifiableObject parent, IMetadataAttributeMutableObject itemMutableObject)
+            : base(itemMutableObject, parent)
         {
             this.metadataAttributes = new List<IMetadataAttributeObject>();
             this.presentational = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             try
             {
-                if (agencyMutableObject.MetadataAttributes != null)
+                if (itemMutableObject.MetadataAttributes != null)
                 {
-                    foreach (IMetadataAttributeMutableObject currentMa in agencyMutableObject.MetadataAttributes)
+                    foreach (IMetadataAttributeMutableObject currentMa in itemMutableObject.MetadataAttributes)
                     {
                         this.metadataAttributes.Add(new MetadataAttributeObjectCore(this, currentMa));
                     }
                 }
 
-                if (agencyMutableObject.MinOccurs != null)
+                if (itemMutableObject.MinOccurs != null)
                 {
-                    this.minOccurs = agencyMutableObject.MinOccurs;
+                    this.minOccurs = itemMutableObject.MinOccurs;
                 }
 
-                if (agencyMutableObject.MaxOccurs != null)
+                if (itemMutableObject.MaxOccurs != null)
                 {
-                    this.maxOccurs = agencyMutableObject.MaxOccurs;
+                    this.maxOccurs = itemMutableObject.MaxOccurs;
                 }
 
-                this.presentational = agencyMutableObject.Presentational;
+                this.presentational = itemMutableObject.Presentational;
             }
             catch (Exception th)
             {
@@ -308,15 +308,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IMetadataAttributeObject)sdmxObject;
-                if (!this.Equivalent(this.metadataAttributes, that.MetadataAttributes))
+                if (!this.Equivalent(this.metadataAttributes, that.MetadataAttributes, includeFinalProperties))
                 {
                     return false;
                 }
@@ -336,7 +337,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;

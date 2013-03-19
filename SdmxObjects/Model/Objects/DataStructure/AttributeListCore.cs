@@ -47,19 +47,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         /// Initializes a new instance of the <see cref="AttributeListCore"/> class.
         /// </summary>
-        /// <param name="agencyMutableObject">
+        /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        public AttributeListCore(IAttributeListMutableObject agencyMutableObject, IDataStructureObject parent)
-            : base(agencyMutableObject, parent)
+        public AttributeListCore(IAttributeListMutableObject itemMutableObject, IDataStructureObject parent)
+            : base(itemMutableObject, parent)
         {
             this.attributes = new List<IAttributeObject>();
-            if (agencyMutableObject.Attributes != null)
+            if (itemMutableObject.Attributes != null)
             {
-                foreach (IAttributeMutableObject currentAttribute in agencyMutableObject.Attributes)
+                foreach (IAttributeMutableObject currentAttribute in itemMutableObject.Attributes)
                 {
                     this.attributes.Add(new AttributeObjectCore(currentAttribute, this));
                 }
@@ -162,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///   Gets the attribtues.
         /// </summary>
-        public virtual IList<IAttributeObject> Attribtues
+        public virtual IList<IAttributeObject> Attributes
         {
             get
             {
@@ -191,20 +191,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
+        /// <param name="includeFinalProperties"> </param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        public override bool DeepEquals(ISdmxObject sdmxObject)
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
+            if (sdmxObject == null) return false;
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IAttributeList)sdmxObject;
-                if (!this.Equivalent(this.attributes, that.Attribtues))
+                if (!this.Equivalent(this.attributes, that.Attributes, includeFinalProperties))
                 {
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;

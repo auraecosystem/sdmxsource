@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
         /// <summary>
         ///     Gets or sets the index attributes.
         /// </summary>
-        TertiaryBool IndexAttribtues { get; set; }
+        TertiaryBool IndexAttributes { get; set; }
 
         /// <summary>
         ///     Gets or sets the index dataset.

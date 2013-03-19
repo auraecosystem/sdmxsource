@@ -13,6 +13,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Header
 
     using System.Collections.Generic;
 
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
     #endregion
 
     /// <summary>
@@ -35,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Header
         /// <summary>
         ///     Gets the name.
         /// </summary>
-        IDictionary<string, string> Name { get; }
+        IList<ITextTypeWrapper> Name { get; }
 
         /// <summary>
         ///     Gets the time zone.

@@ -65,13 +65,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         /// <summary>
         /// Gets the selection(s) for the given dimension id, returns null if no selection exist for the dimension id
         /// </summary>
-        /// <param name="dimensionId">
-        /// The dimension Id.
-        /// </param>
+        /// <param name="componentId">The component Id. </param>
         /// <returns>
         /// The <see cref="IDataQuerySelection"/> .
         /// </returns>
-        IDataQuerySelection GetSelectionsForConcept(string dimensionId);
+        IDataQuerySelection GetSelectionsForConcept(string componentId);
 
         /// <summary>
         /// Gets a value indicating whether the selections exist for this dimension Id

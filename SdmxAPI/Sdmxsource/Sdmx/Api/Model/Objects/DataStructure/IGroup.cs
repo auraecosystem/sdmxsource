@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         ///     be reflected in the IGroup instance
         /// </summary>
         /// <value> </value>
-        IList<string> DimensionRef { get; }
+        IList<string> DimensionRefs { get; }
 
         #endregion
     }
