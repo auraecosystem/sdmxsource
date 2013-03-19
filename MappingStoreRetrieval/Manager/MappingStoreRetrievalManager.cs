@@ -29,6 +29,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
@@ -328,6 +329,33 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         }
 
         /// <summary>
+        /// Returns a single Content Constraint, this expects the ref object either to contain
+        /// a URN or all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IContentConstraintMutableObject"/>.
+        /// </returns>
+        public override IContentConstraintMutableObject GetMutableContentConstraint(IMaintainableRefObject xref)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Returns ContentConstraintBeans that match the parameters in the ref bean.  If the ref bean is null or 
+        /// has no attributes set, then this will be interpreted as a search for all ContentConstraintObjects
+        /// </summary>
+        /// <param name="xref">the reference object defining the search parameters, can be empty or null</param>
+        /// <returns>list of objects that match the search criteria</returns>
+        public override ISet<IContentConstraintMutableObject> GetMutableContentConstraintObjects(IMaintainableRefObject xref)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// Gets DataConsumerSchemeMutableObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
         /// </summary>
@@ -620,6 +648,33 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// list of sdmxObjects that match the search criteria
         /// </returns>
         public override ISet<IProcessMutableObject> GetMutableProcessObjects(IMaintainableRefObject xref)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Returns a provision agreement bean, this expects the ref object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IProvisionAgreementMutableObject"/>.
+        /// </returns>
+        public override IProvisionAgreementMutableObject GetMutableProvisionAgreement(IMaintainableRefObject xref)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Returns ProvisionAgreement beans that match the parameters in the ref bean. If the ref bean is null or 
+        /// has no attributes set, then this will be interpreted as a search for all ProvisionAgreement beans.
+        /// </summary>
+        /// <param name="xref">the reference object defining the search parameters, can be empty or null</param>
+        /// <returns>list of objects that match the search criteria</returns>
+        public override ISet<IProvisionAgreementMutableObject> GetMutableProvisionAgreementBeans(IMaintainableRefObject xref)
         {
             throw new NotImplementedException();
         }

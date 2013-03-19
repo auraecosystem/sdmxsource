@@ -163,6 +163,9 @@ namespace MappingStoreRetrieval.Tests
         /// <param name="name">
         /// The name.
         /// </param>
+        /// <param name="structureEnumType">
+        /// The structure type.
+        /// </param>
         [TestCase("sqlserver", SdmxStructureEnumType.CodeList)]
         [TestCase("sqlserver", SdmxStructureEnumType.ConceptScheme)]
         [TestCase("sqlserver", SdmxStructureEnumType.Dataflow)]

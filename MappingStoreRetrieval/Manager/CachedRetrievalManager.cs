@@ -28,6 +28,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Process;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
@@ -267,6 +268,33 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         public override IDataConsumerSchemeMutableObject GetMutableDataConsumerScheme(IMaintainableRefObject xref)
         {
             return this.GetLatest(xref, SdmxStructureEnumType.DataConsumerScheme, this._retrievalManager.GetMutableDataConsumerScheme);
+        }
+
+        /// <summary>
+        /// Returns a single Content Constraint, this expects the ref object either to contain
+        /// a URN or all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IContentConstraintMutableObject"/>.
+        /// </returns>
+        public override IContentConstraintMutableObject GetMutableContentConstraint(IMaintainableRefObject xref)
+        {
+            return this.GetLatest(xref, SdmxStructureEnumType.ContentConstraint, this._retrievalManager.GetMutableContentConstraint);
+        }
+
+        /// <summary>
+        /// Returns ContentConstraintBeans that match the parameters in the ref bean.  If the ref bean is null or 
+        /// has no attributes set, then this will be interpreted as a search for all ContentConstraintObjects
+        /// </summary>
+        /// <param name="xref">the reference object defining the search parameters, can be empty or null</param>
+        /// <returns>list of objects that match the search criteria</returns>
+        public override ISet<IContentConstraintMutableObject> GetMutableContentConstraintObjects(IMaintainableRefObject xref)
+        {
+            return this.GetArtefacts(xref, SdmxStructureEnumType.ContentConstraint, this._retrievalManager.GetMutableContentConstraintObjects);
         }
 
         /// <summary>
@@ -560,6 +588,33 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         public override ISet<IProcessMutableObject> GetMutableProcessObjects(IMaintainableRefObject xref)
         {
             return this.GetArtefacts(xref, SdmxStructureEnumType.Process, this._retrievalManager.GetMutableProcessObjects);
+        }
+
+        /// <summary>
+        /// Returns a provision agreement bean, this expects the ref object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference which may contain ID, AGENCY ID and/or VERSION.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IProvisionAgreementMutableObject"/>.
+        /// </returns>
+        public override IProvisionAgreementMutableObject GetMutableProvisionAgreement(IMaintainableRefObject xref)
+        {
+            return this.GetLatest(xref, SdmxStructureEnumType.ProvisionAgreement, this._retrievalManager.GetMutableProvisionAgreement);
+        }
+
+        /// <summary>
+        /// Returns ProvisionAgreement beans that match the parameters in the ref bean. If the ref bean is null or 
+        /// has no attributes set, then this will be interpreted as a search for all ProvisionAgreement beans.
+        /// </summary>
+        /// <param name="xref">the reference object defining the search parameters, can be empty or null</param>
+        /// <returns>list of objects that match the search criteria</returns>
+        public override ISet<IProvisionAgreementMutableObject> GetMutableProvisionAgreementBeans(IMaintainableRefObject xref)
+        {
+            return this.GetArtefacts(xref, SdmxStructureEnumType.ProvisionAgreement, this._retrievalManager.GetMutableProvisionAgreementBeans);
         }
 
         /// <summary>

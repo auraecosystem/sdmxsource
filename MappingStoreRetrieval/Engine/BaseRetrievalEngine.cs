@@ -82,12 +82,12 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             switch (type)
             {
                 case LocalisedStringType.Name:
-                    item.Name.Add(textType);
+                    item.Names.Add(textType);
                     break;
                 case LocalisedStringType.Desc:
                     if (detail != StructureQueryDetail.AllStubs)
                     {
-                        item.Description.Add(textType);
+                        item.Descriptions.Add(textType);
                     }
 
                     break;

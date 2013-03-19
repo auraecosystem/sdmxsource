@@ -138,14 +138,15 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             // In SDMX  v2.0 codes had only descriptions while in SDMX v2.1 they need to have names.
             // In mapping store (at least up to 2.7) only SDMX v2.0 was supported and code description were saved
             // as descriptions. So in case there are no names we move descriptions to names.
-            if (child.Name.Count == 0)
+            if (child.Names.Count == 0)
             {
-                var description = child.Description;
+                var description = child.Descriptions;
                 while (description.Count > 0)
                 {
-                    var last = description.Last();
-                    description.RemoveAt(description.Count - 1);
-                    child.Name.Add(last);
+                    var index = description.Count - 1;
+                    var last = description[index];
+                    description.RemoveAt(index);
+                    child.Names.Add(last);
                 }
             }
 

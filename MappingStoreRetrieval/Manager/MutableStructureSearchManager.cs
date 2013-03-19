@@ -141,7 +141,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
             IMutableObjects mutableObjects = new MutableObjectsImpl();
             ISdmxMutableObjectRetrievalManager retrievalManager;
             Func<ISdmxMutableObjectRetrievalManager, ICrossReferenceMutableRetrievalManager> builder;
-            switch (structureQuery.StructureQueryDetail)
+            switch (structureQuery.StructureQueryMetadata.StructureQueryDetail)
             {
                 case StructureQueryDetail.Full:
                     retrievalManager = this._fullRetrievalManager;
@@ -156,17 +156,17 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
                     builder = this._crossReferenceManager.Build;
                     break;
                 default:
-                    throw new ArgumentOutOfRangeException("Unknown StructureQueryDetail " + structureQuery.StructureQueryDetail);
+                    throw new ArgumentOutOfRangeException("Unknown StructureQueryDetail " + structureQuery.StructureQueryMetadata.StructureQueryDetail);
             }
 
             if (retrievalManager == null)
             {
-                string message = string.Format(CultureInfo.InvariantCulture, "Retrieval manager for {0} not supported", structureQuery.StructureQueryDetail);
+                string message = string.Format(CultureInfo.InvariantCulture, "Retrieval manager for {0} not supported", structureQuery.StructureQueryMetadata.StructureQueryDetail);
                 _log.Error(message);
                 throw new InvalidOperationException(message);
             }
 
-            if (structureQuery.ReturnLatest)
+            if (structureQuery.StructureQueryMetadata.IsReturnLatest)
             {
                 IMaintainableMutableObject maintainableMutableObject = retrievalManager.GetMutableMaintainable(structureQuery.StructureReference);
                 mutableObjects.AddIdentifiable(maintainableMutableObject);
@@ -238,16 +238,16 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
         /// The cross reference.
         /// </param>
         /// <exception cref="NotImplementedException">
-        /// Not implemented value at <see cref="IStructureQuery.StructureReferenceDetail"/> of <paramref name="structureQuery"/>
+        /// Not implemented value at <see cref="StructureReferenceDetail"/> of <paramref name="structureQuery"/>
         /// </exception>
         /// <exception cref="ArgumentOutOfRangeException">
-        /// Invalid value at <see cref="IStructureQuery.StructureReferenceDetail"/> of <paramref name="structureQuery"/>
+        /// Invalid value at <see cref="StructureReferenceDetail"/> of <paramref name="structureQuery"/>
         /// </exception>
         private static void GetDetails(IStructureQuery structureQuery, IMutableObjects mutableObjects, ICrossReferenceMutableRetrievalManager crossReference)
         {
-            _log.InfoFormat("Reference detail: {0}", structureQuery.StructureReferenceDetail);
+            _log.InfoFormat("Reference detail: {0}", structureQuery.StructureQueryMetadata.StructureReferenceDetail);
 
-            switch (structureQuery.StructureReferenceDetail.EnumType)
+            switch (structureQuery.StructureQueryMetadata.StructureReferenceDetail.EnumType)
             {
                 case StructureReferenceDetailEnumType.Null:
                 case StructureReferenceDetailEnumType.None:
@@ -268,10 +268,10 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
                     //// TODO in the v2.1 alignment 
                     throw new NotImplementedException("Reference detail All is not supported");
                 case StructureReferenceDetailEnumType.Specific:
-                    ResolveSpecific(mutableObjects, crossReference, structureQuery.SpecificStructureReference);
+                    ResolveSpecific(mutableObjects, crossReference, structureQuery.StructureQueryMetadata.SpecificStructureReference);
                     break;
                 default:
-                    throw new ArgumentOutOfRangeException(structureQuery.StructureReferenceDetail.ToString());
+                    throw new ArgumentOutOfRangeException(structureQuery.StructureQueryMetadata.StructureReferenceDetail.ToString());
             }
         }
 

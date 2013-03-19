@@ -35,8 +35,8 @@ namespace Estat.Sri.MappingStoreRetrieval.Builder
             crossDsd.AgencyId = buildFrom.AgencyId;
             crossDsd.Id = buildFrom.Id;
             crossDsd.Version = buildFrom.Version;
-            crossDsd.Name.AddAll(buildFrom.Name);
-            crossDsd.Description.AddAll(buildFrom.Description);
+            crossDsd.Names.AddAll(buildFrom.Names);
+            crossDsd.Descriptions.AddAll(buildFrom.Descriptions);
             crossDsd.Annotations.AddAll(buildFrom.Annotations);
             crossDsd.DimensionList = buildFrom.DimensionList;
             crossDsd.AttributeList = buildFrom.AttributeList;

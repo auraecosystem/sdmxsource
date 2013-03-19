@@ -287,7 +287,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                 ICategoryObject current = toVisit.Pop();
                 if (string.Equals(categoryId, current.Id))
                 {
-                    return current.AsReference();
+                    return current.AsReference;
                 }
 
                 foreach (ICategoryObject item in current.Items)

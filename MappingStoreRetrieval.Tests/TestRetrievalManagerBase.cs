@@ -226,7 +226,7 @@ namespace MappingStoreRetrieval.Tests
                                 foreach (IDataStructureObject cs in immutableObjects.DataStructures)
                                 {
                                     Assert.IsNull(cs.DimensionList);
-                                    Assert.IsNull(cs.AttribtueList);
+                                    Assert.IsNull(cs.AttributeList);
                                     Assert.IsNull(cs.MeasureList);
                                 }
 
@@ -555,7 +555,7 @@ namespace MappingStoreRetrieval.Tests
                                 foreach (IDataStructureObject cs in immutableObjects.DataStructures)
                                 {
                                     Assert.IsNull(cs.DimensionList);
-                                    Assert.IsNull(cs.AttribtueList);
+                                    Assert.IsNull(cs.AttributeList);
                                     Assert.IsNull(cs.MeasureList);
                                 }
 

@@ -443,9 +443,9 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
                             foreach (IDimensionMutableObject currentDimension in parent.Dimensions)
                             {
                                 string dimensionId = currentDimension.ConceptRef.ChildReference.Id;
-                                if (!currentDimension.TimeDimension && !attribute.DimensionReference.Contains(dimensionId))
+                                if (!currentDimension.TimeDimension && !attribute.DimensionReferences.Contains(dimensionId))
                                 {
-                                    attribute.DimensionReference.Add(dimensionId);
+                                    attribute.DimensionReferences.Add(dimensionId);
                                 }
                             }
                         }

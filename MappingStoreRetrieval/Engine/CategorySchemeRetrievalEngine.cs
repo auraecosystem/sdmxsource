@@ -123,7 +123,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
             ICategorySchemeMutableObject itemSchemeBean, IDictionary<long, ICategoryMutableObject> allItems, IDictionary<long, long> childItems, long childSysId, ICategoryMutableObject category)
         {
             long parentItemId;
-            if (category.Name.Count == 0)
+            if (category.Names.Count == 0)
             {
                 category.AddName("en", category.Id);
             }

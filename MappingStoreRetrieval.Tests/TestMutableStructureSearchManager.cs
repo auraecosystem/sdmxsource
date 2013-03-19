@@ -442,12 +442,15 @@ namespace MappingStoreRetrieval.Tests
                 case SdmxStructureEnumType.Dsd:
                 case SdmxStructureEnumType.HierarchicalCodelist:
                     var list = fullRetrievalManager.GetMutableMaintainables(reference);
-                    var mock = new Mock<IStructureQuery>();
-                    mock.Setup(query => query.ReturnLatest).Returns(false);
-                    mock.Setup(query => query.SpecificStructureReference).Returns((SdmxStructureType)null);
-                    mock.Setup(query => query.StructureReference).Returns(reference);
-                    mock.Setup(query => query.StructureReferenceDetail).Returns(refDetail);
-                    mock.Setup(query => query.StructureQueryDetail).Returns(detail);
+                    var queryMetadataMock = new Mock<IStructureQueryMetadata>();
+                    queryMetadataMock.Setup(query => query.IsReturnLatest).Returns(false);
+                    queryMetadataMock.Setup(query => query.SpecificStructureReference).Returns((SdmxStructureType)null);
+                    queryMetadataMock.Setup(query => query.StructureReferenceDetail).Returns(refDetail);
+                    queryMetadataMock.Setup(query => query.StructureQueryDetail).Returns(detail);
+
+                    var mockQuery = new Mock<IStructureQuery>();
+                    mockQuery.Setup(query => query.StructureReference).Returns(reference);
+                    mockQuery.Setup(query => query.StructureQueryMetadata).Returns(() => queryMetadataMock.Object);
                     _log.DebugFormat(CultureInfo.InvariantCulture, "Structure type: {0}, Detail: {1}, Reference : {2}", structureType, detail, refDetail);
                     foreach (var maintainableMutableObject in list)
                     {
@@ -457,7 +460,7 @@ namespace MappingStoreRetrieval.Tests
                                 break;
                             case StructureReferenceDetailEnumType.None:
                                 {
-                                    var mutableObject = mutableSearchManager.GetMaintainables(mock.Object);
+                                    var mutableObject = mutableSearchManager.GetMaintainables(mockQuery.Object);
                                     Assert.IsNotNull(mutableObject, _fromMutable.Build(maintainableMutableObject).ToString());
                                     Assert.IsNotEmpty(mutableObject.AllMaintinables, _fromMutable.Build(maintainableMutableObject).ToString());
                                     Assert.IsTrue(mutableObject.GetMaintinables(structureType).All(o => o.StructureType.EnumType == structureType.EnumType));
@@ -466,7 +469,7 @@ namespace MappingStoreRetrieval.Tests
                                 break;
                             case StructureReferenceDetailEnumType.Parents:
                                 {
-                                    var mutableObject = mutableSearchManager.GetMaintainables(mock.Object);
+                                    var mutableObject = mutableSearchManager.GetMaintainables(mockQuery.Object);
                                     Assert.IsNotNull(mutableObject, _fromMutable.Build(maintainableMutableObject).ToString());
                                     Assert.IsNotEmpty(mutableObject.AllMaintinables, _fromMutable.Build(maintainableMutableObject).ToString());
                                     ValidateParents(mutableObject, structureType);
@@ -477,7 +480,7 @@ namespace MappingStoreRetrieval.Tests
                                 break;
                             case StructureReferenceDetailEnumType.Children:
                                 {
-                                    var mutableObject = mutableSearchManager.GetMaintainables(mock.Object);
+                                    var mutableObject = mutableSearchManager.GetMaintainables(mockQuery.Object);
                                     Assert.IsNotNull(mutableObject, _fromMutable.Build(maintainableMutableObject).ToString());
                                     Assert.IsNotEmpty(mutableObject.AllMaintinables, _fromMutable.Build(maintainableMutableObject).ToString());
                                     if (detail != StructureQueryDetail.AllStubs)
@@ -493,21 +496,20 @@ namespace MappingStoreRetrieval.Tests
                                 break;
                             case StructureReferenceDetailEnumType.Specific:
                                 {
-                                    mock.Setup(query => query.StructureReferenceDetail).Returns(StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None));
-                                    var mutableObject = mutableSearchManager.GetMaintainables(mock.Object);
-                                    mock.Setup(query => query.StructureReferenceDetail).Returns(refDetail);
+                                    queryMetadataMock.Setup(query => query.StructureReferenceDetail).Returns(StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None));
+                                    var mutableObject = mutableSearchManager.GetMaintainables(mockQuery.Object);
+                                    queryMetadataMock.Setup(query => query.StructureReferenceDetail).Returns(refDetail);
                                     Assert.IsNotNull(mutableObject, _fromMutable.Build(maintainableMutableObject).ToString());
                                     Assert.IsNotEmpty(mutableObject.AllMaintinables, _fromMutable.Build(maintainableMutableObject).ToString());
                                     if (detail != StructureQueryDetail.AllStubs)
                                     {
                                         foreach (var source in (from m in mutableObject.GetMaintinables(structureType) from s in _referenceSetBuilder.Build(m) select s).Distinct())
                                         {
-                                            mock.Setup(query => query.SpecificStructureReference).Returns(source.MaintainableStructureEnumType);
-                                            var mutablesWithSpecific = mutableSearchManager.GetMaintainables(mock.Object);
+                                            queryMetadataMock.Setup(query => query.SpecificStructureReference).Returns(source.MaintainableStructureEnumType);
+                                            var mutablesWithSpecific = mutableSearchManager.GetMaintainables(mockQuery.Object);
                                             Assert.IsNotEmpty(mutablesWithSpecific.AllMaintinables, _fromMutable.Build(maintainableMutableObject).ToString());
                                             Assert.IsTrue(mutablesWithSpecific.AllMaintinables.All(o => o.StructureType.Equals(source.MaintainableStructureEnumType) || o.StructureType.Equals(structureType)));
                                         }
-
                                     }
                                 }
 
