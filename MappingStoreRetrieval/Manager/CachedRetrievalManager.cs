@@ -15,6 +15,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
     using System.Collections.Generic;
     using System.Linq;
 
+    using Estat.Sri.MappingStoreRetrieval.Builder;
     using Estat.Sri.MappingStoreRetrieval.Engine;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -31,7 +32,6 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Mutable;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util.Collections;
 

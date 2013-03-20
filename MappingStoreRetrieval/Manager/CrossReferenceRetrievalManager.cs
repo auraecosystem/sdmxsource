@@ -27,7 +27,6 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Mutable;
 
     /// <summary>
     ///     The cross reference mutable retrieval manager.

@@ -60,6 +60,7 @@
     <Compile Include="Builder\ISqlQueryInfoBuilder.cs" />
     <Compile Include="Builder\ItemCommandBuilder.cs" />
     <Compile Include="Builder\ItemSqlQueryBuilder.cs" />
+    <Compile Include="Builder\StructureReferenceFromMutableBuilder.cs" />
     <Compile Include="Config\ConfigManager.cs" />
     <Compile Include="Config\MastoreProviderMappingSettingCollection.cs" />
     <Compile Include="Config\MastoreProviderMappingSetting.cs" />

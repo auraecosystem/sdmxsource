@@ -1,4 +1,4 @@
-// -----------------------------------------------------------------------
+﻿// -----------------------------------------------------------------------
 // <copyright file="StructureReferenceFromMutableBuilder.cs" company="Eurostat">
 //   Date Created : 2013-02-25
 //   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
@@ -7,7 +7,7 @@
 //   If you do not accept this license, you are not allowed to make any use of this file.
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Util.Objects.Mutable
+namespace Estat.Sri.MappingStoreRetrieval.Builder
 {
     using System;
 

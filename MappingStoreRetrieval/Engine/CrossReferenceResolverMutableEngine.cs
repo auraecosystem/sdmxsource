@@ -26,7 +26,6 @@ namespace Estat.Sri.MappingStoreRetrieval.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Mutable;
     using Org.Sdmxsource.Util.Collections;
 
     /// <summary>

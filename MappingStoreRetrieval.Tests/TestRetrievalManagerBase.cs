@@ -33,7 +33,6 @@ namespace MappingStoreRetrieval.Tests
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Mutable;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>

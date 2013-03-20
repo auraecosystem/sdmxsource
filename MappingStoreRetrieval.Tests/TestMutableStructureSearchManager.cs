@@ -20,8 +20,6 @@ namespace MappingStoreRetrieval.Tests
     using Estat.Sri.MappingStoreRetrieval.Builder;
     using Estat.Sri.MappingStoreRetrieval.Manager;
 
-    using Org.Sdmxsource.Sdmx.Util.Objects.Mutable;
-
     using log4net;
 
     using Moq;
