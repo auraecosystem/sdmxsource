@@ -353,6 +353,10 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
                     return this.GetMutableReportingTaxonomy(xref);
                 case SdmxStructureEnumType.StructureSet:
                     return this.GetMutableStructureSet(xref);
+                case SdmxStructureEnumType.ProvisionAgreement:
+                    return this.GetMutableProvisionAgreement(xref);
+                case SdmxStructureEnumType.ContentConstraint:
+                    return this.GetMutableContentConstraint(xref);
                 default:
                     throw new UnsupportedException(ExceptionCode.Unsupported, query.TargetReference);
             }
@@ -416,6 +420,10 @@ namespace Estat.Sri.MappingStoreRetrieval.Manager
                     return new HashSet<IMaintainableMutableObject>(this.GetMutableReportingTaxonomyObjects(xref));
                 case SdmxStructureEnumType.StructureSet:
                     return new HashSet<IMaintainableMutableObject>(this.GetMutableStructureSetObjects(xref));
+                case SdmxStructureEnumType.ProvisionAgreement:
+                    return new HashSet<IMaintainableMutableObject>(this.GetMutableProvisionAgreementBeans(xref));
+                case SdmxStructureEnumType.ContentConstraint:
+                    return new HashSet<IMaintainableMutableObject>(this.GetMutableContentConstraintObjects(xref));
                 default:
                     throw new UnsupportedException(ExceptionCode.Unsupported, query.TargetReference);
             }
