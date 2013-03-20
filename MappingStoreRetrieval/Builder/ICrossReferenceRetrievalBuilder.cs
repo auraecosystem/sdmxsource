@@ -9,8 +9,6 @@
 // -----------------------------------------------------------------------
 namespace Estat.Sri.MappingStoreRetrieval.Builder
 {
-    using Estat.Sri.MappingStoreRetrieval.Manager;
-
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable;
 

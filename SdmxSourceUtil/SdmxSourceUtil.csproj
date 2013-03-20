@@ -71,6 +71,7 @@
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\DataStructureUtil.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\LocaleUtil.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\MaintainableUtil.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Mutable\StructureReferenceFromMutableBuilder.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Reference\CrossReferenceImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Reference\IdentifiableRefObjetcImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Reference\MaintainableRefObjectImpl.cs" />

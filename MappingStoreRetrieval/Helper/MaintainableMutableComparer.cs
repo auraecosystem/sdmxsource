@@ -17,6 +17,7 @@ namespace Estat.Sri.MappingStoreRetrieval.Helper
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Mutable;
 
     /// <summary>
     ///     The <see cref="IMaintainableMutableObject" /> comparer
