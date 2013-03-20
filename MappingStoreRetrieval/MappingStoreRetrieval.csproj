@@ -115,8 +115,6 @@
     <Compile Include="Manager\CachedRetrievalManager.cs" />
     <Compile Include="Manager\CrossReferenceRetrievalManager.cs" />
     <Compile Include="Manager\Database.cs" />
-    <Compile Include="Manager\ICrossReferenceMutableRetrievalManager.cs" />
-    <Compile Include="Manager\IMutableStructureSearchManager.cs" />
     <Compile Include="Manager\MappingStoreRetrievalManager.cs" />
     <Compile Include="Manager\MutableStructureSearchManager.cs" />
     <Compile Include="Manager\RetrievalManagerBase.cs" />

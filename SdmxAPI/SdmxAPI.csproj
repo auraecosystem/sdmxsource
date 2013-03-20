@@ -150,7 +150,9 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ISdmxSubscriptionRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IServiceRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IStructureSearchManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Mutable\ICrossReferenceMutableRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Mutable\IMutableObjectRetrievalManagerBase.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Mutable\IMutableStructureSearchManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Mutable\IMutableStubRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Mutable\ISdmxMutableObjectRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Mutable\ISdmxMutableProvisionObjectRetrievalManager.cs" />

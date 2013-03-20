@@ -10,7 +10,7 @@
 //   given structures.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace Estat.Sri.MappingStoreRetrieval.Manager
+namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
 {
     using System.Collections.Generic;
 

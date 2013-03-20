@@ -1,4 +1,4 @@
-﻿// -----------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="IMutableStructureSearchManager.cs" company="Eurostat">
 //   Date Created : 2013-02-22
 //   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
@@ -8,7 +8,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace Estat.Sri.MappingStoreRetrieval.Manager
+namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
 {
     using System.Collections.Generic;
 
