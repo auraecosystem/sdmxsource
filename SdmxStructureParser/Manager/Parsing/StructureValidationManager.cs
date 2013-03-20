@@ -10,9 +10,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
     using System.IO;
 
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Output;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+    using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Util.Io;
@@ -43,6 +46,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         ///     The structure writing manager.
         /// </summary>
         private readonly IStructureWritingManager _structureWritingManager = new StructureWritingManager();
+
+        private readonly IReadableDataLocationFactory readableDataLocationFactory;//$$$= new ReadableDataLocationFactory();
 
         #endregion
 
@@ -75,9 +80,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         {
             using (var memoryStream = new MemoryStream())
             {
-                this._structureWritingManager.WriteStructure(maintainableBean, null, _outputFormat, memoryStream);
+                this._structureWritingManager.WriteStructure(maintainableBean, null, new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), new StreamWriter(memoryStream));
                 memoryStream.Position = 0;
-                using (IReadableDataLocation dataLocation = new MemoryReadableLocation(memoryStream.GetBuffer()))
+                
+                using (IReadableDataLocation dataLocation = readableDataLocationFactory.GetReadableDataLocation(memoryStream.GetBuffer()))
                 {
                     this._structureParsingManager.ParseStructures(dataLocation);
                 }

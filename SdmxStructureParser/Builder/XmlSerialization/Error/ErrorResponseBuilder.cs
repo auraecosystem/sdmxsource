@@ -43,11 +43,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Error
             errorDocument.ErrorMessage.Add(errorMessage);
 
             errorMessage.code = exceptionCode;
-            var text = new TextType();
-            errorMessage.Text.Add(text);
+            while (exception != null)
+            {
+                var text = new TextType();
+                errorMessage.Text.Add(text);
+                if (string.IsNullOrEmpty(exception.Message))
+                {
+                    if (exception.InnerException != null)
+                    {
+                        text.TypedValue = exception.InnerException.Message;
+                    }
+                }
+                else
+                {
+                    text.TypedValue = exception.Message;
+                }
 
-            var uncheckedException = exception as BaseUncheckedException;
-            text.TypedValue = uncheckedException != null ? uncheckedException.FullMessage : exception.Message;
+                exception = exception.InnerException;
+            }
 
             return errorDocument;
         }

@@ -11,6 +11,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
     using System;
     using System.Collections.Generic;
 
+    using Org.Sdmxsource.Sdmx.Api.Factory;
+
     using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -52,6 +54,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// </summary>
         private IStructureParsingManager _structureParsingManager;
 
+        private IReadableDataLocationFactory _readableDataLocationFactory;
+
         #endregion
 
         #region Public Properties
@@ -64,6 +68,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             set
             {
                 this._structureParsingManager = value;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        public IReadableDataLocationFactory ReadableDataLocationFactory
+        {
+            set
+            {
+                this._readableDataLocationFactory = value;
             }
         }
 
@@ -93,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         public virtual ISdmxObjects ResolveExternalReferences(
             ISdmxObjects structures, bool isSubstitute, bool isLienient)
         {
-            _log.Debug("resolveExternalReferences request");
+            _log.Debug("Check for External References, Substititue=" +isSubstitute+ " Lienient="+isLienient);
             ISdmxObjects returnBeans = new SdmxObjectsImpl();
             if (structures == null)
             {
@@ -101,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             }
 
             this.ResolveBeans(structures.GetAllMaintinables(), returnBeans, isLienient);
-
+            _log.Info("Number of External References=" + returnBeans.GetAllMaintinables().Count);
             if (isSubstitute)
             {
                 if (_log.IsDebugEnabled)
@@ -197,7 +212,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                 }
                 else
                 {
-                    IReadableDataLocation dataLocation = new ReadableDataLocationTmp(urlLocation);
+                    IReadableDataLocation dataLocation =_readableDataLocationFactory.GetReadableDataLocation(urlLocation);
                     IStructureWorkspace sw = this._structureParsingManager.ParseStructures(
                         dataLocation, _retriervalSettings, null);
                     return sw.GetStructureObjects(false);

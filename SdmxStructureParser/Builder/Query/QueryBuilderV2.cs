@@ -144,30 +144,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 /* foreach */
                 foreach (DataflowRefType refType14 in queryStructureRequests.DataflowRef)
                 {
-                    var urn15 = refType14.URN;
 
-                    StructureReferenceImpl structureReferenceImpl;
-                    if (ObjectUtil.ValidString(urn15))
-                    {
-                        structureReferenceImpl = new StructureReferenceImpl(urn15);
-                    }
-                    else
-                    {
-                        string agencyId16 = refType14.AgencyID;
-                        string maintId17 = refType14.DataflowID;
-                        string version18 = refType14.Version;
-                        structureReferenceImpl = new StructureReferenceImpl(agencyId16, maintId17, version18, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
-                    }
-
+                    var structureReferenceImpl = this.BuildDataflowQuery(refType14);
                     reutrnList.Add(structureReferenceImpl);
-
+                   
                     // needed by ESTAT SDMX RI, SR and NSI Client special requests. TODO test. TODO JAVA implement this in java.
                     if (refType14.Constraint != null)
                     {
                         string id = refType14.Constraint.ConstraintID;
                         IContentConstraintMutableObject mutable = new ContentConstraintMutableCore();
                         mutable.AddName("en", "DataflowRef Constraint");  //TODO: Name is hardcoded.
-                        mutable.AgencyId = structureReferenceImpl.AgencyId;
+                        mutable.AgencyId = structureReferenceImpl.MaintainableReference.AgencyId;
                         mutable.Id = id;
                         foreach (CubeRegionType cubeRegionType in refType14.Constraint.CubeRegion)
                         {
@@ -444,6 +431,26 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             }
 
             return reutrnList;
+        }
+
+        protected IStructureReference BuildDataflowQuery(DataflowRefType refType)
+        {
+            var urn = refType.URN.ToString();
+
+            StructureReferenceImpl structureReferenceImpl;
+
+            if (ObjectUtil.ValidString(urn))
+            {
+                structureReferenceImpl = new StructureReferenceImpl(urn);
+            }
+            else
+            {
+                string agencyId16 = refType.AgencyID;
+                string maintId17 = refType.DataflowID;
+                string version18 = refType.Version;
+                structureReferenceImpl = new StructureReferenceImpl(agencyId16, maintId17, version18, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
+            }
+            return structureReferenceImpl;
         }
 
         /// <summary>

@@ -29,7 +29,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         /// <summary>
         ///   The provisioning metadata.
         /// </summary>
-        private readonly IList<IStructureReference> _provisioningMetadata;
+        private IList<IStructureReference> _provisioningMetadata;
 
         /// <summary>
         ///   The reporting categories.
@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         /// <summary>
         ///   The structural metadata.
         /// </summary>
-        private readonly IList<IStructureReference> _structuralMetadata;
+        private IList<IStructureReference> _structuralMetadata;
 
         #endregion
 
@@ -119,6 +119,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
             {
                 return this._provisioningMetadata;
             }
+
+            set
+            {
+                this._provisioningMetadata = value;
+            }
         }
 
         /// <summary>
@@ -130,7 +135,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
             {
                 return this._structuralMetadata;
             }
-       }
+
+            set
+            {
+                this._structuralMetadata = value;
+            }
+        }
 
         #endregion
 

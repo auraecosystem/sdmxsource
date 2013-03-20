@@ -15,6 +15,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
     using Org.Sdmxsource.Util;
 
@@ -61,9 +62,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             if (buildFrom.Name != null)
             {
                 /* foreach */
-                foreach (KeyValuePair<string, string> locale in buildFrom.Name)
+                foreach (ITextTypeWrapper name in buildFrom.Name)
                 {
-                    var textType = new TextType { lang = locale.Key, TypedValue = locale.Value };
+                    var textType = new TextType { lang = name.Locale, TypedValue = name.Value };
                     headerType.Name.Add(new Name(textType));
                 }
             }
@@ -71,9 +72,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             if (buildFrom.Source != null)
             {
                 /* foreach */
-                foreach (KeyValuePair<string, string> locale in buildFrom.Source)
+                foreach (ITextTypeWrapper source in buildFrom.Source)
                 {
-                    var textType = new TextType { lang = locale.Key, TypedValue = locale.Value };
+                    var textType = new TextType { lang = source.Locale, TypedValue = source.Value };
                     headerType.Source.Add(textType);
                 }
             }
@@ -97,9 +98,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 }
 
                 /* foreach */
-                foreach (KeyValuePair<string, string> locale in sender.Name)
+                foreach (ITextTypeWrapper name in sender.Name)
                 {
-                    var textType = new TextType { lang = locale.Key, TypedValue = locale.Value };
+                    var textType = new TextType { lang = name.Locale, TypedValue = name.Value };
                     senderType.Name.Add(new Name(textType));
                 }
 
@@ -125,9 +126,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                         receiverType.id = receiver.Id;
                     }
 
-                    foreach (KeyValuePair<string, string> locale in receiver.Name)
+                    foreach (ITextTypeWrapper name in receiver.Name)
                     {
-                        var textType = new TextType { lang = locale.Key, TypedValue = locale.Value };
+                        var textType = new TextType { lang = name.Locale, TypedValue = name.Value };
                         receiverType.Name.Add(new Name(textType));
                     }
 
@@ -169,9 +170,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             if (contact.Departments != null)
             {
                 /* foreach */
-                foreach (KeyValuePair<string, string> locale in contact.Departments)
+                foreach (ITextTypeWrapper department in contact.Departments)
                 {
-                    var textType = new TextType { lang = locale.Key, TypedValue = locale.Value };
+                    var textType = new TextType { lang = department.Locale, TypedValue = department.Value };
                     contactType.Department.Add(textType);
                 }
             }
@@ -179,9 +180,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             if (contact.Name != null)
             {
                 /* foreach */
-                foreach (KeyValuePair<string, string> locale in contact.Name)
+                foreach (ITextTypeWrapper name in contact.Name)
                 {
-                    var textType = new TextType { lang = locale.Key, TypedValue = locale.Value };
+                    var textType = new TextType { lang = name.Locale, TypedValue = name.Value };
                     contactType.Name.Add(new Name(textType));
                 }
             }
@@ -189,9 +190,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             if (contact.Role != null)
             {
                 /* foreach */
-                foreach (KeyValuePair<string, string> locale in contact.Role)
+                foreach (ITextTypeWrapper role in contact.Role)
                 {
-                    var textType = new TextType { lang = locale.Key, TypedValue = locale.Value };
+                    var textType = new TextType { lang = role.Locale, TypedValue = role.Value };
                     contactType.Role.Add(textType);
                 }
             }

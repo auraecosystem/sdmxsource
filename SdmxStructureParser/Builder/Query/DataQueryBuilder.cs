@@ -24,11 +24,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         #region Fields
 
         /// <summary>
-        ///     The data query builder for REST.
-        /// </summary>
-        private readonly DataQueryBuilderREST _dataQueryBuilderRest = new DataQueryBuilderREST();
-
-        /// <summary>
         ///     The data query builder v 2.
         /// </summary>
         private readonly DataQueryBuilderV2 _dataQueryBuilderV2 = new DataQueryBuilderV2();
@@ -36,23 +31,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         #endregion
 
         #region Public Methods and Operators
-
-        /// <summary>
-        /// Builds a data query from a REST GET
-        /// </summary>
-        /// <param name="dataQueryCore">
-        /// The REST data query
-        /// </param>
-        /// <param name="retrievalManager">
-        /// optional, if supplied the retrieval manager to use to retrieve the Dataflow and Provider defined by the REST String
-        /// </param>
-        /// <returns>
-        /// a data query from a REST GET
-        /// </returns>
-        public virtual IDataQuery BuildDataQuery(RESTDataQueryCore dataQueryCore, ISdmxObjectRetrievalManager retrievalManager)
-        {
-            return this._dataQueryBuilderRest.BuildDataQuery(dataQueryCore, retrievalManager);
-        }
 
         /// <summary>
         /// Builds  a data query from a <c>dataWhereType</c>. Not implemented

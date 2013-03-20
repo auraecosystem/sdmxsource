@@ -11,6 +11,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
     using System;
     using System.Collections.Generic;
 
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -33,6 +34,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Util;
 
+    using DataStructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.DataStructureType;
+    using MetadataStructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.MetadataStructureType;
     using StructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.StructureType;
 
     /// <summary>
@@ -61,7 +64,25 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             {
                 if (rit.SubmitStructureRequest.Structures != null)
                 {
-                    return this.Build(rit.SubmitStructureRequest.Structures.Content, ProcessHeader(rit.Header));
+                    DatasetAction action = null;
+                    if (!string.IsNullOrEmpty(rit.SubmitStructureRequest.action))
+                    {
+                        switch (rit.SubmitStructureRequest.action)
+                        {
+                            case ActionTypeConstants.Append:
+                                action = DatasetAction.GetFromEnum(DatasetActionEnumType.Append);
+                                break;
+                            case ActionTypeConstants.Replace:
+                                action = DatasetAction.GetFromEnum(DatasetActionEnumType.Replace);
+                                break;
+                            default:
+                                action = DatasetAction.GetFromEnum(DatasetActionEnumType.Append);
+                                break;
+
+                        }
+                    }
+                    
+                    return this.Build(rit.SubmitStructureRequest.Structures.Content, ProcessHeader(rit.Header), action);
                 }
             }
 
@@ -82,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             StructureType structures = structuresDoc.Content;
             if (structures != null && structures.Structures != null)
             {
-                return this.Build(structures.Structures, ProcessHeader(structures.Header));
+                return this.Build(structures.Structures, ProcessHeader(structures.Header), null);
             }
 
             return new SdmxObjectsImpl();
@@ -118,9 +139,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         /// beans container of all beans built
         /// </returns>
-        private ISdmxObjects Build(StructuresType structures, IHeader header)
+        private ISdmxObjects Build(StructuresType structures, IHeader header, DatasetAction action)
         {
-            var beans = new SdmxObjectsImpl(header);
+            var beans = new SdmxObjectsImpl(header, action);
             this.ProcessOrganisationSchemes(structures.OrganisationSchemes, beans);
             this.ProcessDataflows(structures.Dataflows, beans);
             this.ProcessMetadataFlows(structures.Metadataflows, beans);

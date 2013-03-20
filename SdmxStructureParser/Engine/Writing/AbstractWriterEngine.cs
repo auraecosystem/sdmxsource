@@ -6,7 +6,7 @@
 //   The abstract writing engine.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
+namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
     using System.IO;
     using System.Xml;

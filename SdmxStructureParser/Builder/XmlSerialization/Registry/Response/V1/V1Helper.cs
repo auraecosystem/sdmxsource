@@ -35,10 +35,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <param name="header">
         /// The header.
         /// </param>
-        /// <param name="beans">
-        /// The beans.
+        /// <param name="sdmxObjects">
+        /// The sdmxObjects.
         /// </param>
-        public static void SetHeader(HeaderType header, ISdmxObjects beans)
+        public static void SetHeader(HeaderType header, ISdmxObjects sdmxObjects)
         {
             header.ID = "IDREF" + referenceNo;
             referenceNo++;
@@ -46,10 +46,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             header.Prepared = DateTime.Now;
 
             string senderId;
-            if (beans != null)
+            if (sdmxObjects != null && sdmxObjects.Header != null && sdmxObjects.Header.Sender != null)
             {
-                // Get header information from the supplied beans
-                senderId = beans.Header.Sender.Id;
+                // Get header information from the supplied sdmxObjects
+                senderId = sdmxObjects.Header.Sender.Id;
             }
             else
             {

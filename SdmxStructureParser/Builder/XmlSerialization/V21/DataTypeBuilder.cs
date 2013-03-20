@@ -40,6 +40,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                     return DataTypeConstants.Alpha;
                 case TextEnumType.Alphanumeric:
                     return DataTypeConstants.AlphaNumeric;
+                case TextEnumType.AttachmentConstraintReference:
+                    return DataTypeConstants.AttachmentConstraintReference;
                 case TextEnumType.String:
                     return DataTypeConstants.String;
                 case TextEnumType.BigInteger:

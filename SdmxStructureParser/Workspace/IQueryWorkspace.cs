@@ -11,6 +11,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
 
     // JAVADOC missing
 
@@ -25,6 +26,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         ///     Gets a list of provision references
         /// </summary>
         IStructureReference ProvisionReferences { get; }
+
+        /// <summary>
+        /// Gets a ComplexStructureQuery 
+        /// </summary>
+        IComplexStructureQuery ComplexStructureQuery { get; }
 
         /// <summary>
         ///     Gets a list of registration references

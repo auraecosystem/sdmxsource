@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 var contents = new AttributeListType();
                 components.AttributeList = new AttributeList(contents);
 
-                this.ProcessAttribtueList(contents, buildFrom.AttributeList);
+                this.ProcessAttributeList(contents, buildFrom.AttributeList);
             }
 
             if (buildFrom.PrimaryMeasure != null)
@@ -143,7 +143,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// <param name="attributeList">
         /// The attribute list.
         /// </param>
-        private void ProcessAttribtueList(AttributeListType attributeListType, IAttributeList attributeList)
+        private void ProcessAttributeList(AttributeListType attributeListType, IAttributeList attributeList)
         {
             this.AssembleIdentifiable(attributeListType, attributeList);
             if (attributeList.Attributes != null)

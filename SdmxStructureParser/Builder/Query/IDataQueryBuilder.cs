@@ -25,20 +25,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         #region Public Methods and Operators
 
         /// <summary>
-        /// Builds a data query from a REST GET
-        /// </summary>
-        /// <param name="dataQueryCore">
-        /// The REST data query
-        /// </param>
-        /// <param name="retrievalManager">
-        /// optional, if supplied the retrieval manager to use to retrieve the Dataflow and Provider defined by the REST String
-        /// </param>
-        /// <returns>
-        /// a data query from a REST GET
-        /// </returns>
-        IDataQuery BuildDataQuery(RESTDataQueryCore dataQueryCore, ISdmxObjectRetrievalManager retrievalManager);
-
-        /// <summary>
         /// Builds a data query from a <c>dataWhereType</c>
         /// </summary>
         /// <param name="queryType">

@@ -6,152 +6,118 @@
 //   The structure writing manager implementation.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 {
+    using System;
     using System.IO;
+    using System.Linq;
+    using System.Reflection;
+    using System.Xml;
+
+    using Org.Sdmxsource.Sdmx.Api.Exception;
 
     using log4net;
 
-    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Output;
+    using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Structureparser.Engine;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+    using Org.Sdmxsource.Sdmx.Structureparser.Factory;
 
     /// <summary>
-    ///     The structure writing manager implementation.
+    ///   The structure writing manager implementation.
     /// </summary>
     /// <example>
-    ///     A sample implementation in C# of <see cref="StructureWritingManager" />.
-    ///     <code source="..\ReUsingExamples\Structure\ReUsingStructureWritingManager.cs" lang="cs" />
+    ///   A sample implementation in C# of <see cref="StructureWritingManager" />.
+    ///   <code source="..\ReUsingExamples\Structure\ReUsingStructureWritingManager.cs" lang="cs" />
     /// </example>
     public class StructureWritingManager : IStructureWritingManager
     {
         #region Static Fields
 
         /// <summary>
-        ///     The log.
+        ///   The log.
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(StructureWritingManager));
 
-        #endregion
+        private IStructureWriterFactory _structureWriterFactory;
 
-        #region Public Methods and Operators
 
-        /// <summary>
-        /// Writes the contents of the @object out to the output stream in the version specified.
-        /// </summary>
-        /// <param name="sdmxObject">
-        /// the sdmxObjects to write to the output stream
-        /// </param>
-        /// <param name="header">
-        /// can be null, if null will create a default header
-        /// </param>
-        /// <param name="outputFormat">
-        /// the output format of the message
-        /// </param>
-        /// <param name="outputStream">
-        /// - the stream to write to, the stream is NOT closed on completion
-        /// </param>
-        public virtual void WriteStructure(
-            IMaintainableObject sdmxObject, IHeader header, StructureOutputFormat outputFormat, Stream outputStream)
+        public IStructureWriterFactory StructureWriterFactory
         {
-            ISdmxObjects beans = new SdmxObjectsImpl(header);
-            beans.AddIdentifiable(sdmxObject);
-            this.WriteStructures(beans, outputFormat, outputStream);
+            set
+            {
+                _structureWriterFactory = value;
+            }
         }
 
+         #endregion
+
         /// <summary>
-        /// Writes the contents of the sdmxObjects out to the output stream in the version specified.
-        ///     Will write the header information contained within the SdmxObjects container if there is a header present.  If the header
-        ///     is not present a default header will be created
+        /// The write structures.
         /// </summary>
         /// <param name="sdmxObjects">
-        /// the sdmxObjects to write to the output stream
+        /// The sdmx objects.
         /// </param>
         /// <param name="outputFormat">
-        /// the output format of the message
+        /// The output format.
         /// </param>
         /// <param name="outputStream">
-        /// - the stream to write to, the stream is closed on completion
+        /// The output stream.
         /// </param>
-        public virtual void WriteStructures(
-            ISdmxObjects sdmxObjects, StructureOutputFormat outputFormat, Stream outputStream)
+        public void WriteStructures(ISdmxObjects sdmxObjects, IStructureFormat outputFormat, StreamWriter outputStream)
         {
-            _log.Debug("write structures in format :" + outputFormat);
-
-            SdmxSchema schemaVersion = outputFormat.OutputVersion;
-            if (!outputFormat.IsQueryResponse && !outputFormat.IsRegistryDocument)
-            {
-                GetBeanEngine(schemaVersion, outputStream).WriteStructures(sdmxObjects);
-                return;
-            }
-
-            switch (outputFormat.EnumType)
-            {
-                case StructureOutputFormatEnumType.Csv:
-                    throw new UnsupportedException(
-                        "Writing structures as  " + outputFormat + " not currently supported");
-                case StructureOutputFormatEnumType.Edi:
-                    throw new UnsupportedException(
-                        "Writing structures as  " + outputFormat + " not currently supported");
-                case StructureOutputFormatEnumType.SdmxV21QueryResponseDocument:
-                    throw new UnsupportedException(
-                        "Writing structures as  " + outputFormat + " not currently supported");
-                case StructureOutputFormatEnumType.SdmxV21RegistrySubmitDocument:
-                    throw new UnsupportedException(
-                        "Writing structures as  " + outputFormat + " not currently supported");
-                case StructureOutputFormatEnumType.SdmxV2RegistryQueryResponseDocument:
-                    new RegistryQueryResponseWriterEngineV2(outputStream).WriteStructures(sdmxObjects);
-                    return;
-                case StructureOutputFormatEnumType.SdmxV2RegistrySubmitDocument:
-                    throw new UnsupportedException(
-                        "Writing structures as  " + outputFormat + " not currently supported");
-            }
+            _log.Debug("Write Structures as " + outputFormat);
+            this.GetStructureWritingEngine(outputFormat, outputStream).WriteStructures(sdmxObjects);
         }
 
-        #endregion
-
-        #region Methods
+        /// <summary>
+        ///   The write structure.
+        /// </summary>
+        /// <param name="sdmxObject"> The sdmx object. </param>
+        /// <param name="header"> The header. </param>
+        /// <param name="outputFormat"> The output format. </param>
+        /// <param name="outputStream"> The output stream. </param>
+        /// <exception cref="NotImplementedException"></exception>
+        public void WriteStructure(
+            IMaintainableObject sdmxObject, IHeader header, IStructureFormat outputFormat, StreamWriter outputStream)
+        {
+            _log.Debug("Write Structure '" + sdmxObject + "' as " + outputFormat);
+            this.GetStructureWritingEngine(outputFormat, outputStream).WriteStructure(sdmxObject);
+        }
 
         /// <summary>
-        /// Gets the sdmx Object engine.
+        /// The get structure writing engine.
         /// </summary>
-        /// <param name="schemaVersion">
-        /// The schema version.
+        /// <param name="outputFormat">
+        /// The output format.
         /// </param>
         /// <param name="outputStream">
-        /// The outputStream.
+        /// The output stream.
         /// </param>
         /// <returns>
         /// The <see cref="IStructureWriterEngine"/>.
         /// </returns>
-        /// <exception cref="UnsupportedException">
-        /// Unsupported value at <paramref name="schemaVersion"/>
-        /// </exception>
-        private static IStructureWriterEngine GetBeanEngine(
-            BaseConstantType<SdmxSchemaEnumType> schemaVersion, Stream outputStream)
+        private IStructureWriterEngine GetStructureWritingEngine(
+            IStructureFormat outputFormat, StreamWriter outputStream)
         {
-            switch (schemaVersion.EnumType)
-            {
-                case SdmxSchemaEnumType.VersionOne:
-                    return new StructureWriterEngineV1(outputStream);
-                case SdmxSchemaEnumType.VersionTwo:
-                    return new StructureWriterEngineV2(outputStream);
-                case SdmxSchemaEnumType.Edi:
-                    return new StructureWriterEngineEdi(outputStream);
-                case SdmxSchemaEnumType.VersionTwoPointOne:
-                    return new StructureWriterEngineV21(outputStream);
-                default:
-                    throw new UnsupportedException(
-                        ExceptionCode.Unsupported, schemaVersion + " - StructureWritingManager.writeStructure");
-            }
-        }
+            /*var instances = from t in Assembly.GetExecutingAssembly().GetTypes()
+                            where
+                                t.GetInterfaces().Contains(typeof(IStructureWriterFactory))
+                                && t.GetConstructor(Type.EmptyTypes) != null
+                            select Activator.CreateInstance(t) as IStructureWriterFactory;*/
 
-        #endregion
+            IStructureWriterEngine engine = this._structureWriterFactory.GetStructureWriterEngine(outputFormat, outputStream);
+            if (engine != null)
+            {
+                return engine;
+              }
+
+            throw new UnsupportedException("Could not write structures out in format: " + outputFormat);
+        }
     }
 }

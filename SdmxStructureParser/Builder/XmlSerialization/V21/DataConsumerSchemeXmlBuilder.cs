@@ -19,6 +19,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     public class DataConsumerSchemeXmlBuilder : MaintainableAssembler, 
                                                 IBuilder<DataConsumerSchemeType, IDataConsumerScheme>
     {
+        private OrganisationXmlAssembler _organisationXmlAssembler = new OrganisationXmlAssembler();
+
         #region Public Methods and Operators
 
         /// <summary>
@@ -37,11 +39,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             if (buildFrom.Items != null)
             {
                 /* foreach */
-                foreach (IDataConsumer currentBean in buildFrom.Items)
+                foreach (IDataConsumer dataConsumer in buildFrom.Items)
                 {
                     var dataProviderType = new DataConsumer();
                     returnType.Item.Add(dataProviderType);
-                    this.AssembleNameable(dataProviderType.Content, currentBean);
+                    _organisationXmlAssembler.Assemble(dataProviderType, dataConsumer);
+                    this.AssembleNameable(dataProviderType.Content, dataConsumer);
                 }
             }
 

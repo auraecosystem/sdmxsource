@@ -1,38 +1,38 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="StructureWriterEngineV2.cs" company="EUROSTAT">
+// <copyright file="StructureWritingEngineV1.cs" company="EUROSTAT">
 //   TODO
 // </copyright>
 // <summary>
-//   The structure writing engine v 2.
+//   The structure writing engine for SDMX v1.0
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
+namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
     using System.IO;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
+    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1;
 
     using Xml.Schema.Linq;
 
     /// <summary>
-    ///     The structure writing engine v 2.
+    ///     The structure writing engine for SDMX v1.0
     /// </summary>
-    public class StructureWriterEngineV2 : AbstractWriterEngine
+    public class StructureWriterEngineV1 : AbstractWriterEngine
     {
         #region Fields
 
         /// <summary>
-        ///     The structure xml bean builder bean.
+        ///     The structure xml sdmxObject builder sdmxObject.
         /// </summary>
-        private readonly StructureXmlBuilder _structureXmlBuilderBean = new StructureXmlBuilder();
+        private readonly StructureXmlBuilder _structureXmlBuilder = new StructureXmlBuilder();
 
         #endregion
 
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureWriterEngineV2"/> class.
+        /// Initializes a new instance of the <see cref="StructureWriterEngineV1"/> class.
         /// </summary>
         /// <param name="outputStream">
         /// The output stream.
@@ -40,18 +40,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
         /// <param name="prettyFy">
         /// controls if output should be pretty (indented and no duplicate namespaces)
         /// </param>
-        public StructureWriterEngineV2(Stream outputStream, bool prettyFy)
+        public StructureWriterEngineV1(Stream outputStream, bool prettyFy)
             : base(outputStream, prettyFy)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureWriterEngineV2"/> class.
+        /// Initializes a new instance of the <see cref="StructureWriterEngineV1"/> class.
         /// </summary>
         /// <param name="outputStream">
         /// The output stream.
         /// </param>
-        public StructureWriterEngineV2(Stream outputStream)
+        public StructureWriterEngineV1(Stream outputStream)
             : base(outputStream, true)
         {
         }
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
         /// </returns>
         protected internal override XTypedElement Build(ISdmxObjects beans)
         {
-            return this._structureXmlBuilderBean.Build(beans);
+            return this._structureXmlBuilder.Build(beans);
         }
 
         #endregion

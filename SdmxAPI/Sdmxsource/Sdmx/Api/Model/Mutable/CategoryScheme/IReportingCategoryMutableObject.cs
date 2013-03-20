@@ -26,14 +26,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme
         #region Public Properties
 
         /// <summary>
-        ///     Gets the provisioning metadata.
+        ///     Gets or sets the provisioning metadata.
         /// </summary>
-        IList<IStructureReference> ProvisioningMetadata { get; }
+        IList<IStructureReference> ProvisioningMetadata { get; set; }
 
         /// <summary>
-        ///     Gets the structural metadata.
+        ///     Gets or sets the structural metadata.
         /// </summary>
-        IList<IStructureReference> StructuralMetadata { get; }
+        IList<IStructureReference> StructuralMetadata { get; set; }
 
         #endregion
     }

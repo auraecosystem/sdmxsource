@@ -81,9 +81,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                     builtObj.ValidTo = buildFrom.ValidTo.Date;
                 }
 
+                if (buildFrom.GetLevel(false) != null)
+                {
+                    builtObj.LevelRef = buildFrom.GetLevel(false).Id;
+                }
+
                 if (ObjectUtil.ValidCollection(buildFrom.CodeRefs))
                 {
-                    /* foreach */
                     foreach (IHierarchicalCode currentCodeRef in buildFrom.CodeRefs)
                     {
                         var item = new CodeRefType();

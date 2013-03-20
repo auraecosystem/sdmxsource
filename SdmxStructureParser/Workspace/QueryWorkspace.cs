@@ -11,6 +11,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
 
     /// <summary>
     ///     The query workspace implementation
@@ -97,6 +98,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
             get
             {
                 return this._provisionReferences;
+            }
+        }
+
+        public IComplexStructureQuery ComplexStructureQuery 
+        { 
+            get 
+            {
+                return null;
             }
         }
 

@@ -89,12 +89,63 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 }
             }
 
+            if (buildFrom.MetadataTargetRegion != null)
+            {
+                var metadataTargetRegionType = new MetadataTargetRegionType();
+                returnType.MetadataTargetRegion.Add(metadataTargetRegionType);
+
+                IMetadataTargetRegion metadataTargetRegion = buildFrom.MetadataTargetRegion;
+                BuildMetadataTargetRegion(metadataTargetRegionType, metadataTargetRegion);
+            }
+
             return returnType;
         }
 
         #endregion
 
         #region Methods
+
+        /// <summary>
+        /// The build metadata target region.
+        /// </summary>
+        /// <param name="metadataTargetRegionType">
+        /// The metadata target region type.
+        /// </param>
+        /// <param name="metadataTargetRegion">
+        /// The metadata target region.
+        /// </param>
+        private void BuildMetadataTargetRegion(
+            MetadataTargetRegionType metadataTargetRegionType, IMetadataTargetRegion metadataTargetRegion)
+        {
+            metadataTargetRegionType.include = metadataTargetRegion.IsInclude;
+            metadataTargetRegionType.Report = metadataTargetRegion.Report;
+            metadataTargetRegionType.MetadataTarget = metadataTargetRegion.MetadataTarget;
+
+            foreach (IKeyValues keyValues in metadataTargetRegion.Attributes)
+            {
+                ComponentValueSetType componentValue = new MetadataAttributeValueSetType();
+                metadataTargetRegionType.Attribute.Add(componentValue);
+
+                BuildKeyValues(componentValue, keyValues);
+            }
+            foreach (IMetadataTargetKeyValues keyValues in metadataTargetRegion.Key)
+            {
+                ComponentValueSetType componentValue = new MetadataKeyValueType();
+                metadataTargetRegionType.KeyValue.Add(componentValue);
+
+                BuildKeyValues(componentValue, keyValues);
+                foreach (IDataSetReference dataSetReference in keyValues.DatasetReferences)
+                {
+                    var setReference = new SetReferenceType();
+                    componentValue.DataSet.Add(setReference);
+                    setReference.ID = dataSetReference.DatasetId;
+                    setReference.DataProvider = new DataProviderReferenceType { Ref = new DataProviderRefType() };
+
+                    this.SetReference(setReference.DataProvider.Ref, dataSetReference.DataProviderReference);
+                }
+            }
+        }
+
 
         /// <summary>
         /// The build cube region.
@@ -136,9 +187,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             }
 
             /* foreach */
-            foreach (IKeyValues currentKv0 in cubeRegionBean.AttributeValues)
+            foreach (IKeyValues values in cubeRegionBean.AttributeValues)
             {
-                var attributeValueSetType = new AttributeValueSetType();
+                /*var attributeValueSetType = new AttributeValueSetType();
                 cubeRegionType.Attribute.Add(attributeValueSetType);
                 attributeValueSetType.id = currentKv0.Id;
                 if (currentKv0.TimeRange != null)
@@ -147,7 +198,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                         attributeValueSetType.TimeRange = new TimeRangeValueType(), currentKv0.TimeRange);
                 }
 
-                /* foreach */
+                
                 foreach (string value2 in currentKv0.Values)
                 {
                     var simpleValueType3 = new SimpleValueType();
@@ -157,8 +208,35 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                     {
                         simpleValueType3.cascadeValues = true;
                     }
+                }*/
+                var attributeValueSetType = new AttributeValueSetType();
+                cubeRegionType.Attribute.Add(attributeValueSetType);
+
+                BuildKeyValues(attributeValueSetType, values);
+            }
+        }
+
+        private void BuildKeyValues(ComponentValueSetType cvst, IKeyValues keyValues)
+        {
+            cvst.id = keyValues.Id;
+
+            if (keyValues.TimeRange != null)
+            {
+                this._timeRangeXmlAssembler.Assemble(cvst.TimeRange = new TimeRangeValueType(), keyValues.TimeRange);
+            }
+
+            foreach (string value in keyValues.Values)
+            {
+                var simpleValueType = new SimpleValueType();
+                cvst.Value.Add(simpleValueType);
+                simpleValueType.TypedValue = value;
+                if (keyValues.IsCascadeValue(value))
+                {
+                    simpleValueType.cascadeValues = true;
                 }
             }
+
+
         }
 
         #endregion

@@ -52,10 +52,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             foreach (DataWhereType dataWhere in queryType.DataWhere)
             {
                 // TODO java 0.9.9 no support for default limit. Opened : http://www.metadatatechnology.com/mantis/view.php?id=1427
-                returnList.Add(
-                    queryType.defaultLimit.HasValue
-                        ? this.BuildDataQuery(dataWhere, structureRetrievalManager, (int)queryType.defaultLimit.Value)
-                        : this.BuildDataQuery(dataWhere, structureRetrievalManager));
+                DataQueryProcessor dataQueryProcessor = null;
+                
+                int limit;
+                dataQueryProcessor = !int.TryParse(queryType.defaultLimit.ToString(), out limit) ? new DataQueryProcessor() : new DataQueryProcessor(limit);
+                
+
+                returnList.Add(dataQueryProcessor.BuildDataQuery(dataWhere, structureRetrievalManager));
             }
 
             return returnList;
@@ -231,7 +234,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             /// <param name="valueren">
             /// The value
             /// </param>
-            private static void AddDimensionSelection(
+            private static void AddComponentSelection(
                 ISet<IDataQuerySelection> selections, string conceptId, string valueren)
             {
                 /* foreach */
@@ -315,7 +318,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                                 }
                             }
 
-                            AddDimensionSelection(selections, currentDimension.id, currentDimension.TypedValue);
+                            AddComponentSelection(selections, currentDimension.id, currentDimension.TypedValue);
                         }
                     }
 
@@ -335,7 +338,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                                 }
                             }
 
-                            AddDimensionSelection(selections, currentDimension.id, currentDimension.TypedValue);
+                            AddComponentSelection(selections, currentDimension.id, currentDimension.TypedValue);
                         }
                     }
 
@@ -513,7 +516,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     {
                         foreach (DimensionType currentDimension in orType.Dimension)
                         {
-                            AddDimensionSelection(selections, currentDimension.id, currentDimension.TypedValue);
+                            AddComponentSelection(selections, currentDimension.id, currentDimension.TypedValue);
                         }
                     }
 
@@ -521,7 +524,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     {
                         foreach (AttributeType currentDimension in orType.Attribute)
                         {
-                            AddDimensionSelection(selections, currentDimension.id, currentDimension.TypedValue);
+                            AddComponentSelection(selections, currentDimension.id, currentDimension.TypedValue);
                         }
                     }
 

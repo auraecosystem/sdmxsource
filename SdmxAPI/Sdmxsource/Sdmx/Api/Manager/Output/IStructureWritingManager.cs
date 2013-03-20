@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Output
         /// <param name="outputStream">
         /// the stream to write to, the stream is closed on completion, this can be null if not required (i.e the outputFormat may contain a writer)
         /// </param>
-        void WriteStructures(ISdmxObjects sdmxObjects, IStructureFormat outputFormat, Stream outputStream);
+        void WriteStructures(ISdmxObjects sdmxObjects, IStructureFormat outputFormat, StreamWriter outputStream);
 
 
         /// <summary>
@@ -74,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Output
         /// the stream to write to, the stream is NOT closed on completion, this can be null if not required (i.e the outputFormat may contain a writer)
         /// </param>
         void WriteStructure(
-            IMaintainableObject sdmxObject, IHeader header, IStructureFormat outputFormat, Stream outputStream);
+            IMaintainableObject sdmxObject, IHeader header, IStructureFormat outputFormat, StreamWriter outputStream);
 
        
 

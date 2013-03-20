@@ -215,6 +215,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="header"></param>
+        /// <param name="action"></param>
+        public SdmxObjectsImpl(IHeader header, DatasetAction action)
+        {
+            this._header = header;
+            this._action = action;
+        }
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="SdmxObjectsImpl"/> class.
         /// </summary>
         /// <param name="header">

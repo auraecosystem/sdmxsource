@@ -3,7 +3,7 @@
 //   TODO
 // </copyright>
 // <summary>
-//   The abstract sdmx beans v 2 builder.
+//   The abstract sdmx sdmxObjects v 2 builder.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///     The abstract sdmx beans v 2 builder.
+    ///     The abstract sdmx sdmxObjects v 2 builder.
     /// </summary>
     public abstract class AbstractSdmxObjectsV2Builder : AbstractSdmxObjectsBuilder
     {
@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         #region Methods
 
         /// <summary>
-        /// Create Categorisations from Version 2.0 categories, adds the categorisations to the beans container
+        /// Create Categorisations from Version 2.0 categories, adds the categorisations to the sdmxObjects container
         /// </summary>
         /// <param name="beans">
         /// container to add to
@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// category types to filter on
         /// </param>
         /// <param name="categoryBeans">
-        /// category beans to process
+        /// category sdmxObjects to process
         /// </param>
         protected internal void ProcessCategory(
             ISdmxObjects beans, IList<CategoryType> categoryTypes, IList<ICategoryObject> categoryBeans)
@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
-        /// Create Categorisations from Version 2.0 category, adds the categorisation to the beans container
+        /// Create Categorisations from Version 2.0 category, adds the categorisation to the sdmxObjects container
         /// </summary>
         /// <param name="beans">
         /// container to add to
@@ -130,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     // TODO create specialized collections for TextTypeWrapperMutable and TextTypeWrapper 
                     foreach (ITextTypeWrapper name in categoryBean.Names)
                     {
-                        mutable.Name.Add(new TextTypeWrapperMutableCore(name));
+                        mutable.Names.Add(new TextTypeWrapperMutableCore(name));
                     }
 
                     mutable.StructureReference = dataflowRefType.URN != null
@@ -148,8 +148,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
                     // TODO use MT fix in java when is done. Mantis ticket:
                     // http://www.metadatatechnology.com/mantis/view.php?id=1341
-                    // beans.AddCategorisation(new CategorisationObjectCore(categoryBean, dataflowRefType));
-                    beans.AddCategorisation(new CategorisationObjectCore(mutable));
+                    // sdmxObjects.AddCategorisation(new CategorisationObjectCore(categoryBean, dataflowRefType));
+                    //sdmxObjects.AddCategorisation(new CategorisationObjectCore(mutable));
+                }
+            }
+
+            if (categoryType.MetadataflowRef != null)
+            {
+                foreach (var mdfRef in categoryType.MetadataflowRef)
+                {
+                    beans.AddCategorisation(new CategorisationObjectCore(categoryBean, mdfRef));
                 }
             }
         }
@@ -158,7 +166,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// Creates category schemes and categorisations based on the input category schemes
         /// </summary>
         /// <param name="catSchemes">
-        /// - if null will not add anything to the beans container
+        /// - if null will not add anything to the sdmxObjects container
         /// </param>
         /// <param name="beans">
         /// - to add category schemes and categorisations to
@@ -197,7 +205,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// Creates dataflow and categorisations based on the input dataflow
         /// </summary>
         /// <param name="dataflowsType">
-        /// - if null will not add anything to the beans container
+        /// - if null will not add anything to the sdmxObjects container
         /// </param>
         /// <param name="beans">
         /// - to add dataflow and categorisations to
@@ -230,7 +238,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                                 // TODO create specialized collections for TextTypeWrapperMutable and TextTypeWrapper 
                                 foreach (ITextTypeWrapper name in currentDataflow.Names)
                                 {
-                                    mutable.Name.Add(new TextTypeWrapperMutableCore(name));
+                                    mutable.Names.Add(new TextTypeWrapperMutableCore(name));
                                 }
 
                                 mutable.StructureReference = currentDataflow.AsReference;
@@ -244,7 +252,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                                 // http://www.metadatatechnology.com/mantis/view.php?id=1341
                                 beans.AddCategorisation(new CategorisationObjectCore(mutable));
 
-                                ////beans.AddCategorisation(new CategorisationObjectCore(currentDataflow, cateogryRefType));
+                                ////sdmxObjects.AddCategorisation(new CategorisationObjectCore(currentDataflow, cateogryRefType));
                             }
                         }
                     }
@@ -265,7 +273,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// Creates meta-dataflow and categorisations based on the input meta-dataflow
         /// </summary>
         /// <param name="metadataflowsType">
-        /// - if null will not add anything to the beans container
+        /// - if null will not add anything to the sdmxObjects container
         /// </param>
         /// <param name="beans">
         /// - to add meta-dataflow and categorisations to
@@ -352,7 +360,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// The structures.
         /// </param>
         /// <param name="beans">
-        /// The beans.
+        /// The sdmxObjects.
         /// </param>
         /// <param name="urns">
         /// The URN.
@@ -391,7 +399,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// The structures.
         /// </param>
         /// <param name="beans">
-        /// The beans.
+        /// The sdmxObjects.
         /// </param>
         /// <param name="urns">
         /// The URN.
@@ -468,7 +476,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// The hierarchical codelist type.
         /// </param>
         /// <param name="beans">
-        /// The beans.
+        /// The sdmxObjects.
         /// </param>
         /// <param name="urns">
         /// The URN.
@@ -508,7 +516,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// The key families type.
         /// </param>
         /// <param name="beans">
-        /// The beans.
+        /// The sdmxObjects.
         /// </param>
         /// <param name="urns">
         /// The URN.
@@ -525,8 +533,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 {
                     try
                     {
-                        if (currentType.Components != null
-                            && CrossSectionalUtil.IsCrossSectional(currentType))
+                        if (IsXsDataStructure(currentType))
                         {
                             ICrossSectionalDataStructureObject xsdBean = new CrossSectionalDataStructureObjectCore(currentType);
                             ICrossSectionalDataStructureMutableObject mutable = xsdBean.MutableInstance;
@@ -571,13 +578,63 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
+        /// The is xs data structure.
+        /// </summary>
+        /// <param name="currentType">
+        /// The current type.
+        /// </param>
+        /// <returns>
+        /// The <see cref="bool"/>.
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// </exception>
+        private bool IsXsDataStructure(KeyFamilyType currentType)
+        {
+            ComponentsType components = currentType.Components;
+            if (components != null)
+            {
+                if (ObjectUtil.ValidCollection(components.Dimension))
+                {
+                    foreach (DimensionType dim in components.Dimension)
+                    {
+                        if ((dim.crossSectionalAttachDataSet.HasValue && dim.crossSectionalAttachDataSet.Value)
+                            || (dim.crossSectionalAttachGroup.HasValue && dim.crossSectionalAttachGroup.Value)
+                            || (dim.crossSectionalAttachSection.HasValue && dim.crossSectionalAttachSection.Value)
+                            ||
+                            (dim.crossSectionalAttachObservation.HasValue && dim.crossSectionalAttachObservation.Value))
+                        {
+                            return true;
+                        }
+                    }
+                }
+
+                if (ObjectUtil.ValidCollection(components.Attribute))
+                {
+                    foreach (AttributeType att in components.Attribute)
+                    {
+                        if ((att.crossSectionalAttachDataSet.HasValue && att.crossSectionalAttachDataSet.Value)
+                            || (att.crossSectionalAttachGroup.HasValue && att.crossSectionalAttachGroup.Value)
+                            || (att.crossSectionalAttachSection.HasValue && att.crossSectionalAttachSection.Value)
+                            ||
+                            (att.crossSectionalAttachObservation.HasValue && att.crossSectionalAttachObservation.Value))
+                        {
+                            return true;
+                        }
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
         /// Process the  organisation schemes.
         /// </summary>
         /// <param name="organisationSchemesType">
         /// The organisation schemes type.
         /// </param>
         /// <param name="beans">
-        /// The beans.
+        /// The sdmxObjects.
         /// </param>
         /// <param name="urns">
         /// The URN.
@@ -654,7 +711,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// The processes type.
         /// </param>
         /// <param name="beans">
-        /// The beans.
+        /// The sdmxObjects.
         /// </param>
         /// <param name="urns">
         /// The URN.
@@ -693,7 +750,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// The reporting taxonomies type.
         /// </param>
         /// <param name="beans">
-        /// The beans.
+        /// The sdmxObjects.
         /// </param>
         /// <param name="urns">
         /// The URN.
@@ -733,7 +790,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// The structure sets type.
         /// </param>
         /// <param name="beans">
-        /// The beans.
+        /// The sdmxObjects.
         /// </param>
         /// <param name="urns">
         /// The URN.

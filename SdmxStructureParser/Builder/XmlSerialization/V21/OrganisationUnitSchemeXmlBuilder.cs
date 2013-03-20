@@ -8,10 +8,13 @@
 // --------------------------------------------------------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
+
+    using OrganisationUnit = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.OrganisationUnit;
 
     /// <summary>
     ///     The organisation unit scheme xml bean builder.
@@ -19,6 +22,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     public class OrganisationUnitSchemeXmlBuilder : MaintainableAssembler, 
                                                     IBuilder<OrganisationUnitSchemeType, IOrganisationUnitSchemeObject>
     {
+        private OrganisationXmlAssembler _organisationXmlAssembler = new OrganisationXmlAssembler();
+
         #region Public Methods and Operators
 
         /// <summary>
@@ -37,11 +42,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             if (buildFrom.Items != null)
             {
                 /* foreach */
-                foreach (IOrganisationUnit currentBean in buildFrom.Items)
+                foreach (IOrganisationUnit item in buildFrom.Items)
                 {
                     var organisationUnitType = new OrganisationUnit();
                     returnType.Organisation.Add(organisationUnitType);
-                    this.AssembleNameable(organisationUnitType.Content, currentBean);
+                    _organisationXmlAssembler.Assemble(organisationUnitType, item);
+                    this.AssembleNameable(organisationUnitType.Content, item);
+                    if (item.HasParentUnit)
+                    {
+                        LocalItemReferenceType parent = new LocalAgencyReferenceType();
+                        parent.Ref = new LocalOrganisationUnitRefType();
+                        parent.Ref.id = item.ParentUnit;
+                        organisationUnitType.Parent = parent;
+                    }
                 }
             }
 

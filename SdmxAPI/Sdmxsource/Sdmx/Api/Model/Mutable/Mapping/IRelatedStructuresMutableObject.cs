@@ -26,34 +26,34 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping
         #region Public Properties
 
         /// <summary>
-        ///     Gets the category scheme ref.
+        ///    Gets or sets  the category scheme ref.
         /// </summary>
-        IList<IStructureReference> CategorySchemeRef { get; }
+        IList<IStructureReference> CategorySchemeRef { get; set; }
 
         /// <summary>
-        ///     Gets the concept scheme ref.
+        ///    Gets or sets the concept scheme ref.
         /// </summary>
-        IList<IStructureReference> ConceptSchemeRef { get; }
+        IList<IStructureReference> ConceptSchemeRef { get; set; }
 
         /// <summary>
-        ///     Gets the data structure ref.
+        ///    Gets or sets the data structure ref.
         /// </summary>
-        IList<IStructureReference> DataStructureRef { get; }
+        IList<IStructureReference> DataStructureRef { get; set; }
 
         /// <summary>
-        ///     Gets the hierarchical codelist ref.
+        ///    Gets or sets the hierarchical codelist ref.
         /// </summary>
-        IList<IStructureReference> HierCodelistRef { get; }
+        IList<IStructureReference> HierCodelistRef { get; set; }
 
         /// <summary>
-        ///     Gets the metadata structure ref.
+        ///    Gets or sets the metadata structure ref.
         /// </summary>
-        IList<IStructureReference> MetadataStructureRef { get; }
+        IList<IStructureReference> MetadataStructureRef { get; set; }
 
         /// <summary>
-        ///     Gets the org scheme ref.
+        ///    Gets or sets the org scheme ref.
         /// </summary>
-        IList<IStructureReference> OrgSchemeRef { get; }
+        IList<IStructureReference> OrgSchemeRef { get; set; }
 
         #endregion
     }

@@ -67,6 +67,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 BuildDataKeySet(type, assembleFrom.ExcludedSeriesKeys, true);
             }
+
+            MetadataKeySetType metadataType = null;
+            if (assembleFrom.IncludedMetadataKeys != null)
+            {
+                metadataType = new MetadataKeySetType();
+                assembleInto.MetadataKeySet.Add(metadataType);
+                BuildDataKeySet(metadataType, assembleFrom.IncludedMetadataKeys, true);
+            }
+
+            if (assembleFrom.ExcludedSeriesKeys != null)
+            {
+                if (metadataType == null)
+                {
+                    metadataType = new MetadataKeySetType();
+                    assembleInto.MetadataKeySet.Add(metadataType);
+                }
+                BuildDataKeySet(metadataType, assembleFrom.ExcludedMetadataKeys, false);
+            }
         }
 
         #endregion

@@ -15,6 +15,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     using System.Xml;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query;
     using Org.Sdmxsource.Util.Io;
 
     using log4net;
@@ -168,7 +169,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             }
 
             var dataQuery = new RESTDataQueryCore(queryPrefix.Split('/'), queryParameters);
-            return this._dataQueryBuilder.BuildDataQuery(dataQuery, beanRetrievalManager);
+           // return this._dataQueryBuilder.BuildDataQuery(dataQuery, beanRetrievalManager);
+            return new DataQueryImpl(dataQuery, beanRetrievalManager);
         }
 
         #endregion

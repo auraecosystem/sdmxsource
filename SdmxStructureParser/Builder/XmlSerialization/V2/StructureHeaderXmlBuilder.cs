@@ -17,6 +17,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
 
@@ -208,26 +209,26 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// Process text types from <paramref name="locales"/> to <paramref name="textTypes"/>
+        /// Process text types from <paramref name="items"/> to <paramref name="textTypes"/>
         /// </summary>
-        /// <param name="locales">
-        /// The locales.
+        /// <param name="items">
+        /// The items.
         /// </param>
         /// <param name="textTypes">
         /// The text types.
         /// </param>
         private static void ProcessTextTypes(
-            IEnumerable<KeyValuePair<string, string>> locales, ICollection<TextType> textTypes)
+            IEnumerable<ITextTypeWrapper> items, ICollection<TextType> textTypes)
         {
-            if (locales != null)
+            if (items != null)
             {
                 /* foreach */
-                foreach (KeyValuePair<string, string> locale in locales)
+                foreach (ITextTypeWrapper itm in items)
                 {
                     var name = new TextType();
                     textTypes.Add(name);
-                    name.lang = locale.Key;
-                    name.TypedValue = locale.Value;
+                    name.lang = itm.Locale;
+                    name.TypedValue = itm.Value;
                 }
             }
         }

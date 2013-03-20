@@ -18,6 +18,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     /// </summary>
     public class AgencySchemeXmlBuilder : MaintainableAssembler, IBuilder<AgencySchemeType, IAgencyScheme>
     {
+        /// <summary>
+        /// The organisation xml assembler.
+        /// </summary>
+        private readonly OrganisationXmlAssembler organisationXmlAssembler = new OrganisationXmlAssembler(); //TODO: In java the field is not instantieted
+
         #region Public Methods and Operators
 
         /// <summary>
@@ -39,8 +44,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 {
                     var agencyType = new Agency();
                     returnType.Item.Add(agencyType);
+                    organisationXmlAssembler.Assemble(agencyType, currentBean);
                     this.AssembleNameable(agencyType.Content, currentBean);
                 }
+               
             }
 
             return returnType;

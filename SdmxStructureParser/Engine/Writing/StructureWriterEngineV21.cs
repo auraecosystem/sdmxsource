@@ -6,7 +6,7 @@
 //   The structure writing engine for SDMX v21.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
+namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
     using System;
     using System.IO;

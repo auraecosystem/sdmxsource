@@ -1,38 +1,46 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="StructureWritingEngineV1.cs" company="EUROSTAT">
+// <copyright file="RegistryQueryResponseWriterEngineV2.cs" company="EUROSTAT">
 //   TODO
 // </copyright>
 // <summary>
-//   The structure writing engine for SDMX v1.0
+//   The registry query response writing engine v 2.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
+namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
     using System.IO;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1;
+    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2;
 
     using Xml.Schema.Linq;
 
+    using log4net;
+
     /// <summary>
-    ///     The structure writing engine for SDMX v1.0
+    ///     The registry query response writing engine v 2.
     /// </summary>
-    public class StructureWriterEngineV1 : AbstractWriterEngine
+    public class RegistryQueryResponseWriterEngineV2 : AbstractWriterEngine
     {
         #region Fields
 
         /// <summary>
-        ///     The structure xml sdmxObject builder sdmxObject.
+        /// The _log.
         /// </summary>
-        private readonly StructureXmlBuilder _structureXmlBuilder = new StructureXmlBuilder();
+        private static readonly ILog _log = LogManager.GetLogger(typeof(RegistryQueryResponseWriterEngineV2));
+
+        /// <summary>
+        ///     The query structure response builder v 2.
+        /// </summary>
+        private readonly QueryStructureResponseBuilderV2 _queryStructureResponseBuilderV2 =
+            new QueryStructureResponseBuilderV2();
 
         #endregion
 
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureWriterEngineV1"/> class.
+        /// Initializes a new instance of the <see cref="RegistryQueryResponseWriterEngineV2"/> class.
         /// </summary>
         /// <param name="outputStream">
         /// The output stream.
@@ -40,18 +48,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
         /// <param name="prettyFy">
         /// controls if output should be pretty (indented and no duplicate namespaces)
         /// </param>
-        public StructureWriterEngineV1(Stream outputStream, bool prettyFy)
+        public RegistryQueryResponseWriterEngineV2(Stream outputStream, bool prettyFy)
             : base(outputStream, prettyFy)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureWriterEngineV1"/> class.
+        /// Initializes a new instance of the <see cref="RegistryQueryResponseWriterEngineV2"/> class.
         /// </summary>
         /// <param name="outputStream">
         /// The output stream.
         /// </param>
-        public StructureWriterEngineV1(Stream outputStream)
+        public RegistryQueryResponseWriterEngineV2(Stream outputStream)
             : base(outputStream, true)
         {
         }
@@ -64,14 +72,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
         /// Build the XSD generated class objects from the specified <paramref name="beans"/>
         /// </summary>
         /// <param name="beans">
-        /// The beans.
+        /// The sdmxObjects.
         /// </param>
         /// <returns>
         /// the XSD generated class objects from the specified <paramref name="beans"/>
         /// </returns>
         protected internal override XTypedElement Build(ISdmxObjects beans)
         {
-            return this._structureXmlBuilder.Build(beans);
+            _log.Info("Write structures as a SDMX 2.0 Registry response message");
+            return this._queryStructureResponseBuilderV2.BuildSuccessResponse(beans);
         }
 
         #endregion

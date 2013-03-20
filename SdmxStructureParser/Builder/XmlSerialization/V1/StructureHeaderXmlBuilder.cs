@@ -16,6 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Util;
 
     using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType;
@@ -223,13 +224,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
         /// The destination.
         /// </param>
         private static void CopyText(
-            IEnumerable<KeyValuePair<string, string>> source, ICollection<TextType> destination)
+            IEnumerable<ITextTypeWrapper> source, ICollection<TextType> destination)
         {
             if (source != null)
             {
-                foreach (KeyValuePair<string, string> locale in source)
+                foreach (ITextTypeWrapper locale in source)
                 {
-                    destination.Add(new TextType { lang = locale.Key, TypedValue = locale.Value });
+                    destination.Add(new TextType { lang = locale.Locale, TypedValue = locale.Value });
                 }
             }
         }
