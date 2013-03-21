@@ -28,6 +28,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>
@@ -84,18 +85,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                     {
                         if (this._currentDsd.CrossSectionalMeasures.Count > 0)
                         {
-                            //// HACK HORIBLE HACK 
-                            //// in 2.0 measure dimensions have a codelist based representation. On 2.1 have concept scheme based representation.
-                            IDimensionMutableObject measureDim = this._currentDsd.Dimensions.FirstOrDefault(o => o.MeasureDimension);
-                            if (measureDim != null)
-                            {
-                                IStructureReference crossSectionalMeasureConceptRef = this._currentDsd.CrossSectionalMeasures[0].ConceptRef;
-                                IDictionary<string, IStructureReference> measureDimensionCodelistMapping = this._currentDsd.MeasureDimensionCodelistMapping;
-                                IStructureReference cocneptSchemeRef = new StructureReferenceImpl(
-                                    crossSectionalMeasureConceptRef.MaintainableReference, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme));
-                                measureDimensionCodelistMapping.Add(measureDim.ConceptRef.ChildReference.Id, measureDim.Representation.Representation);
-                                measureDim.Representation.Representation = cocneptSchemeRef;
-                            }
+                           DataStructureUtil.ConvertMeasureRepresentation(this._currentDsd);
                         }
 
                         this.Structure.AddDataStructure(this._currentDsd);

@@ -35,8 +35,10 @@ Thumbs.db
 *.ilk
 *.lib
 *.sbr
+*.chm
 [Rr]elease*/
 [Tt]est[Rr]esult*
 Help/
 ApiDocumentation/*.*_tasos
 packages/*
+*.VisualState.xml

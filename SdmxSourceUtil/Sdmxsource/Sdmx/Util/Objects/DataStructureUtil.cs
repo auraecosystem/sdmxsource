@@ -8,11 +8,15 @@
 // --------------------------------------------------------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Objects
 {
+    using System;
     using System.Collections.Generic;
+    using System.Linq;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>
     ///     The data structure util.
@@ -20,6 +24,38 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
     public static class DataStructureUtil
     {
         #region Public Methods and Operators
+
+        /// <summary>
+        /// Convert measure representation from SDMX v2.0 to SDMX v2.1 and <see cref="ICrossSectionalDataStructureObject"/>.
+        /// </summary>
+        /// <param name="crossSectionalDataStructure">
+        /// The cross sectional data structure.
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="crossSectionalDataStructure"/> is null
+        /// </exception>
+        /// <remarks>
+        /// HACK HORIBLE HACK 
+        /// in 2.0 measure dimensions have a codelist based representation. On 2.1 have concept scheme based representation.
+        /// </remarks>
+        public static void ConvertMeasureRepresentation(ICrossSectionalDataStructureMutableObject crossSectionalDataStructure)
+        {
+            if (crossSectionalDataStructure == null)
+            {
+                throw new ArgumentNullException("crossSectionalDataStructure");
+            }
+
+            IDimensionMutableObject measureDim = crossSectionalDataStructure.Dimensions.FirstOrDefault(o => o.MeasureDimension);
+            if (measureDim != null && crossSectionalDataStructure.CrossSectionalMeasures.Count > 0)
+            {
+                IStructureReference crossSectionalMeasureConceptRef = crossSectionalDataStructure.CrossSectionalMeasures[0].ConceptRef;
+                IDictionary<string, IStructureReference> measureDimensionCodelistMapping = crossSectionalDataStructure.MeasureDimensionCodelistMapping;
+                IStructureReference cocneptSchemeRef = new StructureReferenceImpl(
+                    crossSectionalMeasureConceptRef.MaintainableReference, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme));
+                measureDimensionCodelistMapping.Add(measureDim.ConceptRef.ChildReference.Id, measureDim.Representation.Representation);
+                measureDim.Representation.Representation = cocneptSchemeRef;
+            }
+        }
 
         /// <summary>
         /// Returns the concepts of all the dimensions and attributes that are not attached at the observation level.
@@ -96,7 +132,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             obsConcepts.Add(GetMeasureConcept(dataStructureObject));
             if (dataStructureObject.Attributes != null)
             {
-                /* foreach */
                 foreach (IAttributeObject currentAttribute in dataStructureObject.Attributes)
                 {
                     string conceptId = currentAttribute.Id;
