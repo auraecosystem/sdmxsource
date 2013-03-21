@@ -1,6 +1,9 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="AbstractWriterEngine.cs" company="EUROSTAT">
-//   TODO
+// <copyright file="AbstractWriterEngine.cs" company="Eurostat">
+//   Date Created : 2013-03-21
+//   //   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
+//   //   Licensed under the European Union Public License (EUPL) version 1.1. 
+//   //   If you do not accept this license, you are not allowed to make any use of this file.
 // </copyright>
 // <summary>
 //   The abstract writing engine.
@@ -8,6 +11,7 @@
 // --------------------------------------------------------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
+    using System;
     using System.IO;
     using System.Xml;
 
@@ -35,9 +39,33 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </summary>
         private readonly bool _prettyfy;
 
+        /// <summary>
+        ///     The xml writer.
+        /// </summary>
+        private readonly XmlWriter _writer;
+
         #endregion
 
         #region Constructors and Destructors
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AbstractWriterEngine"/> class.
+        /// </summary>
+        /// <param name="writer">
+        /// The writer.
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="writer"/> is null
+        /// </exception>
+        protected AbstractWriterEngine(XmlWriter writer)
+        {
+            if (writer == null)
+            {
+                throw new ArgumentNullException("writer");
+            }
+
+            this._writer = writer;
+        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AbstractWriterEngine"/> class.
@@ -48,8 +76,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <param name="prettyfy">
         /// controls if output should be pretty (indented and no duplicate namespaces)
         /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="outputStream"/> is null
+        /// </exception>
         protected AbstractWriterEngine(Stream outputStream, bool prettyfy)
         {
+            if (outputStream == null)
+            {
+                throw new ArgumentNullException("outputStream");
+            }
+
             this._outputStream = outputStream;
             this._prettyfy = prettyfy;
         }
@@ -80,21 +116,26 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         public virtual void WriteStructures(ISdmxObjects beans)
         {
             XTypedElement docV21 = this.Build(beans);
-
-            var settings = new XmlWriterSettings();
-            if (this._prettyfy)
+            if (this._writer != null)
             {
-                settings.Indent = true;
-                settings.NamespaceHandling = NamespaceHandling.OmitDuplicates;
+                Write(this._writer, docV21);
             }
-
-            using (XmlWriter xmlWriter = XmlWriter.Create(this._outputStream, settings))
+            else
             {
-                XTypedServices.Save(xmlWriter, docV21.Untyped);
-                xmlWriter.Flush();
-            }
+                var settings = new XmlWriterSettings();
+                if (this._prettyfy)
+                {
+                    settings.Indent = true;
+                    settings.NamespaceHandling = NamespaceHandling.OmitDuplicates;
+                }
 
-            this._outputStream.Flush();
+                using (XmlWriter xmlWriter = XmlWriter.Create(this._outputStream, settings))
+                {
+                    Write(xmlWriter, docV21);
+                }
+
+                this._outputStream.Flush();
+            }
         }
 
         #endregion
@@ -111,6 +152,30 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// the XSD generated class objects from the specified <paramref name="beans"/>
         /// </returns>
         protected internal abstract XTypedElement Build(ISdmxObjects beans);
+
+        /// <summary>
+        /// Write the <paramref name="message"/> using <paramref name="xmlWriter"/>
+        /// </summary>
+        /// <param name="xmlWriter">
+        /// The xml writer.
+        /// </param>
+        /// <param name="message">
+        /// The SDMX message
+        /// </param>
+        private static void Write(XmlWriter xmlWriter, XTypedElement message)
+        {
+            if (xmlWriter.WriteState == WriteState.Start)
+            {
+                message.Untyped.Save(xmlWriter);
+            }
+            else
+            {
+                //// this is needed for NSI WS & SOAP. We get a XmlWriter where the document has already started with SOAP envelope
+                message.Untyped.WriteTo(xmlWriter);
+            }
+
+            xmlWriter.Flush();
+        }
 
         #endregion
     }

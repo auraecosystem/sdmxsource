@@ -9,6 +9,7 @@
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
     using System.IO;
+    using System.Xml;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
@@ -30,6 +31,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         #endregion
 
         #region Constructors and Destructors
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StructureWriterEngineV2"/> class. 
+        /// </summary>
+        /// <param name="writer">
+        /// The writer.
+        /// </param>
+        public StructureWriterEngineV2(XmlWriter writer)
+            : base(writer)
+        {
+        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="StructureWriterEngineV2"/> class.
