@@ -39,12 +39,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="T:System.Object"/> class.
+        /// Initializes a new instance of the <see cref="SdmxStructureWriterFactory"/> class. 
         /// </summary>
         public SdmxStructureWriterFactory()
         {
         }
 
+        /// <summary>
+        /// Obtains a StructureWritingEngine engine for the given output format
+        /// </summary>
+        /// <param name="structureFormat">An implementation of the StructureFormat to describe the output format for the structures (required)</param>
+        /// <param name="streamWriter">The output stream to write to (can be null if it is not required)</param>
+        /// <returns>Null if this factory is not capable of creating a data writer engine in the requested format</returns>
         public IStructureWriterEngine GetStructureWriterEngine(
             IStructureFormat structureFormat, StreamWriter streamWriter)
         {
@@ -56,6 +62,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                 {
                     return this.GetBeanEngine(schemaVersion, streamWriter);
                 }
+
                 if (outputFormat.EnumType == StructureOutputFormatEnumType.SdmxV2RegistryQueryResponseDocument)
                 {
                     if (this._writer != null)
@@ -70,6 +77,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
             return null;
         }
 
+        /// <summary>
+        /// Returns the <see cref="IStructureWriterEngine"/> engine.
+        /// </summary>
+        /// <param name="schemaVersion">
+        /// The schema version.
+        /// </param>
+        /// <param name="stream">
+        /// The stream.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IStructureWriterEngine"/>.
+        /// </returns>
+        /// <exception cref="UnsupportedException">
+        /// The specified value at <paramref name="schemaVersion"/> is not supported
+        /// </exception>
         private IStructureWriterEngine GetBeanEngine(SdmxSchema schemaVersion, StreamWriter stream)
         {
             switch (schemaVersion.EnumType)
