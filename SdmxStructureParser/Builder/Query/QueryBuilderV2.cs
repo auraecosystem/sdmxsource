@@ -141,53 +141,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             
             if (queryStructureRequests.DataflowRef != null)
             {
-                /* foreach */
                 foreach (DataflowRefType refType14 in queryStructureRequests.DataflowRef)
                 {
-
                     var structureReferenceImpl = this.BuildDataflowQuery(refType14);
                     reutrnList.Add(structureReferenceImpl);
-                   
-                    // needed by ESTAT SDMX RI, SR and NSI Client special requests. TODO test. TODO JAVA implement this in java.
-                    if (refType14.Constraint != null)
-                    {
-                        string id = refType14.Constraint.ConstraintID;
-                        IContentConstraintMutableObject mutable = new ContentConstraintMutableCore();
-                        mutable.AddName("en", "DataflowRef Constraint");  //TODO: Name is hardcoded.
-                        mutable.AgencyId = structureReferenceImpl.MaintainableReference.AgencyId;
-                        mutable.Id = id;
-                        foreach (CubeRegionType cubeRegionType in refType14.Constraint.CubeRegion)
-                        {
-                            ICubeRegionMutableObject cubeRegion = new CubeRegionMutableCore();
-
-                            if (cubeRegionType.isIncluded && mutable.IncludedCubeRegion == null)
-                            {
-                                mutable.IncludedCubeRegion = cubeRegion;
-                            }
-                            else if (mutable.ExcludedCubeRegion == null)
-                            {
-                                mutable.ExcludedCubeRegion = cubeRegion;
-                            }
-                            else
-                            {
-                                break; // TODO I hate breaks. 
-                            }
-
-                            foreach (MemberType memberType in cubeRegionType.Member)
-                            {
-                                IKeyValuesMutable keyValues = new KeyValuesMutableImpl();
-                                keyValues.Id = memberType.ComponentRef;
-                                cubeRegion.AddKeyValue(keyValues);
-                                foreach (MemberValueType memberValueType in memberType.MemberValue)
-                                {
-                                    keyValues.AddValue(memberValueType.Value);
-                                }
-                            }
-                        }
-
-                        ICrossReference crossReference = new CrossReferenceImpl(mutable.ImmutableInstance, structureReferenceImpl);
-                        reutrnList.Add(crossReference);
-                    }
                 }
             }
 
@@ -433,9 +390,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return reutrnList;
         }
 
-        protected IStructureReference BuildDataflowQuery(DataflowRefType refType)
+        /// <summary>
+        /// Build dataflow query. Override to alter the default behavior
+        /// </summary>
+        /// <param name="refType">
+        /// The Dataflow reference (SDMX v2.0 
+        /// </param>
+        /// <returns>
+        /// The <see cref="IStructureReference"/>.
+        /// </returns>
+        protected virtual IStructureReference BuildDataflowQuery(DataflowRefType refType)
         {
-            var urn = refType.URN.ToString();
+            var urn = refType.URN;
 
             StructureReferenceImpl structureReferenceImpl;
 
@@ -445,11 +411,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             }
             else
             {
-                string agencyId16 = refType.AgencyID;
-                string maintId17 = refType.DataflowID;
-                string version18 = refType.Version;
-                structureReferenceImpl = new StructureReferenceImpl(agencyId16, maintId17, version18, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
+                string agencyID = refType.AgencyID;
+                string dataflowID = refType.DataflowID;
+                string version = refType.Version;
+                structureReferenceImpl = new StructureReferenceImpl(agencyID, dataflowID, version, SdmxStructureEnumType.Dataflow);
             }
+
             return structureReferenceImpl;
         }
 
