@@ -17,9 +17,16 @@ namespace Estat.Sri.SdmxParseBase.Engine
     using Estat.Sri.SdmxParseBase.Model;
     using Estat.Sri.SdmxXmlConstants;
 
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Util;
 
     /// <summary>
     ///     This class provides the method to read a SDMX Header for a SDMX Message and output a <see cref="IHeader" />
@@ -217,7 +224,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <returns>
         /// True if it was handled else false
         /// </returns>
-        private bool HandleChildText(ContactMutable contact, object localName)
+        private bool HandleChildText(IContactMutableObject contact, object localName)
         {
             if (contact == null)
             {
@@ -226,15 +233,15 @@ namespace Estat.Sri.SdmxParseBase.Engine
 
             if (NameTableCache.IsElement(localName, ElementNameTable.Name))
             {
-                contact.Name.Add(this._lang, this._text);
+                contact.Name.Add(new TextTypeWrapperMutableCore { Locale = this._lang, Value = this._text });
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Department))
             {
-                contact.Departments.Add(this._lang, this._text);
+                contact.Departments.Add(new TextTypeWrapperMutableCore { Locale = this._lang, Value = this._text });
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Role))
             {
-                contact.Role.Add(this._lang, this._text);
+                contact.Role.Add(new TextTypeWrapperMutableCore{Locale = this._lang, Value = this._text});
             }
             else
             {
@@ -295,7 +302,8 @@ namespace Estat.Sri.SdmxParseBase.Engine
             else if (NameTableCache.IsElement(localName, ElementNameTable.Contact))
             {
                 var party = parent as PartyMutable;
-                var contact = new ContactMutable();
+                IContactMutableObject c = new ContactMutableObjectCore(); //TODO: hack
+                var contact = new ContactCore(c);
                 if (party != null)
                 {
                     party.Contacts.Add(contact);
@@ -323,10 +331,10 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 if (NameTableCache.IsElement(localName, ElementNameTable.Name))
                 {
-                    partyType.Name.Add(this._lang, this._text);
+                    partyType.Name.Add(new TextTypeWrapperImpl(this._lang, this._text, null));  //TODO: check if sending null is correct
                 }
             }
-            else if (this.HandleChildText(parent as ContactMutable, localName))
+            else if (this.HandleChildText(parent as IContactMutableObject, localName))
             {
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.ID))
@@ -343,7 +351,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Name))
             {
-                this._headerObject.Name.Add(this._lang, this._text);
+                this._headerObject.Name.Add(new TextTypeWrapperImpl(this._lang, this._text, null));
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Prepared))
             {
@@ -396,242 +404,11 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Source))
             {
-                this._headerObject.Source.Add(this._lang, this._text);
+                this._headerObject.Source.Add(new TextTypeWrapperImpl(this._lang, this._text, null));
             }
         }
 
         #endregion
-
-        /// <summary>
-        /// The contact mutable.
-        /// </summary>
-        private class ContactMutable : IContact
-        {
-            #region Fields
-
-            /// <summary>
-            /// The _departments.
-            /// </summary>
-            private readonly IDictionary<string, string> _departments =
-                new Dictionary<string, string>(StringComparer.Ordinal);
-
-            /// <summary>
-            /// The _email.
-            /// </summary>
-            private readonly List<string> _email = new List<string>();
-
-            /// <summary>
-            /// The _fax.
-            /// </summary>
-            private readonly List<string> _fax = new List<string>();
-
-            /// <summary>
-            /// The _name.
-            /// </summary>
-            private readonly IDictionary<string, string> _name = new Dictionary<string, string>(StringComparer.Ordinal);
-
-            /// <summary>
-            /// The _role.
-            /// </summary>
-            private readonly IDictionary<string, string> _role = new Dictionary<string, string>(StringComparer.Ordinal);
-
-            /// <summary>
-            /// The _telephone.
-            /// </summary>
-            private readonly List<string> _telephone = new List<string>();
-
-            /// <summary>
-            /// The _uri.
-            /// </summary>
-            private readonly List<string> _uri = new List<string>();
-
-            /// <summary>
-            /// The _x 400.
-            /// </summary>
-            private readonly List<string> _x400 = new List<string>();
-
-            #endregion
-
-            #region Public Properties
-
-            /// <summary>
-            /// Gets the departments.
-            /// </summary>
-            IDictionary<string, string> IContact.Departments
-            {
-                get
-                {
-                    return new Dictionary<string, string>(this._departments);
-                }
-            }
-
-            /// <summary>
-            /// Gets the email.
-            /// </summary>
-            IList<string> IContact.Email
-            {
-                get
-                {
-                    return this._email.ToArray();
-                }
-            }
-
-            /// <summary>
-            /// Gets the fax.
-            /// </summary>
-            IList<string> IContact.Fax
-            {
-                get
-                {
-                    return this._fax.ToArray();
-                }
-            }
-
-            /// <summary>
-            /// Gets the name.
-            /// </summary>
-            IDictionary<string, string> IContact.Name
-            {
-                get
-                {
-                    return new Dictionary<string, string>(this._name);
-                }
-            }
-
-            /// <summary>
-            /// Gets the role.
-            /// </summary>
-            IDictionary<string, string> IContact.Role
-            {
-                get
-                {
-                    return new Dictionary<string, string>(this._role);
-                }
-            }
-
-            /// <summary>
-            /// Gets the telephone.
-            /// </summary>
-            IList<string> IContact.Telephone
-            {
-                get
-                {
-                    return this._telephone.ToArray();
-                }
-            }
-
-            /// <summary>
-            /// Gets the uri.
-            /// </summary>
-            IList<string> IContact.Uri
-            {
-                get
-                {
-                    return this._uri.ToArray();
-                }
-            }
-
-            /// <summary>
-            /// Gets the x 400.
-            /// </summary>
-            IList<string> IContact.X400
-            {
-                get
-                {
-                    return this._x400.ToArray();
-                }
-            }
-
-            /// <summary>
-            /// Gets the departments.
-            /// </summary>
-            public IDictionary<string, string> Departments
-            {
-                get
-                {
-                    return this._departments;
-                }
-            }
-
-            /// <summary>
-            /// Gets the email.
-            /// </summary>
-            public IList<string> Email
-            {
-                get
-                {
-                    return this._email;
-                }
-            }
-
-            /// <summary>
-            /// Gets the fax.
-            /// </summary>
-            public IList<string> Fax
-            {
-                get
-                {
-                    return this._fax;
-                }
-            }
-
-            /// <summary>
-            /// Gets the name.
-            /// </summary>
-            public IDictionary<string, string> Name
-            {
-                get
-                {
-                    return this._name;
-                }
-            }
-
-            /// <summary>
-            /// Gets the role.
-            /// </summary>
-            public IDictionary<string, string> Role
-            {
-                get
-                {
-                    return this._role;
-                }
-            }
-
-            /// <summary>
-            /// Gets the telephone.
-            /// </summary>
-            public IList<string> Telephone
-            {
-                get
-                {
-                    return this._telephone;
-                }
-            }
-
-            /// <summary>
-            /// Gets the uri.
-            /// </summary>
-            public IList<string> Uri
-            {
-                get
-                {
-                    return this._uri;
-                }
-            }
-
-            /// <summary>
-            /// Gets the x 400.
-            /// </summary>
-            public IList<string> X400
-            {
-                get
-                {
-                    return this._x400;
-                }
-            }
-
-            #endregion
-        }
 
         /// <summary>
         /// The header mutable.
@@ -649,7 +426,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <summary>
             ///     The _name.
             /// </summary>
-            private readonly IDictionary<string, string> _name = new Dictionary<string, string>(StringComparer.Ordinal);
+            private readonly IList<ITextTypeWrapper> _name = new List<ITextTypeWrapper>();
 
             /// <summary>
             ///     The _receiver.
@@ -659,8 +436,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <summary>
             ///     The _source.
             /// </summary>
-            private readonly IDictionary<string, string> _source = new Dictionary<string, string>(
-                StringComparer.Ordinal);
+            private readonly IList<ITextTypeWrapper> _source = new List<ITextTypeWrapper>();
 
             /// <summary>
             ///     The _structure references.
@@ -727,18 +503,18 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <summary>
             /// Gets the name.
             /// </summary>
-            IDictionary<string, string> IHeader.Name
+            IList<ITextTypeWrapper> IHeader.Name
             {
                 get
                 {
-                    return new Dictionary<string, string>(this._name);
+                    return new List<ITextTypeWrapper>(this._name);
                 }
             }
 
             /// <summary>
             /// Gets the name.
             /// </summary>
-            public IDictionary<string, string> Name
+            public IList<ITextTypeWrapper> Name
             {
                 get
                 {
@@ -791,18 +567,18 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <summary>
             /// Gets the source.
             /// </summary>
-            IDictionary<string, string> IHeader.Source
+            IList<ITextTypeWrapper> IHeader.Source
             {
                 get
                 {
-                    return new Dictionary<string, string>(this._source);
+                    return new List<ITextTypeWrapper>(this._source);
                 }
             }
 
             /// <summary>
             /// Gets the source.
             /// </summary>
-            public IDictionary<string, string> Source
+            public IList<ITextTypeWrapper> Source
             {
                 get
                 {
@@ -897,6 +673,21 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 return this._additionalAttributes.ContainsKey(headerField);
             }
 
+            public void AddReciever(IParty recevier)
+            {
+                this._receiver.Add(recevier);
+            }
+
+            public void AddSource(ITextTypeWrapper source)
+            {
+                this._source.Add(source);
+            }
+
+            public void AddStructure(IDatasetStructureReference datasetStructureReference)
+            {
+                this._structureReferences.Add(datasetStructureReference);
+            }
+
             #endregion
         }
 
@@ -915,7 +706,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <summary>
             /// The _name.
             /// </summary>
-            private readonly IDictionary<string, string> _name = new Dictionary<string, string>(StringComparer.Ordinal);
+            private readonly IList<ITextTypeWrapper> _name = new List<ITextTypeWrapper>();
 
             /// <summary>
             /// The _id.
@@ -972,18 +763,18 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// <summary>
             /// Gets the name.
             /// </summary>
-            IDictionary<string, string> IParty.Name
+            IList<ITextTypeWrapper> IParty.Name
             {
                 get
                 {
-                    return new Dictionary<string, string>(this._name);
+                    return new List<ITextTypeWrapper>(this._name);
                 }
             }
 
             /// <summary>
             /// Gets the name.
             /// </summary>
-            public IDictionary<string, string> Name
+            public IList<ITextTypeWrapper> Name
             {
                 get
                 {

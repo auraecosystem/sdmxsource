@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
         /// <param name="includeCrossReferences">
         /// The include Cross References.
         /// </param>
-        void WriteStructures(SdmxSchema structureType, StreamWriter outputStream, bool includeCrossReferences);
+        void WriteStructures(SdmxSchema structureType, Stream outputStream, bool includeCrossReferences);
 
         #endregion
     }

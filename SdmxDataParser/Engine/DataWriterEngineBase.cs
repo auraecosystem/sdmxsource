@@ -17,6 +17,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Engine;
+    using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -102,7 +103,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         ///         <li>The last series key or group key has been completed</li>
         ///     </ul>
         /// </summary>
-        public abstract void Close();
+        public abstract void Close(params IFooterMessage[] footer);
 
         /// <summary>
         /// Starts a dataset with the data conforming to the DSD
@@ -120,7 +121,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// </exception>
         public override void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
         {
-            base.StartDataset(dsd, header);
+            base.StartDataset(dataflow, dsd, header);
             if (dsd == null)
             {
                 throw new ArgumentNullException("dsd");
@@ -169,7 +170,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         ///     Starts a new series, closes off any existing series keys or attribute/observations.
         /// </summary>
         /// <param name="annotations"> </param>
-        public virtual void StartSeries(params IAnnotation annotations)
+        public virtual void StartSeries(params IAnnotation[] annotations)
         {
             this.CheckDataSet("Can not StartSeries, no call has been made to StartDataset");
         }
@@ -214,6 +215,11 @@ namespace Estat.Sri.SdmxDataParser.Engine
                 throw new InvalidOperationException("Can not WriteGroupKeyValue, not in a group");
             }
         }
+        //TODO:  Check this with Tasos
+        public void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
+        {
+            this.CheckDataSet("Can not WriteObservation, no call has been made to StartDataset");
+        }
 
         /// <summary>
         /// Writes an Observation value against the current series.
@@ -249,9 +255,9 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <param name="sdmxSwTimeFormat">
         /// the time format to format the <paramref name="obsTime"/> in when converting to a string
         /// </param>
-        public void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat)
+        public void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat, params IAnnotation[] annotations)
         {
-            this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat.EnumType), TODO, obsValue, TODO);
+            this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat.EnumType), obsValue, annotations);
         }
 
         /// <summary>

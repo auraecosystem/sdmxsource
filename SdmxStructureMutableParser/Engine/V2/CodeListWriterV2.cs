@@ -72,7 +72,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             this.TryWriteAttribute(AttributeNameTable.parentCode, item.ParentCode);
 
             //// NOTE in SDMX 2.0 Code has only description. The Common API expects it to have Name. So we put Code description to Name.
-            foreach (ITextTypeWrapperMutableObject textTypeBean in item.Name)
+            foreach (ITextTypeWrapperMutableObject textTypeBean in item.Names)
             {
                 this.WriteTextType(this.DefaultNS, textTypeBean, ElementNameTable.Description);
             }

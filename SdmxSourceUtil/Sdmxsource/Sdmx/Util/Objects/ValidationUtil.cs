@@ -15,6 +15,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Util;
 
     /// <summary>
     /// The validation util.
@@ -55,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// </exception>
         public static string CleanAndValidateId(string id, bool startWithIntAllowed)
         {
-            if (id == null)
+            if (!ObjectUtil.ValidString(id))
             {
                 return null;
             }

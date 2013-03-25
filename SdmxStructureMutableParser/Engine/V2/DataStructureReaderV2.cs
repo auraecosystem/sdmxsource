@@ -505,7 +505,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 {
                     if (!dimension.TimeDimension)
                     {
-                        component.DimensionReference.Add(dimension.ConceptRef.ChildReference.Id);
+                        component.DimensionReferences.Add(dimension.ConceptRef.ChildReference.Id);
                     }
                 }
             }

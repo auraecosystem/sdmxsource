@@ -27,6 +27,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Factory
         /// <param name="structureFormat">An implementation of the StructureFormat to describe the output format for the structures (required)</param>
         /// <param name="streamWriter">The output stream to write to (can be null if it is not required)</param>
         /// <returns>Null if this factory is not capable of creating a data writer engine in the requested format</returns>
-        IStructureWriterEngine GetStructureWriterEngine(IStructureFormat structureFormat, StreamWriter streamWriter);
+        IStructureWriterEngine GetStructureWriterEngine(IStructureFormat structureFormat, Stream streamWriter);
     }
 }

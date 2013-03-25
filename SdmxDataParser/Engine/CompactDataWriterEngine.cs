@@ -18,6 +18,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using Estat.Sri.SdmxXmlConstants;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -197,7 +198,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         ///     Close writer
         /// </summary>
-        public override void Close()
+        public override void Close(params IFooterMessage[] messages)
         {
             this.EndGroup();
             this.EndObservation();
@@ -272,7 +273,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         ///     Start a series
         /// </summary>
         /// <param name="annotations"> </param>
-        public override void StartSeries(params IAnnotation annotations)
+        public override void StartSeries(params IAnnotation[] annotations)
         {
             base.StartSeries(annotations);
             this.EndGroup();
@@ -365,7 +366,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
             base.WriteSeriesKeyValue(key, value);
             if (!this._startedSeries)
             {
-                this.StartSeries(TODO);
+                this.StartSeries();
             }
 
             this.WriteAttributeString(key, value);

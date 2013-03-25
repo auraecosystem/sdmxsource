@@ -114,6 +114,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             this._agencyId = components[0];
             this._maintainableId = components[1];
             this._version = UrnUtil.GetVersionFromUrn(urnvalue);
+            if (string.IsNullOrEmpty(this._version))
+            {
+                this._version = MaintainableObject.DefaultVersion;
+            }
 
             this._targetStructureType = targetStructureEnum;
 

@@ -80,16 +80,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                         SdmxStructureEnumType.Concept, 
                         conceptId);
                 }
-                else
-                {
-                    return new CrossReferenceImpl(
-                        referencedFrom, 
-                        conceptSchemeAgency, 
-                        conceptSchemeId, 
-                        conceptSchemeVersion, 
-                        SdmxStructureEnumType.Concept, 
-                        conceptId);
-                }
+                return new CrossReferenceImpl(
+                    referencedFrom, 
+                    conceptSchemeAgency, 
+                    conceptSchemeId, 
+                    conceptSchemeVersion, 
+                    SdmxStructureEnumType.Concept, 
+                    conceptId);
             }
 
             // TODO Exception

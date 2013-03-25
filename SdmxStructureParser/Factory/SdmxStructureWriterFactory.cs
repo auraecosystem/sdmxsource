@@ -22,7 +22,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
     public class SdmxStructureWriterFactory : IStructureWriterFactory
     {
         public IStructureWriterEngine GetStructureWriterEngine(
-            IStructureFormat structureFormat, StreamWriter streamWriter)
+            IStructureFormat structureFormat, Stream streamWriter)
         {
             if (structureFormat.SdmxOutputFormat != null)
             {
@@ -30,28 +30,28 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                 SdmxSchema schemaVersion = outputFormat.OutputVersion;
                 if (!outputFormat.IsQueryResponse && !outputFormat.IsRegistryDocument)
                 {
-                    return this.GetBeanEngine(schemaVersion, streamWriter);
+                    return this.GetObjectEngine(schemaVersion, streamWriter);
                 }
                 if (outputFormat.EnumType == StructureOutputFormatEnumType.SdmxV2RegistryQueryResponseDocument)
                 {
-                    return new RegistryQueryResponseWriterEngineV2(streamWriter.BaseStream);
+                    return new RegistryQueryResponseWriterEngineV2(streamWriter);
                 }
             }
             return null;
         }
 
-        private IStructureWriterEngine GetBeanEngine(SdmxSchema schemaVersion, StreamWriter stream)
+        private IStructureWriterEngine GetObjectEngine(SdmxSchema schemaVersion, Stream stream)
         {
             switch (schemaVersion.EnumType)
             {
                 case SdmxSchemaEnumType.VersionOne:
-                    return new StructureWriterEngineV1(stream.BaseStream);
+                    return new StructureWriterEngineV1(stream);
                 case SdmxSchemaEnumType.VersionTwo:
-                    return new StructureWriterEngineV2(stream.BaseStream);
+                    return new StructureWriterEngineV2(stream);
                 case SdmxSchemaEnumType.Edi:
-                    return new StructureWriterEngineEdi(stream.BaseStream);
+                    return new StructureWriterEngineEdi(stream);
                 case SdmxSchemaEnumType.VersionTwoPointOne:
-                    return new StructureWriterEngineV21(stream.BaseStream);
+                    return new StructureWriterEngineV21(stream);
                 default:
                     throw new UnsupportedException(
                         ExceptionCode.Unsupported, schemaVersion + " - StructureWritingManagerImpl.writeStructure");

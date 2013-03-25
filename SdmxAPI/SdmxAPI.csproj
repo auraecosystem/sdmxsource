@@ -109,6 +109,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\BuilderException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\MaintainableBeanException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\ReferenceException.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\StructureException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\UnsupportedException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\ValidationException.cs" />

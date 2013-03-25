@@ -109,7 +109,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (NameTableCache.IsElement(localName, ElementNameTable.Description))
             {
                 //// NOTE in SDMX 2.0 Code has only description. The Common API expects it to have Name. So we put Code description to Name.
-                code.Name.Add(new TextTypeWrapperMutableCore { Value = this.Text, Locale = this.Lang });
+                code.Names.Add(new TextTypeWrapperMutableCore { Value = this.Text, Locale = this.Lang });
             }
         }
 

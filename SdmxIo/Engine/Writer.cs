@@ -1345,6 +1345,20 @@ namespace Estat.Sri.SdmxParseBase.Engine
         ///     The method create a xml element named by the name parameter.
         ///     It will only write the xml element if the <see cref="ITextTypeWrapper.Value"/> is not null or empty
         /// </summary>
+        /// <param name="namespacePrefix">The namespace prefix that should be used</param>
+        /// <param name="textObject"></param>
+        /// <param name="name"></param>
+        protected void WriteTextType(NamespacePrefixPair namespacePrefix, IList<ITextTypeWrapper> textObject, ElementNameTable name)
+        {
+            if(textObject!=null && textObject.Count>0)
+                this.WriteTextType(namespacePrefix, textObject[0], name);
+        }
+
+        /// <summary>
+        /// This is an internal method that is used to write a <see cref="ITextTypeWrapper"/>
+        ///     The method create a xml element named by the name parameter.
+        ///     It will only write the xml element if the <see cref="ITextTypeWrapper.Value"/> is not null or empty
+        /// </summary>
         /// <param name="namespacePrefix">
         /// The namespace prefix that should be used
         /// </param>

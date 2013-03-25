@@ -19,6 +19,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 
     /// <summary>
@@ -268,23 +269,24 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         /// Starts a dataset with the data conforming to the DSD
         /// </summary>
-        /// <param name="dsd">
+        /// <param name="dataflow">
         /// The <see cref="IDataStructureObject"/> for which the dataset will be created
         /// </param>
         /// <param name="header">
         /// The <see cref="IDatasetHeader"/> of the dataset
         /// </param>
         /// <exception cref="System.ArgumentNullException">
-        /// if the <paramref name="dsd"/> is null
+        /// if the <paramref name="dataflow"/> is null
         /// </exception>
-        public virtual void StartDataset(IDataStructureObject dsd, IDatasetHeader header)
+        public virtual void StartDataset(IDataflowObject dataflow, IDataStructureObject dataStructure, IDatasetHeader header, params IAnnotation[] annotations)
         {
-            if (dsd == null)
+            if (dataflow == null)
             {
-                throw new ArgumentNullException("dsd");
+                throw new ArgumentNullException("dataflow");
             }
 
-            this._keyFamilyBean = dsd;
+            this._keyFamilyBean = dataStructure;
+
             if (!this._startedHeader)
             {
                 this._dimensionAtObservation = this.GetDimensionAtObservation(header);
@@ -293,7 +295,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
 
                 var headerWriter = new HeaderWriter(this.SdmxMLWriter, this.Namespaces, this.TargetSchema);
 
-                headerWriter.WriteHeader(this._header, this._dimensionAtObservation, dsd);
+                headerWriter.WriteHeader(this._header, this._dimensionAtObservation, dataStructure);
                 this.ParseAction(this._header);
                 if (this.IsDeleteMessage)
                 {

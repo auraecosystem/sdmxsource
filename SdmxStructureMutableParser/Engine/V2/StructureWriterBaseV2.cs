@@ -130,12 +130,12 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         protected void WriteIdentifiableArtefactContent(INameableMutableObject artefact)
         {
-            foreach (ITextTypeWrapperMutableObject textTypeBean in artefact.Name)
+            foreach (ITextTypeWrapperMutableObject textTypeBean in artefact.Names)
             {
                 this.WriteTextType(this._defaultNs, textTypeBean, ElementNameTable.Name);
             }
 
-            foreach (ITextTypeWrapperMutableObject textTypeBean in artefact.Description)
+            foreach (ITextTypeWrapperMutableObject textTypeBean in artefact.Descriptions)
             {
                 this.WriteTextType(this._defaultNs, textTypeBean, ElementNameTable.Description);
             }

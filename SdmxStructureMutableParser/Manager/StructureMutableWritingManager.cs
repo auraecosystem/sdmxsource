@@ -14,6 +14,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
 
     using Estat.Sri.SdmxStructureMutableParser.Engine.V2;
 
+    using Org.Sdmxsource.Sdmx.Api.Factory;
+    using Org.Sdmxsource.Sdmx.Api.Model;
+
     using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -45,6 +48,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
     /// </example> 
     public class StructureMutableWritingManager : IStructureWritingManager
     {
+        
+        
         #region Static Fields
 
         /// <summary>
@@ -53,6 +58,18 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
         private static readonly ILog _log = LogManager.GetLogger(typeof(StructureMutableWritingManager));
 
         #endregion
+
+
+        private IStructureWriterFactory _structureWriterFactory;
+
+
+        public IStructureWriterFactory StructureWriterFactory
+        {
+            set
+            {
+                _structureWriterFactory = value;
+            }
+        }
 
         #region Public Methods and Operators
 
@@ -71,7 +88,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
         /// <param name="outputStream">
         /// - the stream to write to, the stream is NOT closed on completion
         /// </param>
-        public void WriteStructure(IMaintainableObject sdmxObject, IHeader header, StructureOutputFormat outputFormat, Stream outputStream)
+        public void WriteStructure(IMaintainableObject sdmxObject, IHeader header, IStructureFormat outputFormat, Stream outputStream)
         {
             ISdmxObjects beans = new SdmxObjectsImpl(header);
             beans.AddIdentifiable(sdmxObject);
@@ -93,7 +110,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
         /// <param name="xmlStream">
         /// - the stream to write to, the stream is NOT closed on completion
         /// </param>
-        public void WriteStructure(IMaintainableObject sdmxObject, IHeader header, StructureOutputFormat outputFormat, ISdmxXmlStream xmlStream)
+        public void WriteStructure(IMaintainableObject sdmxObject, IHeader header, IStructureFormat outputFormat, ISdmxXmlStream xmlStream)
         {
             ISdmxObjects beans = new SdmxObjectsImpl(header);
             beans.AddIdentifiable(sdmxObject);
@@ -114,10 +131,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
         /// <param name="outputStream">
         /// - the stream to write to, the stream is closed on completion
         /// </param>
-        public void WriteStructures(ISdmxObjects sdmxObjects, StructureOutputFormat outputFormat, Stream outputStream)
+        public void WriteStructures(ISdmxObjects sdmxObjects, IStructureFormat outputFormat, Stream outputStream)
         {
-            _log.Debug("write structures in format :" + outputFormat);
-            if (outputFormat.OutputVersion.IsXmlFormat())
+            _log.Debug("write structures in format :" + outputFormat.SdmxOutputFormat);
+
+            SdmxSchema schemaVersion = outputFormat.SdmxOutputFormat.OutputVersion;
+
+            if (schemaVersion.IsXmlFormat())
             {
                 using (ISdmxXmlStream xmlStream = new SdmxXmlStream(outputStream, true))
                 {
@@ -126,7 +146,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
             }
             else
             {
-                SdmxSchema schemaVersion = outputFormat.OutputVersion;
                 throw new UnsupportedException(ExceptionCode.Unsupported, schemaVersion + " - StructureMutableWritingManager.writeStructure");
             }
         }
@@ -145,7 +164,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
         /// <param name="xmlStream">
         /// - the stream to write to, the stream is closed on completion
         /// </param>
-        public void WriteStructures(ISdmxObjects sdmxObjects, StructureOutputFormat outputFormat, ISdmxXmlStream xmlStream)
+        public void WriteStructures(ISdmxObjects sdmxObjects, IStructureFormat outputFormat, ISdmxXmlStream xmlStream)
         {
             _log.Debug("write structures in format :" + outputFormat);
             if (!xmlStream.HasWriter)
@@ -153,14 +172,15 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
                 throw new ArgumentException("ISdmxXmlStream doesnt have a Writer", "xmlStream");
             }
 
-            SdmxSchema schemaVersion = outputFormat.OutputVersion;
-            if (!outputFormat.IsQueryResponse && !outputFormat.IsRegistryDocument)
+            SdmxSchema schemaVersion = outputFormat.SdmxOutputFormat.OutputVersion;
+
+            if (!outputFormat.SdmxOutputFormat.IsQueryResponse && !outputFormat.SdmxOutputFormat.IsRegistryDocument)
             {
-                GetBeanEngine(schemaVersion, xmlStream).WriteStructures(sdmxObjects);
+                GetStructureWritingEngine(outputFormat, xmlStream).WriteStructures(sdmxObjects);
                 return;
             }
 
-            switch (outputFormat.EnumType)
+            switch (outputFormat.SdmxOutputFormat.EnumType)
             {
                 case StructureOutputFormatEnumType.Csv:
                     throw new UnsupportedException("Writing structures as  " + outputFormat + " not currently supported");
@@ -182,6 +202,18 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
 
         #region Methods
 
+        private IStructureWriterEngine GetStructureWritingEngine(IStructureFormat outputFormat, ISdmxXmlStream outputStream)
+        {
+            //return _structureWriterFactory.GetStructureWriterEngine(outputFormat, outputStream);
+            switch (outputFormat.SdmxOutputFormat.OutputVersion.EnumType)
+            {
+                case SdmxSchemaEnumType.VersionTwo:
+                    return new StructureWriterV2(outputStream.Writer);
+                default:
+                    throw new UnsupportedException(ExceptionCode.Unsupported, outputStream.SdmxVersion + " - StructureMutableWritingManager.writeStructure");
+            }
+        }
+
         /// <summary>
         /// Gets the sdmx Object engine.
         /// </summary>
@@ -197,6 +229,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
         /// <exception cref="UnsupportedException">
         /// Unsupported Sdmx Version at <paramref name="outputStream"/>
         /// </exception>
+        [Obsolete]
         private static IStructureWriterEngine GetBeanEngine(BaseConstantType<SdmxSchemaEnumType> schemaVersion, ISdmxXmlStream outputStream)
         {
             switch (schemaVersion.EnumType)

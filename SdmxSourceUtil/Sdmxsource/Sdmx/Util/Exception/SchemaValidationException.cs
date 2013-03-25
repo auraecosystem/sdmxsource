@@ -36,10 +36,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         /// <param name="args">
         /// The args.
         /// </param>
-        public SchemaValidationException(string args)
+        public SchemaValidationException(Exception args)
             : base(args)
         {
         }
+
 
         #endregion
     }

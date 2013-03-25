@@ -600,17 +600,13 @@ namespace Org.Sdmxsource.Util.Io
         {
             var f = new FileInfo(filePath);
 
-            var fr = new StreamReader(f.OpenWrite());
-
-            TextReader br = fr;
-
             var sb = new StringBuilder();
-            string line;
-            while ((line = br.ReadLine()) != null)
+            
+            using (var fr = new StreamReader(f.OpenWrite()))
             {
-                sb.Append(line);
+                sb.Append(fr.ReadToEnd());
             }
-
+            
             return sb.ToString();
         }
 
@@ -727,18 +723,18 @@ namespace Org.Sdmxsource.Util.Io
         /// <summary>
         /// The read file.
         /// </summary>
-        /// <param name="mask0">
+        /// <param name="stream">
         /// The mask 0. 
         /// </param>
         /// <returns>
         /// The <see cref="long"/> . 
         /// </returns>
-        private static long ReadFile(Stream mask0)
+        private static long ReadFile(Stream stream)
         {
             int size = 0;
-            var bis = new BufferedStream(mask0);
+            var bis = new BufferedStream(stream);
             var ba = new byte[1024];
-
+            
             try
             {
                 while (bis.Read(ba, 0, ba.Length) != -1)
@@ -766,7 +762,7 @@ namespace Org.Sdmxsource.Util.Io
 
             try
             {
-                mask0.Close();
+                stream.Close();
             }
             catch (IOException e1)
             {

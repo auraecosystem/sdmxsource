@@ -20,6 +20,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Util;
@@ -405,11 +406,11 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <returns>
         /// The text from the first <c>TextType</c> or else  <see cref="GesmesConstants.UnknownText"/>
         /// </returns>
-        private static string GetText(IEnumerable<KeyValuePair<string, string>> textTypeList)
+        private static string GetText(IList<ITextTypeWrapper> textTypeList)
         {
             if (textTypeList != null)
             {
-                foreach (KeyValuePair<string, string> keyValuePair in textTypeList)
+                foreach (var keyValuePair in textTypeList)
                 {
                     return keyValuePair.Value;
                 }
