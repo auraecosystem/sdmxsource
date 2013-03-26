@@ -20,6 +20,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
 
     /// <summary>
     ///     The generic stream data writer.
@@ -36,6 +37,8 @@ namespace Estat.Sri.SdmxDataParser.Engine
         ///     The concept attribute
         /// </summary>
         private readonly AttributeNameTable _conceptAttribute;
+
+        private string _dimensionAtObservation;
 
         /// <summary>
         ///     The write observation method.
@@ -318,6 +321,20 @@ namespace Estat.Sri.SdmxDataParser.Engine
                 throw new InvalidOperationException(Resources.ErrorStartGroupNotCalledOrStartSeriesStarted);
             }
         }
+        public override void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
+        {
+            string obsConcept = string.Empty;
+            
+            if (this.IsTwoPointOne)
+            {
+                obsConcept = _dimensionAtObservation;
+            }
+            else
+            {
+                ConceptRefUtil.GetConceptId(this.KeyFamily.TimeDimension.ConceptRef);
+            }
+            this.WriteObservation(obsConcept, obsConceptValue, obsValue, annotations);
+        }
 
         /// <summary>
         /// Write the <paramref name="obsIdValue"/> and the <paramref name="primaryMeasureValue"/>
@@ -406,6 +423,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
             {
                 return;
             }
+            this._dimensionAtObservation = this.GetDimensionAtObservation(header);
 
             this.WriteStartElement(this.Namespaces.Message, ElementNameTable.DataSet);
             this.WriteDataSetHeader(header);

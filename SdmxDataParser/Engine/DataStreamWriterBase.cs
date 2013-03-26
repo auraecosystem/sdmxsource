@@ -52,7 +52,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         ///     The message header
         /// </summary>
-        private IHeader _header;
+        protected IHeader _header;
 
         /// <summary>
         ///     This field holds if this message is a delete message
