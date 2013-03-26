@@ -688,6 +688,11 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 this._structureReferences.Add(datasetStructureReference);
             }
 
+            public void AddName(ITextTypeWrapper name)
+            {
+                this._name.Add(name);
+            }
+
             #endregion
         }
 
