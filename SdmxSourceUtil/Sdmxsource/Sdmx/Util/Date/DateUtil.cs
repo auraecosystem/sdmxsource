@@ -20,7 +20,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
     /*
      * Class provided to perform date operations 
      */
-
+    //TODO: Timezone + UTC
     /// <summary>
     /// The date util.
     /// </summary>

@@ -316,7 +316,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// <param name="includeCrossReferences">
         /// The include cross references.
         /// </param>
-        public virtual void WriteStructures(SdmxSchema structureType, StreamWriter outputStream, bool includeCrossReferences)
+        public virtual void WriteStructures(SdmxSchema structureType, Stream outputStream, bool includeCrossReferences)
         {
             var outputFormat = StructureOutputFormatEnumType.Null /* was: null */;
             switch (structureType.EnumType)

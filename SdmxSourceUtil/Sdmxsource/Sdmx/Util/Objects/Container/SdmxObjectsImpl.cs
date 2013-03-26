@@ -219,7 +219,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </summary>
         /// <param name="header"></param>
         /// <param name="action"></param>
-        public SdmxObjectsImpl(IHeader header, DatasetAction action)
+        public SdmxObjectsImpl(IHeader header, DatasetAction action) : this()
         {
             this._header = header;
             this._action = action;
@@ -259,6 +259,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             foreach (ISdmxObjects currentBean in beans)
             {
                 this.Merge(currentBean);
+            }
+        }
+
+        public SdmxObjectsImpl(params IMaintainableObject[] maintainableObjects)
+        {
+            if (maintainableObjects != null)
+            {
+                foreach (IMaintainableObject currentMaint in maintainableObjects)
+                {
+                    this.AddIdentifiable(currentMaint);
+                }
             }
         }
 

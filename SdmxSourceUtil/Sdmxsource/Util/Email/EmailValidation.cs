@@ -10,6 +10,7 @@
 namespace Org.Sdmxsource.Util.Email
 {
     using System;
+    using System.Net.Mail;
     using System.Text.RegularExpressions;
 
     /// <summary>
@@ -39,14 +40,18 @@ namespace Org.Sdmxsource.Util.Email
         /// </returns>
         public static bool ValidateEmail(string email)
         {
-            if (email == null)
+            if (string.IsNullOrEmpty(email)) return false;
+
+            try
             {
-                // Null is not a valid e-mail address
+                var mailAddress = new MailAddress(email);
+            }
+            catch (FormatException)
+            {
                 return false;
             }
 
-            // Define what comprises a legal e-mail address
-            return _regex.IsMatch(email);
+            return true;
         }
 
         #endregion

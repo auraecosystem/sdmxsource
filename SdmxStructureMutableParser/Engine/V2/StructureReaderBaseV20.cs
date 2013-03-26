@@ -605,12 +605,12 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             bool found = false;
             if (NameTableCache.IsElement(localName, ElementNameTable.Name))
             {
-                artefact.Name.Add(new TextTypeWrapperMutableCore { Value = this.Text, Locale = this.Lang });
+                artefact.Names.Add(new TextTypeWrapperMutableCore { Value = this.Text, Locale = this.Lang });
                 found = true;
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Description))
             {
-                artefact.Description.Add(new TextTypeWrapperMutableCore { Value = this.Text, Locale = this.Lang });
+                artefact.Descriptions.Add(new TextTypeWrapperMutableCore { Value = this.Text, Locale = this.Lang });
                 found = true;
             }
 

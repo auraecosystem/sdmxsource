@@ -98,7 +98,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                     categorisation.AgencyId = this._currentDataflow.AgencyId;
                     categorisation.Id = string.Format(CultureInfo.InvariantCulture, "{0}_{1}", categorisation.CategoryReference.GetHashCode(), categorisation.StructureReference.GetHashCode());
 
-                    categorisation.Name.AddAll(this._currentDataflow.Name);
+                    categorisation.Names.AddAll(this._currentDataflow.Names);
 
                     this.Structure.AddCategorisation(categorisation);
 

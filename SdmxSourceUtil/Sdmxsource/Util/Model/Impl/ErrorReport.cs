@@ -202,7 +202,6 @@ namespace Org.Sdmxsource.Util.Model.Impl
                 // valid characters.
                 var sb = new StringBuilder();
 
-                /* foreach */
                 foreach (string currentMessage in this.errorMessage)
                 {
                     sb.Append("Caused By " + HttpUtility.HtmlEncode(currentMessage));
@@ -274,7 +273,6 @@ namespace Org.Sdmxsource.Util.Model.Impl
         {
             var sb = new StringBuilder();
 
-            /* foreach */
             foreach (string currentMessage in this.errorMessage)
             {
                 sb.Append("Caused By " + currentMessage);
@@ -298,13 +296,19 @@ namespace Org.Sdmxsource.Util.Model.Impl
             if (e != null)
             {
                 string errorMessageStr = e.Message;
-
-                /* foreach */
-                string[] currentErrors = Regex.Split(errorMessageStr, Environment.NewLine);
-                foreach (string currentError in currentErrors)
+                if (string.IsNullOrEmpty(errorMessageStr))
                 {
-                    this.errorMessage.Add(currentError);
+                    this.errorMessage.Add("Error message is empty");
                 }
+                else
+                {
+                    string[] currentErrors = Regex.Split(errorMessageStr, Environment.NewLine);
+                    foreach (string currentError in currentErrors)
+                    {
+                        this.errorMessage.Add(currentError);
+                    }    
+                }
+                
 
                 this.AddErrorMessage(e.InnerException);
             }

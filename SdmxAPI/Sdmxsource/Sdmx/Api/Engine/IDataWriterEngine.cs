@@ -109,15 +109,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         /// </param>
         void WriteAttributeValue(string id, string valueRen);
 
-
-        /// <summary>
-        /// Writes an observation, the observation concept is assumed to be that which has been defined to be at the observation level (as declared in the start dataset method DatasetHeaderObject).
-        /// </summary>
-        /// <param name="obsConceptValue">May be the observation time, or the cross section value </param>
-        /// <param name="obsValue">The observation value - can be numerical</param>
-        /// <param name="annotations">Any additional annotations that are attached to the observation, can be null if no annotations exist</param>
-        void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations);
-
         /// <summary>
         /// Writes a group key value, for example 'Country' is 'France'.  A group may contain multiple id/value pairs in the key, so this method may be called consecutively with an id / value for each key item.
         ///     <p/>
@@ -132,6 +123,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         /// The value_ren.
         /// </param>
         void WriteGroupKeyValue(string id, string valueRen);
+
+        /// <summary>
+        /// Writes an observation, the observation concept is assumed to be that which has been defined to be at the observation level (as declared in the start dataset method DatasetHeaderObject).
+        /// </summary>
+        /// <param name="obsConceptValue">May be the observation time, or the cross section value </param>
+        /// <param name="obsValue">The observation value - can be numerical</param>
+        /// <param name="annotations">Any additional annotations that are attached to the observation, can be null if no annotations exist</param>
+        void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations);
 
         /// <summary>
         /// Writes an Observation value against the current series.
@@ -172,7 +171,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         /// <param name="sdmxSwTimeFormat">
         /// the time format to format the obsTime in when converting to a string
         /// </param>
-        void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat);
+        /// <param name="annotations"> </param>
+        void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat, params IAnnotation[] annotations);
 
         /// <summary>
         /// Writes a series key value.  This will have the effect of closing off any observation, or attribute values if they are any present

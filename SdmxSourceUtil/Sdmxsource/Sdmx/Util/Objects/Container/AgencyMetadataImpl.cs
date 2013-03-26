@@ -18,6 +18,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
     /// <summary>
     /// The agency metadata impl.
     /// </summary>
+    [Serializable]
     public class AgencyMetadataImpl : IAgencyMetadata
     {
         #region Fields
@@ -454,6 +455,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             }
 
             return 0;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="structureType"></param>
+        /// <param name="num"></param>
+        public void SetStructure(SdmxStructureEnumType structureType, int num)
+        {
+            this._structureMap.Add(structureType, num);
         }
 
         #endregion

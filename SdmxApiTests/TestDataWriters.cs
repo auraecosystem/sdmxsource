@@ -26,6 +26,7 @@ namespace SdmxApiTests
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;

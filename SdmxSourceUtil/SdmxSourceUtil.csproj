@@ -82,6 +82,7 @@
     <Compile Include="Sdmxsource\Sdmx\Util\Exception\ParseException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Exception\SchemaValidationException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Sdmx\SdmxMessageUtil.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Sort\IdentifiableComparator.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Sort\MaintainableSortByIdentifiers.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Xml\StaxUtil.cs" />
     <Compile Include="Sdmxsource\Util\Collections\DictionaryOfLists.cs" />

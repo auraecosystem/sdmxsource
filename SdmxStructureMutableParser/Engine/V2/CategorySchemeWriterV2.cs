@@ -167,9 +167,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             IItemMutableObject item, IDictionary<string, IList<ICategorisationMutableObject>> categorisationMap)
         {
             // handle categories without name
-            if (item.Name.Count == 0)
+            if (item.Names.Count == 0)
             {
-                item.Name.Add(new TextTypeWrapperMutableCore { Value = item.Id, Locale = "en" });
+                item.Names.Add(new TextTypeWrapperMutableCore { Value = item.Id, Locale = "en" });
             }
 
             this.WriteItem(ElementNameTable.Category, item);

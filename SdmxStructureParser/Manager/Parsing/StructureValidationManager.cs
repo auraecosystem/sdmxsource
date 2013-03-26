@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         {
             using (var memoryStream = new MemoryStream())
             {
-                this._structureWritingManager.WriteStructure(maintainableBean, null, new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), new StreamWriter(memoryStream));
+                this._structureWritingManager.WriteStructure(maintainableBean, null, new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), memoryStream);
                 memoryStream.Position = 0;
                 
                 using (IReadableDataLocation dataLocation = readableDataLocationFactory.GetReadableDataLocation(memoryStream.GetBuffer()))

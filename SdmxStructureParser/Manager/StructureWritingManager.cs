@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <param name="outputStream">
         /// The output stream.
         /// </param>
-        public void WriteStructures(ISdmxObjects sdmxObjects, IStructureFormat outputFormat, StreamWriter outputStream)
+        public void WriteStructures(ISdmxObjects sdmxObjects, IStructureFormat outputFormat, Stream outputStream)
         {
             _log.Debug("Write Structures as " + outputFormat);
             this.GetStructureWritingEngine(outputFormat, outputStream).WriteStructures(sdmxObjects);
@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <param name="outputStream"> The output stream. </param>
         /// <exception cref="NotImplementedException"></exception>
         public void WriteStructure(
-            IMaintainableObject sdmxObject, IHeader header, IStructureFormat outputFormat, StreamWriter outputStream)
+            IMaintainableObject sdmxObject, IHeader header, IStructureFormat outputFormat, Stream outputStream)
         {
             _log.Debug("Write Structure '" + sdmxObject + "' as " + outputFormat);
             this.GetStructureWritingEngine(outputFormat, outputStream).WriteStructure(sdmxObject);
@@ -103,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// The <see cref="IStructureWriterEngine"/>.
         /// </returns>
         private IStructureWriterEngine GetStructureWritingEngine(
-            IStructureFormat outputFormat, StreamWriter outputStream)
+            IStructureFormat outputFormat, Stream outputStream)
         {
             /*var instances = from t in Assembly.GetExecutingAssembly().GetTypes()
                             where

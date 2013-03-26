@@ -14,7 +14,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     /// <summary>
     /// Represents a contact (individual or organisation)
     /// </summary>
-    public interface IContact :ISdmxObject
+    public interface IContact : ISdmxObject
     {
         /// <summary>
         /// Gets the id of the contact the id, or null if there is no id
@@ -41,29 +41,29 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// <summary>
         /// Gets the email of the contact
         /// </summary>
-        IList<String> Email{ get; }
+        IList<string> Email{ get; }
 
     
         /// <summary>
         /// Gets the fax of the contact
         /// </summary>
-        IList<String> Fax{ get; }
+        IList<string> Fax{ get; }
 
      
         /// <summary>
         /// Gets the telephone of the contact
         /// </summary>
-        IList<String> Telephone{ get; }
+        IList<string> Telephone{ get; }
       
         /// <summary>
         /// Gets the uris of the contact
         /// </summary>
-        IList<String> Uri{ get; }
+        IList<string> Uri{ get; }
 
     
         /// <summary>
         /// Gets the x400 of the contact
         /// </summary>
-        IList<String> X400{ get; }
+        IList<string> X400{ get; }
     }
 }

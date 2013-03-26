@@ -20,6 +20,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
+    using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -277,7 +278,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <summary>
         ///     Close writer
         /// </summary>
-        public void Close()
+        public void Close(params IFooterMessage[] messages)
         {
             this.EndObservation();
             this.EndSeries();
@@ -353,7 +354,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         ///     Start a series
         /// </summary>
         /// <param name="annotations"> </param>
-        public void StartSeries(params IAnnotation annotations)
+        public void StartSeries(params IAnnotation[] annotations)
         {
             this.StartDataSet();
             this.EndGroup();
@@ -496,9 +497,14 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <param name="sdmxSwTimeFormat">
         /// the time format to format the <paramref name="obsTime"/> in when converting to a string
         /// </param>
-        public void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat)
+        public void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat, params IAnnotation[] annotations)
         {
-            this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat.EnumType), TODO, obsValue, TODO);
+            this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat.EnumType), obsValue, annotations);
+        }
+
+        public void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
+        {
+           //no implementation
         }
 
         /// <summary>

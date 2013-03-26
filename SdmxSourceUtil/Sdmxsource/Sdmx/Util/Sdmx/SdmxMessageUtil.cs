@@ -15,9 +15,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
     using System.Xml;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Util.Exception;
     using Org.Sdmxsource.Sdmx.Util.Xml;
+    using Org.Sdmxsource.Util.Io;
 
     /// <summary>
     /// The <c>SDMX</c> message utility class
@@ -25,6 +27,42 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
     public class SdmxMessageUtil
     {
         #region Public Methods and Operators
+
+            public static void ParseSdmxErrorMessage(IReadableDataLocation dataLocation) 
+            {
+           
+       
+
+            using (var stream = dataLocation.InputStream)
+            {
+                using (XmlReader reader = XmlReader.Create(stream))
+                {
+                    string code = string.Empty;
+                    while (reader.Read())
+                    {
+                        switch (reader.NodeType)
+                        {
+                            case XmlNodeType.Element:
+                                string nodeName = reader.LocalName;
+                                if (nodeName.Equals("ErrorMessage"))
+                                {
+                                    code = reader.GetAttribute("code");
+                                }
+                                else if (nodeName.Equals("Text"))
+                                {
+                                    throw new SdmxException(reader.Value, code); 
+                                }
+                                break;
+                        }
+                    }
+                }
+            }
+        
+          
+          
+    }
+
+
 
         /// <summary>
         /// Returns the dataset action

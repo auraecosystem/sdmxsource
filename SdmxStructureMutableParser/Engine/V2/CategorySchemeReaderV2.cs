@@ -80,9 +80,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                                              };
                     categorisation.Id = string.Format(CultureInfo.InvariantCulture, "{0}_{1}", categorisation.CategoryReference.GetHashCode(), categorisation.StructureReference.GetHashCode());
 
-                    if (this._currentDataflowReference.ReferenceFrom.Name.Count > 0)
+                    if (this._currentDataflowReference.ReferenceFrom.Names.Count > 0)
                     {
-                        categorisation.Name.AddAll(this._currentDataflowReference.ReferenceFrom.Name);
+                        categorisation.Names.AddAll(this._currentDataflowReference.ReferenceFrom.Names);
                     }
                     else
                     {

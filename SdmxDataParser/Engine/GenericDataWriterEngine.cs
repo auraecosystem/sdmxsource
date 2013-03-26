@@ -17,8 +17,10 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using Estat.Sri.SdmxXmlConstants;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
 
     /// <summary>
     ///     The generic stream data writer.
@@ -35,6 +37,8 @@ namespace Estat.Sri.SdmxDataParser.Engine
         ///     The concept attribute
         /// </summary>
         private readonly AttributeNameTable _conceptAttribute;
+
+        private string _dimensionAtObservation;
 
         /// <summary>
         ///     The write observation method.
@@ -222,7 +226,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         ///     Close writer
         /// </summary>
-        public override void Close()
+        public override void Close(params IFooterMessage[] footerMessages)
         {
             this.EndKey();
             this.EndAttribute();
@@ -263,7 +267,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         ///     Start a series
         /// </summary>
         /// <param name="annotations"> </param>
-        public override void StartSeries(params IAnnotation annotations)
+        public override void StartSeries(params IAnnotation[] annotations)
         {
             base.StartSeries(annotations);
             this.EndAttribute();
@@ -316,6 +320,20 @@ namespace Estat.Sri.SdmxDataParser.Engine
             {
                 throw new InvalidOperationException(Resources.ErrorStartGroupNotCalledOrStartSeriesStarted);
             }
+        }
+        public override void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
+        {
+            string obsConcept = string.Empty;
+            
+            if (this.IsTwoPointOne)
+            {
+                obsConcept = _dimensionAtObservation;
+            }
+            else
+            {
+                ConceptRefUtil.GetConceptId(this.KeyFamily.TimeDimension.ConceptRef);
+            }
+            this.WriteObservation(obsConcept, obsConceptValue, obsValue, annotations);
         }
 
         /// <summary>
@@ -370,7 +388,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
             base.WriteSeriesKeyValue(key, value);
             if (!this._startedSeries)
             {
-                this.StartSeries(TODO);
+                this.StartSeries();
             }
 
             this.StartKey(ElementNameTable.SeriesKey);
@@ -405,6 +423,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
             {
                 return;
             }
+            this._dimensionAtObservation = this.GetDimensionAtObservation(header);
 
             this.WriteStartElement(this.Namespaces.Message, ElementNameTable.DataSet);
             this.WriteDataSetHeader(header);

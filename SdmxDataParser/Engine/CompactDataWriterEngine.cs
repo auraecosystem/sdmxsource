@@ -18,6 +18,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using Estat.Sri.SdmxXmlConstants;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -197,7 +198,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         ///     Close writer
         /// </summary>
-        public override void Close()
+        public override void Close(params IFooterMessage[] messages)
         {
             this.EndGroup();
             this.EndObservation();
@@ -272,7 +273,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         ///     Start a series
         /// </summary>
         /// <param name="annotations"> </param>
-        public override void StartSeries(params IAnnotation annotations)
+        public override void StartSeries(params IAnnotation[] annotations)
         {
             base.StartSeries(annotations);
             this.EndGroup();
@@ -324,6 +325,11 @@ namespace Estat.Sri.SdmxDataParser.Engine
             }
         }
 
+        public override void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
+        {
+            this.WriteObservation(this._obsConcept, obsConceptValue, obsValue, annotations);
+        }
+
         /// <summary>
         /// Write the <paramref name="obsIdValue"/> and the <paramref name="primaryMeasureValue"/>
         /// </summary>
@@ -336,6 +342,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         public override void WriteObservation(string observationConceptId, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)
         {
             base.WriteObservation(observationConceptId, obsConceptValue, primaryMeasureValue, annotations);
+            
             if (!this._startedSeries && this.TargetSchema.EnumType != SdmxSchemaEnumType.VersionTwoPointOne)
             {
                 throw new InvalidOperationException(Resources.ErrorStartSeriesNotCalled);
@@ -344,7 +351,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
             this.EndObservation();
 
             this.WriteStartElement(this._compactNs, ElementNameTable.Obs);
-            this.WriteAttributeString(this._obsConcept, observationConceptId);
+            this.WriteAttributeString(observationConceptId, obsConceptValue);
             string obsValue = string.IsNullOrEmpty(primaryMeasureValue) ? this.DefaultObs : primaryMeasureValue;
             this.TryWriteAttribute(this.KeyFamily.PrimaryMeasure.Id, obsValue);
             this._startedObservation = true;
@@ -365,7 +372,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
             base.WriteSeriesKeyValue(key, value);
             if (!this._startedSeries)
             {
-                this.StartSeries(TODO);
+                this.StartSeries();
             }
 
             this.WriteAttributeString(key, value);
