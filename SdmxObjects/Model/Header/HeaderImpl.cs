@@ -941,6 +941,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             this._structureReferences.Add(datasetStructureReference);
         }
 
+        public void AddName(ITextTypeWrapper name)
+        {
+            this._name.Add(name);
+        }
+
         #endregion
 
         #region Methods

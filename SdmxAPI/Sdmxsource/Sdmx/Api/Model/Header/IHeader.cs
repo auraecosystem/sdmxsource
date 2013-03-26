@@ -162,6 +162,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Header
         /// <param name="datasetStructureReference"></param>
         void AddStructure(IDatasetStructureReference datasetStructureReference);
 
+        /// <summary>
+        /// Adds a name to the list of names
+        /// </summary>
+        /// <param name="recevier"></param>
+        void AddName(ITextTypeWrapper name);
+
         #endregion
     }
 }
