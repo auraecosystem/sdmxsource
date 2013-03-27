@@ -38,6 +38,43 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 
         #endregion
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="QueryBuilder"/> class.
+        /// </summary>
+        public QueryBuilder()
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="QueryBuilder"/> class.
+        /// </summary>
+        /// <param name="queryBuilderV1">
+        /// The query builder for SDMX v1.0. Use <c>null</c> to use the default.
+        /// </param>
+        /// <param name="queryBuilderV2">
+        /// The query builder for SDMX v2.0. Use <c>null</c> to use the default.
+        /// </param>
+        /// <param name="queryBuilderV21">
+        /// The query builder for SDMX v2.1. Use <c>null</c> to use the default.
+        /// </param>
+        public QueryBuilder(QueryBuilderV1 queryBuilderV1, QueryBuilderV2 queryBuilderV2, QueryBuilderV21 queryBuilderV21)
+        {
+            if (queryBuilderV1 != null)
+            {
+                this._queryBuilderV1 = queryBuilderV1;
+            }
+
+            if (queryBuilderV2 != null)
+            {
+                this._queryBuilderV2 = queryBuilderV2;
+            }
+
+            if (queryBuilderV21 != null)
+            {
+                this._queryBuilderV21 = queryBuilderV21;
+            }
+        }
+
         #region Public Methods and Operators
 
         /// <summary>
