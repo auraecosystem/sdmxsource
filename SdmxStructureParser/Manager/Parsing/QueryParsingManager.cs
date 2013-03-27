@@ -62,7 +62,25 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// Initializes a new instance of the <see cref="QueryParsingManager"/> class.
         /// </summary>
         /// <param name="sdmxSchema">
-        /// The sdmx schema.
+        /// The SDMX schema.
+        /// </param>
+        /// <param name="queryBuilder">
+        /// The query Builder. Overrides the default. Use <c>null</c> to use the default.
+        /// </param>
+        public QueryParsingManager(SdmxSchemaEnumType sdmxSchema, IQueryBuilder queryBuilder)
+            : this(sdmxSchema)
+        {
+            if (queryBuilder != null)
+            {
+                this._queryBuilder = queryBuilder;
+            }
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="QueryParsingManager"/> class.
+        /// </summary>
+        /// <param name="sdmxSchema">
+        /// The SDMX schema.
         /// </param>
         public QueryParsingManager(SdmxSchemaEnumType sdmxSchema)
             : base(sdmxSchema)
