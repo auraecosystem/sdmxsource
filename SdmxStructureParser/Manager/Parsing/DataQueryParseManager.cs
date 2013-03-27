@@ -10,24 +10,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
     using System;
     using System.Collections.Generic;
-    using System.IO;
     using System.Text.RegularExpressions;
-    using System.Xml;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query;
-    using Org.Sdmxsource.Util.Io;
 
     using log4net;
 
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V10;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.message;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.Query;
+    using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.Util.Log;
 
     using QueryMessageType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.QueryMessageType;
@@ -40,14 +37,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         #region Fields
 
         /// <summary>
-        ///     Data query builder
-        /// </summary>
-        private readonly IDataQueryBuilder _dataQueryBuilder = new DataQueryBuilder();
-
-        /// <summary>
         ///     The _log.
         /// </summary>
         private readonly ILog _log = LogManager.GetLogger(typeof(DataQueryParseManager));
+
+        /// <summary>
+        ///     Data query builder
+        /// </summary>
+        private IDataQueryBuilder _dataQueryBuilder = new DataQueryBuilder();
 
         #endregion
 
@@ -62,6 +59,25 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         public DataQueryParseManager(SdmxSchemaEnumType sdmxSchema)
             : base(sdmxSchema)
         {
+        }
+
+        /// <summary>
+        /// Gets or sets the Data query builder. Null values are ignored.
+        /// </summary>
+        public IDataQueryBuilder DataQueryBuilder
+        {
+            get
+            {
+                return this._dataQueryBuilder;
+            }
+
+            set
+            {
+                if (value != null)
+                {
+                    this._dataQueryBuilder = value;
+                }
+            }
         }
 
         #endregion
