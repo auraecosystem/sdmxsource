@@ -14,6 +14,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.query;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
 
     /// <summary>
     ///     The data query builder implementation
@@ -28,24 +29,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         private readonly DataQueryBuilderV2 _dataQueryBuilderV2 = new DataQueryBuilderV2();
 
         #endregion
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="DataQueryBuilder"/> class using the <paramref name="dataQueryBuilder"/>.
-        /// </summary>
-        /// <param name="dataQueryBuilder">
-        /// The data query builder.
-        /// </param>
-        public DataQueryBuilder(DataQueryBuilderV2 dataQueryBuilder)
-        {
-            this._dataQueryBuilderV2 = dataQueryBuilder;
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="DataQueryBuilder"/> class using the default <see cref="DataQueryBuilderV2"/>
-        /// </summary>
-        public DataQueryBuilder()
-        {
-        }
 
         #region Public Methods and Operators
 
