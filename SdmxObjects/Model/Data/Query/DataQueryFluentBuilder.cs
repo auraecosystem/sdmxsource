@@ -18,8 +18,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Data.Query
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query;
-
-  
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
 
     /// <summary>
     /// TODO: Update summary.
@@ -56,7 +55,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Data.Query
         
         private DateTime? _dateTo;
 
-        public IDataQueryFluentBuilder CreateDataQuery(IDataStructureObject dataStructure, IDataflowObject dataflow)
+        public IDataQueryFluentBuilder Initialize(IDataStructureObject dataStructure, IDataflowObject dataflow)
         {
             this._dataStructure = dataStructure;
             this._dataflow = dataflow;
