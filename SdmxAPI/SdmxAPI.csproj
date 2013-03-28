@@ -42,6 +42,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Builder\IBuilder.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Builder\IConstraintBuilder.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Builder\IDataQueryBuilder.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Builder\IDataQueryFluentBuilder.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Builder\IRetrievalBuilder.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Builder\IStructureQueryBuilder.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\ArtifactType.cs" />
