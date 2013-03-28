@@ -48,6 +48,7 @@
     <Compile Include="Exception\ModelException.cs" />
     <Compile Include="Exception\SDMXObjectValidationException.cs" />
     <Compile Include="Model\Data\FooterMessageCore.cs" />
+    <Compile Include="Model\Data\Query\DataQueryFluentBuilder.cs" />
     <Compile Include="Model\Data\SdmxDataFormatCore.cs" />
     <Compile Include="Model\Mutable\Base\ContactMutableObjectCore.cs" />
     <Compile Include="Model\Mutable\Base\OrganisationMutableObjectCore.cs" />
@@ -307,6 +308,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="ClassDiagram1.cd" />
     <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

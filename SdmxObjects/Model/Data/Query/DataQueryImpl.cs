@@ -85,7 +85,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
         #endregion
 
-     
         #region Constructors and Destructors
 
         /// <summary>
@@ -173,24 +172,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         private DataQueryImpl(
-            IDataStructureObject dataStructure, IDataflowObject dataflowObject, DataQueryDetail dataQueryDetail)
+            IDataStructureObject dataStructure, IDataflowObject dataflow, DataQueryDetail dataQueryDetail)
         {
             this._dataStructure = dataStructure;
             this._dataQueryDetail = dataQueryDetail;
-            this._dataflow = dataflowObject;
+            this._dataflow = dataflow;
             ValidateQuery();
         }
 
         public static IDataQuery BuildEmptyQuery(
-            IDataStructureObject dataStructure, IDataflowObject dataflowObject, DataQueryDetail dataQueryDetail)
+            IDataStructureObject dataStructure, IDataflowObject dataflow, DataQueryDetail dataQueryDetail)
         {
-            return new DataQueryImpl(dataStructure, dataflowObject, dataQueryDetail);
+            return new DataQueryImpl(dataStructure, dataflow, dataQueryDetail);
         }
 
         /// <summary>
         ///   Full Constructor
         /// </summary>
-        /// <param name="dataStructureObject"> </param>
+        /// <param name="dataStructure"> </param>
         /// <param name="lastUpdated"> </param>
         /// <param name="dataQueryDetail"> </param>
         /// <param name="firstNObs"> </param>
@@ -202,7 +201,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <param name="dateFrom"> </param>
         /// <param name="dateTo"> </param>
         public DataQueryImpl(
-            IDataStructureObject dataStructureObject,
+            IDataStructureObject dataStructure,
             ISdmxDate lastUpdated,
             DataQueryDetail dataQueryDetail,
             int firstNObs,
@@ -214,7 +213,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             DateTime? dateFrom,
             DateTime? dateTo)
         {
-            this._dataStructure = dataStructureObject;
+            this._dataStructure = dataStructure;
             if (dataProviders != null)
             {
                 this._dataProviders = new HashSet<IDataProvider>(dataProviders);
@@ -247,7 +246,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         public DataQueryImpl(
-            IDataStructureObject dataStructureObject,
+            IDataStructureObject dataStructure,
             ISdmxDate lastUpdated,
             DataQueryDetail dataQueryDetail,
             int maxObs,
@@ -259,7 +258,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             DateTime? dateFrom,
             DateTime? dateTo)
         {
-            this._dataStructure = dataStructureObject;
+            this._dataStructure = dataStructure;
             this._lastUpdated = lastUpdated;
             if (dataQueryDetail != null)
             {
@@ -294,6 +293,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 {
                     sdmxDateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.Date);
                 }
+                //TODO: move to fluent interface
                 this._dataQuerySelectionGroups.Add(
                     new DataQuerySelectionGroupImpl(selections, sdmxDateFrom, sdmxDateTo));
             }
@@ -301,7 +301,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         public DataQueryImpl(
-            IDataStructureObject dataStructureObject,
+            IDataStructureObject dataStructure,
             ISdmxDate lastUpdated,
             DataQueryDetail dataQueryDetail,
             int maxObs,
@@ -311,7 +311,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             string dimensionAtObservation,
             ICollection<IDataQuerySelectionGroup> selectionGroup)
         {
-            this._dataStructure = dataStructureObject;
+            this._dataStructure = dataStructure;
             this._lastUpdated = lastUpdated;
             if (dataQueryDetail != null)
             {
@@ -347,55 +347,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             ValidateQuery();
         }
 
-        public DataQueryImpl(
-            IDataStructureObject dataStructureObject,
-            ISdmxDate lastUpdated,
-            DataQueryDetail dataQueryDetail,
-            int maxObs,
-            bool orderAsc,
-            ISet<IDataProvider> dataProviders,
-            IDataflowObject dataflow,
-            string dimensionAtObservation,
-            params IDataQuerySelectionGroup[] selectionGroup)
-        {
-            this._dataStructure = dataStructureObject;
-            this._lastUpdated = lastUpdated;
-            if (dataQueryDetail != null)
-            {
-                this._dataQueryDetail = dataQueryDetail;
-            }
-            if (orderAsc)
-            {
-                this._firstNObs = maxObs;
-            }
-            else
-            {
-                this._lastNObs = maxObs;
-            }
-            if (dataProviders != null)
-            {
-                this._dataProviders = new HashSet<IDataProvider>(dataProviders);
-            }
-            this._dataflow = dataflow;
-            if (dimensionAtObservation != null)
-            {
-                this._dimensionAtObservation = dimensionAtObservation;
-            }
-            if (selectionGroup != null)
-            {
-                foreach (IDataQuerySelectionGroup dqsg in selectionGroup)
-                {
-                    if (dqsg != null)
-                    {
-                        this._dataQuerySelectionGroups.Add(dqsg);
-                    }
-                }
-            }
-            ValidateQuery();
-        }
-
-
-        #endregion
+     #endregion
 
         private void ValidateQuery()
         {
