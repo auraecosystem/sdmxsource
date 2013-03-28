@@ -8,8 +8,6 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Data.Query
 {
     using System;
     using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -18,7 +16,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Data.Query
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
+
 
     /// <summary>
     /// TODO: Update summary.
