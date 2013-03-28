@@ -618,8 +618,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 		if(IncludedCubeRegion != null) {
 			//Check we are not including any more / less then the series includes
 			foreach(IKeyValues kvs in IncludedCubeRegion.KeyValues) {
-				ISet<String> allIncludes = includedCodesForKey[kvs.Id];
-				if(allIncludes != null) {
+				ISet<String> allIncludes;
+                if (includedCodesForKey.TryGetValue(kvs.Id, out allIncludes))
+                {
 					if (!allIncludes.ContainsAll(kvs.Values) || !kvs.Values.ContainsAll(allIncludes))
 					{
 						throw new ValidationException("Constraint is in conflict with itself. The constraint defines valid series, this can not be further restricted by the cube region.  The " +
@@ -633,8 +634,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 		}
 		if(ExcludedCubeRegion != null) {
 			foreach(IKeyValues kvs in ExcludedCubeRegion.KeyValues) {
-				ISet<String> allIncludes = includedCodesForKey[kvs.Id];
-				if(allIncludes != null) {
+				ISet<String> allIncludes;
+                if (includedCodesForKey.TryGetValue(kvs.Id, out allIncludes))
+                {
 					throw new ValidationException("Constraint is in conflict with itself. The constraint defines valid series, the dimension  '"+kvs.Id+"' can not be further restriced by the cube region to " +
 							"exclude codes which are already marked for inclusion by the keyset"); 
 				}
