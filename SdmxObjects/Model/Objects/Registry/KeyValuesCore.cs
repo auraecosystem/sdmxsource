@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///   The values.
         /// </summary>
-        private readonly IList<string> values;
+        private readonly List<string> values;
 
         #endregion
 
@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this.values = new List<string>();
             this.caseCadeList = new List<string>();
             this.id = mutable.Id;
-            mutable.KeyValues.AddAll(this.values);
+            this.values.AddRange(mutable.KeyValues);
 
             foreach (string value in this.values)
             {
