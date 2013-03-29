@@ -50,15 +50,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         ///     must contain at least one StructureQueryObject.
         /// </summary>
         /// <param name="queries">
-        /// The queries.
+        ///     The queries.
         /// </param>
         /// <param name="resolveReferences">
-        /// - if set to true then any cross referenced structures will also be available in the SdmxObjects container
+        ///     - if set to true then any cross referenced structures will also be available in the SdmxObjects container
+        /// </param>
+        /// <param name="returnStub">
+        ///     - if set to true then only stubs of the returned objects will be returned.
         /// </param>
         /// <returns>
         /// The <see cref="IMutableObjects"/>.
         /// </returns>
-        IMutableObjects RetrieveStructures(IList<IStructureReference> queries, bool resolveReferences);
+        IMutableObjects RetrieveStructures(IList<IStructureReference> queries, bool resolveReferences, bool returnStub);
 
         #endregion
     }
