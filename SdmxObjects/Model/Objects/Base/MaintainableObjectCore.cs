@@ -188,6 +188,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._isFinal = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._isExternalReference = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._agencyId = itemMutableObject.AgencyId;
+
+            // missing fix from 0.9.9
+            this._isStub = itemMutableObject.Stub;
             if (itemMutableObject.StartDate != null)
             {
                 this._startDate = new SdmxDateCore(itemMutableObject.StartDate, TimeFormatEnumType.DateTime);

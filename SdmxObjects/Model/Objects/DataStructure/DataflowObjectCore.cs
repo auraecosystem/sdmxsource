@@ -286,12 +286,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             return false;
         }
 
-        private void Validate()  
+        private void Validate()
         {
-		    if(keyFamilyRef == null) {
-			    throw new ValidationException("Dataflow must reference a Data Structure Definition");
-		}
-	}
+            //// back port from 0.9.18
+            if (!this.Stub)
+            {
+                if (keyFamilyRef == null)
+                {
+                    throw new ValidationException("Dataflow must reference a Data Structure Definition");
+                }
+            }
+        }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////GETTERS                                 //////////////////////////////////////////////////
