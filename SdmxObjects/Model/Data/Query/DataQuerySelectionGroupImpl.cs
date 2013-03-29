@@ -52,37 +52,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <summary>
         /// Initializes a new instance of the <see cref="DataQuerySelectionGroupImpl"/> class.
         /// </summary>
-        /// <param name="selections0">
-        /// The selections 0. 
+        /// <param name="selections">
+        /// The selections. 
         /// </param>
-        /// <param name="dateFrom1">
-        /// The date from 1. 
+        /// <param name="dateFrom">
+        /// The date from. 
         /// </param>
-        /// <param name="dateTo2">
-        /// The date to 2. 
+        /// <param name="dateTo">
+        /// The date to. 
         /// </param>
         /// ///
         /// <exception cref="ArgumentException">
         /// Throws ArgumentException.
         /// </exception>
         public DataQuerySelectionGroupImpl(
-            ISet<IDataQuerySelection> selections0, ISdmxDate dateFrom1, ISdmxDate dateTo2)
+            ISet<IDataQuerySelection> selections, ISdmxDate dateFrom, ISdmxDate dateTo)
         {
             this._selections = new HashSet<IDataQuerySelection>();
             this._selectionForConcept = new Dictionary<string, IDataQuerySelection>();
-            this._dateFrom = dateFrom1;
-            this._dateTo = dateTo2;
+            this._dateFrom = dateFrom;
+            this._dateTo = dateTo;
 
             // NPE defence. If the selections are null, then exit this method.
-            if (selections0 == null)
+            if (selections == null)
             {
                 return;
             }
 
-            this._selections = selections0;
+            this._selections = selections;
 
             // Add each of the Dimensions Selections to the selection concept map. 
-            foreach (IDataQuerySelection dimSel in selections0)
+            foreach (IDataQuerySelection dimSel in selections)
             {
                 if (this._selectionForConcept.ContainsKey(dimSel.ComponentId))
                 {
