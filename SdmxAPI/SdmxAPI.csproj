@@ -335,6 +335,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Reference\ICodeRefMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Reference\ICrossReferenceTreeMutable.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Reference\IDataAndMetadataSetMutableReference.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Reference\IMutableCrossReferencingTree.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IAttachmentConstraintMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IConstrainedDataKeyMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Mutable\Registry\IConstraintAttachmentMutableObject.cs" />

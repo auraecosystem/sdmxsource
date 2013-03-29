@@ -16,6 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     /// <summary>
@@ -31,12 +32,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// Returns a tree structure representing the <paramref name="maintainableObject"/> and all the structures that cross reference it, and the structures that reference them, and so on.
         ///     </summary>
         /// <param name="maintainableObject">
-        /// The maintainable object to build the tree for.
+        ///     The maintainable object to build the tree for.
         /// </param>
         /// <returns>
         /// The <see cref="ICrossReferencingTree"/>.
         /// </returns>
-        ICrossReferencingTree GetCrossReferenceTree(IMaintainableMutableObject maintainableObject);
+        IMutableCrossReferencingTree GetCrossReferenceTree(IMaintainableMutableObject maintainableObject);
 
         /// <summary>
         /// Returns a list of MaintainableObject that cross reference the structure(s) that match the reference parameter
