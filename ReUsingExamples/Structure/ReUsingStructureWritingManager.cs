@@ -15,6 +15,7 @@ namespace ReUsingExamples.Structure
     using Org.Sdmxsource.Sdmx.Api.Manager.Output;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager;
@@ -61,7 +62,7 @@ namespace ReUsingExamples.Structure
             using (FileStream writer = File.OpenWrite(output))
             {
                 // 5. Write the codelist as a SDMX-ML v2.1 Structure document. Other options include SDMX-ML 2.0 Structure or Registry Interface documents.
-                writingManager.WriteStructure(immutableInstance, new HeaderImpl("ZZ9", "ZZ9"), StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument), writer);
+                writingManager.WriteStructure(immutableInstance, new HeaderImpl("ZZ9", "ZZ9"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), writer);
             }
         }
 

@@ -9,9 +9,11 @@
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
     using System;
+    using System.IO;
     using System.Xml;
 
     using Estat.Sri.SdmxParseBase.Model;
+    using Estat.Sri.SdmxStructureMutableParser.Properties;
     using Estat.Sri.SdmxXmlConstants;
 
     using Org.Sdmxsource.Sdmx.Api.Engine;
@@ -60,6 +62,21 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         public StructureWriterV2(XmlWriter writer, SdmxNamespaces namespaces)
             : base(writer, namespaces)
         {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StructureWriterV2"/> class.
+        /// </summary>
+        /// <param name="stream">
+        /// The stream.
+        /// </param>
+        public StructureWriterV2(Stream stream)
+            : this(XmlWriter.Create(stream))
+        {
+            if (!stream.CanWrite)
+            {
+                throw new ArgumentException(Resources.ExcepteptionCannotWriteToStream, "stream");
+            }
         }
 
         #endregion

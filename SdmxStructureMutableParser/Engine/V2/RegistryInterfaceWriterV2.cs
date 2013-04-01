@@ -14,6 +14,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
     using Estat.Sri.SdmxParseBase.Model;
     using Estat.Sri.SdmxStructureMutableParser.Model;
+    using Estat.Sri.SdmxStructureMutableParser.Properties;
     using Estat.Sri.SdmxXmlConstants;
 
     using Org.Sdmxsource.Sdmx.Api.Engine;
@@ -50,6 +51,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         public RegistryInterfaceWriterV2(Stream writer)
             : this(XmlWriter.Create(writer))
         {
+            if (!writer.CanWrite)
+            {
+                throw new ArgumentException(Resources.ExcepteptionCannotWriteToStream, "writer");
+            }
         }
 
         /// <summary>
