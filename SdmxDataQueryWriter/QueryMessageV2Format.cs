@@ -1,5 +1,5 @@
 ﻿// -----------------------------------------------------------------------
-// <copyright file="DataQueryBuilderManager.cs" company="Microsoft">
+// <copyright file="QueryMessageV2Format.cs" company="Microsoft">
 // TODO: Update copyright text.
 // </copyright>
 // -----------------------------------------------------------------------
@@ -10,19 +10,14 @@ namespace SdmxDataQueryWriter
     using System.Collections.Generic;
     using System.Linq;
     using System.Text;
+    using System.Xml.Linq;
 
-    using Org.Sdmxsource.Sdmx.Api.Manager.Query;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
     /// <summary>
     /// TODO: Update summary.
     /// </summary>
-    public class DataQueryBuilderManager : IDataQueryBuilderManager
+    public class QueryMessageV2Format : IDataQueryFormat<XDocument>
     {
-        public T BuildDataQuery<T>(IDataQuery dataQuery, IDataQueryFormat<T> dataQueryFormat)
-        {
-            
-        }
     }
 }
