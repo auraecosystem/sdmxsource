@@ -41,8 +41,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DataQueryBuilder.cs" />
-    <Compile Include="DataQueryBuilderManager.cs" />
+    <Compile Include="Manager\DataQueryBuilderManager.cs" />
+    <Compile Include="Factory\DataQueryFactory.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="QueryMessageV2Format.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Org.Sdmx.Resources.SdmxMl.Schemas.V20\Org.Sdmx.Resources.SdmxMl.Schemas.V20.csproj">

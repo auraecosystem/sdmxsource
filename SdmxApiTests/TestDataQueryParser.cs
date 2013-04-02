@@ -11,12 +11,14 @@ namespace SdmxApiTests
     using System.Collections.Generic;
     using System.Linq;
     using System.Text;
-
+    using System.Xml.Linq;
     using Moq;
 
     using NUnit.Framework;
 
+    using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model;
@@ -24,8 +26,12 @@ namespace SdmxApiTests
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Structureparser.Builder.Query;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Util.Io;
+
+    using SdmxDataQueryWriter;
+    using SdmxDataQueryWriter.Factory;
 
     /// <summary>
     /// The test data query parser.
@@ -189,6 +195,26 @@ namespace SdmxApiTests
                 Assert.IsNotEmpty(dataQuery);
             }
         }
+
+        public void TestDataQueryWriterV20(string file)
+        {
+            using (var fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                IList<IDataQuery> dataQuery = this.dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, this.beanRetrivalManager.Object);
+                Assert.IsNotEmpty(dataQuery);
+                IDataQueryFactory factory = new DataQueryFactory();
+                IDataQueryBuilder<XDocument> builder = factory.GetDataQueryBuilder(new QueryMessageV2Format());
+
+                foreach (var query in dataQuery)
+                {
+                  XDocument xQuery = builder.BuildDataQuery(query);
+                  Assert.IsNotNull(xQuery);
+                }
+                
+
+            }
+        }
+
 
         /// <summary>
         /// The test data query parser manager v 20 deep.

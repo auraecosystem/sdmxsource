@@ -17,7 +17,6 @@ namespace SdmxDataQueryWriter.Factory
     /// </summary>
     public class DataQueryFactory : IDataQueryFactory
     {
-        
         public IDataQueryBuilder<T> GetDataQueryBuilder<T>(IDataQueryFormat<T> format)
         {
             if (format is QueryMessageV2Format)
