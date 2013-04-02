@@ -15,6 +15,7 @@ namespace SdmxApiTests
 
     using NUnit.Framework;
 
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
@@ -67,7 +68,7 @@ namespace SdmxApiTests
             var writtingManager = new StructureWritingManager();
             using (var outputStream = new FileStream(output, FileMode.Create))
             {
-                writtingManager.WriteStructures(structureBeans, StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument), outputStream);
+                writtingManager.WriteStructures(structureBeans, new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), outputStream);
             }
 
             using (var readable = new FileReadableDataLocation(output))

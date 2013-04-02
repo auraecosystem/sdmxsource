@@ -16,6 +16,7 @@ namespace SdmxApiTests
 
     using NUnit.Framework;
 
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
@@ -149,7 +150,7 @@ namespace SdmxApiTests
             sw.Restart();
             using (FileStream writer = File.OpenWrite(output))
             {
-                writingManager.WriteStructure(immutableInstance, new HeaderImpl("ZZ9", "ZZ9"), StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument), writer);
+                writingManager.WriteStructure(immutableInstance, new HeaderImpl("ZZ9", "ZZ9"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument)), writer);
             }
 
             sw.Stop();
@@ -204,7 +205,7 @@ namespace SdmxApiTests
             sw.Restart();
             using (FileStream writer = File.OpenWrite(output))
             {
-                writingManager.WriteStructure(immutableInstance, new HeaderImpl("ZZ9", "ZZ9"), StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument), writer);
+                writingManager.WriteStructure(immutableInstance, new HeaderImpl("ZZ9", "ZZ9"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), writer);
             }
 
             sw.Stop();

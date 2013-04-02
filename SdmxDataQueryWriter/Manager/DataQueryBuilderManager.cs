@@ -1,0 +1,37 @@
+﻿// -----------------------------------------------------------------------
+// <copyright file="DataQueryBuilderManager.cs" company="Eurostat">
+// TODO: Update copyright text.
+// </copyright>
+// -----------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.QueryBuilder.Manager
+{
+    using Org.Sdmxsource.Sdmx.Api.Factory;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Query;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+    using Org.Sdmxsource.Sdmx.Api.Model.Query;
+
+    /// <summary>
+    /// TODO: Update summary.
+    /// </summary>
+    public class DataQueryBuilderManager : IDataQueryBuilderManager
+    {
+        private readonly IDataQueryFactory _dataDataQueryFactory;
+
+        public DataQueryBuilderManager(IDataQueryFactory dataQueryFactory)
+        {
+            this._dataDataQueryFactory = dataQueryFactory;
+        }
+        
+        public T BuildDataQuery<T>(IDataQuery dataQuery, IDataQueryFormat<T> dataQueryFormat)
+        {
+            var builder = this._dataDataQueryFactory.GetDataQueryBuilder(dataQueryFormat);
+            if (builder != null)
+            {
+                return builder.BuildDataQuery(dataQuery);
+            }
+
+            return default(T);
+        }
+    }
+}

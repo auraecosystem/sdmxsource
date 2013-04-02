@@ -16,7 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
     /// <summary>
     /// Responsible for building a Data Query that can be used to query services external to the SdmxSource framework
     /// </summary>
-    public interface IDataQueryBuilder<T>
+    public interface IDataQueryBuilder<out T>
     {
         /// <summary>
         /// Builds a DataQuery that matches the passed in format
