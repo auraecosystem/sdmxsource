@@ -1,15 +1,11 @@
-﻿// -----------------------------------------------------------------------
-// <copyright file="QueryMessageV2Format.cs" company="Microsoft">
+// -----------------------------------------------------------------------
+// <copyright file="QueryMessageV2Format.cs" company="Eurostat">
 // TODO: Update copyright text.
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace SdmxDataQueryWriter
+namespace Org.Sdmxsource.Sdmx.QueryBuilder.Model
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
     using System.Xml.Linq;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Query;

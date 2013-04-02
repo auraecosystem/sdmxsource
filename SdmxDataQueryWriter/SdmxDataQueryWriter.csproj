@@ -8,7 +8,7 @@
     <ProjectGuid>{5F072C72-F6D4-4507-BB22-EBB8194FE7CF}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>SdmxDataQueryWriter</RootNamespace>
+    <RootNamespace>Org.Sdmxsource.Sdmx.QueryBuilder</RootNamespace>
     <AssemblyName>SdmxDataQueryWriter</AssemblyName>
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
@@ -40,11 +40,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="DataQueryBuilder.cs" />
+    <Compile Include="Builder\DataQueryBuilder.cs" />
     <Compile Include="Manager\DataQueryBuilderManager.cs" />
     <Compile Include="Factory\DataQueryFactory.cs" />
+    <Compile Include="Model\QueryMessageV2Format.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="QueryMessageV2Format.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Org.Sdmx.Resources.SdmxMl.Schemas.V20\Org.Sdmx.Resources.SdmxMl.Schemas.V20.csproj">
@@ -68,6 +68,7 @@
       <Name>XObjects</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

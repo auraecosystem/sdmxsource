@@ -1,4 +1,4 @@
-﻿// --------------------------------------------------------------------------------------------------------------------
+// --------------------------------------------------------------------------------------------------------------------
 // <copyright file="DataQueryBuilder.cs" company="Eurostat">
 //   Date Created : 2013-04-02
 //   //   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
@@ -9,7 +9,7 @@
 //   The data query builder.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace SdmxDataQueryWriter
+namespace Org.Sdmxsource.Sdmx.QueryBuilder.Builder
 {
     using System;
     using System.Collections.Generic;
