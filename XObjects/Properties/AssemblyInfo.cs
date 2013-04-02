@@ -35,3 +35,6 @@ using System.Runtime.InteropServices;
 //
 // [assembly: AssemblyVersion("1.0.0.0")]
 // [assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersionAttribute("0.2.0.0")]
+[assembly: AssemblyFileVersionAttribute("0.2.0.0")]
+[assembly: AssemblyTitleAttribute("XObjects")]
