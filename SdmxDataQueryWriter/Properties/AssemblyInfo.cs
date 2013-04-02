@@ -1,5 +1,18 @@
-﻿using System.Reflection;
-using System.Runtime.CompilerServices;
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="AssemblyInfo.cs" company="Eurostat">
+//   Date Created : 2013-04-02
+//   //   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
+//   //   Licensed under the European Union Public License (EUPL) version 1.1. 
+//   //   If you do not accept this license, you are not allowed to make any use of this file.
+// </copyright>
+// <summary>
+//   AssemblyInfo.cs
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+using System;
+using System.Reflection;
+using System.Resources;
 using System.Runtime.InteropServices;
 
 // General Information about an assembly is controlled through the following 
@@ -8,9 +21,9 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTitle("SdmxDataQueryWriter")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Microsoft")]
+[assembly: AssemblyCompany("Eurostat")]
 [assembly: AssemblyProduct("SdmxDataQueryWriter")]
-[assembly: AssemblyCopyright("Copyright © Microsoft 2013")]
+[assembly: AssemblyCopyright("Copyright © Eurostat 2013")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -23,14 +36,14 @@ using System.Runtime.InteropServices;
 [assembly: Guid("03f03939-86ea-43ff-affc-c4ff7aecad92")]
 
 // Version information for an assembly consists of the following four values:
-//
 //      Major Version
 //      Minor Version 
 //      Build Number
 //      Revision
-//
 // You can specify all the values or you can default the Build and Revision Numbers 
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
 [assembly: AssemblyVersion("1.0.0.0")]
 [assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: CLSCompliant(true)]
+[assembly: NeutralResourcesLanguage("en")]
