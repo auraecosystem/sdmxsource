@@ -32,7 +32,6 @@ namespace SdmxApiTests
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Util.Io;
 
-    using SdmxDataQueryWriter;
 
     /// <summary>
     /// The test data query parser.

@@ -35,6 +35,7 @@ namespace SdmxApiTests
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Util.Extensions;
@@ -113,7 +114,7 @@ namespace SdmxApiTests
                                                    AttachmentLevel = AttributeAttachmentLevel.DimensionGroup, 
                                                    AssignmentStatus = AttributeAssignmentStatus.Mandatory.ToString()
                                                };
-                attributeMutableCore.DimensionReference.AddAll(dimList);
+                attributeMutableCore.DimensionReferences.AddAll(dimList);
                 mutable.AddAttribute(attributeMutableCore);
 
                 mutable.PrimaryMeasure = new PrimaryMeasureMutableCore { ConceptRef = obsConcept.AsReference };
@@ -136,8 +137,8 @@ namespace SdmxApiTests
 
                 IDataStructureObject dataStructureObject = mutable.ImmutableInstance;
                 IList<IDatasetStructureReference> structures = new List<IDatasetStructureReference> { new DatasetStructureReferenceCore(dataStructureObject.AsReference) };
-                IList<IParty> receiver = new List<IParty> { new PartyCore(new Dictionary<string, string>(), "ZZ9", new List<IContact>(), null) };
-                var sender = new PartyCore(new Dictionary<string, string> { { "en", "TEST SENDER" } }, "ZZ1", null, null);
+                IList<IParty> receiver = new List<IParty> { new PartyCore(new List<ITextTypeWrapper>(), "ZZ9", new List<IContact>(), null) };
+                var sender = new PartyCore( new List<ITextTypeWrapper>() { new TextTypeWrapperImpl( "en", "TEST SENDER", null)}, "ZZ1", null, null);
                 IHeader header = new HeaderImpl(
                     null, 
                     structures, 
@@ -149,15 +150,15 @@ namespace SdmxApiTests
                     DateTime.Now, 
                     DateTime.Now, 
                     null, 
-                    null, 
-                    new Dictionary<string, string> { { "en", "test header name" } }, 
-                    new Dictionary<string, string> { { "en", "source 1" } }, 
+                    null,
+                    new List<ITextTypeWrapper>() { new TextTypeWrapperImpl("en", "test header name", null) },
+                    new List<ITextTypeWrapper>() { new TextTypeWrapperImpl("en", "source 1", null) }, 
                     receiver, 
                     sender, 
                     true);
                 dataWriter.WriteHeader(header);
 
-                dataWriter.StartDataset(TODO, dataStructureObject, null, TODO);
+                dataWriter.StartDataset(null, dataStructureObject, null);
                 var sw = new Stopwatch();
                 sw.Start();
                 var series = from f in freqCl.Items from ad in adjCl.Items from ac in actCl.Items select new { f, ad, ac };
@@ -170,7 +171,7 @@ namespace SdmxApiTests
                 sw.Start();
                 foreach (var key in series)
                 {
-                    dataWriter.StartSeries(TODO);
+                    dataWriter.StartSeries();
                     dataWriter.WriteSeriesKeyValue(freqConcept.Id, key.f.Id);
                     dataWriter.WriteSeriesKeyValue(adjustmentConcept.Id, key.ad.Id);
                     dataWriter.WriteSeriesKeyValue(activityConcpet.Id, key.ac.Id);
@@ -210,7 +211,7 @@ namespace SdmxApiTests
                     for (int i = 0; i < 100; i++)
                     {
                         string period = getPeriod(i);
-                        dataWriter.WriteObservation(period, TODO, i.ToString(CultureInfo.InvariantCulture), TODO);
+                        dataWriter.WriteObservation(period, i.ToString(CultureInfo.InvariantCulture));
                     }
                 }
 
@@ -279,7 +280,7 @@ namespace SdmxApiTests
                                                AttachmentLevel = AttributeAttachmentLevel.DimensionGroup, 
                                                AssignmentStatus = AttributeAssignmentStatus.Mandatory.ToString()
                                            };
-            attributeMutableCore.DimensionReference.AddAll(dimList);
+            attributeMutableCore.DimensionReferences.AddAll(dimList);
             mutable.AddAttribute(attributeMutableCore);
 
             var obsStatusMutable = new AttributeMutableCore
@@ -294,8 +295,8 @@ namespace SdmxApiTests
             mutable.PrimaryMeasure = new PrimaryMeasureMutableCore { ConceptRef = obsConcept.AsReference };
             IDataStructureObject dataStructureObject = mutable.ImmutableInstance;
             IList<IDatasetStructureReference> structures = new List<IDatasetStructureReference> { new DatasetStructureReferenceCore(dataStructureObject.AsReference) };
-            IList<IParty> receiver = new List<IParty> { new PartyCore(new Dictionary<string, string>(), "ZZ9", new List<IContact>(), null) };
-            var sender = new PartyCore(new Dictionary<string, string> { { "en", "TEST SENDER" } }, "ZZ1", null, null);
+            IList<IParty> receiver = new List<IParty> { new PartyCore(new List<ITextTypeWrapper>(), "ZZ9", new List<IContact>(), null) };
+            var sender = new PartyCore( new List<ITextTypeWrapper>() { new TextTypeWrapperImpl("en", "TEST SENDER", null) }, "ZZ1", null, null);
             IHeader header = new HeaderImpl(
                 null, 
                 structures, 
@@ -308,8 +309,8 @@ namespace SdmxApiTests
                 DateTime.Now, 
                 null, 
                 null, 
-                new Dictionary<string, string> { { "en", "test header name" } }, 
-                new Dictionary<string, string> { { "en", "source 1" } }, 
+                new List<ITextTypeWrapper>() { new TextTypeWrapperImpl( "en", "test header name", null ) }, 
+                new List<ITextTypeWrapper>() { new TextTypeWrapperImpl( "en", "source 1", null ) }, 
                 receiver, 
                 sender, 
                 true);
@@ -329,10 +330,10 @@ namespace SdmxApiTests
                 IDataWriterEngine dataWriter = new GesmesTimeSeriesWriter(stream, dataStructureObject, useTimeRangeTechnique);
                 dataWriter.WriteHeader(header);
 
-                dataWriter.StartDataset(TODO, dataStructureObject, null, TODO);
+                dataWriter.StartDataset(null, dataStructureObject, null);
                 foreach (var key in series)
                 {
-                    dataWriter.StartSeries(TODO);
+                    dataWriter.StartSeries();
                     dataWriter.WriteSeriesKeyValue(freqConcept.Id, key.f.Id);
                     dataWriter.WriteSeriesKeyValue(adjustmentConcept.Id, key.ad.Id);
                     dataWriter.WriteSeriesKeyValue(activityConcpet.Id, key.ac.Id);
@@ -372,7 +373,7 @@ namespace SdmxApiTests
                     for (int i = 0; i < 100; i++)
                     {
                         string period = getPeriod(i);
-                        dataWriter.WriteObservation(period, TODO, i.ToString(CultureInfo.InvariantCulture), TODO);
+                        dataWriter.WriteObservation(period, i.ToString(CultureInfo.InvariantCulture));
                         dataWriter.WriteAttributeValue(obsStatusConcept.Id, "A");
                     }
                 }
