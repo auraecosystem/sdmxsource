@@ -93,7 +93,7 @@ namespace Org.Sdmxsource.Sdmx.QueryBuilder.Builder
             ProcessDataWhere(queryType, query);
 
             queryMessage.Query = queryType;
-            return new XDocument(queryMessage.Untyped);
+            return new XDocument(new QueryMessage(queryMessage).Untyped);
         }
 
         #endregion
