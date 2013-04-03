@@ -55,24 +55,7 @@ namespace Org.Sdmxsource.Sdmx.QueryBuilder.Builder
 
         #region Constructors and Destructors
 
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="DataQueryBuilder" /> class.
-        /// </summary>
-        public DataQueryBuilder()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="DataQueryBuilder"/> class.
-        /// </summary>
-        /// <param name="header">
-        /// The header.
-        /// </param>
-        public DataQueryBuilder(IHeader header)
-            : this(header, null)
-        {
-        }
-
+       
         /// <summary>
         /// Initializes a new instance of the <see cref="DataQueryBuilder"/> class.
         /// </summary>
@@ -83,7 +66,6 @@ namespace Org.Sdmxsource.Sdmx.QueryBuilder.Builder
         /// The header Xml Builder.
         /// </param>
         public DataQueryBuilder(IHeader header, IBuilder<HeaderType, IHeader> headerXmlBuilder)
-            : this()
         {
             this._headerXmlBuilder = headerXmlBuilder;
             this._header = header;
@@ -104,7 +86,9 @@ namespace Org.Sdmxsource.Sdmx.QueryBuilder.Builder
         /// </returns>
         public XDocument BuildDataQuery(IDataQuery query)
         {
-            var queryMessage = new QueryMessageType { Header = this._headerXmlBuilder.Build(this._header ?? new HeaderImpl(UnknownId, UnknownId)) };
+            var queryMessage = new QueryMessageType();
+            queryMessage.Header = this._headerXmlBuilder.Build(this._header);
+
             var queryType = new QueryType();
             ProcessDataWhere(queryType, query);
 
