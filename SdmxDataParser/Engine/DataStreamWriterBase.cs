@@ -245,8 +245,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
 
         /// <summary>
         ///     Gets or sets a value indicating whether the
-        ///     <see
-        ///         cref="DataWriterEngineBase.StartDataset(Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure.IDataStructureObject,Org.Sdmxsource.Sdmx.Api.Model.Header.IDatasetHeader)" />
+        ///     <see cref="DataWriterEngineBase.StartDataset" />
         ///     has been called
         /// </summary>
         protected bool StartedDataSet
@@ -270,19 +269,25 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// Starts a dataset with the data conforming to the DSD
         /// </summary>
         /// <param name="dataflow">
+        /// dataflow (optional) The dataflow can be provided to give extra information about the dataset
+        /// </param>
+        /// <param name="dataStructure">
         /// The <see cref="IDataStructureObject"/> for which the dataset will be created
         /// </param>
         /// <param name="header">
         /// The <see cref="IDatasetHeader"/> of the dataset
+        /// </param>
+        /// <param name="annotations">
+        /// The annotations.
         /// </param>
         /// <exception cref="System.ArgumentNullException">
         /// if the <paramref name="dataflow"/> is null
         /// </exception>
         public virtual void StartDataset(IDataflowObject dataflow, IDataStructureObject dataStructure, IDatasetHeader header, params IAnnotation[] annotations)
         {
-            if (dataflow == null)
+            if (dataStructure == null)
             {
-                throw new ArgumentNullException("dataflow");
+                throw new ArgumentNullException("dataStructure");
             }
 
             this._keyFamilyBean = dataStructure;

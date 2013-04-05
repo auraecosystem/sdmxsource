@@ -321,28 +321,32 @@ namespace Estat.Sri.SdmxDataParser.Engine
                 throw new InvalidOperationException(Resources.ErrorStartGroupNotCalledOrStartSeriesStarted);
             }
         }
+
+        /// <summary>
+        /// Writes an observation, the observation concept is assumed to be that which has been defined to be at the observation level (as declared in the start dataset method DatasetHeaderObject).
+        /// </summary>
+        /// <param name="obsConceptValue">May be the observation time, or the cross section value </param>
+        /// <param name="obsValue">The observation value - can be numerical</param>
+        /// <param name="annotations">Any additional annotations that are attached to the observation, can be null if no annotations exist</param>
         public override void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            string obsConcept = string.Empty;
-            
-            if (this.IsTwoPointOne)
-            {
-                obsConcept = _dimensionAtObservation;
-            }
-            else
-            {
-                ConceptRefUtil.GetConceptId(this.KeyFamily.TimeDimension.ConceptRef);
-            }
+            string obsConcept = this.IsTwoPointOne ? this._dimensionAtObservation : ConceptRefUtil.GetConceptId(this.KeyFamily.TimeDimension.ConceptRef);
+
             this.WriteObservation(obsConcept, obsConceptValue, obsValue, annotations);
         }
 
         /// <summary>
-        /// Write the <paramref name="obsIdValue"/> and the <paramref name="primaryMeasureValue"/>
+        /// Writes an Observation value against the current series.
+        ///     <p/>
+        ///     The current series is determined by the latest writeKeyValue call,
+        ///     If this is a cross sectional dataset, then the <paramref name="observationConceptId"/> is expected to be the cross sectional concept value - for example if this is cross sectional on Country the id may be "FR"
+        ///     If this is a time series dataset then the <paramref name="observationConceptId"/> is expected to be the observation time - for example 2006-12-12
+        ///     <p/>
         /// </summary>
         /// <param name="observationConceptId"> </param>
         /// <param name="obsConceptValue"> </param>
         /// <param name="primaryMeasureValue">
-        /// The primary measure value
+        /// the observation value - can be numerical
         /// </param>
         /// <param name="annotations"> </param>
         public override void WriteObservation(string observationConceptId, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)
@@ -360,7 +364,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
 
             this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Obs);
             string obsValue = string.IsNullOrEmpty(primaryMeasureValue) ? this.DefaultObs : primaryMeasureValue;
-            this._writeObservationMethod(observationConceptId);
+            this._writeObservationMethod(obsConceptValue);
 
             if (!string.IsNullOrEmpty(obsValue))
             {
@@ -423,6 +427,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
             {
                 return;
             }
+
             this._dimensionAtObservation = this.GetDimensionAtObservation(header);
 
             this.WriteStartElement(this.Namespaces.Message, ElementNameTable.DataSet);

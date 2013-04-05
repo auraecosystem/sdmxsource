@@ -215,8 +215,13 @@ namespace Estat.Sri.SdmxDataParser.Engine
                 throw new InvalidOperationException("Can not WriteGroupKeyValue, not in a group");
             }
         }
-       
-        //TODO:  Check this with Tasos
+
+        /// <summary>
+        /// Writes an observation, the observation concept is assumed to be that which has been defined to be at the observation level (as declared in the start dataset method DatasetHeaderObject).
+        /// </summary>
+        /// <param name="obsConceptValue">May be the observation time, or the cross section value </param>
+        /// <param name="obsValue">The observation value - can be numerical</param>
+        /// <param name="annotations">Any additional annotations that are attached to the observation, can be null if no annotations exist</param>
         public virtual void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
             this.CheckDataSet("Can not WriteObservation, no call has been made to StartDataset");

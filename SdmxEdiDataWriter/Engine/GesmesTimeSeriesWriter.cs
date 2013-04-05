@@ -314,19 +314,24 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <summary>
         /// Starts a dataset with the data conforming to the DSD
         /// </summary>
-        /// <param name="dataflow"> </param>
+        /// <param name="dataflow">dataflow (optional) The dataflow can be provided to give extra information about the dataset </param>
         /// <param name="dsd">
         /// The data structure object.
         /// </param>
         /// <param name="header">
         /// Dataset header
         /// </param>
-        /// <param name="annotations"> </param>
+        /// <param name="annotations"> (optional) any additional annotations that are attached to the dataset, can be null if no annotations exist</param>
         /// <exception cref="System.ArgumentException">
         /// if the <paramref name="dsd"/> is null
         /// </exception>
         public void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
         {
+            if (dsd == null)
+            {
+                throw new ArgumentNullException("dsd");
+            }
+
             this.ParseAction(this._header.Action ?? header.Action);
             this._headerWriter = new GesmesHeaderWriter(this._writer, dsd, this._header);
             this._headerWriter.WriteHeader(this._isDeleteMessage);
@@ -445,35 +450,26 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Write the <paramref name="timeValue"/> and the <paramref name="primaryMeasureValue"/>
+        /// Writes an Observation value against the current series.
+        ///     <p/>
+        ///     The current series is determined by the latest writeKeyValue call,
+        ///     If this is a cross sectional dataset, then the obsConcept is expected to be the cross sectional concept value - for example if this is cross sectional on Country the id may be "FR"
+        ///     If this is a time series dataset then the obsConcept is expected to be the observation time - for example 2006-12-12
+        ///     <p/>
+        ///     Validates the following:
+        ///     <ul>
+        ///         <li>The obsTime string format is one of an allowed SDMX time format</li>
+        ///         <li>The obsTime does not replicate a previously reported obsTime for the current series</li>
+        ///     </ul>
         /// </summary>
-        /// <param name="timeValue">
-        /// The time period value
+        /// <param name="observationConceptId">the concept id for the observation, for example 'COUNTRY'.  If this is a Time Series, then the id will be DimensionBean.TIME_DIMENSION_FIXED_ID. </param>
+        /// <param name="obsConceptValue">may be the observation time, or the cross section value </param>
+        /// <param name="obsValue"> The observation value - can be numerical
         /// </param>
-        /// <param name="obsConceptValue"> </param>
-        /// <param name="primaryMeasureValue">
-        /// The primary measure value
-        /// </param>
-        /// <param name="annotations"> </param>
-        public void WriteObservation(string timeValue, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)
+        /// <param name="annotations">Any additional annotations that are attached to the observation, can be null if no annotations exist </param>
+        public void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            this.EndObservation();
-
-            this._startedObservation = true;
-            if (string.IsNullOrEmpty(this._gesmesArrayCell.Frequency))
-            {
-                throw new InvalidOperationException("Frequency value not set");
-            }
-
-            if (this._periodicity == null)
-            {
-                TimeFormat timeFormatFromCodeId = TimeFormat.GetTimeFormatFromCodeId(this._gesmesArrayCell.Frequency);
-                this._periodicity = PeriodicityFactory.Create(timeFormatFromCodeId.EnumType);
-            }
-
-            this._gesmesArrayCell.Observation.TimePeriod = GesmesHelper.GetPeriodValue(timeValue);
-            this._gesmesArrayCell.Observation.ObservationValue = GesmesHelper.GetObsValue(
-                primaryMeasureValue, this._defaultObs);
+           throw new NotImplementedException("GESMES/TS does not support this method.");
         }
 
         /// <summary>
@@ -497,14 +493,39 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <param name="sdmxSwTimeFormat">
         /// the time format to format the <paramref name="obsTime"/> in when converting to a string
         /// </param>
+        /// <param name="annotations">
+        /// The annotations.
+        /// </param>
         public void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat, params IAnnotation[] annotations)
         {
             this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat.EnumType), obsValue, annotations);
         }
 
+        /// <summary>
+        /// Writes an observation, the observation concept is assumed to be that which has been defined to be at the observation level (as declared in the start dataset method DatasetHeaderObject).
+        /// </summary>
+        /// <param name="obsConceptValue">May be the observation time, or the cross section value </param>
+        /// <param name="obsValue">The observation value - can be numerical</param>
+        /// <param name="annotations">Any additional annotations that are attached to the observation, can be null if no annotations exist</param>
         public void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-           //no implementation
+            this.EndObservation();
+
+            this._startedObservation = true;
+            if (string.IsNullOrEmpty(this._gesmesArrayCell.Frequency))
+            {
+                throw new InvalidOperationException("Frequency value not set");
+            }
+
+            if (this._periodicity == null)
+            {
+                TimeFormat timeFormatFromCodeId = TimeFormat.GetTimeFormatFromCodeId(this._gesmesArrayCell.Frequency);
+                this._periodicity = PeriodicityFactory.Create(timeFormatFromCodeId.EnumType);
+            }
+
+            this._gesmesArrayCell.Observation.TimePeriod = GesmesHelper.GetPeriodValue(obsConceptValue);
+            this._gesmesArrayCell.Observation.ObservationValue = GesmesHelper.GetObsValue(
+                obsValue, this._defaultObs);
         }
 
         /// <summary>
