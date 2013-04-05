@@ -68,7 +68,7 @@ namespace ReUsingExamples.DataQuery
             {
                 Console.WriteLine("Dataflow: {0}", dataQuery.Dataflow.Id);
                 Console.WriteLine("DSD: {0}", dataQuery.DataStructure.Id);
-                Console.WriteLine("Maximum number of observations (DefaultLimit): {0}", dataQuery.MaxNumberObs);
+                Console.WriteLine("Maximum number of observations (DefaultLimit): {0}", dataQuery.FirstNObservations);
                 Console.WriteLine("Has selections: {0}", dataQuery.HasSelections());
                 Console.WriteLine("(");
                 foreach (var selectionGroup in dataQuery.SelectionGroups)
@@ -87,7 +87,7 @@ namespace ReUsingExamples.DataQuery
 
                     foreach (var selection in selectionGroup.Selections)
                     {
-                        var s = selection.HasMultipleValues() ? string.Join(" OR ", selection.Values) : selection.Value;
+                        var s = selection.HasMultipleValues ? string.Join(" OR ", selection.Values) : selection.Value;
                         Console.WriteLine("{0} = ( {1} )", selection.ComponentId, s);
                         Console.WriteLine(" AND ");
                     }

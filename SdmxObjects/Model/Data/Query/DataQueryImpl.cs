@@ -55,11 +55,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         private readonly ISdmxDate _lastUpdated;
 
         /// <summary>
-        ///   The _max obs.
-        /// </summary>
-        private readonly int _maxObs;
-
-        /// <summary>
         ///   The _order asc.
         /// </summary>
         private readonly bool _orderAsc;
@@ -67,21 +62,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <summary>
         ///   The _data query detail.
         /// </summary>
-        private DataQueryDetail _dataQueryDetail;
+        private readonly DataQueryDetail _dataQueryDetail;
 
         /// <summary>
         ///   The _data structure.
         /// </summary>
-        private IDataStructureObject _dataStructure;
+        private readonly IDataStructureObject _dataStructure;
 
         /// <summary>
         ///   The _dataflow.
         /// </summary>
-        private IDataflowObject _dataflow;
+        private readonly IDataflowObject _dataflow;
 
-        private int _firstNObs;
+        private readonly int _firstNObs;
 
-        private int _lastNObs;
+        private readonly int _lastNObs;
 
         #endregion
 
@@ -187,19 +182,41 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        ///   Full Constructor
+        /// Initializes a new instance of the <see cref="DataQueryImpl"/> class.
         /// </summary>
-        /// <param name="dataStructure"> </param>
-        /// <param name="lastUpdated"> </param>
-        /// <param name="dataQueryDetail"> </param>
-        /// <param name="firstNObs"> </param>
-        /// <param name="lastNObs"> </param>
-        /// <param name="dataProviders"> </param>
-        /// <param name="dataflow"> </param>
-        /// <param name="dimensionAtObservation"> </param>
-        /// <param name="selections"> </param>
-        /// <param name="dateFrom"> </param>
-        /// <param name="dateTo"> </param>
+        /// <param name="dataStructure">
+        /// The data structure.
+        /// </param>
+        /// <param name="lastUpdated">
+        /// The last updated.
+        /// </param>
+        /// <param name="dataQueryDetail">
+        /// The data query detail.
+        /// </param>
+        /// <param name="firstNObs">
+        /// The first n obs.
+        /// </param>
+        /// <param name="lastNObs">
+        /// The last n obs.
+        /// </param>
+        /// <param name="dataProviders">
+        /// The data providers.
+        /// </param>
+        /// <param name="dataflow">
+        /// The dataflow.
+        /// </param>
+        /// <param name="dimensionAtObservation">
+        /// The dimension at observation.
+        /// </param>
+        /// <param name="selections">
+        /// The selections.
+        /// </param>
+        /// <param name="dateFrom">
+        /// The date from.
+        /// </param>
+        /// <param name="dateTo">
+        /// The date to.
+        /// </param>
         public DataQueryImpl(
             IDataStructureObject dataStructure,
             ISdmxDate lastUpdated,
@@ -461,28 +478,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             get
             {
                 return _firstNObs;
-            }
-        }
-
-        /// <summary>
-        ///   Gets the max number obs.
-        /// </summary>
-        public virtual int MaxNumberObs
-        {
-            get
-            {
-                return this._maxObs;
-            }
-        }
-
-        /// <summary>
-        ///   Gets a value indicating whether order asc.
-        /// </summary>
-        public virtual bool OrderAsc
-        {
-            get
-            {
-                return this._orderAsc;
             }
         }
 

@@ -132,7 +132,7 @@ namespace SdmxApiTests
                 Assert.NotNull(query);
                 Assert.NotNull(query.Dataflow);
                 Assert.NotNull(query.DataStructure);
-                Assert.AreEqual(expectedResult, query.MaxNumberObs);
+                Assert.AreEqual(expectedResult, query.FirstNObservations);
             }
         }
 

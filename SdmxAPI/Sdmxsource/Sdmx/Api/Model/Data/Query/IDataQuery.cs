@@ -91,22 +91,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         int FirstNObservations { get; }
 
         /// <summary>
-        ///     Gets the maximum number of observations to return for each series key.
-        ///     <p />
-        ///     Depending on the order (<c>isOrderAsc</c>) specified, this will either return the last N observations or the first N observations
-        ///     Gets null if unspecified
-        /// </summary>
-        /// <value> </value>
-        int MaxNumberObs { get; }
-
-        /// <summary>
-        ///     Gets a value indicating whether the the query is to return the results in date ascending order,
-        ///     false if the response is required in date descending order
-        /// </summary>
-        /// <value> </value>
-        bool OrderAsc { get; }
-
-        /// <summary>
         ///     Gets a copy of all the selection groups
         /// </summary>
         /// <value> </value>

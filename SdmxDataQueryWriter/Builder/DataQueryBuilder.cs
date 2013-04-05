@@ -308,9 +308,9 @@ namespace Org.Sdmxsource.Sdmx.QueryBuilder.Builder
             queryType.DataWhere.Add(dataWhereType);
 
             // add default limit. TODO change this when http://www.metadatatechnology.com/mantis/view.php?id=1506 is solved.
-            if (query.MaxNumberObs > 0)
+            if (query.FirstNObservations > 0)
             {
-                queryType.defaultLimit = query.MaxNumberObs;
+                queryType.defaultLimit = query.FirstNObservations;
             }
 
             var root = new AndType();
