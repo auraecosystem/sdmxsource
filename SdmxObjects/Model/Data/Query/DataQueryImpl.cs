@@ -300,6 +300,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             ValidateQuery();
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataQueryImpl"/> class.
+        /// </summary>
+        /// <param name="dataStructure">
+        /// The data structure.
+        /// </param>
+        /// <param name="lastUpdated">
+        /// The last updated.
+        /// </param>
+        /// <param name="dataQueryDetail">
+        /// The data query detail.
+        /// </param>
+        /// <param name="maxObs">
+        /// The max obs.
+        /// </param>
+        /// <param name="orderAsc">
+        /// If the order is ascending.
+        /// </param>
+        /// <param name="dataProviders">
+        /// The data providers.
+        /// </param>
+        /// <param name="dataflow">
+        /// The dataflow.
+        /// </param>
+        /// <param name="dimensionAtObservation">
+        /// The dimension at observation.
+        /// </param>
+        /// <param name="selectionGroup">
+        /// The selection group.
+        /// </param>
         public DataQueryImpl(
             IDataStructureObject dataStructure,
             ISdmxDate lastUpdated,
