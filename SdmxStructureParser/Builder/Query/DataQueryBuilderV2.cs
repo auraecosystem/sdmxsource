@@ -54,9 +54,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 // TODO java 0.9.9 no support for default limit. Opened : http://www.metadatatechnology.com/mantis/view.php?id=1427
                 DataQueryProcessor dataQueryProcessor = null;
                 
-                int limit;
-                dataQueryProcessor = !int.TryParse(queryType.defaultLimit.ToString(), out limit) ? new DataQueryProcessor() : new DataQueryProcessor(limit);
-                
+                if (queryType.defaultLimit.HasValue && queryType.defaultLimit.Value < int.MaxValue)
+                {
+                    int limit = decimal.ToInt32(queryType.defaultLimit.Value);
+                    dataQueryProcessor = new DataQueryProcessor(limit);
+                }
+                else
+                {
+                   dataQueryProcessor = new DataQueryProcessor(); 
+                }
 
                 returnList.Add(dataQueryProcessor.BuildDataQuery(dataWhere, structureRetrievalManager));
             }
