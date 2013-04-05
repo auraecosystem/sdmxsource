@@ -56,6 +56,10 @@
       <Project>{ECC53B22-BD93-49FF-8575-1DDFA2FE9A04}</Project>
       <Name>SdmxObjects</Name>
     </ProjectReference>
+    <ProjectReference Include="..\SdmxStructureParser\SdmxStructureParser.csproj">
+      <Project>{E5923FA6-6095-4560-8B2C-8CA64E744DB4}</Project>
+      <Name>SdmxStructureParser</Name>
+    </ProjectReference>
     <ProjectReference Include="..\XObjects\XObjects.csproj">
       <Project>{29FF8E34-FD09-47DF-8F6C-DF847E4B3AAB}</Project>
       <Name>XObjects</Name>
