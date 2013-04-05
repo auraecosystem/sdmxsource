@@ -680,7 +680,14 @@ namespace Xml.Schema.Linq {
                 stringValue = XmlConvert.ToString((DateTime)value, XmlDateTimeSerializationMode.RoundtripKind);
             }
             else {
-                stringValue = (string)datatype.ChangeType(value, XTypedServices.typeOfString);
+
+                // HACK because of :
+                // Xml type 'xdt:anyAtomicType' does not support Clr type 'String'.
+                stringValue = value as string;
+                if (datatype.TypeCode != XmlTypeCode.AnyAtomicType || stringValue == null)
+                {
+                    stringValue = (string)datatype.ChangeType(value, XTypedServices.typeOfString);
+                }
             }
             return stringValue;
         }
