@@ -2653,10 +2653,10 @@
 				<structure:TextFormat textType="String"/>
 			</structure:TimeDimension>
 			<structure:Group id="Sibling">
-				<structure:DimensionRefs>REF_AREA</structure:DimensionRefs>
-				<structure:DimensionRefs>CPI_ITEM</structure:DimensionRefs>
-				<structure:DimensionRefs>CPI_SUFFIX</structure:DimensionRefs>
-				<structure:DimensionRefs>IND_REF_YEAR</structure:DimensionRefs>				
+				<structure:DimensionRef>REF_AREA</structure:DimensionRef>
+				<structure:DimensionRef>CPI_ITEM</structure:DimensionRef>
+				<structure:DimensionRef>CPI_SUFFIX</structure:DimensionRef>
+				<structure:DimensionRef>IND_REF_YEAR</structure:DimensionRef>				
 			</structure:Group>
 			<structure:PrimaryMeasure conceptRef="OBS_VALUE" conceptSchemeRef="USUAL_CONCEPTS" conceptSchemeAgency="ESTAT" conceptSchemeVersion="1.0">
 				<structure:TextFormat textType="Double"/>
