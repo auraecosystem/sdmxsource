@@ -136,6 +136,9 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Query\IDataQueryBuilderManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Query\IStructureQueryBuilderManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ArtefactUrl.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Data\ISdmxDataRetrievalReader.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Data\ISdmxDataRetrievalWithStream.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Data\ISdmxDataRetrievalWithWriter.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ICategorisationRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IConstraintRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ICrossReferenceRetrievalManager.cs" />
