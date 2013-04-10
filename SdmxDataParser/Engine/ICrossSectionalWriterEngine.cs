@@ -21,25 +21,6 @@ namespace Estat.Sri.SdmxDataParser.Engine
     /// </example>
     public interface ICrossSectionalWriterEngine : IWriterEngine
     {
-        #region Public Properties
-
-        /// <summary>
-        ///     Gets the total number of Cross Sectional Observations Written.
-        /// </summary>
-        int TotalObservationsWritten { get; }
-
-        /// <summary>
-        ///     Gets the total number of Cross Sectional Sections Written.
-        /// </summary>
-        int TotalSectionsWritten { get; }
-
-        /// <summary>
-        ///     Gets the total number of Cross Sectional Groups Written.
-        /// </summary>
-        int TotalXSGroupsWritten { get; }
-
-        #endregion
-
         #region Public Methods and Operators
 
         /// <summary>
