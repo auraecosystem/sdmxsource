@@ -727,21 +727,52 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         #region Methods
 
         /// <summary>
-        /// The deep equals internal.
+        /// Perform a deep equal comparison against <paramref name="maintainableObject"/>
         /// </summary>
         /// <param name="maintainableObject">
-        /// The itemMutableObject. 
+        /// The maintainable object to compare against
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">
+        /// Set to true to compare final properties. 
+        /// These are <see cref="StartDate"/>, <see cref="EndDate"/>, <see cref="IsExternalReference"/>, <see cref="ServiceUrl"/> 
+        /// and <see cref="StructureUrl"/>. Otherwise those are ignored.
+        /// </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        /// True if the <paramref name="maintainableObject"/> deep equals this instance; otherwise false
         /// </returns>
         protected internal bool DeepEqualsInternal(IMaintainableObject maintainableObject, bool includeFinalProperties)
         {
-            // NOTE end date is no verified
-            if (!ObjectUtil.Equivalent(this._startDate, maintainableObject.StartDate))
+            if (maintainableObject == null)
             {
                 return false;
+            }
+
+            if (includeFinalProperties)
+            {
+                if (!ObjectUtil.Equivalent(this._startDate, maintainableObject.StartDate))
+                {
+                    return false;
+                }
+
+                if (!ObjectUtil.Equivalent(this._endDate, maintainableObject.EndDate))
+                {
+                    return false;
+                }
+
+                if (!ObjectUtil.Equivalent(this._isExternalReference, maintainableObject.IsExternalReference))
+                {
+                    return false;
+                }
+
+                if (!ObjectUtil.Equivalent(this._serviceUrl, maintainableObject.ServiceUrl))
+                {
+                    return false;
+                }
+
+                if (!ObjectUtil.Equivalent(this._structureUrl, maintainableObject.StructureUrl))
+                {
+                    return false;
+                }
             }
 
             if (!ObjectUtil.Equivalent(this._agencyId, maintainableObject.AgencyId))
@@ -754,22 +785,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            if (!ObjectUtil.Equivalent(this._isExternalReference, maintainableObject.IsExternalReference))
-            {
-                return false;
-            }
-
-            if (!ObjectUtil.Equivalent(this._serviceUrl, maintainableObject.ServiceUrl))
-            {
-                return false;
-            }
-
-            if (!ObjectUtil.Equivalent(this._structureUrl, maintainableObject.StructureUrl))
-            {
-                return false;
-            }
-
-            return base.DeepEqualsNameable(maintainableObject, includeFinalProperties);
+            return this.DeepEqualsNameable(maintainableObject, includeFinalProperties);
         }
 
         /// <summary>

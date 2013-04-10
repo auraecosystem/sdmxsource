@@ -335,27 +335,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         #region Methods
 
         /// <summary>
-        /// The deep equals internal.
+        /// Perform a deep equal comparison against <paramref name="nameableObject"/>
         /// </summary>
         /// <param name="nameableObject">
-        /// The itemMutableObject. 
+        /// The maintainable object to compare against
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">
+        /// Set to true to compare final properties. 
+        /// These are <see cref="name"/>, <see cref="description"/>. Otherwise those are ignored.
+        /// </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        /// True if the <paramref name="nameableObject"/> deep equals this instance; otherwise false
         /// </returns>
         protected internal bool DeepEqualsNameable(INameableObject nameableObject, bool includeFinalProperties)
         {
-            if(nameableObject == null) return false;
-
-            if (!this.Equivalent(this.name, nameableObject.Names, includeFinalProperties))
+            if (nameableObject == null)
             {
                 return false;
             }
 
-            if (!this.Equivalent(this.description, nameableObject.Descriptions, includeFinalProperties))
+            if (includeFinalProperties)
             {
-                return false;
+                if (!this.Equivalent(this.name, nameableObject.Names, includeFinalProperties))
+                {
+                    return false;
+                }
+
+                if (!this.Equivalent(this.description, nameableObject.Descriptions, includeFinalProperties))
+                {
+                    return false;
+                }
             }
 
             return this.DeepEqualsInternal(nameableObject, includeFinalProperties);
