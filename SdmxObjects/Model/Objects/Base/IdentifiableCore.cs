@@ -436,7 +436,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         protected internal bool DeepEqualsInternal(IIdentifiableObject identifiableObject, bool includeFinalProperties)
         {
-            if (identifiableObject == null) return false;
+            if (identifiableObject == null)
+            {
+                return false;
+            }
 
             if (!ObjectUtil.Equivalent(this._id, identifiableObject.Id))
             {
