@@ -201,14 +201,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 IDataflowObject dataflow = structureRetrievalManager.GetDataflow(flowRef);
                 if (dataflow == null)
                 {
-                    throw new Exception("Dataflow not found: " + flowRef);
+                    throw new ArgumentException("Dataflow not found: " + flowRef, "structureRetrievalManager");
                 }
 
                 IMaintainableRefObject dsdRef = dataflow.DataStructureRef.MaintainableReference;
                 IDataStructureObject dataStructureBean = structureRetrievalManager.GetDataStructure(dsdRef);
                 if (dataStructureBean == null)
                 {
-                    throw new Exception("Data Structure not found: " + dataflow.DataStructureRef);
+                    throw new ArgumentException("Data Structure not found: " + dataflow.DataStructureRef, "structureRetrievalManager");
                 }
 
                 // FUNC Data Provider
