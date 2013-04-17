@@ -12,6 +12,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Factory;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 
     using log4net;
 
@@ -273,7 +274,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                     if (retrievedStructures != null)
                     {
                         IMaintainableObject resolvedReference =
-                            MaintainableUtil<T0>.ResolveReference(
+                            MaintainableUtil<ICodelistObject>.ResolveReference(
                                 retrievedStructures.Codelists, currentBean.AsReference);
                         if (resolvedReference == null)
                         {
