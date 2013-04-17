@@ -1,6 +1,9 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="InMemoryRetrievalManager.cs" company="EUROSTAT">
-//   TODO
+// <copyright file="InMemoryRetrievalManager.cs" company="Eurostat">
+//   Date Created : 2013-01-29
+//   //   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
+//   //   Licensed under the European Union Public License (EUPL) version 1.1. 
+//   //   If you do not accept this license, you are not allowed to make any use of this file.
 // </copyright>
 // <summary>
 //   The local retrieval manager provides interfaces to retrieve structures off an in memory storage of the ISdmxObjects.
@@ -22,17 +25,18 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Categoryscheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Conceptscheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Datastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Metadatastructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
     /// <summary>
@@ -45,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         #region Static Fields
 
         /// <summary>
-        /// The log.
+        ///     The log.
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(InMemoryRetrievalManager));
 
@@ -54,83 +58,95 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         #region Fields
 
         /// <summary>
-        /// The beans.
+        ///     The cross ref control.
         /// </summary>
-        private readonly ISdmxObjects _beans;
+        private readonly ICrossReferenceRetrievalManager _crossRefControl;
 
         /// <summary>
-        /// The cross ref control.
+        ///     The beans.
         /// </summary>
-        private static ICrossReferenceRetrievalManager _crossRefControl;
-
-        /// <summary>
-        /// The structure parsing manager.
-        /// </summary>
-        private IStructureParsingManager structureParsingManager = new ;
+        private readonly ISdmxObjects _sdmxObjects;
 
         #endregion
 
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="InMemoryRetrievalManager"/> class. 
+        /// Initializes a new instance of the <see cref="InMemoryRetrievalManager"/> class.
         ///     Default constructor
         /// </summary>
         public InMemoryRetrievalManager()
         {
-            this._beans = new SdmxObjectsImpl();
+            this._sdmxObjects = new SdmxObjectsImpl();
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="InMemoryRetrievalManager"/> class. 
-        /// Create an in memory retrieval manager using a URI as a seed, the URI may reference a file (local or external on the web) or be a SDMX REST query
+        /// Initializes a new instance of the <see cref="InMemoryRetrievalManager"/> class.
+        ///     Create an in memory retrieval manager using a URI as a seed, the URI may reference a file (local or external on the web) or be a SDMX REST query
         /// </summary>
         /// <param name="seed">
+        /// The <see cref="IReadableDataLocation"/> which points to structural metadata.
         /// </param>
-        public InMemoryRetrievalManager(IReadableDataLocation seed)
+        /// <param name="structureParsingManager">
+        /// The structure Parsing Manager.
+        /// </param>
+        /// <param name="crossReferenceRetrievalManager">
+        /// The cross Reference Retrieval Manager.
+        /// </param>
+        public InMemoryRetrievalManager(IReadableDataLocation seed, IStructureParsingManager structureParsingManager, ICrossReferenceRetrievalManager crossReferenceRetrievalManager)
         {
-            this._beans = new SdmxObjectsImpl();
+            this._sdmxObjects = new SdmxObjectsImpl();
+            this._crossRefControl = crossReferenceRetrievalManager;
             if (seed != null)
             {
-                this._beans = structureParsingManager.ParseStructures(seed).GetStructureBeans(false);
+                this._sdmxObjects = structureParsingManager.ParseStructures(seed).GetStructureObjects(false);
             }
         }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="InMemoryRetrievalManager"/> class.
         /// </summary>
-        /// <param name="beans0">
+        /// <param name="objects">
         /// The beans 0.
         /// </param>
-        /// <param name="crossRefControl1">
-        /// The cross ref control 1.
+        /// <param name="crossReferenceRetrievalManager">
+        /// The cross Reference Retrieval Manager.
         /// </param>
-        public InMemoryRetrievalManager(ISdmxObjects beans0, ICrossReferenceRetrievalManager crossRefControl1)
+        public InMemoryRetrievalManager(ISdmxObjects objects, ICrossReferenceRetrievalManager crossReferenceRetrievalManager)
         {
-            this._beans = new SdmxObjectsImpl();
-            this._beans = beans0;
-            if (this._beans == null)
-            {
-                this._beans = new SdmxObjectsImpl();
-            }
+            this._sdmxObjects = objects ?? new SdmxObjectsImpl();
 
-            this._crossRefControl = crossRefControl1;
+            this._crossRefControl = crossReferenceRetrievalManager;
         }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="InMemoryRetrievalManager"/> class.
         /// </summary>
-        /// <param name="beans0">
+        /// <param name="objects">
         /// The beans 0.
         /// </param>
-        public InMemoryRetrievalManager(ISdmxObjects beans0)
-            : this(beans0, null)
+        /// <param name="structureParsingManager">
+        /// The structure Parsing Manager.
+        /// </param>
+        public InMemoryRetrievalManager(ISdmxObjects objects, IStructureParsingManager structureParsingManager)
+            : this(objects, (ICrossReferenceRetrievalManager)null)
         {
         }
 
         #endregion
 
         #region Public Methods and Operators
+
+        /// <summary>
+        /// Deletes the maintainable structures in the supplied objects
+        /// </summary>
+        /// <param name="maintainable">
+        /// The maintainable.
+        /// </param>
+        public void DeleteStructure(IMaintainableObject maintainable)
+        {
+            this._sdmxObjects.RemoveMaintainable(maintainable);
+        }
 
         /// <summary>
         /// The delete structures.
@@ -140,10 +156,9 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// </param>
         public virtual void DeleteStructures(ISdmxObjects beans0)
         {
-            /* foreach */
-            foreach (IMaintainableObject currentMaint  in  beans0.GetAllMaintinables())
+            foreach (IMaintainableObject currentMaint in beans0.GetAllMaintinables())
             {
-                this._beans.RemoveMaintainable(currentMaint);
+                this._sdmxObjects.RemoveMaintainable(currentMaint);
             }
         }
 
@@ -158,8 +173,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// </returns>
         public virtual IAgency GetAgency(string id)
         {
-            /* foreach */
-            foreach (IAgency currentAgencyBean  in  this._beans.Agencies)
+            foreach (IAgency currentAgencyBean in this._sdmxObjects.Agencies)
             {
                 if (currentAgencyBean.FullId.Equals(id))
                 {
@@ -174,14 +188,14 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get agency scheme bean.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="IAgencyScheme"/>.
         /// </returns>
-        public virtual IAgencyScheme GetAgencySchemeBean(IMaintainableRefObject xref)
+        public virtual IAgencyScheme GetAgencySchemeObject(IMaintainableRefObject xref)
         {
-            IMaintainableObject maint = Util.Objects.MaintainableUtil.ResolveReference(this._beans.AgenciesSchemes, xref);
+            IMaintainableObject maint = MaintainableUtil<IAgencyScheme>.ResolveReference(this._sdmxObjects.AgenciesSchemes, xref);
             return (IAgencyScheme)maint;
         }
 
@@ -189,28 +203,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get agency scheme beans.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{IAgencyScheme}"/>.
         /// </returns>
-        public virtual ISet<IAgencyScheme> GetAgencySchemeBeans(IMaintainableRefObject xref)
+        public virtual ISet<IAgencyScheme> GetAgencySchemeObjects(IMaintainableRefObject xref)
         {
-            return this._beans.GetAgenciesSchemes(xref);
+            return this._sdmxObjects.GetAgenciesSchemes(xref);
         }
 
         /// <summary>
         /// The get attachment constraint.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="IAttachmentConstraintObject"/>.
         /// </returns>
         public virtual IAttachmentConstraintObject GetAttachmentConstraint(IMaintainableRefObject xref)
         {
-            IMaintainableObject maint = Util.Objects.MaintainableUtil.ResolveReference(this._beans.AttachmentConstraints, xref);
+            IMaintainableObject maint = MaintainableUtil<IAttachmentConstraintObject>.ResolveReference(this._sdmxObjects.AttachmentConstraints, xref);
             return (IAttachmentConstraintObject)maint;
         }
 
@@ -218,39 +232,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get attachment constraints.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{IAttachmentConstraintObject}"/>.
         /// </returns>
         public virtual ISet<IAttachmentConstraintObject> GetAttachmentConstraints(IMaintainableRefObject xref)
         {
-            return this._beans.GetAttachmentConstraints(xref);
-        }
-
-        /// <summary>
-        /// Returns a copy of the underlying beans for this retrieval Manager
-        /// </summary>
-        /// <returns>
-        /// The <see cref="ISdmxObjects"/>.
-        /// </returns>
-        public ISdmxObjects GetBeans()
-        {
-            return new SdmxObjectsImpl(this._beans);
+            return this._sdmxObjects.GetAttachmentConstraints(xref);
         }
 
         /// <summary>
         /// The get categorisation.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="ICategorisationObject"/>.
         /// </returns>
         public virtual ICategorisationObject GetCategorisation(IMaintainableRefObject xref)
         {
-            IMaintainableObject maint = Util.Objects.MaintainableUtil.ResolveReference(this._beans.Categorisations, xref);
+            IMaintainableObject maint = MaintainableUtil<ICategorisationObject>.ResolveReference(this._sdmxObjects.Categorisations, xref);
             return (ICategorisationObject)maint;
         }
 
@@ -258,28 +261,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get categorisation beans.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="ISet"/>.
         /// </returns>
-        public virtual ISet<ICategorisationObject> GetCategorisationBeans(IMaintainableRefObject xref)
+        public virtual ISet<ICategorisationObject> GetCategorisationObjects(IMaintainableRefObject xref)
         {
-            return this._beans.GetCategorisations(xref);
+            return this._sdmxObjects.GetCategorisations(xref);
         }
 
         /// <summary>
         /// The get category scheme.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="ICategorySchemeObject"/>.
         /// </returns>
         public virtual ICategorySchemeObject GetCategoryScheme(IMaintainableRefObject xref)
         {
-            IMaintainableObject maint = Util.Objects.MaintainableUtil.ResolveReference(this._beans.CategorySchemes, xref);
+            IMaintainableObject maint = MaintainableUtil<ICategorySchemeObject>.ResolveReference(this._sdmxObjects.CategorySchemes, xref);
             return (ICategorySchemeObject)maint;
         }
 
@@ -287,28 +290,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get category scheme beans.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="ISet"/>.
         /// </returns>
-        public virtual ISet<ICategorySchemeObject> GetCategorySchemeBeans(IMaintainableRefObject xref)
+        public virtual ISet<ICategorySchemeObject> GetCategorySchemeObjects(IMaintainableRefObject xref)
         {
-            return this._beans.GetCategorySchemes(xref);
+            return this._sdmxObjects.GetCategorySchemes(xref);
         }
 
         /// <summary>
         /// The get codelist.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="ICodelistObject"/>.
         /// </returns>
         public virtual ICodelistObject GetCodelist(IMaintainableRefObject xref)
         {
-            IMaintainableObject maint = Util.Objects.MaintainableUtil.ResolveReference(this._beans.Codelists, xref);
+            IMaintainableObject maint = MaintainableUtil<ICodelistObject>.ResolveReference(this._sdmxObjects.Codelists, xref);
             return (ICodelistObject)maint;
         }
 
@@ -316,28 +319,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get codelist beans.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="ISet"/>.
         /// </returns>
-        public virtual ISet<ICodelistObject> GetCodelistBeans(IMaintainableRefObject xref)
+        public virtual ISet<ICodelistObject> GetCodelistObjects(IMaintainableRefObject xref)
         {
-            return this._beans.GetCodelists(xref);
+            return this._sdmxObjects.GetCodelists(xref);
         }
 
         /// <summary>
         /// The get concept scheme.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="IConceptSchemeObject"/>.
         /// </returns>
         public virtual IConceptSchemeObject GetConceptScheme(IMaintainableRefObject xref)
         {
-            IMaintainableObject maint = Util.Objects.MaintainableUtil.ResolveReference(this._beans.ConceptSchemes, xref);
+            IMaintainableObject maint = MaintainableUtil<IConceptSchemeObject>.ResolveReference(this._sdmxObjects.ConceptSchemes, xref);
             return (IConceptSchemeObject)maint;
         }
 
@@ -345,28 +348,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get concept scheme beans.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="ISet"/>.
         /// </returns>
-        public virtual ISet<IConceptSchemeObject> GetConceptSchemeBeans(IMaintainableRefObject xref)
+        public virtual ISet<IConceptSchemeObject> GetConceptSchemeObjects(IMaintainableRefObject xref)
         {
-            return this._beans.GetConceptSchemes(xref);
+            return this._sdmxObjects.GetConceptSchemes(xref);
         }
 
         /// <summary>
         /// The get content constraint.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="IContentConstraintObject"/>.
         /// </returns>
         public virtual IContentConstraintObject GetContentConstraint(IMaintainableRefObject xref)
         {
-            IMaintainableObject maint = Util.Objects.MaintainableUtil.ResolveReference(this._beans.ContentConstraintBeans, xref);
+            IMaintainableObject maint = MaintainableUtil<IContentConstraintObject>.ResolveReference(this._sdmxObjects.ContentConstraintObjects, xref);
             return (IContentConstraintObject)maint;
         }
 
@@ -374,28 +377,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get content constraints.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="ISet"/>.
         /// </returns>
         public virtual ISet<IContentConstraintObject> GetContentConstraints(IMaintainableRefObject xref)
         {
-            return this._beans.GetContentConstraintBeans(xref);
+            return this._sdmxObjects.GetContentConstraintObjects(xref);
         }
 
         /// <summary>
         /// The get data consumer scheme bean.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="IDataConsumerScheme"/>.
         /// </returns>
-        public virtual IDataConsumerScheme GetDataConsumerSchemeBean(IMaintainableRefObject xref)
+        public virtual IDataConsumerScheme GetDataConsumerSchemeObject(IMaintainableRefObject xref)
         {
-            IMaintainableObject maint = Util.Objects.MaintainableUtil.ResolveReference(this._beans.DataConsumerSchemes, xref);
+            IMaintainableObject maint = MaintainableUtil<IDataConsumerScheme>.ResolveReference(this._sdmxObjects.DataConsumerSchemes, xref);
             return (IDataConsumerScheme)maint;
         }
 
@@ -403,28 +406,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get data consumer scheme beans.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="ISet"/>.
         /// </returns>
-        public virtual ISet<IDataConsumerScheme> GetDataConsumerSchemeBeans(IMaintainableRefObject xref)
+        public virtual ISet<IDataConsumerScheme> GetDataConsumerSchemeObjects(IMaintainableRefObject xref)
         {
-            return this._beans.GetDataConsumerSchemes(xref);
+            return this._sdmxObjects.GetDataConsumerSchemes(xref);
         }
 
         /// <summary>
         /// The get data provider scheme bean.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="IDataProviderScheme"/>.
         /// </returns>
-        public virtual IDataProviderScheme GetDataProviderSchemeBean(IMaintainableRefObject xref)
+        public virtual IDataProviderScheme GetDataProviderSchemeObject(IMaintainableRefObject xref)
         {
-            IMaintainableObject maint = Util.Objects.MaintainableUtil.ResolveReference(this._beans.DataProviderSchemes, xref);
+            IMaintainableObject maint = MaintainableUtil<IDataProviderScheme>.ResolveReference(this._sdmxObjects.DataProviderSchemes, xref);
             return (IDataProviderScheme)maint;
         }
 
@@ -432,28 +435,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get data provider scheme beans.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="ISet"/>.
         /// </returns>
-        public virtual ISet<IDataProviderScheme> GetDataProviderSchemeBeans(IMaintainableRefObject xref)
+        public virtual ISet<IDataProviderScheme> GetDataProviderSchemeObjects(IMaintainableRefObject xref)
         {
-            return this._beans.GetDataProviderSchemes(xref);
+            return this._sdmxObjects.GetDataProviderSchemes(xref);
         }
 
         /// <summary>
         /// The get data structure.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="IDataStructureObject"/>.
         /// </returns>
         public virtual IDataStructureObject GetDataStructure(IMaintainableRefObject xref)
         {
-            IMaintainableObject maint = Util.Objects.MaintainableUtil.ResolveReference(this._beans.DataStructures, xref);
+            IMaintainableObject maint = MaintainableUtil<IDataStructureObject>.ResolveReference(this._sdmxObjects.DataStructures, xref);
             return (IDataStructureObject)maint;
         }
 
@@ -461,28 +464,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get data structure beans.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="ISet"/>.
         /// </returns>
-        public virtual ISet<IDataStructureObject> GetDataStructureBeans(IMaintainableRefObject xref)
+        public virtual ISet<IDataStructureObject> GetDataStructureObjects(IMaintainableRefObject xref)
         {
-            return this._beans.GetDataStructures(xref);
+            return this._sdmxObjects.GetDataStructures(xref);
         }
 
         /// <summary>
         /// The get dataflow.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="IDataflowObject"/>.
         /// </returns>
         public virtual IDataflowObject GetDataflow(IMaintainableRefObject xref)
         {
-            IMaintainableObject maint = Util.Objects.MaintainableUtil.ResolveReference(this._beans.Dataflows, xref);
+            IMaintainableObject maint = MaintainableUtil<IDataflowObject>.ResolveReference(this._sdmxObjects.Dataflows, xref);
             return (IDataflowObject)maint;
         }
 
@@ -490,28 +493,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get dataflow beans.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="ISet"/>.
         /// </returns>
-        public virtual ISet<IDataflowObject> GetDataflowBeans(IMaintainableRefObject xref)
+        public virtual ISet<IDataflowObject> GetDataflowObjects(IMaintainableRefObject xref)
         {
-            return this._beans.GetDataflows(xref);
+            return this._sdmxObjects.GetDataflows(xref);
         }
 
         /// <summary>
         /// The get hierarchic code list.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="IHierarchicalCodelistObject"/>.
         /// </returns>
         public virtual IHierarchicalCodelistObject GetHierarchicCodeList(IMaintainableRefObject xref)
         {
-            IMaintainableObject maint = Util.Objects.MaintainableUtil.ResolveReference(this._beans.HierarchicalCodelists, xref);
+            IMaintainableObject maint = MaintainableUtil<IHierarchicalCodelistObject>.ResolveReference(this._sdmxObjects.HierarchicalCodelists, xref);
             return (IHierarchicalCodelistObject)maint;
         }
 
@@ -519,14 +522,14 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get hierarchic code list beans.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="ISet"/>.
         /// </returns>
-        public virtual ISet<IHierarchicalCodelistObject> GetHierarchicCodeListBeans(IMaintainableRefObject xref)
+        public virtual ISet<IHierarchicalCodelistObject> GetHierarchicCodeListObjects(IMaintainableRefObject xref)
         {
-            return this._beans.GetHierarchicalCodelists(xref);
+            return this._sdmxObjects.GetHierarchicalCodelists(xref);
         }
 
         /// <summary>
@@ -543,46 +546,46 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         public virtual IMaintainableObject GetMaintainable(IStructureReference query)
         {
             IMaintainableRefObject xref = query.MaintainableReference;
-            switch (query.MaintainableStructureType)
+            switch (query.MaintainableStructureEnumType.EnumType)
             {
                 case SdmxStructureEnumType.AgencyScheme:
-                    return GetAgencySchemeBean(xref);
+                    return this.GetAgencySchemeObject(xref);
                 case SdmxStructureEnumType.AttachmentConstraint:
-                    return GetAttachmentConstraint(xref);
+                    return this.GetAttachmentConstraint(xref);
                 case SdmxStructureEnumType.ContentConstraint:
-                    return GetContentConstraint(xref);
+                    return this.GetContentConstraint(xref);
                 case SdmxStructureEnumType.DataConsumerScheme:
-                    return GetDataConsumerSchemeBean(xref);
+                    return this.GetDataConsumerSchemeObject(xref);
                 case SdmxStructureEnumType.DataProviderScheme:
-                    return GetDataProviderSchemeBean(xref);
+                    return this.GetDataProviderSchemeObject(xref);
                 case SdmxStructureEnumType.Categorisation:
-                    return GetCategorisation(xref);
+                    return this.GetCategorisation(xref);
                 case SdmxStructureEnumType.CategoryScheme:
-                    return GetCategoryScheme(xref);
+                    return this.GetCategoryScheme(xref);
                 case SdmxStructureEnumType.CodeList:
-                    return GetCodelist(xref);
+                    return this.GetCodelist(xref);
                 case SdmxStructureEnumType.ConceptScheme:
-                    return GetConceptScheme(xref);
+                    return this.GetConceptScheme(xref);
                 case SdmxStructureEnumType.Dataflow:
-                    return GetDataflow(xref);
+                    return this.GetDataflow(xref);
                 case SdmxStructureEnumType.HierarchicalCodelist:
-                    return GetHierarchicCodeList(xref);
+                    return this.GetHierarchicCodeList(xref);
                 case SdmxStructureEnumType.Dsd:
-                    return GetDataStructure(xref);
+                    return this.GetDataStructure(xref);
                 case SdmxStructureEnumType.MetadataFlow:
-                    return GetMetadataflow(xref);
+                    return this.GetMetadataflow(xref);
                 case SdmxStructureEnumType.Msd:
-                    return GetMetadataStructure(xref);
+                    return this.GetMetadataStructure(xref);
                 case SdmxStructureEnumType.OrganisationUnitScheme:
-                    return GetOrganisationUnitScheme(xref);
+                    return this.GetOrganisationUnitScheme(xref);
                 case SdmxStructureEnumType.Process:
-                    return GetProcessBean(xref);
+                    return this.GetProcessObject(xref);
                 case SdmxStructureEnumType.ReportingTaxonomy:
-                    return GetReportingTaxonomy(xref);
+                    return this.GetReportingTaxonomy(xref);
                 case SdmxStructureEnumType.StructureSet:
-                    return GetStructureSet(xref);
+                    return this.GetStructureSet(xref);
                 case SdmxStructureEnumType.ProvisionAgreement:
-                    return GetProvisionAgreementBean(xref);
+                    return this.GetProvisionAgreementObject(xref);
                 default:
                     throw new UnsupportedException(ExceptionCode.Unsupported, query.TargetReference);
             }
@@ -599,10 +602,10 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// </returns>
         public virtual ISet<IMaintainableObject> GetMaintainableWithReferences(IStructureReference query)
         {
-            ISet<IMaintainableObject> maintainables = GetMaintainables(query);
+            ISet<IMaintainableObject> maintainables = this.GetMaintainables(query);
             ISdmxObjects beans0 = new SdmxObjectsImpl();
             beans0.AddIdentifiables(maintainables);
-            ResolveReferences(beans0);
+            this.ResolveReferences(beans0);
             return beans0.GetAllMaintinables();
         }
 
@@ -610,14 +613,14 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get metadata structure.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="IMetadataStructureDefinitionObject"/>.
         /// </returns>
         public virtual IMetadataStructureDefinitionObject GetMetadataStructure(IMaintainableRefObject xref)
         {
-            IMaintainableObject maint = Util.Objects.MaintainableUtil.ResolveReference(this._beans.MetadataStructures, xref);
+            IMaintainableObject maint = MaintainableUtil<IMetadataStructureDefinitionObject>.ResolveReference(this._sdmxObjects.MetadataStructures, xref);
             return (IMetadataStructureDefinitionObject)maint;
         }
 
@@ -625,28 +628,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get metadata structure beans.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="ISet"/>.
         /// </returns>
-        public virtual ISet<IMetadataStructureDefinitionObject> GetMetadataStructureBeans(IMaintainableRefObject xref)
+        public virtual ISet<IMetadataStructureDefinitionObject> GetMetadataStructureObjects(IMaintainableRefObject xref)
         {
-            return this._beans.GetMetadataStructures(xref);
+            return this._sdmxObjects.GetMetadataStructures(xref);
         }
 
         /// <summary>
         /// The get metadataflow.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="IMetadataFlow"/>.
         /// </returns>
         public virtual IMetadataFlow GetMetadataflow(IMaintainableRefObject xref)
         {
-            IMaintainableObject maint = Util.Objects.MaintainableUtil.ResolveReference(this._beans.Metadataflows, xref);
+            IMaintainableObject maint = MaintainableUtil<IMetadataFlow>.ResolveReference(this._sdmxObjects.Metadataflows, xref);
             return (IMetadataFlow)maint;
         }
 
@@ -654,28 +657,39 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get metadataflow beans.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="ISet"/>.
         /// </returns>
-        public virtual ISet<IMetadataFlow> GetMetadataflowBeans(IMaintainableRefObject xref)
+        public virtual ISet<IMetadataFlow> GetMetadataflowObjects(IMaintainableRefObject xref)
         {
-            return this._beans.GetMetadataflows(xref);
+            return this._sdmxObjects.GetMetadataflows(xref);
+        }
+
+        /// <summary>
+        ///     Returns a copy of the underlying beans for this retrieval Manager
+        /// </summary>
+        /// <returns>
+        ///     The <see cref="ISdmxObjects" />.
+        /// </returns>
+        public ISdmxObjects GetObjects()
+        {
+            return new SdmxObjectsImpl(this._sdmxObjects);
         }
 
         /// <summary>
         /// The get organisation unit scheme.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="IOrganisationUnitSchemeObject"/>.
         /// </returns>
         public virtual IOrganisationUnitSchemeObject GetOrganisationUnitScheme(IMaintainableRefObject xref)
         {
-            IMaintainableObject maint = Util.Objects.MaintainableUtil.ResolveReference(this._beans.OrganisationUnitSchemes, xref);
+            IMaintainableObject maint = MaintainableUtil<IOrganisationUnitSchemeObject>.ResolveReference(this._sdmxObjects.OrganisationUnitSchemes, xref);
             return (IOrganisationUnitSchemeObject)maint;
         }
 
@@ -683,28 +697,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get organisation unit scheme beans.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="ISet"/>.
         /// </returns>
-        public virtual ISet<IOrganisationUnitSchemeObject> GetOrganisationUnitSchemeBeans(IMaintainableRefObject xref)
+        public virtual ISet<IOrganisationUnitSchemeObject> GetOrganisationUnitSchemeObjects(IMaintainableRefObject xref)
         {
-            return this._beans.GetOrganisationUnitSchemes(xref);
+            return this._sdmxObjects.GetOrganisationUnitSchemes(xref);
         }
 
         /// <summary>
         /// The get process bean.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="IProcessObject"/>.
         /// </returns>
-        public virtual IProcessObject GetProcessBean(IMaintainableRefObject xref)
+        public virtual IProcessObject GetProcessObject(IMaintainableRefObject xref)
         {
-            IMaintainableObject maint = Util.Objects.MaintainableUtil.ResolveReference(this._beans.Processes, xref);
+            IMaintainableObject maint = MaintainableUtil<IProcessObject>.ResolveReference(this._sdmxObjects.Processes, xref);
             return (IProcessObject)maint;
         }
 
@@ -712,28 +726,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get process beans.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="ISet"/>.
         /// </returns>
-        public virtual ISet<IProcessObject> GetProcessBeans(IMaintainableRefObject xref)
+        public virtual ISet<IProcessObject> GetProcessObjects(IMaintainableRefObject xref)
         {
-            return this._beans.GetProcesses(xref);
+            return this._sdmxObjects.GetProcesses(xref);
         }
 
         /// <summary>
         /// The get provision agreement bean.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="IProvisionAgreementObject"/>.
         /// </returns>
-        public virtual IProvisionAgreementObject GetProvisionAgreementBean(IMaintainableRefObject xref)
+        public virtual IProvisionAgreementObject GetProvisionAgreementObject(IMaintainableRefObject xref)
         {
-            IMaintainableObject maint = Util.Objects.MaintainableUtil.ResolveReference(this._beans.ProvisionAgreements, xref);
+            IMaintainableObject maint = MaintainableUtil<IProvisionAgreementObject>.ResolveReference(this._sdmxObjects.ProvisionAgreements, xref);
             return (IProvisionAgreementObject)maint;
         }
 
@@ -741,28 +755,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get provision agreement beans.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="ISet"/>.
         /// </returns>
-        public virtual ISet<IProvisionAgreementObject> GetProvisionAgreementBeans(IMaintainableRefObject xref)
+        public virtual ISet<IProvisionAgreementObject> GetProvisionAgreementObjects(IMaintainableRefObject xref)
         {
-            return this._beans.GetProvisionAgreements(xref);
+            return this._sdmxObjects.GetProvisionAgreements(xref);
         }
 
         /// <summary>
         /// The get reporting taxonomy.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="IReportingTaxonomyObject"/>.
         /// </returns>
         public virtual IReportingTaxonomyObject GetReportingTaxonomy(IMaintainableRefObject xref)
         {
-            IMaintainableObject maint = Util.Objects.MaintainableUtil.ResolveReference(this._beans.ReportingTaxonomys, xref);
+            IMaintainableObject maint = MaintainableUtil<IReportingTaxonomyObject>.ResolveReference(this._sdmxObjects.ReportingTaxonomys, xref);
             return (IReportingTaxonomyObject)maint;
         }
 
@@ -770,28 +784,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get reporting taxonomy beans.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="ISet"/>.
         /// </returns>
-        public virtual ISet<IReportingTaxonomyObject> GetReportingTaxonomyBeans(IMaintainableRefObject xref)
+        public virtual ISet<IReportingTaxonomyObject> GetReportingTaxonomyObjects(IMaintainableRefObject xref)
         {
-            return this._beans.GetReportingTaxonomys(xref);
+            return this._sdmxObjects.GetReportingTaxonomys(xref);
         }
 
         /// <summary>
         /// The get structure set.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="IStructureSetObject"/>.
         /// </returns>
         public virtual IStructureSetObject GetStructureSet(IMaintainableRefObject xref)
         {
-            IMaintainableObject maint = Util.Objects.MaintainableUtil.ResolveReference(this._beans.StructureSets, xref);
+            IMaintainableObject maint = MaintainableUtil<IStructureSetObject>.ResolveReference(this._sdmxObjects.StructureSets, xref);
             return (IStructureSetObject)maint;
         }
 
@@ -799,14 +813,25 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The get structure set beans.
         /// </summary>
         /// <param name="xref">
-        /// The xref.
+        /// The maintainable reference..
         /// </param>
         /// <returns>
         /// The <see cref="ISet"/>.
         /// </returns>
-        public virtual ISet<IStructureSetObject> GetStructureSetBeans(IMaintainableRefObject xref)
+        public virtual ISet<IStructureSetObject> GetStructureSetObjects(IMaintainableRefObject xref)
         {
-            return this._beans.GetStructureSets(xref);
+            return this._sdmxObjects.GetStructureSets(xref);
+        }
+
+        /// <summary>
+        /// Saves the maintainable
+        /// </summary>
+        /// <param name="maintainable">
+        /// The maintainable.
+        /// </param>
+        public void SaveStructure(IMaintainableObject maintainable)
+        {
+            this._sdmxObjects.AddIdentifiable(maintainable);
         }
 
         /// <summary>
@@ -817,7 +842,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// </param>
         public virtual void SaveStructures(ISdmxObjects beans0)
         {
-            this._beans.Merge(beans0);
+            this._sdmxObjects.Merge(beans0);
         }
 
         #endregion
@@ -831,58 +856,59 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The query.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{IMaintainableObject}"/>.
         /// </returns>
         /// <exception cref="UnsupportedException">
+        /// <paramref name="query"/> is not for a maintainable.
         /// </exception>
         private ISet<IMaintainableObject> GetMaintainables(IStructureReference query)
         {
-            if (!query.TargetReference.IsMaintainable())
+            if (!query.TargetReference.IsMaintainable)
             {
                 throw new UnsupportedException(ExceptionCode.Unsupported, query.TargetReference + " is not maintainable");
             }
 
             IMaintainableRefObject xref = query.MaintainableReference;
-            switch (query.TargetReference)
+            switch (query.TargetReference.EnumType)
             {
                 case SdmxStructureEnumType.AgencyScheme:
-                    return GetAgencySchemeBeans(xref);
+                    return new HashSet<IMaintainableObject>(this.GetAgencySchemeObjects(xref));
                 case SdmxStructureEnumType.DataConsumerScheme:
-                    return GetDataConsumerSchemeBeans(xref);
+                    return new HashSet<IMaintainableObject>(this.GetDataConsumerSchemeObjects(xref));
                 case SdmxStructureEnumType.AttachmentConstraint:
-                    return GetAttachmentConstraints(xref);
+                    return new HashSet<IMaintainableObject>(this.GetAttachmentConstraints(xref));
                 case SdmxStructureEnumType.ContentConstraint:
-                    return GetContentConstraints(xref);
+                    return new HashSet<IMaintainableObject>(this.GetContentConstraints(xref));
                 case SdmxStructureEnumType.DataProviderScheme:
-                    return GetDataProviderSchemeBeans(xref);
+                    return new HashSet<IMaintainableObject>(this.GetDataProviderSchemeObjects(xref));
                 case SdmxStructureEnumType.Categorisation:
-                    return GetCategorisationBeans(xref);
+                    return new HashSet<IMaintainableObject>(this.GetCategorisationObjects(xref));
                 case SdmxStructureEnumType.CategoryScheme:
-                    return GetCategorySchemeBeans(xref);
+                    return new HashSet<IMaintainableObject>(this.GetCategorySchemeObjects(xref));
                 case SdmxStructureEnumType.CodeList:
-                    return GetCodelistBeans(xref);
+                    return new HashSet<IMaintainableObject>(this.GetCodelistObjects(xref));
                 case SdmxStructureEnumType.ConceptScheme:
-                    return GetConceptSchemeBeans(xref);
+                    return new HashSet<IMaintainableObject>(this.GetConceptSchemeObjects(xref));
                 case SdmxStructureEnumType.Dataflow:
-                    return GetDataflowBeans(xref);
+                    return new HashSet<IMaintainableObject>(this.GetDataflowObjects(xref));
                 case SdmxStructureEnumType.HierarchicalCodelist:
-                    return GetHierarchicCodeListBeans(xref);
+                    return new HashSet<IMaintainableObject>(this.GetHierarchicCodeListObjects(xref));
                 case SdmxStructureEnumType.Dsd:
-                    return GetDataStructureBeans(xref);
+                    return new HashSet<IMaintainableObject>(this.GetDataStructureObjects(xref));
                 case SdmxStructureEnumType.MetadataFlow:
-                    return GetMetadataflowBeans(xref);
+                    return new HashSet<IMaintainableObject>(this.GetMetadataflowObjects(xref));
                 case SdmxStructureEnumType.Msd:
-                    return GetMetadataStructureBeans(xref);
+                    return new HashSet<IMaintainableObject>(this.GetMetadataStructureObjects(xref));
                 case SdmxStructureEnumType.OrganisationUnitScheme:
-                    return GetOrganisationUnitSchemeBeans(xref);
+                    return new HashSet<IMaintainableObject>(this.GetOrganisationUnitSchemeObjects(xref));
                 case SdmxStructureEnumType.Process:
-                    return GetProcessBeans(xref);
+                    return new HashSet<IMaintainableObject>(this.GetProcessObjects(xref));
                 case SdmxStructureEnumType.ReportingTaxonomy:
-                    return GetReportingTaxonomyBeans(xref);
+                    return new HashSet<IMaintainableObject>(this.GetReportingTaxonomyObjects(xref));
                 case SdmxStructureEnumType.StructureSet:
-                    return GetStructureSetBeans(xref);
+                    return new HashSet<IMaintainableObject>(this.GetStructureSetObjects(xref));
                 case SdmxStructureEnumType.ProvisionAgreement:
-                    return GetProvisionAgreementBeans(xref);
+                    return new HashSet<IMaintainableObject>(this.GetProvisionAgreementObjects(xref));
                 default:
                     throw new UnsupportedException(ExceptionCode.Unsupported, query.TargetReference);
             }
@@ -896,7 +922,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// </param>
         private void ResolveReferences(ISdmxObjects beans0)
         {
-            if (_crossRefControl != null)
+            if (this._crossRefControl != null)
             {
                 _log.Debug("resolve references for beans use crossRefControl");
 
@@ -906,31 +932,27 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
                 ISdmxObjects referencesToResolve = beans0;
                 ISdmxObjects newReferencesToResolve = new SdmxObjectsImpl();
 
-                int numberBeansLast = allBeans.GetAllMaintinables().Count;
+                int numberBeansLast;
                 do
                 {
                     numberBeansLast = numberBeansCurrent;
 
-                    ISet<string> agencyReferences = new HashSet<string>();
+                    ISet<string> agencyReferences = new HashSet<string>(StringComparer.Ordinal);
 
-                    /* foreach */
-                    foreach (IMaintainableObject maint  in  referencesToResolve.GetAllMaintinables())
+                    foreach (IMaintainableObject maint in referencesToResolve.GetAllMaintinables())
                     {
                         agencyReferences.Add(maint.AgencyId);
-                        newReferencesToResolve.AddIdentifiables(_crossRefControl.GetCrossReferencedStructures(maint));
+                        newReferencesToResolve.AddIdentifiables(this._crossRefControl.GetCrossReferencedStructures(maint));
 
-                        /* foreach */
-                        foreach (IIdentifiableObject ident  in  maint.IdentifiableComposites)
+                        foreach (IIdentifiableObject ident in maint.IdentifiableComposites)
                         {
-                            newReferencesToResolve.AddIdentifiables(_crossRefControl.GetCrossReferencedStructures(ident));
+                            newReferencesToResolve.AddIdentifiables(this._crossRefControl.GetCrossReferencedStructures(ident));
                         }
                     }
 
-                    /* foreach */
-                    foreach (string currentRef  in  agencyReferences)
+                    foreach (string currentRef in agencyReferences)
                     {
-                        /* foreach */
-                        foreach (IAgency acy  in  this._beans.Agencies)
+                        foreach (IAgency acy in this._sdmxObjects.Agencies)
                         {
                             if (acy.FullId.Equals(currentRef))
                             {
@@ -952,13 +974,11 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
                 ICrossReferenceResolverEngine resolver = new CrossReferenceResolverEngineCore();
                 IDictionary<IIdentifiableObject, ISet<IIdentifiableObject>> crossReferenceMap = resolver.ResolveReferences(beans0, false, 0, this);
 
-                /* foreach */
-                foreach (IIdentifiableObject key  in  new HashSet<IIdentifiableObject>(crossReferenceMap.Keys))
+                foreach (var keyValuePair in crossReferenceMap)
                 {
-                    beans0.AddIdentifiable(key);
+                    beans0.AddIdentifiable(keyValuePair.Key);
 
-                    /* foreach */
-                    foreach (IIdentifiableObject valueren  in  (ISet<IIdentifiableObject>)crossReferenceMap.Get(key))
+                    foreach (IIdentifiableObject valueren in keyValuePair.Value)
                     {
                         beans0.AddIdentifiable(valueren);
                     }

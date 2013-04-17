@@ -44,6 +44,7 @@
     <Compile Include="Engine\ICrossReferenceResolverEngine.cs" />
     <Compile Include="Engine\CrossReferenceResolverEngineCore.cs" />
     <Compile Include="Manager\AbstractRetrievalManager.cs" />
+    <Compile Include="Manager\InMemoryRetrievalManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
