@@ -249,6 +249,11 @@ namespace Xml.Schema.Linq {
         
         //Called from Load/parse and auto-typing
         public static XTypedElement ToXTypedElement(XElement xe, ILinqToXsdTypeManager typeManager, Type rootType, Type contentType) {
+            if (xe == null)
+            {
+                return null;
+            }
+
             XTypedElement rootElement = GetAnnotation(rootType, xe);
             if (rootElement == null) { //If not already created
                 XName instanceElementName = xe.Name; //Storing the name since SetName() called from the functional const of rootType will update the name to that of the root type
