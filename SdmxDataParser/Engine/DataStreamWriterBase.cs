@@ -52,7 +52,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         ///     The message header
         /// </summary>
-        protected IHeader _header;
+        private IHeader _header;
 
         /// <summary>
         ///     This field holds if this message is a delete message
@@ -81,8 +81,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
 
         /// <summary>
         ///     A value indicating whether the
-        ///     <see
-        ///         cref="DataWriterEngineBase.StartDataset(Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure.IDataStructureObject,Org.Sdmxsource.Sdmx.Api.Model.Header.IDatasetHeader)" />
+        ///     <see cref="StartDataset" />
         ///     has been called
         /// </summary>
         private bool _startedDataSet;
@@ -377,7 +376,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// The message.
         /// </param>
         /// <exception cref="InvalidOperationException">
-        /// <see cref="DataWriterEngineBase.StartDataset(Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure.IDataStructureObject,Org.Sdmxsource.Sdmx.Api.Model.Header.IDatasetHeader)"/>
+        /// <see cref="StartDataset"/>
         ///     has not been called
         /// </exception>
         protected void CheckDataSet(string message)
