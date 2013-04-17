@@ -150,9 +150,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <param name="maintianables"> Collection of maintianables objects </param>
         /// <param name="structureReference"> The structure reference object. </param>
         /// <returns> The <see cref="IMaintainableObject" /> . </returns>
-        public static IMaintainableObject ResolveReference<TMaint>(
-            ICollection<TMaint> maintianables, IStructureReference structureReference)
-            where TMaint : IMaintainableObject
+        public static IMaintainableObject ResolveReference(
+            ICollection<T> maintianables, IStructureReference structureReference)
         {
             if (structureReference == null)
             {
@@ -168,10 +167,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             {
                 throw new ArgumentException("Ref requires a URN or AgencyId, Maintainable Id and Version");
             }
-
+            
             if (maintianables != null)
             {
-                foreach (TMaint currentMaintainable in maintianables)
+                foreach (T currentMaintainable in maintianables)
                 {
                     if (currentMaintainable.StructureType == structureReference.MaintainableStructureEnumType)
                     {
