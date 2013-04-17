@@ -455,7 +455,9 @@
     <Content Include="tests\v21\demography.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="tests\v21\demography2.xml" />
+    <Content Include="tests\v21\demography2.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="tests\v21\ecb_exr_ng_full.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
@@ -483,7 +485,9 @@
     </Content>
     <Content Include="tests\v21\response_esms_children.xml" />
     <Content Include="tests\v21\response_esms_descendants.xml" />
-    <Content Include="tests\v21\structures.xml" />
+    <Content Include="tests\v21\structures.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="tests\v21\Structure\test-sdmxv2.1-CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
