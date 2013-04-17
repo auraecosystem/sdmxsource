@@ -101,6 +101,8 @@ namespace SdmxApiTests
         /// </param>
         [Test]
         [TestCase("tests/v21/demography.xml")]
+        [TestCase("tests/v21/demography2.xml")]
+        [TestCase("tests/v21/structure.xml")]
         [TestCase("tests/v21/ecb_exr_ng_full.xml")]
         [TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(MaintainableBeanException))]
         [TestCase("tests/v21/repsonse_cl_all.xml")]
