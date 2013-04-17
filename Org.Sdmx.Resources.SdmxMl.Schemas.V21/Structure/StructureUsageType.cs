@@ -11,6 +11,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
 {
     using System.Xml.Linq;
 
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+
+    using Xml.Schema.Linq;
+
     /// <summary>
     /// The structure usage type.
     /// </summary>
@@ -31,7 +35,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         public T GetStructure<T>() where T : Common.StructureReferenceBaseType
         {
             XElement x = this.GetElement(XName.Get("Structure", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure"));
-            return (T)x;
+            return XTypedServices.ToXTypedElement<T>(x, LinqToXsdTypeManager.Instance);
         }
 
         /// <summary>
