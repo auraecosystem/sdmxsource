@@ -43,15 +43,15 @@ namespace Org.Sdmxsource.Util.Reflect
             ISet<T> returnSet = new HashSet<T>();
             Type referencedClass = typeof(T);
 
-            /* foreach */
-            foreach (PropertyInfo currentProperty in inputObject.GetType().GetProperties())
+            var currentProperties = inputObject.GetType().GetProperties();
+            foreach (PropertyInfo currentProperty in currentProperties)
             {
                 if (!Contains(currentProperty, ignoreProperties))
                 {
                     MethodInfo currentMethod = currentProperty.GetGetMethod();
                     Type returnClass = currentMethod.ReturnType;
 
-                    if (typeof(ICollection).IsAssignableFrom(returnClass))
+                    if (typeof(IEnumerable).IsAssignableFrom(returnClass))
                     {
                         Type returnType = currentMethod.ReturnType;
                         if (returnType.IsGenericType)
@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Util.Reflect
                             {
                                 if (referencedClass.IsAssignableFrom(typeArgument))
                                 {
-                                    var colection = (ICollection<T>)currentMethod.Invoke(inputObject, null);
+                                    var colection = (IEnumerable<T>)currentMethod.Invoke(inputObject, null);
                                     if (colection != null)
                                     {
                                         returnSet.AddAll(colection);
