@@ -29,6 +29,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         private readonly ISdmxStructure _parent;
 
+        /// <summary>
+        ///   The identifiable composites.
+        /// </summary>
+        private ISet<IIdentifiableObject> _identifiableComposites;
+
         #endregion
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -98,25 +103,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   Gets the identifiable composites.
         /// </summary>
-        public override ISet<IIdentifiableObject> IdentifiableComposites
+        public ISet<IIdentifiableObject> IdentifiableComposites
         {
             get
             {
-                if (base.IdentifiableComposites == null)
+                if (this._identifiableComposites == null)
                 {
-                    base.IdentifiableComposites = new HashSet<IIdentifiableObject>();
+                    this._identifiableComposites = new HashSet<IIdentifiableObject>();
 
                     foreach (ISdmxObject currentComposite in this.Composites)
                     {
                         if (currentComposite.StructureType.IsIdentifiable
                             && !currentComposite.StructureType.IsMaintainable)
                         {
-                            base.IdentifiableComposites.Add((IIdentifiableObject)currentComposite);
+                            this._identifiableComposites.Add((IIdentifiableObject)currentComposite);
                         }
                     }
                 }
 
-                return new HashSet<IIdentifiableObject>(base.IdentifiableComposites);
+                return new HashSet<IIdentifiableObject>(this._identifiableComposites);
             }
         }
 

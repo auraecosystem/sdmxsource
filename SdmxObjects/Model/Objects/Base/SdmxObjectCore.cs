@@ -46,11 +46,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         private ISet<ICrossReference> _crossReferences;
 
-        /// <summary>
-        ///   The identifiable composites.
-        /// </summary>
-        private ISet<IIdentifiableObject> _identifiableComposites;
-
+    
         /// <summary>
         ///   The structure type.
         /// </summary>
@@ -222,22 +218,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             set
             {
                 this._structureType = value;
-            }
-        }
-
-        /// <summary>
-        ///   Gets or sets the identifiable composites.
-        /// </summary>
-        public virtual ISet<IIdentifiableObject> IdentifiableComposites
-        {
-            get
-            {
-                return this._identifiableComposites;
-            }
-
-            set
-            {
-                this._identifiableComposites = value;
             }
         }
 
