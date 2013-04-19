@@ -132,7 +132,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                this.GenerateSdmxObjectComposites(typeof(ISdmxStructure).GetProperties());
+                this.GenerateSdmxObjectComposites(typeof(ISdmxStructure).GetPublicProperties());
                 return new HashSet<ISdmxObject>(this._composites);
             }
 
