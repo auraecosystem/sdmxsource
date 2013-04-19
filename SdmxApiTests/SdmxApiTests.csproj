@@ -46,6 +46,9 @@
     <Reference Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="GuideTests\ReadingStructures.cs" />
+    <Compile Include="GuideTests\ResolveStructures.cs" />
+    <Compile Include="GuideTests\TestGuideSamples.cs" />
     <Compile Include="TestCrossReferenceResolverEngineV20.cs" />
     <Compile Include="TestCrossReferenceResolverEngineV21.cs" />
     <Compile Include="TestDataQueryParser.cs" />
@@ -452,10 +455,16 @@
     <Content Include="tests\v20\validation-error.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="tests\v21\codelists_concepts.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="tests\v21\demography.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="tests\v21\demography2.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tests\v21\dsd.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="tests\v21\ecb_exr_ng_full.xml">

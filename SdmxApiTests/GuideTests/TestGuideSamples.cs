@@ -1,0 +1,46 @@
+﻿// -----------------------------------------------------------------------
+// <copyright file="TestGuideSamples.cs" company="Eurostat">
+//   Date Created : 2013-04-18
+//   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
+// 
+//   Licensed under the European Union Public License (EUPL) version 1.1. 
+//   If you do not accept this license, you are not allowed to make any use of this file.
+// </copyright>
+// -----------------------------------------------------------------------
+
+namespace Chapter2ReadingStructures
+{
+
+    using NUnit.Framework;
+
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+
+    /// <summary>
+    /// Test unit for <see cref="ReadingStructures"/>
+    /// </summary>
+    [TestFixture]
+    public class TestGuideSamples
+    {
+
+        /// <summary>
+        /// Test unit for <see cref="ReadingStructures.readStructures"/> 
+        /// </summary>
+        [Test]
+        public void TestReadingStructuresMain()
+        {
+            ReadingStructures rs = new ReadingStructures();
+
+            rs.readStructures("tests/v21/structures.xml", SdmxSchemaEnumType.VersionTwoPointOne);
+        }
+
+        /// <summary>
+        /// Test unit for <see cref="ReadingStructures.readStructures"/> 
+        /// </summary>
+        [Test]
+        public void TestResolveStructuresMain()
+        {
+            ResolveStructures resolv = new ResolveStructures();
+            resolv.resolveStructures("tests/v21/codelists_concepts.xml", "tests/v21/dsd.xml", SdmxSchemaEnumType.VersionTwoPointOne);
+        }
+    }
+}
