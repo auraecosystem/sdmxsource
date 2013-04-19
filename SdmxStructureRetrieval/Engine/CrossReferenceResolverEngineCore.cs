@@ -506,7 +506,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         private IIdentifiableObject ResolveMaintainableFromLocalMaps(
             ICrossReference queryObject)
         {
-            return this.allIdentifiables[queryObject.TargetUrn.ToString()];
+            IIdentifiableObject identifiable;
+            if (this.allIdentifiables.TryGetValue(queryObject.TargetUrn.ToString(), out identifiable))
+            {
+                return identifiable;
+            }
+
+            return null;
         }
 
         /// <summary>
