@@ -447,7 +447,6 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <returns> The <see cref="int" /> . </returns>
         private static int CountValues(IDictionary<IIdentifiableObject, ISet<IIdentifiableObject>> map)
         {
-            /* foreach */
             return map.Values.Sum(refences => refences.Count);
         }
 
@@ -476,10 +475,6 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                 }
 
                 missingRefences.Add(crossReference);
-            }
-            else
-            {
-                throw e;
             }
         }
 
