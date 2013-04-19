@@ -93,6 +93,7 @@
     <Compile Include="Sdmxsource\Util\Extensions\CollectionsExtensionMethods.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Sdmxsource\Util\Extensions\ReflectionExtensionMethods.cs" />
     <Compile Include="Sdmxsource\Util\Io\BaseReadableDataLocation.cs">
       <SubType>Code</SubType>
     </Compile>
