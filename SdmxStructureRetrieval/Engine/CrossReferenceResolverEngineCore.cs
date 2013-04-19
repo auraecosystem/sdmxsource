@@ -244,10 +244,10 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
 
             if (crossReference.HasChildReference())
             {
-                string targetUrn = crossReference.TargetUrn.ToString();
+                var targetUrn = crossReference.TargetUrn;
                 foreach (var currentComposite in resolvedMaintainable.IdentifiableComposites)
                 {
-                    if (currentComposite.Urn.ToString().Equals(targetUrn))
+                    if (currentComposite.Urn.Equals(targetUrn))
                     {
                         return currentComposite;
                     }
