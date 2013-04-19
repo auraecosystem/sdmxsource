@@ -54,7 +54,10 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// </summary>
         private IDictionaryOfSets<IIdentifiableObject, IIdentifiableObject> _crossReferences;
 
-        private readonly IDictionary<String, IIdentifiableObject> allIdentifiables;
+        /// <summary>
+        /// The map that contains all identifiable objet, with URN used a key.
+        /// </summary>
+        private readonly IDictionary<Uri, IIdentifiableObject> _allIdentifiables;
 
         /// <summary>
         ///   The set of maintainable artifact
@@ -83,13 +86,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
             this._crossReferences = new DictionaryOfSets<IIdentifiableObject, IIdentifiableObject>();
             this._maintianables = new HashSet<IMaintainableObject>();
             this._agencies = new Dictionary<string, IAgency>(StringComparer.Ordinal);
-            this.allIdentifiables = new Dictionary<string, IIdentifiableObject>();
+            this._allIdentifiables = new Dictionary<Uri, IIdentifiableObject>();
         }
 
         public CrossReferenceResolverEngineCore(ISdmxObjects sdmxObjects)
             : this()
         {
-            this.AddBeansToMap(sdmxObjects);
+            this.AddObjectsToMap(sdmxObjects);
         }
 
        
@@ -320,7 +323,6 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
 
                 bool found = false;
 
-                /* foreach */
                 foreach (IDataProvider dataProvider in dataProviders)
                 {
                     if (dataProvider.Id.Equals(provision.DataproviderRef.ChildReference.Id))
@@ -502,7 +504,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
             ICrossReference queryObject)
         {
             IIdentifiableObject identifiable;
-            if (this.allIdentifiables.TryGetValue(queryObject.TargetUrn.ToString(), out identifiable))
+            if (this._allIdentifiables.TryGetValue(queryObject.TargetUrn, out identifiable))
             {
                 return identifiable;
             }
@@ -591,7 +593,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
             }
 
             // Add all the top level sdmxObjects to the maintainables list
-            this.AddBeansToMap(sdmxObjects);
+            this.AddObjectsToMap(sdmxObjects);
 
             // LOOP THROUGH ALL THE BEANS AND RESOLVE ALL THE REFERENCES
             if (this._resolveAgencies)
@@ -738,7 +740,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
             refList.Add(reference);
         }
 
-        private void AddBeansToMap(ISdmxObjects sdmxObjects)
+        /// <summary>
+        /// Add the specified <paramref name="sdmxObjects"/> to map.
+        /// </summary>
+        /// <param name="sdmxObjects">
+        /// The SDMX objects.
+        /// </param>
+        private void AddObjectsToMap(ISdmxObjects sdmxObjects)
         {
             foreach (IMaintainableObject maint in sdmxObjects.GetAllMaintinables())
             {
@@ -746,22 +754,30 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
             }
         }
 
-        private void AddMaintainableToMap(IMaintainableObject maint)
+        /// <summary>
+        /// Add <paramref name="maintainable"/> to map.
+        /// </summary>
+        /// <param name="maintainable">
+        /// The maintainable.
+        /// </param>
+        private void AddMaintainableToMap(IMaintainableObject maintainable)
         {
-            this.allIdentifiables.Add(maint.Urn.ToString(), maint);
-            foreach (IIdentifiableObject identifiableBean in maint.IdentifiableComposites)
+            if (!this._allIdentifiables.ContainsKey(maintainable.Urn))
             {
-                if (identifiableBean.StructureType.EnumType == SdmxStructureEnumType.Agency)
+                this._allIdentifiables.Add(maintainable.Urn, maintainable);
+                foreach (IIdentifiableObject identifiableBean in maintainable.IdentifiableComposites)
                 {
-                    var acy = (IAgency)identifiableBean;
-                    this._agencies.Add(acy.FullId, acy);
+                    if (identifiableBean.StructureType.EnumType == SdmxStructureEnumType.Agency)
+                    {
+                        var acy = (IAgency)identifiableBean;
+                        this._agencies.Add(acy.FullId, acy);
+                    }
+
+                    this._allIdentifiables.Add(identifiableBean.Urn, identifiableBean);
                 }
-                this.allIdentifiables.Add(identifiableBean.Urn.ToString(), identifiableBean);
             }
         }
 
         #endregion
-
-        // Spring Controlled
     }
 }
