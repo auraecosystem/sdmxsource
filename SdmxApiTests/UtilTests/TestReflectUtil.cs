@@ -30,7 +30,7 @@ namespace SdmxApiTests.UtilTests
         public void TestGetCompositeObjects()
         {
             var testReflect = new ReflectUtil<string>();
-            ISet<string> set = testReflect.GetCompositeObjects(new TestClass(0, "1", "2"));
+            ISet<string> set = testReflect.GetCompositeObjects(new TestClass(0, new HashSet<string>() { "1" }, new string[] {"2"}));
             Assert.NotNull(set);
             CollectionAssert.IsNotEmpty(set);
             CollectionAssert.AllItemsAreNotNull(set);
@@ -50,7 +50,7 @@ namespace SdmxApiTests.UtilTests
 
             var testReflect = new ReflectUtil<string>();
 
-            ISet<string> set = testReflect.GetCompositeObjects(new TestClass(0, "1", "2"), propertyInfo);
+            ISet<string> set = testReflect.GetCompositeObjects(new TestClass(0, new HashSet<string>() { "1" }, new string[] {"2"}), propertyInfo);
             Assert.NotNull(set);
             CollectionAssert.IsNotEmpty(set);
             CollectionAssert.AllItemsAreNotNull(set);
@@ -76,7 +76,7 @@ namespace SdmxApiTests.UtilTests
             /// <summary>
             ///     The _field 3.
             /// </summary>
-            private string _field3;
+            private ISet<string> _field3;
 
             #endregion
 
@@ -94,7 +94,7 @@ namespace SdmxApiTests.UtilTests
             /// <param name="field2">
             /// The field 2.
             /// </param>
-            public TestClass(int field1, string field3, string field2)
+            public TestClass(int field1, ISet<string> field3, IList<string> field2)
             {
                 this._field1 = field1;
                 this._field3 = field3;
@@ -124,12 +124,12 @@ namespace SdmxApiTests.UtilTests
             /// <summary>
             ///     Gets the field 2.
             /// </summary>
-            public string Field2 { get; private set; }
+            public IList<string> Field2 { get; private set; }
 
             /// <summary>
             ///     Gets or sets the field 3.
             /// </summary>
-            public string Field3
+            public ISet<string> Field3
             {
                 get
                 {
