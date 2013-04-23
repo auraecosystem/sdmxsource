@@ -533,7 +533,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 {
                     try
                     {
-                        if (IsXsDataStructure(currentType))
+                        if (CrossSectionalUtil.IsCrossSectional(currentType))
                         {
                             ICrossSectionalDataStructureObject xsdBean = new CrossSectionalDataStructureObjectCore(currentType);
                             ICrossSectionalDataStructureMutableObject mutable = xsdBean.MutableInstance;
@@ -575,56 +575,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
                 }
             }
-        }
-
-        /// <summary>
-        /// The is xs data structure.
-        /// </summary>
-        /// <param name="currentType">
-        /// The current type.
-        /// </param>
-        /// <returns>
-        /// The <see cref="bool"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        private bool IsXsDataStructure(KeyFamilyType currentType)
-        {
-            ComponentsType components = currentType.Components;
-            if (components != null)
-            {
-                if (ObjectUtil.ValidCollection(components.Dimension))
-                {
-                    foreach (DimensionType dim in components.Dimension)
-                    {
-                        if ((dim.crossSectionalAttachDataSet.HasValue && dim.crossSectionalAttachDataSet.Value)
-                            || (dim.crossSectionalAttachGroup.HasValue && dim.crossSectionalAttachGroup.Value)
-                            || (dim.crossSectionalAttachSection.HasValue && dim.crossSectionalAttachSection.Value)
-                            ||
-                            (dim.crossSectionalAttachObservation.HasValue && dim.crossSectionalAttachObservation.Value))
-                        {
-                            return true;
-                        }
-                    }
-                }
-
-                if (ObjectUtil.ValidCollection(components.Attribute))
-                {
-                    foreach (AttributeType att in components.Attribute)
-                    {
-                        if ((att.crossSectionalAttachDataSet.HasValue && att.crossSectionalAttachDataSet.Value)
-                            || (att.crossSectionalAttachGroup.HasValue && att.crossSectionalAttachGroup.Value)
-                            || (att.crossSectionalAttachSection.HasValue && att.crossSectionalAttachSection.Value)
-                            ||
-                            (att.crossSectionalAttachObservation.HasValue && att.crossSectionalAttachObservation.Value))
-                        {
-                            return true;
-                        }
-                    }
-                }
-            }
-
-            return false;
         }
 
         /// <summary>
