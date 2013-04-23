@@ -78,14 +78,18 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// The output <see cref="XmlWriter"/>
         /// </param>
         /// <param name="sdmxVersion">
-        /// The sdmx Version.
+        /// The SDMX Version.
         /// </param>
         /// <exception cref="ArgumentNullException">
         /// keyFamily is null
         /// </exception>
         public CrossSectionalWriterEngine(XmlWriter writer, SdmxSchema sdmxVersion)
-            : this(writer, null, sdmxVersion)
+            : base(writer, sdmxVersion)
         {
+            if (sdmxVersion.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
+            {
+                throw new ArgumentException(Resources.ErrorCrossWith21, "sdmxVersion");
+            }
         }
 
         /// <summary>
@@ -233,9 +237,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
                 throw new ArgumentNullException("dsd");
             }
 
-            // TODO this is probably reduntant. Leaving it for now in case there validation not made by the immutable ICrossSectionalDataStructureObject
-            WriterHelper.ValidateErrors(Validator.ValidateForCrossSectional(dsd));
-            this.StartDataset(dsd, header);
+            base.StartDataset(null, dsd, header);
         }
 
         /// <summary>
