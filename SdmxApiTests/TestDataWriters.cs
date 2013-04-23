@@ -23,9 +23,12 @@ namespace SdmxApiTests
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+    using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
@@ -37,7 +40,9 @@ namespace SdmxApiTests
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme;
+    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Sdmx.Util.Date;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.XmlHelper;
@@ -49,6 +54,141 @@ namespace SdmxApiTests
     public class TestDataWriters
     {
         #region Public Methods and Operators
+
+        [TestCase("tests/v20/ESTAT+DEMOGRAPHY+2.1.xml")]
+        [TestCase("tests/v20/CENSUSHUB+ESTAT+1.1_alllevels.xml")]
+        [TestCase("tests/v20/ESTAT_CPI_v1.0.xml")]
+        [TestCase("tests/v20/EGR_1_TS+ESTAT+1.4.xml")]
+        [TestCase("tests/v20/CENSAGR_CAPOAZ_GEN+IT1+1.3.xml")]
+        public void TestCrossSectionalDataWriter(string dsd)
+        {
+            ISdmxObjects objects;
+            FileInfo file = new FileInfo(dsd);
+            IStructureParsingManager manager = new StructureParsingManager();
+            using (var readable = new FileReadableDataLocation(file))
+            {
+                IStructureWorkspace structureWorkspace = manager.ParseStructures(readable);
+                objects = structureWorkspace.GetStructureObjects(false);
+            }
+
+            foreach (var dataStructureObject in objects.DataStructures)
+            {
+                var crossDsd = dataStructureObject as ICrossSectionalDataStructureObject;
+                Assert.IsNotNull(crossDsd);
+                using (var writer = XmlWriter.Create("cross-" + file.Name))
+                {
+                    var crossWriter = new CrossSectionalWriterEngine(writer, SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwo));
+                    crossWriter.WriteHeader(new HeaderImpl("TEST", "TEST"));
+                    crossWriter.StartDataset(crossDsd, null);
+                    foreach (var component in crossDsd.GetCrossSectionalAttachDataSet(true))
+                    {
+                        switch (component.StructureType.EnumType)
+                        {
+                                case SdmxStructureEnumType.Dimension:
+                                crossWriter.WriteXSDataSetKeyValue(component.ConceptRef.ChildReference.Id,"DS");
+                                break;
+                                case SdmxStructureEnumType.DataAttribute:
+                                crossWriter.WriteAttributeValue(component.ConceptRef.ChildReference.Id,"DS");
+                                break;
+                                
+                        }
+                    }
+
+                    crossWriter.StartXSGroup();
+                    var timeDimension = crossDsd.GetDimensions(SdmxStructureEnumType.TimeDimension).FirstOrDefault();
+                        IDimension freq = crossDsd.GetDimensions().FirstOrDefault(dimension => dimension.FrequencyDimension);
+                        IAttributeObject timeFormat = crossDsd.Attributes.FirstOrDefault(o => o.TimeFormat);
+                    if (timeDimension != null)
+                    {
+                        crossWriter.WriteXSGroupKeyValue(timeDimension.ConceptRef.ChildReference.Id, "2000");
+                        if (freq != null)
+                        {
+                            crossWriter.WriteXSGroupKeyValue(freq.ConceptRef.ChildReference.Id, "A");
+                        }
+
+                        if (timeFormat != null)
+                        {
+                            crossWriter.WriteAttributeValue(timeFormat.ConceptRef.ChildReference.Id, "DS");
+                        }
+                    }
+
+                    foreach (var component in crossDsd.GetCrossSectionalAttachGroup(true))
+                    {
+                        switch (component.StructureType.EnumType)
+                        {
+                            case SdmxStructureEnumType.Dimension:
+                                {
+                                    if (!component.Equals(freq))
+                                    {
+                                        crossWriter.WriteXSGroupKeyValue(component.ConceptRef.ChildReference.Id, "DS");
+                                    }
+                                    
+                                }
+                                break;
+                            case SdmxStructureEnumType.DataAttribute:
+                                if (!component.Equals(timeFormat))
+                                {
+                                    crossWriter.WriteAttributeValue(component.ConceptRef.ChildReference.Id, "DS");
+                                }
+                                break;
+                        }
+                    }
+
+                    crossWriter.StartSection();
+                    foreach (var component in crossDsd.GetCrossSectionalAttachSection(true))
+                    {
+                        switch (component.StructureType.EnumType)
+                        {
+                            case SdmxStructureEnumType.Dimension:
+                                crossWriter.WriteXSGroupKeyValue(component.ConceptRef.ChildReference.Id, "DS");
+                                break;
+                            case SdmxStructureEnumType.DataAttribute:
+                                crossWriter.WriteAttributeValue(component.ConceptRef.ChildReference.Id, "DS");
+                                break;
+
+                        }
+                    }
+
+                    if (crossDsd.CrossSectionalMeasures.Count > 0)
+                    {
+                        for (int index = 0; index < crossDsd.CrossSectionalMeasures.Count; index++)
+                        {
+                            var crossSectionalMeasure = crossDsd.CrossSectionalMeasures[index];
+                            crossWriter.StartXSObservation(crossSectionalMeasure.Code, "1.002");
+                            foreach (var component in crossDsd.GetCrossSectionalAttachObservation())
+                            {
+                                switch (component.StructureType.EnumType)
+                                {
+                                    case SdmxStructureEnumType.Dimension:
+                                        crossWriter.WriteXSGroupKeyValue(component.ConceptRef.ChildReference.Id, "XS" + index);
+                                        break;
+                                    case SdmxStructureEnumType.DataAttribute:
+                                        crossWriter.WriteAttributeValue(component.ConceptRef.ChildReference.Id, "XSOBS");
+                                        break;
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        crossWriter.StartXSObservation(crossDsd.PrimaryMeasure.ConceptRef.ChildReference.Id, "1.002");
+                        foreach (var component in crossDsd.GetCrossSectionalAttachObservation())
+                        {
+                            switch (component.StructureType.EnumType)
+                            {
+                                case SdmxStructureEnumType.Dimension:
+                                    crossWriter.WriteXSGroupKeyValue(component.ConceptRef.ChildReference.Id, "PM");
+                                    break;
+                                case SdmxStructureEnumType.DataAttribute:
+                                    crossWriter.WriteAttributeValue(component.ConceptRef.ChildReference.Id, "PM");
+                                    break;
+                            }
+                        }
+                    }
+                    crossWriter.Close();
+                }
+            }
+        }
 
         /// <summary>
         /// Test unit for <see cref="CompactDataWriterEngine"/>
