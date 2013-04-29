@@ -342,7 +342,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         public virtual ILevelObject GetLevelAtPosition(int levelPos)
         {
             ILevelObject currentLevel = this._level;
-            for (int i = 0; i <= levelPos; i++)
+            for (int i = 1; i <= levelPos; i++)
             {
                 if (currentLevel == null)
                 {
