@@ -320,7 +320,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns>
         /// The <see cref="T"/> . 
         /// </returns>
-        public virtual T GetParent<T>(bool includeThisInSearch) where T : class
+        public T GetParent<T>(bool includeThisInSearch) where T : class
         {
             Type type = typeof(T);
             if (this._parent != null)
