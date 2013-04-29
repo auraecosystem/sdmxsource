@@ -148,7 +148,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             get
             {
-                return _values.Count > 0;
+                return this._values.Count > 1;
             }
         }
 
