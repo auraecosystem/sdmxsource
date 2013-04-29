@@ -11,8 +11,10 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 {
     using System;
+    using System.Collections;
     using System.Collections.Generic;
     using System.Globalization;
+    using System.Linq;
     using System.Text.RegularExpressions;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
@@ -41,42 +43,42 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         ///   The code refs.
         /// </summary>
-        private readonly IList<IHierarchicalCode> codeRefs;
+        private readonly IList<IHierarchicalCode> _codeRefs;
 
         /// <summary>
         ///   The codelist alias ref.
         /// </summary>
-        private readonly string codelistAliasRef;
+        private readonly string _codelistAliasRef;
 
         /// <summary>
         ///   The level ref.
         /// </summary>
-        private readonly string levelRef;
+        private readonly string _levelRef;
 
         /// <summary>
         ///   The valid from.
         /// </summary>
-        private readonly ISdmxDate validFrom;
+        private readonly ISdmxDate _validFrom;
 
         /// <summary>
         ///   The valid to.
         /// </summary>
-        private readonly ISdmxDate validTo;
+        private readonly ISdmxDate _validTo;
 
         /// <summary>
         ///   The code id.
         /// </summary>
-        private string codeId;
+        private string _codeId;
 
         /// <summary>
         ///   The code reference.
         /// </summary>
-        private ICrossReference codeReference;
+        private ICrossReference _codeReference;
 
         /// <summary>
         ///   The level.
         /// </summary>
-        private ILevelObject level;
+        private ILevelObject _level;
 
         #endregion
 
@@ -84,6 +86,47 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////    
         #region Constructors and Destructors
+        /// <summary>
+        /// Initializes a new instance of the <see cref="HierarchicalCodeCore"/> class.
+        /// </summary>
+        /// <param name="codeRefMutableObject">
+        /// The sdmxObject. 
+        /// </param>
+        /// <param name="parent">
+        /// The parent. 
+        /// </param>
+        /// <exception cref="ValidationException">
+        /// Throws Validate exception.
+        /// </exception>
+        public HierarchicalCodeCore(ICodeRefMutableObject codeRefMutableObject, IHierarchy parent)
+            : base(GenerateId(codeRefMutableObject, parent), parent)
+        {
+            this._codeRefs = new List<IHierarchicalCode>();
+            try
+            {
+                if (codeRefMutableObject.CodeReference != null)
+                {
+                    this._codeReference = new CrossReferenceImpl(this, codeRefMutableObject.CodeReference);
+                }
+
+                this._codelistAliasRef = codeRefMutableObject.CodelistAliasRef;
+                this._codeId = codeRefMutableObject.CodeId;
+                this.BuildCodeReferences(codeRefMutableObject, o => o.CodeRefs, (o, code) => new HierarchicalCodeCore(o, code));
+            }
+            catch (Exception th)
+            {
+                throw new ValidationException(th, "IsError creating structure: " + this);
+            }
+
+            try
+            {
+                this.Validate();
+            }
+            catch (ValidationException e)
+            {
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+            }
+        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="HierarchicalCodeCore"/> class.
@@ -97,27 +140,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public HierarchicalCodeCore(ICodeRefMutableObject codeRefMutableObject, ISdmxStructure parent)
+        private HierarchicalCodeCore(ICodeRefMutableObject codeRefMutableObject, ISdmxStructure parent)
             : base(GenerateId(codeRefMutableObject, parent), parent)
         {
-            this.codeRefs = new List<IHierarchicalCode>();
+            this._codeRefs = new List<IHierarchicalCode>();
             try
             {
                 if (codeRefMutableObject.CodeReference != null)
                 {
-                    this.codeReference = new CrossReferenceImpl(this, codeRefMutableObject.CodeReference);
+                    this._codeReference = new CrossReferenceImpl(this, codeRefMutableObject.CodeReference);
                 }
 
-                this.codelistAliasRef = codeRefMutableObject.CodelistAliasRef;
-                this.codeId = codeRefMutableObject.CodeId;
-
-                if (codeRefMutableObject.CodeRefs != null)
-                {
-                    foreach (ICodeRefMutableObject currentCodeRef in codeRefMutableObject.CodeRefs)
-                    {
-                        this.codeRefs.Add(new HierarchicalCodeCore(currentCodeRef, this));
-                    }
-                }
+                this._codelistAliasRef = codeRefMutableObject.CodelistAliasRef;
+                this._codeId = codeRefMutableObject.CodeId;
             }
             catch (Exception th)
             {
@@ -150,46 +185,98 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public HierarchicalCodeCore(HierarchicalCodeType codeRef, ISdmxStructure parent)
+        public HierarchicalCodeCore(HierarchicalCodeType codeRef, IHierarchy parent)
             : base(codeRef, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCode), parent)
         {
-            this.codeRefs = new List<IHierarchicalCode>();
+            this._codeRefs = new List<IHierarchicalCode>();
 
             // Either a Code ref is local or not
             if (codeRef.CodeID != null && codeRef.CodeID.Ref != null && codeRef.CodelistAliasRef != null)
             {
                 // Local - has CodelistAliasRef and CodeID
-                this.codeId = codeRef.CodeID.Ref.id;
-                this.codelistAliasRef = codeRef.CodelistAliasRef;
+                this._codeId = codeRef.CodeID.Ref.id;
+                this._codelistAliasRef = codeRef.CodelistAliasRef;
             }
 
             if (codeRef.Level != null)
             {
-                this.levelRef = RefUtil.CreateLocalIdReference(codeRef.Level);
+                this._levelRef = RefUtil.CreateLocalIdReference(codeRef.Level);
             }
 
             if (codeRef.Code != null)
             {
-                this.codeReference = RefUtil.CreateReference(this, codeRef.Code);
+                this._codeReference = RefUtil.CreateReference(this, codeRef.Code);
             }
 
             if (codeRef.validFrom != null)
             {
-                this.validFrom = new SdmxDateCore(codeRef.validFrom.Value, TimeFormatEnumType.DateTime);
+                this._validFrom = new SdmxDateCore(codeRef.validFrom.Value, TimeFormatEnumType.DateTime);
             }
 
             if (codeRef.validTo != null)
             {
-                this.validTo = new SdmxDateCore(codeRef.validTo.Value, TimeFormatEnumType.DateTime);
+                this._validTo = new SdmxDateCore(codeRef.validTo.Value, TimeFormatEnumType.DateTime);
             }
 
             // Children
             if (codeRef.HierarchicalCode != null)
             {
-                foreach (HierarchicalCodeType currentCodeRef in codeRef.HierarchicalCode)
-                {
-                    this.codeRefs.Add(new HierarchicalCodeCore(currentCodeRef, this));
-                }
+                this.BuildCodeReferences(codeRef, type => type.HierarchicalCode, (type, code) => new HierarchicalCodeCore(type, code));
+            }
+
+            try
+            {
+                this.Validate();
+            }
+            catch (ValidationException e)
+            {
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+            }
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="HierarchicalCodeCore"/> class.
+        /// </summary>
+        /// <param name="codeRef">
+        /// The code ref. 
+        /// </param>
+        /// <param name="parent">
+        /// The parent. 
+        /// </param>
+        /// <exception cref="ValidationException">
+        /// Throws Validate exception.
+        /// </exception>
+        private HierarchicalCodeCore(HierarchicalCodeType codeRef, ISdmxStructure parent)
+            : base(codeRef, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCode), parent)
+        {
+            this._codeRefs = new List<IHierarchicalCode>();
+
+            // Either a Code ref is local or not
+            if (codeRef.CodeID != null && codeRef.CodeID.Ref != null && codeRef.CodelistAliasRef != null)
+            {
+                // Local - has CodelistAliasRef and CodeID
+                this._codeId = codeRef.CodeID.Ref.id;
+                this._codelistAliasRef = codeRef.CodelistAliasRef;
+            }
+
+            if (codeRef.Level != null)
+            {
+                this._levelRef = RefUtil.CreateLocalIdReference(codeRef.Level);
+            }
+
+            if (codeRef.Code != null)
+            {
+                this._codeReference = RefUtil.CreateReference(this, codeRef.Code);
+            }
+
+            if (codeRef.validFrom != null)
+            {
+                this._validFrom = new SdmxDateCore(codeRef.validFrom.Value, TimeFormatEnumType.DateTime);
+            }
+
+            if (codeRef.validTo != null)
+            {
+                this._validTo = new SdmxDateCore(codeRef.validTo.Value, TimeFormatEnumType.DateTime);
             }
 
             try
@@ -218,49 +305,88 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
         /// </exception>
-        public HierarchicalCodeCore(CodeRefType codeRef, ISdmxStructure parent)
+        public HierarchicalCodeCore(CodeRefType codeRef, IHierarchy parent)
+            : base(
+                GenerateId(codeRef, parent),
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCode),
+                parent)
+        {
+            this._codeRefs = new List<IHierarchicalCode>();
+            if (codeRef.URN != null)
+            {
+                this._codeReference = new CrossReferenceImpl(this, codeRef.URN);
+            }
+
+            this._codeId = codeRef.CodeID;
+            this._codelistAliasRef = codeRef.CodelistAliasRef;
+
+            this.BuildCodeReferences(codeRef, type => type.CodeRef, (type, code) => new HierarchicalCodeCore(type, code));
+
+            if (codeRef.ValidFrom != null)
+            {
+                this._validFrom = new SdmxDateCore(codeRef.ValidFrom);
+            }
+
+            if (codeRef.ValidTo != null)
+            {
+                this._validTo = new SdmxDateCore(codeRef.ValidTo);
+            }
+
+            if (codeRef.LevelRef != null)
+            {
+                this._levelRef = string.Join(".", this.BuildLevelRef(codeRef));
+            }
+
+            try
+            {
+                this.Validate();
+            }
+            catch (ValidationException e)
+            {
+                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+            }
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="HierarchicalCodeCore"/> class.
+        /// </summary>
+        /// <param name="codeRef">
+        /// The code ref. 
+        /// </param>
+        /// <param name="parent">
+        /// The parent. 
+        /// </param>
+        /// <exception cref="ValidationException">
+        /// Throws Validate exception.
+        /// </exception>
+        private HierarchicalCodeCore(CodeRefType codeRef, ISdmxStructure parent)
             : base(
                 GenerateId(codeRef, parent), 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCode), 
                 parent)
         {
-            this.codeRefs = new List<IHierarchicalCode>();
+            this._codeRefs = new List<IHierarchicalCode>();
             if (codeRef.URN != null)
             {
-                this.codeReference = new CrossReferenceImpl(this, codeRef.URN);
+                this._codeReference = new CrossReferenceImpl(this, codeRef.URN);
             }
 
-            this.codeId = codeRef.CodeID;
-            this.codelistAliasRef = codeRef.CodelistAliasRef;
-            if (codeRef.CodeRef != null)
-            {
-                foreach (CodeRefType currentCodeRef in codeRef.CodeRef)
-                {
-                    this.codeRefs.Add(new HierarchicalCodeCore(currentCodeRef, this));
-                }
-            }
+            this._codeId = codeRef.CodeID;
+            this._codelistAliasRef = codeRef.CodelistAliasRef;
 
             if (codeRef.ValidFrom != null)
             {
-                this.validFrom = new SdmxDateCore(codeRef.ValidFrom.ToString());
+                this._validFrom = new SdmxDateCore(codeRef.ValidFrom);
             }
 
             if (codeRef.ValidTo != null)
             {
-                this.validTo = new SdmxDateCore(codeRef.ValidTo.ToString());
+                this._validTo = new SdmxDateCore(codeRef.ValidTo);
             }
 
             if (codeRef.LevelRef != null)
             {
-                var hierarchy = this.GetParent<IHierarchy>(false);
-			    ILevelObject lvl = hierarchy.Level;
-			    levelRef = "";
-                while (!lvl.Id.Equals(codeRef.LevelRef))
-                {
-                    levelRef += lvl.Id + ".";
-                    level = lvl.ChildLevel;
-			}
-                levelRef += lvl.Id;
+                this._levelRef = string.Join(".", this.BuildLevelRef(codeRef));
             }
 
             try
@@ -295,7 +421,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
-                return this.codeId;
+                return this._codeId;
             }
         }
 
@@ -306,12 +432,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
-                if (this.codeReference == null)
-                {
-                    this.codeReference = this.GenerateCodelistReference();
-                }
-
-                return this.codeReference;
+                return this._codeReference ?? (this._codeReference = this.GenerateCodelistReference());
             }
         }
 
@@ -322,7 +443,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
-                return new List<IHierarchicalCode>(this.codeRefs);
+                return new List<IHierarchicalCode>(this._codeRefs);
             }
         }
 
@@ -333,7 +454,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
-                return this.codelistAliasRef;
+                return this._codelistAliasRef;
             }
         }
 
@@ -355,7 +476,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
-                return this.validFrom;
+                return this._validFrom;
             }
         }
 
@@ -366,7 +487,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
-                return this.validTo;
+                return this._validTo;
             }
         }
 
@@ -380,38 +501,41 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <param name="sdmxObject">
         /// The sdmxObject. 
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties"> Set to true to compare also final properties.</param>
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
 
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IHierarchicalCode)sdmxObject;
-                if (!this.Equivalent(this.codeRefs, that.CodeRefs, includeFinalProperties))
+                if (!this.Equivalent(this._codeRefs, that.CodeRefs, includeFinalProperties))
                 {
                     return false;
                 }
 
-                if (!this.Equivalent(this.codeReference, that.CodeReference))
+                if (!this.Equivalent(this._codeReference, that.CodeReference))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.codeId, that.CodeId))
+                if (!ObjectUtil.Equivalent(this._codeId, that.CodeId))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.validFrom, that.ValidFrom))
+                if (!ObjectUtil.Equivalent(this._validFrom, that.ValidFrom))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.validTo, that.ValidTo))
+                if (!ObjectUtil.Equivalent(this._validTo, that.ValidTo))
                 {
                     return false;
                 }
@@ -446,21 +570,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// </returns>
         public virtual ILevelObject GetLevel(bool acceptDefault)
         {
-            if (string.IsNullOrWhiteSpace(this.levelRef))
+            if (string.IsNullOrWhiteSpace(this._levelRef))
             {
                 if (!acceptDefault)
                 {
                     return null;
                 }
 
-                if (this.level == null)
+                if (this._level == null)
                 {
                     var hb = this.GetParent<IHierarchy>(false);
-                    this.level = hb.GetLevelAtPosition(this.LevelInHierarchy);
+                    this._level = hb.GetLevelAtPosition(this.LevelInHierarchy);
                 }
             }
 
-            return this.level;
+            return this._level;
         }
 
         #endregion
@@ -496,7 +620,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 // ((IHierarchicalCode)parent).CodeRefs; //### EROARE ce draq face cu un apel de prop (getter)?
             }
 
-            string codeId0 = null;
+            string codeId0;
             if (!string.IsNullOrWhiteSpace(codeRef.CodeID))
             {
                 codeId0 = codeRef.CodeID;
@@ -566,7 +690,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 // ((IHierarchicalCode)parent).CodeRefs; //### EROARE ce draq face cu un apel de prop (getter)?
             }
 
-            string codeId0 = null;
+            string codeId0;
             if (!string.IsNullOrWhiteSpace(codeRef.CodeId))
             {
                 codeId0 = codeRef.CodeId;
@@ -621,7 +745,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        private static bool IsCodeIdUnique(IList<IHierarchicalCode> currentChildren, string codeId0)
+        private static bool IsCodeIdUnique(IEnumerable<IHierarchicalCode> currentChildren, string codeId0)
         {
             if (currentChildren != null)
             {
@@ -635,6 +759,52 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
 
             return true;
+        }
+
+        /// <summary>
+        /// Build level ref.
+        /// </summary>
+        /// <param name="codeRef">
+        /// The code ref.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IEnumerable{String}"/>.
+        /// </returns>
+        private IEnumerable<string> BuildLevelRef(CodeRefType codeRef)
+        {
+            var hierarchy = this.GetParent<IHierarchy>(false);
+            ILevelObject level = hierarchy.Level;
+            while (!level.Id.Equals(codeRef.LevelRef))
+            {
+                yield return level.Id;
+                level = level.ChildLevel;
+            }
+
+            yield return level.Id;
+        }
+
+        /// <summary>
+        /// Build code references 
+        /// </summary>
+        /// <param name="codeRef">
+        /// The code reference.
+        /// </param>
+        /// <param name="childRefs">The method to get child references</param>
+        /// <param name="ctor">The method to create new <see cref="HierarchicalCodeCore"/></param>
+        /// <typeparam name="T">The type of input code reference.</typeparam>
+        private void BuildCodeReferences<T>(T codeRef, Func<T, IEnumerable<T>> childRefs, Func<T, HierarchicalCodeCore, HierarchicalCodeCore> ctor)
+        {
+            var stack = new Queue<KeyValuePair<T, HierarchicalCodeCore>>(childRefs(codeRef).Select(type => new KeyValuePair<T, HierarchicalCodeCore>(type, this)));
+            while (stack.Count > 0)
+            {
+                var current = stack.Dequeue();
+                var newCode = ctor(current.Key, current.Value);
+                current.Value._codeRefs.Add(newCode);
+                foreach (var hierarchicalCode in childRefs(current.Key))
+                {
+                    stack.Enqueue(new KeyValuePair<T, HierarchicalCodeCore>(hierarchicalCode, newCode));
+                }
+            }
         }
 
         /// <summary>
@@ -657,7 +827,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                             codelistRef.MaintainableId, 
                             codelistRef.Version, 
                             SdmxStructureEnumType.Code, 
-                            this.codeId);
+                            this._codeId);
                     }
                 }
             }
@@ -672,88 +842,88 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         private void Validate()
         {
             // Each hierarchy's coderef must have an AliasRef with CodeId, OR a URN alone.
-            if (!string.IsNullOrWhiteSpace(this.codelistAliasRef))
+            if (!string.IsNullOrWhiteSpace(this._codelistAliasRef))
             {
-                if (string.IsNullOrWhiteSpace(this.codeId))
+                if (string.IsNullOrWhiteSpace(this._codeId))
                 {
                     throw new ValidationException(ExceptionCode.CodeRefMissingCodeId, this.ToString());
                 }
 
-                if (this.codeReference != null)
+                if (this._codeReference != null)
                 {
                     ICrossReference generatedReference = this.GenerateCodelistReference();
-                    if (!generatedReference.TargetUrn.Equals(this.codeReference.TargetUrn))
+                    if (!generatedReference.TargetUrn.Equals(this._codeReference.TargetUrn))
                     {
                         throw new ValidationException(
-                            "Code reference was supplied both by a codelist alias ('" + this.codelistAliasRef
-                            + "') and code Id ('" + this.codeId + "'), and by a code URN ('"
-                            + this.codeReference.TargetUrn + "') - " + "the two references contradict each other");
+                            "Code reference was supplied both by a codelist alias ('" + this._codelistAliasRef
+                            + "') and code Id ('" + this._codeId + "'), and by a code URN ('"
+                            + this._codeReference.TargetUrn + "') - " + "the two references contradict each other");
                     }
                 }
                 else
                 {
-                    this.codeReference = this.CodeReference;
-                    if (this.codeReference == null)
+                    this._codeReference = this.CodeReference;
+                    if (this._codeReference == null)
                     {
                         throw new ValidationException(
-                            "Could not resolve reference to codelist with alias : " + this.codelistAliasRef);
+                            "Could not resolve reference to codelist with alias : " + this._codelistAliasRef);
                     }
                 }
             }
-            else if (this.codeReference != null)
+            else if (this._codeReference != null)
             {
-                if (!string.IsNullOrWhiteSpace(this.codeId))
+                if (!string.IsNullOrWhiteSpace(this._codeId))
                 {
-                    if (!this.codeReference.ChildReference.Id.Equals(this.codeId))
+                    if (!this._codeReference.ChildReference.Id.Equals(this._codeId))
                     {
                         throw new ValidationException(
-                            "Code id was supplied both by a code Id ('" + this.codeId + "'), and by a code URN ('"
-                            + this.codeReference.TargetUrn + "') - " + "the two references contradict each other");
+                            "Code id was supplied both by a code Id ('" + this._codeId + "'), and by a code URN ('"
+                            + this._codeReference.TargetUrn + "') - " + "the two references contradict each other");
                     }
                 }
 
-                if (this.codeReference.TargetReference.EnumType != SdmxStructureEnumType.Code)
+                if (this._codeReference.TargetReference.EnumType != SdmxStructureEnumType.Code)
                 {
                     throw new ValidationException(
                         ExceptionCode.ReferenceErrorUnexpectedStructure, 
                         SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Code).Type, 
-                        this.codeReference.TargetReference.GetType());
+                        this._codeReference.TargetReference.GetType());
                 }
 
-                this.codeId = this.codeReference.ChildReference.Id;
+                this._codeId = this._codeReference.ChildReference.Id;
             }
             else
             {
                 throw new ValidationException(ExceptionCode.CodeRefMissingCodeReference, this.ToString());
             }
 
-            if (this.validFrom != null && this.validTo != null)
+            if (this._validFrom != null && this._validTo != null)
             {
-                if (this.validFrom.IsLater(this.validTo))
+                if (this._validFrom.IsLater(this._validTo))
                 {
                     throw new ValidationException("Hierarchical Code IsError - Valid from can not be after valid to");
                 }
             }
 
-            if (!string.IsNullOrWhiteSpace(this.levelRef))
+            if (!string.IsNullOrWhiteSpace(this._levelRef))
             {
                 var heirarchy = this.GetParent<IHierarchy>(false);
 
-                string[] levelSplit = this.levelRef.Split('.');
-                this.level = heirarchy.GetLevelAtPosition(levelSplit.Length);
-                if (this.level == null)
+                string[] levelSplit = this._levelRef.Split('.');
+                this._level = heirarchy.GetLevelAtPosition(levelSplit.Length);
+                if (this._level == null)
                 {
                     throw new ValidationException(
-                        "Hierarchical Code IsError - Could not find level with id '" + this.levelRef
+                        "Hierarchical Code IsError - Could not find level with id '" + this._levelRef
                         +
                         "', ensure the Level Reference is dot '.' seperated e.g. L1.L2.L3 (where L1 is the Id of the first level, L2 is the Id of the second level and L3 is the id of the third level) ");
                 }
 
-                string levelFullId = this.level.GetFullIdPath(false);
-                if (!levelFullId.Equals(this.levelRef))
+                string levelFullId = this._level.GetFullIdPath(false);
+                if (!levelFullId.Equals(this._levelRef))
                 {
                     throw new ValidationException(
-                        "Hierarchical Code IsError - Could not find level with id '" + this.levelRef
+                        "Hierarchical Code IsError - Could not find level with id '" + this._levelRef
                         + "', Level id at depth '" + levelSplit.Length + "' is '" + levelFullId
                         +
                         "', ensure the Level Reference is dot '.' seperated e.g. L1.L2.L3 (where L1 is the Id of the first level, L2 is the Id of the second level and L3 is the id of the third level) ");
@@ -765,8 +935,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 if (heirarchy0.HasFormalLevels())
                 {
                     int depthOfHierarchy = this.LevelInHierarchy;
-                    this.level = heirarchy0.GetLevelAtPosition(depthOfHierarchy);
-                    if (this.level == null)
+                    this._level = heirarchy0.GetLevelAtPosition(depthOfHierarchy);
+                    if (this._level == null)
                     {
                         throw new ValidationException(
                             "Hierarchical Code IsError - Hierarchy states that there are formal levels, but there is no level defined for a hierarchy of depth '"
