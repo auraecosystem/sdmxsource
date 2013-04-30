@@ -465,7 +465,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             get
             {
-                return Regex.Split(this.GetFullIdPath(false), "\\.").Length - 1;
+                return this.GetFullIdPath(false).Split('.').Length;
             }
         }
 
