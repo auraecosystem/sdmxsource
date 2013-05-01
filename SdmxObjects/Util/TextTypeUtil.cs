@@ -10,6 +10,7 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
 {
     using System.Collections.Generic;
+    using System.Threading;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -48,10 +49,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             // FUNC This only returns the first locale
             if (ObjectUtil.ValidCollection(textTypes))
             {
+                string twoLetterIsoLanguageName = Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName;
+                ITextTypeWrapper firstLocale = null;
                 foreach (ITextTypeWrapper tt in textTypes)
                 {
-                    return tt;
+                    if (firstLocale == null || "en".Equals(tt.Locale))
+                    {
+                        firstLocale = tt;
+                    }
+
+                    if (twoLetterIsoLanguageName.Equals(tt.Locale))
+                    {
+                        return tt;
+                    }
                 }
+
+                return firstLocale;
             }
 
             return null;
