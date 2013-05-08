@@ -224,7 +224,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             ////if (this.TargetSchema == SdmxSchema.VersionTwoPointZeroEuroStat)
             ////{
             ////TryWriteAttribute(AttributeNameTable.conceptSchemeVersion, concept.MaintainableReference.Version);
-            TryWriteAttribute(AttributeNameTable.conceptVersion, concept.MaintainableReference.Version);
+            TryWriteAttribute(AttributeNameTable.conceptSchemeVersion, concept.MaintainableReference.Version);
             ////}
         }
 
