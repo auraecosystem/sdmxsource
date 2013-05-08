@@ -12,7 +12,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
     using System;
     using System.Collections.Generic;
     using System.IO;
+    using System.Linq;
     using System.Xml;
+    using System.Xml.Linq;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -316,6 +318,49 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             }
 
             return RegistryMessageEnumType.Null;
+        }
+
+        /// <summary>
+        /// Find SDMX message. Moves to the first SDMX element.
+        /// </summary>
+        /// <param name="reader">
+        /// The reader.
+        /// </param>
+        public static void FindSdmx(XmlReader reader)
+        {
+            while (reader.Read())
+            {
+                switch (reader.NodeType)
+                {
+                    case XmlNodeType.Element:
+
+                        // should cover most cases
+                        switch (reader.NamespaceURI)
+                        {
+                            case SdmxConstants.MessageNs10:
+                            case SdmxConstants.MessageNs20:
+                            case SdmxConstants.MessageNs21:
+                                return;
+                        }
+
+                        break;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Returns the first SDMX element
+        /// </summary>
+        /// <param name="document">
+        /// The document.
+        /// </param>
+        /// <returns>
+        /// The <see cref="XElement"/>.
+        /// </returns>
+        public static XElement FindSdmx(XDocument document)
+        {
+            var sdmxNamespaces = new[] { SdmxConstants.MessageNs10, SdmxConstants.MessageNs20, SdmxConstants.MessageNs21 };
+            return document.Descendants().FirstOrDefault(d => sdmxNamespaces.Contains(d.Name.NamespaceName));
         }
 
         /// <summary>
