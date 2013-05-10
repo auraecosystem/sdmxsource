@@ -1,56 +1,5 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="SdmxException.cs" company="Microsoft">
-//////////// TODO: Update copyright text.
-//////////// </copyright>
-//////////// -----------------------------------------------------------------------
-
-//////////namespace Org.Sdmxsource.Sdmx.Api.Exception
-//////////{
-//////////    using System;
-//////////    using System.Collections.Generic;
-//////////    using System.Linq;
-//////////    using System.Text;
-
-//////////    using Org.Sdmxsource.Sdmx.Api.Constants;
-
-//////////    /// <summary>
-//////////    /// TODO: Update summary.
-//////////    /// </summary>
-//////////    public class SdmxException : BaseUncheckedException
-//////////    {
-//////////        private string serverErrorCode;
-
-//////////        public SdmxException(string errorMessage, string errorCode) :base(errorMessage)
-//////////        {
-//////////            this.serverErrorCode = errorCode;
-//////////        }
-
-//////////        public SdmxException(String errorMessage, SdmxErrorCode errorCode)
-//////////            : base(errorMessage)
-//////////        {
-            
-//////////            this.ErrorCode = errorCode;
-//////////        }
-
-//////////        public string ServerErrorCode
-//////////        {
-//////////            get { return serverErrorCode; }
-//////////        }
-
-//////////        public override string ErrorType
-//////////        {
-//////////            get
-//////////            {
-//////////                return "SdmxException";
-//////////            }
-//////////        }
-//////////    }
-//////////}
-
-
-
-// -----------------------------------------------------------------------
-// <copyright file="SdmxException.cs" company="Microsoft">
 // Copyright (c) 2012 Metadata Technology Ltd.
 // All rights reserved. This program and the accompanying materials
 // are made available under the terms of the GNU Public License v3.0
@@ -120,493 +69,489 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
 
         #region Constructors and Destructors
 
-	        /// <summary>
-	        /// Creates Exception from an error String and an Error code
-	        /// </summary>
-	        /// <param name="errorMessage">
-	        /// The error message
-	        /// </param>
-	        public SdmxException(string errorMessage)
-	            : this(null, null, errorMessage)
-	        {
+	    /// <summary>
+	    /// Creates Exception from an error String and an Error code
+	    /// </summary>
+	    /// <param name="errorMessage">
+	    /// The error message
+	    /// </param>
+	    public SdmxException(string errorMessage)
+	        : this(null, null, errorMessage)
+	    {
 	            
-	        }
+	    }
 	
-	        /// <summary>
-            /// Creates Exception from an error String and an Error code
-	        /// </summary>
-	        /// <param name="code">
-	        /// The exception code
-	        /// </param>
-	        public SdmxException(ExceptionCode code)
-                : this(SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.InternalServerError), code, null)
-            {
-	        }
+	    /// <summary>
+        /// Creates Exception from an error String and an Error code
+	    /// </summary>
+	    /// <param name="code">
+	    /// The exception code
+	    /// </param>
+	    public SdmxException(ExceptionCode code)
+            : this(SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.InternalServerError), code, null)
+        {
+	    }
 	
-	        /// <summary>
-            /// Creates Exception from an error String and an Error code
-	        /// </summary>
-	        /// <param name="errorMessage">
-	        /// The error message
-	        /// </param>
-	        /// <param name="errorCode">
-	        /// The error code
-	        /// </param>
-            public SdmxException(string errorMessage, SdmxErrorCode errorCode)
-                : this(null, errorCode, errorMessage)
-            {
-	        }
+	    /// <summary>
+        /// Creates Exception from an error String and an Error code
+	    /// </summary>
+	    /// <param name="errorMessage">
+	    /// The error message
+	    /// </param>
+	    /// <param name="errorCode">
+	    /// The error code
+	    /// </param>
+        public SdmxException(string errorMessage, SdmxErrorCode errorCode)
+            : this(null, errorCode, errorMessage)
+        {
+	    }
 	
-	        /// <summary>
-            /// Creates an exception from a Throwable, if the Throwable is a SdmxException - then the
-            /// error code wil be used, if it is not, then InternalServerError will be used
-	        /// </summary>
-            /// <param name="exception">
-	        /// The exception
-	        /// </param>
-	        /// <param name="str">
-	        /// the string
-	        /// </param>
-            public SdmxException(Exception exception, string str)
-                : this(exception, null, str)
-            {
-	        }
+	    /// <summary>
+        /// Creates an exception from a Throwable, if the Throwable is a SdmxException - then the
+        /// error code wil be used, if it is not, then InternalServerError will be used
+	    /// </summary>
+        /// <param name="exception">
+	    /// The exception
+	    /// </param>
+	    /// <param name="str">
+	    /// the string
+	    /// </param>
+        public SdmxException(Exception exception, string str)
+            : this(exception, null, str)
+        {
+	    }
 	
-	        /// <summary>
-            /// Creates Exception from an error String and an Error code
-	        /// </summary>
-            /// <param name="nestedException">
-	        /// The exception
-	        /// </param>
-	        /// <param name="errorCode">
-	        /// The error code
-	        /// </param>
-	        /// <param name="message">
-	        /// the message
-	        /// </param>
-	        public SdmxException(Exception nestedException, SdmxErrorCode errorCode, string message)
-                : base(message, nestedException)
-            {
-		        this._exception = nestedException;
-		        if(errorCode != null) {
-			        this._errorCode = errorCode;
-		        }
-		        if(nestedException != null) {
-                    Console.Error.WriteLine(nestedException.StackTrace);
-			        if(errorCode == null) {
+	    /// <summary>
+        /// Creates Exception from an error String and an Error code
+	    /// </summary>
+        /// <param name="nestedException">
+	    /// The exception
+	    /// </param>
+	    /// <param name="errorCode">
+	    /// The error code
+	    /// </param>
+	    /// <param name="message">
+	    /// the message
+	    /// </param>
+	    public SdmxException(Exception nestedException, SdmxErrorCode errorCode, string message)
+            : base(message, nestedException)
+        {
+		    this._exception = nestedException;
+		    if(errorCode != null) {
+			    this._errorCode = errorCode;
+		    }
+		    if(nestedException != null) {
+                Console.Error.WriteLine(nestedException.StackTrace);
+			    if(errorCode == null) {
 
-                        var exception = nestedException as SdmxException;
-                        if (exception != null)
-                        {
-                            SdmxException ex = exception;
-                            this._errorCode = ((SdmxException) nestedException).SdmxErrorCode;
-                        }
-			        }
-		        } else {
-                    Console.Error.WriteLine(base.StackTrace);
-		        }
-	        }
+                    var exception = nestedException as SdmxException;
+                    if (exception != null)
+                    {
+                        SdmxException ex = exception;
+                        this._errorCode = ((SdmxException) nestedException).SdmxErrorCode;
+                    }
+			    }
+		    } else {
+                Console.Error.WriteLine(base.StackTrace);
+		    }
+	    }
 
 
-	        /// <summary>
-            /// Creates Exception from an error String and an Error code
-	        /// </summary>
-            /// <param name="exception">
-            /// The exception
-	        /// </param>
-	        /// <param name="code">
-            /// The exception code
-	        /// </param>
-	        /// <param name="args">
-            /// The arguments
-	        /// </param>
-            public SdmxException(Exception exception, ExceptionCode code, object[] args)
-                : this(exception, null, code, args)
-            {
-	        }
+	    /// <summary>
+        /// Creates Exception from an error String and an Error code
+	    /// </summary>
+        /// <param name="exception">
+        /// The exception
+	    /// </param>
+	    /// <param name="code">
+        /// The exception code
+	    /// </param>
+	    /// <param name="args">
+        /// The arguments
+	    /// </param>
+        public SdmxException(Exception exception, ExceptionCode code, object[] args)
+            : this(exception, null, code, args)
+        {
+	    }
 	
-	        /// <summary>
-            /// Creates Exception from an error String and an Error code
-	        /// </summary>
-	        /// <param name="errorCode">
-            /// The error code
-	        /// </param>
-	        /// <param name="code">
-            /// The exception code
-	        /// </param>
-	        /// <param name="args">
-            /// The arguments
-	        /// </param>
-            public SdmxException(SdmxErrorCode errorCode, ExceptionCode code, object[] args)
-                : this(null, errorCode, code, args)
-            {
-	        }
+	    /// <summary>
+        /// Creates Exception from an error String and an Error code
+	    /// </summary>
+	    /// <param name="errorCode">
+        /// The error code
+	    /// </param>
+	    /// <param name="code">
+        /// The exception code
+	    /// </param>
+	    /// <param name="args">
+        /// The arguments
+	    /// </param>
+        public SdmxException(SdmxErrorCode errorCode, ExceptionCode code, object[] args)
+            : this(null, errorCode, code, args)
+        {
+	    }
 	
-	        /// <summary>
-            /// Creates Exception from an error String and an Error code
-	        /// </summary>
-            /// <param name="nestedException">
-	        /// The exception
-	        /// </param>
-	        /// <param name="errorCode">
-	        /// The error code
-	        /// </param>
-	        /// <param name="code">
-	        /// The exception code
-	        /// </param>
-	        /// <param name="args">
-	        /// The arguments
-	        /// </param>
-	        public SdmxException(Exception nestedException, SdmxErrorCode errorCode, ExceptionCode code, object[] args)
-                : base(nestedException != null ? nestedException.Message : null, nestedException)
+	    /// <summary>
+        /// Creates Exception from an error String and an Error code
+	    /// </summary>
+        /// <param name="nestedException">
+	    /// The exception
+	    /// </param>
+	    /// <param name="errorCode">
+	    /// The error code
+	    /// </param>
+	    /// <param name="code">
+	    /// The exception code
+	    /// </param>
+	    /// <param name="args">
+	    /// The arguments
+	    /// </param>
+	    public SdmxException(Exception nestedException, SdmxErrorCode errorCode, ExceptionCode code, object[] args)
+            : base(nestedException != null ? nestedException.Message : null, nestedException)
+        {
+		    this._exception = nestedException;
+		    this._errorCode = errorCode;
+		    this._args = args;
+            if (nestedException != null)
             {
-		        this._exception = nestedException;
-		        this._errorCode = errorCode;
-		        this._args = args;
-                if (nestedException != null)
-                {
-                    Console.Error.WriteLine(nestedException.StackTrace);
-			        if(errorCode == null) {
+                Console.Error.WriteLine(nestedException.StackTrace);
+			    if(errorCode == null) {
 
-                        var exception = nestedException as SdmxException;
-                        if (exception != null)
-                        {
-                            SdmxException ex = exception;
-                            this._errorCode = ((SdmxException) nestedException).SdmxErrorCode;
-                        }
-			        }
-		        } else {
-                    Console.Error.WriteLine(base.StackTrace);
-		        }
-		        if(code != null) {
-			        this._code = code;
-			        this._codeStr = code.Code;
-		        }
-	        }
+                    var exception = nestedException as SdmxException;
+                    if (exception != null)
+                    {
+                        SdmxException ex = exception;
+                        this._errorCode = ((SdmxException) nestedException).SdmxErrorCode;
+                    }
+			    }
+		    } else {
+                Console.Error.WriteLine(base.StackTrace);
+		    }
+		    if(code != null) {
+			    this._code = code;
+			    this._codeStr = code.Code;
+		    }
+	    }
 
         #endregion
 
 
         #region Public Properties
 
-            /// <summary>
-            /// Get the error code
-            /// </summary>
-            public SdmxErrorCode SdmxErrorCode
+        /// <summary>
+        /// Get the error code
+        /// </summary>
+        public SdmxErrorCode SdmxErrorCode
+        {
+            get
             {
-                get
-                {
-                    return this._errorCode;
-                }
+                return this._errorCode;
             }
+        }
 
-            /// <summary>
-            /// Get the http REST error code
-            /// </summary>
-            public int HttpRestErrorCode
+        /// <summary>
+        /// Get the http REST error code
+        /// </summary>
+        public int HttpRestErrorCode
+        {
+            get
             {
-                get
-                {
-                    return this._errorCode.HttpRestErrorCode;
-                }
+                return this._errorCode.HttpRestErrorCode;
             }
+        }
 
 
-            /// <summary>
-            ///     Gets the message.
-            /// </summary>
-            public override string Message
+        /// <summary>
+        ///     Gets the message.
+        /// </summary>
+        public override string Message
+        {
+            get
             {
-                get
+                if (this._codeStr == null)
                 {
-                    if (this._codeStr == null)
+                    return base.Message;
+                }
+
+                return this.GetMessage(this._exception, this._codeStr, this._args);
+            }
+        }
+
+
+
+        /// <summary>
+        ///     Gets the full message.
+        /// </summary>
+        public string FullMessage
+        {
+            get
+            {
+                if (this._codeStr == null)
+                {
+                    var sb = new StringBuilder();
+                    if (this.InnerException != null)
                     {
-                        return base.Message;
+                        sb.Append(InnerException.Message);
+                        sb.AppendLine("  - caused by ");
+                        var exception = this.InnerException as SdmxException;
+                        sb.Append(exception != null ? exception.FullMessage : base.Message);
                     }
-
-                    return this.GetMessage(this._exception, this._codeStr, this._args);
+                    return sb.ToString();
                 }
+
+                return this.GetFullMessage(this._exception, this._codeStr, this._args);
             }
+        }
 
 
-
-            /// <summary>
-            ///     Gets the full message.
-            /// </summary>
-            public string FullMessage
+        /// <summary>
+        ///     Gets the code.
+        /// </summary>
+        public ExceptionCode Code
+        {
+            get
             {
-                get
+                var exception = this._exception as SdmxException;
+                if (this._code == null && exception != null)
                 {
-                    if (this._codeStr == null)
-                    {
-                        var sb = new StringBuilder();
-                        if (this.InnerException != null)
-                        {
-                            sb.Append(InnerException.Message);
-                            sb.AppendLine("  - caused by ");
-                            var exception = this.InnerException as SdmxException;
-                            sb.Append(exception != null ? exception.FullMessage : base.Message);
-                        }
-                        return sb.ToString();
-                    }
-
-                    return this.GetFullMessage(this._exception, this._codeStr, this._args);
+                    return exception.Code;
                 }
+
+                return this._code;
             }
+        }
 
 
-            /// <summary>
-            ///     Gets the code.
-            /// </summary>
-            public ExceptionCode Code
+        /// <summary>
+        /// Gets the error type.
+        /// </summary>
+        public virtual string ErrorType
+        {
+            get
             {
-                get
-                {
-                    var exception = this._exception as SdmxException;
-                    if (this._code == null && exception != null)
-                    {
-                        return exception.Code;
-                    }
-
-                    return this._code;
-                }
+                return "SdmxException";
             }
-
-
-            /// <summary>
-            /// Gets the error type.
-            /// </summary>
-            //TODO virtual
-            public string ErrorType
-            {
-                get
-                {
-                    return "SdmxException";
-                }
-            }
+        }
 
         #endregion
 
 
         #region Public Methods and Operators
 
-            /// <summary>
-            /// The get full message.
-            /// </summary>
-            /// <param name="nestedException">
-            /// The nestedException.
-            /// </param>
-            /// <param name="code">
-            /// The code.
-            /// </param>
-            /// <param name="args">
-            /// The args.
-            /// </param>
-            /// <returns>
-            /// The <see cref="string"/> .
-            /// </returns>
-            public string GetFullMessage(Exception nestedException, string code, object[] args)
+        /// <summary>
+        /// The get full message.
+        /// </summary>
+        /// <param name="nestedException">
+        /// The nestedException.
+        /// </param>
+        /// <param name="code">
+        /// The code.
+        /// </param>
+        /// <param name="args">
+        /// The args.
+        /// </param>
+        /// <returns>
+        /// The <see cref="string"/> .
+        /// </returns>
+        public string GetFullMessage(Exception nestedException, string code, object[] args)
+        {
+            string nestedMessage = string.Empty;
+            if (nestedException != null)
             {
-                string nestedMessage = string.Empty;
-                if (nestedException != null)
+                var exception = nestedException as SdmxException;
+                if (exception != null)
                 {
-                    var exception = nestedException as SdmxException;
-                    if (exception != null)
-                    {
-                        SdmxException ex = exception;
-                        nestedMessage = "Nested Message : " + ex.FullMessage;
-                    }
-                    else
-                    {
-                        nestedMessage = "Nested Message : " + nestedException.Message;
-                    }
+                    SdmxException ex = exception;
+                    nestedMessage = "Nested Message : " + ex.FullMessage;
                 }
-
-                if (code == null)
+                else
                 {
-                    return nestedMessage;
+                    nestedMessage = "Nested Message : " + nestedException.Message;
                 }
-
-                return nestedMessage.Length > 0
-                           ? string.Format(
-                               CultureInfo.InvariantCulture,
-                               "{0}\n\n{1}",
-                               this.ResolveMessage(code, args, CultureInfo.InvariantCulture),
-                               nestedMessage)
-                           : this.ResolveMessage(code, args, CultureInfo.InvariantCulture);
             }
 
-            /// <summary>
-            /// Returns the message.
-            /// </summary>
-            /// <param name="loc">
-            /// The locale.
-            /// </param>
-            /// <returns>
-            /// The <see cref="string"/> .
-            /// </returns>
-            public string GetMessage(CultureInfo loc)
+            if (code == null)
             {
-                return this.GetMessage(this._exception, this._codeStr, this._args, loc);
+                return nestedMessage;
             }
 
+            return nestedMessage.Length > 0
+                        ? string.Format(
+                            CultureInfo.InvariantCulture,
+                            "{0}\n\n{1}",
+                            this.ResolveMessage(code, args, CultureInfo.InvariantCulture),
+                            nestedMessage)
+                        : this.ResolveMessage(code, args, CultureInfo.InvariantCulture);
+        }
 
-            /// <summary>
-            /// Returns the exception message
-            /// </summary>
-            /// <param name="nestedException">
-            /// The nested Exception.
-            /// </param>
-            /// <param name="code">
-            /// The code.
-            /// </param>
-            /// <param name="args">
-            /// The args.
-            /// </param>
-            /// <returns>
-            /// The <see cref="string"/> .
-            /// </returns>
-            public string GetMessage(Exception nestedException, string code, object[] args)
+        /// <summary>
+        /// Returns the message.
+        /// </summary>
+        /// <param name="loc">
+        /// The locale.
+        /// </param>
+        /// <returns>
+        /// The <see cref="string"/> .
+        /// </returns>
+        public string GetMessage(CultureInfo loc)
+        {
+            return this.GetMessage(this._exception, this._codeStr, this._args, loc);
+        }
+
+
+        /// <summary>
+        /// Returns the exception message
+        /// </summary>
+        /// <param name="nestedException">
+        /// The nested Exception.
+        /// </param>
+        /// <param name="code">
+        /// The code.
+        /// </param>
+        /// <param name="args">
+        /// The args.
+        /// </param>
+        /// <returns>
+        /// The <see cref="string"/> .
+        /// </returns>
+        public string GetMessage(Exception nestedException, string code, object[] args)
+        {
+            string nestedMessage = nestedException != null ? nestedException.Message : string.Empty;
+
+            // if(th != null) {
+            // nestedMessage = "Nested Message : " + th.getMessage();
+            // }
+            if (code == null)
             {
-                string nestedMessage = nestedException != null ? nestedException.Message : string.Empty;
-
-                // if(th != null) {
-                // nestedMessage = "Nested Message : " + th.getMessage();
-                // }
-                if (code == null)
-                {
-                    return nestedMessage;
-                }
-
-                // if(ObjectUtil.validString(nestedMessage)) {
-                // return resolveMessage(code, args) + "\n\n" + nestedMessage;
-                // }
-                return this.ResolveMessage(code, args, _defaultLocale);
+                return nestedMessage;
             }
 
+            // if(ObjectUtil.validString(nestedMessage)) {
+            // return resolveMessage(code, args) + "\n\n" + nestedMessage;
+            // }
+            return this.ResolveMessage(code, args, _defaultLocale);
+        }
 
-            /// <summary>
-            /// Returns the message.
-            /// </summary>
-            /// <param name="nestedException">
-            /// The nestedException.
-            /// </param>
-            /// <param name="code">
-            /// The code.
-            /// </param>
-            /// <param name="args">
-            /// The args.
-            /// </param>
-            /// <param name="loc">
-            /// The locale.
-            /// </param>
-            /// <returns>
-            /// The <see cref="string"/> .
-            /// </returns>
-            public string GetMessage(Exception nestedException, string code, object[] args, CultureInfo loc)
+
+        /// <summary>
+        /// Returns the message.
+        /// </summary>
+        /// <param name="nestedException">
+        /// The nestedException.
+        /// </param>
+        /// <param name="code">
+        /// The code.
+        /// </param>
+        /// <param name="args">
+        /// The args.
+        /// </param>
+        /// <param name="loc">
+        /// The locale.
+        /// </param>
+        /// <returns>
+        /// The <see cref="string"/> .
+        /// </returns>
+        public string GetMessage(Exception nestedException, string code, object[] args, CultureInfo loc)
+        {
+            string nestedMessage = string.Empty;
+            if (nestedException != null)
             {
-                string nestedMessage = string.Empty;
-                if (nestedException != null)
-                {
-                    var exception = nestedException as SdmxException;
-                    nestedMessage = exception != null ? exception.GetMessage(loc) : nestedException.Message;
-                }
-
-                if (code == null)
-                {
-                    return nestedMessage;
-                }
-
-                if (nestedMessage.Length > 0)
-                {
-                    return this.ResolveMessage(code, args, loc) + "\n\n" + nestedMessage;
-                }
-
-                return this.ResolveMessage(code, args, loc);
+                var exception = nestedException as SdmxException;
+                nestedMessage = exception != null ? exception.GetMessage(loc) : nestedException.Message;
             }
 
-
-            /// <summary>
-            /// The resolve message.
-            /// </summary>
-            /// <param name="code0">
-            /// The code 0.
-            /// </param>
-            /// <param name="args1">
-            /// The args 1.
-            /// </param>
-            /// <returns>
-            /// The <see cref="string"/> .
-            /// </returns>
-            public virtual string ResolveMessage(string code0, object[] args1)
+            if (code == null)
             {
-                if (_messageResolver == null)
-                {
-                    return code0;
-                }
-
-                var sb = new StringBuilder();
-
-                // Try preferred locale first
-                CultureInfo myLoc = CultureInfo.CreateSpecificCulture("en");
-
-                sb.Append(myLoc);
-                sb.Append("\n\n");
-                string message = _messageResolver.ResolveMessage(code0, myLoc, args1);
-                if (!string.IsNullOrEmpty(message))
-                {
-                    return message;
-                }
-
-                return "Exception message could not be resolved for code : " + code0
-                       + " the following locales were checked: " + sb;
+                return nestedMessage;
             }
 
-            /// <summary>
-            /// The resolve message.
-            /// </summary>
-            /// <param name="code0">
-            /// The code 0.
-            /// </param>
-            /// <param name="args1">
-            /// The args 1.
-            /// </param>
-            /// <param name="loc">
-            /// The locale.
-            /// </param>
-            /// <returns>
-            /// The <see cref="string"/> .
-            /// </returns>
-            public virtual string ResolveMessage(string code0, object[] args1, CultureInfo loc)
+            if (nestedMessage.Length > 0)
             {
-                if (_messageResolver == null)
-                {
-                    return code0;
-                }
-
-                string message = _messageResolver.ResolveMessage(code0, loc, args1);
-                if (!string.IsNullOrEmpty(message))
-                {
-                    return message;
-                }
-
-                return "Exception message could not be resolved for code : " + code0 + " for the following locale " + loc;
+                return this.ResolveMessage(code, args, loc) + "\n\n" + nestedMessage;
             }
 
-        #endregion
+            return this.ResolveMessage(code, args, loc);
+        }
 
-        #region Public Static Methods and Operators
+
+        /// <summary>
+        /// The resolve message.
+        /// </summary>
+        /// <param name="code0">
+        /// The code 0.
+        /// </param>
+        /// <param name="args1">
+        /// The args 1.
+        /// </param>
+        /// <returns>
+        /// The <see cref="string"/> .
+        /// </returns>
+        public virtual string ResolveMessage(string code0, object[] args1)
+        {
+            if (_messageResolver == null)
+            {
+                return code0;
+            }
+
+            var sb = new StringBuilder();
+
+            // Try preferred locale first
+            CultureInfo myLoc = CultureInfo.CreateSpecificCulture("en");
+
+            sb.Append(myLoc);
+            sb.Append("\n\n");
+            string message = _messageResolver.ResolveMessage(code0, myLoc, args1);
+            if (!string.IsNullOrEmpty(message))
+            {
+                return message;
+            }
+
+            return "Exception message could not be resolved for code : " + code0
+                    + " the following locales were checked: " + sb;
+        }
+
+        /// <summary>
+        /// The resolve message.
+        /// </summary>
+        /// <param name="code0">
+        /// The code 0.
+        /// </param>
+        /// <param name="args1">
+        /// The args 1.
+        /// </param>
+        /// <param name="loc">
+        /// The locale.
+        /// </param>
+        /// <returns>
+        /// The <see cref="string"/> .
+        /// </returns>
+        public virtual string ResolveMessage(string code0, object[] args1, CultureInfo loc)
+        {
+            if (_messageResolver == null)
+            {
+                return code0;
+            }
+
+            string message = _messageResolver.ResolveMessage(code0, loc, args1);
+            if (!string.IsNullOrEmpty(message))
+            {
+                return message;
+            }
+
+            return "Exception message could not be resolved for code : " + code0 + " for the following locale " + loc;
+        }
+
             
-            /// <summary>
-            /// 
-            /// </summary>
-            /// <param name="messageResolver">
-            /// The Message resolver
-            /// </param>
-            public static void SetMessageResolver(IMessageResolver messageResolver)
-            {
-                SdmxException._messageResolver = messageResolver;
-            }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="messageResolver">
+        /// The Message resolver
+        /// </param>
+        public static void SetMessageResolver(IMessageResolver messageResolver)
+        {
+            SdmxException._messageResolver = messageResolver;
+        }
 
         #endregion
     }

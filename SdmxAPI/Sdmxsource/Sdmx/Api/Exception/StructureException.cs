@@ -6,7 +6,6 @@
 //   Structure exceptions are thrown when the state of a SDMX-ML structure is incorrect
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
     #region Using directives
