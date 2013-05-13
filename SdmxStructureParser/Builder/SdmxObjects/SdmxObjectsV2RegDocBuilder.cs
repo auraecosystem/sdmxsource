@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         /// an <see cref="ISdmxObjects"/> object from the specified <paramref name="registryInterface"/>
         /// </returns>
-        /// <exception cref="BuilderException">
+        /// <exception cref="SdmxException">
         /// - If anything goes wrong during the build process
         /// </exception>
         public virtual ISdmxObjects Build(RegistryInterface registryInterface)
@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         /// an <see cref="ISdmxObjects"/> object from the specified <paramref name="structures"/>
         /// </returns>
-        /// <exception cref="BuilderException">
+        /// <exception cref="SdmxException">
         /// - If anything goes wrong during the build process
         /// </exception>
         public ISdmxObjects Build(StructureType structures, ISdmxObjects beans)
@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         /// an <see cref="ISdmxObjects"/> object from the specified <paramref name="structures"/>
         /// </returns>
-        /// <exception cref="BuilderException">
+        /// <exception cref="SdmxNotImplementedException">
         /// - If anything goes wrong during the build process
         /// </exception>
         private ISdmxObjects Build(QueryStructureResponseType structures, ISdmxObjects beans)

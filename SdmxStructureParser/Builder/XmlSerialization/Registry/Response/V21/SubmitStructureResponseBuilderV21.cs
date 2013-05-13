@@ -53,14 +53,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// <returns>
         /// The <see cref="RegistryInterface"/>.
         /// </returns>
-        /// <exception cref="BuilderException">
+        /// <exception cref="SdmxSemmanticException">
         /// Registry could not determine Maintainable Artefact in error
         /// </exception>
         public RegistryInterface BuildErrorResponse(Exception exception, IStructureReference errorBean)
         {
             if (errorBean == null)
             {
-                throw new BuilderException(exception, "Registry could not determine Maintainable Artefact in error");
+                throw new SdmxSemmanticException(exception, "Registry could not determine Maintainable Artefact in error");
             }
 
             var responseType = new RegistryInterface();

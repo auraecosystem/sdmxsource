@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
         /// <returns>
         /// Object of type <typeparamref name="TK"/>
         /// </returns>
-        /// <exception cref="BuilderException">
+        /// <exception cref="SdmxException">
         /// - If anything goes wrong during the build process
         /// </exception>
         TK Build(TV buildFrom, ISdmxObjectRetrievalManager sdmxObjectRetrievalManager);

@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
         /// <returns>
         /// The <see cref="IObjectsBase"/> .
         /// </returns>
-        /// <exception cref="BuilderException">
+        /// <exception cref="SdmxException">
         /// Could not build object
         /// </exception>
         IObjectsBase Build(ISdmxObjects buildFrom, IObjectsBase exitingObjects, ISdmxObjectRetrievalManager objectRetrievalManager);

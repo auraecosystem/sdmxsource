@@ -49,11 +49,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
         /// <returns>
         /// list of <typeparamref name="T"/> from <paramref name="buildFrom"/>
         /// </returns>
-        /// <exception cref="BuilderException">
+        /// <exception cref="SdmxException">
         /// <paramref name="buildFrom"/>
         ///     Not XML or parsing error
         /// </exception>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Unsupported SDMX version
         /// </exception>
         public virtual IList<T> Build(IReadableDataLocation buildFrom)
@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
             {
                 using (var reader = new StreamReader(buildFrom.InputStream))
                 {
-                    throw new BuilderException(ExceptionCode.ParseErrorNotXml, reader.ReadLine());
+                    throw new SdmxSemmanticException(ExceptionCode.ParseErrorNotXml, reader.ReadLine());
                 }
             }
 
@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
             if (message != this.ExpectedMessageType.EnumType)
             {
                 string type = RegistryMessageType.GetFromEnum(message).Type;
-                throw new BuilderException("Expected '" + this.ExpectedMessageType.Type + "' message, got " + type);
+                throw new SdmxSemmanticException("Expected '" + this.ExpectedMessageType.Type + "' message, got " + type);
             }
 
             switch (schemaVersion)
