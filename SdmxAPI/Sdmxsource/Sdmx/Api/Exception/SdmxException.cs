@@ -113,11 +113,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="exception">
 	    /// The exception
 	    /// </param>
-	    /// <param name="str">
-	    /// the string
+        /// <param name="errorMessage">
+        /// the error message
 	    /// </param>
-        public SdmxException(Exception exception, string str)
-            : this(exception, null, str)
+        public SdmxException(Exception exception, string errorMessage)
+            : this(exception, null, errorMessage)
         {
 	    }
 	

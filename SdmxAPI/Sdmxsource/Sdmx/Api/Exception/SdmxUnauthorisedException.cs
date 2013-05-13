@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
 	    /// <param name="args">
 	    /// The arguments
 	    /// </param>
-	    public SdmxUnauthorisedException(ExceptionCode code, object[] args)
+        public SdmxUnauthorisedException(ExceptionCode code, params object[] args)
             : base(SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.Unauthorised), code, args)
         {
 	    }

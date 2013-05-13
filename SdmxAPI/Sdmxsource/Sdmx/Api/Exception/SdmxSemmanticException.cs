@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
 	    /// <param name="args">
 	    /// The arguments
 	    /// </param>
-	    public SdmxSemmanticException(Exception exception, ExceptionCode code, object[] args)
+        public SdmxSemmanticException(Exception exception, ExceptionCode code, params object[] args)
             : base(exception, SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SemanticError), code, args)
         {
 	    }
@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="args">
         /// The arguments
         /// </param>
-        public SdmxSemmanticException(ExceptionCode code, object[] args)
+        public SdmxSemmanticException(ExceptionCode code, params object[] args)
             : base(null, SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SemanticError), code, args)
         {
 	    }

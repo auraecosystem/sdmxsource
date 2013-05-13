@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="args">
         /// The arguments
         /// </param>
-        public SdmxNotImplementedException(ExceptionCode code, object[] args)
+        public SdmxNotImplementedException(ExceptionCode code, params object[] args)
             : this(null, code, args)
         {
 	    }
@@ -81,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="args">
         /// The arguments
         /// </param>
-        public SdmxNotImplementedException(object[] args)
+        public SdmxNotImplementedException(params object[] args)
             : this(null, ExceptionCode.Unsupported, args)
         {
 	    }
@@ -109,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="args">
         /// The arguments
         /// </param>
-        public SdmxNotImplementedException(Exception exception, ExceptionCode code, object[] args)
+        public SdmxNotImplementedException(Exception exception, ExceptionCode code, params object[] args)
             : base(exception, SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.NotImplemented), code, args)
         {
 	    }

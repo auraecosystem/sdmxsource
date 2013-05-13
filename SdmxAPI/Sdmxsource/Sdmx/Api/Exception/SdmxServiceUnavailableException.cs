@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="args">
         /// The arguments
         /// </param>
-        public SdmxServiceUnavailableException(ExceptionCode code, object[] args)
+        public SdmxServiceUnavailableException(ExceptionCode code, params object[] args)
             : base(SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.ServiceUnavailable), code, args)
         {
 	    }
@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="args">
         /// The arguments
         /// </param>
-        public SdmxServiceUnavailableException(Exception exception, ExceptionCode code, object[] args)
+        public SdmxServiceUnavailableException(Exception exception, ExceptionCode code, params object[] args)
             : base(exception, SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.ServiceUnavailable), code, args)
         {
 	    }

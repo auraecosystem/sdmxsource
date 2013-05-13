@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="args">
         /// The arguments
         /// </param>
-        public SdmxSyntaxException(ExceptionCode code, object[] args)
+        public SdmxSyntaxException(ExceptionCode code, params object[] args)
             : base(SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SyntaxError), code, args)
         {
 	    }

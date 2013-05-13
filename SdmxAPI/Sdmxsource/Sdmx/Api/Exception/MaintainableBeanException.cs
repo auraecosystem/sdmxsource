@@ -24,7 +24,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     ///     The maintainable Object exception.
     /// </summary>
     [Serializable]
-    public class MaintainableBeanException : BaseUncheckedException
+    public class MaintainableBeanException : SdmxException
     {
         #region Fields
 
@@ -71,8 +71,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// The version 3.
         /// </param>
         public MaintainableBeanException(Exception exception, SdmxStructureType structureEnumType, string agencyId, string id, string version)
-            : base("Error with maintainable artefact of type '" + structureEnumType.GetType() + "' and identifiers '"
-                   + GetAgencyId(agencyId) + ":" + GetId(id) + "(" + GetVersion(version) + ")'", exception)
+            : base(exception, "Error with maintainable artefact of type '" + structureEnumType.GetType() + "' and identifiers '"
+                   + GetAgencyId(agencyId) + ":" + GetId(id) + "(" + GetVersion(version) + ")'")
         {
             this._agencyId = agencyId;
             this._id = id;
