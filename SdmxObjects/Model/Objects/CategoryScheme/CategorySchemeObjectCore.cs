@@ -57,9 +57,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <param name="categoryScheme">
         /// The category scheme. 
         /// </param>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public CategorySchemeObjectCore(ICategorySchemeMutableObject categoryScheme)
@@ -75,18 +75,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                     }
                 }
             }
+            catch (SdmxSemmanticException ex)
+            {
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
 
             try
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex1)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th1)
+            {
+                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 
@@ -100,9 +108,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <param name="categoryScheme">
         /// The category scheme. 
         /// </param>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public CategorySchemeObjectCore(CategorySchemeType categoryScheme)
@@ -116,18 +124,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                     this.AddInternalItem(new CategoryCore(this, currentcategory.Content));
                 }
             }
+            catch (SdmxSemmanticException ex)
+            {
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
 
             try
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 
@@ -141,9 +157,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <param name="categoryScheme">
         /// The category scheme. 
         /// </param>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public CategorySchemeObjectCore(
@@ -170,18 +186,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                     this.AddInternalItem(new CategoryCore(this, currentcategory));
                 }
             }
+            catch (SdmxSemmanticException ex)
+            {
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
 
             try
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex1)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th1)
+            {
+                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 

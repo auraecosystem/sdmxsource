@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <param name="processMutableObject">
         /// The iprocess. 
         /// </param>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             }
             catch (Exception th)
             {
-                throw new ValidationException(th, ExceptionCode.ObjectStructureConstructionError, this);
+                throw new SdmxSemmanticException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -93,7 +93,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
 
             if (Log.IsDebugEnabled)
@@ -112,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <param name="process">
         /// The process. 
         /// </param>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
@@ -134,7 +134,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             }
             catch (Exception th)
             {
-                throw new ValidationException(th, ExceptionCode.ObjectStructureConstructionError, this);
+                throw new SdmxSemmanticException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -143,7 +143,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
 
             if (Log.IsDebugEnabled)
@@ -162,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <param name="process">
         /// The agencyScheme. 
         /// </param>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
@@ -196,9 +196,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                     }
                 }
             }
+            catch (SdmxSemmanticException ex)
+            {
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
 
             try
@@ -207,7 +211,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
 
             if (Log.IsDebugEnabled)
@@ -376,7 +380,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 {
                     if (!processStepIds.Contains(currentReference))
                     {
-                        throw new ValidationException(
+                        throw new SdmxSemmanticException(
                             "Transition references non existent process step '" + currentReference + "'");
                     }
                 }

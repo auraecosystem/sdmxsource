@@ -1867,7 +1867,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 }
             }
 
-            throw new StructureException(ExceptionCode.StructureUrnMalformedUnkownPrefix, prefix);
+            throw new SdmxSyntaxException(ExceptionCode.StructureUrnMalformedUnkownPrefix, prefix);
         }
 
         /// <summary>

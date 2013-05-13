@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <returns>
         /// Map of referencing versus  references
         /// </returns>
-        /// <exception cref="ReferenceException">
+        /// <exception cref="CrossReferenceException">
         /// - if any of the references could not be resolved
         /// </exception>
         IDictionaryOfSets<IIdentifiableObject, IIdentifiableObject> ResolveReferences(
@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <param name="retrievalManager">
         /// - Used to resolve the structure references. Can be null, if supplied this is used to resolve any references that do not exist in the supplied beans
         /// </param>
-        /// <exception cref="ReferenceException">
+        /// <exception cref="CrossReferenceException">
         /// - if any of the references could not be resolved
         /// </exception>
         /// <returns>

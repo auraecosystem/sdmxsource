@@ -99,9 +99,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public DataStructureObjectCore(IDataStructureMutableObject itemMutableObject)
@@ -136,18 +136,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                 this.PopulateComponentDic();
             }
+            catch (SdmxSemmanticException ex)
+            {
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
 
             try
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
 
             if (Log.IsDebugEnabled)
@@ -166,7 +174,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="dataStructure">
         /// The agencyScheme. 
         /// </param>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
@@ -212,7 +220,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (Exception th)
             {
-                throw new ValidationException(th, ExceptionCode.ObjectStructureConstructionError, this);
+                throw new SdmxSemmanticException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -221,7 +229,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
 
             if (Log.IsDebugEnabled)
@@ -240,7 +248,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="keyFamilyType">
         /// The agencyScheme. 
         /// </param>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
@@ -295,9 +303,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     this.IsStub = true;
                 }
             }
+            catch (SdmxSemmanticException ex)
+            {
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
 
             try
@@ -306,7 +318,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
 
             if (Log.IsDebugEnabled)

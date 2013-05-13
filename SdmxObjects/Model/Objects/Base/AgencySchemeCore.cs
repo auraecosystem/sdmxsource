@@ -93,7 +93,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="organisationSchemeType">
         /// The agencyScheme. 
         /// </param>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
         public AgencySchemeCore(OrganisationSchemeType organisationSchemeType)
             : base(
@@ -124,10 +124,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     }
                 }
             }
-            catch (Exception th)
-            {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
-            }
+            catch(SdmxSemmanticException ex) {
+			    throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+		    } 
+            catch(Exception ex) {
+			    throw new SdmxException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+		    }
         }
 
         /// <summary>

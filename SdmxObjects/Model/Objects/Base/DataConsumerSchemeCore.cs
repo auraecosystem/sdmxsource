@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="organisationScheme">
         /// The agencyScheme. 
         /// </param>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxException"> Throws SdmxException.
         /// </exception>
         public DataConsumerSchemeCore(OrganisationSchemeType organisationScheme)
             : base(
@@ -147,9 +147,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     }
                 }
             }
+            catch (SdmxException ex)
+            {
+                throw new SdmxException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
 
             if (LOG.IsDebugEnabled)

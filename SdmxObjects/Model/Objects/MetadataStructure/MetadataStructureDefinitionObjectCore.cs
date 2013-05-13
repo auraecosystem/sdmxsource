@@ -73,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
@@ -102,9 +102,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     }
                 }
             }
+            catch (SdmxSemmanticException ex)
+            {
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
 
             try
@@ -113,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
 
             if (Log.IsDebugEnabled)
@@ -132,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="metadataStructure">
         /// The agencyScheme. 
         /// </param>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
@@ -164,9 +168,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     }
                 }
             }
+            catch (SdmxSemmanticException ex)
+            {
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
 
             try
@@ -175,7 +183,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
 
             if (Log.IsDebugEnabled)
@@ -194,7 +202,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="metadataStructureDefinition">
         /// The agencyScheme. 
         /// </param>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
@@ -229,18 +237,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     }
                 }
             }
+            catch (SdmxSemmanticException ex)
+            {
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
 
             try
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex1)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th1)
+            {
+                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
 
             if (Log.IsDebugEnabled)
@@ -391,12 +407,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 if (!ObjectUtil.ValidCollection(this.metadataTarget))
                 {
-                    throw new ValidationException("Metadata CategorisationStructure Definition requires at least one Metadata Target");
+                    throw new SdmxSemmanticException("Metadata CategorisationStructure Definition requires at least one Metadata Target");
                 }
 
                 if (!ObjectUtil.ValidCollection(this.reportStructures))
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Metadata CategorisationStructure Definition requires at least one Report CategorisationStructure");
                 }
             }
@@ -414,7 +430,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 {
                     if (!metadataTargetIds.Contains(currentTarget0))
                     {
-                        throw new ValidationException(
+                        throw new SdmxSemmanticException(
                             "Report CategorisationStructure references undefined metadata target '" + currentTarget0 + "'");
                     }
                 }

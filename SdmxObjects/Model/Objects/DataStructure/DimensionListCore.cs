@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 if (dimensionList.MeasureDimension.Count > 1)
                 {
-                    throw new ValidationException("Can not have more then one measure dimension");
+                    throw new SdmxSemmanticException("Can not have more then one measure dimension");
                 }
 
                 this.dimensions.Add(new DimensionCore(dimensionList.MeasureDimension[0].Content, this, pos));
@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 if (dimensionList.TimeDimension.Count > 1)
                 {
-                    throw new ValidationException("Can not have more then one time dimension");
+                    throw new SdmxSemmanticException("Can not have more then one time dimension");
                 }
 
                 this.dimensions.Add(new DimensionCore(dimensionList.TimeDimension[0].Content, this, pos));
@@ -138,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
         public DimensionListCore(KeyFamilyType keyFamily, IMaintainableObject parent)
             : base(
@@ -165,9 +165,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     }
                 }
             }
+            catch (SdmxSemmanticException ex)
+            {
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
 
             this.ValidateDimensionList();

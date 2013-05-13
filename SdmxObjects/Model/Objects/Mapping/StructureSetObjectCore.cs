@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="structureSet">
         /// The structure set. 
         /// </param>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
@@ -152,7 +152,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (Exception th)
             {
-                throw new ValidationException(th, ExceptionCode.ObjectStructureConstructionError, this);
+                throw new SdmxSemmanticException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
 
             if (LOG.IsDebugEnabled)
@@ -180,7 +180,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="structureSet">
         /// The structure set. 
         /// </param>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
@@ -253,7 +253,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (Exception th)
             {
-                throw new ValidationException(th, ExceptionCode.ObjectStructureConstructionError, this);
+                throw new SdmxSemmanticException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -262,7 +262,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
 
             if (LOG.IsDebugEnabled)
@@ -281,7 +281,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="structureSet">
         /// The agencyScheme. 
         /// </param>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
@@ -347,7 +347,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (Exception th)
             {
-                throw new ValidationException(th, ExceptionCode.ObjectStructureConstructionError, this);
+                throw new SdmxSemmanticException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -356,7 +356,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
 
             if (LOG.IsDebugEnabled)

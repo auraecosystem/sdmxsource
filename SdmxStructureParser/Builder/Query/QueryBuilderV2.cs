@@ -586,7 +586,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 {
                     if (ObjectUtil.ValidCollection(queryMessage.Query.AgencyWhere))
                     {
-                        throw new BuilderException(ExceptionCode.Unsupported, "AgencyWhere");
+                        throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "AgencyWhere");
                     }
                 }
 
@@ -625,12 +625,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         reutrnList.Add(refBean5);
                         if (structQuery0.Or != null)
                         {
-                            throw new BuilderException(ExceptionCode.Unsupported, "CodelistWhere/Or");
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "CodelistWhere/Or");
                         }
 
                         if (structQuery0.And != null)
                         {
-                            throw new BuilderException(ExceptionCode.Unsupported, "CodelistWhere/And");
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "CodelistWhere/And");
                         }
                     }
                 }
@@ -668,12 +668,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         reutrnList.Add(refBean15);
                         if (structQuery12.Or != null)
                         {
-                            throw new BuilderException(ExceptionCode.Unsupported, "ConceptWhere/Or");
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "ConceptWhere/Or");
                         }
 
                         if (structQuery12.And != null)
                         {
-                            throw new BuilderException(ExceptionCode.Unsupported, "ConceptWhere/And");
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "ConceptWhere/And");
                         }
                     }
                 }
@@ -695,12 +695,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 
                 if (queryType.DataProviderWhere != null && queryType.DataProviderWhere.Count > 0)
                 {
-                    throw new BuilderException(ExceptionCode.Unsupported, "DataProviderWhere");
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "DataProviderWhere");
                 }
 
                 if (queryType.DataWhere != null && queryType.DataWhere.Count > 0)
                 {
-                    throw new BuilderException(ExceptionCode.Unsupported, "DataWhere");
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "DataWhere");
                 }
 
                 if (queryType.HierarchicalCodelistWhere != null)
@@ -734,37 +734,37 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 
                         if (structQuery28.Or != null)
                         {
-                            throw new BuilderException(ExceptionCode.Unsupported, "KeyFamilyWhere/Or");
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "KeyFamilyWhere/Or");
                         }
 
                         if (structQuery28.And != null)
                         {
-                            throw new BuilderException(ExceptionCode.Unsupported, "KeyFamilyWhere/And");
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "KeyFamilyWhere/And");
                         }
 
                         if (structQuery28.Dimension != null)
                         {
-                            throw new BuilderException(ExceptionCode.Unsupported, "KeyFamilyWhere/Dimensions");
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "KeyFamilyWhere/Dimensions");
                         }
 
                         if (structQuery28.Attribute != null)
                         {
-                            throw new BuilderException(ExceptionCode.Unsupported, "KeyFamilyWhere/Attribute");
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "KeyFamilyWhere/Attribute");
                         }
 
                         if (structQuery28.Codelist != null)
                         {
-                            throw new BuilderException(ExceptionCode.Unsupported, "KeyFamilyWhere/Codelist");
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "KeyFamilyWhere/Codelist");
                         }
 
                         if (structQuery28.Category != null)
                         {
-                            throw new BuilderException(ExceptionCode.Unsupported, "KeyFamilyWhere/Category");
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "KeyFamilyWhere/Category");
                         }
 
                         if (structQuery28.Concept != null)
                         {
-                            throw new BuilderException(ExceptionCode.Unsupported, "KeyFamilyWhere/Concept");
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "KeyFamilyWhere/Concept");
                         }
                     }
                 }
@@ -787,7 +787,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 
                 if (queryType.MetadataWhere != null && queryType.MetadataWhere.Count > 0)
                 {
-                    throw new BuilderException(ExceptionCode.Unsupported, "DataWhere");
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "DataWhere");
                 }
 
                 if (queryType.OrganisationSchemeWhere != null)

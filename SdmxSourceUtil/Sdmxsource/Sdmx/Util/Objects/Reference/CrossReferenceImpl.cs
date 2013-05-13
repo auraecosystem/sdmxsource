@@ -342,7 +342,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <summary>
         /// The validate reference.
         /// </summary>
-        /// <exception cref="StructureException">
+        /// <exception cref="SdmxSemmanticException">
         /// <see cref="_referencedFrom" />
         /// is null</exception>
         /// <exception cref="ValidationException">
@@ -352,17 +352,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             if (this._referencedFrom == null)
             {
-                throw new StructureException(ExceptionCode.ObjectMissingRequiredElement, "referencedFrom");
+                throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredElement, "referencedFrom");
             }
 
             if (string.IsNullOrWhiteSpace(this.MaintainableReference.AgencyId))
             {
-                throw new StructureException(ExceptionCode.ObjectIncompleteReference, "Agency Id");
+                throw new SdmxSemmanticException(ExceptionCode.ObjectIncompleteReference, "Agency Id");
             }
 
             if (string.IsNullOrWhiteSpace(this.MaintainableReference.MaintainableId))
             {
-                throw new StructureException(ExceptionCode.ObjectIncompleteReference, "Maintainable Id");
+                throw new SdmxSemmanticException(ExceptionCode.ObjectIncompleteReference, "Maintainable Id");
             }
 
             if (string.IsNullOrWhiteSpace(this.MaintainableReference.Version))

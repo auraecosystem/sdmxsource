@@ -169,7 +169,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
 	    /// <param name="args">
         /// The arguments
 	    /// </param>
-        public SdmxException(Exception exception, ExceptionCode code, object[] args)
+        public SdmxException(Exception exception, ExceptionCode code, params object[] args)
             : this(exception, null, code, args)
         {
 	    }
@@ -186,7 +186,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
 	    /// <param name="args">
         /// The arguments
 	    /// </param>
-        public SdmxException(SdmxErrorCode errorCode, ExceptionCode code, object[] args)
+        public SdmxException(SdmxErrorCode errorCode, ExceptionCode code, params object[] args)
             : this(null, errorCode, code, args)
         {
 	    }
@@ -206,7 +206,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
 	    /// <param name="args">
 	    /// The arguments
 	    /// </param>
-	    public SdmxException(Exception nestedException, SdmxErrorCode errorCode, ExceptionCode code, object[] args)
+	    public SdmxException(Exception nestedException, SdmxErrorCode errorCode, ExceptionCode code, params object[] args)
             : base(nestedException != null ? nestedException.Message : null, nestedException)
         {
 		    this._exception = nestedException;

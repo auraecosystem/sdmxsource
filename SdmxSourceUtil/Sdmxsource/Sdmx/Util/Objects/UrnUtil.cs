@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <returns>
         /// The <see cref="SdmxStructureType"/>.
         /// </returns>
-        /// <exception cref="StructureException">Throws StructureException
+        /// <exception cref="SdmxSemmanticException">Throws SdmxSemmanticException
         /// </exception>
         public static SdmxStructureType GetIdentifiableType(string urn)
         {
@@ -245,21 +245,21 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <param name="structureEnumType">
         /// The _structure enum type.
         /// </param>
-        /// <exception cref="StructureException">Throws StructureException
+        /// <exception cref="SdmxSemmanticException">Throws SdmxSemmanticException
         /// </exception>
         public static void ValidateURN(string urn, SdmxStructureType structureEnumType)
         {
             string[] splitUrn = SplitUrn(urn);
             if (splitUrn.Length == 0)
             {
-                throw new StructureException(ExceptionCode.StructureUrnMalformed, urn);
+                throw new SdmxSemmanticException(ExceptionCode.StructureUrnMalformed, urn);
             }
 
             string urnPrefix = splitUrn[0];
             SdmxStructureType targetEnumType = SdmxStructureType.ParsePrefix(urnPrefix);
             if (targetEnumType != structureEnumType)
             {
-                throw new StructureException(
+                throw new SdmxSemmanticException(
                     ExceptionCode.StructureUrnUnexpectedPrefix, urn, structureEnumType.UrnPrefix);
             }
 
@@ -268,26 +268,26 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             {
                 if (components == null)
                 {
-                    throw new StructureException(ExceptionCode.StructureUrnMalformed, urn);
+                    throw new SdmxSemmanticException(ExceptionCode.StructureUrnMalformed, urn);
                 }
 
                 if (structureEnumType.EnumType == SdmxStructureEnumType.Subscription)
                 {
                     if (components.Length != 4)
                     {
-                        throw new StructureException(ExceptionCode.StructureUrnMalformed, urn);
+                        throw new SdmxSemmanticException(ExceptionCode.StructureUrnMalformed, urn);
                     }
                 }
                 else if (components.Length != 2)
                 {
-                    throw new StructureException(ExceptionCode.StructureUrnMalformed, urn);
+                    throw new SdmxSemmanticException(ExceptionCode.StructureUrnMalformed, urn);
                 }
             }
             else if (structureEnumType.IsIdentifiable)
             {
                 if (components == null || (components.Length <= 2 && !(components.Length == 1 && structureEnumType.EnumType == SdmxStructureEnumType.Agency)))
                 {
-                    throw new StructureException(ExceptionCode.StructureUrnMalformed, urn);
+                    throw new SdmxSemmanticException(ExceptionCode.StructureUrnMalformed, urn);
                 }
             }
 
@@ -296,14 +296,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             {
                 if (string.IsNullOrWhiteSpace(currentComponent))
                 {
-                    throw new StructureException(ExceptionCode.StructureUrnMalformed, urn);
+                    throw new SdmxSemmanticException(ExceptionCode.StructureUrnMalformed, urn);
                 }
             }
 
             string version = GetVersionFromUrn(urn);
             if (version == null && structureEnumType.EnumType != SdmxStructureEnumType.Agency)
             {
-                throw new StructureException(ExceptionCode.StructureUrnMalformed, urn);
+                throw new SdmxSemmanticException(ExceptionCode.StructureUrnMalformed, urn);
             }
         }
 

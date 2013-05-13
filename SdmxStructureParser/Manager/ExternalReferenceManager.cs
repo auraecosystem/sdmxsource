@@ -144,7 +144,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <param name="isLenient">
         /// Lenient.behavior against exception
         /// </param>
-        /// <exception cref="ReferenceException">
+        /// <exception cref="CrossReferenceException">
         /// External Structure Not Found A tUri
         /// </exception>
         private static void AddException(IMaintainableObject maintBean, bool isLenient)
@@ -166,10 +166,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             {
                 if (maintBean.StructureUrl == null)
                 {
-                    throw new ReferenceException(ExceptionCode.ExternalStructureNotFoundAtUri, maintBean.Urn, "NOT SET");
+                    throw new SdmxSemmanticException(ExceptionCode.ExternalStructureNotFoundAtUri, maintBean.Urn, "NOT SET");
                 }
 
-                throw new ReferenceException(
+                throw new SdmxSemmanticException(
                     ExceptionCode.ExternalStructureNotFoundAtUri, maintBean.Urn, maintBean.StructureUrl);
             }
         }
@@ -219,7 +219,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                     return sw.GetStructureObjects(false);
                 }
             }
-            catch (ReferenceException refEx)
+            catch (CrossReferenceException refEx)
             {
                 if (isLenient)
                 {

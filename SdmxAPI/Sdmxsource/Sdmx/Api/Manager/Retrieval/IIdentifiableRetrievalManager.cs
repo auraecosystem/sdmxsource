@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <returns>
         /// The <see cref="IIdentifiableObject"/> .
         /// </returns>
-        /// <exception cref="ReferenceException">
+        /// <exception cref="CrossReferenceException">
         /// if the ICrossReference could not resolve to an IIdentifiableObject
         /// </exception>
         IIdentifiableObject GetIdentifiableObject(ICrossReference crossReference);
@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <returns>
         /// The <see cref="T"/> .
         /// </returns>
-        /// <exception cref="ReferenceException">
+        /// <exception cref="CrossReferenceException">
         /// if the ICrossReference could not resolve to an IIdentifiableObject
         /// </exception>
         T GetIdentifiableObject<T>(ICrossReference crossReference, Type structureType);

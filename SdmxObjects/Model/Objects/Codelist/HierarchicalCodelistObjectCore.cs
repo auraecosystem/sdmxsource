@@ -64,10 +64,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <param name="itemMutableObject">
         /// The agencyScheme. 
         /// </param>
-        /// <exception cref="ValidationException">
-        /// Throws Validate exception.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException">
+        /// Throws Validate exception.
         /// </exception>
         public HierarchicalCodelistObjectCore(IHierarchicalCodelistMutableObject itemMutableObject)
             : base(itemMutableObject)
@@ -92,22 +92,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     }
                 }
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
 
             try
             {
                 this.Validate();
             }
-            catch (ValidationException e0)
+            catch (SdmxSemmanticException ex1)
             {
-                throw new ValidationException(e0, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th1)
+            {
+                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 
@@ -121,10 +125,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <param name="hierarchicalCodelist">
         /// The agencyScheme. 
         /// </param>
-        /// <exception cref="ValidationException">
-        /// Throws Validate exception.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException">
+        /// Throws Validate exception.
         /// </exception>
         public HierarchicalCodelistObjectCore(HierarchicalCodelistType hierarchicalCodelist)
             : base(hierarchicalCodelist, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist))
@@ -163,22 +167,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     }
                 }
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
             catch (Exception th)
             {
-                throw new StructureException(th, ExceptionCode.ObjectStructureConstructionError, this);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
 
             try
             {
                 this.Validate();
             }
-            catch (ValidationException e0)
+            catch (SdmxSemmanticException ex1)
             {
-                throw new ValidationException(e0, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th1)
+            {
+                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 
@@ -192,10 +200,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <param name="hierarchicalCodelist">
         /// The agencyScheme. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
         public HierarchicalCodelistObjectCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.HierarchicalCodelistType hierarchicalCodelist)
@@ -231,7 +239,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                             }
                             catch (Exception th)
                             {
-                                throw new ValidationException(
+                                throw new SdmxSemmanticException(
                                     th, 
                                     "IsError while trying to parse CodelistRef for " + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist));
                             }
@@ -250,7 +258,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                             }
                             catch (Exception th0)
                             {
-                                throw new ValidationException(
+                                throw new SdmxSemmanticException(
                                     th0, 
                                     "IsError while trying to parse CodelistRef for " + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist));
                             }
@@ -267,22 +275,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     }
                 }
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
             catch (Exception th1)
             {
-                throw new StructureException(th1, ExceptionCode.ObjectStructureConstructionError, this);
+                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
 
             try
             {
                 this.Validate();
             }
-            catch (ValidationException e2)
+            catch (SdmxSemmanticException e2)
             {
-                throw new ValidationException(e2, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e2, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th2)
+            {
+                throw new SdmxException(th2, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 

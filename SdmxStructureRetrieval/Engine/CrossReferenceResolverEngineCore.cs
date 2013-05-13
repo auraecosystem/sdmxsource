@@ -234,13 +234,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                 }
                 catch (Exception e)
                 {
-                    throw new ReferenceException(crossReference);
+                    throw new CrossReferenceException(crossReference);
                 }
             }
 
             if (resolvedMaintainable == null)
             {
-                throw new ReferenceException(crossReference);
+                throw new CrossReferenceException(crossReference);
             }
 
             this.AddMaintainableToMap(resolvedMaintainable);
@@ -261,7 +261,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                 return resolvedMaintainable;
             }
 
-            throw new ReferenceException(crossReference);
+            throw new CrossReferenceException(crossReference);
 
         }
 
@@ -306,18 +306,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                         provision.DataproviderRef.MaintainableReference);
                 if (orgScheme == null)
                 {
-                    throw new ReferenceException(
-                        ExceptionCode.ReferenceErrorUnresolvable,
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProviderScheme).ToString(),
-                        provision.DataproviderRef.MaintainableReference);
+                    throw new CrossReferenceException(
+                        provision.DataproviderRef);
                 }
 
                 IList<IDataProvider> dataProviders = orgScheme.Items;
                 if (!ObjectUtil.ValidCollection(dataProviders))
                 {
-                    throw new ReferenceException(
-                        ExceptionCode.ReferenceErrorUnresolvable,
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider).ToString(),
+                    throw new CrossReferenceException(
                         provision.DataproviderRef);
                 }
 
@@ -335,9 +331,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
 
                 if (!found)
                 {
-                    throw new ReferenceException(
-                        ExceptionCode.ReferenceErrorUnresolvable,
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider).ToString(),
+                    throw new CrossReferenceException(
                         provision.DataproviderRef);
                 }
             }
@@ -369,9 +363,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                 IProvisionAgreementObject provision = provRetrievalManager.GetProvision(registation);
                 if (provision == null)
                 {
-                    throw new ReferenceException(
-                        ExceptionCode.ReferenceErrorUnresolvable,
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement).ToString(),
+                    throw new CrossReferenceException(
                         registation.ProvisionAgreementRef);
                 }
 
@@ -390,7 +382,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <param name="numberLevelsDeep"> references, an argument of 0 (zero) implies there is no limit, and the resolver engine will continue re-cursing until it has found every directly and indirectly referenced artifact. Note that there is no risk of infinite recursion in calling this. </param>
         /// <param name="retrievalManager"> - Used to resolve the structure references. Can be null, if supplied this is used to resolve any references that do not exist in the supplied sdmxObjects </param>
         /// <returns> Map of referencing versus references </returns>
-        /// <exception cref="ReferenceException">- if any of the references could not be resolved</exception>
+        /// <exception cref="CrossReferenceException">- if any of the references could not be resolved</exception>
         public virtual IDictionaryOfSets<IIdentifiableObject, IIdentifiableObject> ResolveReferences(
             ISdmxObjects beans, bool resolveAgencies, int numberLevelsDeep, ISdmxObjectRetrievalManager retrievalManager)
         {
@@ -404,7 +396,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <param name="resolveAgencies"> - if true will also resolve the agencies </param>
         /// <param name="numberLevelsDeep"> references, an argument of 0 (zero) implies there is no limit, and the resolver engine will continue re-cursing until it has found every directly and indirectly referenced artifact. Note that there is no risk of infinite recursion in calling this. </param>
         /// <param name="retrievalManager"> - Used to resolve the structure references. Can be null, if supplied this is used to resolve any references that do not exist in the supplied sdmxObjects </param>
-        /// <exception cref="ReferenceException">- if any of the references could not be resolved</exception>
+        /// <exception cref="CrossReferenceException">- if any of the references could not be resolved</exception>
         /// <returns> a set of IdentifiableBeans that the IMaintainableObject cross references </returns>
         public virtual ISet<IIdentifiableObject> ResolveReferences(
             IMaintainableObject bean,
@@ -459,7 +451,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <param name="e"> The e. </param>
         /// <param name="populateMissingMap"> The populate Missing Map. </param>
         private static void HandleMissingReference(
-            ReferenceException e, IDictionary<IIdentifiableObject, ISet<ICrossReference>> populateMissingMap)
+            CrossReferenceException e, IDictionary<IIdentifiableObject, ISet<ICrossReference>> populateMissingMap)
         {
             if (populateMissingMap != null && e.CrossReference != null)
             {
@@ -495,7 +487,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// </summary>
         /// <param name="queryObject"> The query object. </param>
         /// <returns> The <see cref="IMaintainableObject" /> . </returns>
-        /// <exception cref="ReferenceException">Missing parameters - Invalid
+        /// <exception cref="CrossReferenceException">Missing parameters - Invalid
         ///   <see cref="IMaintainableRefObject.MaintainableId" />
         ///   at
         ///   <paramref name="queryObject" />
@@ -577,7 +569,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <param name="retrievalManager"> The retrieval manager. </param>
         /// <param name="populateMissingMap"> The populate missing map. </param>
         /// <returns> The <see cref="IIdentifiableObject" /> dictionary. </returns>
-        /// <exception cref="ReferenceException">Reference error</exception>
+        /// <exception cref="CrossReferenceException">Reference error</exception>
         private IDictionaryOfSets<IIdentifiableObject, IIdentifiableObject> ResolveReferencesInternal(
             ISdmxObjects sdmxObjects,
             ISdmxObjectRetrievalManager retrievalManager,
@@ -605,14 +597,10 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                     {
                         this.ResoveAgency(currentBean, retrievalManager);
                     }
-                    catch (ReferenceException e)
+                    catch (CrossReferenceException e)
                     {
-                        throw new ReferenceException(
-                            e,
-                            ExceptionCode.ReferenceError,
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency),
-                            currentBean.StructureType,
-                            currentBean.ToString());
+                        throw new SdmxReferenceException(
+                            AgencyRef(currentBean.AgencyId));
                     }
                 }
             }
@@ -644,10 +632,11 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                         this.StoreRef(
                             crossReference.ReferencedFrom, this.ResolveCrossReference(crossReference, retrievalManager));
                     }
-                    catch (ReferenceException e)
+                    catch (CrossReferenceException e)
                     {
                         HandleMissingReference(e, populateMissingMap);
-                        throw new ReferenceException(e, "Reference from structure '" + currentMaintainable.Urn + "' can not be resolved");
+                        throw e;
+                        //throw new ReferenceException(e, "Reference from structure '" + currentMaintainable.Urn + "' can not be resolved");
                     }
                 }
             }
@@ -686,7 +675,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// </summary>
         /// <param name="agencyId"> The agency id. </param>
         /// <returns> The <see cref="IAgency" /> . </returns>
-        /// <exception cref="ReferenceException">
+        /// <exception cref="SdmxReferenceException">
         ///   <see cref="ExceptionCode.ReferenceErrorUnresolvable" />
         /// </exception>
         private IAgency ResoveAgency(string agencyId, ISdmxObjectRetrievalManager sdmxObjectRetrievalManager)
@@ -704,10 +693,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
 
             if (agency == null)
             {
-                throw new ReferenceException(
-                    ExceptionCode.ReferenceErrorUnresolvable,
-                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency),
-                    agencyId);
+                throw new SdmxReferenceException(AgencyRef(agencyId));
             }
 
             return agency;
@@ -776,6 +762,26 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                     this._allIdentifiables.Add(identifiableBean.Urn, identifiableBean);
                 }
             }
+        }
+
+        /// <summary>
+        /// The agency ref.
+        /// </summary>
+        /// <param name="agencyId">
+        /// The agency id
+        /// </param>
+        /// <returns>
+        /// The IStructureReference
+        /// </returns>
+        private IStructureReference AgencyRef(string agencyId)
+        {
+            string parentAgency = Api.Constants.InterfaceConstant.Agency.DefaultAgency;
+            if (agencyId.Contains("."))
+            {
+                parentAgency = agencyId.Substring(0, agencyId.IndexOf('.'));
+                agencyId = agencyId.Substring(agencyId.IndexOf('.') + 1);
+            }
+            return new StructureReferenceImpl(parentAgency, AgencyScheme.DefaultScheme, MaintainableObject.DefaultVersion, SdmxStructureEnumType.Agency, agencyId);
         }
 
         #endregion

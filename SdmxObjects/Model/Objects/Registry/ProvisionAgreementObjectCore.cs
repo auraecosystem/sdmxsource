@@ -81,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="provisionAgreementMutable">
         /// The provision agreement mutable. 
         /// </param>
-        /// <exception cref="StructureException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws CategorisationStructure exception.
         /// </exception>
         /// <exception cref="ValidationException">
@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
             catch (Exception th)
             {
-                throw new ValidationException(th, ExceptionCode.ObjectStructureConstructionError, this);
+                throw new SdmxSemmanticException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -114,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
 
             if (LOG.IsDebugEnabled)
@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="provisionAgreementType">
         /// The provision agreement type. 
         /// </param>
-        /// <exception cref="StructureException">Throws StructureException.
+        /// <exception cref="SdmxSemmanticException">Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
@@ -158,7 +158,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
             catch (Exception th)
             {
-                throw new ValidationException(th, ExceptionCode.ObjectStructureConstructionError, this);
+                throw new SdmxSemmanticException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -167,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
 
             if (LOG.IsDebugEnabled)
@@ -186,7 +186,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="provisionAgreementType">
         /// The provision agreement type. 
         /// </param>
-        /// <exception cref="StructureException">Throws StructureException.
+        /// <exception cref="SdmxSemmanticException">Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="ValidationException">
         /// Throws Validate exception.
@@ -273,7 +273,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
             catch (Exception th)
             {
-                throw new ValidationException(th, ExceptionCode.ObjectStructureConstructionError, this);
+                throw new SdmxSemmanticException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
 
             try
@@ -282,7 +282,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
 
             if (LOG.IsDebugEnabled)
@@ -463,20 +463,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             if (this._dataproviderRef == null)
             {
-                throw new ValidationException("Provision Agreement missing reference to a data provider");
+                throw new SdmxSemmanticException("Provision Agreement missing reference to a data provider");
             }
 
             if (
                 !this._dataproviderRef.MaintainableReference.Version.Equals(
                     DataProviderScheme.FixedVersion))
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "Version 2.0 Data Provider Scheme is no longer supported.  Data Provider Scheme has a fixed version of 1.0 in SDMX 2.1");
             }
 
             if (this._structureUseage == null)
             {
-                throw new ValidationException("Provision Agreement missing reference to a data/metadata flows");
+                throw new SdmxSemmanticException("Provision Agreement missing reference to a data/metadata flows");
             }
 
             base.ValidateAgencyId();
