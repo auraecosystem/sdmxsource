@@ -171,9 +171,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             var responseType = new RegistryInterface();
 
             RegistryInterfaceType regInterface = responseType.Content;
-            var returnType = new QueryStructureResponseType();
-            regInterface.QueryStructureResponse = returnType;
-
             HeaderType headerType;
 
             if (buildFrom.Header != null)
@@ -187,6 +184,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 regInterface.Header = headerType;
                 V2Helper.SetHeader(headerType, buildFrom);
             }
+            
+            var returnType = new QueryStructureResponseType();
+            regInterface.QueryStructureResponse = returnType;
 
             var statusMessage = new StatusMessageType();
             returnType.StatusMessage = statusMessage;
@@ -259,7 +259,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             // DATAFLOWS
             if (buildFrom.Dataflows.Count > 0)
             {
-                DataflowsType dataflowsType = returnType.Dataflows;
+                
+                var dataflowsType =  new DataflowsType();
+                returnType.Dataflows = dataflowsType;
 
                 /* foreach */
                 foreach (IDataflowObject currentBean in buildFrom.Dataflows)
