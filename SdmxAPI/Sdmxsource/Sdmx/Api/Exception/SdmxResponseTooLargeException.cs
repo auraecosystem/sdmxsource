@@ -1,5 +1,5 @@
 ﻿// --------------------------------------------------------------------------------------------------------------------
-// <copyright file="SdmxUnauthorisedException.cs" company="EUROSTAT">
+// <copyright file="SdmxResponseTooLargeException.cs" company="EUROSTAT">
 // TODO
 // </copyright>
 // <summary>

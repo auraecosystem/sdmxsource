@@ -1,5 +1,5 @@
 ﻿// --------------------------------------------------------------------------------------------------------------------
-// <copyright file="SdmxUnauthorisedException.cs" company="EUROSTAT">
+// <copyright file="SdmxNotImplementedException.cs" company="EUROSTAT">
 // Copyright (c) 2012 Metadata Technology Ltd.
 // All rights reserved. This program and the accompanying materials
 // are made available under the terms of the GNU Public License v3.0
