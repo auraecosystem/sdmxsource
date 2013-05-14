@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// The exception
         /// </param>
         public SdmxSyntaxException(Exception exception)
-            : base(exception, SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SyntaxError), null)
+            : base(exception, SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SyntaxError), null, null)
         {
 	    }
 

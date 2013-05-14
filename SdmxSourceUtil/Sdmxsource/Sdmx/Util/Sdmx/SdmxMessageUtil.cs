@@ -39,7 +39,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             {
                 using (XmlReader reader = XmlReader.Create(stream))
                 {
-                    string code = string.Empty;
+                    SdmxErrorCode errorCode = null;
+                    string code = null;
                     while (reader.Read())
                     {
                         switch (reader.NodeType)
@@ -49,10 +50,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                                 if (nodeName.Equals("ErrorMessage"))
                                 {
                                     code = reader.GetAttribute("code");
+                                    errorCode = SdmxErrorCode.ParseClientCode(int.Parse(code));
                                 }
                                 else if (nodeName.Equals("Text"))
                                 {
-                                    throw new SdmxException(reader.Value, code); 
+                                    if (errorCode == null)
+                                    {
+                                        errorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.InternalServerError);
+                                    }
+                                    throw new SdmxException(reader.Value, errorCode); 
                                 }
                                 break;
                         }
