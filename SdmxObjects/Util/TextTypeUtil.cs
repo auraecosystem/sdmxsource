@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// The <see cref="Api.Constants.TextType"/> . 
         /// </returns>
         /// ///
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Throws UnsupportedException.
         /// </exception>
         public static TextType GetTextType(string type)
@@ -180,7 +180,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                     return TextType.GetFromEnum(TextEnumType.Xhtml);
 
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, type);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, type);
             }
         }
 

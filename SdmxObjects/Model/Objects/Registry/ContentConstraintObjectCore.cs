@@ -110,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 		/// <param name="mutable">
 		/// The mutable. 
 		/// </param>
-		/// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
 		/// Throws Validate exception.
 		/// </exception>
 		public ContentConstraintObjectCore(IContentConstraintMutableObject mutable)
@@ -148,9 +148,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 			{
 				this.Validate();
 			}
-			catch (ValidationException e)
+            catch (SdmxSemmanticException e)
 			{
-				throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
 			}
 		}
 
@@ -165,10 +165,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 		/// The type. 
 		/// </param>
 		/// ///
-		/// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
 		/// Throws UnsupportedException.
 		/// </exception>
-		/// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
 		/// Throws Validate exception.
 		/// </exception>
 		public ContentConstraintObjectCore(ContentConstraintType type)
@@ -183,7 +183,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 			if (ObjectUtil.ValidCollection(type.MetadataKeySet))
 			{
 				// FUNC 2.1 MetadataKeySet
-				throw new UnsupportedException(
+                throw new SdmxNotImplementedException(
 					ExceptionCode.Unsupported, "ContentConstraintObjectCore - MetadataKeySet");
 			}
 
@@ -195,7 +195,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 			if (ObjectUtil.ValidCollection(type.MetadataTargetRegion))
 			{
 				// FUNC 2.1 MetadataTarget Region
-				throw new UnsupportedException(
+                throw new SdmxNotImplementedException(
 					ExceptionCode.Unsupported, "ContentConstraintObjectCore - MetadataTargetRegionList");
 			}
 
@@ -213,9 +213,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 			{
 				this.Validate();
 			}
-			catch (ValidationException e)
+            catch (SdmxSemmanticException e)
 			{
-				throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
 			}
 		}
 

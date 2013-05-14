@@ -271,7 +271,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// The registration type. 
         /// </param>
         /// ///
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Throws UnsupportedException.
         /// </exception>
         public RegistrationObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry.RegistrationType registrationType)
@@ -326,7 +326,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 }
                 else if (ObjectUtil.ValidOneString(provRef.DataflowID, provRef.OrganisationSchemeID))
                 {
-                    throw new UnsupportedException(
+                    throw new SdmxNotImplementedException(
                         "Registrations submitted in version 2.0 of SDMX must reference a "
                         +
                         "Provision agreement by URN.  Note : The 2.1 URN syntax for provision agreements must be used; the 2.0 URN syntax for provision agreements is not longer supported");
@@ -557,12 +557,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// The <see cref="bool"/> . 
         /// </returns>
         /// ///
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Throws UnsupportedException.
         /// </exception>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            throw new UnsupportedException("deepEquals on registration");
+            throw new SdmxNotImplementedException("deepEquals on registration");
         }
 
         /// <summary>
@@ -617,25 +617,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (this._provisionAgreementRef == null)
             {
-                throw new ValidationException("Registration must reference a provision agreement");
+                throw new SdmxSemmanticException("Registration must reference a provision agreement");
             }
 
             if (this._provisionAgreementRef.TargetReference
                 != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement))
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "Registration must reference a provision agreement, actual referenced structre supplied was "
                     + this._provisionAgreementRef.TargetReference.GetType());
             }
 
             if (this._dataSource == null)
             {
-                throw new ValidationException("Registration must have a datasource");
+                throw new SdmxSemmanticException("Registration must have a datasource");
             }
 
             this.AgencyId = this._provisionAgreementRef.MaintainableReference.AgencyId;

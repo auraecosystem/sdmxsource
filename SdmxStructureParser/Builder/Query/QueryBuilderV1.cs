@@ -33,13 +33,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         /// a <see cref="IStructureReference"/> list from the specified SDMX v1.0 <paramref name="queryMessage"/>.
         /// </returns>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Not supported.
         /// </exception>
         public IList<IStructureReference> Build(QueryMessageType queryMessage)
         {
             // FUNC build Query from version 1.0 queryMessage
-            throw new UnsupportedException(ExceptionCode.Unsupported, "QueryMessage");
+            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "QueryMessage");
         }
 
         #endregion

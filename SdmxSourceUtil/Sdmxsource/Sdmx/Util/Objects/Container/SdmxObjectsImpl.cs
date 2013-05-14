@@ -1577,7 +1577,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <returns>
         /// A copy of the set of requested objects
         /// </returns>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// <paramref name="structureType"/> is not supported
         /// </exception>
         public ISet<IMaintainableObject> GetMaintinables(SdmxStructureEnumType structureType)
@@ -1713,7 +1713,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     }
 
                 default:
-                    throw new UnsupportedException(ExceptionCode.ReferenceErrorUnsupportedQueryForStructure, structureType);
+                    throw new SdmxNotImplementedException(ExceptionCode.ReferenceErrorUnsupportedQueryForStructure, structureType);
             }
 
             return returnSet;

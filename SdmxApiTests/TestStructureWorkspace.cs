@@ -71,16 +71,16 @@ namespace SdmxApiTests
         [TestCase("tests/v20/QueryStructureRequestDataflowCodelist.xml")]
         [TestCase("tests/v20/QueryStructureResponse.xml")]
         [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0.xml", ExpectedException = typeof(MaintainableBeanException))]
-        [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0-correct.xml", ExpectedException = typeof(UnsupportedException))]
+        [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0-correct.xml", ExpectedException = typeof(SdmxNotImplementedException))]
         [TestCase("tests/v20/SDMX_Query_Type_A_NO_TRANS.xml", ExpectedException = typeof(ArgumentException))]
         [TestCase("tests/v20/SubmitProvisioningRequest.xml", ExpectedException = typeof(ValidationException))]
         [TestCase("tests/v20/SubmitProvisioningResponse.xml")]
-        [TestCase("tests/v20/SubmitRegistrationRequest.xml", ExpectedException = typeof(UnsupportedException))]
+        [TestCase("tests/v20/SubmitRegistrationRequest.xml", ExpectedException = typeof(SdmxNotImplementedException))]
         [TestCase("tests/v20/SubmitRegistrationResponse.xml")]
         [TestCase("tests/v20/SubmitStructureRequest.xml")]
         [TestCase("tests/v20/SubmitStructureResponse.xml")]
-        [TestCase("tests/v20/SubmitSubscriptionRequest.xml", ExpectedException = typeof(UnsupportedException))] // unsuported schema version 2
-        [TestCase("tests/v20/SubmitSubscriptionResponse.xml", ExpectedException = typeof(UnsupportedException))] // unsuported schema version 2
+        [TestCase("tests/v20/SubmitSubscriptionRequest.xml", ExpectedException = typeof(SdmxNotImplementedException))] // unsuported schema version 2
+        [TestCase("tests/v20/SubmitSubscriptionResponse.xml", ExpectedException = typeof(SdmxNotImplementedException))] // unsuported schema version 2
         public void TestIStructureParsingManagerV20(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwo);

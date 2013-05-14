@@ -525,12 +525,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// The <see cref="bool"/> . 
         /// </returns>
         /// ///
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Throws UnsupportedException.
         /// </exception>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            throw new UnsupportedException("deepEquals on subscription");
+            throw new SdmxNotImplementedException("deepEquals on subscription");
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -703,24 +703,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (this.IsFinal.IsTrue)
             {
-                throw new ValidationException("Subscription can not be made final");
+                throw new SdmxSemmanticException("Subscription can not be made final");
             }
 
             if (!this.Version.Equals(MaintainableObject.DefaultVersion))
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "Subscription can not have a version, other then the default version : "
                     + MaintainableObject.DefaultVersion);
             }
 
             if (this._owner == null)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "Subscription must have an owner which must be a data consumer - no owner provided");
             }
 
@@ -728,14 +728,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 && this._owner.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider)
                 && this._owner.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency))
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "Subscription must have an owner which must be an agency, data provider, or data consumer - "
                     + this._owner.TargetReference.Type + " was provided");
             }
 
             if (this._mailTo.Count == 0 && this.HTTPPostTo.Count == 0)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "Subscription must declare at least one HTTP POST to, or mail to address to send notifications to");
             }
 
@@ -743,7 +743,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 if (!EmailValidation.ValidateEmail(currentEmail))
                 {
-                    throw new ValidationException("'" + currentEmail + "' is not a valid email address");
+                    throw new SdmxSemmanticException("'" + currentEmail + "' is not a valid email address");
                 }
             }
 
@@ -751,7 +751,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 if (!Uri.IsWellFormedUriString(currentHttp, UriKind.RelativeOrAbsolute))
                 {
-                    throw new ValidationException("'" + currentHttp + "' is not a valid Uri");
+                    throw new SdmxSemmanticException("'" + currentHttp + "' is not a valid Uri");
                 }
             }
 
@@ -766,7 +766,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (this._subscriptionType == SubscriptionEnumType.Null)
             {
-                throw new ValidationException("Subscription type not declared");
+                throw new SdmxSemmanticException("Subscription type not declared");
             }
 
             base.AgencyId = this._owner.MaintainableReference.AgencyId;

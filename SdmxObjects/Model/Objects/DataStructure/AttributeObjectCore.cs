@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (Exception th)
             {
-                throw new ValidationException(th, "IsError creating structure: " + this);
+                throw new SdmxSemmanticException(th, "IsError creating structure: " + this.ToString());
             }
         }
 
@@ -206,7 +206,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (Exception th)
             {
-                throw new ValidationException(th, "IsError creating structure: " + this);
+                throw new SdmxSemmanticException(th, "IsError creating structure: " + this.ToString());
             }
         }
 
@@ -223,11 +223,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         /// ///
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Throws UnsupportedException.
         /// </exception>
         public AttributeObjectCore(
@@ -254,7 +254,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 if (attribute.AttachmentGroup.Count > 1)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         ExceptionCode.Unsupported, "Attribute with more then one group attachment");
                 }
 
@@ -293,7 +293,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                     break;
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, "Attachment:" + attribute.attachmentLevel);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "Attachment:" + attribute.attachmentLevel);
             }
 
             this.attachmentLevel = attachmentLevel0;
@@ -305,7 +305,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (Exception th)
             {
-                throw new ValidationException(th, "IsError creating structure: " + this);
+                throw new SdmxSemmanticException(th, "IsError creating structure: " + this.ToString());
             }
         }
 
@@ -322,11 +322,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         /// ///
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Throws UnsupportedException.
         /// </exception>
         public AttributeObjectCore(
@@ -346,7 +346,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 if (attribute.AttachmentGroup.Count > 1)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         ExceptionCode.Unsupported, "Attribute with more then one group attachment");
                 }
 
@@ -385,7 +385,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                     break;
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, "Attachment:" + attribute.attachmentLevel);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "Attachment:" + attribute.attachmentLevel);
             }
 
             this.attachmentLevel = attachmentLevel0;
@@ -397,7 +397,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (Exception th)
             {
-                throw new ValidationException(th, "IsError creating structure: " + this);
+                throw new SdmxSemmanticException(th, "IsError creating structure: " + this.ToString());
             }
         }
 

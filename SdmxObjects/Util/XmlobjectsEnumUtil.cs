@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// The <see cref="string"/> . 
         /// </returns>
         /// ///
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Throws UnsupportedException.
         /// </exception>
         public static string BuildV21(SdmxStructureType buildFrom)
@@ -184,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                     return ObjectTypeCodelistTypeConstants.Transition;
             }
 
-            throw new UnsupportedException("Object Type : " + buildFrom);
+            throw new SdmxNotImplementedException("Object Type : " + buildFrom);
         }
 
         /// <summary>
@@ -197,7 +197,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// The <see cref="string"/> . 
         /// </returns>
         /// ///
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Throws UnsupportedException.
         /// </exception>
         public static string GetSdmxObjectIdType(SdmxStructureType structureType)
@@ -289,7 +289,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                 case SdmxStructureEnumType.StructureSet:
                     return ObjectIDTypeConstants.StructureSet;
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, structureType.EnumType.ToString());
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, structureType.EnumType);
             }
         }
 
@@ -303,7 +303,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// The <see cref="string"/> . 
         /// </returns>
         /// ///
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Throws UnsupportedException.
         /// </exception>
         public static string GetSdmxRepresentationTypeV20(SdmxStructureType structureType)
@@ -317,7 +317,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                 case SdmxStructureEnumType.OrganisationUnitScheme:
                     return RepresentationTypeTypeConstants.OrganisationScheme;
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, structureType);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, structureType);
             }
         }
 
@@ -345,7 +345,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// The <see cref="SdmxStructureType"/> . 
         /// </returns>
         /// ///
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Throws UnsupportedException.
         /// </exception>
         public static SdmxStructureType GetSdmxStructureType(string enumType)
@@ -437,7 +437,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                 case ObjectIDTypeConstants.StructureSet:
                     return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureSet);
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, enumType);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, enumType);
             }
         }
 
@@ -451,7 +451,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// The <see cref="SdmxStructureType"/> . 
         /// </returns>
         /// ///
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Throws UnsupportedException.
         /// </exception>
         public static SdmxStructureType GetSdmxStructureTypeV20(string enumType)
@@ -465,7 +465,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                 case RepresentationTypeTypeConstants.OrganisationScheme:
                     return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme);
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, enumType);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, enumType);
             }
         }
 
@@ -479,7 +479,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// The <see cref="SdmxStructureType"/> . 
         /// </returns>
         /// ///
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Throws UnsupportedException.
         /// </exception>
         public static SdmxStructureType GetSdmxStructureTypeV21(string enumType)
@@ -621,7 +621,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                 case ObjectTypeCodelistTypeConstants.Transition:
                     return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Transition);
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, enumType);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, enumType);
             }
         }
 

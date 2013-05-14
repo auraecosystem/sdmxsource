@@ -541,7 +541,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// <returns>
         /// The <see cref="IMaintainableObject"/>.
         /// </returns>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// </exception>
         public virtual IMaintainableObject GetMaintainable(IStructureReference query)
         {
@@ -587,7 +587,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
                 case SdmxStructureEnumType.ProvisionAgreement:
                     return this.GetProvisionAgreementObject(xref);
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, query.TargetReference);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, query.TargetReference);
             }
         }
 
@@ -858,7 +858,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// <returns>
         /// The <see cref="ISet{IMaintainableObject}"/>.
         /// </returns>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// <paramref name="query"/> is not for a maintainable.
         /// </exception>
         private ISet<IMaintainableObject> GetMaintainables(IStructureReference query)
@@ -910,7 +910,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
                 case SdmxStructureEnumType.ProvisionAgreement:
                     return new HashSet<IMaintainableObject>(this.GetProvisionAgreementObjects(xref));
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, query.TargetReference);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, query.TargetReference);
             }
         }
 

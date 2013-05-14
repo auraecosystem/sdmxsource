@@ -159,14 +159,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <summary>
         /// Sets the agency id.
         /// </summary>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// <see cref="AgencyId" />/// -
         /// <see cref="CrossReferenceImpl" />   is immutable</exception>
         public override string AgencyId
         {
             set
             {
-                throw new UnsupportedException(
+                throw new SdmxNotImplementedException(
                     ExceptionCode.Unsupported, "CrossReferenceImpl.AgencyId -  CrossReferenceImpl is immutable");
             }
         }
@@ -174,7 +174,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /////// <summary>
         /////// Sets the child reference.
         /////// </summary>
-        /////// <exception cref="UnsupportedException">
+        /////// <exception cref="SdmxNotImplementedException">
         /////// <see cref="ChildReference" />
         /////// -
         /////// <see cref="CrossReferenceImpl" />
@@ -183,7 +183,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         ////{
         ////    set
         ////    {
-        ////        throw new UnsupportedException(
+        ////        throw new SdmxNotImplementedException(
         ////            ExceptionCode.Unsupported, "CrossReferenceImpl.ChildReference -  CrossReferenceImpl is immutable");
         ////    }
         ////}
@@ -191,7 +191,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <summary>
         /// Sets the maintainable id.
         /// </summary>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// <see cref="StructureReferenceImpl.MaintainableId" />
         /// -
         /// <see cref="CrossReferenceImpl" />
@@ -200,7 +200,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             set
             {
-                throw new UnsupportedException(
+                throw new SdmxNotImplementedException(
                     ExceptionCode.Unsupported, "CrossReferenceImpl.MaintainableId -  CrossReferenceImpl is immutable");
             }
         }
@@ -208,7 +208,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <summary>
         /// Sets the maintainable structure type.
         /// </summary>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// <see cref="MaintainableStructureType" />
         /// -
         /// <see cref="CrossReferenceImpl" />
@@ -217,7 +217,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             set
             {
-                throw new UnsupportedException(
+                throw new SdmxNotImplementedException(
                     ExceptionCode.Unsupported, 
                     "CrossReferenceImpl.MaintainableStructureType -  CrossReferenceImpl is immutable");
             }
@@ -237,7 +237,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <summary>
         /// Sets the target structure type.
         /// </summary>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// <see cref="TargetStructureType" />
         /// -
         /// <see cref="CrossReferenceImpl" />
@@ -246,7 +246,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             set
             {
-                throw new UnsupportedException(
+                throw new SdmxNotImplementedException(
                     ExceptionCode.Unsupported, 
                     "CrossReferenceImpl.TargetStructureType -  CrossReferenceImpl is immutable");
             }
@@ -255,7 +255,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <summary>
         /// Sets the version.
         /// </summary>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// <see cref="Version" />
         /// -
         /// <see cref="CrossReferenceImpl" />
@@ -264,7 +264,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             set
             {
-                throw new UnsupportedException(
+                throw new SdmxNotImplementedException(
                     ExceptionCode.Unsupported, "CrossReferenceImpl.Version -  CrossReferenceImpl is immutable");
             }
         }

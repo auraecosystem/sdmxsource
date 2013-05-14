@@ -15,6 +15,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
 
     /// <summary>
     ///     The data query builder implementation
@@ -42,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// optional, if supplied the retrieval manager to use to retrieve the Dataflow and Provider defined by the
         ///     <paramref name="dataWhereType"/>
         /// </param>
-        /// <exception cref="NotImplementedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// DataQueryBuilder.buildDataQuery (Version 1.0 SDMX)
         /// </exception>
         /// <returns>
@@ -51,10 +52,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         public virtual IDataQuery BuildDataQuery(
             DataWhereType dataWhereType, ISdmxObjectRetrievalManager structureRetrievalManager)
         {
-            throw new NotImplementedException("DataQueryBuilder.buildDataQuery (Version 1.0 SDMX)");
+            throw new SdmxNotImplementedException("DataQueryBuilder.buildDataQuery (Version 1.0 SDMX)");
 
             //// FUNC Support 1.0 data query
-            ////throw new UnsupportedException(
+            ////throw new SdmxNotImplementedException(
             ////    ExceptionCode.Unsupported, "DataQueryBuilder.buildDataQuery (Version 1.0 SDMX)");
         }
 

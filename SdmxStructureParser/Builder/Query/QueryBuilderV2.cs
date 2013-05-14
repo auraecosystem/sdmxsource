@@ -561,7 +561,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     agencyId3, maintId4, version5, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
             }
 
-            throw new UnsupportedException(
+            throw new SdmxNotImplementedException(
                 ExceptionCode.Unsupported, 
                 "At version 2.0 provisions can only be queryies by Provision URN, Dataflow Ref, Data Provider Ref or Metadata Flow Ref");
         }

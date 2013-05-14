@@ -80,13 +80,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///   Gets the mutable instance.
         /// </summary>
         /// ///
-        /// <exception cref="UnsupportedException">Throws UnsupportedException.</exception>
+        /// <exception cref="SdmxNotImplementedException">Throws SdmxNotImplementedException.</exception>
         public override IMaintainableMutableObject MutableInstance
         {
             get
             {
                 // FUNC 2.1 AttachmentConstraintObjectCore.getMutableInstance
-                throw new UnsupportedException(ExceptionCode.Unsupported, "AttachmentConstraint.getMutableInstance()");
+                throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "AttachmentConstraint.getMutableInstance()");
             }
         }
 

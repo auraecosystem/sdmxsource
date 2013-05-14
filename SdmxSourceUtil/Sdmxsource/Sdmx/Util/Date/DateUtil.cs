@@ -196,7 +196,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             switch (format.EnumType)
             {
                 case TimeFormatEnumType.DateTime:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, format);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, format);
 
                         // FUNC Support iteration of date time    
                 case TimeFormatEnumType.Date:
@@ -641,7 +641,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             ////  df = new SimpleDateFormat("yyyy-MM-dd");
             ////  break;
             ////default:
-            ////  throw new UnsupportedException(Org.Sdmxsource.Sdmx.Api.Constants.ExceptionCode.UNSUPPORTED,
+            ////  throw new SdmxNotImplementedException(Org.Sdmxsource.Sdmx.Api.Constants.ExceptionCode.UNSUPPORTED,
             ////          "formatting date of type " + timeFormat);
             ////}
 

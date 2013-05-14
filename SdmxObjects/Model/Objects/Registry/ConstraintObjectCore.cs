@@ -121,7 +121,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="createdFrom"> The created from. </param>
         /// <param name="structureType"> The structure type. </param>
         /// ///
-        /// <exception cref="UnsupportedException">Throws UnsupportedException.</exception>
+        /// <exception cref="SdmxNotImplementedException">Throws UnsupportedException.</exception>
         public ConstraintObjectCore(ConstraintType createdFrom, SdmxStructureType structureType)
             : base(createdFrom, structureType)
         {

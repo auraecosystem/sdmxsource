@@ -80,14 +80,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="agencyScheme">
         /// The sdmxObject. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         protected internal SdmxObjectCore(ISdmxObject agencyScheme)
         {
             if (agencyScheme == null)
             {
-                throw new ValidationException(ExceptionCode.ObjectNull, "object in constructor");
+                throw new SdmxSemmanticException(ExceptionCode.ObjectNull, "object in constructor");
             }
 
             this._structureType = agencyScheme.StructureType;
@@ -107,14 +107,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         protected SdmxObjectCore(IMutableObject mutableObject, ISdmxObject parent)
         {
             if (mutableObject == null)
             {
-                throw new ValidationException(ExceptionCode.ObjectNull, "object in constructor");
+                throw new SdmxSemmanticException(ExceptionCode.ObjectNull, "object in constructor");
             }
 
             this._structureType = mutableObject.StructureType;
@@ -273,12 +273,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// The <see cref="bool"/> . 
         /// </returns>
         /// ///
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Throws UnsupportedException.
         /// </exception>
         public virtual bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            throw new UnsupportedException(string.Empty);
+            throw new SdmxNotImplementedException(string.Empty);
         }
 
         /// <summary>

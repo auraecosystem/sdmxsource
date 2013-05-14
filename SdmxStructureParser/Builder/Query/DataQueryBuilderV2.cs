@@ -284,12 +284,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             /// <param name="andType">
             /// The and type.
             /// </param>
-            /// <exception cref="UnsupportedException">
+            /// <exception cref="SdmxNotImplementedException">
             /// DataWhere.And followed by AND is not supported
             ///     -or-
             ///     Multiple Time selection on DataWhere.And not supported
             /// </exception>
-            /// <exception cref="ModelException">
+            /// <exception cref="SdmxSemmanticException">
             /// Query Selection Illegal And Codes In Same Dimensions
             /// </exception>
             /// <exception cref="ValidationException">
@@ -305,7 +305,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 {
                     if (ObjectUtil.ValidCollection(andType.And))
                     {
-                        throw new UnsupportedException("DataWhere.And followed by AND is not supported");
+                        throw new SdmxNotImplementedException("DataWhere.And followed by AND is not supported");
                     }
 
                     if (andType.Dimension != null)
@@ -319,7 +319,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                                 // CAN NOT AND TWO DIMENSIONS WITH DIFFERNT VALUES
                                 if (selection.ComponentId.Equals(currentDimension.id))
                                 {
-                                    throw new ModelException(
+                                    throw new SdmxSemmanticException(
                                         ExceptionCode.QuerySelectionIllegalAndCodesInSameDimension, currentDimension.id);
                                 }
                             }
@@ -339,7 +339,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                                 // CAN NOT AND TWO DIMENSIONS WITH DIFFERNT VALUES
                                 if (selection.ComponentId.Equals(currentDimension.id))
                                 {
-                                    throw new ModelException(
+                                    throw new SdmxSemmanticException(
                                         ExceptionCode.QuerySelectionIllegalAndCodesInSameDimension, currentDimension.id);
                                 }
                             }
@@ -352,7 +352,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     {
                         if (andType.Time.Count > 1)
                         {
-                            throw new UnsupportedException("Multiple Time selection on DataWhere.And not supported");
+                            throw new SdmxNotImplementedException("Multiple Time selection on DataWhere.And not supported");
                         }
 
                         /* foreach */
@@ -368,12 +368,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     {
                         if (andType.AgencyID.Count > 1)
                         {
-                            throw new ModelException(ExceptionCode.QuerySelectionIllegalAndAgencyId);
+                            throw new SdmxSemmanticException(ExceptionCode.QuerySelectionIllegalAndAgencyId);
                         }
 
                         if (this._agencyId != null && !andType.AgencyID[0].Equals(this._agencyId))
                         {
-                            throw new ValidationException(
+                            throw new SdmxSemmanticException(
                                 "Multiple agency Ids not supported on DataWhere - got '" + this._agencyId + "' and '"
                                 + andType.AgencyID[0] + "'");
                         }
@@ -385,12 +385,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     {
                         if (andType.KeyFamily.Count > 1)
                         {
-                            throw new ModelException(ExceptionCode.QuerySelectionIllegalAndKeyfamily);
+                            throw new SdmxSemmanticException(ExceptionCode.QuerySelectionIllegalAndKeyfamily);
                         }
 
                         if (this._keyFamilyId != null && !andType.KeyFamily[0].Equals(this._keyFamilyId))
                         {
-                            throw new ValidationException(
+                            throw new SdmxSemmanticException(
                                 "Multiple Data Structure Ids not supported on DataWhere - got '" + this._keyFamilyId
                                 + "' and '" + andType.KeyFamily[0] + "'");
                         }
@@ -402,12 +402,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     {
                         if (andType.Dataflow.Count > 1)
                         {
-                            throw new UnsupportedException("Multiple Dataflow Ids not supported in an AND operation");
+                            throw new SdmxNotImplementedException("Multiple Dataflow Ids not supported in an AND operation");
                         }
 
                         if (this._dataflowId != null && !andType.Dataflow[0].Equals(this._dataflowId))
                         {
-                            throw new ValidationException(
+                            throw new SdmxSemmanticException(
                                 "Multiple Dataflow Ids not supported on DataWhere - got '" + this._dataflowId
                                 + "' and '" + andType.Dataflow[0] + "'");
                         }
@@ -509,7 +509,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             /// <param name="selections">
             /// The selections.
             /// </param>
-            /// <exception cref="UnsupportedException">
+            /// <exception cref="SdmxNotImplementedException">
             /// Key Family not supported in the IDataQuery.Or, please put in IDataQuery.And
             ///     -or-
             ///     Dataflow not supported in the IDataQuery.Or, please put in IDataQuery.And
@@ -536,13 +536,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 
                     if (ObjectUtil.ValidCollection(orType.KeyFamily))
                     {
-                        throw new UnsupportedException(
+                        throw new SdmxNotImplementedException(
                             "Key Family not supported in the IDataQuery.Or, please put in IDataQuery.And");
                     }
 
                     if (ObjectUtil.ValidCollection(orType.Dataflow))
                     {
-                        throw new UnsupportedException(
+                        throw new SdmxNotImplementedException(
                             "Dataflow not supported in the IDataQuery.Or, please put in IDataQuery.And");
                     }
 

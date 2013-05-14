@@ -580,7 +580,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <returns>
         /// The <see cref="string"/> .
         /// </returns>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Throws UnsupportedException. 
         /// </exception>
         private static string SwitchNamespace(
@@ -596,9 +596,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         case SdmxSchemaEnumType.VersionTwo:
                             return _version1ToVersion2Map[namespaceUri];
                         case SdmxSchemaEnumType.VersionTwoPointOne:
-                            throw new UnsupportedException(ExceptionCode.Unsupported, "2.1"); // TODO 2.1
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "2.1"); // TODO 2.1
                         default:
-                            throw new UnsupportedException(ExceptionCode.Unsupported, outputFormat.ToString());
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, outputFormat);
                     }
 
                 case SdmxSchemaEnumType.VersionTwo:
@@ -609,13 +609,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         case SdmxSchemaEnumType.VersionTwo:
                             return namespaceUri;
                         case SdmxSchemaEnumType.VersionTwoPointOne:
-                            throw new UnsupportedException(ExceptionCode.Unsupported, "2.1"); // TODO 2.1
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "2.1"); // TODO 2.1
                         default:
-                            throw new UnsupportedException(ExceptionCode.Unsupported, outputFormat.ToString());
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, outputFormat);
                     }
 
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, outputFormat.ToString());
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, outputFormat);
             }
         }
 
