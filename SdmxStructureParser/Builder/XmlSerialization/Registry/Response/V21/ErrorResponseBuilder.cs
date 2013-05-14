@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             errorMessage.code = "1000";
             var text = new TextType();
             errorMessage.Text.Add(text);
-            var uncheckedException = exception as BaseUncheckedException;
+            var uncheckedException = exception as SdmxException;
             text.TypedValue = uncheckedException != null ? uncheckedException.FullMessage : exception.Message;
 
             return errorDoc;

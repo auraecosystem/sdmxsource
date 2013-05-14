@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                 }
             }
 
-            throw new UnsupportedException(ExceptionCode.Unsupported, messageType);
+            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, messageType);
         }
 
         #endregion

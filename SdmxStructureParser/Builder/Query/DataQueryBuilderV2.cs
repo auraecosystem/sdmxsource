@@ -580,7 +580,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             /// <param name="timeType">
             /// The time type.
             /// </param>
-            /// <exception cref="ModelException">
+            /// <exception cref="SdmxSemmanticException">
             /// Query Selection Multiple Date From/To
             /// </exception>
             public Time(TimeType timeType)
@@ -591,12 +591,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 {
                     if (this.DateFrom != null)
                     {
-                        throw new ModelException(ExceptionCode.QuerySelectionMultipleDateFrom);
+                        throw new SdmxSemmanticException(ExceptionCode.QuerySelectionMultipleDateFrom);
                     }
 
                     if (this.DateTo != null)
                     {
-                        throw new ModelException(ExceptionCode.QuerySelectionMultipleDateTo);
+                        throw new SdmxSemmanticException(ExceptionCode.QuerySelectionMultipleDateTo);
                     }
 
                     this.DateFrom = ParseDate(timeType.Time);
@@ -607,7 +607,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 {
                     if (this.DateFrom != null)
                     {
-                        throw new ModelException(ExceptionCode.QuerySelectionMultipleDateFrom);
+                        throw new SdmxSemmanticException(ExceptionCode.QuerySelectionMultipleDateFrom);
                     }
 
                     this.DateFrom = ParseDate(timeType.StartTime);
@@ -617,7 +617,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 {
                     if (this.DateTo != null)
                     {
-                        throw new ModelException(ExceptionCode.QuerySelectionMultipleDateTo);
+                        throw new SdmxSemmanticException(ExceptionCode.QuerySelectionMultipleDateTo);
                     }
 
                     this.DateTo = ParseDate(timeType.EndTime);

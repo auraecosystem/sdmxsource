@@ -18,7 +18,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
     /// The parse innerException.
     /// </summary>
     [Serializable]
-    public class ParseException : BaseUncheckedException
+    public class ParseException : SdmxException
     {
         #region Fields
 
@@ -61,43 +61,43 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         /// </param>
         public ParseException(
             Exception innerException, DatasetActionEnumType action_0, bool isQuery_1, ArtifactType artifact_2, params object[] args)
-            : base(null, null, innerException, args)
+            : base(innerException, null, null, args)
         {
             this.action = action_0;
             this.isQuery = isQuery_1;
             this.artifact = artifact_2;
         }
 
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ParseException"/> class.
-        /// </summary>
-        /// <param name="exceptionCode">
-        /// The innerException code.
-        /// </param>
-        /// <param name="args">
-        /// The args.
-        /// </param>
-        public ParseException(ExceptionCode exceptionCode, params object[] args)
-            : base(exceptionCode, null, null, args)
-        {
-        }
+        ///////////// <summary>
+        ///////////// Initializes a new instance of the <see cref="ParseException"/> class.
+        ///////////// </summary>
+        ///////////// <param name="exceptionCode">
+        ///////////// The innerException code.
+        ///////////// </param>
+        ///////////// <param name="args">
+        ///////////// The args.
+        ///////////// </param>
+        //////////public ParseException(ExceptionCode exceptionCode, params object[] args)
+        //////////    : base(exceptionCode, null, null, args)
+        //////////{
+        //////////}
 
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ParseException"/> class.
-        /// </summary>
-        /// <param name="innerException">
-        /// The innerException.
-        /// </param>
-        /// <param name="exceptionCode">
-        /// The innerException code.
-        /// </param>
-        /// <param name="args">
-        /// The args.
-        /// </param>
-        public ParseException(Exception innerException, ExceptionCode exceptionCode, params object[] args)
-            : base(exceptionCode, null, innerException, args)
-        {
-        }
+        ///////////// <summary>
+        ///////////// Initializes a new instance of the <see cref="ParseException"/> class.
+        ///////////// </summary>
+        ///////////// <param name="innerException">
+        ///////////// The innerException.
+        ///////////// </param>
+        ///////////// <param name="exceptionCode">
+        ///////////// The innerException code.
+        ///////////// </param>
+        ///////////// <param name="args">
+        ///////////// The args.
+        ///////////// </param>
+        //////////public ParseException(Exception innerException, ExceptionCode exceptionCode, params object[] args)
+        //////////    : base(exceptionCode, null, innerException, args)
+        //////////{
+        //////////}
 
         #endregion
 

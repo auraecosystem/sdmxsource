@@ -81,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 var tt = new TextType();
                 statusMessage.MessageText.Add(tt);
 
-                var exception = ex as BaseUncheckedException;
+                var exception = ex as SdmxException;
                 tt.TypedValue = exception != null ? exception.FullMessage : ex.Message;
             }
         }

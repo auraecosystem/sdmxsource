@@ -134,7 +134,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             var tt = new TextType();
             statusMessage.MessageText.Add(tt);
 
-            var uncheckedException = exception as BaseUncheckedException;
+            var uncheckedException = exception as SdmxException;
             tt.TypedValue = uncheckedException != null ? uncheckedException.FullMessage : exception.Message;
 
             return responseType;

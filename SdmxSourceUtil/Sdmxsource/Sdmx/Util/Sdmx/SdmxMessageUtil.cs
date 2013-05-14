@@ -442,11 +442,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                         }
                     }
 
-                    throw new ParseException(ExceptionCode.XmlParseException, "No root node found");
+                    throw new SdmxSyntaxException(ExceptionCode.XmlParseException, "No root node found");
                 }
                 catch (XmlException e)
                 {
-                    throw new ParseException(ExceptionCode.XmlParseException, e);
+                    throw new SdmxSyntaxException(ExceptionCode.XmlParseException, e);
                 }
             }
         }

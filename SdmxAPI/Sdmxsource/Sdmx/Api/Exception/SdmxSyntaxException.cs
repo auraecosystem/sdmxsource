@@ -74,5 +74,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         {
 	    }
 
+
+
+
+        /// <summary>
+        /// Creates Exception from an exception and an exception code
+        /// </summary>
+        /// <param name="exception">
+        /// The exception
+        /// </param>
+        /// <param name="exceptionCode">
+        /// The exception code
+        /// </param>
+        /// <param name="args">
+        /// The args
+        /// </param>
+        public SdmxSyntaxException(Exception exception, ExceptionCode exceptionCode, params object[] args)
+            : base(exception, SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SyntaxError), exceptionCode, args)
+        {
+        }
+
     }
 }

@@ -16,8 +16,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Exception;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
 
     /// <summary>
     ///   The data query dimension selection impl.
@@ -50,20 +50,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <param name="valueren">
         /// The valueren. 
         /// </param>
-        /// <exception cref="ModelException">Throws ModelException.
+        /// <exception cref="SdmxSemmanticException">Throws Model Exception.
         /// </exception>
         public DataQueryDimensionSelectionImpl(string concept0, params string[] valueren)
         {
             this._values = new HashSet<string>();
             if (string.IsNullOrWhiteSpace(concept0))
             {
-                throw new ModelException(ExceptionCode.QuerySelectionMissingConcept);
+                throw new SdmxSemmanticException(ExceptionCode.QuerySelectionMissingConcept);
             }
 
             this._concept = concept0;
             if (valueren == null || valueren.Length == 0)
             {
-                throw new ModelException(ExceptionCode.QuerySelectionMissingConceptValue);
+                throw new SdmxSemmanticException(ExceptionCode.QuerySelectionMissingConceptValue);
             }
 
             foreach (string currentValue in valueren)
@@ -81,20 +81,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <param name="values1">
         /// The values 1. 
         /// </param>
-        /// <exception cref="ModelException">Throws ModelException.
+        /// <exception cref="SdmxSemmanticException">Throws Model Exception.
         /// </exception>
         public DataQueryDimensionSelectionImpl(string concept0, ISet<string> values1)
         {
             this._values = new HashSet<string>();
             if (string.IsNullOrWhiteSpace(concept0))
             {
-                throw new ModelException(ExceptionCode.QuerySelectionMissingConcept);
+                throw new SdmxSemmanticException(ExceptionCode.QuerySelectionMissingConcept);
             }
 
             this._concept = concept0;
             if (!ObjectUtil.ValidCollection(values1))
             {
-                throw new ModelException(ExceptionCode.QuerySelectionMissingConceptValue);
+                throw new SdmxSemmanticException(ExceptionCode.QuerySelectionMissingConceptValue);
             }
 
             this._values = new HashSet<string>(values1);

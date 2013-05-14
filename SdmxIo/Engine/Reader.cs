@@ -20,6 +20,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Util.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
 
     /// <summary>
     ///     The reader.
@@ -204,7 +205,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         public static void SettingsValidationEventHandler(object sender, ValidationEventArgs e)
         {
-            throw new ParseException(e.Exception, ExceptionCode.XmlParseException, e.Message, e.Severity);
+            throw new SdmxSyntaxException(e.Exception, ExceptionCode.XmlParseException, e.Message, e.Severity);
         }
 
         #endregion
