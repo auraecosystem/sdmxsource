@@ -241,7 +241,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <summary>
         /// Get the error code
         /// </summary>
-        public SdmxErrorCode SdmxErrorCode
+        public virtual SdmxErrorCode SdmxErrorCode
         {
             get
             {
