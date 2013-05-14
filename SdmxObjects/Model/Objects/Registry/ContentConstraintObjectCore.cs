@@ -166,7 +166,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 		/// </param>
 		/// ///
         /// <exception cref="SdmxNotImplementedException">
-		/// Throws UnsupportedException.
+		/// Throws Unsupported Exception.
 		/// </exception>
         /// <exception cref="SdmxSemmanticException">
 		/// Throws Validate exception.
@@ -486,7 +486,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 		/// <param name="toMerge">
 		/// The to merge. 
 		/// </param>
-		/// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
 		/// Throws Validate exception.
 		/// </exception>
 		private void MergeKeyValues(IList<IKeyValuesMutable> existingKeyValues, IList<IKeyValues> toMerge)
@@ -507,11 +507,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 				{
 					if (ObjectUtil.ValidCollection(existingMutable.KeyValues))
 					{
-						throw new ValidationException(
+                        throw new SdmxSemmanticException(
 							"Can not create CubeRegion as it is defining both a TimeRange and a Set of allowed values for a Key Value with the same Id");
 					}
 
-					throw new ValidationException(
+                    throw new SdmxSemmanticException(
 						"Can not create CubeRegion as it is a TimeRange twice for a Key Value with the same Id");
 				}
 
@@ -522,7 +522,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 						if (existingMutable.IsCascadeValue(currentValue)
 							!= currentKeyValues.IsCascadeValue(currentValue))
 						{
-							throw new ValidationException(
+                            throw new SdmxSemmanticException(
 								"Can not create CubeRegion as it defines a Key/Value '" + currentKeyValues.Id
 								+ "'/'+currentValue)+' twice, once with cascade values set to true, and once false");
 						}
@@ -598,7 +598,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 			{
 				foreach(IKeyValue kv in cdkb.KeyValues) {
 					if(ContainsKey(excludedCubeRegion, kv)) {
-						throw new ValidationException("Constraint is in conflict with itself.  Included series key contains component '"+kv.Concept+"' with value '"+kv.Code+"'.  This code has also been specified as excluded by the constraint's CubeRegion");
+                        throw new SdmxSemmanticException("Constraint is in conflict with itself.  Included series key contains component '" + kv.Concept + "' with value '" + kv.Code + "'.  This code has also been specified as excluded by the constraint's CubeRegion");
 					}
 					if(kv.Code.Equals(ContentConstraintObject.WildcardCode)) 
 					{
@@ -623,7 +623,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 {
 					if (!allIncludes.ContainsAll(kvs.Values) || !kvs.Values.ContainsAll(allIncludes))
 					{
-						throw new ValidationException("Constraint is in conflict with itself. The constraint defines valid series, this can not be further restricted by the cube region.  The " +
+                        throw new SdmxSemmanticException("Constraint is in conflict with itself. The constraint defines valid series, this can not be further restricted by the cube region.  The " +
 								"Cube Region has further restricted dimension '"+kvs.Id+"' by not including all the codes defined by the keyset.");
 					}
 				}
@@ -637,7 +637,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 				ISet<String> allIncludes;
                 if (includedCodesForKey.TryGetValue(kvs.Id, out allIncludes))
                 {
-					throw new ValidationException("Constraint is in conflict with itself. The constraint defines valid series, the dimension  '"+kvs.Id+"' can not be further restriced by the cube region to " +
+                    throw new SdmxSemmanticException("Constraint is in conflict with itself. The constraint defines valid series, the dimension  '" + kvs.Id + "' can not be further restriced by the cube region to " +
 							"exclude codes which are already marked for inclusion by the keyset"); 
 				}
 				if(IncludedCubeRegion != null) {
@@ -662,7 +662,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 		/// <param name="kvsList">
 		/// The kvs list. 
 		/// </param>
-		/// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
 		/// Throws Validate exception.
 		/// </exception>
 		private void ValidateNoKeyValuesDuplicates(IKeyValues kvs, IList<IKeyValues> kvsList)
@@ -675,7 +675,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 					{
 						if (kvs.Values.Contains(currentValue))
 						{
-							throw new ValidationException(
+                            throw new SdmxSemmanticException(
 								"CubeRegion contains a Key Value that is both included and excluded Id='" + kvs.Id
 								+ "' Value='" + currentValue + "'");
 						}

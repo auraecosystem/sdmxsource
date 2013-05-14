@@ -865,7 +865,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         {
             if (!query.TargetReference.IsMaintainable)
             {
-                throw new UnsupportedException(ExceptionCode.Unsupported, query.TargetReference + " is not maintainable");
+                throw new SdmxNotImplementedException(ExceptionCode.Unsupported, query.TargetReference + " is not maintainable");
             }
 
             IMaintainableRefObject xref = query.MaintainableReference;

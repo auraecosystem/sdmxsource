@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public ConceptSchemeMapCore(IConceptSchemeMapMutableObject conceptSchemeMapMutableObject, IStructureSetObject parent)
@@ -54,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public ConceptSchemeMapCore(ConceptSchemeMapType conMapType, IStructureSetObject parent)
@@ -95,7 +95,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -112,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public ConceptSchemeMapCore(
@@ -178,7 +178,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -220,24 +220,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void Validate()
         {
             if (this.SourceRef == null)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "ConceptSchemeRef");
             }
 
             if (this.TargetRef == null)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "TargetConceptSchemeSchemeRef");
             }
 
             if (this.Items == null)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "conceptMap");
             }
         }

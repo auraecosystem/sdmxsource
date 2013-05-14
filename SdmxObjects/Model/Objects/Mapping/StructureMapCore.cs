@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public StructureMapCore(IStructureMapMutableObject structMapType, IStructureSetObject parent)
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public StructureMapCore(StructureMapType structMapType, IStructureSetObject parent)
@@ -123,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -140,7 +140,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public StructureMapCore(
@@ -269,7 +269,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -348,17 +348,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (this.SourceRef == null)
             {
-                throw new ValidationException("CategorisationStructure Map missing source component");
+                throw new SdmxSemmanticException("CategorisationStructure Map missing source component");
             }
 
             if (this.TargetRef == null)
             {
-                throw new ValidationException("CategorisationStructure Map missing target component");
+                throw new SdmxSemmanticException("CategorisationStructure Map missing target component");
             }
 
             ISet<SdmxStructureType> allowedTypes = new HashSet<SdmxStructureType>();
@@ -380,7 +380,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="actualType">
         /// The actual type. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         private void VerifyTypes(ISet<SdmxStructureType> allowedTypes, SdmxStructureType actualType)
@@ -396,7 +396,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 
                 allowedTypesStr = allowedTypesStr.Substring(0, (allowedTypesStr.Length - 2) - 0);
 
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "Disallowed concept map type '" + actualType + "' allowed types are '" + allowedTypesStr + "'");
             }
         }

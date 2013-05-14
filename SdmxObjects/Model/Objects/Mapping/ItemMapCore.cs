@@ -188,17 +188,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void Validate()
         {
             if (string.IsNullOrWhiteSpace(this.sourceId))
             {
-                throw new ValidationException(ExceptionCode.ObjectMissingRequiredElement, "ItemMap", "Source Id");
+                throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredElement, "ItemMap", "Source Id");
             }
 
             if (string.IsNullOrWhiteSpace(this.targetId))
             {
-                throw new ValidationException(ExceptionCode.ObjectMissingRequiredElement, "ItemMap", "Target Id");
+                throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredElement, "ItemMap", "Target Id");
             }
 
             this.sourceId = ValidationUtil.CleanAndValidateId(this.sourceId, true);

@@ -412,19 +412,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 
             if (buildFrom.AttachmentConstraints.Count > 0)
             {
-                throw new UnsupportedException(
+                throw new SdmxNotImplementedException(
                     ExceptionCode.Unsupported, "Attachment Constraint at SMDX v2.0 - please use SDMX v2.1");
             }
 
             if (buildFrom.ContentConstraintObjects.Count > 0)
             {
-                throw new UnsupportedException(
+                throw new SdmxNotImplementedException(
                     ExceptionCode.Unsupported, "Content Constraint at SMDX v2.0 - please use SDMX v2.1");
             }
 
             if (buildFrom.MetadataStructures.Count > 0)
             {
-                throw new UnsupportedException(
+                throw new SdmxNotImplementedException(
                     ExceptionCode.Unsupported, "Metadata Structure Definition at SMDX v2.0 - please use SDMX v2.1");
             }
 

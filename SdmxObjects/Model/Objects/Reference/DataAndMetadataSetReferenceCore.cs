@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <param name="mutable">
         /// The mutable. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public DataAndMetadataSetReferenceCore(IDataAndMetadataSetMutableReference mutable)
@@ -61,13 +61,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             this._isIsDataSetReference = mutable.IsDataSetReference;
             if (this._icrossReference == null)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "DataAndMetadataSetReferenceCore expects IcrossReference (null was provided)");
             }
 
             if (this._id == null)
             {
-                throw new ValidationException("DataAndMetadataSetReferenceCore expects id (null was provided)");
+                throw new SdmxSemmanticException("DataAndMetadataSetReferenceCore expects id (null was provided)");
             }
         }
 
@@ -83,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <param name="isIsDataSetReference2">
         /// The is is data set reference 2. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public DataAndMetadataSetReferenceCore(
@@ -94,13 +94,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             this._isIsDataSetReference = isIsDataSetReference2;
             if (crossReference == null)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "DataAndMetadataSetReferenceCore expects IcrossReference (null was provided)");
             }
 
             if (id1 == null)
             {
-                throw new ValidationException("DataAndMetadataSetReferenceCore expects id (null was provided)");
+                throw new SdmxSemmanticException("DataAndMetadataSetReferenceCore expects id (null was provided)");
             }
         }
 

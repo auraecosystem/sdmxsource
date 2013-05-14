@@ -101,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// </param>
         /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public CodelistMapCore(CodelistMapType codelistMapType, IStructureSetObject parent)
@@ -152,7 +152,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// </param>
         /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public CodelistMapCore(
@@ -366,22 +366,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void Validate()
         {
             if (this.SourceRef == null)
             {
-                throw new ValidationException(ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "Source");
+                throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "Source");
             }
 
             if (this.TargetRef == null)
             {
-                throw new ValidationException(ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "Target");
+                throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "Target");
             }
 
             if (this.Items == null)
             {
-                throw new ValidationException(ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "CodeMap");
+                throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "CodeMap");
             }
         }
 

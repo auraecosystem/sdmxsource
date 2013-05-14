@@ -57,7 +57,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                     return this._v21Builder.BuildErrorResponse(subscription, th);
                 default:
-                    throw new UnsupportedException(
+                    throw new SdmxNotImplementedException(
                         ExceptionCode.Unsupported, "Submit Subscitpion response in version" + schemaVersion);
             }
         }
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                     return this._v21Builder.BuildSuccessResponse(notifications);
                 default:
-                    throw new UnsupportedException(
+                    throw new SdmxNotImplementedException(
                         ExceptionCode.Unsupported, "Submit Subscitpion response in version" + schemaVersion);
             }
         }

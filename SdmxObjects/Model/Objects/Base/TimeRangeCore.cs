@@ -260,31 +260,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (this._startDate == null && this._endDate == null)
             {
-                throw new ValidationException("Time period must define at least one date");
+                throw new SdmxSemmanticException("Time period must define at least one date");
             }
 
             if (this._isRange)
             {
                 if (this._startDate == null || this._endDate == null)
                 {
-                    throw new ValidationException("Time period with a range requires both a start and end period");
+                    throw new SdmxSemmanticException("Time period with a range requires both a start and end period");
                 }
 
                 if (this._startDate.IsLater(this._endDate))
                 {
-                    throw new ValidationException("Time range can not specify start period after end period");
+                    throw new SdmxSemmanticException("Time range can not specify start period after end period");
                 }
             }
             else
             {
                 if (this._startDate != null && this._endDate != null)
                 {
-                    throw new ValidationException("Time period can not define both a before period and after period");
+                    throw new SdmxSemmanticException("Time period can not define both a before period and after period");
                 }
             }
         }

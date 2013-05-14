@@ -42,9 +42,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Registry
                 {
                     Validate();
                 }
-                catch (ValidationException e)
+                catch (SdmxSemmanticException e)
                 {
-                    throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                    throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
                 }
             }
         }
@@ -58,9 +58,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -68,11 +68,11 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             if (!ObjectUtil.ValidString(_datasetId))
             {
-                throw new ValidationException("Dataset Reference missing mandatory 'id' identifier");
+                throw new SdmxSemmanticException("Dataset Reference missing mandatory 'id' identifier");
             }
             if (_dataProviderReference == null)
             {
-                throw new ValidationException("Dataset Reference missing mandatory 'data provider reference'");
+                throw new SdmxSemmanticException("Dataset Reference missing mandatory 'data provider reference'");
             }
         }
 

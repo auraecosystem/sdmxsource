@@ -28,7 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <param name="buildFrom">
         /// The build from.
         /// </param>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Metadata Structure Definition at SMDX v2.0 - please use SDMX v2.1
         /// </exception>
         /// <returns>
@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         public virtual MetadataStructureDefinitionType Build(IMetadataStructureDefinitionObject buildFrom)
         {
             // FUNC 2.0 MSD? TODO ?
-            throw new UnsupportedException(
+            throw new SdmxNotImplementedException(
                 ExceptionCode.Unsupported, "Metadata Structure Definition at SMDX v2.0 - please use SDMX v2.1");
 
             //// MetadataStructureDefinitionType builtObj = MetadataStructureDefinitionType.Factory.newInstance();

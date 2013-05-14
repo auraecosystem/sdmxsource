@@ -63,9 +63,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -96,9 +96,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -106,11 +106,11 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             if (!ObjectUtil.ValidString(_report))
             {
-                throw new ValidationException("Metadata Target Region missing mandatory 'report' identifier");
+                throw new SdmxSemmanticException("Metadata Target Region missing mandatory 'report' identifier");
             }
             if (!ObjectUtil.ValidString(_metadataTarget))
             {
-                throw new ValidationException("Metadata Target Region missing mandatory 'metadata target' identifier");
+                throw new SdmxSemmanticException("Metadata Target Region missing mandatory 'metadata target' identifier");
             }
         }
 

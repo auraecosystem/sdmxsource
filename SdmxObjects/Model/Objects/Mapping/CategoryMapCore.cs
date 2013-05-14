@@ -216,17 +216,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void Validate()
         {
             if (this.sourceId == null)
             {
-                throw new ValidationException(ExceptionCode.ObjectMissingRequiredElement, "CategoryMap", "CategoryID");
+                throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredElement, "CategoryMap", "CategoryID");
             }
 
             if (this.targetId == null)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredElement, "CategoryMap", "TargetCategoryID");
             }
         }

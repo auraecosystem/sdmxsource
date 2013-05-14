@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </param>
         /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public ReportStructureCore(IMetadataStructureDefinitionObject parent, IReportStructureMutableObject rs)
@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </param>
         /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public ReportStructureCore(IMetadataStructureDefinitionObject parent, ReportStructureType rs)
@@ -168,7 +168,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </param>
         /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public ReportStructureCore(
@@ -295,7 +295,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (!ObjectUtil.ValidCollection(this.metadataAttributes))

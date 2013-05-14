@@ -19,13 +19,13 @@ namespace Estat.Sri.SdmxParseBase.Helper
 
         /// <summary>
         /// Check if the specified <paramref name="errors"/> contains any errors. i.e. is not empty. If it is not empty an
-        ///     <see cref="ValidationException"/>
+        ///     <see cref="SdmxSemmanticException"/>
         ///     is thrown
         /// </summary>
         /// <param name="errors">
         /// The string containing
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// the specified
         ///     <paramref name="errors"/>
         ///     is not empty and contains errors
@@ -34,7 +34,7 @@ namespace Estat.Sri.SdmxParseBase.Helper
         {
             if (!string.IsNullOrEmpty(errors))
             {
-                throw new ValidationException(errors);
+                throw new SdmxSemmanticException(errors);
             }
         }
 

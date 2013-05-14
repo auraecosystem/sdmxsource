@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             catch (ValidationException e)
             {
 
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
             if (Log.IsDebugEnabled)
             {
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             catch (ValidationException e)
             {
 
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
             if (Log.IsDebugEnabled)
             {
@@ -177,7 +177,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             catch (ValidationException e)
             {
 
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
             if (Log.IsDebugEnabled)
             {
@@ -293,7 +293,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 if (keyFamilyRef == null)
                 {
-                    throw new ValidationException("Dataflow must reference a Data Structure Definition");
+                    throw new SdmxSemmanticException("Dataflow must reference a Data Structure Definition");
                 }
             }
         }

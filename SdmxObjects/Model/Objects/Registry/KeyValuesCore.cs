@@ -132,7 +132,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         private void Validate()
         {
             if(!ObjectUtil.ValidString(id))
-                throw new ValidationException("KeyValues requires an id");
+                throw new SdmxSemmanticException("KeyValues requires an id");
         }
 
         #endregion

@@ -366,7 +366,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="value">
         /// The value.
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         ///     Cannot create a
         ///     <see cref="Uri"/>
@@ -384,7 +384,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="value">
         /// The value.
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         ///     Cannot create a
         ///     <see cref="Uri"/>
@@ -405,7 +405,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
             catch (Exception th)
             {
-                throw new ValidationException(th, string.Format(CultureInfo.InvariantCulture, "Could not create attribute 'uri' with value '{0}'", value));
+                throw new SdmxSemmanticException(th, string.Format(CultureInfo.InvariantCulture, "Could not create attribute 'uri' with value '{0}'", value));
             }
         }
 
@@ -505,14 +505,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="startWithIntAllowed">
         /// The start with int allowed.
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         protected internal virtual void ValidateId(bool startWithIntAllowed)
         {
             if (string.IsNullOrWhiteSpace(this.Id))
             {
-                throw new ValidationException(ExceptionCode.StructureIdentifiableMissingId, this.StructureType);
+                throw new SdmxSemmanticException(ExceptionCode.StructureIdentifiableMissingId, this.StructureType);
             }
 
             // $$$ No catch above
@@ -522,12 +522,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The validate identifiable attributes.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected virtual internal void ValidateIdentifiableAttributes()
         {
             if (this.Parent == null && !this.StructureType.IsMaintainable)
             {
-                throw new ValidationException(ExceptionCode.ObjectNull, "parent");
+                throw new SdmxSemmanticException(ExceptionCode.ObjectNull, "parent");
             }
 
             this.ValidateId(true);

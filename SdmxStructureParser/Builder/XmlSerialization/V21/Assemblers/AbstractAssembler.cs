@@ -216,7 +216,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         ///     -or-
         ///     <paramref name="refBase"/> is null
         /// </exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// URN class is null
         /// </exception>
         protected internal void SetReference(RefBaseType refBase, IStructureReference crossReference)
@@ -293,11 +293,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             ////ObjectTypeCodelistType.Enum classEnum = ObjectTypeCodelistType.Enum.ForString(urnClass);
             ////if (classEnum == null)
             ////{
-            ////    throw new ValidationException("Unknown urnClass : " + classEnum);
+            ////    throw new SdmxSemmanticException("Unknown urnClass : " + classEnum);
             ////}
             if (urnClass == null)
             {
-                throw new ValidationException("urnClass is null");
+                throw new SdmxSemmanticException("urnClass is null");
             }
 
             //// TODO Assume that the ObjectTypeCodelistType are the same as in SdmxStructureType.UrnClass

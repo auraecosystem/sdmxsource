@@ -141,14 +141,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <param name="reader">
         /// The reader. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         private static void ValidateRootElement(ISdmxReader reader)
         {
             if (!reader.CurrentElement.Equals("Codelist"))
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "Can not construct codelist - expecting 'Codelist' Element in SDMX, actual element:"
                     + reader.CurrentElementValue);
             }

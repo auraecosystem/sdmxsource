@@ -322,7 +322,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <param name="metadataStructureDefinitionsType">
         /// The metadata structure definitions type.
         /// </param>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Metadata Structure Definition at SMDX v2.0 - please use SDMX v2.1
         /// </exception>
         protected static void ProcessMetadataStructureDefinitions(
@@ -336,7 +336,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 ////{
                 ////try
                 ////{
-                throw new UnsupportedException(
+                throw new SdmxNotImplementedException(
                     ExceptionCode.Unsupported, "Metadata Structure Definition at SMDX v2.0 - please use SDMX v2.1");
 
                 ////}

@@ -151,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// </param>
         /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws UnsupportedException.
+        /// Throws Unsupported Exception.
         /// </exception>
         protected internal ComponentMapCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.ComponentMapType compMap, IStructureMapObject parent)
@@ -171,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             // try {
             // validate();
             // } catch(ValidationException e) {
-            // throw new ValidationException(e, ExceptionCode.FAIL_VALIDATION, this);
+            // throw new SdmxSemmanticException(e, ExceptionCode.FAIL_VALIDATION, this);
             // }
         }
 
@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         // private ICrossReference getCrossReferenceFromV2Ref(ICrossReference dsdRef, string ref) {
         // string[] split = ref.split("@");
         // if(split.length != 2) {
-        // throw new ValidationException("Version 2.0 ComponentMap expecting conceptRef to be a reference to the component in the format 'Class@ComponentId'   Exmaple:Dimensions@FREQ");
+        // throw new SdmxSemmanticException("Version 2.0 ComponentMap expecting conceptRef to be a reference to the component in the format 'Class@ComponentId'   Exmaple:Dimensions@FREQ");
         // }
         // SdmxStructureType structureType = SdmxStructureType.parseClass(split[0]);
         // string agencyId = dsdRef.getMaintainableReference().getAgencyId();
@@ -202,7 +202,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         // allowedTypesStr+=currentType +",";
         // }
         // allowedTypesStr = allowedTypesStr.substring(0, allowedTypesStr.length()-2);
-        // throw new ValidationException("Disallowed concept map type '"+actualType+"' allowed types are '"+allowedTypesStr+"'");
+        // throw new SdmxSemmanticException("Disallowed concept map type '"+actualType+"' allowed types are '"+allowedTypesStr+"'");
         // }
         // }
         #region Public Properties
@@ -291,17 +291,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (!ObjectUtil.ValidObject(this.mapConceptRef))
             {
-                throw new ValidationException("Component Map missing source component");
+                throw new SdmxSemmanticException("Component Map missing source component");
             }
 
             if (!ObjectUtil.ValidObject(this.mapTargetConceptRef))
             {
-                throw new ValidationException("Component Map missing target component");
+                throw new SdmxSemmanticException("Component Map missing target component");
             }
 
             ISet<SdmxStructureType> allowedTypes = new HashSet<SdmxStructureType>();

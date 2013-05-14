@@ -123,7 +123,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Reference
                     {
                         if (!Enum.TryParse(value, out structureQueryDetail))
                         {
-                            throw new ValidationException("unable to parse value for key " + key);
+                            throw new SdmxSemmanticException("unable to parse value for key " + key);
                         }
                     }
                     else if (key.Equals("references", StringComparison.InvariantCultureIgnoreCase))
@@ -137,14 +137,14 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Reference
                                 specificStructureReference = SdmxStructureType.ParseClass(value);
                             }
                         }
-                        catch (ValidationException e)
+                        catch (SdmxSemmanticException e)
                         {
-                            throw new ValidationException(e, "unable to parse value for key " + key);
+                            throw new SdmxSemmanticException(e, "unable to parse value for key " + key);
                         }
                     }
                     else
                     {
-                        throw new ValidationException("Unknown query parameter : " + key);
+                        throw new SdmxSemmanticException("Unknown query parameter : " + key);
                     }
                 }
             }

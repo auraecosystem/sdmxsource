@@ -191,8 +191,8 @@ namespace Org.Sdmxsource.XmlHelper
         /// <param name="extraLocations">
         /// - any extra schemas required for validation
         /// </param>
-        /// <exception cref="ValidationException">
-        /// Throws ValidationException
+        /// <exception cref="SdmxSyntaxException">
+        /// Throws Validation Exception
         /// </exception>
         public static void ValidateXml(
             IReadableDataLocation sourceData, 
@@ -316,7 +316,7 @@ namespace Org.Sdmxsource.XmlHelper
             ////              "line.separator"));
             ////  }
 
-            ////  throw new ValidationException(buffer.ToString());
+            ////  throw new SdmxSemmanticException(buffer.ToString());
             ////}
             ////} catch (Exception th) {
             ////  throw new SchemaValidationException(th.Message);
@@ -336,7 +336,7 @@ namespace Org.Sdmxsource.XmlHelper
         /// <param name="args">
         /// The validation event parameter.
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Schema validation error
         /// </exception>
         private static void SettingsOnValidationEventHandler(object sender, ValidationEventArgs args)

@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                     return this._v21Builder.BuildErrorResponse(exception, structureReference);
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, schemaVersion);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }
         }
 
@@ -109,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                     beans.AddIdentifiables(response);
                     return this._v21Builder.BuildSuccessResponse(beans);
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, schemaVersion);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }
         }
 

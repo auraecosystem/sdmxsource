@@ -74,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <param name="mutableObject">
         /// The mutable object. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public ComputationCore(IIdentifiableObject parent, IComputationMutableObject mutableObject)
@@ -100,9 +100,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, "Computation");
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this);
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
         }
 
@@ -119,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <param name="xmlType">
         /// The xml type. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public ComputationCore(IIdentifiableObject parent, ComputationType xmlType)
@@ -135,9 +139,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, "Computation");
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this);
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
         }
 
@@ -154,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <param name="process">
         /// The process. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public ComputationCore(IIdentifiableObject parent, ProcessStepType process)
@@ -170,9 +178,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, "Computation");
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this);
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this);
             }
         }
 
@@ -300,12 +312,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (this.description == null)
             {
-                throw new ValidationException("Computation missing mandatory field 'description'");
+                throw new SdmxSemmanticException("Computation missing mandatory field 'description'");
             }
         }
 

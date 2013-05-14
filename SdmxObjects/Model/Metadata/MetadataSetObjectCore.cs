@@ -329,24 +329,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             string setId = this.setId ?? string.Empty;
 
             if (!ObjectUtil.ValidCollection(this.reports))
             {
-                throw new ValidationException("Metadata Set "+ setId +"requires at least one Report");
+                throw new SdmxSemmanticException("Metadata Set " + setId + "requires at least one Report");
             }
 
             if (this.structureRef == null)
             {
-                throw new ValidationException("Metadata Set " + setId + "requires a reference to an MSD");
+                throw new SdmxSemmanticException("Metadata Set " + setId + "requires a reference to an MSD");
             }
 
             if (this.structureRef.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd))
             {
-                throw new ValidationException("Metadata Set " + setId + "reference must be a reference to an MSD");
+                throw new SdmxSemmanticException("Metadata Set " + setId + "reference must be a reference to an MSD");
             }
         }
 

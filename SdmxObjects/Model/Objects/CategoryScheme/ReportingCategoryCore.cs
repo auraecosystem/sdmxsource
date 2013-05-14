@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <param name="reportingCategory">
         /// The reporting category. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public ReportingCategoryCore(IIdentifiableObject parent, IReportingCategoryMutableObject reportingCategory)
@@ -107,9 +107,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 
@@ -126,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <param name="category">
         /// The category. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public ReportingCategoryCore(IIdentifiableObject parent, ReportingCategoryType category)
@@ -164,9 +168,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 
@@ -183,7 +191,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <param name="category">
         /// The category. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public ReportingCategoryCore(IIdentifiableObject parent, CategoryType category)
@@ -255,9 +263,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 
@@ -364,13 +376,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (ObjectUtil.ValidCollection(this.provisioningMetadata)
                 && ObjectUtil.ValidCollection(this.structuralMetadata))
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "Reporting Category can not have both structural metadata and provisioning metadata");
             }
 
@@ -380,7 +392,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 if (crossReference.TargetReference.EnumType != SdmxStructureEnumType.Dsd
                     && crossReference.TargetReference.EnumType != SdmxStructureEnumType.Dsd)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Reporting Category 'Structural Metadata' must either reference DSDs or MSDs, not "
                         + crossReference.TargetReference.GetType());
                 }
@@ -391,7 +403,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 if (crossReference.TargetReference.EnumType != SdmxStructureEnumType.Dataflow
                     && crossReference.TargetReference.EnumType != SdmxStructureEnumType.MetadataFlow)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Reporting Category 'Provisioning Metadata' must either reference a Data Flow or Metadata Flow, not "
                         + crossReference.TargetReference.GetType());
                 }

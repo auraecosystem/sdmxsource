@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public RelatedStructuresCore(IList<StructureOrUsageReferenceType> relStrucTypeList, ISdmxStructure parent)
@@ -152,7 +152,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                         this._hierCodelistRef.Add(structureReference);
                         break;
                     default:
-                        throw new ValidationException(
+                        throw new SdmxSemmanticException(
                             "IRelatedStructures can not reference : " + structureReference.TargetReference.GetType());
                 }
             }

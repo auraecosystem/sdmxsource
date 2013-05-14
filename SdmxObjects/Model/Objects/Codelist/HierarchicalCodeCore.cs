@@ -95,7 +95,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public HierarchicalCodeCore(ICodeRefMutableObject codeRefMutableObject, IHierarchy parent)
@@ -115,16 +115,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (Exception th)
             {
-                throw new ValidationException(th, "IsError creating structure: " + this);
+                throw new SdmxSemmanticException(th, "IsError creating structure: " + this.ToString());
             }
 
             try
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 
@@ -137,7 +141,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         private HierarchicalCodeCore(ICodeRefMutableObject codeRefMutableObject, ISdmxStructure parent)
@@ -156,16 +160,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (Exception th)
             {
-                throw new ValidationException(th, "IsError creating structure: " + this);
+                throw new SdmxSemmanticException(th, "IsError creating structure: " + this.ToString());
             }
 
             try
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 
@@ -182,7 +190,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public HierarchicalCodeCore(HierarchicalCodeType codeRef, IHierarchy parent)
@@ -228,9 +236,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 
@@ -243,7 +255,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         private HierarchicalCodeCore(HierarchicalCodeType codeRef, ISdmxStructure parent)
@@ -283,9 +295,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 
@@ -302,7 +318,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public HierarchicalCodeCore(CodeRefType codeRef, IHierarchy parent)
@@ -341,9 +357,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 
@@ -356,7 +376,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         private HierarchicalCodeCore(CodeRefType codeRef, ISdmxStructure parent)
@@ -393,9 +413,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 
@@ -634,13 +658,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 }
                 else
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Could not generate Hierarchical Code Id - no NodeAlias Id, Code ID, or Code URN found");
                 }
 
                 if (localXsRef.TargetReference.EnumType != SdmxStructureEnumType.Code)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         ExceptionCode.ReferenceErrorUnexpectedStructure, 
                         SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Code).Type, 
                         localXsRef.TargetReference.GetType());
@@ -704,13 +728,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 }
                 else
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Could not generate Hierarchical Code Id - no NodeAlias Id, Code ID, or Code URN found");
                 }
 
                 if (localXsRef.TargetReference.EnumType != SdmxStructureEnumType.Code)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         ExceptionCode.ReferenceErrorUnexpectedStructure,
                         SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Code).Type,
                         localXsRef.TargetReference.GetType());
@@ -838,7 +862,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             // Each hierarchy's coderef must have an AliasRef with CodeId, OR a URN alone.
@@ -846,7 +870,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             {
                 if (string.IsNullOrWhiteSpace(this._codeId))
                 {
-                    throw new ValidationException(ExceptionCode.CodeRefMissingCodeId, this.ToString());
+                    throw new SdmxSemmanticException(ExceptionCode.CodeRefMissingCodeId, this.ToString());
                 }
 
                 if (this._codeReference != null)
@@ -854,7 +878,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     ICrossReference generatedReference = this.GenerateCodelistReference();
                     if (!generatedReference.TargetUrn.Equals(this._codeReference.TargetUrn))
                     {
-                        throw new ValidationException(
+                        throw new SdmxSemmanticException(
                             "Code reference was supplied both by a codelist alias ('" + this._codelistAliasRef
                             + "') and code Id ('" + this._codeId + "'), and by a code URN ('"
                             + this._codeReference.TargetUrn + "') - " + "the two references contradict each other");
@@ -865,7 +889,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     this._codeReference = this.CodeReference;
                     if (this._codeReference == null)
                     {
-                        throw new ValidationException(
+                        throw new SdmxSemmanticException(
                             "Could not resolve reference to codelist with alias : " + this._codelistAliasRef);
                     }
                 }
@@ -876,7 +900,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 {
                     if (!this._codeReference.ChildReference.Id.Equals(this._codeId))
                     {
-                        throw new ValidationException(
+                        throw new SdmxSemmanticException(
                             "Code id was supplied both by a code Id ('" + this._codeId + "'), and by a code URN ('"
                             + this._codeReference.TargetUrn + "') - " + "the two references contradict each other");
                     }
@@ -884,7 +908,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 
                 if (this._codeReference.TargetReference.EnumType != SdmxStructureEnumType.Code)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         ExceptionCode.ReferenceErrorUnexpectedStructure, 
                         SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Code).Type, 
                         this._codeReference.TargetReference.GetType());
@@ -894,14 +918,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             else
             {
-                throw new ValidationException(ExceptionCode.CodeRefMissingCodeReference, this.ToString());
+                throw new SdmxSemmanticException(ExceptionCode.CodeRefMissingCodeReference, this.ToString());
             }
 
             if (this._validFrom != null && this._validTo != null)
             {
                 if (this._validFrom.IsLater(this._validTo))
                 {
-                    throw new ValidationException("Hierarchical Code IsError - Valid from can not be after valid to");
+                    throw new SdmxSemmanticException("Hierarchical Code IsError - Valid from can not be after valid to");
                 }
             }
 
@@ -913,7 +937,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 this._level = heirarchy.GetLevelAtPosition(levelSplit.Length);
                 if (this._level == null)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Hierarchical Code IsError - Could not find level with id '" + this._levelRef
                         +
                         "', ensure the Level Reference is dot '.' seperated e.g. L1.L2.L3 (where L1 is the Id of the first level, L2 is the Id of the second level and L3 is the id of the third level) ");
@@ -922,7 +946,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 string levelFullId = this._level.GetFullIdPath(false);
                 if (!levelFullId.Equals(this._levelRef))
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Hierarchical Code IsError - Could not find level with id '" + this._levelRef
                         + "', Level id at depth '" + levelSplit.Length + "' is '" + levelFullId
                         +
@@ -938,7 +962,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     this._level = heirarchy0.GetLevelAtPosition(depthOfHierarchy);
                     if (this._level == null)
                     {
-                        throw new ValidationException(
+                        throw new SdmxSemmanticException(
                             "Hierarchical Code IsError - Hierarchy states that there are formal levels, but there is no level defined for a hierarchy of depth '"
                             + depthOfHierarchy + 1 + "'");
                     }

@@ -298,19 +298,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 }
             }
 
-            throw new ValidationException(
+            throw new SdmxSemmanticException(
                 "Can not resolve reference to ProcessStep with reference '" + this.targetStep + "'");
         }
 
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (string.IsNullOrWhiteSpace(this.targetStep))
             {
-                throw new ValidationException("Transition is missing mandatory 'Target Step'");
+                throw new SdmxSemmanticException("Transition is missing mandatory 'Target Step'");
             }
         }
 

@@ -242,12 +242,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   The validate organisation scheme attributes.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void ValidateOrganisationSchemeAttributes()
         {
             if (this.IsFinal.IsTrue)
             {
-                throw new ValidationException("Organisation Schemes can not be set to final");
+                throw new SdmxSemmanticException("Organisation Schemes can not be set to final");
             }
         }
 

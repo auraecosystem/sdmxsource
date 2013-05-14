@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                             break;
 
                         default:
-                            throw new UnsupportedException(
+                            throw new SdmxNotImplementedException(
                                 ExceptionCode.Unsupported, "Subscription in version : " + schemaVersion.ToString());
                     }
 

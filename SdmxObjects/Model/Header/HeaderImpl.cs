@@ -673,11 +673,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 {
                     if (value.TargetReference.EnumType != SdmxStructureEnumType.DataProvider)
                     {
-                        throw new ValidationException("Header.setDataProviderReference - structure type does not reference a data provider, it references a " + value.TargetReference.Type);
+                        throw new SdmxSemmanticException("Header.setDataProviderReference - structure type does not reference a data provider, it references a " + value.TargetReference.Type);
                     }
                     if (value.TargetUrn == null)
                     {
-                        throw new ValidationException("Header.setDataProviderReference - data provider reference incomplete");
+                        throw new SdmxSemmanticException("Header.setDataProviderReference - data provider reference incomplete");
                     }
                 }
                 this._dataProviderReference = value;
@@ -954,7 +954,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (string.IsNullOrWhiteSpace(this._id))
@@ -971,7 +971,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 if (string.IsNullOrWhiteSpace(this._id))
                 {
-                    throw new ValidationException("Header missing sender");
+                    throw new SdmxSemmanticException("Header missing sender");
                 }
             }
         }

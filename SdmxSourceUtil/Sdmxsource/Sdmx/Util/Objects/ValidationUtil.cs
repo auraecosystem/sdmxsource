@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <returns>
         /// The <see cref="string"/>.
         /// </returns>
-        /// <exception cref="ValidationException">Throws ValidationException
+        /// <exception cref="SdmxSemmanticException">Throws SdmxSemmanticException
         /// </exception>
         public static string CleanAndValidateId(string id, bool startWithIntAllowed)
         {
@@ -77,10 +77,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             {
                 if (startWithIntAllowed)
                 {
-                    throw new ValidationException(ExceptionCode.StructureInvalidId, trimedId);
+                    throw new SdmxSemmanticException(ExceptionCode.StructureInvalidId, trimedId);
                 }
 
-                throw new ValidationException(ExceptionCode.StructureInvalidIdStartAlpha, trimedId);
+                throw new SdmxSemmanticException(ExceptionCode.StructureInvalidIdStartAlpha, trimedId);
             }
 
             return trimedId;
@@ -94,7 +94,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <param name="validPatternStr">
         /// The valid Pattern Str.
         /// </param>
-        /// <exception cref="ValidationException">Throws ValidationException
+        /// <exception cref="SdmxSemmanticException">Throws SdmxSemmanticException
         /// </exception>
         public static void ValidateTextType(IList<ITextTypeWrapper> textTypes, string validPatternStr)
         {
@@ -114,14 +114,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                     {
                         if (!regex.IsMatch(currentTextType.Value))
                         {
-                            throw new ValidationException(
+                            throw new SdmxSemmanticException(
                                 currentTextType.Value + " invalid with respect to allowed string : " + validPatternStr);
                         }
                     }
 
                     if (languages.Contains(currentTextType.Locale))
                     {
-                        throw new ValidationException(ExceptionCode.DuplicateLanguage, currentTextType.Locale);
+                        throw new SdmxSemmanticException(ExceptionCode.DuplicateLanguage, currentTextType.Locale);
                     }
 
                     languages.Add(currentTextType.Locale);

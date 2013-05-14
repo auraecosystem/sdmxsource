@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <param name="hierarchy">
         /// The hierarchy. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public HierarchyCore(IHierarchicalCodelistObject parent, IHierarchyMutableObject hierarchy)
@@ -93,9 +93,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 
@@ -112,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <param name="hierarchy">
         /// The hierarchy. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public HierarchyCore(IHierarchicalCodelistObject parent, HierarchyType hierarchy)
@@ -142,16 +146,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 {
                     if (this._level == null)
                     {
-                        throw new ValidationException(
+                        throw new SdmxSemmanticException(
                             "Hierarchy declares itself as levelled, but does not define any levels");
                     }
                 }
 
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 
@@ -168,7 +176,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <param name="hierarchy">
         /// The hierarchy. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public HierarchyCore(
@@ -232,9 +240,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 
@@ -380,12 +392,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (!ObjectUtil.ValidCollection(this._codeRefs))
             {
-                throw new ValidationException("Hierarchy must contain at least one hierarchical code");
+                throw new SdmxSemmanticException("Hierarchy must contain at least one hierarchical code");
             }
 
             if (this._hasFormalLevels)
@@ -400,7 +412,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <param name="codeRefs0">
         /// The code refs 0. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         private void ValidateHasLevel(IList<IHierarchicalCode> codeRefs0)
@@ -412,7 +424,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     this.ValidateHasLevel(currentHCode.CodeRefs);
                     if (currentHCode.GetLevel(true) == null)
                     {
-                        throw new ValidationException(
+                        throw new SdmxSemmanticException(
                             "Hierarchy indicates formal levels, but Hierarchical Code '" + currentHCode.Urn
                             +
                             "' is missing a level reference and there is no default level for it's depth in the hierarchy");

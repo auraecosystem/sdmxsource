@@ -581,7 +581,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// The <see cref="string"/> .
         /// </returns>
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws UnsupportedException. 
+        /// Throws Unsupported Exception. 
         /// </exception>
         private static string SwitchNamespace(
             SdmxSchemaEnumType inputFormat, SdmxSchemaEnumType outputFormat, string namespaceUri)

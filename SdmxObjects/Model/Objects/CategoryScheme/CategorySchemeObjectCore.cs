@@ -404,7 +404,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             var urns = new HashSet<Uri>();
@@ -414,7 +414,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 {
                     if (urns.Contains(category.Urn))
                     {
-                        throw new ValidationException(ExceptionCode.DuplicateUrn, category);
+                        throw new SdmxSemmanticException(ExceptionCode.DuplicateUrn, category.Urn);
                     }
 
                     urns.Add(category.Urn);

@@ -226,7 +226,7 @@ namespace SdmxApiTests.UtilTests
         [TestCase("urn:sdmx:org.sdmx.infomodel.codelist.Code=ISO:CL_3166A2(1.0).AR", SdmxStructureEnumType.Code, true)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)", 
             SdmxStructureEnumType.Dsd, false)]
-        ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, ExpectedException = typeof(ValidationException))]
+        ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, ExpectedException = typeof(SdmxSemmanticException))]
         [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=SDMX:SUBJECT_MATTER_DOMAINS(1.0).1.2", 
             SdmxStructureEnumType.Category, true)]
         [TestCase(

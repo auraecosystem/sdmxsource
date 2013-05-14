@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 		/// <param name="parent">
 		/// The parent. 
 		/// </param>
-		/// <exception cref="ValidationException">
+        /// <exception cref="SdmxException">
 		/// Throws Validate exception.
 		/// </exception>
 		protected internal ComponentCore(IComponentMutableObject itemMutableObject, IIdentifiableObject parent)
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 			}
 			catch (Exception th)
 			{
-				throw new ValidationException(th, "IsError creating component: " + this);
+                throw new SdmxException(th, "IsError creating component: " + this.ToString());
 			}
 
 			this.ValidateComponentAttributes();
@@ -310,7 +310,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 		/// <summary>
 		///   Gets the id.
 		/// </summary>
-		/// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
 		public override string Id
 		{
 			get
@@ -325,7 +325,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 					return this._conceptRef.ChildReference.Id;
 				}
 
-				throw new ValidationException("Id not set for component");
+                throw new SdmxSemmanticException("Id not set for component");
 			}
 		}
 
@@ -413,12 +413,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 		/// <summary>
 		///   The validate component attributes.
 		/// </summary>
-		/// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
 		protected internal void ValidateComponentAttributes()
 		{
 			if (!(this is IIdentifiableTarget) && this._conceptRef == null)
 			{
-				throw new ValidationException(
+                throw new SdmxSemmanticException(
 					ExceptionCode.ObjectMissingRequiredAttribute, this.StructureType.Type, "conceptRef");
 			}
 

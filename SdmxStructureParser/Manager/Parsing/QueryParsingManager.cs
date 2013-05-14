@@ -156,7 +156,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                                 }
                             }
 
-                            throw new UnsupportedException(ExceptionCode.Unsupported, "Expected query message - type found : " + registryMessageType);
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "Expected query message - type found : " + registryMessageType);
                         }
                 }
             }
@@ -177,7 +177,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <param name="schemaVersion">
         /// the SDMX schema version
         /// </param>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// The value of <paramref name="schemaVersion"/> is not supported.
         /// </exception>
         /// <returns>
@@ -199,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                     structureReferences = this._queryBuilder.Build(docV2.Content);
                     break;
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, schemaVersion);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }
 
             return new QueryWorkspace(null, null, structureReferences, false);
@@ -232,7 +232,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                 case RegistryMessageEnumType.QueryStructureRequest:
                     return this.ProcessRegistryQueryMessageForStructures(reader, schemaVersion);
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, registryMessageType);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, registryMessageType);
             }
         }
 
@@ -248,7 +248,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <returns>
         /// The <see cref="IQueryWorkspace"/>.
         /// </returns>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Unsupported value at <paramref name="schemaVersion"/>
         /// </exception>
         private IQueryWorkspace ProcessRegistryQueryMessageForProvision(
@@ -261,7 +261,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                     IStructureReference provisionReferences = this._queryBuilder.Build(doc.QueryProvisioningRequest);
                     return new QueryWorkspace(provisionReferences, null, null, false);
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, schemaVersion);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }
         }
 
@@ -277,7 +277,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <returns>
         /// The <see cref="IQueryWorkspace"/>.
         /// </returns>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Unsupported value at <paramref name="schemaVersion"/>
         /// </exception>
         private IQueryWorkspace ProcessRegistryQueryMessageForRegistration(
@@ -296,7 +296,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                     registrationReferences = this._queryBuilder.Build(doc21.Content.QueryRegistrationRequest);
                     break;
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, schemaVersion);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }
 
             return new QueryWorkspace(null, registrationReferences, null, false);
@@ -314,7 +314,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <returns>
         /// The <see cref="IQueryWorkspace"/>.
         /// </returns>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// Unsupported value at <paramref name="schemaVersion"/>
         /// </exception>
         private IQueryWorkspace ProcessRegistryQueryMessageForStructures(
@@ -328,7 +328,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                     bool resolveRefernces = doc.QueryStructureRequest.resolveReferences;
                     return new QueryWorkspace(null, null, structureReferences, resolveRefernces);
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, schemaVersion);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }
         }
 

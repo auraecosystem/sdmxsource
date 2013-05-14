@@ -64,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         /// </param>
         /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public ConceptSchemeObjectCore(IConceptSchemeMutableObject conceptScheme)
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         /// </param>
         /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public ConceptSchemeObjectCore(ConceptSchemeType conceptScheme)
@@ -168,7 +168,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         /// </param>
         /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public ConceptSchemeObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.ConceptSchemeType conceptScheme)
@@ -502,7 +502,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         /// <returns>
         /// The <see cref="IConceptObject"/> . 
         /// </returns>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         private IConceptObject IGetConcept(IList<IConceptObject> concepts, string id)
@@ -515,7 +515,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                 }
             }
 
-            throw new ValidationException(ExceptionCode.CanNotResolveParent, id);
+            throw new SdmxSemmanticException(ExceptionCode.CanNotResolveParent, id);
         }
 
         /// <summary>
@@ -537,7 +537,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 if (children.Contains(parent))
                 {
-                    throw new ValidationException(ExceptionCode.ParentRecursiveLoop, parent.Id);
+                    throw new SdmxSemmanticException(ExceptionCode.ParentRecursiveLoop, parent.Id);
                 }
 
                 foreach (IConceptObject currentChild in children)
@@ -550,7 +550,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             var urns = new HashSet<Uri>();
@@ -558,14 +558,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 if (!this.Version.Equals(ConceptSchemeObject.DefaultSchemeVersion))
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         ExceptionCode.FailValidation,
                         ConceptSchemeObject.DefaultSchemeId + " can only be version " + ConceptSchemeObject.DefaultSchemeVersion);
                 }
 
                 if (this.IsFinal.IsTrue)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         ExceptionCode.FailValidation, 
                         ConceptSchemeObject.DefaultSchemeId + " can not be made final");
                 }
@@ -579,7 +579,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                 {
                     if (urns.Contains(concept.Urn))
                     {
-                        throw new ValidationException(ExceptionCode.DuplicateUrn, concept.Urn);
+                        throw new SdmxSemmanticException(ExceptionCode.DuplicateUrn, concept.Urn);
                     }
 
                     urns.Add(concept.Urn);
@@ -609,10 +609,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                             
                         }
                     }
-                    catch (ValidationException e)
+                    catch (SdmxSemmanticException ex)
                     {
-                        throw new ValidationException(
-                            e, ExceptionCode.FailValidation, new object[] { concept.ToString() });
+                        throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                    }
+                    catch (Exception th)
+                    {
+                        throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
                     }
                 }
             }

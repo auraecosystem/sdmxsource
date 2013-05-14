@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <returns>
         /// The <see cref="string"/>.
         /// </returns>
-        /// <exception cref="ValidationException">Throws ValidationException
+        /// <exception cref="SdmxSemmanticException">Throws Validation Exception
         /// </exception>
         public static string GetConceptId(IStructureReference structureReference)
         {
@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 return structureReference.ChildReference.Id;
             }
 
-            throw new ValidationException("Expecting a Concept Reference got : " + structureReference.TargetReference.GetType());
+            throw new SdmxSemmanticException("Expecting a Concept Reference got : " + structureReference.TargetReference.GetType());
         }
 
         #endregion

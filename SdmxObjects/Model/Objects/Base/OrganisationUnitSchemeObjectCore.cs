@@ -65,9 +65,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 Validate();
             }
-            catch (ValidationException ex)
+            catch (SdmxSemmanticException e)
             {
-                throw new ValidationException(ex, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
         }
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -101,9 +101,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 Validate();
             }
-            catch (ValidationException ex)
+            catch (SdmxSemmanticException e)
             {
-                throw new ValidationException(ex, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -137,9 +137,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 Validate();
             }
-            catch (ValidationException ex)
+            catch (SdmxSemmanticException e)
             {
-                throw new ValidationException(ex, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -235,14 +235,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 				return organisationUnitBean;
 			}
 		}
-		throw new ValidationException(ExceptionCode.CanNotResolveParent, id);
+        throw new SdmxSemmanticException(ExceptionCode.CanNotResolveParent, id);
 	}
 
         private void RecurseParentMap(ISet<IOrganisationUnit> children, IOrganisationUnit parentBean, IDictionary<IOrganisationUnit, ISet<IOrganisationUnit>> parentChildMap) {
 		//If the child is also a parent
 		if(children != null) {
 			if(children.Contains(parentBean)) {
-				throw new ValidationException(ExceptionCode.ParentRecursiveLoop, parentBean.Id);
+                throw new SdmxSemmanticException(ExceptionCode.ParentRecursiveLoop, parentBean.Id);
 			}
 			foreach(IOrganisationUnit currentChild in children) {
 				RecurseParentMap(parentChildMap[currentChild], parentBean, parentChildMap);

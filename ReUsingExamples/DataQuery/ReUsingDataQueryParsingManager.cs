@@ -538,7 +538,7 @@ namespace ReUsingExamples.DataQuery
             /// <returns>
             /// The <see cref="IMaintainableObject"/>.
             /// </returns>
-            /// <exception cref="UnsupportedException">
+            /// <exception cref="SdmxNotImplementedException">
             /// Unsupported query
             /// </exception>
             public IMaintainableObject GetMaintainable(IStructureReference query)
@@ -585,7 +585,7 @@ namespace ReUsingExamples.DataQuery
                     case SdmxStructureEnumType.ProvisionAgreement:
                         return this.GetProvisionAgreementObject(xref);
                     default:
-                        throw new UnsupportedException(ExceptionCode.Unsupported, query.TargetReference);
+                        throw new SdmxNotImplementedException(ExceptionCode.Unsupported, query.TargetReference);
                 }
             }
 

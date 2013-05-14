@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         // if(reader.moveToElement("Parent", "Code")) {
         // reader.moveNextElement();  //Move to the Ref Node
         // if(!reader.getCurrentElement().equals("Ref")) {
-        // throw new ValidationException("Expecting 'Ref' element after 'Parent' element for Code");
+        // throw new SdmxSemmanticException("Expecting 'Ref' element after 'Parent' element for Code");
         // }
         // this.parentCode = reader.getAttributeValue("id", true);
         // } 
@@ -79,7 +79,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 
         // private static SdmxStructureType validateRootElement(SdmxReader reader) {
         // if(!reader.getCurrentElement().equals("Code")) {
-        // throw new ValidationException("Can not construct code - expecting 'Code' Element in SDMX, actual element:" + reader.getCurrentElementValue());
+        // throw new SdmxSemmanticException("Can not construct code - expecting 'Code' Element in SDMX, actual element:" + reader.getCurrentElementValue());
         // }
         // return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CODE);
         // }

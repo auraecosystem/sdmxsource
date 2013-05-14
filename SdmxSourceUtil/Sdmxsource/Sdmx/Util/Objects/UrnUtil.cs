@@ -85,13 +85,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             string[] majorComponents = urnVersionsRemoved.Split(new[] { ':' }, StringSplitOptions.RemoveEmptyEntries);
             if (majorComponents.Length == 1)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "URN agency id is expected to be followed by a ':' character : '" + urn + "'");
             }
 
             if (majorComponents.Length != 2)
             {
-                throw new ValidationException("URN should not contain more than one ':' character: '" + urn + "'");
+                throw new SdmxSemmanticException("URN should not contain more than one ':' character: '" + urn + "'");
             }
 
             string[] minorComponents = majorComponents[1].Split(new[] { '.' }, StringSplitOptions.RemoveEmptyEntries);

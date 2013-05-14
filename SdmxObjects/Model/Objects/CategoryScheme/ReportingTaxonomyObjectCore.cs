@@ -108,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// </param>
         /// <exception cref="StructureException"> Throws StructureException.
         /// </exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public ReportingTaxonomyObjectCore(ReportingTaxonomyType reportingTaxonomy)

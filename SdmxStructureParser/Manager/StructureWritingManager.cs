@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                 return engine;
             }
 
-            throw new UnsupportedException("Could not write structures out in format: " + outputFormat);
+            throw new SdmxNotImplementedException("Could not write structures out in format: " + outputFormat);
         }
     }
 }

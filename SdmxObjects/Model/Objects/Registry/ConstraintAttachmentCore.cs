@@ -274,7 +274,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             SdmxStructureType constrainingType = default(SdmxStructureType) /* was: null */;
@@ -283,7 +283,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             if (this.dataOrMetadataSetReference == null && !ObjectUtil.ValidCollection(this.crossReference)
                 && !ObjectUtil.ValidCollection(this.dataSources))
             {
-                throw new ValidationException("The ContentConstraint doesn't have a Constraint Attachment defined");
+                throw new SdmxSemmanticException("The ContentConstraint doesn't have a Constraint Attachment defined");
             }
 
             foreach (ICrossReference xsRef in this.crossReference)
@@ -317,7 +317,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     }
 
                     // if(constrainingType != xsRef.getTargetReference()) {
-                    // throw new ValidationException("ContentConstraint's ConstraintAttachment may only reference structures of the same type, got '"+constrainingType+"' and '"+xsRef.getTargetReference()+"'");
+                    // throw new SdmxSemmanticException("ContentConstraint's ConstraintAttachment may only reference structures of the same type, got '"+constrainingType+"' and '"+xsRef.getTargetReference()+"'");
                     // }
                 }
             }

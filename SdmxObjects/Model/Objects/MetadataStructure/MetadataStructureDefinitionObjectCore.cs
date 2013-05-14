@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </param>
         /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public MetadataStructureDefinitionObjectCore(IMetadataStructureDefinitionMutableObject itemMutableObject)
@@ -138,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </param>
         /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public MetadataStructureDefinitionObjectCore(MetadataStructureType metadataStructure)
@@ -204,7 +204,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </param>
         /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public MetadataStructureDefinitionObjectCore(MetadataStructureDefinitionType metadataStructureDefinition)
@@ -400,7 +400,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (!this.IsExternalReference.IsTrue)
@@ -441,14 +441,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             // if(targetIdentifiers != null) {
             // IFullTargetIdentifier Ifti = targetIdentifiers.getFullTargetIdentifier();
             // if(Ifti == null) {
-            // throw new ValidationException(ExceptionCode.ObjectMissingRequiredElement, this.structureType, "FullTargetIdentifier");
+            // throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredElement, this.structureType, "FullTargetIdentifier");
             // }
             // Set<string> identifierComponent = new HashSet<string>();
             // Set<string> identifierComponentUrns = new HashSet<string>();
             // if(Ifti.getIdentifierComponents() != null) {
             // for(IIdentifierComponent Iic : Ifti.getIdentifierComponents()) {
             // if(identifierComponentUrns.contains(Iic.getUrn())) {
-            // throw new ValidationException(ExceptionCode.DuplicateUrn, Iic.getUrn());
+            // throw new SdmxSemmanticException(ExceptionCode.DuplicateUrn, Iic.getUrn());
             // }
             // identifierComponentUrns.add(Iic.getUrn());
             // identifierComponent.add(Iic.getId());
@@ -459,17 +459,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             // Set<string> partialTargetIdentifierUrns = new HashSet<string>();
             // for(IPartialTargetIdentifier Ipti : targetIdentifiers.getPartialTargetIdentifiers()) {
             // if(partialTargetIdentifierUrns.contains(Ipti.getUrn())) {
-            // throw new ValidationException(ExceptionCode.DuplicateUrn, Ipti.getUrn());
+            // throw new SdmxSemmanticException(ExceptionCode.DuplicateUrn, Ipti.getUrn());
             // }
             // partialTargetIdentifierUrns.add(Ipti.getUrn());
             // if(Ifti.getId().equals(Ipti.getId())) {
-            // throw new ValidationException(ExceptionCode.PartialTargetIdDuplicatesFullTargetId, Ipti.getId()); 
+            // throw new SdmxSemmanticException(ExceptionCode.PartialTargetIdDuplicatesFullTargetId, Ipti.getId()); 
             // }
             // identiferComponentId.add(Ipti.getId());
             // if(Ipti.getIdentifierComponentRef() != null) {
             // for(string ftiRef : Ipti.getIdentifierComponentRef()) {
             // if(!identifierComponent.contains(ftiRef)) {
-            // throw new ValidationException(ExceptionCode.ReferenceError, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.FullTargetIdentifier), SdmxStructureType.GetFromEnum(SdmxStructureEnumType.PartialTargetIdentifier), Ipti); 
+            // throw new SdmxSemmanticException(ExceptionCode.ReferenceError, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.FullTargetIdentifier), SdmxStructureType.GetFromEnum(SdmxStructureEnumType.PartialTargetIdentifier), Ipti); 
             // }
             // }
             // }
@@ -481,26 +481,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             // Set<string> reportStructureUrns = new HashSet<string>();
             // for(IReportStructure Irs : reportStructures) {
             // if(reportStructureUrns.contains(Irs.getUrn())) {
-            // throw new ValidationException(ExceptionCode.DuplicateUrn, Irs.getUrn());
+            // throw new SdmxSemmanticException(ExceptionCode.DuplicateUrn, Irs.getUrn());
             // }
             // reportStructureUrns.add(Irs.getUrn());
             // conceptIds = new HashSet<string>();
             // try {
             // if(!identiferComponentId.contains(Irs.getTarget())) {
-            // throw new ValidationException(ExceptionCode.ReportStructureInvalidIdentifierReference, Irs.getTarget()); 
+            // throw new SdmxSemmanticException(ExceptionCode.ReportStructureInvalidIdentifierReference, Irs.getTarget()); 
             // }
             // if(Irs.getMetadataAttributes() == null || Irs.getMetadataAttributes().size() == 0) {
-            // throw new ValidationException(ExceptionCode.ObjectMissingRequiredElement, this.getUrn(), "MetadataAttribute");
+            // throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredElement, this.getUrn(), "MetadataAttribute");
             // }
             // for(IMetadataAttributeObject Ima : Irs.getMetadataAttributes()) {
             // string conceptId = Ima.getConceptRef().getId();
             // if(conceptIds.contains(conceptId)) {
-            // throw new ValidationException(ExceptionCode.DuplicateConcept, Ima.getUrn());
+            // throw new SdmxSemmanticException(ExceptionCode.DuplicateConcept, Ima.getUrn());
             // }
             // conceptIds.add(conceptId);
             // }
             // } catch(ValidationException e) {
-            // throw new ValidationException(e, ExceptionCode.FAIL_VALIDATION, new Object[] {Irs.getUrn()});
+            // throw new SdmxSemmanticException(e, ExceptionCode.FAIL_VALIDATION, new Object[] {Irs.getUrn()});
             // }
             // }
         }

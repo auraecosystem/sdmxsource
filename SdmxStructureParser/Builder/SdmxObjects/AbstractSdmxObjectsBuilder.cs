@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         {
             if (!urns.Add(bean.Urn))
             {
-                throw new ValidationException(ExceptionCode.DuplicateUrn, bean.Urn);
+                throw new SdmxSemmanticException(ExceptionCode.DuplicateUrn, bean.Urn);
             }
 
             beans.AddIdentifiable(bean);

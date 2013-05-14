@@ -345,7 +345,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <exception cref="SdmxSemmanticException">
         /// <see cref="_referencedFrom" />
         /// is null</exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// <see cref="StructureReferenceImpl.MaintainableReference" />
         /// is not valid</exception>
         private void ValidateReference()
@@ -374,7 +374,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             {
                 if (this.ChildReference == null)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Reference to " + this.TargetReference.Type + " missing identifiable parameters");
                 }
             }

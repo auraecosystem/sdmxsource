@@ -106,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 
         // private static SdmxStructureType validateRootElement(SdmxReader reader) {
         // if(!reader.getCurrentElement().equals("Codelist")) {
-        // throw new ValidationException("Can not construct codelist - expecting 'Codelist' Element in SDMX, actual element:" + reader.getCurrentElementValue());
+        // throw new SdmxSemmanticException("Can not construct codelist - expecting 'Codelist' Element in SDMX, actual element:" + reader.getCurrentElementValue());
         // }
         // return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList);
         // }
@@ -419,7 +419,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <returns>
         /// The <see cref="ICode"/> . 
         /// </returns>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         private static ICode GetCode(IList<ICode> codes, string id)
@@ -432,7 +432,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 }
             }
 
-            throw new ValidationException(ExceptionCode.CanNotResolveParent, id);
+            throw new SdmxSemmanticException(ExceptionCode.CanNotResolveParent, id);
         }
 
         /// <summary>
@@ -464,7 +464,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 // If the child is also a parent
                 if (children.Contains(parentCode))
                 {
-                    throw new ValidationException(ExceptionCode.ParentRecursiveLoop, parentCode.Id);
+                    throw new SdmxSemmanticException(ExceptionCode.ParentRecursiveLoop, parentCode.Id);
                 }
 
                 foreach (ICode currentChild in children)
@@ -481,7 +481,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             var urns = new HashSet<Uri>();
@@ -494,7 +494,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 {
                     if (urns.Contains(code.Urn))
                     {
-                        throw new ValidationException(ExceptionCode.DuplicateUrn, code.Urn);
+                        throw new SdmxSemmanticException(ExceptionCode.DuplicateUrn, code.Urn);
                     }
 
                     urns.Add(code.Urn);

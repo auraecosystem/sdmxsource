@@ -106,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="isServiceUrl">
         /// The is service url. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         protected internal MaintainableObjectCore(IMaintainableObject agencyScheme, Uri actualLocation, bool isServiceUrl)
@@ -123,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._structureUrl = agencyScheme.StructureUrl;
             if (actualLocation == null)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "Stub Objects require a Uri defining the actual service to obtain the full Sdmx artefact from");
             }
 
@@ -508,7 +508,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   Gets the service url.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         public Uri ServiceUrl
         {
             get
@@ -530,7 +530,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
                 catch (Exception th)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         th, "Could not create attribute 'serviceURL' with value '" + value + "'");
                 }
             }
@@ -555,7 +555,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   Gets the structure url.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         public Uri StructureUrl
         {
             get
@@ -577,7 +577,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
                 catch (Exception th)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         th, "Could not create attribute 'structureURL' with value '" + value + "'");
                 }
             }
@@ -791,19 +791,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   The validate agency id.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal virtual void ValidateAgencyId()
         {
             if (string.IsNullOrWhiteSpace(this.AgencyId))
             {
-                throw new ValidationException(ExceptionCode.StructureMaintainableMissingAgency, this.StructureType);
+                throw new SdmxSemmanticException(ExceptionCode.StructureMaintainableMissingAgency, this.StructureType);
             }
         }
 
         /// <summary>
         ///   The validate other attributes.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void ValidateMaintainableAttributes()
         {
             this.ValidateAgencyId();
@@ -814,14 +814,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (!VersionableUtil.ValidVersion(this._version))
             {
-                throw new ValidationException(ExceptionCode.StructureInvalidVersion, this._version);
+                throw new SdmxSemmanticException(ExceptionCode.StructureInvalidVersion, this._version);
             }
 
             if (this.EndDate != null && this._startDate != null)
             {
                 if (this._startDate.IsLater(this.EndDate))
                 {
-                    throw new ValidationException(ExceptionCode.EndDateBeforeStartDate);
+                    throw new SdmxSemmanticException(ExceptionCode.EndDateBeforeStartDate);
                 }
             }
 
@@ -834,7 +834,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (this._structureUrl == null)
                 {
-                    throw new ValidationException(ExceptionCode.ExternalStructureMissingUri);
+                    throw new SdmxSemmanticException(ExceptionCode.ExternalStructureMissingUri);
                 }
             }
 
@@ -842,7 +842,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (this.Id.Equals("ALL"))
                 {
-                    throw new ValidationException("ALL is a reserved word and can not be used for an id");
+                    throw new SdmxSemmanticException("ALL is a reserved word and can not be used for an id");
                 }
             }
         }

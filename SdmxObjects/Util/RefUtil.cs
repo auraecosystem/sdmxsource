@@ -918,7 +918,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// <returns>
         /// The <see cref="IStructureReference"/> .
         /// </returns>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public static IStructureReference CreateReference(ReferenceType objectReference)
@@ -940,13 +940,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
 
             if (xref == null)
             {
-                throw new ValidationException("Illegal Reference : ObjectReference does not contain URN or Ref");
+                throw new SdmxSemmanticException("Illegal Reference : ObjectReference does not contain URN or Ref");
             }
             
             SdmxStructureType referencedStructure = SdmxStructureType.ParseClass(xref.@class);
             if (!referencedStructure.UrnPackage.Equals(xref.package))
             {
-                throw new ValidationException(referencedStructure.Type + " is not in package " + xref.package);
+                throw new SdmxSemmanticException(referencedStructure.Type + " is not in package " + xref.package);
             }
 
             RefBaseType refBase = xref;

@@ -189,17 +189,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (this.codelistReference == null)
             {
-                throw new ValidationException("HierarchicalCodelist, Codelist Reference Missing a Reference");
+                throw new SdmxSemmanticException("HierarchicalCodelist, Codelist Reference Missing a Reference");
             }
 
             if (this.codelistReference.TargetReference.EnumType != SdmxStructureEnumType.CodeList)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "Referenced structure should be "
                     + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList).Type + " but is declared as "
                     + this.codelistReference.TargetReference.GetType());

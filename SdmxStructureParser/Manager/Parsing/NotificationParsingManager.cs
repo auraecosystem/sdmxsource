@@ -114,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                             notificationEvent = new NotificationEventCore(notifyRegistryEventType);
                             break;
                         default:
-                            throw new UnsupportedException(
+                            throw new SdmxNotImplementedException(
                                 ExceptionCode.Unsupported, "Parse NotificationEvent at version: " + schemaVersion);
                     }
                 }

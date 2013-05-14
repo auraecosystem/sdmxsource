@@ -226,8 +226,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         }
                     }
 
-                    throw new ValidationException(
-                        "Disallowed structure type " + structEnumType.UrnClass.ToLowerInvariant() + " allowed parameters: " + sb);
+                    throw new SdmxSemmanticException(
+                        "Disallowed structure type " + structEnumType.UrnClass.ToLowerInvariant() + " allowed parameters: " + sb.ToString());
                 }
             }
             catch (Exception)
@@ -238,8 +238,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     concat = ", ";
                 }
 
-                throw new ValidationException(
-                    "Unknown Parameter " + str + " allowed parameters: " + sb
+                throw new SdmxSemmanticException(
+                    "Unknown Parameter " + str + " allowed parameters: " + sb.ToString()
                     + " or a specific structure reference such as 'codelist'");
             }
 

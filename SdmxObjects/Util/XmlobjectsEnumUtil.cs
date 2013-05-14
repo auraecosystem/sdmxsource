@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// </returns>
         /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws UnsupportedException.
+        /// Throws Unsupported Exception.
         /// </exception>
         public static string BuildV21(SdmxStructureType buildFrom)
         {
@@ -198,7 +198,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// </returns>
         /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws UnsupportedException.
+        /// Throws Unsupported Exception.
         /// </exception>
         public static string GetSdmxObjectIdType(SdmxStructureType structureType)
         {
@@ -304,7 +304,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// </returns>
         /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws UnsupportedException.
+        /// Throws Unsupported Exception.
         /// </exception>
         public static string GetSdmxRepresentationTypeV20(SdmxStructureType structureType)
         {
@@ -346,7 +346,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// </returns>
         /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws UnsupportedException.
+        /// Throws Unsupported Exception.
         /// </exception>
         public static SdmxStructureType GetSdmxStructureType(string enumType)
         {
@@ -452,7 +452,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// </returns>
         /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws UnsupportedException.
+        /// Throws Unsupported Exception.
         /// </exception>
         public static SdmxStructureType GetSdmxStructureTypeV20(string enumType)
         {
@@ -480,7 +480,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// </returns>
         /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws UnsupportedException.
+        /// Throws Unsupported Exception.
         /// </exception>
         public static SdmxStructureType GetSdmxStructureTypeV21(string enumType)
         {

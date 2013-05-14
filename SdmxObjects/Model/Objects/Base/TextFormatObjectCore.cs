@@ -700,7 +700,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (this._minLength != null)
@@ -712,7 +712,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
                 else if (Convert.ToInt32(this._minLength) < 0)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Invalid Text Format, min length must be a positive integer - got "
                         + Convert.ToInt32(this._minLength));
                 }
@@ -722,7 +722,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (Convert.ToInt32(this._maxLength) <= 0)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Invalid Text Format, max length must be a positive integer - got "
                         + Convert.ToInt32(this._maxLength));
                 }
@@ -732,7 +732,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (this._minLength.Value.CompareTo(this._maxLength) > 0)
                 {
-                    throw new ValidationException("Invalid Text Format, min length can not be greater then max length");
+                    throw new SdmxSemmanticException("Invalid Text Format, min length can not be greater then max length");
                 }
             }
 
@@ -740,7 +740,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (this._minValue.Value.CompareTo(this._maxValue) > 0)
                 {
-                    throw new ValidationException("Invalid Text Format, min value can not be greater then max value");
+                    throw new SdmxSemmanticException("Invalid Text Format, min value can not be greater then max value");
                 }
             }
 
@@ -748,7 +748,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (Convert.ToInt32(this._decimals) <= 0)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Invalid Text Format, decimals must be a positive integer - got "
                         + Convert.ToInt32(this._decimals));
                 }
@@ -758,7 +758,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (this._startTime.IsLater(this._endTime))
                 {
-                    throw new ValidationException("Invalid Text Format, start time can not be after end time");
+                    throw new SdmxSemmanticException("Invalid Text Format, start time can not be after end time");
                 }
             }
 
@@ -766,43 +766,43 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (this._timeInterval == null && this._interval == null)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Invalid Text Format, time interval or interval must be set if isSequence is set to true");
                 }
 
                 if (!string.IsNullOrWhiteSpace(this._timeInterval) && this._startTime == null)
                 {
-                    throw new ValidationException("Invalid Text Format, start time must be set if time interval is set");
+                    throw new SdmxSemmanticException("Invalid Text Format, start time must be set if time interval is set");
                 }
 
                 if (this._interval != null && this._startValue == null)
                 {
-                    throw new ValidationException("Invalid Text Format, start value must be set if interval is set");
+                    throw new SdmxSemmanticException("Invalid Text Format, start value must be set if interval is set");
                 }
             }
             else
             {
                 if (!string.IsNullOrWhiteSpace(this._timeInterval))
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Invalid Text Format, time interval can only be set if isSequence is set to true");
                 }
 
                 if (this._startTime != null)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Invalid Text Format, start time can only be set if isSequence is set to true");
                 }
 
                 if (this._interval != null)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Invalid Text Format, interval can only be set if isSequence is set to true");
                 }
 
                 if (this._startValue != null)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Invalid Text Format, start value can only be set if isSequence is set to true");
                 }
             }
@@ -815,7 +815,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 // Pattern timeIntervalPattern = ILOG.J2CsMapping.Text.Pattern.Compile("P(([0-9]+Y)?([0-9]+M)?([0-9]+D)?)(T([0-9]+H)?([0-9]+M)?([0-9]+S)?)?");
                 if (this._timeInterval.Length == 1 || !_timeIntervalRegex.IsMatch(this._timeInterval))
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Invalid time interval, pattern must be PnYnMnDTnHnMnS, where n=positive integer, and each section is optional after each n (example P5Y)");
                 }
             }

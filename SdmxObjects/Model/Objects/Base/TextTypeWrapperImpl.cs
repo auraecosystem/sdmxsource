@@ -316,7 +316,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (string.IsNullOrWhiteSpace(this.locale))
@@ -327,7 +327,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (string.IsNullOrWhiteSpace(this.valueren))
             {
-                throw new ValidationException("Text Type can not have an empty string value");
+                throw new SdmxSemmanticException("Text Type can not have an empty string value");
             }
         }
 

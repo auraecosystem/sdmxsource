@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public DimensionListCore(DimensionListType dimensionList, IMaintainableObject parent)
@@ -299,7 +299,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///   The validate dimension list.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void ValidateDimensionList()
         {
             IList<string> idList = new List<string>();
@@ -309,7 +309,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 if (idList.Contains(dimension.Id))
                 {
-                    throw new ValidationException("Duplicate Dimensions Id : " + dimension.Id);
+                    throw new SdmxSemmanticException("Duplicate Dimensions Id : " + dimension.Id);
                 }
             }
         }

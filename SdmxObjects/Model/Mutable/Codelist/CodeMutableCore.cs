@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <returns>
         /// The <see cref="bool"/> . 
         /// </returns>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         protected internal override bool ProcessReader(ISdmxReader reader)
@@ -130,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
                 reader.MoveNextElement();
                 if (!reader.CurrentElement.Equals("Ref"))
                 {
-                    throw new ValidationException("Expected 'Ref' as a child node of Parent");
+                    throw new SdmxSemmanticException("Expected 'Ref' as a child node of Parent");
                 }
 
                 this.parentCode = reader.GetAttributeValue("id", true);

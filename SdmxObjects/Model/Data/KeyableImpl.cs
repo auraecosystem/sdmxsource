@@ -117,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <param name="obsTime">
         /// The obs time 4. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public KeyableImpl(
@@ -134,7 +134,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             this._obsTime = obsTime;
             if (obsTime == null)
             {
-                throw new ValidationException("Cross sectional dataset missing time value for key : " + this);
+                throw new SdmxSemmanticException("Cross sectional dataset missing time value for key : " + this);
             }
         }
 

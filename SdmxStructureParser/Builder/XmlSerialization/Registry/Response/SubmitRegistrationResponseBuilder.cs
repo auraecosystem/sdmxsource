@@ -104,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                     return this._submitRegistrationResponseBuilderV21.BuildResponse(responses);
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, schemaVersion);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }
         }
 

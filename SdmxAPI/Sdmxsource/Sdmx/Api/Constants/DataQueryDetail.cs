@@ -190,8 +190,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <returns>
         /// The <see cref="DataQueryDetail"/> .
         /// </returns>
-        /// <exception cref="ValidationException">
-        /// Throws ValidationException
+        /// <exception cref="SdmxSemmanticException">
+        /// Throws Validation Exception
         /// </exception>
         public static DataQueryDetail ParseString(string str)
         {
@@ -212,7 +212,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 concat = ", ";
             }
 
-            throw new ValidationException("Unknown Parameter " + str + " allowed parameters: " + sb);
+            throw new SdmxSemmanticException("Unknown Parameter " + str + " allowed parameters: " + sb.ToString());
         }
 
         #endregion

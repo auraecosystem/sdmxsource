@@ -335,12 +335,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void Validate()
         {
             if (this._dataUrl == null)
             {
-                throw new ValidationException(ExceptionCode.ObjectMissingRequiredAttribute, "DataSource", "Uri");
+                throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredAttribute, "DataSource", "Uri");
             }
 
             // HACK The schema does not allow a constraint to be attached to both a provision and a simple datasource, so here we are setting simple datasouce to false, so that 
@@ -351,7 +351,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (!this._isRestDatasource && !this._isWebServiceDatasource && !this._isSimpleDatasource)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Registration against a queryable source must either be a REST datasource or a web service datasource");
                 }
             }
@@ -370,7 +370,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns>
         /// The <see cref="Uri"/> . 
         /// </returns>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         private static Uri GetUrl(string urlString)
@@ -384,7 +384,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
             catch (Exception)
             {
-                throw new ValidationException("Invalid Uri '" + urlString + "'");
+                throw new SdmxSemmanticException("Invalid URL '" + urlString + "'");
             }
 
             return null;

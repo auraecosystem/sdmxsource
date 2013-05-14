@@ -482,7 +482,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <returns>
         /// The <see cref="TimeFormat"/>.
         /// </returns>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// if the data format is invalid, with regards to the allowed SDMX date formats
         /// </exception>
         public static TimeFormat GetTimeFormatOfDate(string dateStr)
@@ -529,7 +529,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             }
             else
             {
-                throw new ValidationException(ExceptionCode.InvalidDateFormat, dateStr);
+                throw new SdmxSemmanticException(ExceptionCode.InvalidDateFormat, dateStr);
             }
 
             return TimeFormat.GetFromEnum(returnTimeFormatEnumType);

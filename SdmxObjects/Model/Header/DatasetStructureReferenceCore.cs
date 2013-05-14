@@ -229,7 +229,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         public void Validate()
         {
             if (string.IsNullOrWhiteSpace(this._id))
@@ -239,7 +239,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             if (this._structureReference == null)
             {
-                throw new ValidationException("Header 'CategorisationStructure' missing ObjectStructure Reference");
+                throw new SdmxSemmanticException("Header 'CategorisationStructure' missing ObjectStructure Reference");
             }
 
             if (this._dimensionAtObservation == null)

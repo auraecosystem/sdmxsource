@@ -169,12 +169,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (this.structureReference == null)
             {
-                throw new ValidationException("Input / Output sdmxObject, requires an Object Reference");
+                throw new SdmxSemmanticException("Input / Output sdmxObject, requires an Object Reference");
             }
         }
 

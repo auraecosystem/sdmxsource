@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public ReferencePeriodCore(IReferencePeriodMutableObject mutable, IContentConstraintObject parent)
@@ -75,12 +75,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (this.startTime == null)
             {
-                throw new ValidationException("ReferencePeriodCore - start time can not be null");
+                throw new SdmxSemmanticException("ReferencePeriodCore - start time can not be null");
             }
 
             if (this.endTime == null)
             {
-                throw new ValidationException("ReferencePeriodCore - end time can not be null");
+                throw new SdmxSemmanticException("ReferencePeriodCore - end time can not be null");
             }
         }
 
@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public ReferencePeriodCore(ReferencePeriodType refPeriodType, IContentConstraintObject parent)
@@ -107,12 +107,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this.endTime = new SdmxDateCore(refPeriodType.endTime, TimeFormatEnumType.DateTime);
             if (this.startTime == null)
             {
-                throw new ValidationException("ReferencePeriodCore - start time can not be null");
+                throw new SdmxSemmanticException("ReferencePeriodCore - start time can not be null");
             }
 
             if (this.endTime == null)
             {
-                throw new ValidationException("ReferencePeriodCore - start time can not be null");
+                throw new SdmxSemmanticException("ReferencePeriodCore - start time can not be null");
             }
         }
 

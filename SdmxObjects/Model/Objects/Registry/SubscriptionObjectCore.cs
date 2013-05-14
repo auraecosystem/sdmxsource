@@ -476,7 +476,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///   Gets or sets the subscription type.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         public virtual SubscriptionEnumType SubscriptionType
         {
             get
@@ -488,7 +488,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 if (this._subscriptionType != value)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Subscription can not be for more then one event type (structure event, registration event or a provision event)");
                 }
 
@@ -526,7 +526,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </returns>
         /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws UnsupportedException.
+        /// Throws Unsupported Exception.
         /// </exception>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {

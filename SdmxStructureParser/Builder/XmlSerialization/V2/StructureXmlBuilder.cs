@@ -281,7 +281,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             ISet<IOrganisationUnitSchemeObject> organisationUnitSchemeObjects = buildFrom.OrganisationUnitSchemes;
             if (organisationUnitSchemeObjects.Count > 0)
             {
-                throw new UnsupportedException(
+                throw new SdmxNotImplementedException(
                     ExceptionCode.Unsupported, 
                     SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme).Type);
             }
@@ -381,20 +381,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             ISet<IAttachmentConstraintObject> attachmentConstraintObjects = buildFrom.AttachmentConstraints;
             if (attachmentConstraintObjects.Count > 0)
             {
-                throw new UnsupportedException(
+                throw new SdmxNotImplementedException(
                     ExceptionCode.Unsupported, "Attachment Constraint at SMDX v2.0 - please use SDMX v2.1");
             }
 
             ISet<IContentConstraintObject> contentConstraintObjects = buildFrom.ContentConstraintObjects;
             if (contentConstraintObjects.Count > 0)
             {
-                throw new UnsupportedException(
+                throw new SdmxNotImplementedException(
                     ExceptionCode.Unsupported, "Content Constraint at SMDX v2.0 - please use SDMX v2.1");
             }
 
             if (metadataStructureDefinitionObjects.Count > 0)
             {
-                throw new UnsupportedException(
+                throw new SdmxNotImplementedException(
                     ExceptionCode.Unsupported, "Metadata Structure Definition at SMDX v2.0 - please use SDMX v2.1");
             }
 
@@ -441,7 +441,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 case SdmxStructureEnumType.StructureSet:
                     return this.Build((IStructureSetObject)bean);
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, bean.StructureType);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, bean.StructureType);
             }
         }
 

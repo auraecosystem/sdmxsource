@@ -44,17 +44,17 @@ namespace SdmxApiTests.UtilTests
         [TestCase("1233k_$4-@*ole*_1234_", true)]
         [TestCase("1233", true)]
         [TestCase("123$3@", true)]
-        [TestCase("123A-Z", false, ExpectedException = typeof(ValidationException))]
+        [TestCase("123A-Z", false, ExpectedException = typeof(SdmxSemmanticException))]
         [TestCase(null, true)]
         [TestCase(null, false)]
-        [TestCase("", true, ExpectedException = typeof(ValidationException), Ignored = true, IgnoreReason = "http://www.metadatatechnology.com/mantis/view.php?id=1375")]
-        [TestCase("", false, ExpectedException = typeof(ValidationException))]
-        [TestCase("(1.0)", false, ExpectedException = typeof(ValidationException))]
-        [TestCase("(1.0)", true, ExpectedException = typeof(ValidationException))]
-        [TestCase("STS)", true, ExpectedException = typeof(ValidationException))]
-        [TestCase("STS)", false, ExpectedException = typeof(ValidationException))]
-        [TestCase("123STS)", true, ExpectedException = typeof(ValidationException))]
-        [TestCase("$@STS)", false, ExpectedException = typeof(ValidationException))]
+        [TestCase("", true, ExpectedException = typeof(SdmxSemmanticException), Ignored = true, IgnoreReason = "http://www.metadatatechnology.com/mantis/view.php?id=1375")]
+        [TestCase("", false, ExpectedException = typeof(SdmxSemmanticException))]
+        [TestCase("(1.0)", false, ExpectedException = typeof(SdmxSemmanticException))]
+        [TestCase("(1.0)", true, ExpectedException = typeof(SdmxSemmanticException))]
+        [TestCase("STS)", true, ExpectedException = typeof(SdmxSemmanticException))]
+        [TestCase("STS)", false, ExpectedException = typeof(SdmxSemmanticException))]
+        [TestCase("123STS)", true, ExpectedException = typeof(SdmxSemmanticException))]
+        [TestCase("$@STS)", false, ExpectedException = typeof(SdmxSemmanticException))]
         public void TestCleanAndValidateId(string id, bool startWithInteger)
         {
             string validateId = ValidationUtil.CleanAndValidateId(id, startWithInteger);
@@ -87,7 +87,7 @@ namespace SdmxApiTests.UtilTests
                                                  };
             foreach (var textTypeWrapper in textTypes)
             {
-               Assert.Throws<ValidationException>(() => ValidationUtil.ValidateTextType(textTypeWrapper, null));
+                Assert.Throws<SdmxSemmanticException>(() => ValidationUtil.ValidateTextType(textTypeWrapper, null));
             }
         }
 

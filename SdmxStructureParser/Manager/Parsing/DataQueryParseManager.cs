@@ -123,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                         Org.Sdmx.Resources.SdmxMl.Schemas.V20.message.QueryMessage.Load(dataQueryLocation.Reader);
                     return this._dataQueryBuilder.BuildDataQuery(queryV2.Query, beanRetrievalManager);
                 default:
-                    throw new UnsupportedException(
+                    throw new SdmxNotImplementedException(
                         ExceptionCode.Unsupported, "buildDataQuery in version " + dataQueryLocation.SdmxVersion);
             }
         }
@@ -146,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             // NOTE fixed MT bug Data -> data
             if (!query.StartsWith("data/"))
             {
-                throw new ValidationException("Expecting REST Query for Data to start with 'Data/'");
+                throw new SdmxSemmanticException("Expecting REST Query for Data to start with 'Data/'");
             }
 
             string[] split = Regex.Split(query, "\\?");
@@ -159,7 +159,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                 string[] queryPostFix = Regex.Split(split[1], "=");
                 if (queryPostFix.Length % 2 != 0)
                 {
-                    throw new ValidationException("Missing equals '=' in query parameters '" + split[1] + "'");
+                    throw new SdmxSemmanticException("Missing equals '=' in query parameters '" + split[1] + "'");
                 }
 
                 for (int i = 0; i < queryPostFix.Length; i = i + 2)

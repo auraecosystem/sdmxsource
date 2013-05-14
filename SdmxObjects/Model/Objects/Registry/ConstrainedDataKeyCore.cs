@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public ConstrainedDataKeyCore(DistinctKeyType dataKeyType, IConstraintDataKeySet parent)
@@ -94,7 +94,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 if (componentValueSet.Value == null || componentValueSet.Value.Count < 1
                     || componentValueSet.Value.Count > 1)
                 {
-                    throw new ValidationException("KeyValue expected to contain a single value");
+                    throw new SdmxSemmanticException("KeyValue expected to contain a single value");
                 }
 
                 string valueren = componentValueSet.Value[0].TypedValue;
@@ -239,7 +239,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             ISet<string> idSet = new HashSet<string>();
@@ -250,7 +250,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 if (idSet.Contains(kv.Concept))
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Constrained data key contains more then one value for dimension id: " + kv.Concept);
                 }
 
@@ -265,7 +265,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 }
             }
             if(count == 1 && coundWildCard == 1)
-                throw new ValidationException("Can not define a datakey set with only one code.  Please use Cube Region instead to mark code for inclusion or exclusion");
+                throw new SdmxSemmanticException("Can not define a datakey set with only one code.  Please use Cube Region instead to mark code for inclusion or exclusion");
         }
 
         public IKeyValue GetKeyValue(string dimensionId)

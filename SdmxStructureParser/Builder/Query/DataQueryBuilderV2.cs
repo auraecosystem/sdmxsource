@@ -292,7 +292,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             /// <exception cref="SdmxSemmanticException">
             /// Query Selection Illegal And Codes In Same Dimensions
             /// </exception>
-            /// <exception cref="ValidationException">
+            /// <exception cref="SdmxSemmanticException">
             /// Multiple Data Structure Ids not supported on DataWhere
             /// </exception>
             private void ProcessAnd(AndType andType)

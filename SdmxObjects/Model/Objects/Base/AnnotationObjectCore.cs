@@ -81,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxException">
         /// Throws Validate exception.
         /// </exception>
         public AnnotationObjectCore(IAnnotationMutableObject annotationMutable, ISdmxObject parent)
@@ -109,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
             catch (Exception th)
             {
-                throw new ValidationException(th, "Annotation is not valid");
+                throw new SdmxException(th, "Annotation is not valid");
             }
         }
 
@@ -162,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxException">
         /// Throws Validate exception.
         /// </exception>
         public AnnotationObjectCore(AnnotationType annotation, ISdmxObject parent)
@@ -180,7 +180,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
             catch (Exception th)
             {
-                throw new ValidationException(th, "Annotation is not valid");
+                throw new SdmxException(th, "Annotation is not valid");
             }
         }
 
@@ -197,7 +197,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxException">
         /// Throws Validate exception.
         /// </exception>
         public AnnotationObjectCore(
@@ -215,8 +215,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
             catch (Exception th)
             {
-                throw new ValidationException(th, "Annotation is not valid");
+                throw new SdmxException(th, "Annotation is not valid");
             }
+
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -232,7 +233,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxException">
         /// Throws Validate exception.
         /// </exception>
         public AnnotationObjectCore(
@@ -248,9 +249,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 this.Validate();
             }
+            catch (SdmxException ex)
+            {
+                throw new SdmxException(ex, "Annotation is not valid");
+            }
             catch (Exception th)
             {
-                throw new ValidationException(th, "Could not create Annotation as it did not validate");
+                throw new SdmxException(th, "Could not create Annotation as it did not validate");
             }
         }
 
@@ -305,7 +310,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   Gets the url.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxException">Throws Validate exception.</exception>
         public Uri Uri
         {
             get
@@ -325,9 +330,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     this.uri = value;
                 }
-                catch (Exception)
+                catch (SdmxException ex)
                 {
-                    throw new ValidationException("Could not create attribute 'serviceURL' with value '" + value + "'");
+                    throw new SdmxException(ex, "Could not create attribute 'annotationURL' with value '" + value + "'");
+                }
+                catch (Exception th)
+                {
+                    throw new SdmxException(th, "Could not create attribute 'annotationURL' with value '" + value + "'");
                 }
             }
         }

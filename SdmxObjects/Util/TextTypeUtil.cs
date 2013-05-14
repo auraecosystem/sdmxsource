@@ -81,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// </returns>
         /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws UnsupportedException.
+        /// Throws Unsupported Exception.
         /// </exception>
         public static TextType GetTextType(string type)
         {

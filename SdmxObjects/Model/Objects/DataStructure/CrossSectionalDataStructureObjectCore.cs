@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="itemMutableObject">
         /// The itemMutableObject.
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public CrossSectionalDataStructureObjectCore(ICrossSectionalDataStructureMutableObject itemMutableObject)
@@ -169,9 +169,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 
@@ -181,7 +185,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="keyFamilyType">
         /// The itemMutableObject.
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public CrossSectionalDataStructureObjectCore(KeyFamilyType keyFamilyType)
@@ -199,7 +203,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             //// TODO java 0.9.9 bug. XS DSD may not have any XS Measures
             if (keyFamilyType.Components == null || !CrossSectionalUtil.IsCrossSectional(keyFamilyType))
             {
-                throw new ValidationException("Can not create ICrossSectionalDataStructureObject as there are no CrossSectional Measures defined");
+                throw new SdmxSemmanticException("Can not create ICrossSectionalDataStructureObject as there are no CrossSectional Measures defined");
             }
 
             foreach (CrossSectionalMeasureType xsMeasureType in keyFamilyType.Components.CrossSectionalMeasure)
@@ -301,9 +305,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 
@@ -342,12 +350,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         // private void addDimensionToList(string componentId, List<IDimension> listToAddTo) {
         // IComponent component = getComponent(componentId);
         // if(component == null) {
-        // throw new ValidationException("Can not find referenced component with id " + componentId);
+        // throw new SdmxSemmanticException("Can not find referenced component with id " + componentId);
         // }
         // if(component instanceof IDimension) {
         // listToAddTo.add((IDimension)component);
         // } else {
-        // throw new ValidationException("Referneced component is not a dimension " + componentId);
+        // throw new SdmxSemmanticException("Referneced component is not a dimension " + componentId);
         // }
         // }
 
@@ -628,7 +636,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="listToAddTo">
         /// The list to add to.
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         private void AddComponentToList(string componentId, ICollection<IComponent> listToAddTo)
@@ -637,7 +645,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             IComponent component = this.GetComponent(componentId);
             if (component == null)
             {
-                throw new ValidationException("Can not find referenced component with id " + componentId);
+                throw new SdmxSemmanticException("Can not find referenced component with id " + componentId);
             }
 
             listToAddTo.Add(component);
@@ -652,7 +660,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="measureIds">
         /// The measure ids.
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         private void SetAttributeMeasures(string attributeId, ICollection<string> measureIds)
@@ -668,7 +676,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 IComponent component = this.GetComponent(attributeId);
                 if (component == null)
                 {
-                    throw new ValidationException("Could not resolve reference to attributeObject with id '" + attributeId + "' " + "referenced from cross sectional data structure");
+                    throw new SdmxSemmanticException("Could not resolve reference to attributeObject with id '" + attributeId + "' " + "referenced from cross sectional data structure");
                 }
 
                 var attribute = component as IAttributeObject;
@@ -685,12 +693,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                         sb.Append(att.AttachmentLevel);
                         sb.Append("'");
 
-                        throw new ValidationException(sb.ToString());
+                        throw new SdmxSemmanticException(sb.ToString());
                     }
                 }
                 else
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Cross Sectional Measure attributeObject reference id '" + attributeId + "' " + "is referencing structure of type '" + component.StructureType.Type + "'");
                 }
 
@@ -706,7 +714,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     ICrossSectionalMeasure crossSectionalMeasure = this.GetCrossSectionalMeasure(measureId);
                     if (crossSectionalMeasure == null)
                     {
-                        throw new ValidationException("Could not resolve reference to cross sectional measure with id '" + measureId + "' " + "referenced from attributeObject '" + attributeId + "'");
+                        throw new SdmxSemmanticException("Could not resolve reference to cross sectional measure with id '" + measureId + "' " + "referenced from attributeObject '" + attributeId + "'");
                     }
 
                     measureList.Add(crossSectionalMeasure);
@@ -714,9 +722,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                 this._attributeToMeasuresMap.Add(attributeId, measureList);
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException ex)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+            }
+            catch (Exception th)
+            {
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
         }
 
@@ -739,7 +751,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 if (!dimension.FrequencyDimension && !crossSectionalAttached.Contains(dimension))
                 {
-                    throw new ValidationException(string.Format(CultureInfo.InvariantCulture, "Can not create Cross Sectional Data Structure, dimension '{0}' doesn't have cross sectional attachment level.", dimension.Id));
+                    throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Can not create Cross Sectional Data Structure, dimension '{0}' doesn't have cross sectional attachment level.", dimension.Id));
                 }
             }
 
@@ -748,7 +760,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 if (!crossSectionalAttached.Contains(attribute))
                 {
-                    throw new ValidationException(string.Format(CultureInfo.InvariantCulture, "Can not create Cross Sectional Data Structure, attribute '{0}' doesn't have cross sectional attachment level.", attribute.Id));
+                    throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Can not create Cross Sectional Data Structure, attribute '{0}' doesn't have cross sectional attachment level.", attribute.Id));
                 }
             }*/
 
@@ -767,7 +779,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                         {
                             conceptId = identifiableIds[0];
                         }
-                        throw new ValidationException(
+                        throw new SdmxSemmanticException(
                             "Can not craete Cross Sectional Data Structure, dimension '" + conceptId
                             + "' doesn't have cross sectional attachement level.");
                     }
@@ -784,7 +796,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     {
                         conceptId = identifiableIds[0];
                     }
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Can not craete Cross Sectional Data Structure, attribute '" + conceptId
                         + "' doesn't have cross sectional attachement level.");
                 }

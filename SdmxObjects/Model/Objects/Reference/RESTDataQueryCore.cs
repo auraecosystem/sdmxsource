@@ -107,13 +107,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             if (querystring.Length < 2)
             {
-                throw new ValidationException("Data query expected to contain Flow as the second argument");
+                throw new SdmxSemmanticException("Data query expected to contain Flow as the second argument");
             }
             this.SetFlowRef(querystring[1]);
 
             if (querystring.Length < 3)
             {
-                throw new ValidationException("Data query expected to contain a Key as the third argument");
+                throw new SdmxSemmanticException("Data query expected to contain a Key as the third argument");
             }
             Key = querystring[2];
             if (querystring.Length > 3)
@@ -122,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
             if (querystring.Length > 4)
             {
-                throw new ValidationException("Data query expected unexpected 4th argument");
+                throw new SdmxSemmanticException("Data query expected unexpected 4th argument");
             }
         }
 
@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         /// </summary>
         /// <param name="startPeriod"> </param>
-        /// <exception cref="ValidationException"></exception>
+        /// <exception cref="SdmxSemmanticException"></exception>
         public void SetStartPeriod(string startPeriod)
         {
             try
@@ -170,7 +170,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
             catch (FormatException e)
             {
-                throw new ValidationException("Could not format 'startPeriod' value " + startPeriod + " as a date");
+                throw new SdmxSemmanticException("Could not format 'startPeriod' value " + startPeriod + " as a date");
             }
         }
 
@@ -182,7 +182,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
             catch (FormatException e)
             {
-                throw new ValidationException("Could not format 'endPeriod' value " + endPeriod + " as a date");
+                throw new SdmxSemmanticException("Could not format 'endPeriod' value " + endPeriod + " as a date");
             }
         }
 
@@ -194,7 +194,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
             catch (FormatException e)
             {
-                throw new ValidationException("Could not format 'updatedAfter' value " + updatedAfter + " as a date");
+                throw new SdmxSemmanticException("Could not format 'updatedAfter' value " + updatedAfter + " as a date");
             }
         }
 
@@ -274,7 +274,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             string[] split = str.Split(',');
             if (split.Length > 2)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "Unexpected number of data provider reference arguments (, seperated) for reference: " + str
                     + " - expecting a maximum of two arguments (Agency Id, Id)");
             }
@@ -294,7 +294,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             string[] split = str.Split(',');
             if (split.Length > 3)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "Unexpected number of reference arguments (, seperated) for reference: " + str
                     + " - expecting a maximum of three arguments (Agency Id, Id, and Version)");
             }
@@ -355,7 +355,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 }
                 catch (FormatException e)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Query parameter 'lastNObservations' expects an Integer, was given: " + value);
                 }
             }
@@ -371,7 +371,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 }
                 catch (FormatException e)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Query parameter 'firstNObservations' expects an Integer, was given: " + value);
                 }
             }
@@ -414,7 +414,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     }
                     else
                     {
-                        throw new ValidationException(
+                        throw new SdmxSemmanticException(
                             "Unknown query parameter  '" + key
                             +
                             "' allowed parameters [startPeriod, endPeriod, updatedAfter, firstNObservations, lastNObservations, dimensionAtObservation, detail]");

@@ -192,7 +192,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 this._datasetStructureReference = GetStructureFromHeader(datasetHeader, structureRef);
                 if (this._datasetStructureReference == null)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Dataset references CategorisationStructure that is not defined in the Header of the message.  CategorisationStructure reference defined by Dataset is:"
                         + structureRef);
                 }

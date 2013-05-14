@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public AttributeObjectCore(IAttributeMutableObject attribute, IAttributeList parent)
@@ -132,7 +132,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public AttributeObjectCore(AttributeType attribute, IAttributeList parent)
@@ -228,7 +228,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </exception>
         /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws UnsupportedException.
+        /// Throws Unsupported Exception.
         /// </exception>
         public AttributeObjectCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.AttributeType attribute, IAttributeList parent)
@@ -327,7 +327,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </exception>
         /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws UnsupportedException.
+        /// Throws Unsupported Exception.
         /// </exception>
         public AttributeObjectCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.AttributeType attribute, IAttributeList parent)
@@ -577,12 +577,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///   The validate attributeObject attributes.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void ValidateAttributeAttributes()
         {
             if (this.attachmentLevel == AttributeAttachmentLevel.Null)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredAttribute, this.StructureType, "attachmentLevel");
             }
 
@@ -616,20 +616,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (this.assignmentStatus == null)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredAttribute, this.StructureType, "assignmentStatus");
             }
             //TODO: Check err messages
             if (string.IsNullOrWhiteSpace(this.attachmentGroup) && this.attachmentLevel == AttributeAttachmentLevel.Group)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "Attribute has specified attachment level specified as Group, but specifies the attachment groups. Either change the attachment level to group, or remove the attachment groups off the attributeObject : "
                     + this.Id);
             }
 
             if (!string.IsNullOrWhiteSpace(this.attachmentGroup) && this.attachmentLevel != AttributeAttachmentLevel.Group)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "Attribute specifies an attachment group of '" + this.attachmentGroup
                     + "', but the the attachement level is not set to GROUP, it is set to  '" + this.attachmentLevel
                     + "'.  Either remove the attributeObject's reference to the '" + this.attachmentGroup
@@ -640,7 +640,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 if (!ObjectUtil.ValidCollection(this.dimensionReferences))
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Attribute specifies attachment level of 'Dimensions Group' but does not specify any dimensions");
                 }
             }
@@ -649,7 +649,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 if (conceptRole.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept))
                 {
-                    throw new ValidationException("Illegal concept role '" + conceptRole.TargetUrn + "'.  Concept Role must reference a concept.");
+                    throw new SdmxSemmanticException("Illegal concept role '" + conceptRole.TargetUrn + "'.  Concept Role must reference a concept.");
                 }
             }
         }

@@ -181,12 +181,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (string.IsNullOrWhiteSpace(this.id))
             {
-                throw new ValidationException("Metadata Reported Attribute must have an Id");
+                throw new SdmxSemmanticException("Metadata Reported Attribute must have an Id");
             }
         }
 

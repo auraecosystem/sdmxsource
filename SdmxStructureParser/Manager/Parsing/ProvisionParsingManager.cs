@@ -88,17 +88,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                         // FUNC Support provisions by these types
                         if (ObjectUtil.ValidCollection(rid.QueryProvisioningResponse.DataflowRef))
                         {
-                            throw new UnsupportedException(ExceptionCode.Unsupported, "Provision for Dataflow");
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "Provision for Dataflow");
                         }
 
                         if (ObjectUtil.ValidCollection(rid.QueryProvisioningResponse.MetadataflowRef))
                         {
-                            throw new UnsupportedException(ExceptionCode.Unsupported, "Provision for Metadataflow");
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "Provision for Metadataflow");
                         }
 
                         if (ObjectUtil.ValidCollection(rid.QueryProvisioningResponse.DataProviderRef))
                         {
-                            throw new UnsupportedException(ExceptionCode.Unsupported, "Provision for Dataprovider");
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "Provision for Dataprovider");
                         }
                     }
 
@@ -114,25 +114,25 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                         // FUNC Support provisions by these types
                         if (ObjectUtil.ValidCollection(rid.SubmitProvisioningRequest.DataflowRef))
                         {
-                            throw new UnsupportedException(ExceptionCode.Unsupported, "Submit Provision for Dataflow");
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "Submit Provision for Dataflow");
                         }
 
                         if (ObjectUtil.ValidCollection(rid.SubmitProvisioningRequest.MetadatataflowRef))
                         {
-                            throw new UnsupportedException(
+                            throw new SdmxNotImplementedException(
                                 ExceptionCode.Unsupported, "Submit Provision for Metadataflow");
                         }
 
                         if (ObjectUtil.ValidCollection(rid.SubmitProvisioningRequest.DataProviderRef))
                         {
-                            throw new UnsupportedException(
+                            throw new SdmxNotImplementedException(
                                 ExceptionCode.Unsupported, "Submit Provision for Dataprovider");
                         }
                     }
 
                     break;
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, schemaVersion);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }
 
             return returnList;

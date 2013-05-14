@@ -79,7 +79,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
             // TODO Should it check if there is more then one dataset in the datasource
             if (!dataReaderEngine.MoveNextDataset())
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "Can not index time series for registered datasource, the data retrieved from the datasource does not contain a dataset");
             }
 
@@ -91,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
             IDatasetHeader header = dataReaderEngine.CurrentDatasetHeader;
             if (indexTimeSeries && !header.Timeseries)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "Can not index time series for registered datasource, the data retrieved from the datasource is not time series");
             }
 

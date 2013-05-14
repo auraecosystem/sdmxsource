@@ -92,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public DimensionCore(IDimensionMutableObject itemMutableObject, int position0, IDimensionList parent)
@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (Exception e)
             {
-                throw new ValidationException(e, "IsError creating structure: " + this);
+                throw new SdmxSemmanticException(e, "IsError creating structure: " + this.ToString());
             }
         }
 
@@ -467,7 +467,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <returns>
         /// The <see cref="int"/> . 
         /// </returns>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public virtual int CompareTo(IDimension other)
@@ -476,7 +476,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 if (!other.Equals(this))
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Two dimensions (" + this.Id + " & " + other.Id + ") can not share the same dimension position : "
                         + this.Position);
                 }
@@ -610,7 +610,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///   The validate dimension.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void ValidateDimension()
         {
             // FUNC 2.1 validate only the allowed text format attributes have been set
@@ -619,7 +619,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 this.Id = DimensionObject.TimeDimensionFixedId;
                 if (this.HasCodedRepresentation())
                 {
-                    throw new ValidationException("Time Dimensions can not have coded representation");
+                    throw new SdmxSemmanticException("Time Dimensions can not have coded representation");
                 }
 
                 if (this.LocalRepresentation == null || this.LocalRepresentation.TextFormat == null)
@@ -646,7 +646,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 if (this.Id.Equals(DimensionObject.TimeDimensionFixedId))
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Only the Time Dimensions can have the id: "
                         + DimensionObject.TimeDimensionFixedId);
                 }
@@ -658,7 +658,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                 if (this.Representation == null || this.Representation.Representation == null)
                 {
-                    throw new ValidationException("Measure Dimensions missing representation");
+                    throw new SdmxSemmanticException("Measure Dimensions missing representation");
                 }
 
                 if (this.MaintainableParent is ICrossSectionalDataStructureObject)
@@ -670,7 +670,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     if (this.Representation.Representation.TargetReference.EnumType
                         != SdmxStructureEnumType.ConceptScheme)
                     {
-                        throw new ValidationException(
+                        throw new SdmxSemmanticException(
                             "Measure Dimensions representation must reference a concept scheme, currently it references a "
                             + this.Representation.Representation.TargetReference.GetType());
                     }
@@ -679,7 +679,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             if (this.measureDimension && this.timeDimension)
             {
-                throw new ValidationException("Dimensions can not be both a measure dimension and a time dimension");
+                throw new SdmxSemmanticException("Dimensions can not be both a measure dimension and a time dimension");
             }
         }
 

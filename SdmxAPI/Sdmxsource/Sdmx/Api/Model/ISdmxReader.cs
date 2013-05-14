@@ -26,10 +26,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
          * Reads the next element enforcing it is one of the following elements
          * @param expectedElement this can not be null
          * @return will return a value that matches one of the expected values, response can never be null
-         * @throws ValidationException if the next element does not match the expected element
+         * @throws SdmxSemmanticException if the next element does not match the expected element
          */
 
-        // string readNextElement(string...expectedElement) throws ValidationException;
+        // string readNextElement(string...expectedElement) throws SdmxSemmanticException;
 
         /**
          * Takes a peek at the next element without moving the parser forward
@@ -74,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
         /// <returns>
         /// The <see cref="string"/> .
         /// </returns>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// if mandatory is true and the attribute is not present
         /// </exception>
         string GetAttributeValue(string attributeName, bool mandatory);

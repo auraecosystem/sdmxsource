@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="itemMutableObject">
         /// The sdmxObject. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.Throws Validate exception.
         /// </exception>
         public MetadataTargetCore(IIdentifiableObject parent, IMetadataTargetMutableObject itemMutableObject)
@@ -111,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <param name="parent">
         /// The parent. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         protected internal MetadataTargetCore(MetadataTargetType metadataTarget, IMetadataStructureDefinitionObject parent)
@@ -139,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 if (metadataTarget.KeyDescriptorValuesTarget.Count > 1)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Metadata Target can not have more then one KeyDescriptorValuesTarget");
                 }
 
@@ -151,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 if (metadataTarget.DataSetTarget.Count > 1)
                 {
-                    throw new ValidationException("Metadata Target can not have more then one DataSetTarget");
+                    throw new SdmxSemmanticException("Metadata Target can not have more then one DataSetTarget");
                 }
 
                 this.dataSetTarget = new DataSetTargetCore(metadataTarget.DataSetTarget[0].Content, this);
@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 if (metadataTarget.ReportPeriodTarget.Count > 1)
                 {
-                    throw new ValidationException("Metadata Target can not have more then one ReportPeriodTarget");
+                    throw new SdmxSemmanticException("Metadata Target can not have more then one ReportPeriodTarget");
                 }
 
                 this.reportPeriodTarget = new ReportPeriodTargetCore(metadataTarget.ReportPeriodTarget[0].Content, this);
@@ -171,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 if (metadataTarget.DataSetTarget.Count > 1)
                 {
-                    throw new ValidationException("Metadata Target can not have more then one ConstraintContentTarget");
+                    throw new SdmxSemmanticException("Metadata Target can not have more then one ConstraintContentTarget");
                 }
 
                 this.constraintContentTarget = new ConstraintContentTargetCore(
@@ -192,7 +192,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this.GenerateString());
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
         }
 
@@ -315,13 +315,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (this.keyDescriptorValuesTarget == null && this.dataSetTarget == null && this.reportPeriodTarget == null
                 && this.constraintContentTarget == null && !ObjectUtil.ValidCollection(this.identifiableTarget))
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     "Metadata Target must provide at least one target (key descriptor values, dataset, constraint content, report period, or identifiable object)");
             }
 
@@ -332,7 +332,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 {
                     if (currentTargetId.Equals(this.constraintContentTarget.Id))
                     {
-                        throw new ValidationException(
+                        throw new SdmxSemmanticException(
                             "IdentifiableTarget Id can not be the same as the ConstraintContentTarget Id: "
                             + this.constraintContentTarget.Id);
                     }
@@ -342,7 +342,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 {
                     if (currentTargetId.Equals(this.dataSetTarget.Id))
                     {
-                        throw new ValidationException(
+                        throw new SdmxSemmanticException(
                             "IdentifiableTarget Id can not be the same as the DataSetTarget Id: "
                             + this.dataSetTarget.Id);
                     }
@@ -352,7 +352,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 {
                     if (currentTargetId.Equals(this.keyDescriptorValuesTarget.Id))
                     {
-                        throw new ValidationException(
+                        throw new SdmxSemmanticException(
                             "IdentifiableTarget Id can not be the same as the KeyDescriptorValuesTarget Id: "
                             + this.keyDescriptorValuesTarget.Id);
                     }
@@ -362,7 +362,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 {
                     if (currentTargetId.Equals(this.reportPeriodTarget.Id))
                     {
-                        throw new ValidationException(
+                        throw new SdmxSemmanticException(
                             "IdentifiableTarget Id can not be the same as the ReportPeriodTarget Id: "
                             + this.reportPeriodTarget.Id);
                     }

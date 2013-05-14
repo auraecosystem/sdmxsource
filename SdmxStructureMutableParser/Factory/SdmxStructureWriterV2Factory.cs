@@ -124,7 +124,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
         /// <returns>
         /// The <see cref="IStructureWriterEngine"/>.
         /// </returns>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// The specified value at <paramref name="schemaVersion"/> is not supported
         /// </exception>
         private IStructureWriterEngine GetObjectEngine(BaseConstantType<SdmxSchemaEnumType> schemaVersion, Stream stream)
@@ -140,7 +140,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Factory
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                     return this._writer != null ? new StructureWriterEngineV21(this._writer) : new StructureWriterEngineV21(stream);
                 default:
-                    throw new UnsupportedException(ExceptionCode.Unsupported, schemaVersion + " - StructureWritingManagerImpl.writeStructure");
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion + " - StructureWritingManagerImpl.writeStructure");
             }
         }
 

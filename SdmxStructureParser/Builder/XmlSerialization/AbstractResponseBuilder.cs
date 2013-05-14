@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
                     return this.BuildInternal(rid);
             }
 
-            throw new UnsupportedException(schemaVersion);
+            throw new SdmxNotImplementedException(schemaVersion);
         }
 
         #endregion

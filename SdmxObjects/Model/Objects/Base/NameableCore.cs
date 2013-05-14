@@ -373,7 +373,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   The validate nameable attributes.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected virtual void ValidateNameableAttributes()
         {
             if (this.StructureType.EnumType != SdmxStructureEnumType.Subscription
@@ -381,7 +381,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (this.name == null || this.name.Count == 0)
                 {
-                    throw new ValidationException(ExceptionCode.StructureIdentifiableMissingName, this.StructureType);
+                    throw new SdmxSemmanticException(ExceptionCode.StructureIdentifiableMissingName, this.StructureType + "  "+ this.Id);
                 }
 
                 ValidationUtil.ValidateTextType(this.name, null);

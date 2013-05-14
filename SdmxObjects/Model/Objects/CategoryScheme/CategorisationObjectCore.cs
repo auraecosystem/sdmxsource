@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// </param>
         /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public CategorisationObjectCore(ICategorisationMutableObject itemMutableObject)
@@ -449,18 +449,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (this.structureReference == null)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "StructureReference");
             }
 
             if (this.categoryReference == null)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "CategoryReference");
             }
 

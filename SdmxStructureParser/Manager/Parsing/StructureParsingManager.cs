@@ -300,7 +300,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <exception cref="ArgumentException">
         /// Schema version unsupported for RegistryInterface
         /// </exception>
-        /// <exception cref="UnsupportedException">
+        /// <exception cref="SdmxNotImplementedException">
         /// IStructureParsingManager does not support message
         /// </exception>
         private ISdmxObjects ProcessRegistryInterfaceDocument(
@@ -353,8 +353,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                     returnBeans.AddIdentifiables(this._subscriptionParsingManager.ParseSubscriptionXML(dataLocation));
                     break;
                 default:
-                    throw new UnsupportedException(
-                        "IStructureParsingManager does not support message of type : " + registryMessage);
+                    throw new SdmxNotImplementedException(
+                        "IStructureParsingManager does not support message of type : " + registryMessage.ToString());
             }
 
             return returnBeans;

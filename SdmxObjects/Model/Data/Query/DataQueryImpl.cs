@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </summary>
         /// <param name="dataQuery"></param>
         /// <param name="retrievalManager"></param>
-        /// <exception cref="ValidationException"></exception>
+        /// <exception cref="SdmxSemmanticException"></exception>
         public DataQueryImpl(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager)
         {
             this._lastUpdated = dataQuery.UpdatedAfter;
@@ -106,14 +106,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             IDataflowObject dataflow = retrievalManager.GetDataflow(dataQuery.FlowRef.MaintainableReference);
             if (dataflow == null)
             {
-                throw new ValidationException("Data Flow could not be found for query : " + dataQuery.FlowRef);
+                throw new SdmxSemmanticException("Data Flow could not be found for query : " + dataQuery.FlowRef);
             }
 
             IDataStructureObject keyFamily =
                 retrievalManager.GetDataStructure(dataflow.DataStructureRef.MaintainableReference);
             if (keyFamily == null)
             {
-                throw new ValidationException("DSD could not be found for query : " + dataflow.DataStructureRef);
+                throw new SdmxSemmanticException("DSD could not be found for query : " + dataflow.DataStructureRef);
             }
 
             ISet<IDataProvider> dataProviders = new HashSet<IDataProvider>();
@@ -140,7 +140,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 {
                     if (dataQuery.QueryList.Count <= i)
                     {
-                        throw new ValidationException(
+                        throw new SdmxSemmanticException(
                             "Not enough key values in query, expecting "
                             + keyFamily.GetDimensions(SdmxStructureEnumType.Dimension).Count + " got "
                             + dataQuery.QueryList.Count);

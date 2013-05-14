@@ -324,12 +324,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (this.representation == null && this.textFormat == null)
             {
-                throw new ValidationException("Representation must have a codelist reference or text format");
+                throw new SdmxSemmanticException("Representation must have a codelist reference or text format");
             }
         }
 

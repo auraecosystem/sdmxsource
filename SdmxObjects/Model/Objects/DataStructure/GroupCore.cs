@@ -250,18 +250,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///   The validate group attributes.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void ValidateGroupAttributes()
         {
             if (this.attachmentConstraintRef == null && (this.dimensionRef == null || this.dimensionRef.Count == 0))
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMissingRequiredElement, "Group", "DimensionRefs/AttachmentConstraintRef");
             }
 
             if (this.attachmentConstraintRef != null && this.dimensionRef.Count > 0)
             {
-                throw new ValidationException(
+                throw new SdmxSemmanticException(
                     ExceptionCode.ObjectMutuallyExclusive, "DimensionRefs", "AttachmentConstraintRef", "Group");
             }
         }

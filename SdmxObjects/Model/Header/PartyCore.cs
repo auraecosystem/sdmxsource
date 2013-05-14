@@ -294,12 +294,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         public void Validate()
         {
             if (string.IsNullOrWhiteSpace(this.id))
             {
-                throw new ValidationException("Party missing mandatory id");
+                throw new SdmxSemmanticException("Party missing mandatory id");
             }
 
             if (this.timeZone != null)
@@ -307,7 +307,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 // Pattern idPattern = ILOG.J2CsMapping.Text.Pattern.Compile("(\\+|\\-)(14:00|((0[0-9]|1[0-3]):[0-5][0-9]))");
                 if (!_timeZoneRegex.IsMatch(this.timeZone))
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         "Time zone '" + this.timeZone
                         +
                         "' is in an invalid format. please ensure the format matches the patttern (\\+|\\-)(14:00|((0[0-9]|1[0-3]):[0-5][0-9]) example +12:30");

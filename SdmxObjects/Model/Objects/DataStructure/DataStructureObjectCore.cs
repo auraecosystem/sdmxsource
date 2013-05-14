@@ -176,7 +176,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </param>
         /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public DataStructureObjectCore(DataStructureType dataStructure)
@@ -250,7 +250,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </param>
         /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public DataStructureObjectCore(KeyFamilyType keyFamilyType)
@@ -337,7 +337,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="keyFamilyType">
         /// The agencyScheme. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         public DataStructureObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.KeyFamilyType keyFamilyType)
@@ -390,7 +390,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (ValidationException e)
             {
-                throw new ValidationException(e, ExceptionCode.FailValidation, this);
+                throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
 
             if (Log.IsDebugEnabled)
@@ -1093,7 +1093,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="component">
         /// The component. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         private void IValidateUniqueComponent(ISet<string> conceptIds, IComponent component)
@@ -1101,7 +1101,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             string conceptId = component.Id;
             if (conceptIds.Contains(conceptId))
             {
-                throw new ValidationException("Duplicate Data CategorisationStructure Component Id : " + conceptId);
+                throw new SdmxSemmanticException("Duplicate Data CategorisationStructure Component Id : " + conceptId);
             }
 
             conceptIds.Add(conceptId);
@@ -1157,7 +1157,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (!this.IsExternalReference.IsTrue)
@@ -1170,14 +1170,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 // VALIDATE DIMENSIONS
                 if (!ObjectUtil.ValidCollection(this.GetDimensions()))
                 {
-                    throw new ValidationException("DSD must have at least one dimension");
+                    throw new SdmxSemmanticException("DSD must have at least one dimension");
                 }
 
                 foreach (IDimension dimension in this.GetDimensions())
                 {
                     if (dimPos.Contains(dimension.Position))
                     {
-                        throw new ValidationException(
+                        throw new SdmxSemmanticException(
                             "Two dimensions can not share the same dimension position : " + dimension.Position);
                     }
 
@@ -1196,7 +1196,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     {
                         if (foundFreq)
                         {
-                            throw new ValidationException(
+                            throw new SdmxSemmanticException(
                                 "DataStructure can not have more then one frequency dimension");
                         }
 
@@ -1219,12 +1219,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                                 {
                                     if (timeDimension.Id.Equals(dimensionRef))
                                     {
-                                        throw new ValidationException(
+                                        throw new SdmxSemmanticException(
                                             ExceptionCode.GroupCannotReferenceTimeDimension, group.Id);
                                     }
                                 }
 
-                                throw new ValidationException(
+                                throw new SdmxSemmanticException(
                                     ExceptionCode.ReferenceError, 
                                     SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension) + " " + dimensionRef, 
                                     SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), 
@@ -1234,7 +1234,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                         if (groupIds.Contains(group.Id))
                         {
-                            throw new ValidationException(ExceptionCode.KeyFamilyDuplicateGroupId, group.Id);
+                            throw new SdmxSemmanticException(ExceptionCode.KeyFamilyDuplicateGroupId, group.Id);
                         }
 
                         groupIds.Add(group.Id);
@@ -1248,7 +1248,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
                 else if (!this.IsStub)
                 {
-                    throw new ValidationException(
+                    throw new SdmxSemmanticException(
                         ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "PrimaryMeasure");
                 }
 
@@ -1260,13 +1260,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     {
                         if (current.AttachmentGroup == null)
                         {
-                            throw new ValidationException(
+                            throw new SdmxSemmanticException(
                                 ExceptionCode.KeyFamilyGroupAttributeMissingGroupId, current.ToString());
                         }
 
                         if (!groupIds.Contains(current.AttachmentGroup))
                         {
-                            throw new ValidationException(
+                            throw new SdmxSemmanticException(
                                 ExceptionCode.ReferenceError, 
                                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), 
                                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataAttribute), 

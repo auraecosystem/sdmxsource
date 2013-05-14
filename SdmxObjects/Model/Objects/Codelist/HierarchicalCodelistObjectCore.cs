@@ -437,7 +437,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         ///   The validate.
         /// </summary>
-        /// <exception cref="ValidationException">Throws Validate exception.</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             // Ensure codelist refs have unique aliases
@@ -451,7 +451,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     {
                         if (codelisAlias.Contains(currentRef.Alias))
                         {
-                            throw new ValidationException(ExceptionCode.DuplicateAlias, currentRef.Alias);
+                            throw new SdmxSemmanticException(ExceptionCode.DuplicateAlias, currentRef.Alias);
                         }
 
                         codelisAlias.Add(currentRef.Alias);
@@ -470,15 +470,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     {
                         if (hierarchyUrns.Contains(currentHierarhy.Urn))
                         {
-                            throw new ValidationException(ExceptionCode.DuplicateUrn, currentHierarhy);
+                            throw new SdmxSemmanticException(ExceptionCode.DuplicateUrn, currentHierarhy);
                         }
 
                         hierarchyUrns.Add(currentHierarhy.Urn);
                     }
-                    catch (ValidationException e)
+                    catch (SdmxSemmanticException ex)
                     {
-                        throw new ValidationException(
-                            e, ExceptionCode.FailValidation,  currentHierarhy);
+                        throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                    }
+                    catch (Exception th)
+                    {
+                        throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
                     }
                 }
             }
