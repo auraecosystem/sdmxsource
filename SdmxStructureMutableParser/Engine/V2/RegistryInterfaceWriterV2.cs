@@ -149,7 +149,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         public void WriteStructures(ISdmxObjects sdmxObjects)
         {
             IRegistryInfo registry = new RegistryInfo();
-            registry.QueryStructureResponse = new QueryStructureResponseInfo { Structure = sdmxObjects.MutableObjects };
+            registry.QueryStructureResponse = new QueryStructureResponseInfo { Structure = sdmxObjects.MutableObjects, StatusMessage = new StatusMessageInfo{ Status = Status.Success} };
             this.WriteRegistryInterface(registry);
         }
 
