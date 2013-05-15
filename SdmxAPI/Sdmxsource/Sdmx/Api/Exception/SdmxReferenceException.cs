@@ -3,13 +3,13 @@
 // TODO
 // </copyright>
 // <summary>
-//   The reference exception.
+//   The no reference exception.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
 
-    #region Using Directives
+    #region Using directives
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -17,7 +17,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     #endregion
 
     /// <summary>
-    /// A referenece exception is thrown when a cross referenced structure can not be resolved
+    /// A reference exception is thrown when a cross referenced structure can not be resolved
     /// </summary>
     public class SdmxReferenceException : SdmxSemmanticException
     {
@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         #region Constructors and Destructors
 
         /// <summary>
-        /// Creates Exception from an error Message based on a reference to
+        /// Creates Exception from a reference to
         /// </summary>
         /// <param name="referenceTo">
         /// The reference to
@@ -45,10 +45,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Creates Exception from an error Message based on a referenced from and a reference to
+        /// Creates Exception from a reference from and a reference to
         /// </summary>
         /// <param name="referencedFrom">
-        /// The referenced from
+        /// The reference from
         /// </param>
         /// <param name="referenceTo">
         /// The reference to
@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         #region Public Properties
 
         /// <summary>
-        /// Gets the referenced from.
+        /// Get the referenced from
         /// </summary>
         public IIdentifiableObject ReferencedFrom
         {
@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Gets the reference to.
+        /// Get the reference to
         /// </summary>
         public IStructureReference ReferenceTo
         {
@@ -93,16 +93,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         #region Methods
 
         /// <summary>
-        /// Gets the error message based on references
+        /// Get an error string based on IIdentifiableObject and IStructureReference parameters
         /// </summary>
         /// <param name="referencedFrom">
-        /// The referenced from
+        /// The reference from
         /// </param>
         /// <param name="referenceTo">
         /// The reference to
         /// </param>
         /// <returns>
-        /// The error message
+        /// The error string
         /// </returns>
         private static string GetErrorString(IIdentifiableObject referencedFrom, IStructureReference referenceTo)
         {
