@@ -290,9 +290,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
 
                 if (structureUseage == null)
                 {
-                    throw new ReferenceException(
-                        ExceptionCode.ReferenceErrorUnresolvable,
-                        provision.StructureUseage.TargetReference.GetType(),
+                    throw new CrossReferenceException(
                         provision.StructureUseage);
                 }
 
