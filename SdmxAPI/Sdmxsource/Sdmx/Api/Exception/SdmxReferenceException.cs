@@ -11,6 +11,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
 
     #region Using directives
 
+    using System;
+
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
@@ -19,6 +21,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     /// <summary>
     /// A reference exception is thrown when a cross referenced structure can not be resolved
     /// </summary>
+    [Serializable]
     public class SdmxReferenceException : SdmxSemmanticException
     {
 

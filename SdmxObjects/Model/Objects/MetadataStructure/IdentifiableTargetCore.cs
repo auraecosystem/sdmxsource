@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException e)
             {
                 throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException e)
             {
                 throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }

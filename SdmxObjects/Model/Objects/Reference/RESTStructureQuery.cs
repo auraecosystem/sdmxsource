@@ -203,7 +203,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             if (queryString.Length < 1)
             {
-                throw new ValidationException("CategorisationStructure Query Expecting at least 1 parameter (structure type)");
+                throw new SdmxSemmanticException("CategorisationStructure Query Expecting at least 1 parameter (structure type)");
             }
 
             SdmxStructureType structureType = GetStructureType(queryString[0]);

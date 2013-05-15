@@ -176,7 +176,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 && referencedStructure != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow)
                 && referencedStructure != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd))
             {
-                throw new ValidationException("The referenced structure is not a legitimate type!");
+                throw new SdmxSemmanticException("The referenced structure is not a legitimate type!");
             }
 
             IMaintainableRefObject xref = new MaintainableRefObjectImpl(this.agencyId, this.id, this.version);
@@ -189,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <param name="parameters">
         /// The parameters. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         private void ParseQueryParameters(IDictionary<string, string> parameters)
@@ -209,7 +209,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     }
                     else
                     {
-                        throw new ValidationException(
+                        throw new SdmxSemmanticException(
                             "Unknown query parameter : " + key
                             + " allowed parameters [dimensionAtObservation, explicitMeasure]");
                     }
@@ -223,28 +223,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <param name="queryString">
         /// The query string. 
         /// </param>
-        /// <exception cref="ValidationException">
+        /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
         private void ParseQueryString(string[] queryString)
         {
             if (queryString.Length < 2)
             {
-                throw new ValidationException("Schema query expected to contain context as the second argument");
+                throw new SdmxSemmanticException("Schema query expected to contain context as the second argument");
             }
 
             this.context = queryString[1];
 
             if (queryString.Length < 3)
             {
-                throw new ValidationException("Schema query expected to contain Agency ID as the third argument");
+                throw new SdmxSemmanticException("Schema query expected to contain Agency ID as the third argument");
             }
 
             this.agencyId = queryString[2];
 
             if (queryString.Length < 4)
             {
-                throw new ValidationException("Schema query expected to contain Resource ID as the fourth argument");
+                throw new SdmxSemmanticException("Schema query expected to contain Resource ID as the fourth argument");
             }
 
             this.id = queryString[3];
@@ -262,7 +262,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             if (queryString.Length > 5)
             {
-                throw new ValidationException("Schema query has unexpected sixth argument");
+                throw new SdmxSemmanticException("Schema query has unexpected sixth argument");
             }
         }
 

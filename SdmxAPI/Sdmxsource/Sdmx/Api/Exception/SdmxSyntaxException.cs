@@ -20,6 +20,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     /// Access exception is a specialised form of SdmxException which 
     /// has a fixed Sdmx Exception type of SdmxErrorCodeEnumType.SyntaxError
     /// </summary>
+    [Serializable]
     public class SdmxSyntaxException : SdmxException
     {
 

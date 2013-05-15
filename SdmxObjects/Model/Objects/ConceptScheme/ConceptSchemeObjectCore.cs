@@ -95,9 +95,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException e)
             {
                 throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
+            }
+            catch (Exception ex)
+            {
+                throw new SdmxException(ex, ExceptionCode.FailValidation, this);
             }
 
             if (Log.IsDebugEnabled)
@@ -145,9 +149,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException e)
             {
                 throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
+            }
+            catch (Exception ex)
+            {
+                throw new SdmxException(ex, ExceptionCode.FailValidation, this);
             }
 
             if (Log.IsDebugEnabled)
@@ -208,9 +216,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException e)
             {
                 throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
+            }
+            catch (Exception ex)
+            {
+                throw new SdmxException(ex, ExceptionCode.FailValidation, this);
             }
 
             if (Log.IsDebugEnabled)
@@ -277,9 +289,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException e)
             {
                 throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
+            }
+            catch (Exception ex)
+            {
+                throw new SdmxException(ex, ExceptionCode.FailValidation, this);
             }
 
             if (Log.IsDebugEnabled)
@@ -351,9 +367,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException e)
             {
                 throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
+            }
+            catch (Exception ex)
+            {
+                throw new SdmxException(ex, ExceptionCode.FailValidation, this);
             }
 
             if (Log.IsDebugEnabled)

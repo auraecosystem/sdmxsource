@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException e)
             {
                 throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
@@ -106,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <param name="reportingTaxonomy">
         /// The reporting taxonomy. 
         /// </param>
-        /// <exception cref="StructureException"> Throws StructureException.
+        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
@@ -134,7 +134,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException e)
             {
                 throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
@@ -196,7 +196,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             {
                 this.Validate();
             }
-            catch (ValidationException e)
+            catch (SdmxSemmanticException e)
             {
                 throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }

@@ -33,6 +33,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     #region Using Directives
 
     using System;
+    using System.Globalization;
+    using System.Runtime.Serialization;
     using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -43,6 +45,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     /// <summary>
     /// TODO: Update summary.
     /// </summary>
+    [Serializable]
     public class SdmxException : Exception
     {
         #region Static Fields
@@ -393,7 +396,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <returns>
         /// The <see cref="string"/> .
         /// </returns>
-        public string GetMessage(CultureInfo loc)
+        public virtual string GetMessage(CultureInfo loc)
         {
             return this.GetMessage(this._exception, this._codeStr, this._args, loc);
         }
@@ -414,7 +417,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <returns>
         /// The <see cref="string"/> .
         /// </returns>
-        public string GetMessage(Exception nestedException, string code, object[] args)
+        public virtual string GetMessage(Exception nestedException, string code, object[] args)
         {
             string nestedMessage = nestedException != null ? nestedException.Message : string.Empty;
 
@@ -451,7 +454,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <returns>
         /// The <see cref="string"/> .
         /// </returns>
-        public string GetMessage(Exception nestedException, string code, object[] args, CultureInfo loc)
+        public virtual string GetMessage(Exception nestedException, string code, object[] args, CultureInfo loc)
         {
             string nestedMessage = string.Empty;
             if (nestedException != null)

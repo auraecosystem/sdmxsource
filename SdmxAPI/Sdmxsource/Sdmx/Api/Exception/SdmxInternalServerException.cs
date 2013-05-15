@@ -10,14 +10,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
     #region Using directives
 
-    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using System;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    
     #endregion
 
     /// <summary>
     /// Access exception is a specialised form of SdmxException which 
     /// has a fixed Sdmx Exception type of SdmxErrorCodeEnumType.NoResultsFound
     /// </summary>
+    [Serializable]
     public class SdmxInternalServerException : SdmxException
     {
 

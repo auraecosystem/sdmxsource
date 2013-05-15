@@ -20,6 +20,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     /// Access exception is a specialised form of SdmxException which 
     /// has a fixed Sdmx Exception type of SdmxErrorCodeEnumType.ServiceUnavailable
     /// </summary>
+    [Serializable]
     public class SdmxServiceUnavailableException : SdmxException
     {
 
