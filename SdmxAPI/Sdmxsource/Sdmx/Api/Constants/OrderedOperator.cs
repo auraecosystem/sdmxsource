@@ -1,0 +1,251 @@
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="OrderedOperator.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   For a 2.1 REST data query, this enum contains a list of the parameters.
+//   <p />
+//   Ordered operator; possible options are:
+//   <ul>
+//    <li>greaterthanorequal - The greater than or equal</li>
+//    <li>lessthanorequal - The less than or equal</li>
+//    <li>greaterthan - The greater than</li>
+//    <li>lessthan - The less than</li>
+//    <li>equal - The equal</li>
+//    <li>notequal - The not equal</li>
+//   </ul>
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+namespace Org.Sdmxsource.Sdmx.Api.Constants
+{
+    #region Using directives
+
+    using System;
+    using System.Collections.Generic;
+    using System.Text;
+
+    using Org.Sdmxsource.Sdmx.Api.Exception;
+
+    #endregion
+
+
+    /// <summary>
+    ///     For a 2.1 REST data query, this enum contains a list of the parameters.
+    ///     <p />
+    ///     Ordered operator; possible options are:
+    ///     <ul>
+    ///      <li>greaterthanorequal - The greater than or equal</li>
+    ///      <li>lessthanorequal - The less than or equal</li>
+    ///      <li>greaterthan - The greater than</li>
+    ///      <li>lessthan - The less than</li>
+    ///      <li>equal - The equal</li>
+    ///      <li>notequal - The not equal</li>
+    ///     </ul>
+    /// </summary>
+    public enum OrderedOperatorEnumType
+    {
+        /// <summary>
+        ///     Null value; Can be used to check if the value is not set;
+        /// </summary>
+        Null = 0,
+
+        /// <summary>
+        ///     The greater than or equal
+        /// </summary>
+        GreaterThanOrEqual,
+
+        /// <summary>
+        ///     The less than or equal
+        /// </summary>
+        LessThanOrEqual,
+
+        /// <summary>
+        ///     The greater than
+        /// </summary>
+        GreaterThan,
+
+        /// <summary>
+        ///     The less than
+        /// </summary>
+        LessThan,
+
+        /// <summary>
+        ///     The equal
+        /// </summary>
+        Equal,
+
+        /// <summary>
+        ///     The not equal
+        /// </summary>
+        NotEqual
+    }
+
+    /// <summary>
+    /// The ordered operator
+    /// </summary>
+    public class OrderedOperator : BaseConstantType<OrderedOperatorEnumType>
+    {
+
+        #region Static Fields
+
+        /// <summary>
+        ///     The _instances.
+        /// </summary>
+        private static readonly Dictionary<OrderedOperatorEnumType, OrderedOperator> Instances =
+            new Dictionary<OrderedOperatorEnumType, OrderedOperator>
+                {
+                    {
+                        OrderedOperatorEnumType.GreaterThanOrEqual, 
+                        new OrderedOperator(
+                        OrderedOperatorEnumType.GreaterThanOrEqual, 
+                        "greaterthanorequal")
+                    }, 
+                    {
+                        OrderedOperatorEnumType.LessThanOrEqual, 
+                        new OrderedOperator(
+                        OrderedOperatorEnumType.LessThanOrEqual, 
+                        "lessthanorequal")
+                    }, 
+                    {
+                        OrderedOperatorEnumType.GreaterThan, 
+                        new OrderedOperator(
+                        OrderedOperatorEnumType.GreaterThan, 
+                        "greaterthan")
+                    }, 
+                    {
+                        OrderedOperatorEnumType.LessThan, 
+                        new OrderedOperator(
+                        OrderedOperatorEnumType.LessThan, 
+                        "lessthan")
+                    }, 
+                    {
+                        OrderedOperatorEnumType.Equal, 
+                        new OrderedOperator(
+                        OrderedOperatorEnumType.Equal, 
+                        "equal")
+                    }, 
+                    {
+                        OrderedOperatorEnumType.NotEqual, 
+                        new OrderedOperator(
+                        OrderedOperatorEnumType.NotEqual, 
+                        "notequal")
+                    }
+                };
+
+        #endregion
+
+        #region Fields
+
+        /// <summary>
+        ///     The _ordOperator.
+        /// </summary>
+        private readonly string _ordOperator;
+
+        #endregion
+
+        #region Constructors and Destructors
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="OrderedOperator"/> class.
+        /// </summary>
+        /// <param name="enumType">
+        /// The enum type
+        /// </param>
+        /// <param name="ordOperator">
+        /// The ordOperator
+        /// </param>
+        private OrderedOperator(OrderedOperatorEnumType enumType, string ordOperator)
+            : base(enumType)
+        {
+            this._ordOperator = ordOperator;
+        }
+
+        #endregion
+
+        #region Public Properties
+
+        /// <summary>
+        ///     Gets the instances of <see cref="OrderedOperator" />
+        /// </summary>
+        public static IEnumerable<OrderedOperator> Values
+        {
+            get
+            {
+                return Instances.Values;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the ordOperator.
+        /// </summary>
+        public string OrdOperator
+        {
+            get
+            {
+                return this._ordOperator;
+            }
+        }
+
+        #endregion
+
+        #region Public Methods and Operators
+
+        /// <summary>
+        /// Gets the instance of <see cref="OrderedOperator"/> mapped to <paramref name="enumType"/>
+        /// </summary>
+        /// <param name="enumType">
+        /// The <c>enum</c> type
+        /// </param>
+        /// <returns>
+        /// the instance of <see cref="OrderedOperator"/> mapped to <paramref name="enumType"/>
+        /// </returns>
+        public static OrderedOperator GetFromEnum(OrderedOperatorEnumType enumType)
+        {
+            OrderedOperator output;
+            if (Instances.TryGetValue(enumType, out output))
+            {
+                return output;
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// The parse string.
+        /// </summary>
+        /// <param name="str">
+        /// The str.
+        /// </param>
+        /// <returns>
+        /// The <see cref="OrderedOperator"/> .
+        /// </returns>
+        /// <exception cref="SdmxSemmanticException">
+        /// Throws Validation Exception
+        /// </exception>
+        public static OrderedOperator ParseString(string str)
+        {
+            foreach (OrderedOperator currentQueryDetail in Values)
+            {
+                if (currentQueryDetail.OrdOperator.Equals(str, StringComparison.OrdinalIgnoreCase))
+                {
+                    return currentQueryDetail;
+                }
+            }
+
+            var sb = new StringBuilder();
+            string concat = string.Empty;
+
+            foreach (OrderedOperator currentQueryDetail in Values)
+            {
+                sb.Append(concat + currentQueryDetail.OrdOperator);
+                concat = ", ";
+            }
+
+            throw new SdmxSemmanticException("Unknown Parameter " + str + " allowed parameters: " + sb.ToString());
+
+        }
+
+        #endregion
+
+    }
+}
