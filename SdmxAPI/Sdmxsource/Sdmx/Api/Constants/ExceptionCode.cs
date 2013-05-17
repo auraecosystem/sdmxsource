@@ -664,6 +664,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private static ExceptionCode _querySelectionIllegalAndAgencyId = new ExceptionCode("1007");
 
         /// <summary>
+        ///     The _ query selection illegal operator.
+        /// </summary>
+        private static ExceptionCode _querySelectionIllegalOperator = new ExceptionCode("1008");
+
+        /// <summary>
         ///     The _ query selection illegal and codes in same dimension.
         /// </summary>
         private static ExceptionCode _querySelectionIllegalAndCodesInSameDimension = new ExceptionCode("1003");
@@ -1763,6 +1768,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             set
             {
                 _querySelectionIllegalAndAgencyId = value;
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the query selection illegal operator.
+        /// </summary>
+        public static ExceptionCode QuerySelectionIllegalOperator
+        {
+            get
+            {
+                return _querySelectionIllegalOperator;
+            }
+
+            set
+            {
+                _querySelectionIllegalOperator = value;
             }
         }
 

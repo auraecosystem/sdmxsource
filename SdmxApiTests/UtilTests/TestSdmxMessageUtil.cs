@@ -265,8 +265,8 @@ namespace SdmxApiTests.UtilTests
         [TestCase("tests/v21/repsonse_cl_all.xml", QueryMessageEnumType.Null, ExpectedException = typeof(ArgumentException))]
         [TestCase("tests/v21/query_cl_all.xml", QueryMessageEnumType.CodelistWhere, Ignore = true, IgnoreReason = "Not supported yet")]
         [TestCase("tests/v21/query_cl_regions.xml", QueryMessageEnumType.CodelistWhere, Ignore = true, IgnoreReason = "Not supported yet")]
-        [TestCase("tests/v21/query_demo_stub.xml", QueryMessageEnumType.KeyFamilyWhere, Ignore = true, IgnoreReason = "Not supported yet")]
-        [TestCase("tests/v21/query_esms_children.xml", QueryMessageEnumType.KeyFamilyWhere, Ignore = true, IgnoreReason = "Not supported yet")]
+        [TestCase("tests/v21/query_demo_stub.xml", QueryMessageEnumType.DsdWhere, Ignore = true, IgnoreReason = "Not supported yet")]
+        [TestCase("tests/v21/query_esms_children.xml", QueryMessageEnumType.DsdWhere, Ignore = true, IgnoreReason = "Not supported yet")]
         public void TestGetQueryMessageTypes(string file, QueryMessageEnumType expectedResult)
         {
             using (var readable = new FileReadableDataLocation(file))

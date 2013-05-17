@@ -29,92 +29,142 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Null value; Can be used to check if the value is not set;
         /// </summary>
-        Null = 0, 
+        Null = 0,
 
         /// <summary>
         ///     The data where.
         /// </summary>
-        DataWhere, 
+        DataWhere,
+
+        /// <summary>
+        ///     The generic data query.
+        /// </summary>
+        GenericDataQuery,
+
+        /// <summary>
+        ///     The structure specific data query.
+        /// </summary>
+        StructureSpecificDataQuery,
+
+        /// <summary>
+        ///     The generic time series data query.
+        /// </summary>
+        GenericTimeSeriesDataQuery,
+
+        /// <summary>
+        ///     The structure specific time series data query.
+        /// </summary>
+        StructureSpecificTimeSeriesDataQuery,
 
         /// <summary>
         ///     The metadata where.
         /// </summary>
-        MetadataWhere, 
+        MetadataWhere,
 
         /// <summary>
-        ///     The key family where.
+        ///     The generic metadata query.
         /// </summary>
-        KeyFamilyWhere, 
+        GenericMetadataQuery,
+
+        /// <summary>
+        ///     The structure specific metadata query.
+        /// </summary>
+        StructureSpecificMetadataQuery,
+
+        /// <summary>
+        ///     The dsd where.
+        /// </summary>
+        DsdWhere,
 
         /// <summary>
         ///     The mds where.
         /// </summary>
-        MdsWhere, 
+        MdsWhere,
 
         /// <summary>
         ///     The codelist where.
         /// </summary>
-        CodelistWhere, 
+        CodelistWhere,
 
         /// <summary>
         ///     The concept where.
         /// </summary>
-        ConceptWhere, 
+        ConceptWhere,
 
         /// <summary>
         ///     The agency where.
         /// </summary>
-        AgencyWhere, 
+        AgencyWhere,
 
         /// <summary>
         ///     The data provider where.
         /// </summary>
-        DataProviderWhere, 
+        DataProviderWhere,
 
         /// <summary>
         ///     The hcl where.
         /// </summary>
-        HclWhere, 
+        HclWhere,
 
         /// <summary>
         ///     The reporting taxonomy where.
         /// </summary>
-        ReportingTaxonomyWhere, 
+        ReportingTaxonomyWhere,
 
         /// <summary>
         ///     The dataflow where.
         /// </summary>
-        DataflowWhere, 
+        DataflowWhere,
 
         /// <summary>
         ///     The metadataflow where.
         /// </summary>
-        MetadataflowWhere, 
+        MetadataflowWhere,
 
         /// <summary>
         ///     The structure set where.
         /// </summary>
-        StructureSetWhere, 
+        StructureSetWhere,
 
         /// <summary>
         ///     The process where.
         /// </summary>
-        ProcessWhere, 
+        ProcessWhere,
 
         /// <summary>
         ///     The organisation scheme where.
         /// </summary>
-        OrganisationSchemeWhere, 
+        OrganisationSchemeWhere,
 
         /// <summary>
         ///     The concept scheme where.
         /// </summary>
-        ConceptSchemeWhere, 
+        ConceptSchemeWhere,
 
         /// <summary>
         ///     The category scheme where.
         /// </summary>
-        CategorySchemeWhere
+        CategorySchemeWhere,
+
+        /// <summary>
+        ///     The categorisation where.
+        /// </summary>
+        CategorisationWhere,
+
+        /// <summary>
+        ///     The provision agreement where.
+        /// </summary>
+        ProvisionAgreementWhere,
+
+        /// <summary>
+        ///     The constraint where.
+        /// </summary>
+        ConstraintWhere,
+
+        /// <summary>
+        ///     The structures where.
+        /// </summary>
+        StructuresWhere
     }
 
     /// <summary>
@@ -138,6 +188,34 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         BaseQueryMessageEnumType.Data)
                     }, 
                     {
+                        QueryMessageEnumType.GenericDataQuery, 
+                        new QueryMessageType(
+                        QueryMessageEnumType.GenericDataQuery, 
+                        "GenericDataQuery", 
+                        BaseQueryMessageEnumType.Data)
+                    },
+                    {
+                        QueryMessageEnumType.StructureSpecificDataQuery, 
+                        new QueryMessageType(
+                        QueryMessageEnumType.StructureSpecificDataQuery, 
+                        "StructureSpecificDataQuery", 
+                        BaseQueryMessageEnumType.Data)
+                    },
+                    {
+                        QueryMessageEnumType.GenericTimeSeriesDataQuery, 
+                        new QueryMessageType(
+                        QueryMessageEnumType.GenericTimeSeriesDataQuery, 
+                        "GenericTimeSeriesDataQuery", 
+                        BaseQueryMessageEnumType.Data)
+                    },
+                    {
+                        QueryMessageEnumType.StructureSpecificTimeSeriesDataQuery, 
+                        new QueryMessageType(
+                        QueryMessageEnumType.StructureSpecificTimeSeriesDataQuery, 
+                        "StructureSpecificTimeSeriesDataQuery", 
+                        BaseQueryMessageEnumType.Data)
+                    },
+                    {
                         QueryMessageEnumType.MetadataWhere, 
                         new QueryMessageType(
                         QueryMessageEnumType.MetadataWhere, 
@@ -145,12 +223,26 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         BaseQueryMessageEnumType.Metadata)
                     }, 
                     {
-                        QueryMessageEnumType.KeyFamilyWhere, 
+                        QueryMessageEnumType.GenericMetadataQuery, 
                         new QueryMessageType(
-                        QueryMessageEnumType.KeyFamilyWhere, 
-                        "KeyFamilyWhere", 
-                        BaseQueryMessageEnumType.Structure)
+                        QueryMessageEnumType.GenericMetadataQuery, 
+                        "GenericMetadataQuery", 
+                        BaseQueryMessageEnumType.Metadata)
                     }, 
+                    {
+                        QueryMessageEnumType.StructureSpecificMetadataQuery, 
+                        new QueryMessageType(
+                        QueryMessageEnumType.StructureSpecificMetadataQuery, 
+                        "StructureSpecificMetadataQuery", 
+                        BaseQueryMessageEnumType.Metadata)
+                    }, 
+                    {
+                        QueryMessageEnumType.DsdWhere, 
+                        new QueryMessageType(
+                        QueryMessageEnumType.DsdWhere, 
+                        "KeyFamilyWhere", 
+                        BaseQueryMessageEnumType.Structure) // also DataStructureWhere mapped in parseString()
+                    },
                     {
                         QueryMessageEnumType.MdsWhere, 
                         new QueryMessageType(
@@ -249,6 +341,34 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         "CategorySchemeWhere", 
                         BaseQueryMessageEnumType.Structure)
                     }, 
+                    {
+                        QueryMessageEnumType.CategorisationWhere, 
+                        new QueryMessageType(
+                        QueryMessageEnumType.CategorisationWhere, 
+                        "CategorisationWhere", 
+                        BaseQueryMessageEnumType.Structure)
+                    }, 
+                    {
+                        QueryMessageEnumType.ProvisionAgreementWhere, 
+                        new QueryMessageType(
+                        QueryMessageEnumType.ProvisionAgreementWhere, 
+                        "ProvisionAgreementWhere", 
+                        BaseQueryMessageEnumType.Structure)
+                    }, 
+                    {
+                        QueryMessageEnumType.ConstraintWhere, 
+                        new QueryMessageType(
+                        QueryMessageEnumType.ConstraintWhere, 
+                        "ConstraintWhere", 
+                        BaseQueryMessageEnumType.Structure)
+                    }, 
+                    {
+                        QueryMessageEnumType.StructuresWhere, 
+                        new QueryMessageType(
+                        QueryMessageEnumType.StructuresWhere, 
+                        "StructuresWhere", 
+                        BaseQueryMessageEnumType.Structure)
+                    }
                 };
 
         #endregion
@@ -366,7 +486,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             if (messageType == null)
             {
-                throw new ArgumentException("QUERY_MESSAGE_TYPE.parseString ca not parse null");
+                throw new ArgumentException("QUERY_MESSAGE_TYPE.parseString can not parse null");
+            }
+
+            if ("DataStructureWhere".Equals(messageType, StringComparison.OrdinalIgnoreCase))
+            { // this 2.1. In 2.0 it has KeyFamilyWhere
+                return GetFromEnum(QueryMessageEnumType.DsdWhere);
             }
 
             foreach (QueryMessageType currentType in Values)

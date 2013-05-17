@@ -43,22 +43,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Null value; Can be used to check if the value is not set;
         /// </summary>
-        Null = 0, 
+        Null = 0,
 
         /// <summary>
         ///     Exclude attributes and groups
         /// </summary>
-        DataOnly, 
+        DataOnly,
 
         /// <summary>
         ///     Return only the series elements and dimensions that make up the series key
         /// </summary>
-        SeriesKeysOnly, 
+        SeriesKeysOnly,
 
         /// <summary>
         ///     Return everything
         /// </summary>
-        Full, 
+        Full,
 
         /// <summary>
         ///     No data
@@ -195,6 +195,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </exception>
         public static DataQueryDetail ParseString(string str)
         {
+
+            /**
+             * In SDMXQueryData.xsd the value for the detail is SeriesKeyOnly and not serieskeysonly(as in the REST Guidelines)
+             * a temporary hack for this value
+             */
+            if (str.Equals("SeriesKeyOnly"))
+            {
+                str = "serieskeysonly";
+            }
+
             foreach (DataQueryDetail currentQueryDetail in Values)
             {
                 if (currentQueryDetail.RestParam.Equals(str, StringComparison.OrdinalIgnoreCase))

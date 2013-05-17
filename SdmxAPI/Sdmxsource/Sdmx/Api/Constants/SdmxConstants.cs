@@ -68,7 +68,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The compact ns 21.
         /// </summary>
-        public const string CompactNs21 = "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/compact";
+        public const string CompactNs21 = "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structurespecific";
 
         /// <summary>
         ///     The cross ns 10.
@@ -308,11 +308,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         public const string UtilityNs20Registry = "http://metadatatechnology.com/sdmx/registry/schemas/v2_0/utility";
 
         /// <summary>
-        ///     The utility ns 21.
-        /// </summary>
-        public const string UtilityNs21 = "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/utility";
-
-        /// <summary>
         ///     The xml ns.
         /// </summary>
         public const string XmlNs = "http://www.w3.org/XML/1998/namespace";
@@ -330,6 +325,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// The version 2 to version 1 map.
         /// </summary>
         private static readonly IDictionary<string, string> _version2ToVersion1Map = IntitV2ToV1Mapping();
+
+        /// <summary>
+        /// The namespace to schema
+        /// </summary>
+        private static readonly IDictionary<string, string> _namespaceToSchema = IntitNamespaceToSchemaMapping();
 
         #endregion
 
@@ -455,9 +455,34 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
         }
 
+        /// <summary>
+        ///     Gets a copy of the namespaces mapped to the schemas
+        /// </summary>
+        /// <value> </value>
+        public static IDictionary<string, string> NamespaceToSchema
+        {
+            get
+            {
+                return new Dictionary<string, string>(_namespaceToSchema);
+            }
+        }
+
         #endregion
 
         #region Public Methods and Operators
+
+        /// <summary>
+        /// Returns the name of the schema for a schema URI
+        /// </summary>
+        /// <param name="schemaUri">schemaUri string
+        /// </param>
+        /// <returns>
+        /// Schema file name, or null if the URI does not map to anything
+        /// </returns>
+        public static string GetSchemaName(string schemaUri)
+        {
+            return NamespaceToSchema[schemaUri];
+        }
 
         /// <summary>
         /// returns true if the namespace is a valid SDMX namespace
@@ -484,6 +509,32 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         public static bool IsKnownNamespace(Uri uri)
         {
             return IsKnownNamespace(uri.OriginalString);
+        }
+
+        /// <summary>
+        /// Returns the version of the Schema for the given URI
+        /// </summary>
+        /// <param name="uri">The uri string
+        /// </param>
+        /// <returns>
+        /// The Sdmx schema
+        /// </returns>
+        public static SdmxSchema GetSchemaVersion(string uri)
+        {
+            if (NamespacesV1.Contains(uri))
+            {
+                return SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionOne);
+            }
+            if (NamespacesV2.Contains(uri))
+            {
+                return SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwo);
+            }
+            if (NamespacesV21.Contains(uri))
+            {
+                return SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwoPointOne);
+            }
+
+            throw new ArgumentException("Unknown schema URI: " + uri);
         }
 
         /// <summary>
@@ -562,6 +613,48 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             retVal.Add(StructureNs20, StructureNs10);
             retVal.Add(GenericmetadataNs20, GenericmetadataNs10);
             retVal.Add(MetadatareportNs20, MetadatareportNs10);
+            return retVal;
+        }
+
+        /// <summary>
+        ///     The initialize namespace to schema mapping.
+        /// </summary>
+        /// <returns>
+        ///     The v2 to v1 mapping
+        /// </returns>
+        private static IDictionary<string, string> IntitNamespaceToSchemaMapping()
+        {
+            IDictionary<string, string> retVal = new Dictionary<string, string>();
+            retVal.Add(CommonNs10, "SDMXCommon.xsd");
+            retVal.Add(CommonNs20, "SDMXCommon.xsd");
+            retVal.Add(CommonNs21, "SDMXCommon.xsd");
+            retVal.Add(MessageNs10, "SDMXMessage.xsd");
+            retVal.Add(MessageNs20, "SDMXMessage.xsd");
+            retVal.Add(MessageNs21, "SDMXMessage.xsd");
+            retVal.Add(GenericNs10, "SDMXGenericData.xsd");
+            retVal.Add(GenericNs20, "SDMXGenericData.xsd");
+            retVal.Add(GenericNs21, "SDMXDataGeneric.xsd");
+            retVal.Add(CompactNs10, "SDMXCompactData.xsd");
+            retVal.Add(CompactNs20, "SDMXCompactData.xsd");
+            retVal.Add(CompactNs21, "SDMXDataStructureSpecific.xsd");
+            retVal.Add(UtilityNs10, "SDMXUtilityData.xsd");
+            retVal.Add(UtilityNs20, "SDMXUtilityData.xsd");
+            retVal.Add(CrossNs10, "SDMXCrossSectionalData.xsd");
+            retVal.Add(CrossNs20, "SDMXCrossSectionalData.xsd");
+            retVal.Add(QueryNs10, "SDMXQuery.xsd");
+            retVal.Add(QueryNs20, "SDMXQuery.xsd");
+            retVal.Add(QueryNs21, "SDMXQuery.xsd");
+            retVal.Add(RegistryNs10, "SDMXRegistry.xsd");
+            retVal.Add(RegistryNs20, "SDMXRegistry.xsd");
+            retVal.Add(RegistryNs21, "SDMXRegistry.xsd");
+            retVal.Add(StructureNs10, "SDMXStructure.xsd");
+            retVal.Add(StructureNs20, "SDMXStructure.xsd");
+            retVal.Add(StructureNs21, "SDMXStructure.xsd");
+            retVal.Add(GenericmetadataNs10, "SDMXStructure.xsd");
+            retVal.Add(GenericmetadataNs20, "SDMXGenericMetadata.xsd");
+            retVal.Add(GenericmetadataNs21, "SDMXMetadataGeneric.xsd");
+            retVal.Add(MetadatareportNs10, "SDMXMetadataReport.xsd");
+            retVal.Add(MetadatareportNs20, "SDMXMetadataReport.xsd");
             return retVal;
         }
 

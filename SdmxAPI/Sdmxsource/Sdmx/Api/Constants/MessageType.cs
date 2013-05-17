@@ -24,72 +24,72 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Null value; Can be used to check if the value is not set;
         /// </summary>
-        Null = 0, 
+        Null = 0,
 
         /// <summary>
         ///     The structure.
         /// </summary>
-        Structure, 
+        Structure,
 
         /// <summary>
         ///     The registry interface.
         /// </summary>
-        RegistryInterface, 
+        RegistryInterface,
 
         /// <summary>
         ///     The query.
         /// </summary>
-        Query, 
+        Query,
 
         /// <summary>
         ///     The generic data.
         /// </summary>
-        GenericData, 
+        GenericData,
 
         /// <summary>
         ///     The utility data.
         /// </summary>
-        UtilityData, 
+        UtilityData,
 
         /// <summary>
         ///     The compact data.
         /// </summary>
-        CompactData, 
+        CompactData,
 
         /// <summary>
         ///     The cross sectional data.
         /// </summary>
-        CrossSectionalData, 
+        CrossSectionalData,
 
         /// <summary>
         ///     The generic metadata.
         /// </summary>
-        GenericMetadata, 
+        GenericMetadata,
 
         /// <summary>
         ///     The metadata report.
         /// </summary>
-        MetadataReport, 
+        MetadataReport,
 
         /// <summary>
         ///     The message group.
         /// </summary>
-        MessageGroup, 
+        MessageGroup,
 
         /// <summary>
         ///     The sdmx edi.
         /// </summary>
-        SdmxEdi, 
+        SdmxEdi,
 
         /// <summary>
         ///     The ecv.
         /// </summary>
-        Ecv, 
+        Ecv,
 
         /// <summary>
         ///     The error.
         /// </summary>
-        Error, 
+        Error,
 
         /// <summary>
         ///     The unknown.
@@ -274,6 +274,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 throw new ArgumentException("MESSAGE_TYPE.parseString can not parse null");
             }
 
+            // Dataset messages
             if (messageType.Equals("StructureSpecificTimeSeriesData") || messageType.Equals("StructureSpecificData"))
             {
                 return GetFromEnum(MessageEnumType.CompactData);
@@ -284,6 +285,99 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 return GetFromEnum(MessageEnumType.GenericData);
             }
 
+            // Data and metadata query v2.1 messages
+            if (messageType.Equals("GenericDataQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+            if (messageType.Equals("StructureSpecificDataQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+            if (messageType.Equals("GenericTimeSeriesDataQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+            if (messageType.Equals("StructureSpecificTimeSeriesDataQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+            if (messageType.Equals("GenericMetadataQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+            if (messageType.Equals("StructureSpecificMetadataQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+
+            // Structure query v2.1 messages
+            if (messageType.Equals("StructuresQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+            if (messageType.Equals("DataflowQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+            if (messageType.Equals("MetadataflowQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+            if (messageType.Equals("DataStructureQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+            if (messageType.Equals("MetadataStructureQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+            if (messageType.Equals("CategorySchemeQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+            if (messageType.Equals("ConceptSchemeQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+            if (messageType.Equals("CodelistQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+            if (messageType.Equals("HierarchicalCodelistQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+            if (messageType.Equals("OrganisationSchemeQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+            if (messageType.Equals("ReportingTaxonomyQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+            if (messageType.Equals("StructureSetQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+            if (messageType.Equals("ProcessQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+            if (messageType.Equals("CategorisationQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+            if (messageType.Equals("ProvisionAgreementQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+            if (messageType.Equals("ConstraintQuery"))
+            {
+                return GetFromEnum(MessageEnumType.Query);
+            }
+
+            // check messages that the enumeration value correspont to message root element name
             foreach (MessageType currentType in Values)
             {
                 if (currentType.NodeName.Equals(messageType, StringComparison.OrdinalIgnoreCase))
