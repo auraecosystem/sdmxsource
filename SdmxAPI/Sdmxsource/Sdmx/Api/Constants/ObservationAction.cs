@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     ///      <li>deleted - Only deleted observations will be returned</li>
     ///     </ul>
     /// </summary>
-    public enum ObservableActionEnumType
+    public enum ObservationActionEnumType
     {
         /// <summary>
         ///     Null value; Can be used to check if the value is not set;
@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     /// <summary>
     /// The observable action
     /// </summary>
-    public class ObservableAction : BaseConstantType<ObservableActionEnumType>
+    public class ObservationAction : BaseConstantType<ObservationActionEnumType>
     {
 
         #region Static Fields
@@ -77,31 +77,31 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The _instances.
         /// </summary>
-        private static readonly Dictionary<ObservableActionEnumType, ObservableAction> Instances =
-            new Dictionary<ObservableActionEnumType, ObservableAction>
+        private static readonly Dictionary<ObservationActionEnumType, ObservationAction> Instances =
+            new Dictionary<ObservationActionEnumType, ObservationAction>
                 {
                     {
-                        ObservableActionEnumType.Active, 
-                        new ObservableAction(
-                        ObservableActionEnumType.Active, 
+                        ObservationActionEnumType.Active, 
+                        new ObservationAction(
+                        ObservationActionEnumType.Active, 
                         "active")
                     }, 
                     {
-                        ObservableActionEnumType.Added, 
-                        new ObservableAction(
-                        ObservableActionEnumType.Added, 
+                        ObservationActionEnumType.Added, 
+                        new ObservationAction(
+                        ObservationActionEnumType.Added, 
                         "added")
                     }, 
                     {
-                        ObservableActionEnumType.Updated, 
-                        new ObservableAction(
-                        ObservableActionEnumType.Updated, 
+                        ObservationActionEnumType.Updated, 
+                        new ObservationAction(
+                        ObservationActionEnumType.Updated, 
                         "updated")
                     }, 
                     {
-                        ObservableActionEnumType.Deleted, 
-                        new ObservableAction(
-                        ObservableActionEnumType.Deleted, 
+                        ObservationActionEnumType.Deleted, 
+                        new ObservationAction(
+                        ObservationActionEnumType.Deleted, 
                         "deleted")
                     }
                 };
@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ObservableAction"/> class.
+        /// Initializes a new instance of the <see cref="ObservationAction"/> class.
         /// </summary>
         /// <param name="enumType">
         /// The enum type
@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <param name="obsAction">
         /// The obsAction
         /// </param>
-        private ObservableAction(ObservableActionEnumType enumType, string obsAction)
+        private ObservationAction(ObservationActionEnumType enumType, string obsAction)
             : base(enumType)
         {
             this._obsAction = obsAction;
@@ -139,9 +139,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         #region Public Properties
 
         /// <summary>
-        ///     Gets the instances of <see cref="ObservableAction" />
+        ///     Gets the instances of <see cref="ObservationAction" />
         /// </summary>
-        public static IEnumerable<ObservableAction> Values
+        public static IEnumerable<ObservationAction> Values
         {
             get
             {
@@ -152,7 +152,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Gets the obsAction.
         /// </summary>
-        public string ObservationAction
+        public string ObsAction
         {
             get
             {
@@ -165,17 +165,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         #region Public Methods and Operators
 
         /// <summary>
-        /// Gets the instance of <see cref="ObservableAction"/> mapped to <paramref name="enumType"/>
+        /// Gets the instance of <see cref="ObservationAction"/> mapped to <paramref name="enumType"/>
         /// </summary>
         /// <param name="enumType">
         /// The <c>enum</c> type
         /// </param>
         /// <returns>
-        /// the instance of <see cref="ObservableAction"/> mapped to <paramref name="enumType"/>
+        /// the instance of <see cref="ObservationAction"/> mapped to <paramref name="enumType"/>
         /// </returns>
-        public static ObservableAction GetFromEnum(ObservableActionEnumType enumType)
+        public static ObservationAction GetFromEnum(ObservationActionEnumType enumType)
         {
-            ObservableAction output;
+            ObservationAction output;
             if (Instances.TryGetValue(enumType, out output))
             {
                 return output;
@@ -191,16 +191,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// The str.
         /// </param>
         /// <returns>
-        /// The <see cref="ObservableAction"/> .
+        /// The <see cref="ObservationAction"/> .
         /// </returns>
         /// <exception cref="SdmxSemmanticException">
         /// Throws Validation Exception
         /// </exception>
-        public static ObservableAction ParseString(string str)
+        public static ObservationAction ParseString(string str)
         {
-            foreach (ObservableAction currentQueryDetail in Values)
+            foreach (ObservationAction currentQueryDetail in Values)
             {
-                if (currentQueryDetail.ObservationAction.Equals(str, StringComparison.OrdinalIgnoreCase))
+                if (currentQueryDetail.ObsAction.Equals(str, StringComparison.OrdinalIgnoreCase))
                 {
                     return currentQueryDetail;
                 }
@@ -209,9 +209,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             var sb = new StringBuilder();
             string concat = string.Empty;
 
-            foreach (ObservableAction currentQueryDetail in Values)
+            foreach (ObservationAction currentQueryDetail in Values)
             {
-                sb.Append(concat + currentQueryDetail.ObservationAction);
+                sb.Append(concat + currentQueryDetail.ObsAction);
                 concat = ", ";
             }
 
