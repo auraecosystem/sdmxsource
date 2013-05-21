@@ -29,19 +29,19 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex
         /// <summary>
         /// Returns the suggested maximum response size or null if unspecified
         /// </summary>
-        /// <returns>
-        /// The suggested maximum response size
-        /// </returns>
-        int GetDefaultLimit();
+        int DefaultLimit
+        {
+            get;
+        }
 
         /// <summary>
         /// Returns the type of observations to be returned.<br>
         /// Defaults to ACTIVE
         /// </summary>
-        /// <returns>
-        /// The type of observations
-        /// </returns>
-        ObservationAction GetObservationAction();
+        ObservationAction ObservationAction
+        {
+            get;
+        }
 
         /// <summary>
         /// Returns true or false depending on the existence of explicit measures
@@ -55,10 +55,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex
         /// <summary>
         /// Returns the id of the dataset from which data will be returned or null if unspecified
         /// </summary>
-        /// <returns>
-        /// The id of the dataset
-        /// </returns>
-        string GetDatasetId();
+        string DatasetId
+        {
+            get;
+        }
 
         /// <summary>
         /// The id of the dataset requested should satisfy the condition implied by the operator this method returns. <br>
@@ -66,36 +66,36 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex
         /// should be returned.
         /// Defaults to EQUAL
         /// </summary>
-        /// <returns>
-        /// The id of the dataset
-        /// </returns>
-        TextSearch GetDatasetIdOperator();
+        TextSearch DatasetIdOperator
+        {
+            get;
+        }
 
         /// <summary>
         /// This method accomplishes the following criteria :match data based on when they were last updated <br>
         /// The date points to the start date or the range that the queried date must occur within and/ or to the end period of the range <br>
         /// It returns null if unspecified.
         /// </summary>
-        /// <returns>
-        /// The date points
-        /// </returns>
-        IList<ITimeRange> GetLastUpdatedDateTimeRange();
+        IList<ITimeRange> LastUpdatedDateTimeRange
+        {
+            get;
+        }
 
         /// <summary>
         /// Returns a list of selection groups. The list is empty if no selection groups have been added.
         /// </summary>
-        /// <returns>
-        /// The list of selection groups
-        /// </returns>
-        IList<IComplexDataQuerySelectionGroup> GetSelectionGroups();
+        IList<IComplexDataQuerySelectionGroup> SelectionGroups
+        {
+            get;
+        }
 
         /// <summary>
         /// Returns the Provision Agreement that the query is returning data for or null if unspecified
         /// </summary>
-        /// <returns>
-        /// The Provision Agreement
-        /// </returns>
-        IProvisionAgreementObject GetProvisionAgreement();
+        IProvisionAgreementObject ProvisionAgreement
+        {
+            get;
+        }
 
         #endregion
     }

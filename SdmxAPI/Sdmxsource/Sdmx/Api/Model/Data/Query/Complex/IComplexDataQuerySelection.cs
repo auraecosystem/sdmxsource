@@ -29,10 +29,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex
         /// Returns the component Id that the code selection(s) are for.  The component Id is either a referenece to a dimension
         /// or an attribute
         /// </summary>
-        /// <returns>
-        /// The component Id
-        /// </returns>
-        string GetComponentId();
+        string ComponentId
+        {
+            get;
+        }
 
         /// <summary>
         /// Returns the component value of the code that has been selected for the component.
@@ -40,18 +40,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex
         /// If more then one value exists then calling this method will result in a exception.
         /// Check that hasMultipleValues() returns false before calling this method
         /// </summary>
-        /// <returns>
-        /// The component value of the code
-        /// </returns>
-        IComplexComponentValue GetValue();
+        IComplexComponentValue Value
+        {
+            get;
+        }
 
         /// <summary>
         /// Returns all the code values that have been selected for this component
         /// </summary>
-        /// <returns>
-        /// The code values
-        /// </returns>
-        ISet<IComplexComponentValue> GetValues();
+        ISet<IComplexComponentValue> Values
+        {
+            get;
+        }
 
         /// <summary>
         /// Returns true if more then one value exists for this component

@@ -27,26 +27,26 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex
         /// <summary>
         /// Returns the value of the dimension or attribute
         /// </summary>
-        /// <returns>
-        /// The value of the dimension or attribute
-        /// </returns>
-        string GetValue();
+        string Value
+        {
+            get;
+        }
 
         /// <summary>
         /// Returns the operator to apply. Does not concern a dimension or time value
         /// </summary>
-        /// <returns>
-        /// The operator to apply
-        /// </returns>
-        TextSearch GetTextSearchOperator();
+        TextSearch TextSearchOperator
+        {
+            get;
+        }
 
         /// <summary>
         /// Returns the operator to apply.
         /// </summary>
-        /// <returns>
-        /// The operator to apply
-        /// </returns>
-        OrderedOperator GetOrderedOperator();
+        OrderedOperator OrderedOperator
+        {
+            get;
+        }
 
         #endregion
     }

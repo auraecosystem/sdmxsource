@@ -47,18 +47,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         /// <summary>
         /// Returns information about the response detail, and which referenced artefacts should be  referneced in the response
         /// </summary>
-        /// <returns>
-        /// The response detail
-        /// </returns>
-        IStructureQueryMetadata GetStructureQueryMetadata();
+        IStructureQueryMetadata StructureQueryMetadata
+        {
+            get;
+        }
 
         /// <summary>
         /// Returns the structure reference, which defines the agency, id, version and structure type of the structure being queried
         /// </summary>
-        /// <returns>
-        /// The structure reference
-        /// </returns>
-        IStructureReference GetStructureReference();
+        IStructureReference StructureReference
+        {
+            get;
+        }
 
         #endregion
     }

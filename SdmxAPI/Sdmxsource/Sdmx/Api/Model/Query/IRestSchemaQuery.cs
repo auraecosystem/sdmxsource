@@ -31,18 +31,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         ///  <li>Dataflow</li>
         ///  <li>Provision Agreement</li>
         /// </summary>
-        /// <returns>
-        /// The reference
-        /// </returns>
-        IStructureReference GetReference();
+        IStructureReference Reference
+        {
+            get;
+        }
 
         /// <summary>
         /// Returns the dimension at observation
         /// </summary>
-        /// <returns>
-        /// The dimension
-        /// </returns>
-        string GetDimAtObs();
+        string DimAtObs
+        {
+            get;
+        }
 
         /// <summary>
         /// For cross-sectional data validation, indicates whether observations are strongly typed

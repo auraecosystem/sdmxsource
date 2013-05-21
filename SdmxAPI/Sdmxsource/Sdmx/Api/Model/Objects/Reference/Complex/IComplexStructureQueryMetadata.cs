@@ -36,34 +36,34 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
         /// <summary>
         /// Returns the query detail for this structure query, can not be null
         /// </summary>
-        /// <returns>
-        /// The query detail
-        /// </returns>
-        ComplexStructureQueryDetail GetStructureQueryDetail();
+        ComplexStructureQueryDetail StructureQueryDetail
+        {
+            get;
+        }
 
         /// <summary>
         /// Returns the query details for the resolved references, can not be null
         /// </summary>
-        /// <returns>
-        /// The query details
-        /// </returns>
-        ComplexMaintainableQueryDetail GetReferencesQueryDetail();
+        ComplexMaintainableQueryDetail ReferencesQueryDetail
+        {
+            get;
+        }
 
         /// <summary>
         /// Returns the reference detail for this structure query, can not be null
         /// </summary>
-        /// <returns>
-        /// The reference detail
-        /// </returns>
-        StructureReferenceDetail GetStructureReferenceDetail();
+        StructureReferenceDetail StructureReferenceDetail
+        {
+            get;
+        }
 
         /// <summary>
         /// If STRUCTURE_REFERENCE_DETAIL == SPECIFIC, this method will return the specific structures for getting references, returns null otherwise
         /// </summary>
-        /// <returns>
-        /// The specific structures
-        /// </returns>
-        IList<SdmxStructureType> GetReferenceSpecificStructures();
+        IList<SdmxStructureType> ReferenceSpecificStructures
+        {
+            get;
+        }
 
         #endregion
     }
