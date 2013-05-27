@@ -6,7 +6,7 @@
 //   The Reststructure query factory implementation.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace SdmxQueryBuilder.Factory
+namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
 {
 
     #region Using Directives
@@ -14,8 +14,8 @@ namespace SdmxQueryBuilder.Factory
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using SdmxQueryBuilder.Builder;
-    using SdmxQueryBuilder.Model;
+    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder;
+    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
 
     #endregion
 

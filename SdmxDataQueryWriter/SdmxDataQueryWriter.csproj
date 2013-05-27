@@ -37,10 +37,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Builder\DataQueryBuilder.cs" />
-    <Compile Include="Manager\DataQueryBuilderManager.cs" />
-    <Compile Include="Factory\DataQueryFactory.cs" />
-    <Compile Include="Model\QueryMessageV2Format.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -65,7 +61,12 @@
       <Name>XObjects</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Builder\" />
+    <Folder Include="Factory\" />
+    <Folder Include="Manager\" />
+    <Folder Include="Model\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

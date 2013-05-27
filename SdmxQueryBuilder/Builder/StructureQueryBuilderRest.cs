@@ -6,7 +6,7 @@
 //   The Reststructure query builder implementation.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace SdmxQueryBuilder.Builder
+namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 {
     #region Using Directives
 

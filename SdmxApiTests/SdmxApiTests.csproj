@@ -125,10 +125,6 @@
       <Project>{D0203D8A-63F9-4914-B9DF-F4D7EF512276}</Project>
       <Name>SdmxDataParser</Name>
     </ProjectReference>
-    <ProjectReference Include="..\SdmxDataQueryWriter\SdmxDataQueryWriter.csproj">
-      <Project>{5F072C72-F6D4-4507-BB22-EBB8194FE7CF}</Project>
-      <Name>SdmxDataQueryWriter</Name>
-    </ProjectReference>
     <ProjectReference Include="..\SdmxEdiDataWriter\SdmxEdiDataWriter.csproj">
       <Project>{1C1B950E-B956-4644-8BED-ECCAF2568A91}</Project>
       <Name>SdmxEdiDataWriter</Name>
@@ -144,6 +140,10 @@
     <ProjectReference Include="..\SdmxObjects\SdmxObjects.csproj">
       <Project>{ECC53B22-BD93-49FF-8575-1DDFA2FE9A04}</Project>
       <Name>SdmxObjects</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SdmxQueryBuilder\SdmxQueryBuilder.csproj">
+      <Project>{F9407FC3-4D8E-4490-BEE7-0F055383624A}</Project>
+      <Name>SdmxQueryBuilder</Name>
     </ProjectReference>
     <ProjectReference Include="..\SdmxSourceUtil\SdmxSourceUtil.csproj">
       <Project>{206D467D-2C89-4FA4-826E-CEFDE000A334}</Project>

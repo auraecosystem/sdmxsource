@@ -26,8 +26,8 @@ namespace SdmxApiTests
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.QueryBuilder.Factory;
-    using Org.Sdmxsource.Sdmx.QueryBuilder.Model;
+    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory;
+    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.Query;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Util.Io;
