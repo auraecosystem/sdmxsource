@@ -141,8 +141,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </param>
         private static void BuildContact(ContactType contactType, IContact contact)
         {
-            ProcessTextTypes(contact.Departments, contactType.Department);
             ProcessTextTypes(contact.Name, contactType.Name);
+            ProcessTextTypes(contact.Departments, contactType.Department);
+            
             ProcessTextTypes(contact.Role, contactType.Role);
 
             if (contact.Email != null)
@@ -162,10 +163,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             if (contact.Uri != null)
             {
-                /* foreach */
                 foreach (string uriString in contact.Uri)
                 {
-                    contactType.URI.Add(new Uri(uriString));
+                    var uriBuilder = new UriBuilder(uriString);
+                    contactType.URI.Add(uriBuilder.Uri);
                 }
             }
 

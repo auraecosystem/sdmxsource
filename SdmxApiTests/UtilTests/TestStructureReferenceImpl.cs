@@ -223,6 +223,8 @@ namespace SdmxApiTests.UtilTests
             false)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).SSTSCONS", 
             SdmxStructureEnumType.Category, true)]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.1440.STS.SSTSCONS", 
+            SdmxStructureEnumType.Category, true)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.codelist.Code=ISO:CL_3166A2(1.0).AR", SdmxStructureEnumType.Code, true)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)", 
             SdmxStructureEnumType.Dsd, false)]

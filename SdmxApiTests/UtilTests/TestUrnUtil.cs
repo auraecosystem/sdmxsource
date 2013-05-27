@@ -54,6 +54,7 @@ namespace SdmxApiTests.UtilTests
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:STS(2.0).Sibling", new[] { "ESTAT", "STS", "Sibling" })]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:STS(2.0)", new[] { "ESTAT", "STS" })]
         [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).SSTSCONS", new [] { "ESTAT", "ESTAT_DATAFLOWS_SCHEME", "SSTSCONS" })]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.1440.STS.SSTSCONS", new [] { "ESTAT", "ESTAT_DATAFLOWS_SCHEME","14", "1440", "STS", "SSTSCONS" })]
         [TestCase("urn:sdmx:org.sdmx.infomodel.codelist.Code=ISO:CL_3166A2(1.0).AR", new [] { "ISO", "CL_3166A2", "AR" })]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)", new [] { "TFFS", "CRED_EXT_DEBT" })]
         ////[TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.BAD=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd, ExpectedException = typeof(SdmxSemmanticException))]

@@ -72,7 +72,7 @@ namespace ReUsingExamples.DataWriting
                 dataWriterEngine.WriteHeader(new HeaderImpl("ZZ9", "ZZ9"));
 
                 // start dataset
-                dataWriterEngine.StartDataset(dataStructure, null);
+                dataWriterEngine.StartDataset(null, dataStructure, null);
 
                 // write dataset attributes
                 dataWriterEngine.WriteAttributeValue("REV_NUM", "1");
