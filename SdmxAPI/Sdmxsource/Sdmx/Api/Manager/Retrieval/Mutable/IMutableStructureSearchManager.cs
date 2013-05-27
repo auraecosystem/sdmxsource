@@ -7,7 +7,6 @@
 //   If you do not accept this license, you are not allowed to make any use of this file.
 // </copyright>
 // -----------------------------------------------------------------------
-
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
 {
     using System.Collections.Generic;
@@ -15,6 +14,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
     /// <summary>
     /// The Mutable Structure Search Manager interface.
@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The <see cref="IMutableObjects"/>.
         /// </returns>
-        IMutableObjects GetMaintainables(IStructureQuery structureQuery);
+        IMutableObjects GetMaintainables(IRestStructureQuery structureQuery);
 
         /// <summary>
         /// Retrieves all structures that match the given query parameters in the list of query objects.  The list
