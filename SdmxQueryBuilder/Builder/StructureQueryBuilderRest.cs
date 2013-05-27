@@ -14,6 +14,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
     #endregion
 
@@ -28,13 +29,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         /// <summary>
         /// Builds a StructureQuery that matches the passed in format
         /// </summary>
-        /// <param name="query">
+        /// <param name="structureQuery">
         /// The query
         /// </param>
         /// <returns>
         /// The string
         /// </returns>
-        public string BuildStructureQuery(IStructureQuery structureQuery)
+        public string BuildStructureQuery(IRestStructureQuery structureQuery)
         {
             if (structureQuery == null)
             {

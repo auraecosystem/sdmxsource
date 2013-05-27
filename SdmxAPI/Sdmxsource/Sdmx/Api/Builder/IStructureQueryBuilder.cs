@@ -3,15 +3,13 @@
 // TODO: Update copyright text.
 // </copyright>
 // -----------------------------------------------------------------------
-
 namespace Org.Sdmxsource.Sdmx.Api.Builder
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
+    #region Using directives
 
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Query;
+
+    #endregion
 
     /// <summary>
     /// Responsible for building a Structure Query that can be used to query services external to the 
@@ -19,11 +17,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
     /// </summary>
     public interface IStructureQueryBuilder<T>
     {
+        #region Public Methods and Operators
+
         /// <summary>
         /// Builds a StructureQuery that matches the passed in format
         /// </summary>
         /// <param name="query"></param>
         /// <returns></returns>
-        T BuildStructureQuery(IStructureQuery query);
+        T BuildStructureQuery(IRestStructureQuery query);
+
+        #endregion
     }
 }

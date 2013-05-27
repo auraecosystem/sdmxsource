@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
         /// <returns>
         /// Representation of query in the desired format.
         /// </returns>
-        public T BuildStructureQuery<T>(IStructureQuery structureQuery, IStructureQueryFormat<T> structureQueryFormat)
+        public T BuildStructureQuery<T>(IRestStructureQuery structureQuery, IStructureQueryFormat<T> structureQueryFormat)
         {
             var builder = this._structureQueryFactory.GetStructureQueryBuilder(structureQueryFormat);
             if (builder != null)
