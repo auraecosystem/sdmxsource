@@ -53,6 +53,11 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(InMemoryRetrievalManager));
 
+        /// <summary>
+        /// The service retrieval manager
+        /// </summary>
+        protected static IServiceRetrievalManager _serviceRetrievalManager;
+
         #endregion
 
         #region Fields
@@ -66,6 +71,26 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         ///     The beans.
         /// </summary>
         private readonly ISdmxObjects _sdmxObjects;
+
+        private readonly ResultExtractor<IAgencyScheme> _agencySchemeExtractor = new ResultExtractor<IAgencyScheme>();
+        private readonly ResultExtractor<IAttachmentConstraintObject> _attachmentConstraintExtractor = new ResultExtractor<IAttachmentConstraintObject>(new MaintainableUtil<IAttachmentConstraintObject>());
+        private readonly ResultExtractor<ICategorisationObject> _categorisationExtractor = new ResultExtractor<ICategorisationObject>();
+        private readonly ResultExtractor<ICategorySchemeObject> _categorySchemeExtractor = new ResultExtractor<ICategorySchemeObject>(new MaintainableUtil<ICategorySchemeObject>());
+        private readonly ResultExtractor<ICodelistObject> _codelistExtractor = new ResultExtractor<ICodelistObject>(new MaintainableUtil<ICodelistObject>());
+        private readonly ResultExtractor<IConceptSchemeObject> _conceptSchemeExtractor = new ResultExtractor<IConceptSchemeObject>(new MaintainableUtil<IConceptSchemeObject>());
+        private readonly ResultExtractor<IContentConstraintObject> _contentConstraintExtractor = new ResultExtractor<IContentConstraintObject>(new MaintainableUtil<IContentConstraintObject>());
+        private readonly ResultExtractor<IDataConsumerScheme> _dataConsumerSchemeExtractor = new ResultExtractor<IDataConsumerScheme>();
+        private readonly ResultExtractor<IDataProviderScheme> _dataProviderSchemeExtractor = new ResultExtractor<IDataProviderScheme>();
+        private readonly ResultExtractor<IDataStructureObject> _dataStructureExtractor = new ResultExtractor<IDataStructureObject>(new MaintainableUtil<IDataStructureObject>());
+        private readonly ResultExtractor<IDataflowObject> _dataflowExtractor = new ResultExtractor<IDataflowObject>(new MaintainableUtil<IDataflowObject>());
+        private readonly ResultExtractor<IHierarchicalCodelistObject> _hierarchicalCodelistExtractor = new ResultExtractor<IHierarchicalCodelistObject>(new MaintainableUtil<IHierarchicalCodelistObject>());
+        private readonly ResultExtractor<IMetadataStructureDefinitionObject> _metadataStructureDefinitionExtractor = new ResultExtractor<IMetadataStructureDefinitionObject>(new MaintainableUtil<IMetadataStructureDefinitionObject>());
+        private readonly ResultExtractor<IMetadataFlow> _metadataFlowExtractor = new ResultExtractor<IMetadataFlow>(new MaintainableUtil<IMetadataFlow>());
+        private readonly ResultExtractor<IOrganisationUnitSchemeObject> _organisationUnitSchemeExtractor = new ResultExtractor<IOrganisationUnitSchemeObject>(new MaintainableUtil<IOrganisationUnitSchemeObject>());
+        private readonly ResultExtractor<IProcessObject> _processBeanExtractor = new ResultExtractor<IProcessObject>(new MaintainableUtil<IProcessObject>());
+        private readonly ResultExtractor<IProvisionAgreementObject> _provisionAgreementExtractor = new ResultExtractor<IProvisionAgreementObject>(new MaintainableUtil<IProvisionAgreementObject>());
+        private readonly ResultExtractor<IReportingTaxonomyObject> _reportingTaxonomyExtractor = new ResultExtractor<IReportingTaxonomyObject>(new MaintainableUtil<IReportingTaxonomyObject>());
+        private readonly ResultExtractor<IStructureSetObject> _structureSetExtractor = new ResultExtractor<IStructureSetObject>(new MaintainableUtil<IStructureSetObject>());
 
         #endregion
 
@@ -162,6 +187,19 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
             }
         }
 
+
+        /// <summary>
+        /// If set then will be used to create stubs
+        /// </summary>
+        /// <param name="serviceRetrievalManager">
+        /// The service retrieval manager
+        /// </param>
+        public void SetServiceRetrievalManager(IServiceRetrievalManager serviceRetrievalManager)
+        {
+            _serviceRetrievalManager = serviceRetrievalManager;
+        }
+
+
         /// <summary>
         /// The get agency.
         /// </summary>
@@ -200,6 +238,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         /// <summary>
+        /// Returns a single agency scheme , this expects the ref object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="IAgencyScheme"/> .
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented.
+        /// </exception>
+        public virtual IAgencyScheme GetAgencySchemeObject(IMaintainableRefObject xref, bool returnStub)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// The get agency scheme beans.
         /// </summary>
         /// <param name="xref">
@@ -211,6 +271,24 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         public virtual ISet<IAgencyScheme> GetAgencySchemeObjects(IMaintainableRefObject xref)
         {
             return this._sdmxObjects.GetAgenciesSchemes(xref);
+        }
+
+        /// <summary>
+        /// Returns AgencySchemeObjects that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all AgencySchemeObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// Set of sdmxObjects that match the search criteria
+        /// </returns>
+        public virtual ISet<IAgencyScheme> GetAgencySchemeObjects(IMaintainableRefObject xref, bool returnStub)
+        {
+            return this._agencySchemeExtractor.FilterResults(this._sdmxObjects.GetAgenciesSchemes(xref), false, returnStub);
         }
 
         /// <summary>
@@ -229,6 +307,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         /// <summary>
+        /// Returns a single attachment constraint, this expects the ref object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="IAttachmentConstraintObject"/> .
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented.
+        /// </exception>
+        public virtual IAttachmentConstraintObject GetAttachmentConstraint(IMaintainableRefObject xref, bool returnStub)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// The get attachment constraints.
         /// </summary>
         /// <param name="xref">
@@ -240,6 +340,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         public virtual ISet<IAttachmentConstraintObject> GetAttachmentConstraints(IMaintainableRefObject xref)
         {
             return this._sdmxObjects.GetAttachmentConstraints(xref);
+        }
+
+        /// <summary>
+        /// Returns AttachmentConstraintBeans that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all CodelistObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnLatest">
+        /// If true then the latest versions of the structures that match the query will be returned.  If version information is supplied
+        /// then it will be ignored
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// set of sdmxObjects that match the search criteria
+        /// </returns>
+        public virtual ISet<IAttachmentConstraintObject> GetAttachmentConstraints(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        {
+            return this._attachmentConstraintExtractor.FilterResults(this._sdmxObjects.GetAttachmentConstraints(xref), returnLatest, returnStub);
         }
 
         /// <summary>
@@ -258,6 +380,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         /// <summary>
+        /// Returns a single Categorisation, this expects the ref object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="ICategorisationObject"/> .
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented.
+        /// </exception>
+        public virtual ICategorisationObject GetCategorisation(IMaintainableRefObject xref, bool returnStub)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// The get categorisation beans.
         /// </summary>
         /// <param name="xref">
@@ -269,6 +413,24 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         public virtual ISet<ICategorisationObject> GetCategorisationObjects(IMaintainableRefObject xref)
         {
             return this._sdmxObjects.GetCategorisations(xref);
+        }
+
+        /// <summary>
+        /// Returns CategorisationObjects that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all CodelistObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// Set of sdmxObjects that match the search criteria
+        /// </returns>
+        public virtual ISet<ICategorisationObject> GetCategorisationObjects(IMaintainableRefObject xref, bool returnStub)
+        {
+            return this._categorisationExtractor.FilterResults(this._sdmxObjects.GetCategorisations(xref), false, returnStub);
         }
 
         /// <summary>
@@ -287,6 +449,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         /// <summary>
+        /// Returns a single CategoryScheme , this expects the ref object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="ICategorySchemeObject"/> .
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented.
+        /// </exception>
+        public virtual ICategorySchemeObject GetCategoryScheme(IMaintainableRefObject xref, bool returnStub)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// The get category scheme beans.
         /// </summary>
         /// <param name="xref">
@@ -298,6 +482,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         public virtual ISet<ICategorySchemeObject> GetCategorySchemeObjects(IMaintainableRefObject xref)
         {
             return this._sdmxObjects.GetCategorySchemes(xref);
+        }
+
+        /// <summary>
+        /// Returns CategorySchemeObjects that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all CategorySchemeObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnLatest">
+        /// If true then the latest versions of the structures that match the query will be returned.  If version information is supplied
+        /// then it will be ignored
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// Set of sdmxObjects that match the search criteria
+        /// </returns>
+        public virtual ISet<ICategorySchemeObject> GetCategorySchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        {
+            return this._categorySchemeExtractor.FilterResults(this._sdmxObjects.GetCategorySchemes(xref), returnLatest, returnStub);
         }
 
         /// <summary>
@@ -316,6 +522,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         /// <summary>
+        /// Returns a single CodeList , this expects the reference object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="ICodelistObject"/> .
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented.
+        /// </exception>
+        public virtual ICodelistObject GetCodelist(IMaintainableRefObject xref, bool returnStub)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// The get codelist beans.
         /// </summary>
         /// <param name="xref">
@@ -327,6 +555,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         public virtual ISet<ICodelistObject> GetCodelistObjects(IMaintainableRefObject xref)
         {
             return this._sdmxObjects.GetCodelists(xref);
+        }
+
+        /// <summary>
+        /// Returns CodelistObjects that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all CodelistObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnLatest">
+        /// If true then the latest versions of the structures that match the query will be returned.  If version information is supplied
+        /// then it will be ignored
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// Set of sdmxObjects that match the search criteria
+        /// </returns>
+        public virtual ISet<ICodelistObject> GetCodelistObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        {
+            return this._codelistExtractor.FilterResults(this._sdmxObjects.GetCodelists(xref), returnLatest, returnStub);
         }
 
         /// <summary>
@@ -345,6 +595,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         /// <summary>
+        /// Returns a single ConceptScheme , this expects the ref object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="IConceptSchemeObject"/> .
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented.
+        /// </exception>
+        public virtual IConceptSchemeObject GetConceptScheme(IMaintainableRefObject xref, bool returnStub)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// The get concept scheme beans.
         /// </summary>
         /// <param name="xref">
@@ -356,6 +628,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         public virtual ISet<IConceptSchemeObject> GetConceptSchemeObjects(IMaintainableRefObject xref)
         {
             return this._sdmxObjects.GetConceptSchemes(xref);
+        }
+
+        /// <summary>
+        /// Returns ConceptSchemeObjects that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all ConceptSchemeObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnLatest">
+        /// If true then the latest versions of the structures that match the query will be returned.  If version information is supplied
+        /// then it will be ignored
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// Set of sdmxObjects that match the search criteria
+        /// </returns>
+        public virtual ISet<IConceptSchemeObject> GetConceptSchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        {
+            return this._conceptSchemeExtractor.FilterResults(this._sdmxObjects.GetConceptSchemes(xref), returnLatest, returnStub);
         }
 
         /// <summary>
@@ -374,6 +668,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         /// <summary>
+        /// Returns a single content constraint, this expects the ref object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="IContentConstraintObject"/> .
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented.
+        /// </exception>
+        public virtual IContentConstraintObject GetContentConstraint(IMaintainableRefObject xref, bool returnStub)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// The get content constraints.
         /// </summary>
         /// <param name="xref">
@@ -385,6 +701,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         public virtual ISet<IContentConstraintObject> GetContentConstraints(IMaintainableRefObject xref)
         {
             return this._sdmxObjects.GetContentConstraintObjects(xref);
+        }
+
+        /// <summary>
+        /// Returns ContentConstraintObjects that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all CodelistObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnLatest">
+        /// If true then the latest versions of the structures that match the query will be returned.  If version information is supplied
+        /// then it will be ignored
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// Set of sdmxObjects that match the search criteria
+        /// </returns>
+        public virtual ISet<IContentConstraintObject> GetContentConstraints(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        {
+            return this._contentConstraintExtractor.FilterResults(this._sdmxObjects.GetContentConstraintObjects(xref), returnLatest, returnStub);
         }
 
         /// <summary>
@@ -403,6 +741,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         /// <summary>
+        /// Returns a single data consumer scheme , this expects the ref object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="IDataConsumerScheme"/> .
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented.
+        /// </exception>
+        public virtual IDataConsumerScheme GetDataConsumerSchemeObject(IMaintainableRefObject xref, bool returnStub)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// The get data consumer scheme beans.
         /// </summary>
         /// <param name="xref">
@@ -414,6 +774,24 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         public virtual ISet<IDataConsumerScheme> GetDataConsumerSchemeObjects(IMaintainableRefObject xref)
         {
             return this._sdmxObjects.GetDataConsumerSchemes(xref);
+        }
+
+        /// <summary>
+        /// Returns DataConsumerSchemeObjects that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all DataConsumerSchemeObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// Set of sdmxObjects that match the search criteria
+        /// </returns>
+        public virtual ISet<IDataConsumerScheme> GetDataConsumerSchemeObjects(IMaintainableRefObject xref, bool returnStub)
+        {
+            return this._dataConsumerSchemeExtractor.FilterResults(this._sdmxObjects.GetDataConsumerSchemes(xref), false, returnStub);
         }
 
         /// <summary>
@@ -432,6 +810,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         /// <summary>
+        /// Returns a single data provider scheme , this expects the ref object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="IDataProviderScheme"/> .
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented.
+        /// </exception>
+        public virtual IDataProviderScheme GetDataProviderSchemeObject(IMaintainableRefObject xref, bool returnStub)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// The get data provider scheme beans.
         /// </summary>
         /// <param name="xref">
@@ -443,6 +843,24 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         public virtual ISet<IDataProviderScheme> GetDataProviderSchemeObjects(IMaintainableRefObject xref)
         {
             return this._sdmxObjects.GetDataProviderSchemes(xref);
+        }
+
+        /// <summary>
+        /// Returns DataProviderSchemeObjects that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all DataProviderSchemeObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// Set of sdmxObjects that match the search criteria
+        /// </returns>
+        public virtual ISet<IDataProviderScheme> GetDataProviderSchemeObjects(IMaintainableRefObject xref, bool returnStub)
+        {
+            return this._dataProviderSchemeExtractor.FilterResults(this._sdmxObjects.GetDataProviderSchemes(xref), false, returnStub);
         }
 
         /// <summary>
@@ -461,6 +879,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         /// <summary>
+        /// Returns a single DataStructure.
+        /// This expects the ref object to contain all the attributes required to uniquely identify the object.
+        /// If version information is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="IDataStructureObject"/> .
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented.
+        /// </exception>
+        public virtual IDataStructureObject GetDataStructure(IMaintainableRefObject xref, bool returnStub)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// The get data structure beans.
         /// </summary>
         /// <param name="xref">
@@ -472,6 +912,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         public virtual ISet<IDataStructureObject> GetDataStructureObjects(IMaintainableRefObject xref)
         {
             return this._sdmxObjects.GetDataStructures(xref);
+        }
+
+        /// <summary>
+        /// Returns DataStructureObjects that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all DataStructureObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnLatest">
+        /// If true then the latest versions of the structures that match the query will be returned.  If version information is supplied
+        /// then it will be ignored
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// Set of sdmxObjects that match the search criteria
+        /// </returns>
+        public virtual ISet<IDataStructureObject> GetDataStructureObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        {
+            return this._dataStructureExtractor.FilterResults(this._sdmxObjects.GetDataStructures(xref), returnLatest, returnStub);
         }
 
         /// <summary>
@@ -490,6 +952,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         /// <summary>
+        /// Returns a single Dataflow , this expects the ref object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="IDataflowObject"/> .
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented.
+        /// </exception>
+        public virtual IDataflowObject GetDataflow(IMaintainableRefObject xref, bool returnStub)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// The get dataflow beans.
         /// </summary>
         /// <param name="xref">
@@ -501,6 +985,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         public virtual ISet<IDataflowObject> GetDataflowObjects(IMaintainableRefObject xref)
         {
             return this._sdmxObjects.GetDataflows(xref);
+        }
+
+        /// <summary>
+        /// Returns DataflowObjects that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all DataflowObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnLatest">
+        /// If true then the latest versions of the structures that match the query will be returned.  If version information is supplied
+        /// then it will be ignored
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// Set of sdmxObjects that match the search criteria
+        /// </returns>
+        public virtual ISet<IDataflowObject> GetDataflowObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        {
+            return this._dataflowExtractor.FilterResults(this._sdmxObjects.GetDataflows(xref), returnLatest, returnStub);
         }
 
         /// <summary>
@@ -519,6 +1025,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         /// <summary>
+        /// Returns a single HierarchicCodeList , this expects the ref object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="IHierarchicalCodelistObject"/> .
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented.
+        /// </exception>
+        public virtual IHierarchicalCodelistObject GetHierarchicCodeList(IMaintainableRefObject xref, bool returnStub)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// The get hierarchic code list beans.
         /// </summary>
         /// <param name="xref">
@@ -533,20 +1061,45 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         /// <summary>
-        /// The get maintainable.
+        /// Returns HierarchicalCodelistObjects that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all HierarchicalCodelistObjects
         /// </summary>
-        /// <param name="query">
-        /// The query.
+        /// <param name="xref">
+        /// The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnLatest">
+        /// If true then the latest versions of the structures that match the query will be returned.  If version information is supplied
+        /// then it will be ignored
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
         /// </param>
         /// <returns>
-        /// The <see cref="IMaintainableObject"/>.
+        /// Set of sdmxObjects that match the search criteria
         /// </returns>
-        /// <exception cref="SdmxNotImplementedException">
-        /// </exception>
-        public virtual IMaintainableObject GetMaintainable(IStructureReference query)
+        public virtual ISet<IHierarchicalCodelistObject> GetHierarchicCodeListObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
-            IMaintainableRefObject xref = query.MaintainableReference;
-            switch (query.MaintainableStructureEnumType.EnumType)
+            return this._hierarchicalCodelistExtractor.FilterResults(this._sdmxObjects.GetHierarchicalCodelists(xref), returnLatest, returnStub);
+        }
+
+        /// <summary>
+        /// Gets a maintainable defined by the StructureQueryObject parameter.
+        ///     <p/>
+        ///     Expects only ONE maintainable to be returned from this query
+        /// </summary>
+        /// <param name="sRref">
+        /// The query.
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="IMaintainableObject"/> .
+        /// </returns>
+        public virtual IMaintainableObject GetMaintainable(IStructureReference sRref, bool returnStub)
+        {
+            IMaintainableRefObject xref = sRref.MaintainableReference;
+            switch (sRref.MaintainableStructureEnumType.EnumType)
             {
                 case SdmxStructureEnumType.AgencyScheme:
                     return this.GetAgencySchemeObject(xref);
@@ -587,9 +1140,10 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
                 case SdmxStructureEnumType.ProvisionAgreement:
                     return this.GetProvisionAgreementObject(xref);
                 default:
-                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, query.TargetReference);
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, sRref.TargetReference);
             }
         }
+
 
         /// <summary>
         /// The get maintainable with references.
@@ -625,6 +1179,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         /// <summary>
+        /// Returns a single MetadataStructure , this expects the ref object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="IMetadataStructureDefinitionObject"/> .
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented.
+        /// </exception>
+        public virtual IMetadataStructureDefinitionObject GetMetadataStructure(IMaintainableRefObject xref, bool returnStub)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// The get metadata structure beans.
         /// </summary>
         /// <param name="xref">
@@ -636,6 +1212,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         public virtual ISet<IMetadataStructureDefinitionObject> GetMetadataStructureObjects(IMaintainableRefObject xref)
         {
             return this._sdmxObjects.GetMetadataStructures(xref);
+        }
+
+        /// <summary>
+        /// Returns MetadataStructureObjects that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all MetadataStructureObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnLatest">
+        /// If true then the latest versions of the structures that match the query will be returned.  If version information is supplied
+        /// then it will be ignored
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// Set of sdmxObjects that match the search criteria
+        /// </returns>
+        public virtual ISet<IMetadataStructureDefinitionObject> GetMetadataStructureObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        {
+            return this._metadataStructureDefinitionExtractor.FilterResults(this._sdmxObjects.GetMetadataStructures(xref), returnLatest, returnStub);
         }
 
         /// <summary>
@@ -654,6 +1252,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         /// <summary>
+        /// Returns a single Metadataflow , this expects the ref object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="IMetadataFlow"/> .
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented.
+        /// </exception>
+        public virtual IMetadataFlow GetMetadataflow(IMaintainableRefObject xref, bool returnStub)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// The get metadataflow beans.
         /// </summary>
         /// <param name="xref">
@@ -665,6 +1285,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         public virtual ISet<IMetadataFlow> GetMetadataflowObjects(IMaintainableRefObject xref)
         {
             return this._sdmxObjects.GetMetadataflows(xref);
+        }
+
+        /// <summary>
+        /// Returns MetadataFlowObjects that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all MetadataFlowObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnLatest">
+        /// If true then the latest versions of the structures that match the query will be returned.  If version information is supplied
+        /// then it will be ignored
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// Set of sdmxObjects that match the search criteria
+        /// </returns>
+        public virtual ISet<IMetadataFlow> GetMetadataflowObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        {
+            return this._metadataFlowExtractor.FilterResults(this._sdmxObjects.GetMetadataflows(xref), returnLatest, returnStub);
         }
 
         /// <summary>
@@ -694,6 +1336,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         /// <summary>
+        /// Returns a single organisation unit scheme, this expects the ref object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="IOrganisationUnitSchemeObject"/> .
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented.
+        /// </exception>
+        public virtual IOrganisationUnitSchemeObject GetOrganisationUnitScheme(IMaintainableRefObject xref, bool returnStub)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// The get organisation unit scheme beans.
         /// </summary>
         /// <param name="xref">
@@ -705,6 +1369,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         public virtual ISet<IOrganisationUnitSchemeObject> GetOrganisationUnitSchemeObjects(IMaintainableRefObject xref)
         {
             return this._sdmxObjects.GetOrganisationUnitSchemes(xref);
+        }
+
+        /// <summary>
+        /// Returns OrganisationUnitSchemeObjects that match the parameters in the ref object.  If the ref object is null or 
+        /// has no attributes set, then this will be interpreted as a search for all OrganisationUnitSchemeObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnLatest">
+        /// If true then the latest versions of the structures that match the query will be returned.  If version information is supplied
+        /// then it will be ignored
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// Set of sdmxObjects that match the search criteria
+        /// </returns>
+        public virtual ISet<IOrganisationUnitSchemeObject> GetOrganisationUnitSchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        {
+            return this._organisationUnitSchemeExtractor.FilterResults(this._sdmxObjects.GetOrganisationUnitSchemes(xref), returnLatest, returnStub);
         }
 
         /// <summary>
@@ -723,6 +1409,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         /// <summary>
+        /// Returns a process bean, this expects the ref object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="IProcessObject"/> .
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented.
+        /// </exception>
+        public virtual IProcessObject GetProcessObject(IMaintainableRefObject xref, bool returnStub)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// The get process beans.
         /// </summary>
         /// <param name="xref">
@@ -734,6 +1442,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         public virtual ISet<IProcessObject> GetProcessObjects(IMaintainableRefObject xref)
         {
             return this._sdmxObjects.GetProcesses(xref);
+        }
+
+        /// <summary>
+        /// Returns ProcessObjects that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all ProcessObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnLatest">
+        /// If true then the latest versions of the structures that match the query will be returned.  If version information is supplied
+        /// then it will be ignored
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// Set of sdmxObjects that match the search criteria
+        /// </returns>
+        public virtual ISet<IProcessObject> GetProcessObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        {
+            return this._processBeanExtractor.FilterResults(this._sdmxObjects.GetProcesses(xref), returnLatest, returnStub);
         }
 
         /// <summary>
@@ -752,6 +1482,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         /// <summary>
+        /// Returns a provision agreement bean, this expects the ref object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="IProvisionAgreementObject"/> .
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented.
+        /// </exception>
+        public virtual IProvisionAgreementObject GetProvisionAgreementObject(IMaintainableRefObject xref, bool returnStub)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// The get provision agreement beans.
         /// </summary>
         /// <param name="xref">
@@ -763,6 +1515,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         public virtual ISet<IProvisionAgreementObject> GetProvisionAgreementObjects(IMaintainableRefObject xref)
         {
             return this._sdmxObjects.GetProvisionAgreements(xref);
+        }
+
+        /// <summary>
+        /// Returns ProvisionAgreementObjects that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all ProvisionAgreementObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnLatest">
+        /// If true then the latest versions of the structures that match the query will be returned.  If version information is supplied
+        /// then it will be ignored
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// Set of sdmxObjects that match the search criteria
+        /// </returns>
+        public virtual ISet<IProvisionAgreementObject> GetProvisionAgreementObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        {
+            return this._provisionAgreementExtractor.FilterResults(this._sdmxObjects.GetProvisionAgreements(xref), returnLatest, returnStub);
         }
 
         /// <summary>
@@ -781,6 +1555,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         /// <summary>
+        /// Returns a reporting taxonomy bean, this expects the ref object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
+        /// </param>
+        /// <param name="returnStub">
+        ///  If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="IReportingTaxonomyObject"/> .
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented.
+        /// </exception>
+        public virtual IReportingTaxonomyObject GetReportingTaxonomy(IMaintainableRefObject xref, bool returnStub)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// The get reporting taxonomy beans.
         /// </summary>
         /// <param name="xref">
@@ -792,6 +1588,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         public virtual ISet<IReportingTaxonomyObject> GetReportingTaxonomyObjects(IMaintainableRefObject xref)
         {
             return this._sdmxObjects.GetReportingTaxonomys(xref);
+        }
+
+        /// <summary>
+        /// Returns ReportingTaxonomyObjects that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all ReportingTaxonomyObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnLatest">
+        /// If true then the latest versions of the structures that match the query will be returned.  If version information is supplied
+        /// then it will be ignored
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// Set of sdmxObjects that match the search criteria
+        /// </returns>
+        public virtual ISet<IReportingTaxonomyObject> GetReportingTaxonomyObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        {
+            return this._reportingTaxonomyExtractor.FilterResults(this._sdmxObjects.GetReportingTaxonomys(xref), returnLatest, returnStub);
         }
 
         /// <summary>
@@ -810,6 +1628,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         /// <summary>
+        /// Returns a structure set bean, this expects the ref object to contain
+        /// all the attributes required to uniquely identify the object.  If version information
+        /// is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="IStructureSetObject"/> .
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented.
+        /// </exception>
+        public virtual IStructureSetObject GetStructureSet(IMaintainableRefObject xref, bool returnStub)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// The get structure set beans.
         /// </summary>
         /// <param name="xref">
@@ -821,6 +1661,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         public virtual ISet<IStructureSetObject> GetStructureSetObjects(IMaintainableRefObject xref)
         {
             return this._sdmxObjects.GetStructureSets(xref);
+        }
+
+        /// <summary>
+        /// Returns StructureSetObjects that match the parameters in the ref object.  If the ref object is null or
+        /// has no attributes set, then this will be interpreted as a search for all StructureSetObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnLatest">
+        /// If true then the latest versions of the structures that match the query will be returned.  If version information is supplied
+        /// then it will be ignored
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// Set of sdmxObjects that match the search criteria
+        /// </returns>
+        public virtual ISet<IStructureSetObject> GetStructureSetObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        {
+            return this._structureSetExtractor.FilterResults(this._sdmxObjects.GetStructureSets(xref), returnLatest, returnStub);
         }
 
         /// <summary>
@@ -989,5 +1851,89 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         }
 
         #endregion
+
+
+        #region Internal Classes
+
+        /// <summary>
+        /// TODO
+        /// </summary>
+        /// <typeparam name="T">
+        /// The maintainable object
+        /// </typeparam>
+        /* @SuppressWarnings("deprecation")*/
+        private class ResultExtractor<T> where T : IMaintainableObject
+        {
+            #region Fields
+
+            private readonly MaintainableUtil<T> _maintainableUtil;
+
+            #endregion
+
+
+            #region Constructors and Destructors
+
+            /// <summary>
+            /// Initializes a new instance of the <see cref="ResultExtractor"/> class.
+            ///     Default constructor
+            /// </summary>
+            public ResultExtractor()
+            {
+            }
+
+            /// <summary>
+            /// Initializes a new instance of the <see cref="ResultExtractor"/> class.
+            /// </summary>
+            /// <param name="maintainableUtil">
+            /// The maintainable util
+            /// </param>
+		    public ResultExtractor(MaintainableUtil<T> maintainableUtil) 
+            {
+			    this._maintainableUtil = maintainableUtil;
+		    }
+
+            #endregion
+
+            /// <summary>
+            /// TODO
+            /// </summary>
+            /// <param name="results">
+            /// The results set
+            /// </param>
+            /// <param name="returnLatest">
+            /// If true then the latest versions of the structures that match the query will be returned.  If version information is supplied
+            /// then it will be ignored
+            /// </param>
+            /// <param name="returnStub">
+            /// If true then a stub object will be returned
+            /// </param>
+            /// <returns>
+            /// The set of maintainable objects
+            /// </returns>
+            public ISet<T> FilterResults(ISet<T> results, bool returnLatest, bool returnStub) 
+            {
+
+			    if(returnLatest && this._maintainableUtil != null) 
+                {
+				    results = this._maintainableUtil.FilterCollectionGetLatestOfType(results);
+			    }
+
+			    if(returnStub && _serviceRetrievalManager != null) 
+                {
+				    ISet<T> newSet = new HashSet<T>();
+				    foreach(T result in results) 
+                    {
+					    newSet.Add((T)_serviceRetrievalManager.CreateStub(result));
+				    }
+
+				    results = newSet;
+			    }
+
+			    return results;
+		    }
+	    }
+
+        #endregion
+
     }
 }
