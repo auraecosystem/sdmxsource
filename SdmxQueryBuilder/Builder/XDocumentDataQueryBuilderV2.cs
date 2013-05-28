@@ -1,5 +1,5 @@
-// --------------------------------------------------------------------------------------------------------------------
-// <copyright file="DataQueryBuilder.cs" company="Eurostat">
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="XDocumentDataQueryBuilderV2.cs" company="Eurostat">
 //   Date Created : 2013-04-02
 //   //   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
 //   //   Licensed under the European Union Public License (EUPL) version 1.1. 
@@ -9,8 +9,10 @@
 //   The data query builder.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.QueryBuilder.Builder
+namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 {
+    #region Using Directives
+
     using System;
     using System.Collections.Generic;
     using System.Xml.Linq;
@@ -21,14 +23,15 @@ namespace Org.Sdmxsource.Sdmx.QueryBuilder.Builder
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
 
     using QueryMessageType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.message.QueryMessageType;
 
+    #endregion
+
     /// <summary>
-    ///     The data query builder.
+    /// The data query builder.
     /// </summary>
-    public class DataQueryBuilder : IDataQueryBuilder<XDocument>
+    public class XDocumentDataQueryBuilderV2 : IDataQueryBuilder<XDocument>
     {
         #region Constants
 
@@ -38,6 +41,7 @@ namespace Org.Sdmxsource.Sdmx.QueryBuilder.Builder
         private const string UnknownId = "UNKNOWN";
 
         #endregion
+
 
         #region Fields
 
@@ -53,11 +57,11 @@ namespace Org.Sdmxsource.Sdmx.QueryBuilder.Builder
 
         #endregion
 
+
         #region Constructors and Destructors
 
-       
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataQueryBuilder"/> class.
+        /// Initializes a new instance of the <see cref="XDocumentDataQueryBuilderV2"/> class.
         /// </summary>
         /// <param name="header">
         /// The header.
@@ -65,13 +69,14 @@ namespace Org.Sdmxsource.Sdmx.QueryBuilder.Builder
         /// <param name="headerXmlBuilder">
         /// The header Xml Builder.
         /// </param>
-        public DataQueryBuilder(IHeader header, IBuilder<HeaderType, IHeader> headerXmlBuilder)
+        public XDocumentDataQueryBuilderV2(IHeader header, IBuilder<HeaderType, IHeader> headerXmlBuilder)
         {
             this._headerXmlBuilder = headerXmlBuilder;
             this._header = header;
         }
 
         #endregion
+
 
         #region Public Methods and Operators
 
@@ -97,6 +102,7 @@ namespace Org.Sdmxsource.Sdmx.QueryBuilder.Builder
         }
 
         #endregion
+
 
         #region Methods
 

@@ -26,6 +26,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Query
         /// <param name="structureQueryFormat">The required format</param>
         /// <typeparam name="T">Generic type parameter.</typeparam>
         /// <returns>Representation of query in the desired format.</returns>
-        T BuildStructureQuery<T>(IStructureQuery structureQuery, IStructureQueryFormat<T> structureQueryFormat);
+        T BuildStructureQuery<T>(IRestStructureQuery structureQuery, IStructureQueryFormat<T> structureQueryFormat);
     }
 }

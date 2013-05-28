@@ -6,7 +6,7 @@
 //   The rest query format implementation.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace SdmxQueryBuilder.Model
+namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model
 {
 
     #region Using Directives

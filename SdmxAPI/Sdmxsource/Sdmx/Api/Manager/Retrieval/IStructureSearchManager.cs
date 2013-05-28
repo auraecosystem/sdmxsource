@@ -6,7 +6,6 @@
 //   Provides methods to perform complex searches for structures
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
 {
     #region Using directives
@@ -17,6 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
     #endregion
 
@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <returns>
         /// The <see cref="ISdmxObjects"/> .
         /// </returns>
-        ISdmxObjects GetMaintainables(IStructureQuery structureQuery);
+        ISdmxObjects GetMaintainables(IRestStructureQuery structureQuery);
 
         /// <summary>
         /// Retrieves all structures that match the given query parameters in the list of query objects.  The list

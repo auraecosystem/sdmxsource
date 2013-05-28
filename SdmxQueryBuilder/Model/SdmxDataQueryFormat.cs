@@ -6,15 +6,12 @@
 //   The sdmxdata query format implementation.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace SdmxQueryBuilder.Model
+namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model
 {
 
     #region Using Directives
 
     using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;

@@ -1,12 +1,12 @@
 ﻿// --------------------------------------------------------------------------------------------------------------------
-// <copyright file="SdmxQueryBuilder.cs" company="EUROSTAT">
+// <copyright file="DataQueryBuilderRest.cs" company="EUROSTAT">
 //   TODO
 // </copyright>
 // <summary>
 //   The query builder implementation.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace SdmxQueryBuilder.Builder
+namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 {
     #region Using Directives
 

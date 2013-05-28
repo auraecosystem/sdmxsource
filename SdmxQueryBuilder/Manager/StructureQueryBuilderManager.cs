@@ -6,7 +6,7 @@
 //   The structure query builder manager implementation.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace SdmxQueryBuilder.Manager
+namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
 {
 
     #region Using Directives
@@ -32,7 +32,7 @@ namespace SdmxQueryBuilder.Manager
         #endregion
 
 
-        #region Public Methods and Operators
+        #region Constructors and Destructors
 
         /// <summary>
         /// Set the structure query factory
@@ -45,14 +45,27 @@ namespace SdmxQueryBuilder.Manager
             this._structureQueryFactory = structureQueryFactory;
         }
 
+        #endregion
+
+
+        #region Public Methods and Operators
+
         /// <summary>
         /// Builds a structure query in the requested format
         /// </summary>
-        /// <param name="structureQuery">The query to build a representation of</param>
-        /// <param name="structureQueryFormat">The required format</param>
-        /// <typeparam name="T">Generic type parameter.</typeparam>
-        /// <returns>Representation of query in the desired format.</returns>
-        public T BuildStructureQuery<T>(IStructureQuery structureQuery, IStructureQueryFormat<T> structureQueryFormat)
+        /// <param name="structureQuery">
+        /// The query to build a representation of
+        /// </param>
+        /// <param name="structureQueryFormat">
+        /// The required format
+        /// </param>
+        /// <typeparam name="T">
+        /// Generic type parameter.
+        /// </typeparam>
+        /// <returns>
+        /// Representation of query in the desired format.
+        /// </returns>
+        public T BuildStructureQuery<T>(IRestStructureQuery structureQuery, IStructureQueryFormat<T> structureQueryFormat)
         {
             var builder = this._structureQueryFactory.GetStructureQueryBuilder(structureQueryFormat);
             if (builder != null)

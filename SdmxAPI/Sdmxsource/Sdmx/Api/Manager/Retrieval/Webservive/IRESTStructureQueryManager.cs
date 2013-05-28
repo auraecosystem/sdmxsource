@@ -6,7 +6,6 @@
 //   The REST Structure Query Manager is responsible for sending a REST query message to a REST Uri
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Webservive
 {
     #region Using directives
@@ -14,7 +13,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Webservive
     using System;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
     #endregion
 
@@ -37,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Webservive
         /// <returns>
         /// The <see cref="ISdmxObjects"/> .
         /// </returns>
-        ISdmxObjects BrokerStructureQuery(IStructureQuery query, Uri restUrl);
+        ISdmxObjects BrokerStructureQuery(IRestStructureQuery query, Uri restUrl);
 
         #endregion
     }
