@@ -315,17 +315,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// </returns>
         IMaintainableMutableObject GetMutableMaintainable(IStructureReference query);
 
-        /// <summary>
-        /// Gets a set of maintainable objects which includes the maintainable(s) being queried for, defined by the StructureQueryObject parameter,
-        ///     and all the objects that are cross referenced by either the returned maintainable or any other maintainable in the returned set.
-        /// </summary>
-        /// <param name="query">
-        /// - containing both the referenced structure type and the attributes for that structure
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet{IMaintainableMutableObject}"/> .
-        /// </returns>
-        ISet<IMaintainableMutableObject> GetMutableMaintainableWithReferences(IStructureReference query);
+        ///// <summary>
+        ///// Gets a set of maintainable objects which includes the maintainable(s) being queried for, defined by the StructureQueryObject parameter,
+        /////     and all the objects that are cross referenced by either the returned maintainable or any other maintainable in the returned set.
+        ///// </summary>
+        ///// <param name="query">
+        ///// - containing both the referenced structure type and the attributes for that structure
+        ///// </param>
+        ///// <returns>
+        ///// The <see cref="ISet{IMaintainableMutableObject}"/> .
+        ///// </returns>
+        //ISet<IMaintainableMutableObject> GetMutableMaintainableWithReferences(IStructureReference query);
 
         /// <summary>
         /// Gets a set of maintainable objects which includes the maintainable being queried for, defined by the StructureQueryObject parameter.

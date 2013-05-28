@@ -346,6 +346,52 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             return new HashSet<IMaintainableObject>(maintianables);
         }
 
+        /// <summary>
+        /// Returns a collection keeping only the latest versions of each maintainable passed in.
+        /// <p/>
+        /// Note, the returned Set is a new Set, no changes are made to the passed in collection.
+        /// </summary>
+        /// <param name="maintianables">
+        /// The maintinables.
+        /// </param>
+        /// <returns>
+        /// The a subset of <paramref name="maintianables" /> that match <paramref name="maintainableRef" />
+        /// </returns>
+        public ISet<T> FilterCollectionGetLatestOfType(ICollection<T> maintianables) 
+        {
+		    IDictionary<string, T> resultMap = new Dictionary<string, T>();
+
+		    bool filteredResponse = false;
+
+		    foreach(T currentMaint in maintianables) 
+            {
+			    string key = currentMaint.AgencyId + "_" + currentMaint.Id;
+
+			    if(resultMap.ContainsKey(key)) 
+                {
+				    filteredResponse = true;
+				    T storedAgainstKey = resultMap[key];
+
+				    if(VersionableUtil.IsHigherVersion(currentMaint.Version, storedAgainstKey.Version)) 
+                    {
+                        resultMap.Add(key, currentMaint);
+				    }
+
+			    } 
+                else 
+                {
+				    resultMap.Add(key, currentMaint);
+			    }
+		    }
+
+		    if (filteredResponse) 
+            {
+			    return new HashSet<T>(resultMap.Values);
+		    }
+
+		    return new HashSet<T>(maintianables);
+	    }
+
         #endregion
     }
 }

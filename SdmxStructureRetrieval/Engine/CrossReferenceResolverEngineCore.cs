@@ -230,7 +230,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                 _log.Info("Maintainable '" + maintainableReferenceObject + "' not found locally, check Structure Retrieval Manager");
                 try
                 {
-                    resolvedMaintainable = structRetrievalManager.GetMaintainable(maintainableReferenceObject);
+                    resolvedMaintainable = structRetrievalManager.GetMaintainable(maintainableReferenceObject, false);
                 }
                 catch (Exception e)
                 {
@@ -286,7 +286,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
             if (provision.StructureUseage != null)
             {
                 IMaintainableObject structureUseage =
-                    structureRetrievalManager.GetMaintainable(provision.StructureUseage);
+                    structureRetrievalManager.GetMaintainable(provision.StructureUseage, false);
 
                 if (structureUseage == null)
                 {

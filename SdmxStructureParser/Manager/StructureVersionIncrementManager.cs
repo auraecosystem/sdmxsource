@@ -87,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                 IMaintainableObject persistedMaintainable = this.structureSearchManager.GetLatest(currentMaint);
                 if (persistedMaintainable == null)
                 {
-                    persistedMaintainable = this.beanRetrievalManager.GetMaintainable((IStructureReference)currentMaint);
+                    persistedMaintainable = this.beanRetrievalManager.GetMaintainable((IStructureReference)currentMaint, false);
                 }
                 if (persistedMaintainable != null
                     &&

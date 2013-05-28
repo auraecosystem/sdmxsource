@@ -151,7 +151,7 @@ namespace SdmxApiTests
 
                 foreach (IMaintainableObject maintainableObject in maintainableObjectSet)
                 {
-                    beanRetrivalManager.Setup(m => m.GetMaintainable(It.IsAny<IStructureReference>())).Returns(maintainableObject);
+                    beanRetrivalManager.Setup(m => m.GetMaintainable(It.IsAny<IStructureReference>(), false)).Returns(maintainableObject);
 
                     IIdentifiableObject ret = crossReferenceResolverEngine.ResolveCrossReference(cross, beanRetrivalManager.Object);
                     Assert.IsNotNull(ret);
