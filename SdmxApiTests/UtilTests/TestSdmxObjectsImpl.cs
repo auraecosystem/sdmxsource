@@ -57,9 +57,9 @@ namespace SdmxApiTests.UtilTests
             CollectionAssert.IsEmpty(s.AgenciesSchemes);
             Assert.AreNotSame(s.AgenciesSchemes, s.AgenciesSchemes);
 
-            Assert.IsNotNull(s.AllMaintinables);
-            CollectionAssert.IsEmpty(s.AllMaintinables);
-            Assert.AreNotSame(s.AllMaintinables, s.AllMaintinables);
+            Assert.IsNotNull(s.AllMaintainables);
+            CollectionAssert.IsEmpty(s.AllMaintainables);
+            Assert.AreNotSame(s.AllMaintainables, s.AllMaintainables);
 
             Assert.IsNotNull(s.AttachmentConstraints);
             CollectionAssert.IsEmpty(s.AttachmentConstraints);
@@ -710,8 +710,8 @@ namespace SdmxApiTests.UtilTests
             {
                 if (structureType.IsMaintainable)
                 {
-                    CollectionAssert.IsNotEmpty(s2.GetMaintinables(structureType.EnumType));
-                    CollectionAssert.IsEmpty(s3.GetMaintinables(structureType.EnumType));
+                    CollectionAssert.IsNotEmpty(s2.GetMaintainables(structureType.EnumType));
+                    CollectionAssert.IsEmpty(s3.GetMaintainables(structureType.EnumType));
                 }
             }
 
@@ -720,8 +720,8 @@ namespace SdmxApiTests.UtilTests
             
             var s5 = new SdmxObjectsImpl(new HeaderImpl("PAOK", "OLE"), s2.Dataflows);
             CollectionAssert.IsNotEmpty(s5.Dataflows);
-            CollectionAssert.IsNotEmpty(s5.GetAllMaintinables(SdmxStructureEnumType.HierarchicalCodelist));
-            CollectionAssert.IsEmpty(s5.GetAllMaintinables(SdmxStructureEnumType.Dataflow));
+            CollectionAssert.IsNotEmpty(s5.GetAllMaintainables(SdmxStructureEnumType.HierarchicalCodelist));
+            CollectionAssert.IsEmpty(s5.GetAllMaintainables(SdmxStructureEnumType.Dataflow));
         }
 
         #endregion
