@@ -29,7 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
     {
         private static readonly ILog _log = LogManager.GetLogger(typeof(ExternalReferenceManager));
 
-        private IStructureSearchManager structureSearchManager;
+        private IStructureVersionRetrievalManager structureVersionRetrievalManager;
 
         private ISdmxObjectRetrievalManager beanRetrievalManager;
 
@@ -37,11 +37,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 
         private ICrossReferenceReversionEngine crossReferenceReversionEngine;
 
-        public IStructureSearchManager StructureSearchManager
+        public IStructureVersionRetrievalManager StructureVersionRetrievalManager
         {
             set
             {
-                this.structureSearchManager = value;
+                this.structureVersionRetrievalManager = value;
             }
         }
 
@@ -84,7 +84,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             {
                 _log.Debug("Auto Version - check latest version for maintainable: " + currentMaint);
 
-                IMaintainableObject persistedMaintainable = this.structureSearchManager.GetLatest(currentMaint);
+                IMaintainableObject persistedMaintainable = this.structureVersionRetrievalManager.GetLatest(currentMaint);
                 if (persistedMaintainable == null)
                 {
                     persistedMaintainable = this.beanRetrievalManager.GetMaintainable((IStructureReference)currentMaint, false);

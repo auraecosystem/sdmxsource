@@ -28,14 +28,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         #region Public Methods and Operators
 
 
-        /// <summary>
-        /// Gets the latest version of the maintainable for the given maintainable input
-        /// </summary>
-        /// <param name="maintainableObject"></param>
-        /// <returns></returns>
-        IMaintainableObject GetLatest(IMaintainableObject maintainableObject);
-
-
        /* /// <summary>
         /// Gets a list of Categorisations that cross reference the given identifiable structure
         /// </summary>
@@ -58,19 +50,19 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// </returns>
         ISdmxObjects GetMaintainables(IRestStructureQuery structureQuery);
 
-        /// <summary>
-        /// Retrieves all structures that match the given query parameters in the list of query objects.  The list
-        ///     must contain at least one StructureQueryObject.
-        /// </summary>
-        /// <param name="queries">List of queries
-        /// </param>
-        /// <param name="resolveReferences">
-        /// - if set to true then any cross referenced structures will also be available in the SdmxObjects container
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISdmxObjects"/> .
-        /// </returns>
-        ISdmxObjects RetrieveStructures(IList<IStructureReference> queries, bool resolveReferences);
+        ///// <summary>
+        ///// Retrieves all structures that match the given query parameters in the list of query objects.  The list
+        /////     must contain at least one StructureQueryObject.
+        ///// </summary>
+        ///// <param name="queries">List of queries
+        ///// </param>
+        ///// <param name="resolveReferences">
+        ///// - if set to true then any cross referenced structures will also be available in the SdmxObjects container
+        ///// </param>
+        ///// <returns>
+        ///// The <see cref="ISdmxObjects"/> .
+        ///// </returns>
+        //ISdmxObjects RetrieveStructures(IList<IStructureReference> queries, bool resolveReferences);
 
         #endregion
     }

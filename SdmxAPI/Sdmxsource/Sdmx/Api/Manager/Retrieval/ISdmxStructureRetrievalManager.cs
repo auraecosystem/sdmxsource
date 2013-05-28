@@ -230,17 +230,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// </param>
         void GetMaintainable(IStructureReference query, IStructureWriterEngine structureWriter);
 
-        /// <summary>
-        /// Gets a set of maintainables which includes the maintainable(s) being queried for, defined by the StructureQueryObject parameter,
-        ///     and all the objects that are cross referenced by either the returned maintainable or any other maintainable in the returned set.
-        /// </summary>
-        /// <param name="query">
-        /// - containing both the referenced structure type and the attributes for that structure
-        /// </param>
-        /// <param name="structureWriter">
-        /// The structure Writer.
-        /// </param>
-        void GetMaintainableWithReferences(IStructureReference query, IStructureWriterEngine structureWriter);
+        ///// <summary>
+        ///// Gets a set of maintainables which includes the maintainable(s) being queried for, defined by the StructureQueryObject parameter,
+        /////     and all the objects that are cross referenced by either the returned maintainable or any other maintainable in the returned set.
+        ///// </summary>
+        ///// <param name="query">
+        ///// - containing both the referenced structure type and the attributes for that structure
+        ///// </param>
+        ///// <param name="structureWriter">
+        ///// The structure Writer.
+        ///// </param>
+        //void GetMaintainableWithReferences(IStructureReference query, IStructureWriterEngine structureWriter);
 
         /// <summary>
         /// Gets a single MetadataStructure , this expects the ref object either to contain
