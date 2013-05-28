@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             ISet<IMaintainableObject> updatedMaintainables = new HashSet<IMaintainableObject>();
             ISet<IMaintainableObject> oldMaintainables = new HashSet<IMaintainableObject>();
 
-            foreach (IMaintainableObject currentMaint in sdmxObjects.GetAllMaintinables())
+            foreach (IMaintainableObject currentMaint in sdmxObjects.GetAllMaintainables())
             {
                 _log.Debug("Auto Version - check latest version for maintainable: " + currentMaint);
 
@@ -130,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 
             //Create a set of parent sdmxObjects to not update (regardless of version)
             ISet<IMaintainableObject> filterSet = new HashSet<IMaintainableObject>(updatedMaintainables);
-            filterSet.AddAll(sdmxObjects.GetAllMaintinables());
+            filterSet.AddAll(sdmxObjects.GetAllMaintainables());
 
             //Get all the referencing structures to reversion them
             IEnumerable<IMaintainableObject> referencingStructures = this.RecurseUpTree(oldMaintainables, new HashSet<IMaintainableObject>(), filterSet);
@@ -168,7 +168,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             }
 
             //Update the references of any structures that existed in the submission
-            foreach (IMaintainableObject currentReferencingStructure in sdmxObjects.GetAllMaintinables())
+            foreach (IMaintainableObject currentReferencingStructure in sdmxObjects.GetAllMaintainables())
             {
                 IMaintainableObject updatedMaintainable =
                     this.crossReferenceReversionEngine.UdpateReferences(

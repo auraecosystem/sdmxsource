@@ -108,7 +108,7 @@ namespace SdmxApiTests.UtilTests
         {
             Action<ISdmxObjects> action = objects =>
             {
-                ISet<IMaintainableObject> allMaintinables = objects.GetAllMaintinables();
+                ISet<IMaintainableObject> allMaintinables = objects.GetAllMaintainables();
                 CollectionAssert.IsNotEmpty(allMaintinables);
                 foreach (IMaintainableObject maintainableObject in allMaintinables)
                 {
@@ -135,7 +135,7 @@ namespace SdmxApiTests.UtilTests
         {
             Action<ISdmxObjects> action = objects =>
                 {
-                    ISet<IMaintainableObject> allMaintinables = objects.GetAllMaintinables();
+                    ISet<IMaintainableObject> allMaintinables = objects.GetAllMaintainables();
                     CollectionAssert.IsNotEmpty(allMaintinables);
                     foreach (IMaintainableObject maintainableObject in allMaintinables)
                     {

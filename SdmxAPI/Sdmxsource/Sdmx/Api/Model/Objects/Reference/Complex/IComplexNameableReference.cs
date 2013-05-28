@@ -1,43 +1,48 @@
-﻿// -----------------------------------------------------------------------
-// <copyright file="IComplexNameableReference.cs" company="">
-// TODO: Update copyright text.
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="IComplexNameableReference.cs" company="EUROSTAT">
+//   TODO
 // </copyright>
-// -----------------------------------------------------------------------
-
+// <summary>
+//   Represents a complex namable reference
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
+    #region Using directives
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+
+    #endregion
+
 
     /// <summary>
     /// TODO: Update summary.
     /// </summary>
     public interface IComplexNameableReference
     {
+        #region Public Properties
+
         /// <summary>
-        /// Gets the structure type that is being referenced, this can not be nill
+        /// Gets the structure type that is being referenced, this can not be null
         /// </summary>
         SdmxStructureType ReferencedStructureType { get; }
 
         /// <summary>
-        /// Gets a list of annotation references
+        /// Gets an annotation reference
         /// </summary>
-        IList<IComplexAnnotationReference> AnnotationReferences { get; }
+        IComplexAnnotationReference AnnotationReference { get; }
 
         /// <summary>
-        /// Gets name references
+        /// Gets a name reference
         /// </summary>
         /// <returns></returns>
-        IList<IComplexTextReference> NameReferences { get; }
+        IComplexTextReference NameReference { get; }
 
         /// <summary>
-        /// Gets a copy of the Map containing local-values defining a description reference for a Nameable Object
+        /// Gets a description reference for a NameableObject
         /// </summary>
-        IList<IComplexTextReference> DescriptionReferences { get; }
+        IComplexTextReference DescriptionReference { get; }
 
+        #endregion
     }
 }

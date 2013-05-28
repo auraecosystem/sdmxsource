@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 
             regInterface.Header = this._headerXmlsBuilder.Build(beans.Header);
 
-            this.ProcessMaintainables(returnType, beans.GetAllMaintinables());
+            this.ProcessMaintainables(returnType, beans.GetAllMaintainables());
             return responseType;
         }
 

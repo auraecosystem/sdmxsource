@@ -104,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             switch (schemaVersion)
             {
                 case SdmxSchemaEnumType.VersionTwoPointOne:
-                    if (beans.GetAllMaintinables().Count == 0)
+                    if (beans.GetAllMaintainables().Count == 0)
                     {
                         return this._errorResponseBuilder21.BuildErrorResponse(SdmxErrorCodeEnumType.NoResultsFound);
                     }

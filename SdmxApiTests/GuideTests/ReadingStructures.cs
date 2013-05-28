@@ -38,7 +38,7 @@ namespace Chapter2ReadingStructures
 			
 			ISdmxObjects sdmxObjects = workspace.GetStructureObjects(false);
 			
-			ISet<IMaintainableObject> maintainables =  sdmxObjects.GetAllMaintinables();
+			ISet<IMaintainableObject> maintainables =  sdmxObjects.GetAllMaintainables();
 			foreach (IMaintainableObject m in maintainables) {
 				Console.WriteLine(m.Urn);
 				Console.WriteLine(m.StructureType.Type + " - " + m.Name);

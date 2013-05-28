@@ -120,7 +120,7 @@ namespace SdmxApiTests
             using (var fileMaintainableObject = new FileReadableDataLocation(FileMaintainableObject))
             {
                 structureWorkspace = parsingManager.ParseStructures(fileMaintainableObject);
-                maintainableObjectSet = structureWorkspace.GetStructureObjects(true).GetAllMaintinables();
+                maintainableObjectSet = structureWorkspace.GetStructureObjects(true).GetAllMaintainables();
             }
 
             beanRetrivalManager.Setup(m => m.GetDataflow(It.IsAny<IMaintainableRefObject>())).Returns(dataflowObject);

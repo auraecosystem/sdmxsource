@@ -7,7 +7,6 @@
 //   retrieve a mutable instance of the same container (<c>getMutableObjects</c>)
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
 {
     #region Using directives
@@ -41,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// <summary>
         ///     Gets the action.
         /// </summary>
-        DatasetAction Action { get; }
+        DatasetAction Action { get; set;  }
 
         /// <summary>
         ///     Gets all the agencies that exist in the sdmxObjects collection
@@ -112,6 +111,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         ///     Gets all the hierarchical codelists in this container, returns an empty set if no hierarchical codelists exist
         /// </summary>
         ISet<IHierarchicalCodelistObject> HierarchicalCodelists { get; }
+
+        /// <summary>
+        /// Returns a new, read-only identifier for this beans container
+        /// </summary>
+        string Id { get; }
 
         /// <summary>
         ///     Gets all the metadata structures in this container, returns an empty set if no metadata structures exist
@@ -409,7 +413,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// <param name="exclude">
         /// do not return the maintainable objects which match the optional exclude parameters
         /// </param>
-        ISet<IMaintainableObject> GetAllMaintinables(params SdmxStructureEnumType[] exclude);
+        ISet<IMaintainableObject> GetAllMaintainables(params SdmxStructureEnumType[] exclude);
 
         /// <summary>
         /// Gets all the attachment constraints that exist in the sdmxObjects collection and are maintained by the given agency
@@ -662,7 +666,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// <returns>
         /// set of all maintainable objects of given type
         /// </returns>
-        ISet<IMaintainableObject> GetMaintinables(SdmxStructureEnumType structureType);
+        ISet<IMaintainableObject> GetMaintainables(SdmxStructureEnumType structureType);
 
         /// <summary>
         /// Gets all the metadata structures in this container that are maintained by the given agency, returns an empty set if no metadata structures exist
@@ -889,7 +893,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// <summary>
         /// Adds all the Objects in the supplied sdmxObjects to this set of sdmxObjects,
         ///     any duplicates found in this set will be overwritten by the provided sdmxObjects.  If the sdmxObjects argument has a header this will overwrite
-        ///     and header set on this sdmxObjects
+        ///     and header set on this sdmxObjects.
+        /// <p/>
+        /// The id of this SdmxBeans container will not be overwritten
         /// </summary>
         /// <param name="sdmxObjects">SDMX objects
         /// </param>

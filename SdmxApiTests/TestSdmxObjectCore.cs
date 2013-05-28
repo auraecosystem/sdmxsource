@@ -42,7 +42,7 @@ namespace SdmxApiTests
             {
                 IStructureWorkspace structureWorkspace = structureParsing.ParseStructures(readable);
                 ISdmxObjects objects = structureWorkspace.GetStructureObjects(false);
-                foreach (IMaintainableObject maintainableObject in objects.GetAllMaintinables())
+                foreach (IMaintainableObject maintainableObject in objects.GetAllMaintainables())
                 {
                     ISet<ISdmxObject> sdmxObjects = maintainableObject.Composites;
                     Assert.IsNotEmpty(sdmxObjects);

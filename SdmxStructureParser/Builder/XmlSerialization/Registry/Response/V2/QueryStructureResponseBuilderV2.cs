@@ -191,7 +191,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             var statusMessage = new StatusMessageType();
             returnType.StatusMessage = statusMessage;
 
-            if (!string.IsNullOrWhiteSpace(warningMessage) || !ObjectUtil.ValidCollection(buildFrom.GetAllMaintinables()))
+            if (!string.IsNullOrWhiteSpace(warningMessage) || !ObjectUtil.ValidCollection(buildFrom.GetAllMaintainables()))
             {
                 statusMessage.status = StatusTypeConstants.Warning;
                 var tt = new TextType();

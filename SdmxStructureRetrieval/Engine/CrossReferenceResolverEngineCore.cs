@@ -132,7 +132,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                 new Dictionary<string, ISet<IMaintainableObject>>();
 
             /* foreach */
-            ISet<IMaintainableObject> maintainableObjects = sdmxObjects.GetAllMaintinables();
+            ISet<IMaintainableObject> maintainableObjects = sdmxObjects.GetAllMaintainables();
             foreach (IMaintainableObject currentMaint in maintainableObjects)
             {
                 string referencedAgencyId = currentMaint.AgencyId;
@@ -589,7 +589,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
             if (this._resolveAgencies)
             {
                 /* foreach */
-                foreach (IMaintainableObject currentBean in sdmxObjects.GetAllMaintinables())
+                foreach (IMaintainableObject currentBean in sdmxObjects.GetAllMaintainables())
                 {
                     try
                     {
@@ -604,7 +604,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
             }
 
             ISet<IMaintainableObject> loopSet = new HashSet<IMaintainableObject>();
-            loopSet.AddAll(sdmxObjects.GetAllMaintinables());
+            loopSet.AddAll(sdmxObjects.GetAllMaintainables());
 
             /* foreach */
             foreach (IMaintainableObject currentMaintainable in loopSet)
@@ -732,7 +732,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// </param>
         private void AddObjectsToMap(ISdmxObjects sdmxObjects)
         {
-            foreach (IMaintainableObject maint in sdmxObjects.GetAllMaintinables())
+            foreach (IMaintainableObject maint in sdmxObjects.GetAllMaintainables())
             {
                 this.AddMaintainableToMap(maint);
             }

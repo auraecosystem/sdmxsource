@@ -252,7 +252,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
             {
                 IStructureReference currentQuery = query[i];
                 ISet<IMaintainableObject> maintainableForStructure =
-                    this._sdmxObjects.GetMaintinables(currentQuery.MaintainableStructureEnumType.EnumType);
+                    this._sdmxObjects.GetMaintainables(currentQuery.MaintainableStructureEnumType.EnumType);
                 ISet<IMaintainableObject> maintainableMatches =
                     MaintainableUtil<IMaintainableObject>.FindMatches(maintainableForStructure, currentQuery);
                 maintainablesSubset.AddAll(maintainableMatches);

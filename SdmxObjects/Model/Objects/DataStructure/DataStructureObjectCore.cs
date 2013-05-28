@@ -460,6 +460,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
         }
 
+        /// <summary>
+        /// Gets the components
+        /// </summary>
+        public virtual IList<IComponent> Components
+        {
+            get
+            {
+                IList<IComponent> returnList = new List<IComponent>();
+                returnList.AddAll(this._dimensionList.Dimensions);
+                returnList.AddAll(this.Attributes);
+                returnList.Add(this.PrimaryMeasure);
+
+                return returnList;
+            }
+        }
+
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////DEEP EQUALS                             //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -870,11 +886,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="groupId">
         /// The group id. 
         /// </param>
+        /// <param name="includeDimensionGroups">
+        /// The dimension groups
+        /// </param>
         /// <returns>
         /// The <see cref="IList{T}"/> . 
         /// </returns>
-        public virtual IList<IAttributeObject> GetGroupAttributes(string groupId)
+        public virtual IList<IAttributeObject> GetGroupAttributes(string groupId, bool includeDimensionGroups)
         {
+            IGroup group = GetGroup(groupId);
+            if (group == null)
+            {
+                throw new ArgumentNullException("Group not found on Data Structure '" + this.Urn + "' with id: " + groupId);
+            }
+
             IList<IAttributeObject> allGroupAttributes = this.GroupAttributes;
             IList<IAttributeObject> returnList = new List<IAttributeObject>();
 
@@ -888,6 +913,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     }
                 }
             }
+
+            foreach(IAttributeObject cuAttributeBean in DimensionGroupAttributes) 
+            {
+			    IList<string> attrDimRefs = cuAttributeBean.DimensionReferences;
+			    IList<string> grpDimRefs = group.DimensionRefs;
+
+                if (attrDimRefs.ContainsAll(grpDimRefs) && grpDimRefs.ContainsAll(attrDimRefs)) 
+                {
+				    returnList.Add(cuAttributeBean);
+			    }
+		    }
 
             return returnList;
         }
@@ -998,6 +1034,60 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="schemaVersion">
+        /// </param>
+        /// <returns>
+        /// </returns>
+        public bool IsCompatible(SdmxSchema schemaVersion)
+        {
+            switch (schemaVersion.EnumType)
+            {
+                case SdmxSchemaEnumType.VersionOne:
+                case SdmxSchemaEnumType.VersionTwo:
+
+                    if (schemaVersion.EnumType == SdmxSchemaEnumType.VersionOne)
+                    {
+                        foreach (IComponent currentComponent in this.GetDimensions(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension).EnumType))
+                        {
+                            if (currentComponent.Representation == null || currentComponent.Representation.Representation == null)
+                            {
+                                return false;
+                            }
+                        }
+                    }
+                //Intensionally no break, as version 2.0 compatability checks also apply to version 1.0
+
+                
+
+                    ISet<string> componentIds = new HashSet<string>();
+
+                    foreach (IComponent currentComponent in this.Components)
+                    {
+                        if (currentComponent.ConceptRef.TargetReference.EnumType == SdmxStructureEnumType.Concept)
+                        {
+                            string conceptId = currentComponent.ConceptRef.FullId;
+
+                            if (componentIds.Contains(conceptId))
+                            {
+                                return false;
+                            }
+                            componentIds.Add(conceptId);
+                        }
+                    }
+
+                    break;
+
+                case SdmxSchemaEnumType.Edi:
+
+                    break;
+
+            }
+            return true;
         }
 
         #endregion
@@ -1278,5 +1368,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         #endregion
+        
     }
 }

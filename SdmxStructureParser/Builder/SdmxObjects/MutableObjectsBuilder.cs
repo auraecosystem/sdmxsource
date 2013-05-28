@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             IMutableObjects mutableBeans = new MutableObjectsImpl();
 
             /* foreach */
-            foreach (IMaintainableObject currentMaintainable in buildFrom.GetAllMaintinables())
+            foreach (IMaintainableObject currentMaintainable in buildFrom.GetAllMaintainables())
             {
                 mutableBeans.AddIdentifiable(currentMaintainable.MutableInstance);
             }

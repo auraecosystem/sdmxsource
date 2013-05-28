@@ -116,13 +116,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                 return returnBeans;
             }
 
-            this.ResolveBeans(structures.GetAllMaintinables(), returnBeans, isLienient);
-            _log.Info("Number of External References=" + returnBeans.GetAllMaintinables().Count);
+            this.ResolveBeans(structures.GetAllMaintainables(), returnBeans, isLienient);
+            _log.Info("Number of External References=" + returnBeans.GetAllMaintainables().Count);
             if (isSubstitute)
             {
                 if (_log.IsDebugEnabled)
                 {
-                    _log.Debug("substititing " + returnBeans.GetAllMaintinables().Count + " externally resolved sdmxObjects");
+                    _log.Debug("substititing " + returnBeans.GetAllMaintainables().Count + " externally resolved sdmxObjects");
                 }
 
                 structures.Merge(returnBeans);

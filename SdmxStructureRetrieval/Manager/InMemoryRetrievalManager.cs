@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// </param>
         public virtual void DeleteStructures(ISdmxObjects beans0)
         {
-            foreach (IMaintainableObject currentMaint in beans0.GetAllMaintinables())
+            foreach (IMaintainableObject currentMaint in beans0.GetAllMaintainables())
             {
                 this._sdmxObjects.RemoveMaintainable(currentMaint);
             }
@@ -1160,7 +1160,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
             ISdmxObjects beans0 = new SdmxObjectsImpl();
             beans0.AddIdentifiables(maintainables);
             this.ResolveReferences(beans0);
-            return beans0.GetAllMaintinables();
+            return beans0.GetAllMaintainables();
         }
 
         /// <summary>
@@ -1801,7 +1801,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
 
                     ISet<string> agencyReferences = new HashSet<string>(StringComparer.Ordinal);
 
-                    foreach (IMaintainableObject maint in referencesToResolve.GetAllMaintinables())
+                    foreach (IMaintainableObject maint in referencesToResolve.GetAllMaintainables())
                     {
                         agencyReferences.Add(maint.AgencyId);
                         newReferencesToResolve.AddIdentifiables(this._crossRefControl.GetCrossReferencedStructures(maint));
@@ -1826,7 +1826,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
 
                     allBeans.Merge(newReferencesToResolve);
                     referencesToResolve = newReferencesToResolve;
-                    numberBeansCurrent = allBeans.GetAllMaintinables().Count;
+                    numberBeansCurrent = allBeans.GetAllMaintainables().Count;
                 }
                 while (numberBeansCurrent != numberBeansLast);
             }

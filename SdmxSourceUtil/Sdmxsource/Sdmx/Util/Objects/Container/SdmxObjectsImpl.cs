@@ -154,6 +154,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </summary>
         private IHeader _header;
 
+        private readonly string _id = Guid.NewGuid().ToString();
+
         #endregion
 
         //////////////////////////////////////////////////////////////////////////////////////////////////
@@ -289,6 +291,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 return this._action;
             }
+
+            set
+            {
+                this._action = value;
+            }
         }
 
         /// <summary>
@@ -320,9 +327,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        ///     Gets the all maintinables.
+        ///     Gets the all maintainables.
         /// </summary>
-        public ISet<IMaintainableObject> AllMaintinables
+        public ISet<IMaintainableObject> AllMaintainables
         {
             get
             {
@@ -333,13 +340,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 {
                     if (currentType.IsMaintainable)
                     {
-                        returnSet.AddAll(this.GetMaintinables(currentType.EnumType));
+                        returnSet.AddAll(this.GetMaintainables(currentType.EnumType));
                     }
                 }
 
                 /*  $$$ foreach (SdmxStructureType currentType in SdmxStructureType.Values(SdmxStructureType[])Enum.GetValues(typeof(SdmxStructureType))) {
                     if (currentType.IsMaintainable) {
-                        returnSet.AddAll(GetMaintinables(currentType));
+                        returnSet.AddAll(GetMaintainables(currentType));
                     }
                 }*/
                 return returnSet;
@@ -484,6 +491,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        /// Get the Id
+        /// </summary>
+        public string Id
+        {
+            get
+            {
+                return this._id;
+            }
+        }
+
+        /// <summary>
         ///     Gets the metadata structures.
         /// </summary>
         public ISet<IMetadataStructureDefinitionObject> MetadataStructures
@@ -514,7 +532,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             get
             {
                 IMutableObjects returnBeans = new MutableObjectsImpl();
-                foreach (IMaintainableObject currentMaint in this.AllMaintinables)
+                foreach (IMaintainableObject currentMaint in this.AllMaintainables)
                 {
                     returnBeans.AddIdentifiable(currentMaint.MutableInstance);
                 }
@@ -590,7 +608,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 IList<IAgencyMetadata> agencyMetadataList = new List<IAgencyMetadata>();
                 IList<string> allAgencies = new List<string>();
 
-                foreach (IMaintainableObject currentMaint in this.AllMaintinables)
+                foreach (IMaintainableObject currentMaint in this.AllMaintainables)
                 {
                     allAgencies.Add(currentMaint.AgencyId);
                 }
@@ -1189,7 +1207,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <returns>
         /// A copy of the set of requested objects
         /// </returns>
-        public ISet<IMaintainableObject> GetAllMaintinables(params SdmxStructureEnumType[] exclude)
+        public ISet<IMaintainableObject> GetAllMaintainables(params SdmxStructureEnumType[] exclude)
         {
             ISet<IMaintainableObject> returnSet =
                 new SortedSet<IMaintainableObject>(new MaintainableSortByIdentifiers<IMaintainableObject>());
@@ -1202,7 +1220,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     && structureType.IsMaintainable
                     && structureType.EnumType != SdmxStructureEnumType.MetadataSet)
                 {
-                    returnSet.AddAll(this.GetMaintinables(structureType.EnumType));
+                    returnSet.AddAll(this.GetMaintainables(structureType.EnumType));
                 }
             }
 
@@ -1541,7 +1559,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <returns>
         /// A copy of the set of requested objects
         /// </returns>
-        public ISet<IMaintainableObject> GetMaintinables(IAgency agency)
+        public ISet<IMaintainableObject> GetMaintainables(IAgency agency)
         {
             ISet<IMaintainableObject> returnSet =
                 new SortedSet<IMaintainableObject>(new MaintainableSortByIdentifiers<IMaintainableObject>());
@@ -1580,7 +1598,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <exception cref="SdmxNotImplementedException">
         /// <paramref name="structureType"/> is not supported
         /// </exception>
-        public ISet<IMaintainableObject> GetMaintinables(SdmxStructureEnumType structureType)
+        public ISet<IMaintainableObject> GetMaintainables(SdmxStructureEnumType structureType)
         {
             ISet<IMaintainableObject> returnSet =
                 new SortedSet<IMaintainableObject>(new MaintainableSortByIdentifiers<IMaintainableObject>());
@@ -2001,7 +2019,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public bool HasStructures()
         {
-            return this.GetAllMaintinables(SdmxStructureEnumType.Registration, SdmxStructureEnumType.Subscription).Count
+            return this.GetAllMaintainables(SdmxStructureEnumType.Registration, SdmxStructureEnumType.Subscription).Count
                    > 0;
         }
 

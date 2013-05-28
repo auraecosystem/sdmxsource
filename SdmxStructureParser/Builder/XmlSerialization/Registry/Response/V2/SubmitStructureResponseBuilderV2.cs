@@ -104,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 V2Helper.SetHeader(headerType, beans);
             }
 
-            ProcessMaintainables(returnType, beans.GetAllMaintinables());
+            ProcessMaintainables(returnType, beans.GetAllMaintainables());
             return responseType;
         }
 

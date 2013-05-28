@@ -166,7 +166,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
                                          };
 
             /* foreach */
-            foreach (IMaintainableObject maintainableBean in sdmxObjects.GetAllMaintinables())
+            foreach (IMaintainableObject maintainableBean in sdmxObjects.GetAllMaintainables())
             {
                 if (!supportedStructres.Contains(maintainableBean.StructureType.EnumType))
                 {

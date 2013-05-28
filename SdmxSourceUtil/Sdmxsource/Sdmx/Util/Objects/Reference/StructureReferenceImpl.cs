@@ -320,6 +320,40 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
+        /// Gets the full id.
+        /// </summary>
+        public string FullId
+        {
+            get 
+            { 
+                if(this._childReference == null) 
+                {
+			        return null;
+		        }
+		
+		        string returnString = string.Empty;
+
+		        string concat = string.Empty;
+
+		        foreach(string currentId in IdentifiableIds) 
+                {
+			        returnString += concat+currentId;
+			        concat = ".";
+		        }
+
+                if (this._targetStructureType.EnumType == SdmxStructureEnumType.Agency) 
+                {
+                    if (this._agencyId != null && !this._agencyId.Equals(AgencyScheme.DefaultScheme)) 
+                    {
+				        returnString = this._agencyId+"."+returnString;
+			        }
+		        }
+
+		        return returnString;
+            }
+        }
+
+        /// <summary>
         /// Gets the identifiable ids.
         /// </summary>
         public virtual IList<string> IdentifiableIds
@@ -830,5 +864,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         #endregion
+
     }
 }

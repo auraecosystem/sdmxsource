@@ -53,6 +53,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         IList<IAttributeObject> Attributes { get; }
 
         /// <summary>
+        /// Returns a list of all components that belong to this DSD
+        /// </summary>
+        /// <value> </value>
+        IList<IComponent> Components { get; }
+
+        /// <summary>
         ///     Gets a subset of the DataStructure's attributes.
         ///     Gets the attributes with Attachment Level of DataSet.
         ///     <p />
@@ -206,10 +212,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         ///     Gets the attributes with Attachment Level of Group, that are attached to the group with the given id.
         ///     If there are no attributes that match this criteria then an empty list is returned.
         /// </summary>
-        /// <param name="groupId"> The group Id.
+        /// <param name="groupId"> 
+        /// The group id of the group to return the attributes for
         /// </param>
-        /// <returns>List of attributes </returns>
-        IList<IAttributeObject> GetGroupAttributes(string groupId);
+        /// <param name="includeDimensionGroups">
+        /// If true, this will include attributes which are attached to a dimension group, which group the same dimensions as the 
+        /// group with the given id
+        /// </param>
+        /// <returns>
+        /// List of attributes 
+        /// </returns>
+        IList<IAttributeObject> GetGroupAttributes(string groupId, bool includeDimensionGroups);
 
         /// <summary>
         /// Gets the observation attribute with the given id, returns <c>null</c> if no such attribute exists.
@@ -273,6 +286,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         /// </returns>
         bool HasFrequencyDimension();
 
+        /// <summary>
+        /// Returns false if this data structure is not compatible with the target schema version.
+        /// <p/>
+        /// For SDMX Version 1.0 all dimensions had to be coded.
+        /// <p/>
+        /// For SDMX Version 1.0 and 2.0 each components had to reference a concept with a unique id
+        /// <p/>
+        /// For EDI ?
+        /// </summary>
+        /// <param name="schemaVersion">
+        /// The schema version
+        /// </param>
+        /// <returns>
+        /// </returns>
+        bool IsCompatible(SdmxSchema schemaVersion);
+ 
         #endregion
     }
 }

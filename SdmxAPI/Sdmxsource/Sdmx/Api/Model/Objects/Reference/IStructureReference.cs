@@ -43,6 +43,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference
         IIdentifiableRefObject ChildReference { get; }
 
         /// <summary>
+        /// Returns the full id of the identifiable reference.  This is a dot '.' separated id which consists of the parent identifiable ids and the target.
+        /// If the referenced structure is a Sub-Agency then this will include the parent Agency ids, and the id of the target agency.  If this reference
+        /// is referencing a maintainable then null will be returned.  If there is only one child identifiable, then the id of that identifable will be returned, with no '.' seperators.
+        /// </summary>
+        /// <value> </value>
+        string FullId { get; }
+
+        /// <summary>
         ///     Gets a string array of any child ids (obtained from getChildReference()), returns null if getChildReference() is null
         /// </summary>
         /// <value> </value>
