@@ -24,7 +24,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex
     /// </summary>
     public interface IComplexDataQuery : IBaseDataQuery
     {
-        #region Public Methods and Operators
+        #region Public Properties
 
         /// <summary>
         /// Returns the suggested maximum response size or null if unspecified

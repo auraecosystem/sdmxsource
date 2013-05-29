@@ -65,6 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
 
         #endregion
 
+
         #region Public Methods and Operators
 
         /// <summary>
@@ -74,6 +75,20 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
         /// The attribute.
         /// </param>
         void AddAttribute(IAttributeMutableObject attribute);
+
+        /// <summary>
+        /// TODO
+        /// </summary>
+        /// <param name="conceptRef">
+        /// The concept reference
+        /// </param>
+        /// <param name="codelistRef">
+        /// The code list reference
+        /// </param>
+        /// <returns>
+        /// The attribute
+        /// </returns>
+        IAttributeMutableObject AddAttribute(IStructureReference conceptRef, IStructureReference codelistRef);
 
         /// <summary>
         /// The add dimension.

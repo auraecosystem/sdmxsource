@@ -233,6 +233,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
+        /// TODO
+        /// </summary>
+        /// <param name="conceptRef">
+        /// The concept reference
+        /// </param>
+        /// <param name="codelistRef">
+        /// The codelist reference
+        /// </param>
+        /// <returns>
+        /// The attribute
+        /// </returns>
+        public IAttributeMutableObject AddAttribute(IStructureReference conceptRef, IStructureReference codelistRef)
+        {
+            IAttributeMutableObject newAttribute = new AttributeMutableCore();
+            newAttribute.ConceptRef = conceptRef;
+
+            if (codelistRef != null)
+            {
+                IRepresentationMutableObject representation = new RepresentationMutableCore();
+                representation.Representation = codelistRef;
+                newAttribute.Representation = representation;
+            }
+
+            this.AddAttribute(newAttribute);
+
+            return newAttribute;
+        }
+
+        /// <summary>
         /// The add dimension.
         /// </summary>
         /// <param name="dimension">
@@ -282,5 +311,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         #endregion
+
     }
 }

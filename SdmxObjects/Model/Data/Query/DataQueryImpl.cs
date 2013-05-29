@@ -551,6 +551,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             return sb.ToString();
         }
 
+        /// <summary>
+        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        /// </summary>
+        /// <exception cref="NotImplementedException">
+        /// Not implemented.
+        /// </exception>
+        public void Dispose()
+        {
+            throw new NotImplementedException();
+        }
+
         #endregion
+
     }
 }

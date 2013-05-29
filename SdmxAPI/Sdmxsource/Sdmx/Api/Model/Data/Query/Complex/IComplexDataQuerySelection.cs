@@ -23,7 +23,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex
     /// </summary>
     public interface IComplexDataQuerySelection : IDisposable
     {
-        #region Public Methods and Operators
+        #region Public Properties
 
         /// <summary>
         /// Returns the component Id that the code selection(s) are for.  The component Id is either a referenece to a dimension
@@ -52,6 +52,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex
         {
             get;
         }
+
+        #endregion
+
+
+        #region Public Methods and Operators
 
         /// <summary>
         /// Returns true if more then one value exists for this component

@@ -9,15 +9,22 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference
 {
+    #region Using directives
+
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+
+    #endregion
+
 
     /// <summary>
     /// Defines a tree structure of Identifiable along with a set of all the structures that cross reference the Identifiable
     /// </summary>
     public interface IMutableCrossReferencingTree
     {
+        #region Public Properties
+
         /// <summary>
         /// Gets the maintainable for which the structures are referencing.
         /// </summary>
@@ -27,5 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference
         /// Gets a set of maintainables that reference the given identifiable.
         /// </summary>
         IList<IMutableCrossReferencingTree> ReferencingStructures { get; }
+
+        #endregion
     }
 }

@@ -50,6 +50,42 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex
     /// </summary>
     public interface IComplexDataQuerySelectionGroup : IDisposable
     {
+        #region Public Properties
+
+        /// <summary>
+        /// Returns the set of selections for this group. These DataQuerySelections are implicitly ANDED together. 
+        /// </summary>
+        ISet<IComplexDataQuerySelection> Selections { get; }
+
+        /// <summary>
+        /// Returns the "date from" in this selection group.
+        /// </summary>
+        ISdmxDate DateFrom { get; }
+
+        /// <summary>
+        /// Returns the operator for the dateFrom
+        /// The operator cannot take the 'NOT_EQUAL' value
+        /// </summary>
+        OrderedOperator DateFromOperator { get; }
+
+        /// <summary>
+        /// Returns the "date to" in this selection group.
+        /// </summary>
+        ISdmxDate DateTo { get; }
+
+        /// <summary>
+        /// Returns the operator for the dateTo
+        /// The operator cannot take the 'NOT_EQUAL' value
+        /// </summary>
+        OrderedOperator DateToOperator { get; }
+
+        /// <summary>
+        /// Returns the component value (s) for a primary measure value.
+        /// </summary>
+        ISet<IComplexComponentValue> PrimaryMeasureValue { get; }
+
+        #endregion
+
         #region Public Methods and Operators
 
         /// <summary>
@@ -74,56 +110,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex
         /// </returns>
         bool HasSelectionForConcept(string componentId);
 
-        /// <summary>
-        /// Returns the set of selections for this group. These DataQuerySelections are implicitly ANDED together. 
-        /// </summary>
-        /// <returns>
-        /// The set of selections
-        /// </returns>
-        ISet<IComplexDataQuerySelection> GetSelections();
-
-        /// <summary>
-        /// Returns the "date from" in this selection group.
-        /// </summary>
-        /// <returns>
-        /// The "date from"
-        /// </returns>
-        ISdmxDate GetDateFrom();
-
-        /// <summary>
-        /// Returns the operator for the dateFrom
-        /// The operator cannot take the 'NOT_EQUAL' value
-        /// </summary>
-        /// <returns>
-        /// The operator
-        /// </returns>
-        OrderedOperator GetDateFromOperator();
-
-        /// <summary>
-        /// Returns the "date to" in this selection group.
-        /// </summary>
-        /// <returns>
-        /// The "date to"
-        /// </returns>
-        ISdmxDate GetDateTo();
-
-        /// <summary>
-        /// Returns the operator for the dateTo
-        /// The operator cannot take the 'NOT_EQUAL' value
-        /// </summary>
-        /// <returns>
-        /// The operator
-        /// </returns>
-        OrderedOperator GetDateToOperator();
-
-        /// <summary>
-        /// Returns the component value (s) for a primary measure value.
-        /// </summary>
-        /// <returns>
-        /// The component value (s)
-        /// </returns>
-        ISet<IComplexComponentValue> GetPrimaryMeasureValue();
-
         #endregion
+
     }
 }

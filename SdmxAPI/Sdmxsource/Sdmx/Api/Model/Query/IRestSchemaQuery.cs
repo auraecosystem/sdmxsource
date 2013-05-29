@@ -22,7 +22,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
     /// </summary>
     public interface IRestSchemaQuery : IDisposable
     {
-        #region Public Methods and Operators
+        #region Public Properties
 
         /// <summary>
         /// Returns the reference to the structure the query is for, this can be:
@@ -43,6 +43,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         {
             get;
         }
+
+        #endregion
+
+
+        #region Public Methods and Operators
 
         /// <summary>
         /// For cross-sectional data validation, indicates whether observations are strongly typed

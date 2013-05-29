@@ -28,6 +28,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
     public class DataQueryBuilderRest
     {
 
+        #region Public Methods and Operators
+
         /// <summary>
         /// Get a string based DataQuery
         /// </summary>
@@ -180,6 +182,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 		    }
 		    return sb.ToString();
 	    }
+
+        #endregion
+
 
         #region Methods
 

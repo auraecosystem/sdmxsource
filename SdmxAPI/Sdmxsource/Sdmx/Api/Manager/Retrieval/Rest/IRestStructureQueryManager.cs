@@ -17,6 +17,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Rest
 
     #endregion
 
+    /// <summary>
+    /// TODO
+    /// </summary>
     public interface IRestStructureQueryManager
     {
         #region Public Methods and Operators

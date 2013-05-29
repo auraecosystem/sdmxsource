@@ -24,6 +24,43 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
     /// </summary>
     public interface IBaseDataQuery : IDisposable
     {
+        #region Public Properties
+
+        /// <summary>
+        /// Returns the Dataflow that the query is returning data for.
+        /// </summary>
+        IDataflowObject Dataflow { get; }
+
+        /// <summary>
+        /// Returns the data provider(s) that the query is for, an empty list represents ALL
+        /// </summary>
+        ISet<IDataProvider> DataProvider { get; }
+
+        /// <summary>
+        /// Returns the detail of the query.  The detail specifies whether to return just the series keys, just the data or everything.  
+        /// <p/>
+        /// Defaults to FULL (everything)
+        /// </summary>
+        DataQueryDetail DataQueryDetail { get; }
+
+        /// <summary>
+        /// Returns the Key Family (Data Structure Definition) that this query is returning data for.
+        /// </summary>
+        IDataStructureObject DataStructure { get; }
+
+        /// <summary>
+        /// Returns the first 'n' observations, for each series key,  to return as a result of a data query.
+        /// </summary>
+        int FirstNObservations { get; }
+
+        /// <summary>
+        /// Returns the last 'n' observations, for each series key, to return as a result of a data query.
+        /// </summary>
+        int LastNObservations { get; }
+
+        #endregion
+
+
         #region Public Methods and Operators
 
         /// <summary>
@@ -31,7 +68,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         /// if not specified the returned data will be time series.
         /// </summary>
         /// <returns>
-        /// The id
+        /// The dimension
         /// </returns>
         string DimensionAtObservation();
 
@@ -42,57 +79,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         /// The boolean
         /// </returns>
         bool HasSelections();
-
-        /// <summary>
-        /// Returns the Key Family (Data Structure Definition) that this query is returning data for.
-        /// </summary>
-        /// <returns>
-        /// The Key Family
-        /// </returns>
-        IDataStructureObject GetDataStructure();
-
-        /// <summary>
-        /// Returns the Dataflow that the query is returning data for.
-        /// </summary>
-        /// <returns>
-        /// The Dataflow
-        /// </returns>
-        IDataflowObject GetDataflow();
-
-        /// <summary>
-        /// Returns the data provider(s) that the query is for, an empty list represents ALL
-        /// </summary>
-        /// <returns>
-        /// The data provider(s)
-        /// </returns>
-        ISet<IDataProvider> GetDataProvider();
-
-        /// <summary>
-        /// Returns the last 'n' observations, for each series key, to return as a result of a data query.
-        /// </summary>
-        /// <returns>
-        /// Last 'n' observations or null if unspecified
-        /// </returns>
-        int GetLastNObservations();
-        
-        /// <summary>
-        /// Returns the first 'n' observations, for each series key,  to return as a result of a data query.
-        /// </summary>
-        /// <returns>
-        /// First 'n' observations or null if unspecified
-        /// </returns>
-        int GetFirstNObservations();
-        
-        /// <summary>
-        /// Returns the detail of the query.  The detail specifies whether to return just the series keys, just the data or everything.  
-        /// <p/>
-        /// Defaults to FULL (everything)
-        /// </summary>
-        /// <returns>
-        /// The detail of the query
-        /// </returns>
-        DataQueryDetail GetDataQueryDetail();
-
+ 
         #endregion
     }
 }
