@@ -188,6 +188,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Rest\IRestStructureQueryManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ServiceRetrievalManagerConstants.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Webservive\IRESTStructureQueryManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Validation\IDataValidationManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Base\IAnnotableObjectBase.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Base\IAnnotationObjectBase.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\BaseObjects\Base\IComponentObjectBase.cs" />
