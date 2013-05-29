@@ -13,7 +13,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Rest
     using System.IO;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
     #endregion
 

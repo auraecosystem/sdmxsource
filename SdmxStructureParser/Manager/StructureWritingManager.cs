@@ -6,7 +6,6 @@
 //   The structure writing manager implementation.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 {
     using System.IO;
@@ -17,7 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Output;
-    using Org.Sdmxsource.Sdmx.Api.Model;
+    using Org.Sdmxsource.Sdmx.Api.Model.Format;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -30,7 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
     ///   A sample implementation in C# of <see cref="StructureWritingManager" />.
     ///   <code source="..\ReUsingExamples\Structure\ReUsingStructureWritingManager.cs" lang="cs" />
     /// </example>
-    public class StructureWritingManager : IStructureWritingManager
+    public class StructureWritingManager : IStructureWriterManager
     {
         #region Static Fields
 

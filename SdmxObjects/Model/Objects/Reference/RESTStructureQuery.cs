@@ -6,7 +6,6 @@
 //   The rest structure query.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
     using System;
@@ -16,14 +15,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-    using Org.Sdmxsource.Util;
+    
 
     /// <summary>
     ///   The rest structure query.
     /// </summary>
     [Serializable]
-    public class RestStructureQuery : IStructureQuery
+    public class RestStructureQuery : IRestStructureQuery
     {
         #region Fields
 

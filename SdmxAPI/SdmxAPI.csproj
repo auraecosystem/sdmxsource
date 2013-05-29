@@ -139,7 +139,6 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Output\IErrorWriterManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Output\ISchemaWriterManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Output\IStructureWriterManager.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Output\IStructureWritingManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Parse\IStructureParsingManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Parse\IStructureVersionIncrementManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Persist\IDataPersistenceManager.cs" />
@@ -163,7 +162,6 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Data\ISdmxDataRetrievalWithWriter.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ICategorisationRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IConstraintRetrievalManager.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ICrossReferenceRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IDataConstraintRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IHeaderRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IIdentifiableRetrievalManager.cs" />
@@ -254,7 +252,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\IErrorList.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\IFooterMessage.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\ISdmxReader.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Model\IStructureFormat.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Format\IStructureFormat.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\IStructureWorkspace.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\IDataKey.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\IMetadata.cs" />
@@ -491,9 +489,8 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IDataAndMetadataSetReference.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IIdentifiableRefObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IMaintainableRefObject.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IRestDataQuery.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IStructureQuery.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IStructureQueryMetadata.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Query\IRestDataQuery.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Query\IStructureQueryMetadata.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Reference\IStructureReference.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IAttachmentConstraintAttachment.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IAttachmentConstraintObject.cs" />
@@ -513,10 +510,10 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IRegistrationObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\IReleaseCalendar.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Registry\ISubscriptionObject.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Model\Query\IDataQueryFormat.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Format\IDataQueryFormat.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Query\IRestSchemaQuery.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Query\IRestStructureQuery.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Model\Query\IStructureQueryFormat.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Format\IStructureQueryFormat.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\ResolutionSettings.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\ResolveCrossReferences.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\ResolveExternalSetting.cs" />

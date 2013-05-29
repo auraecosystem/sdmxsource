@@ -4,17 +4,14 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference
+namespace Org.Sdmxsource.Sdmx.Api.Model.Query
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
 
     /// <summary>
-    /// TODO: Update summary.
+    /// Contains information about a Structure Query.  The information includes the response detail, 
+    /// and which referenced artefacts should be  referenced in the response
     /// </summary>
     public interface IStructureQueryMetadata
     {

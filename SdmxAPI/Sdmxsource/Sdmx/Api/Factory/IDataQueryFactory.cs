@@ -3,12 +3,11 @@
 // TODO: Update copyright text.
 // </copyright>
 // -----------------------------------------------------------------------
-
 namespace Org.Sdmxsource.Sdmx.Api.Factory
 {
 
     using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
+    using Org.Sdmxsource.Sdmx.Api.Model.Format;
 
     /// <summary>
     /// A DataQueryFactory is responsible fore creating a DataQueryBuilder that build a query that can be used for services external to the SdmxSource framework

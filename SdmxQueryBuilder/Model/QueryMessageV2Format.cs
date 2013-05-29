@@ -12,7 +12,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model
 
     using System.Xml.Linq;
 
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
+    using Org.Sdmxsource.Sdmx.Api.Model.Format;
 
     #endregion
 

@@ -3,7 +3,6 @@
 // TODO: Update copyright text.
 // </copyright>
 // -----------------------------------------------------------------------
-
 namespace Org.Sdmxsource.Sdmx.Api.Factory
 {
     using System;
@@ -12,7 +11,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Factory
     using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
+    using Org.Sdmxsource.Sdmx.Api.Model.Format;
 
     /// <summary>
     /// A structure query factory is a factory which is responsible fore creating a builder that can build

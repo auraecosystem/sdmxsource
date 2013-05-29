@@ -4,12 +4,8 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace Org.Sdmxsource.Sdmx.Api.Model
+namespace Org.Sdmxsource.Sdmx.Api.Model.Format
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
 

@@ -13,7 +13,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
 
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Query;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Format;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
     #endregion

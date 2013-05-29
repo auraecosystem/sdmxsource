@@ -3,7 +3,6 @@
 // TODO: Update copyright text.
 // </copyright>
 // -----------------------------------------------------------------------
-
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 {
     using System;
@@ -11,6 +10,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.CrossReference;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 
         private ISdmxObjectRetrievalManager beanRetrievalManager;
 
-        private ICrossReferenceRetrievalManager crssRef;
+        private ICrossReferencedRetrievalManager crssRef;
 
         private ICrossReferenceReversionEngine crossReferenceReversionEngine;
 
@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             }
         }
 
-        public ICrossReferenceRetrievalManager CrssRef
+        public ICrossReferencedRetrievalManager CrssRef
         {
             set
             {
@@ -194,7 +194,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 
             foreach (IMaintainableObject oldBean in getParentsFor)
             {
-                crossReferencingStructures.AddAll(this.crssRef.GetCrossReferencingStructures(oldBean.AsReference));
+                crossReferencingStructures.AddAll(this.crssRef.GetCrossReferencedStructures(oldBean.AsReference, false));
             }
             //Filter out the parents we do not want to reversion
             crossReferencingStructures.RemoveItemList(ignoreParents);

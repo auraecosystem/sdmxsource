@@ -11,6 +11,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model
 
     #region Using Directives
 
+    using Org.Sdmxsource.Sdmx.Api.Model.Format;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
     #endregion

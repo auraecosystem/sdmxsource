@@ -63,7 +63,7 @@ namespace ReUsingExamples.Structure
             using (XmlWriter xmlWriter = XmlWriter.Create(writer, new XmlWriterSettings { Encoding = Encoding.UTF8, Indent = true }))
             {
                 // 4. Create the StructureMutableWritingManager, a faster but limited to a subset of SDMX v2.0 writer. 
-                IStructureWritingManager writingManager = new StructureMutableWritingManager(xmlWriter);
+                IStructureWriterManager writingManager = new StructureMutableWritingManager(xmlWriter);
 
                 // 5. Write the codelist as a SDMX-ML v2.0 Registry Interface document. Other options include SDMX-ML 2.0 Structure document.
                 writingManager.WriteStructure(immutableInstance, new HeaderImpl("ZZ9", "ZZ9"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), null);

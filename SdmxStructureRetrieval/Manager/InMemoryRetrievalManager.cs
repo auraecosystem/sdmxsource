@@ -23,6 +23,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Manager.Persist;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.CrossReference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
@@ -65,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// <summary>
         ///     The cross ref control.
         /// </summary>
-        private readonly ICrossReferenceRetrievalManager _crossRefControl;
+        private readonly ICrossReferencedRetrievalManager _crossRefControl;
 
         /// <summary>
         ///     The beans.
@@ -118,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// <param name="crossReferenceRetrievalManager">
         /// The cross Reference Retrieval Manager.
         /// </param>
-        public InMemoryRetrievalManager(IReadableDataLocation seed, IStructureParsingManager structureParsingManager, ICrossReferenceRetrievalManager crossReferenceRetrievalManager)
+        public InMemoryRetrievalManager(IReadableDataLocation seed, IStructureParsingManager structureParsingManager, ICrossReferencedRetrievalManager crossReferenceRetrievalManager)
         {
             this._sdmxObjects = new SdmxObjectsImpl();
             this._crossRefControl = crossReferenceRetrievalManager;
@@ -137,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// <param name="crossReferenceRetrievalManager">
         /// The cross Reference Retrieval Manager.
         /// </param>
-        public InMemoryRetrievalManager(ISdmxObjects objects, ICrossReferenceRetrievalManager crossReferenceRetrievalManager)
+        public InMemoryRetrievalManager(ISdmxObjects objects, ICrossReferencedRetrievalManager crossReferenceRetrievalManager)
         {
             this._sdmxObjects = objects ?? new SdmxObjectsImpl();
 
@@ -154,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The structure Parsing Manager.
         /// </param>
         public InMemoryRetrievalManager(ISdmxObjects objects, IStructureParsingManager structureParsingManager)
-            : this(objects, (ICrossReferenceRetrievalManager)null)
+            : this(objects, (ICrossReferencedRetrievalManager)null)
         {
         }
 
@@ -1804,11 +1805,11 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
                     foreach (IMaintainableObject maint in referencesToResolve.GetAllMaintainables())
                     {
                         agencyReferences.Add(maint.AgencyId);
-                        newReferencesToResolve.AddIdentifiables(this._crossRefControl.GetCrossReferencedStructures(maint));
+                        newReferencesToResolve.AddIdentifiables(this._crossRefControl.GetCrossReferencedStructures(maint, false));
 
                         foreach (IIdentifiableObject ident in maint.IdentifiableComposites)
                         {
-                            newReferencesToResolve.AddIdentifiables(this._crossRefControl.GetCrossReferencedStructures(ident));
+                            newReferencesToResolve.AddIdentifiables(this._crossRefControl.GetCrossReferencedStructures(ident, false));
                         }
                     }
 

@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <summary>
         ///     The structure writing manager.
         /// </summary>
-        private readonly IStructureWritingManager _structureWritingManager = new StructureWritingManager();
+        private readonly IStructureWriterManager _structureWritingManager = new StructureWritingManager();
 
         private readonly IReadableDataLocationFactory readableDataLocationFactory;//$$$= new ReadableDataLocationFactory();
 

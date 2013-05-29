@@ -3,7 +3,6 @@
 // TODO: Update copyright text.
 // </copyright>
 // -----------------------------------------------------------------------
-
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
     #region Using directives
@@ -13,7 +12,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Reference
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
     #endregion
 

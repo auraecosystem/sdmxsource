@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// <summary>
         ///     The structure writing manager.
         /// </summary>
-        private readonly IStructureWritingManager _structureWritingManager = new StructureWritingManager();
+        private readonly IStructureWriterManager _structureWritingManager = new StructureWritingManager();
 
         /*
         /// <summary>

@@ -3,7 +3,6 @@
 // TODO: Update copyright text.
 // </copyright>
 // -----------------------------------------------------------------------
-
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Query
 {
     using System;
@@ -12,7 +11,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Query
     using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
+    using Org.Sdmxsource.Sdmx.Api.Model.Format;
 
     /// <summary>
     /// Builds a DataQuery in the required format 

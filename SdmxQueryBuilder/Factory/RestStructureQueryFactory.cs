@@ -13,7 +13,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
 
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
+    using Org.Sdmxsource.Sdmx.Api.Model.Format;
     using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder;
     using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
 

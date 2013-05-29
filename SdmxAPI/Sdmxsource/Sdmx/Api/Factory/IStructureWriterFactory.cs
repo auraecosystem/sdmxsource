@@ -3,7 +3,6 @@
 // TODO: Update copyright text.
 // </copyright>
 // -----------------------------------------------------------------------
-
 namespace Org.Sdmxsource.Sdmx.Api.Factory
 {
     using System;
@@ -13,7 +12,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Factory
     using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Engine;
-    using Org.Sdmxsource.Sdmx.Api.Model;
+    using Org.Sdmxsource.Sdmx.Api.Model.Format;
 
     /// <summary>
     /// A StructureWriterFactory operates as a plugin to a Manager which can request a StructureWritingEngine, to which the implementation will

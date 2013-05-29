@@ -3,16 +3,13 @@
 // TODO: Update copyright text.
 // </copyright>
 // -----------------------------------------------------------------------
-
-namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference
+namespace Org.Sdmxsource.Sdmx.Api.Model.Query
 {
-    using System;
     using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     /// <summary>
     /// TODO: Update summary.
