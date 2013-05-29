@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         ///     Gets all the maintainable objects
         /// </summary>
         /// <value> </value>
-        ISet<IMaintainableMutableObject> AllMaintinables { get; }
+        ISet<IMaintainableMutableObject> AllMaintainables { get; }
 
         /// <summary>
         ///     Gets the categorisations.
@@ -344,7 +344,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable
         /// <returns>
         /// The <see cref="ISet{IMaintainableMutableObject}"/> .
         /// </returns>
-        ISet<IMaintainableMutableObject> GetMaintinables(SdmxStructureType structureType);
+        ISet<IMaintainableMutableObject> GetMaintainables(SdmxStructureType structureType);
 
         // REMOVE
 

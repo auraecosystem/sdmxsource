@@ -43,9 +43,9 @@ namespace SdmxApiTests.UtilTests
 
             Assert.AreEqual(s3.Action.EnumType, DatasetActionEnumType.Append);
 
-            Assert.IsNotNull(s.AllMaintinables);
-            CollectionAssert.IsEmpty(s.AllMaintinables);
-            Assert.AreNotSame(s.AllMaintinables, s.AllMaintinables);
+            Assert.IsNotNull(s.AllMaintainables);
+            CollectionAssert.IsEmpty(s.AllMaintainables);
+            Assert.AreNotSame(s.AllMaintainables, s.AllMaintainables);
 
             Assert.IsNotNull(s.Categorisations);
             CollectionAssert.IsEmpty(s.Categorisations);
@@ -376,8 +376,8 @@ namespace SdmxApiTests.UtilTests
 
             var s5 = new MutableObjectsImpl(s.Dataflows);
             CollectionAssert.IsNotEmpty(s5.Dataflows);
-            CollectionAssert.IsEmpty(s5.GetMaintinables(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist)));
-            CollectionAssert.IsNotEmpty(s5.GetMaintinables(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow)));
+            CollectionAssert.IsEmpty(s5.GetMaintainables(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist)));
+            CollectionAssert.IsNotEmpty(s5.GetMaintainables(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow)));
         }
 
         #endregion

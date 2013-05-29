@@ -74,7 +74,7 @@ namespace SdmxApiTests
                     }
                     else if (mutableObjects.HasQueryStructureResponse)
                     {
-                        CollectionAssert.IsNotEmpty(mutableObjects.QueryStructureResponse.Structure.AllMaintinables);
+                        CollectionAssert.IsNotEmpty(mutableObjects.QueryStructureResponse.Structure.AllMaintainables);
                         structure = mutableObjects.QueryStructureResponse.Structure.ImmutableObjects;
                         Assert.IsNotNull(structure);
                     }
@@ -100,7 +100,7 @@ namespace SdmxApiTests
                 }
                 else if (mutableObjects.HasQueryStructureResponse)
                 {
-                    CollectionAssert.IsNotEmpty(mutableObjects.QueryStructureResponse.Structure.AllMaintinables);
+                    CollectionAssert.IsNotEmpty(mutableObjects.QueryStructureResponse.Structure.AllMaintainables);
                     ISdmxObjects newStructure = mutableObjects.QueryStructureResponse.Structure.ImmutableObjects;
                     Assert.IsNotNull(newStructure);
                     if (structure != null)

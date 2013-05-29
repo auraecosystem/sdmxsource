@@ -219,9 +219,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        ///     Gets the all maintinables.
+        ///     Gets the all maintainables.
         /// </summary>
-        public ISet<IMaintainableMutableObject> AllMaintinables
+        public ISet<IMaintainableMutableObject> AllMaintainables
         {
             get
             {
@@ -372,7 +372,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             get
             {
                 ISdmxObjects returnBeans = new SdmxObjectsImpl();
-                foreach (IMaintainableMutableObject currentMaint in this.AllMaintinables)
+                foreach (IMaintainableMutableObject currentMaint in this.AllMaintainables)
                 {
                     returnBeans.AddIdentifiable(currentMaint.ImmutableInstance);
                 }
@@ -972,7 +972,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <returns>
         /// The <see cref="ISet{T}"/> .
         /// </returns>
-        public ISet<IMaintainableMutableObject> GetMaintinables(SdmxStructureType structureType)
+        public ISet<IMaintainableMutableObject> GetMaintainables(SdmxStructureType structureType)
         {
             SdmxStructureEnumType sdmxStructureEnumType = structureType.EnumType;
             switch (sdmxStructureEnumType)
