@@ -209,10 +209,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.DataStructure
         /// <param name="groupId">
         /// The group Id.
         /// </param>
+        /// <param name="includeDimensionGroups">
+        /// If true, this will include attributes which are attached to a dimension group, which group the same dimensions as the 
+        /// group with the given id
+        /// </param>
         /// <returns>
         /// list of attributes
         /// </returns>
-        IList<IAttributeObjectBase> GetGroupAttributes(string groupId);
+        IList<IAttributeObjectBase> GetGroupAttributes(string groupId, bool includeDimensionGroups);
 
         /// <summary>
         /// Gets the group identifier that matches the dimensions set supplied .

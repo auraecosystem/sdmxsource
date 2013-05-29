@@ -14,7 +14,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
     using System.Collections.Generic;
     using System.IO;
 
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.DataStructure;
 
     #endregion
 
@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         /// <param name="constraintsMap">
         /// The map key is the dimension id, values is the valid codes for the dimension
         /// </param>
-        void GenerateSchema(Stream outPutStream, IDataStructureSuperObject dsd, string targetNamespace, IDictionary<string, ISet<string>> constraintsMap);
+        void GenerateSchema(Stream outPutStream, IDataStructureObjectBase dsd, string targetNamespace, IDictionary<string, ISet<string>> constraintsMap);
 
         /// <summary>
         /// Generates a cross-sectional schema in the format specified by the data type for the key family
@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         /// <param name="constraintsMap">
         /// The map key is the dimension id, values is the valid codes for the dimension
         /// </param>
-        void GenerateCrossSectionalSchema(Stream outPutStream, IDataStructureSuperObject dsd, string targetNamespace, string crossSectionalDimensionId, IDictionary<string, ISet<string>> constraintsMap);
+        void GenerateCrossSectionalSchema(Stream outPutStream, IDataStructureObjectBase dsd, string targetNamespace, string crossSectionalDimensionId, IDictionary<string, ISet<string>> constraintsMap);
 
         #endregion
 
