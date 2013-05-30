@@ -5,10 +5,6 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Query
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Format;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;

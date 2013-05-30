@@ -16,7 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
 
 
     /// <summary>
-    /// TODO: Update summary.
+    /// Represents a complex namable reference
     /// </summary>
     public interface IComplexNameableReference
     {

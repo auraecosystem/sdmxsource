@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="xref">
-        /// The maintanable reference object defining the search parameters, this is expected to uniquely identify one object
+        /// The maintainable reference object defining the search parameters, this is expected to uniquely identify one object
         /// </param>
         /// <returns>
         /// The <see cref="IAgencyScheme"/> .
@@ -175,7 +175,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         ///     is missing then the latest version is assumed.
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
         /// </param>
         /// <returns>
         /// The <see cref="ICategorisationObject"/> .
@@ -611,7 +611,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         ///     has no attributes set, then this will be interpreted as a search for all DataStructureObjects
         /// </summary>
         /// <param name="xref">
-        /// The maintainable reference.
+        /// The reference object defining the search parameters, this is expected to uniquely identify one object
         /// </param>
         /// <returns>
         /// set of sdmxObjects that match the search criteria
@@ -763,7 +763,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         ///     Expects only ONE maintainable to be returned from this query
         /// </summary>
         /// <param name="sRref">
-        /// The query.
+        /// The reference object defining the search parameters, this is expected to uniquely identify one MaintainableObject
         /// </param>
         /// <param name="returnStub">
         /// If true then a stub object will be returned

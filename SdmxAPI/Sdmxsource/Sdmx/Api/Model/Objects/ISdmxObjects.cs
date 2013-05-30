@@ -1,6 +1,28 @@
 // --------------------------------------------------------------------------------------------------------------------
 // <copyright file="ISdmxObjects.cs" company="EUROSTAT">
-//   TODO
+// Copyright (c) 2012 Metadata Technology Ltd.
+// All rights reserved. This program and the accompanying materials
+// are made available under the terms of the GNU Public License v3.0
+// which accompanies this distribution, and is available at
+// http://www.gnu.org/licenses/gpl.html
+// 
+// This file is part of the SDMX Component Library.
+// 
+// The SDMX Component Library is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+// 
+// The SDMX Component Library is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+// 
+// You should have received a copy of the GNU General Public License
+// along with The SDMX Component Library If not, see <http://www.gnu.org/licenses/>.
+// 
+// Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // <summary>
 //   Container for Structure Sdmx Objects, contains methods to add, remove, merge, and retrieve sdmxObjects.  Also contains the means to
@@ -38,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         #region Public Properties
 
         /// <summary>
-        ///     Gets the action.
+        ///     Gets and sets the action for this container
         /// </summary>
         DatasetAction Action { get; set;  }
 
@@ -113,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         ISet<IHierarchicalCodelistObject> HierarchicalCodelists { get; }
 
         /// <summary>
-        /// Returns a new, read-only identifier for this beans container
+        /// Returns a new, read-only identifier for this objects container
         /// </summary>
         string Id { get; }
 
@@ -186,7 +208,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         void AddAgencyScheme(IAgencyScheme agencyScheme);
 
         /// <summary>
-        /// Adds a attachment constraint to this container, if the category scheme already exists in this container then it will be overwritten.
+        /// Adds a attachment constraint object to this container, if the category scheme already exists in this container then it will be overwritten.
         /// </summary>
         /// <param name="attachmentConstraint">
         /// - the attachmentConstraint to add

@@ -66,6 +66,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Parse
         /// <returns>
         /// StructureWorkspace - from this structures can be retrieved in any format required
         /// </returns>
+        /// <exception cref="SdmxSyntaxException">
+        /// - If the structure message is syntactically invalid
+        /// </exception>
+        /// <exception cref="CrossReferenceException">
+        /// - If the structure document references structures that can not be resolved
+        /// </exception>
+        /// <exception cref="SdmxSemmanticException">
+        /// - If the structure message is syntactically correct, but the content is illegal
+        /// </exception>
         /// <remarks>
         /// Validates the SDMX-ML against the correct schema, also validates the structure according to the SDMX standards,
         ///     using rules which can not be specified by schema.  Uses the supplied settings to perform any extra operations.  If
@@ -85,6 +94,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Parse
         /// <returns>
         /// StructureWorkspace - from this structures can be retrieved in any format required
         /// </returns>
+        /// <exception cref="SdmxSyntaxException">
+        /// - If the structure message is syntactically invalid
+        /// </exception>
+        /// <exception cref="CrossReferenceException">
+        /// - If the structure document references structures that can not be resolved
+        /// </exception>
+        /// <exception cref="SdmxSemmanticException">
+        /// - If the structure message is syntactically correct, but the content is illegal
+        /// </exception>
         /// <remarks>
         /// Validates the SDMX-ML against the correct schema, also validates the structure according to the SDMX standards,
         ///     using rules which can not be specified by schema.

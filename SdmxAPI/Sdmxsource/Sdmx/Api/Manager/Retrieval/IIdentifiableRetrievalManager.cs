@@ -72,6 +72,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <returns>
         /// The <see cref="T"/> .
         /// </returns>
+        /// <exception cref="CrossReferenceException">
+        /// </exception>
         T GetIdentifiableObject<T>(IStructureReference crossReference, Type structureType);
 
         #endregion

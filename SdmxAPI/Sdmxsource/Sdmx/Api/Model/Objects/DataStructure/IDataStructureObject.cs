@@ -1,6 +1,28 @@
 // --------------------------------------------------------------------------------------------------------------------
 // <copyright file="IDataStructureObject.cs" company="EUROSTAT">
-//   TODO
+// Copyright (c) 2012 Metadata Technology Ltd.
+// All rights reserved. This program and the accompanying materials
+// are made available under the terms of the GNU Public License v3.0
+// which accompanies this distribution, and is available at
+// http://www.gnu.org/licenses/gpl.html
+// 
+// This file is part of the SDMX Component Library.
+// 
+// The SDMX Component Library is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+// 
+// The SDMX Component Library is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+// 
+// You should have received a copy of the GNU General Public License
+// along with The SDMX Component Library If not, see <http://www.gnu.org/licenses/>.
+// 
+// Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // <summary>
 //   A Data Structure also known as a Data Structure Definition (DSD) or KeyFamily describes the dimensionality
@@ -222,6 +244,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         /// <returns>
         /// List of attributes 
         /// </returns>
+        /// <exception cref="IllegalArgumentException">
+        /// If the groupId does not match any groups for this Data Structure
+        /// </exception>
         IList<IAttributeObject> GetGroupAttributes(string groupId, bool includeDimensionGroups);
 
         /// <summary>
@@ -299,6 +324,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         /// The schema version
         /// </param>
         /// <returns>
+        /// The boolean
         /// </returns>
         bool IsCompatible(SdmxSchema schemaVersion);
  

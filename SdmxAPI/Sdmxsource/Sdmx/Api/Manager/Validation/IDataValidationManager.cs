@@ -31,6 +31,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Validation
         /// <param name="exceptionHandler">
         /// The exception handler
         /// </param>
+        /// <exception cref="SdmxSyntaxException">
+        /// if the data is not syntactically valid
+        /// </exception>
+        /// <exception cref="SdmxSemmanticException">
+        /// if the data is syntactically valid, however it contains invalid content
+        /// </exception>
         void ValidateData(IDataReaderEngine dre, IExceptionHandler exceptionHandler);
 
         #endregion
