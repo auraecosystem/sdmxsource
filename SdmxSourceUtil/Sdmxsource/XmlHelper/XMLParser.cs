@@ -1,6 +1,28 @@
 // --------------------------------------------------------------------------------------------------------------------
 // <copyright file="XMLParser.cs" company="EUROSTAT">
-//   TODO
+// Copyright (c) 2012 Metadata Technology Ltd.
+// All rights reserved. This program and the accompanying materials
+// are made available under the terms of the GNU Public License v3.0
+// which accompanies this distribution, and is available at
+// http://www.gnu.org/licenses/gpl.html
+// 
+// This file is part of the SDMX Component Library.
+// 
+// The SDMX Component Library is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+// 
+// The SDMX Component Library is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+// 
+// You should have received a copy of the GNU General Public License
+// along with The SDMX Component Library If not, see <http://www.gnu.org/licenses/>.
+// 
+// Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // <summary>
 //   The xml parser.
@@ -8,6 +30,8 @@
 // --------------------------------------------------------------------------------------------------------------------
 namespace Org.Sdmxsource.XmlHelper
 {
+    #region Using directives
+
     using System;
     using System.Collections.Generic;
     using System.Diagnostics;
@@ -21,6 +45,9 @@ namespace Org.Sdmxsource.XmlHelper
     using Org.Sdmxsource.Util.Log;
 
     using log4net;
+
+    #endregion
+
 
     /// <summary>
     ///     The xml parser.
@@ -121,11 +148,11 @@ namespace Org.Sdmxsource.XmlHelper
         public static XmlReaderSettings GetSdmxXmlReaderSettings(SdmxSchemaEnumType sdmxSchema)
         {
             var settings = new XmlReaderSettings
-                               {
-                                   IgnoreComments = true, 
-                                   IgnoreProcessingInstructions = true, 
-                                   IgnoreWhitespace = true
-                               };
+            {
+                IgnoreComments = true,
+                IgnoreProcessingInstructions = true,
+                IgnoreWhitespace = true
+            };
 
             XmlSchemaSet schemaSet;
             if (_enableValidation && _schemaLocations.TryGetValue(sdmxSchema, out schemaSet))
@@ -195,8 +222,8 @@ namespace Org.Sdmxsource.XmlHelper
         /// Throws Validation Exception
         /// </exception>
         public static void ValidateXml(
-            IReadableDataLocation sourceData, 
-            SdmxSchemaEnumType schemaVersion, 
+            IReadableDataLocation sourceData,
+            SdmxSchemaEnumType schemaVersion,
             params IReadableDataLocation[] extraLocations)
         {
             ValidateXml(sourceData.InputStream, schemaVersion, extraLocations);
@@ -222,7 +249,9 @@ namespace Org.Sdmxsource.XmlHelper
         {
             throw new NotImplementedException("Not implememented. Not used in SDMX-RI");
 
+            ////LoggingUtil.Debug(_log, "Validate XML Enabled :" + _enableValidation);
             ////if (!enableValidation) {
+            ////  LoggingUtil.Warn(_log, "Validation disabled");
             ////  return;
             ////}
             ////if (!_schemaLocations.ContainsKey(schemaVersion)) {
@@ -230,33 +259,13 @@ namespace Org.Sdmxsource.XmlHelper
             ////          "Schema location has not been set for schema : "
             ////                  + schemaVersion);
             ////}
-            ////String[] locations = _schemaLocations[schemaVersion].Split(new[] {','}, StringSplitOptions.RemoveEmptyEntries);
-            ////int addLength = locations.Length;
-            ////if (extraLocations != null) {
-            ////  addLength += extraLocations.Length;
+            ////
+            ////if(extraLocations == null) {
+            ////    Uri schema = _schemaLocations[schemaVersion];
+            ////    ValidateXML(xml, schema, schemaURI);
+            ////} else {
+            ////    ValidateXML(xml, _schemaLocations[schemaVersion]);
             ////}
-
-            ////IReadableDataLocation[] schemaURI = new IReadableDataLocation[addLength];
-
-            ////for (int i = 0; i < addLength; i++) {
-            ////  if (i < locations.Length) {
-            ////      // TODO
-            ////      ////try {
-            ////      ////  ClassPathResource cpr = new ClassPathResource(locations[i]);
-            ////      ////  schemaURI[i] = new ReadableDataLocationTmp(cpr.GetURI());
-            ////      ////} catch (IOException e) {
-            ////      ////  Console.Error.WriteLine(e.StackTrace);
-            ////      ////  throw new ArgumentException(
-            ////      ////          "Resource could not be found : " + locations[i]
-            ////      ////                  + "\n Error Msg :" + e.Message);
-            ////      ////}
-
-            ////  } else {
-            ////      schemaURI[i] = extraLocations[i - locations.Length];
-            ////  }
-            ////}
-
-            ////ValidateXML(xml, schemaURI);
         }
 
         /// <summary>
@@ -273,9 +282,10 @@ namespace Org.Sdmxsource.XmlHelper
         /// </exception>
         public static void ValidateXml(Stream xmlLocation, params IReadableDataLocation[] schemaLocation)
         {
+            _log.Debug("Validate XML Enabled :" + _enableValidation);
             if (!_enableValidation)
             {
-                LoggingUtil.Debug(_log, "SKIP VALIDATION (DISABLED)");
+                _log.Warn("Validation disabled");
                 return;
             }
 
@@ -346,13 +356,13 @@ namespace Org.Sdmxsource.XmlHelper
             {
                 return;
             }
-
+            
             Trace.WriteLine(args.Exception);
             string message = string.Format(
-                "{0} Line: {1}. Column {2} Error:\n {3}", 
-                args.Exception.SourceUri, 
-                args.Exception.LineNumber, 
-                args.Exception.LinePosition, 
+                "{0} Line: {1}. Column {2} Error:\n {3}",
+                args.Exception.SourceUri,
+                args.Exception.LineNumber,
+                args.Exception.LinePosition,
                 args.Exception.Message);
             Trace.WriteLine(message);
             _log.Warn(message, args.Exception);
@@ -383,14 +393,17 @@ namespace Org.Sdmxsource.XmlHelper
         ////  }
 
         ////  public override void Error(SAXParseException parseException) {
+        ////      LoggingUtil.Error(_log, parseException);
         ////      ILOG.J2CsMapping.Collections.Generics.Collections.Add(errors,parseException);
         ////  }
 
         ////  public override void FatalError(SAXParseException parseException) {
+        ////      LoggingUtil.Error(_log, parseException);
         ////      ILOG.J2CsMapping.Collections.Generics.Collections.Add(errors,parseException);
         ////  }
 
         ////  public override void Warning(SAXParseException parseException) {
+        ////      LoggingUtil.Error(_log, parseException);
         ////      ILOG.J2CsMapping.Collections.Generics.Collections.Add(errors,parseException);
         ////  }
         ////}
