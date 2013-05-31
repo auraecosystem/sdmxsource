@@ -29,8 +29,6 @@ namespace Org.Sdmxsource.Util.ResourceBundle
 
         private static ResourceManager _messageSource;
 
-        private static ISet<string> _baseNames = new HashSet<string>();
-
         private static CultureInfo _loc = new CultureInfo("en");
 
         #endregion
@@ -47,7 +45,6 @@ namespace Org.Sdmxsource.Util.ResourceBundle
 
             _messageSource = ExceptionMessages.ResourceManager;
 
-            _baseNames.Add("exception");
         }
 
         #endregion
@@ -79,9 +76,6 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         /// </param>
         public static void AddBaseName(string baseName) 
         {
-
-            _baseNames.Add(baseName);
-
         }	
 
         /// <summary>
@@ -184,9 +178,6 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         /// </param>
         public void SetBasenames(ISet<string> basenames) 
         {
-
-            _baseNames = basenames;
-
         }
 
         #endregion
