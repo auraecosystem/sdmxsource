@@ -1,6 +1,28 @@
 // --------------------------------------------------------------------------------------------------------------------
 // <copyright file="StructureReferenceImpl.cs" company="EUROSTAT">
-//   TODO
+// Copyright (c) 2012 Metadata Technology Ltd.
+// All rights reserved. This program and the accompanying materials
+// are made available under the terms of the GNU Public License v3.0
+// which accompanies this distribution, and is available at
+// http://www.gnu.org/licenses/gpl.html
+// 
+// This file is part of the SDMX Component Library.
+// 
+// The SDMX Component Library is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+// 
+// The SDMX Component Library is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+// 
+// You should have received a copy of the GNU General Public License
+// along with The SDMX Component Library If not, see <http://www.gnu.org/licenses/>.
+// 
+// Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // <summary>
 //   This bean guarantees that agencyId, MaintainableId and Version will always be non null.
@@ -11,6 +33,8 @@
 
 namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 {
+    #region Using directives
+
     using System;
     using System.Collections.Generic;
 
@@ -19,6 +43,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Util;
+
+    #endregion
 
     /// <summary>
     /// This bean guarantees that agencyId, MaintainableId and Version will always be non null.
@@ -187,6 +213,23 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             : this(identifiable.Urn)
         {
         }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StructureReferenceImpl"/> class.
+        /// </summary>
+        /// <param name="parentMaint">
+        /// The maintainable parent
+        /// </param>
+        /// <param name="targetStructure">
+        /// The structure type.
+        /// </param>
+        /// <param name="identfiableIds">
+        /// The identifiable ids. 
+        /// </param>
+        public StructureReferenceImpl(IMaintainableObject parentMaint, SdmxStructureType targetStructure, IList<string> identfiableIds)
+        {
+            this.SetInformationFromList(parentMaint.AgencyId, parentMaint.Id, parentMaint.Version, targetStructure, identfiableIds);
+	    }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="StructureReferenceImpl"/> class.
@@ -505,7 +548,23 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                         IIdentifiableRefObject currentRef = this._childReference;
                         while (currentRef != null)
                         {
-                            ids.Add(currentRef.Id);
+                            //Ignore identifiable targets that do no have the ids in the URN
+                            switch (currentRef.StructureEnumType.EnumType)
+                            {
+                                case SdmxStructureEnumType.AttributeDescriptor:
+                                case SdmxStructureEnumType.DimensionDescriptor:
+                                case SdmxStructureEnumType.MeasureDescriptor:
+                                    if (this._targetStructureType == currentRef.StructureEnumType)
+                                    {
+                                        ids.Add(currentRef.Id);
+                                    }
+                                    break;
+
+                                default: 
+                                    ids.Add(currentRef.Id);
+                                    break;
+                            }
+                            
                             currentRef = currentRef.ChildReference;
                         }
                     }
@@ -737,11 +796,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             string concat = string.Empty;
             if (this._childReference != null)
             {
-                concat = " - Identifiable Reference " + this._childReference;
+                concat = " - Identifiable Reference: " + this._childReference;
             }
 
             IMaintainableRefObject maintainableReference = this.MaintainableReference;
-            return "Target :" + this.TargetReference + "Agency Id: " + maintainableReference.AgencyId + " - "
+            return "Target :" + this.TargetReference + " - " + "Agency Id: " + maintainableReference.AgencyId + " - "
                    + "Maintainable Id: " + maintainableReference.MaintainableId + " - " + "Version: "
                    + maintainableReference.Version + concat;
         }

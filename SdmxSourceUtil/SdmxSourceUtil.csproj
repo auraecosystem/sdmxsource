@@ -66,6 +66,7 @@
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\ConceptRefUtil.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\AgencyMetadataImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\MutableObjectsImpl.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\ObjectBaseImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\SdmxObjectsImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\SdmxObjectsInfoImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\DataStructureUtil.cs" />
@@ -107,6 +108,7 @@
     <Compile Include="Sdmxsource\Util\Io\MemoryReadableLocation.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Sdmxsource\Util\Io\OverflowWriteableDataLocation.cs" />
     <Compile Include="Sdmxsource\Util\Io\ReadableDataLocationTmp.cs">
       <SubType>Code</SubType>
     </Compile>

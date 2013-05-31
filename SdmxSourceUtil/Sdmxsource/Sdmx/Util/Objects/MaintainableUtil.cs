@@ -1,6 +1,28 @@
 // --------------------------------------------------------------------------------------------------------------------
 // <copyright file="MaintainableUtil.cs" company="EUROSTAT">
-//   TODO
+// Copyright (c) 2012 Metadata Technology Ltd.
+// All rights reserved. This program and the accompanying materials
+// are made available under the terms of the GNU Public License v3.0
+// which accompanies this distribution, and is available at
+// http://www.gnu.org/licenses/gpl.html
+// 
+// This file is part of the SDMX Component Library.
+// 
+// The SDMX Component Library is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+// 
+// The SDMX Component Library is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+// 
+// You should have received a copy of the GNU General Public License
+// along with The SDMX Component Library If not, see <http://www.gnu.org/licenses/>.
+// 
+// Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // <summary>
 //   This class provides utility methods that can be performed on a IMaintainableObject
@@ -9,12 +31,17 @@
 
 namespace Org.Sdmxsource.Sdmx.Util.Objects
 {
+    #region Using directives
+
     using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Util;
+
+    #endregion
+
 
     /// <summary>
     ///   This class provides utility methods that can be performed on a IMaintainableObject
@@ -351,19 +378,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <p/>
         /// Note, the returned Set is a new Set, no changes are made to the passed in collection.
         /// </summary>
-        /// <param name="maintianables">
-        /// The maintinables.
+        /// <param name="maintainables">
+        /// The maintainables.
         /// </param>
         /// <returns>
-        /// The a subset of <paramref name="maintianables" /> that match <paramref name="maintainableRef" />
+        /// The a subset of <paramref name="maintainables" /> that match <paramref name="maintainableRef" />
         /// </returns>
-        public ISet<T> FilterCollectionGetLatestOfType(ICollection<T> maintianables) 
+        public ISet<T> FilterCollectionGetLatestOfType(ICollection<T> maintainables) 
         {
 		    IDictionary<string, T> resultMap = new Dictionary<string, T>();
 
 		    bool filteredResponse = false;
 
-		    foreach(T currentMaint in maintianables) 
+		    foreach(T currentMaint in maintainables) 
             {
 			    string key = currentMaint.AgencyId + "_" + currentMaint.Id;
 
@@ -389,7 +416,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
 			    return new HashSet<T>(resultMap.Values);
 		    }
 
-		    return new HashSet<T>(maintianables);
+		    return new HashSet<T>(maintainables);
 	    }
 
         #endregion

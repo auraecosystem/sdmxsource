@@ -1,20 +1,17 @@
-﻿// -----------------------------------------------------------------------
-// <copyright file="IComplexIdentifiableReferenceObject.cs" company="">
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="IComplexIdentifiableReferenceObject.cs" company="EUROSTAT">
 // TODO: Update copyright text.
 // </copyright>
-// -----------------------------------------------------------------------
-
+// <summary>
+//   Used to idenftify identifiable structures
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
-
     /// <summary>
-    /// TODO: Update summary.
+    /// Used to idenftify identifiable structures
     /// </summary>
-    public interface IComplexIdentifiableReferenceObject : IComplexTextReference
+    public interface IComplexIdentifiableReferenceObject : IComplexNameableReference
     {
         /// <summary>
         /// Gets the Id of the item to be returned
