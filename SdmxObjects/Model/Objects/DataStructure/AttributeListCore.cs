@@ -213,6 +213,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             return false;
         }
 
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES				 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+       /// <summary>
+       ///   The get composites internal.
+       /// </summary>
+       protected override ISet<ISdmxObject> GetCompositesInternal()
+       {
+        	ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            base.AddToCompositeSet(this.attributes, composites);
+            return composites;
+       }
+
         #endregion
     }
 }

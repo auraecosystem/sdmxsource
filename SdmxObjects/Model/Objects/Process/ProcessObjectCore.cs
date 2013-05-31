@@ -387,6 +387,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             }
         }
 
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+       ////////////COMPOSITES		                     //////////////////////////////////////////////////
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+      
+       /// <summary>
+       ///   Get composites internal.
+       /// </summary>
+       protected override ISet<ISdmxObject> GetCompositesInternal()
+       {
+    	  ISet<ISdmxObject> composites = base.GetCompositesInternal();
+          base.AddToCompositeSet(this._processSteps, composites);
+          return composites;
+       }
+
         #endregion
     }
 }

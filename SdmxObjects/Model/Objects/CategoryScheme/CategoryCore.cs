@@ -173,6 +173,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             return false;
         }
 
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+	   ////////////COMPOSITES                           //////////////////////////////////////////////////
+	   ///////////////////////////////////////////////////////////////////////////////////////////////////	
+
+       /// <summary>
+       /// The get composites internal.
+       /// </summary>
+       public new ISet<ISdmxObject> GetCompositesInternal()
+       {
+	      ISet<ISdmxObject> composites = base.GetCompositesInternal();
+	      base.AddToCompositeSet(_categories, composites);
+	      return composites;
+	   }
+ 
         #endregion
     }
 }

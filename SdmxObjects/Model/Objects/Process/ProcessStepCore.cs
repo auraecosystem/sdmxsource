@@ -432,6 +432,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             // NO VALIDATION REQUIRED
         }
 
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES		                     //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+       
+        /// <summary>
+        ///   Get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal() 
+        {
+          ISet<ISdmxObject> composites = base.GetCompositesInternal();
+          base.AddToCompositeSet(this.input, composites);
+          base.AddToCompositeSet(this.output, composites);
+          base.AddToCompositeSet(this.transitions, composites);
+          base.AddToCompositeSet(this.processSteps, composites);
+          base.AddToCompositeSet(this.computation, composites);
+          return composites;
+        }
+
         #endregion
     }
 }

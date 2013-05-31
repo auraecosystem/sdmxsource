@@ -446,5 +446,21 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Base
                 return new List<string>(x400);
             }
         }
+        #region Methods
+
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+       ////////////COMPOSITES				 //////////////////////////////////////////////////
+       ///////////////////////////////////////////////////////////////////////////////////////////////////	
+
+	    protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+		  ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
+	      base.AddToCompositeSet(name, composites);
+	      base.AddToCompositeSet(role, composites);
+	      base.AddToCompositeSet(departments, composites);
+	      return composites;
+	    }
+
+        #endregion
     }
 }

@@ -6,6 +6,8 @@
 //   The rest data query.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
+
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
     #region Using directives
@@ -21,9 +23,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
     #endregion
 
@@ -66,9 +68,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         ///  Constructs a data query off a full or partial REST URL - the URL must start before the Data segment and be complete, example input:
         ///  /data/IMF,PGI,1.0/156.BCA.BOP.L_B.Q?detail=full
         ///</summary>
-        ///<param name="reststring"> </param>
-        public RESTDataQueryCore(string reststring)
+        ///<param name="restString"> </param>
+        public RESTDataQueryCore(string restString)
+            : this(restString, null)
         {
+            
+	    }
+	
+	    ///<summary>
+        ///  Constructs a data query off a full or partial REST URL - the URL must start before the Data segment and be complete, example input:
+        ///  /data/IMF,PGI,1.0/156.BCA.BOP.L_B.Q?detail=full
+        ///</summary>
+        ///<param name="reststring"> </param>
+        ///<param name="queryParameters"> </param>
+	     public RESTDataQueryCore(String reststring, IDictionary<string, string> queryParameters) {
             this.queryList = new List<ISet<string>>();
             int dataIndex = reststring.IndexOf("data/", StringComparison.Ordinal);
             if (dataIndex < 0)
@@ -76,9 +89,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new ArgumentException("Data query expected to start with 'data/'");
             }
             string querystring = reststring.Substring(dataIndex);
-            IDictionary<string, string> queryParameters = new Dictionary<string, string>();
+            if(queryParameters == null)
+            {
+                 queryParameters = new Dictionary<string, string>();
+            }
 
-            //Parse any additional parameters
+	        //Parse any additional parameters
             if (querystring.IndexOf("?", StringComparison.Ordinal) > 0)
             {
                 string paras = querystring.Substring(querystring.IndexOf("?") + 1);

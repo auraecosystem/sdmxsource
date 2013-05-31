@@ -256,7 +256,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             var parentProcess = (IProcessObject)this.MaintainableParent;
             this.SetTargetStep(
-                parentProcess.ProcessSteps, this.targetStep.Split(new[] { "//." }, StringSplitOptions.None), 0);
+                parentProcess.ProcessSteps, this.targetStep.Split(new[] { "\\." }, StringSplitOptions.None), 0);
         }
 
         /// <summary>
@@ -289,6 +289,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                     if (targetStepSplit.Length > nextPos)
                     {
                         this.SetTargetStep(currentProcessStep.ProcessSteps, targetStepSplit, nextPos);
+                        return;
                     }
                     else
                     {
@@ -313,6 +314,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                 throw new SdmxSemmanticException("Transition is missing mandatory 'Target Step'");
             }
         }
+
+      ///////////////////////////////////////////////////////////////////////////////////////////////////
+      ////////////COMPOSITES		                     //////////////////////////////////////////////////
+      ///////////////////////////////////////////////////////////////////////////////////////////////////
+    
+      /// <summary>
+      ///   Get composites internal.
+      /// </summary>
+      protected override ISet<ISdmxObject> GetCompositesInternal()
+      {
+    	ISet<ISdmxObject> composites = base.GetCompositesInternal();
+        base.AddToCompositeSet(this.condition, composites);
+        return composites;
+      }
 
         #endregion
     }

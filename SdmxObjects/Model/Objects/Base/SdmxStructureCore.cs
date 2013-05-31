@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                         if (currentComposite.StructureType.IsIdentifiable
                             && !currentComposite.StructureType.IsMaintainable)
                         {
-                            this._identifiableComposites.Add((IIdentifiableObject)currentComposite);
+                            this._identifiableComposites.Add((IIdentifiableObject) currentComposite);
                         }
                     }
                 }
@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     if (currentParent.StructureType.IsIdentifiable)
                     {
-                        return (IIdentifiableObject)currentParent;
+                        return (IIdentifiableObject) currentParent;
                     }
 
                     currentParent = currentParent.Parent;
@@ -179,6 +179,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 return this._parent;
             }
+        }
+
+        #endregion
+
+        #region Methods
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES								 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////	
+
+        /// <summary>
+        ///   The get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            return new HashSet<ISdmxObject>();
         }
 
         #endregion

@@ -20,6 +20,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using System.Collections.Generic;
 
     using ConceptType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.ConceptType;
 
@@ -70,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         public ConceptCore(IConceptSchemeObject parent, IConceptMutableObject itemMutableObject)
             : base(itemMutableObject, parent)
         {
-            if (itemMutableObject.CoreRepresentation != null)
+            if (itemMutableObject.CoreRepresentation != null && itemMutableObject.CoreRepresentation.TextFormat != null) 
             {
                 this.coreRepresentation = new RepresentationCore(itemMutableObject.CoreRepresentation, this);
             }
@@ -336,6 +337,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             // Not allowed to start with an integer
             base.ValidateId(false);
         }
+
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+       ////////////COMPOSITES				 //////////////////////////////////////////////////
+      ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+       /// <summary>
+       ///   The get composites internal.
+       /// </summary>
+       protected override ISet<ISdmxObject> GetCompositesInternal()
+       {
+    	  ISet<ISdmxObject> composites = base.GetCompositesInternal();
+          base.AddToCompositeSet(this.coreRepresentation, composites);
+          return composites;
+       }
 
         #endregion
     }
