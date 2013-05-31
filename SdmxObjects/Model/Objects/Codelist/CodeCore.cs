@@ -119,6 +119,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         public CodeCore(ICodelistObject parent, Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.CodeType code)
             : base(code, _codeType, code.value, null, code.Description, null, code.Annotations, parent)
         {
+            // In SDMX 2.0 it is perfectly valid for the XML to state a code has a parentCode which is blank. e.g.:
+            //    <str:Code value="aCode" parentCode="">
+            // This can cause issues when manipulating the beans, so police the input by not setting the 
+            // parentCode if it is an empty string.
             this.parentCode = string.IsNullOrWhiteSpace(code.parentCode) ? null : code.parentCode;
         }
 

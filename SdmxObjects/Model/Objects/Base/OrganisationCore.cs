@@ -83,6 +83,15 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Base
     {
 		
 	}
+    ///////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////COMPOSITES				 //////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////////////////////////////////
+	   protected override ISet<ISdmxObject> GetCompositesInternal() 
+       {
+		  ISet<ISdmxObject> composites = base.GetCompositesInternal();
+		  base.AddToCompositeSet(contacts, composites);
+		  return composites;
+	   }
 
        public IList<IContact> Contacts{get { return new List<IContact>(contacts);}}
 

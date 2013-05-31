@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///   The structure type.
         /// </summary>
-        private SdmxStructureType _structureType;
+        protected SdmxStructureType _structureType;
 
         #endregion
 
@@ -132,7 +132,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             get
             {
-                this.GenerateSdmxObjectComposites(typeof(ISdmxStructure).GetPublicProperties());
+                if (this._composites == null)
+                {
+                    this._composites = GetCompositesInternal();
+                }
                 return new HashSet<ISdmxObject>(this._composites);
             }
 
@@ -460,31 +463,68 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return crossRef2.TargetUrn.Equals(crossRef1.TargetUrn);
         }
 
-        /// <summary>
-        /// The generate sdmx sdmxObject composites.
-        /// </summary>
-        /// <param name="ignoreMethods">
-        /// The ignore methods. 
-        /// </param>
-        protected internal void GenerateSdmxObjectComposites(params PropertyInfo[] ignoreMethods)
-        {
-            if (this._composites == null)
-            {
-                var reflectUtil = new ReflectUtil<ISdmxObject>();
-                ISet<ISdmxObject> compositeSet = reflectUtil.GetCompositeObjects(this, ignoreMethods);
-                ISet<ISdmxObject> mergeSet = new HashSet<ISdmxObject>();
-                foreach (ISdmxObject currentComposite in compositeSet)
-                {
-                    if (!ReferenceEquals(this, currentComposite))
-                    {
-                        mergeSet.AddAll(currentComposite.Composites);
-                    }
-                }
+        ///// <summary>
+        ///// The generate sdmx sdmxObject composites.
+        ///// </summary>
+        ///// <param name="ignoreMethods">
+        ///// The ignore methods. 
+        ///// </param>
+        //protected internal void GenerateSdmxObjectComposites(params PropertyInfo[] ignoreMethods)
+        //{
+        //    if (this._composites == null)
+        //    {
+        //        var reflectUtil = new ReflectUtil<ISdmxObject>();
+        //        ISet<ISdmxObject> compositeSet = reflectUtil.GetCompositeObjects(this, ignoreMethods);
+        //        ISet<ISdmxObject> mergeSet = new HashSet<ISdmxObject>();
+        //        foreach (ISdmxObject currentComposite in compositeSet)
+        //        {
+        //            if (!ReferenceEquals(this, currentComposite))
+        //            {
+        //                mergeSet.AddAll(currentComposite.Composites);
+        //            }
+        //        }
 
-                compositeSet.AddAll(mergeSet);
-                this._composites = compositeSet;
-            }
-        }
+        //        compositeSet.AddAll(mergeSet);
+        //        this._composites = compositeSet;
+        //    }
+        //}
+
+        /// <summary>
+        /// The add to composite set.
+        /// </summary>
+        protected void AddToCompositeSet<T>(ICollection<T> comp, ISet<ISdmxObject> compositesSet) where T : ISdmxObject
+        {
+		    foreach(ISdmxObject composite in comp)
+            {
+			  AddToCompositeSet(composite, compositesSet);
+	     	}
+	    }
+
+        /// <summary>
+        /// The add to composite set.
+        /// </summary>
+	    protected void AddToCompositeSet(ISdmxObject composite, ISet<ISdmxObject> composites) 
+        {
+		   if (composite != null)
+           {
+			  composites.Add(composite);
+	       }
+
+		  //Add Bean's Composites
+	      if (composite != null) 
+          {
+			ISet<ISdmxObject> getComposites = composite.Composites;
+			if (getComposites != null)
+            {
+				composites.AddAll(getComposites);
+			}
+		  }
+    	}
+
+        /// <summary>
+        /// The get composites internal.
+        /// </summary>
+        protected abstract ISet<ISdmxObject> GetCompositesInternal();
 
         #endregion
     }

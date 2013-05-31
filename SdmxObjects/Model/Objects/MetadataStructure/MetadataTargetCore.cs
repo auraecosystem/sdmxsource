@@ -370,6 +370,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
         }
 
+      ///////////////////////////////////////////////////////////////////////////////////////////////////
+      ////////////COMPOSITES		                     //////////////////////////////////////////////////
+     ///////////////////////////////////////////////////////////////////////////////////////////////////
+     
+      /// <summary>
+      ///   Get composites internal.
+      /// </summary>
+      protected override ISet<ISdmxObject> GetCompositesInternal()
+      {
+    	  ISet<ISdmxObject> composites = base.GetCompositesInternal();
+          base.AddToCompositeSet(this.constraintContentTarget, composites);
+          base.AddToCompositeSet(this.dataSetTarget, composites);
+          base.AddToCompositeSet(this.keyDescriptorValuesTarget, composites);
+          base.AddToCompositeSet(this.reportPeriodTarget, composites);
+          base.AddToCompositeSet(this.identifiableTarget, composites);
+          return composites;
+      }
+
         #endregion
     }
 }

@@ -18,6 +18,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using System.Collections.Generic;
 
     using MeasureList = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.MeasureList;
     using PrimaryMeasureType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.PrimaryMeasureType;
@@ -191,6 +192,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
             return false;
         }
+
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+       ////////////COMPOSITES				 //////////////////////////////////////////////////
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+       
+        /// <summary>
+        ///   Get composites internal.
+        /// </summary>
+       protected override ISet<ISdmxObject> GetCompositesInternal() 
+       {
+    	  ISet<ISdmxObject> composites = base.GetCompositesInternal();
+    	  base.AddToCompositeSet(this.primaryMeasure, composites);
+    	  return composites;
+       }
 
         #endregion
     }

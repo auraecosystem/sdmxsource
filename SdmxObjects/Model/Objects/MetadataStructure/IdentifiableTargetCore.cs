@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         /// Gets the Urn
         /// </summary>
-        public override Uri Urn
+        public sealed override Uri Urn
         {
             get
             {
@@ -204,6 +204,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 throw new SdmxSemmanticException("Identifiable target is missing Target CategorisationStructure Type (objectType)");
             }
+        }
+
+        protected new void ValidateComponetReference()
+        {
+            //DO NOTHING
         }
 
         #endregion

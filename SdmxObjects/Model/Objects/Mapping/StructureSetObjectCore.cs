@@ -595,6 +595,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
         }
 
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES		                     //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+       
+        /// <summary>
+        ///   Get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+    	   ISet<ISdmxObject> composites = base.GetCompositesInternal();
+           base.AddToCompositeSet(relatedStructures, composites);
+           base.AddToCompositeSet(structureMapList, composites);
+           base.AddToCompositeSet(codelistMapList, composites);
+           base.AddToCompositeSet(categorySchemeMapList, composites);
+           base.AddToCompositeSet(conceptSchemeMapList, composites);
+           base.AddToCompositeSet(organisationSchemeMapList, composites);
+           return composites;
+        }
+
         #endregion
     }
 }

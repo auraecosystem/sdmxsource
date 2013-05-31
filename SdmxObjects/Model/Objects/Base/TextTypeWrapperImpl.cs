@@ -18,6 +18,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Util;
+    using System.Collections.Generic;
 
     using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType;
 
@@ -239,6 +240,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             set
             {
+                if (!ObjectUtil.ValidString(locale))
+                {
+                    locale = "en";
+                }
+                //Bug fix, in XML Locale contains a '-' to be valid, in Java '_' is used
+                locale = locale.Replace("_", "-");
                 this.locale = value;
             }
         }
@@ -325,11 +332,45 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 this.locale = CultureInfo.CreateSpecificCulture("en").TwoLetterISOLanguageName;
             }
 
+            if (!ParseLocale(locale))
+            {
+                throw new SdmxSemmanticException("Illegal Locale: " + locale);
+            }
+
             if (string.IsNullOrWhiteSpace(this.valueren))
             {
                 throw new SdmxSemmanticException("Text Type can not have an empty string value");
             }
         }
+
+        /// <summary>
+        ///   The parse locale.
+        /// </summary>
+        private bool ParseLocale(string locale)
+        {
+            try
+            {
+                CultureInfo.GetCultureInfo(locale);
+                return true;
+
+            }
+            catch (CultureNotFoundException)
+            {
+                return false;
+            }
+        }
+
+      	///////////////////////////////////////////////////////////////////////////////////////////////////
+	    ////////////COMPOSITES                           //////////////////////////////////////////////////
+	    ///////////////////////////////////////////////////////////////////////////////////////////////////	
+
+        /// <summary>
+        ///   The get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal() 
+        {
+	    	return new HashSet<ISdmxObject>();
+	    }
 
         #endregion
     }

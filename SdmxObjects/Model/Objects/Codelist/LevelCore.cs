@@ -229,6 +229,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             return levels[pos];
         }
 
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+       ////////////COMPOSITES				 //////////////////////////////////////////////////
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+       /// <summary>
+       ///   The get composites internal.
+       /// </summary>
+      protected override ISet<ISdmxObject> GetCompositesInternal()
+      {
+    	ISet<ISdmxObject> composites = base.GetCompositesInternal();
+        base.AddToCompositeSet(this.childLevel, composites);
+        base.AddToCompositeSet(this.textFormat, composites);
+        return composites;
+      }
+
         #endregion
     }
 }

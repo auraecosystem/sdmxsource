@@ -195,5 +195,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             this._items.Add(item);
         }
+
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+	   ////////////COMPOSITES				 //////////////////////////////////////////////////
+	   ///////////////////////////////////////////////////////////////////////////////////////////////////
+        
+        /// <summary>
+        ///   Get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+	    	ISet<ISdmxObject> composites = base.GetCompositesInternal();
+	    	base.AddToCompositeSet(this._items, composites);
+	    	return composites;
+	    }
     }
 }
