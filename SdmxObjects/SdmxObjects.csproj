@@ -147,7 +147,6 @@
     <Compile Include="Model\Objects\Reference\DataAndMetadataSetReferenceCore.cs" />
     <Compile Include="Model\Objects\Reference\RESTDataQueryCore.cs" />
     <Compile Include="Model\Objects\Reference\RESTSchemaQueryCore.cs" />
-    <Compile Include="Model\Objects\Reference\RESTStructureQuery.cs" />
     <Compile Include="Model\Objects\Reference\RESTStructureQueryCore.cs" />
     <Compile Include="Model\Objects\Reference\StructureQueryMetadataCore.cs" />
     <Compile Include="Model\Objects\Registry\AttachmentConstraintAttachmentCore.cs" />
