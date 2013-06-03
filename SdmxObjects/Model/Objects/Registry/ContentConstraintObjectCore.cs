@@ -684,6 +684,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 			}
 		}
 
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+       ////////////COMPOSITES		                     //////////////////////////////////////////////////
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+       /// <summary>
+       /// The get composites internal.
+       /// </summary>
+       protected override ISet<ISdmxObject> GetCompositesInternal() 
+       {
+    	   ISet<ISdmxObject> composites = base.GetCompositesInternal();
+           base.AddToCompositeSet(this.includedCubeRegion, composites);
+           base.AddToCompositeSet(this.excludedCubeRegion, composites);
+           base.AddToCompositeSet(this.referencePeriod, composites);
+           base.AddToCompositeSet(this.releaseCalendar, composites);
+           base.AddToCompositeSet(this._metadataTargetRegionBean, composites);
+           return composites;
+       }
+
 		#endregion
 
 		///////////////////////////////////////////////////////////////////////////////////////////////////

@@ -84,7 +84,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         /// <summary>
         ///   Gets the complex structure reference object.
         /// </summary>
-	    public IComplexStructureReferenceObject StructureReference
+	    public virtual IComplexStructureReferenceObject StructureReference
         {
            get
            {

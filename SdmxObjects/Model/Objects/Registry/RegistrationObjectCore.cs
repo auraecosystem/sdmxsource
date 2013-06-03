@@ -649,6 +649,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             base.ValidateAgencyId();
         }
 
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES		                     //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        /// <summary>
+        /// The get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal() 
+        {
+    	    ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            base.AddToCompositeSet(this._dataSource, composites);
+            return composites;
+        }
+
         #endregion
     }
 }

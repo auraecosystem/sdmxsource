@@ -208,30 +208,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             foreach (DataKeySetType currentDataKeySet in allKeys)
             {
                 if (currentDataKeySet.isIncluded)
+                   //INCLUDED
                 {
                     foreach (DistinctKeyType currentKey in currentDataKeySet.Key)
                     {
                         if (!currentKey.include)
                         {
+                            //EXCLUDED (isInclude=false)
                             excludedKeySet.Key.Add(currentKey);
                         }
                         else
                         {
+                            //INCLUDED
                             includedKeySet.Key.Add(currentKey);
                         }
                     }
                 }
                 else
                 {
+                    //EXCLUDED
                     foreach (DistinctKeyType currentKey in currentDataKeySet.Key)
                     {
                         if (!currentKey.include)
                         {
-                            excludedKeySet.Key.Add(currentKey);
+                            //INCLUDED (include=false on an already excluded list)
+                            includedKeySet.Key.Add(currentKey);
                         }
                         else
                         {
-                            includedKeySet.Key.Add(currentKey);
+                            //EXCLUDED
+                            excludedKeySet.Key.Add(currentKey);
                         }
                     }
                 }
@@ -344,6 +350,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             return false;
         }
 
-        #endregion
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+	   ////////////COMPOSITES				 //////////////////////////////////////////////////
+	   ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+       /// <summary>
+       ///   The get composites internal.
+       /// </summary>
+       protected override ISet<ISdmxObject> GetCompositesInternal() 
+       {
+		   ISet<ISdmxObject> composites = base.GetCompositesInternal();
+		   base.AddToCompositeSet(this._includedSeriesKeys, composites);
+		   base.AddToCompositeSet(this._excludedSeriesKeys, composites);
+		   base.AddToCompositeSet(this._includedMetadataKeys, composites);
+		   base.AddToCompositeSet(this._excludedMetadataKeys, composites);
+		   base.AddToCompositeSet(this._constraintAttachment, composites);
+		   return composites;
+	   }
+
+       #endregion
     }
 }
