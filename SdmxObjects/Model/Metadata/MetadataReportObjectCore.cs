@@ -219,23 +219,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
-        /// <summary>
-        ///   Gets the internal composites.
-        /// </summary>
-        public ISet<ISdmxObject> CompositesInternal
-        {
-            get
-            {
-                ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
-                base.AddToCompositeSet(_target, composites);
-                base.AddToCompositeSet(_reportedAttributes, composites);
-                return composites;
-            }
-        }
-
         #endregion
 
         #region Methods
+
+        /// <summary>
+        ///   Gets the internal composites.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
+            base.AddToCompositeSet(_target, composites);
+            base.AddToCompositeSet(_reportedAttributes, composites);
+            return composites;
+        }
 
         /// <summary>
         ///   The validate.

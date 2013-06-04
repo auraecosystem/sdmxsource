@@ -161,23 +161,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
-        /// <summary>
-        ///   Gets the internal composites.
-        /// </summary>
-        public virtual ISet<ISdmxObject> CompositesInternal
-        {
-            get
-            {
-                ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
-                base.AddToCompositeSet(metadataText, composites);
-                base.AddToCompositeSet(reportedAttribute, composites);
-                return composites;
-            }
-        }
-
         #endregion
 
         #region Public Methods and Operators
+
+        /// <summary>
+        ///   Gets the internal composites.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
+            base.AddToCompositeSet(metadataText, composites);
+            base.AddToCompositeSet(reportedAttribute, composites);
+            return composites;
+        }
 
         /// <summary>
         ///   The has simple value.

@@ -96,5 +96,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         }
 
         #endregion
+
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            return new HashSet<ISdmxObject>();
+        }
     }
 }

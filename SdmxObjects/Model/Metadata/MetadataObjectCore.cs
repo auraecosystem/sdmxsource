@@ -93,16 +93,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 
         #endregion
 
-
-
-        ISet<ISdmxObject> CompositesInternal
+        protected override ISet<ISdmxObject> GetCompositesInternal()
         {
-            get
-            {
-                ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
-                base.AddToCompositeSet(metadataSets, composites);
-                return composites;
-            }
+            ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
+            base.AddToCompositeSet(metadataSets, composites);
+            return composites;
         }
     }
 }
