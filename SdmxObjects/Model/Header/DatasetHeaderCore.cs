@@ -147,16 +147,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// The reporting year start date. 
         /// </param>
         public DatasetHeaderCore(
-            string datasetId, 
-            DatasetAction action, 
-            IDatasetStructureReference datasetStructureReference, 
-            IMaintainableRefObject dataProviderRef, 
-            DateTime reportingBeginDate, 
-            DateTime reportingEndDate, 
-            DateTime validFrom, 
-            DateTime validTo, 
-            int publicationYear, 
-            string publicationPeriod, 
+            string datasetId,
+            DatasetAction action,
+            IDatasetStructureReference datasetStructureReference,
+            IMaintainableRefObject dataProviderRef,
+            DateTime reportingBeginDate,
+            DateTime reportingEndDate,
+            DateTime validFrom,
+            DateTime validTo,
+            int publicationYear,
+            string publicationPeriod,
             string reportingYearStartDate)
         {
             this._action = DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
@@ -205,6 +205,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             if (parser.GetAttribute("action") != null)
             {
                 this._action = DatasetAction.GetAction(parser.GetAttribute("action"));
+            }
+            else if (datasetHeader.Action != null)
+            {
+                this._action = datasetHeader.Action;
             }
 
             // if(parser.getAttributeValue(null, "dataProviderID") != null) {
@@ -400,16 +404,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             IDatasetStructureReference datasetStructureRef)
         {
             return new DatasetHeaderCore(
-                this.DatasetId, 
-                this.Action, 
-                datasetStructureRef, 
-                this.DataProviderReference, 
-                this.ReportingBeginDate, 
-                this.ReportingEndDate, 
-                this.ValidFrom, 
-                this.ValidTo, 
-                this.PublicationYear, 
-                this.PublicationPeriod, 
+                this.DatasetId,
+                this.Action,
+                datasetStructureRef,
+                this.DataProviderReference,
+                this.ReportingBeginDate,
+                this.ReportingEndDate,
+                this.ValidFrom,
+                this.ValidTo,
+                this.PublicationYear,
+                this.PublicationPeriod,
                 null); // TODO reportingYearStartDate
         }
 

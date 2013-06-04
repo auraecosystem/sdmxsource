@@ -95,8 +95,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             this.obsValue = obsValue;
             this.obsTime = obsTime;
 
-            if(seriesKey == null)
-                throw  new ArgumentException("Series Key can not be null");
+            if (seriesKey == null)
+                throw new ArgumentException("Series Key can not be null");
 
             if (attributes != null)
             {
@@ -138,10 +138,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 if (seriesKey.TimeSeries)
                 {
                     throw new ArgumentException(
-                        "Observation for Key '" + seriesKey + "' must be reporting a value for time");
+                        "Observation for Key '" + seriesKey + "' does not specify the observation time");
                 }
                 throw new ArgumentException(
-                    "Observation for Key '" + seriesKey + "' must be reporting a value for "
+                    "Observation for Key '" + seriesKey + "' does not specify the observation concept: "
                     + seriesKey.CrossSectionConcept);
             }
             if (!ObjectUtil.ValidString(obsValue))

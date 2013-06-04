@@ -91,10 +91,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// The dimension at observation 4. 
         /// </param>
         public DatasetStructureReferenceCore(
-            string id0, 
-            IStructureReference structureReference1, 
-            Uri serviceUrl2, 
-            Uri structureUrl3, 
+            string id0,
+            IStructureReference structureReference1,
+            Uri serviceUrl2,
+            Uri structureUrl3,
             string dimensionAtObservation4)
         {
             this._dimensionAtObservation = DimensionObject.TimeDimensionFixedId;

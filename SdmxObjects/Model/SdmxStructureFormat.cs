@@ -3,6 +3,7 @@
 // TODO: Update copyright text.
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model
 {
     using System;

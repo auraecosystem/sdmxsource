@@ -648,7 +648,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                                                                 };
 
         #endregion
-        
+
         #region Public Methods and Operators
 
         /// <summary>
@@ -931,18 +931,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             Type refType;
 
             MethodInfo methodInfo = objectReference.GetType().GetMethod("GetTypedRef");
-            
-            if(_refTypeMap.TryGetValue(objectReference.GetType(), out refType))
+
+            if (_refTypeMap.TryGetValue(objectReference.GetType(), out refType))
             {
                 MethodInfo genericMethod = methodInfo.MakeGenericMethod(refType);
-                xref  = (RefBaseType)genericMethod.Invoke(objectReference, null);
+                xref = (RefBaseType)genericMethod.Invoke(objectReference, null);
             }
 
             if (xref == null)
             {
                 throw new SdmxSemmanticException("Illegal Reference : ObjectReference does not contain URN or Ref");
             }
-            
+
             SdmxStructureType referencedStructure = SdmxStructureType.ParseClass(xref.@class);
             if (!referencedStructure.UrnPackage.Equals(xref.package))
             {
@@ -1042,6 +1042,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         #endregion
 
 
-       
+
     }
 }

@@ -19,6 +19,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
     using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     /// <summary>
     ///   The metadata object core.
@@ -91,5 +92,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         }
 
         #endregion
+
+
+
+        ISet<ISdmxObject> CompositesInternal
+        {
+            get
+            {
+                ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
+                base.AddToCompositeSet(metadataSets, composites);
+                return composites;
+            }
+        }
     }
 }

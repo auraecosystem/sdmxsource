@@ -199,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             return this.ToString().GetHashCode();
         }
 
-        
+
         /// <summary>
         ///   The to string.
         /// </summary>

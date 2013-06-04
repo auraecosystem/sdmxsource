@@ -20,6 +20,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
     using Org.Sdmxsource.Util;
 
     using TargetType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.MetaData.Generic.TargetType;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     /// <summary>
     ///   The target object core.
@@ -97,6 +98,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             get
             {
                 return new List<IReferenceValue>(this.referenceValues);
+            }
+        }
+
+        /// <summary>
+        ///   Gets the internal composites.
+        /// </summary>
+        public virtual ISet<ISdmxObject> CompositesInternal
+        {
+            get
+            {
+                ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
+                base.AddToCompositeSet(referenceValues, composites);
+                return composites;
             }
         }
 

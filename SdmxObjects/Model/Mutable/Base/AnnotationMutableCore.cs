@@ -28,7 +28,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///   The textValue.
         /// </summary>
-        private IList<ITextTypeWrapperMutableObject> _text  = new List<ITextTypeWrapperMutableObject>();
+        private IList<ITextTypeWrapperMutableObject> _text = new List<ITextTypeWrapperMutableObject>();
 
         /// <summary>
         ///   The id.
@@ -197,7 +197,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </param>
         public virtual void AddText(ITextTypeWrapperMutableObject textType)
         {
-            if(this._text == null)
+            if (this._text == null)
                 this._text = new List<ITextTypeWrapperMutableObject>();
 
             this._text.Add(textType);

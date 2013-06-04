@@ -17,6 +17,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
     using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using System.Collections.Generic;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     /// <summary>
     ///   The data key object core.
@@ -82,6 +84,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             get
             {
                 return this.keyValue;
+            }
+        }
+
+        ISet<ISdmxObject> CompositesInternal
+        {
+            get
+            {
+                return new HashSet<ISdmxObject>();
             }
         }
 

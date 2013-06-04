@@ -46,6 +46,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Model\Data\FooterMessageCore.cs" />
+    <Compile Include="Model\Data\Query\BaseDataQuery.cs" />
+    <Compile Include="Model\Data\Query\Complex\ComplexComponentValueImpl.cs" />
+    <Compile Include="Model\Data\Query\Complex\ComplexDataQueryImpl.cs" />
+    <Compile Include="Model\Data\Query\Complex\ComplexDataQuerySelectionGroupImpl.cs" />
+    <Compile Include="Model\Data\Query\Complex\ComplexDataQuerySelectionImpl.cs" />
     <Compile Include="Model\Data\Query\DataQueryFluentBuilder.cs" />
     <Compile Include="Model\Data\SdmxDataFormatCore.cs" />
     <Compile Include="Model\Mutable\Base\ContactMutableObjectCore.cs" />

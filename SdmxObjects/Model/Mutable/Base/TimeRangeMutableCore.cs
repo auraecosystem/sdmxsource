@@ -59,9 +59,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         #region Constructors and Destructors
 
-        public TimeRangeMutableCore() : 
+        public TimeRangeMutableCore() :
             base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TimeRange))
-        {}
+        { }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="TimeRangeMutableCore"/> class.

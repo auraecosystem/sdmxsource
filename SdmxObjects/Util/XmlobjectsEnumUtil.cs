@@ -25,7 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         private XmlobjectsEnumUtil()
         {
         }
-        
+
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////CONVERT FROM V2.1 SCHEMA            ///////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -90,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                 case SdmxStructureEnumType.ConceptSchemeMap:
                     return ObjectTypeCodelistTypeConstants.ConceptSchemeMap;
 
-                    // case C: return ObjectTypeCodelistType.CONSTRAINT;  //IMPORTANT CONSTRAINT NOT SUPPORTED
+                // case C: return ObjectTypeCodelistType.CONSTRAINT;  //IMPORTANT CONSTRAINT NOT SUPPORTED
                 case SdmxStructureEnumType.ConstraintContentTarget:
                     return ObjectTypeCodelistTypeConstants.ConstraintTarget;
                 case SdmxStructureEnumType.ContentConstraint:
@@ -144,8 +144,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                 case SdmxStructureEnumType.MetadataFlow:
                     return ObjectTypeCodelistTypeConstants.Metadataflow;
 
-                    // case ORG: return ObjectTypeCodelistType.ORGANISATION;  //IMPORTANT ORGANISATION NOT SUPPORTED
-                    // case ORG: return ObjectTypeCodelistType.OrganisationScheme;  //IMPORTANT OrganisationScheme NOT SUPPORTED
+                // case ORG: return ObjectTypeCodelistType.ORGANISATION;  //IMPORTANT ORGANISATION NOT SUPPORTED
+                // case ORG: return ObjectTypeCodelistType.OrganisationScheme;  //IMPORTANT OrganisationScheme NOT SUPPORTED
                 case SdmxStructureEnumType.OrganisationMap:
                     return ObjectTypeCodelistTypeConstants.OrganisationMap;
                 case SdmxStructureEnumType.OrganisationSchemeMap:
@@ -579,11 +579,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                 case ObjectTypeCodelistTypeConstants.Metadataflow:
                     return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow);
 
-                    // case ObjectTypeCodelistType.IntOrganisation : return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationSchemeMap); 
+                // case ObjectTypeCodelistType.IntOrganisation : return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationSchemeMap); 
                 case ObjectTypeCodelistTypeConstants.OrganisationMap:
                     return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationMap);
 
-                    // case ObjectTypeCodelistType.IntOrganisationScheme : return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OR); 
+                // case ObjectTypeCodelistType.IntOrganisationScheme : return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OR); 
                 case ObjectTypeCodelistTypeConstants.OrganisationSchemeMap:
                     return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationSchemeMap);
                 case ObjectTypeCodelistTypeConstants.OrganisationUnit:
@@ -611,7 +611,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                 case ObjectTypeCodelistTypeConstants.ReportingTaxonomyMap:
                     return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingTaxonomyMap);
 
-                    // case ObjectTypeCodelistType.IntReportingYearStartDay : return SdmxStructureType.R; 
+                // case ObjectTypeCodelistType.IntReportingYearStartDay : return SdmxStructureType.R; 
                 case ObjectTypeCodelistTypeConstants.StructureMap:
                     return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureMap);
                 case ObjectTypeCodelistTypeConstants.StructureSet:

@@ -6,6 +6,9 @@
 //   The data query impl.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.Api.Model.Query;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 {
     using System;
@@ -13,23 +16,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.Data.Query;
 
     /// <summary>
     ///   The data query impl.
     /// </summary>
     [Serializable]
-    public class DataQueryImpl : IDataQuery
+    public class DataQueryImpl : BaseDataQuery, IDataQuery
     {
         #region Fields
 
@@ -42,11 +43,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         ///   The _data query selection groups.
         /// </summary>
         private readonly IList<IDataQuerySelectionGroup> _dataQuerySelectionGroups = new List<IDataQuerySelectionGroup>();
-
-        /// <summary>
-        ///   The _dimension at observation.
-        /// </summary>
-        private readonly string _dimensionAtObservation;
 
         /// <summary>
         ///   The _last updated.
@@ -62,20 +58,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         ///   The _data query detail.
         /// </summary>
         private readonly DataQueryDetail _dataQueryDetail;
-
-        /// <summary>
-        ///   The _data structure.
-        /// </summary>
-        private readonly IDataStructureObject _dataStructure;
-
-        /// <summary>
-        ///   The _dataflow.
-        /// </summary>
-        private readonly IDataflowObject _dataflow;
-
-        private readonly int _firstNObs;
-
-        private readonly int _lastNObs;
 
         #endregion
 
@@ -102,17 +84,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 this._dimensionAtObservation = dataQuery.DimensionAtObservation;
             }
 
-            IDataflowObject dataflow = retrievalManager.GetDataflow(dataQuery.FlowRef.MaintainableReference);
-            if (dataflow == null)
+            this._dataflow = retrievalManager.GetDataflow(dataQuery.FlowRef.MaintainableReference);
+            if (_dataflow == null)
             {
                 throw new SdmxSemmanticException("Data Flow could not be found for query : " + dataQuery.FlowRef);
             }
 
-            IDataStructureObject keyFamily =
-                retrievalManager.GetDataStructure(dataflow.DataStructureRef.MaintainableReference);
-            if (keyFamily == null)
+            this._dataStructure =
+                retrievalManager.GetDataStructure(_dataflow.DataStructureRef.MaintainableReference);
+            if (_dataStructure == null)
             {
-                throw new SdmxSemmanticException("DSD could not be found for query : " + dataflow.DataStructureRef);
+                throw new SdmxSemmanticException("DSD could not be found for query : " + _dataflow.DataStructureRef);
             }
 
             ISet<IDataProvider> dataProviders = new HashSet<IDataProvider>();
@@ -135,13 +117,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             if (dataQuery.QueryList.Count > 0)
             {
                 int i = 0;
-                foreach (IDimension dimension in keyFamily.GetDimensions(SdmxStructureEnumType.Dimension))
+                foreach (IDimension dimension in _dataStructure.GetDimensions(SdmxStructureEnumType.Dimension))
                 {
                     if (dataQuery.QueryList.Count <= i)
                     {
                         throw new SdmxSemmanticException(
                             "Not enough key values in query, expecting "
-                            + keyFamily.GetDimensions(SdmxStructureEnumType.Dimension).Count + " got "
+                            + _dataStructure.GetDimensions(SdmxStructureEnumType.Dimension).Count + " got "
                             + dataQuery.QueryList.Count);
                     }
                     ISet<string> queriesForDimension = dataQuery.QueryList[i];
@@ -149,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                     {
                         IDataQuerySelection selectionsForDimension =
                             new DataQueryDimensionSelectionImpl(
-                                ConceptRefUtil.GetConceptId(dimension.ConceptRef),
+                                dimension.Id,
                                 new HashSet<string>(queriesForDimension));
                         selections.Add(selectionsForDimension);
                     }
@@ -242,7 +224,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                     sdmxDateFrom = new SdmxDateCore(dateFrom, TimeFormatEnumType.Date);
                 }
                 ISdmxDate sdmxDateTo = null;
-                if (dateFrom != null)
+                if (dateTo != null)
                 {
                     sdmxDateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.Date);
                 }
@@ -252,10 +234,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             this._dataflow = dataflow;
             this._lastUpdated = lastUpdated;
             this._dataQueryDetail = dataQueryDetail;
-            if (dimensionAtObservation != null)
-            {
-                this._dimensionAtObservation = dimensionAtObservation;
-            }
+            this._dimensionAtObservation = dimensionAtObservation;
             this._firstNObs = firstNObs;
             this._lastNObs = lastNObs;
             ValidateQuery();
@@ -293,10 +272,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 this._dataProviders = new HashSet<IDataProvider>(dataProviders);
             }
             this._dataflow = dataflow;
-            if (dimensionAtObservation != null)
-            {
-                this._dimensionAtObservation = dimensionAtObservation;
-            }
+            this._dimensionAtObservation = dimensionAtObservation;
+
             if (ObjectUtil.ValidCollection(selections) || dateFrom != null || dateTo != null)
             {
                 ISdmxDate sdmxDateFrom = null;
@@ -305,7 +282,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                     sdmxDateFrom = new SdmxDateCore(dateFrom, TimeFormatEnumType.Date);
                 }
                 ISdmxDate sdmxDateTo = null;
-                if (dateFrom != null)
+                if (dateTo != null)
                 {
                     sdmxDateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.Date);
                 }
@@ -376,10 +353,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 this._dataProviders = new HashSet<IDataProvider>(dataProviders);
             }
             this._dataflow = dataflow;
-            if (dimensionAtObservation != null)
-            {
-                this._dimensionAtObservation = dimensionAtObservation;
-            }
+            this._dimensionAtObservation = dimensionAtObservation;
+
             if (selectionGroup != null)
             {
                 foreach (IDataQuerySelectionGroup dqsg in selectionGroup)
@@ -393,19 +368,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             ValidateQuery();
         }
 
-     #endregion
+        #endregion
 
-        private void ValidateQuery()
-        {
-            if (_dataflow == null)
-            {
-                throw new ArgumentException("Can not create DataQuery, Dataflow is required");
-            }
-            if (_dataStructure == null)
-            {
-                throw new ArgumentException("Can not create DataQuery, DataStructure is required");
-            }
-        }
 
         #region Public Properties
 
@@ -495,7 +459,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
         #region Public Methods and Operators
 
-     
+        protected override ISet<string> GetQueryComponentIds()
+        {
+            ISet<string> returnSet = new HashSet<string>();
+            foreach (IDataQuerySelectionGroup dqsg in SelectionGroups)
+            {
+                foreach (IDataQuerySelection dqs in dqsg.Selections)
+                {
+                    returnSet.Add(dqs.ComponentId);
+                }
+            }
+            return returnSet;
+        }
+
         /// <summary>
         ///   The dimension at observation.
         /// </summary>
@@ -550,18 +526,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             return sb.ToString();
         }
 
-        /// <summary>
-        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
-        /// </summary>
-        /// <exception cref="NotImplementedException">
-        /// Not implemented.
-        /// </exception>
+        #endregion
+
+        #region IDisposable Members
+
         public void Dispose()
         {
-            throw new NotImplementedException();
         }
 
         #endregion
-
     }
 }

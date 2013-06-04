@@ -85,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 
         #endregion
 
-        private MetadataSetObjectCore(MetadataSetObjectCore metadataSet, IMetadataReport report) : 
+        private MetadataSetObjectCore(MetadataSetObjectCore metadataSet, IMetadataReport report) :
             base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataSet), null)
         {
             this.setId = metadataSet.setId;
@@ -128,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
             this.setId = createdFrom.setID;
 
-           foreach (IDatasetStructureReference structurereference in parent.Header.Structures)
+            foreach (IDatasetStructureReference structurereference in parent.Header.Structures)
             {
                 if (structurereference.Id.Equals(createdFrom.structureRef))
                 {
@@ -136,10 +136,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                     break;
                 }
             }
-           if (createdFrom.Name != null)
-           {
-               this.names = TextTypeUtil.WrapTextTypeV21(createdFrom.Name, this);
-           }
+            if (createdFrom.Name != null)
+            {
+                this.names = TextTypeUtil.WrapTextTypeV21(createdFrom.Name, this);
+            }
 
             var reportingDate = createdFrom.reportingBeginDate as DateTime?;
 
@@ -319,6 +319,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             get
             {
                 return this.validToDate;
+            }
+        }
+
+        /// <summary>
+        ///   Gets the internal composites.
+        /// </summary>
+        public virtual ISet<ISdmxObject> CompositesInternal
+        {
+            get
+            {
+                ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
+                base.AddToCompositeSet(names, composites);
+                base.AddToCompositeSet(reports, composites);
+                return composites;
             }
         }
 

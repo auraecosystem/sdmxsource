@@ -24,6 +24,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
     using Org.Sdmxsource.Util;
 
     using TargetType = Org.Sdmxsource.Sdmx.Api.Constants.TargetType;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     #endregion
 
@@ -43,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <summary>
         ///   The reported attributes.
         /// </summary>
-        private readonly IList<IReportedAttributeObject> reportedAttributes;
+        private readonly IList<IReportedAttributeObject> _reportedAttributes;
 
         /// <summary>
         ///   The _target.
@@ -66,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         public MetadataReportObjectCore(IMetadataSet parent, ReportType report)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataReport), parent)
         {
-            this.reportedAttributes = new List<IReportedAttributeObject>();
+            this._reportedAttributes = new List<IReportedAttributeObject>();
             this.id = report.id;
             if (report.Target != null)
             {
@@ -77,11 +78,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             {
                 if (ObjectUtil.ValidCollection(report.AttributeSet.ReportedAttribute))
                 {
-                    this.reportedAttributes.Clear();
+                    this._reportedAttributes.Clear();
 
                     foreach (ReportedAttributeType each in report.AttributeSet.ReportedAttribute)
                     {
-                        this.reportedAttributes.Add(new ReportedAttributeObjectObjectCore(this, each));
+                        this._reportedAttributes.Add(new ReportedAttributeObjectObjectCore(this, each));
                     }
                 }
             }
@@ -115,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         {
             get
             {
-                return new List<IReportedAttributeObject>(this.reportedAttributes);
+                return new List<IReportedAttributeObject>(this._reportedAttributes);
             }
         }
 
@@ -218,6 +219,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
+        /// <summary>
+        ///   Gets the internal composites.
+        /// </summary>
+        public ISet<ISdmxObject> CompositesInternal
+        {
+            get
+            {
+                ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
+                base.AddToCompositeSet(_target, composites);
+                base.AddToCompositeSet(_reportedAttributes, composites);
+                return composites;
+            }
+        }
+
         #endregion
 
         #region Methods
@@ -238,7 +253,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 throw new SdmxSemmanticException("Metadata Report must have a Target");
             }
 
-            if (!ObjectUtil.ValidCollection(this.reportedAttributes))
+            if (!ObjectUtil.ValidCollection(this._reportedAttributes))
             {
                 throw new SdmxSemmanticException("Metadata Report must have at least one Reported Attribute");
             }

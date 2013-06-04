@@ -29,7 +29,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 
         private IDataStructureObject _dataStructure;
         private IDataflowObject _dataflow;
-        
+
         /// <summary>
         ///   The _attribute map.
         /// </summary>
@@ -121,11 +121,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// Throws Validate exception.
         /// </exception>
         public KeyableImpl(
-            IDataflowObject dataflowObject, 
+            IDataflowObject dataflowObject,
             IDataStructureObject dataStructureObject,
-            IList<IKeyValue> key, IList<IKeyValue> attributes, 
-            TimeFormat timeFormat, 
-            string crossSectionConcept, 
+            IList<IKeyValue> key, IList<IKeyValue> attributes,
+            TimeFormat timeFormat,
+            string crossSectionConcept,
             string obsTime)
             : this(dataflowObject, dataStructureObject, key, attributes, null, timeFormat)
         {

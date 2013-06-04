@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
     using Org.Sdmxsource.Util;
 
     using TargetType = Org.Sdmxsource.Sdmx.Api.Constants.TargetType;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     #endregion
 
@@ -255,6 +256,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             get
             {
                 return !this.DatasetReference && this.identifiableReference != null;
+            }
+        }
+
+        /// <summary>
+        ///   Gets the internal composites.
+        /// </summary>
+        public virtual ISet<ISdmxObject> CompositesInternal
+        {
+            get
+            {
+                ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
+                base.AddToCompositeSet(dataKeys, composites);
+                return composites;
             }
         }
 
