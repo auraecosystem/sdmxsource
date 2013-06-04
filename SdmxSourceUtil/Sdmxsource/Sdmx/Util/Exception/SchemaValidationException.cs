@@ -28,16 +28,19 @@
 //   The schema validation exception.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-
-using System.Text;
-
 namespace Org.Sdmxsource.Sdmx.Util.Exception
 {
+    #region Using directives
+
     using System;
     using System.Collections.Generic;
+    using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
-    
+
+    #endregion
+
+
     /// <summary>
     /// The schema validation exception.
     /// </summary>
@@ -101,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         /// </returns>
         public IList<string> GetValidationErrors()
         {
-            return new List<string>(_validationErrors);
+            return new List<string>(this._validationErrors);
         }
 
         #endregion
@@ -120,9 +123,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         /// </returns>
         private static string MergeErrors(IList<string> errors) {
 		    var sb = new StringBuilder();
-		    foreach(string currentError in errors) {
+
+		    foreach(string currentError in errors) 
+            {
 			    sb.Append(currentError);
 		    }
+
 		    return sb.ToString();
 	    }
 

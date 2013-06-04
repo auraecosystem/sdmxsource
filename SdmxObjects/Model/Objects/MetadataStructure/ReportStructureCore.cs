@@ -309,6 +309,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
         }
 
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+      ////////////COMPOSITES		                     //////////////////////////////////////////////////
+      ///////////////////////////////////////////////////////////////////////////////////////////////////
+     
+      /// <summary>
+      ///   Get composites internal.
+      /// </summary>
+     protected override ISet<ISdmxObject> GetCompositesInternal() 
+     {
+    	ISet<ISdmxObject> composites = base.GetCompositesInternal();
+        base.AddToCompositeSet(this.metadataAttributes, composites);
+        return composites;
+     }
+
         #endregion
     }
 }

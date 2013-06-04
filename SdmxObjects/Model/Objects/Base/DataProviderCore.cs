@@ -147,5 +147,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         #endregion
+
+        #region Methods
+
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+       ////////////COMPOSITES				 //////////////////////////////////////////////////
+       ///////////////////////////////////////////////////////////////////////////////////////////////////	
+
+        /// <summary>
+        /// The get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+           return new HashSet<ISdmxObject>();
+        }
+
+        #endregion
     }
 }

@@ -312,7 +312,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <summary>
         /// Gets the Urn
         /// </summary>
-        public override Uri Urn
+        public sealed override Uri Urn
         {
             get
             {

@@ -456,33 +456,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        /// <summary>
-        ///   Gets the composites.
-        /// </summary>
-        public override ISet<ISdmxObject> Composites
-        {
-            get
-            {
-                PropertyInfo[] arr1 = typeof(IMaintainableObject).GetProperties();
-                PropertyInfo[] arr2 = typeof(ISdmxObject).GetProperties();
-                var arrMerge = new PropertyInfo[arr1.Length + arr2.Length];
-                int i = 0;
-                foreach (PropertyInfo m in arr1)
-                {
-                    arrMerge[i] = m;
-                    i++;
-                }
+        ///// <summary>
+        /////   Gets the composites.
+        ///// </summary>
+        //public override ISet<ISdmxObject> Composites
+        //{
+        //    get
+        //    {
+        //        PropertyInfo[] arr1 = typeof(IMaintainableObject).GetProperties();
+        //        PropertyInfo[] arr2 = typeof(ISdmxObject).GetProperties();
+        //        var arrMerge = new PropertyInfo[arr1.Length + arr2.Length];
+        //        int i = 0;
+        //        foreach (PropertyInfo m in arr1)
+        //        {
+        //            arrMerge[i] = m;
+        //            i++;
+        //        }
 
-                foreach (PropertyInfo m0 in arr2)
-                {
-                    arrMerge[i] = m0;
-                    i++;
-                }
+        //        foreach (PropertyInfo m0 in arr2)
+        //        {
+        //            arrMerge[i] = m0;
+        //            i++;
+        //        }
                 
-                this.GenerateSdmxObjectComposites(arrMerge);
-                return new HashSet<ISdmxObject>(this.CompositesInternal);
-            }
-        }
+        //        this.GenerateSdmxObjectComposites(arrMerge);
+        //        return new HashSet<ISdmxObject>(this.CompositesInternal);
+        //    }
+        //}
 
         /// <summary>
         ///   Gets or sets the end date.

@@ -348,6 +348,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return base.DeepEqualsInternal(itemSchemeObject, includeFinalProperties);
         }
 
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+	    ////////////COMPOSITES								 //////////////////////////////////////////////////
+	    ///////////////////////////////////////////////////////////////////////////////////////////////////	
+        
+        /// <summary>
+        /// Get composites internal.
+        /// </summary>
+        public new ISet<ISdmxObject> GetCompositesInternal() 
+        {
+		  ISet<ISdmxObject> composites = base.GetCompositesInternal();
+		  base.AddToCompositeSet(items, composites);
+		  return composites;
+        }
+
         #endregion
     }
 }

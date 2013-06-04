@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 
     /// <summary>
     ///     The cross sectional data structure object core.
@@ -201,10 +202,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             this._codelistMap = new Dictionary<string, ICrossReference>();
 
             //// TODO java 0.9.9 bug. XS DSD may not have any XS Measures
-            if (keyFamilyType.Components == null || !CrossSectionalUtil.IsCrossSectional(keyFamilyType))
-            {
-                throw new SdmxSemmanticException("Can not create ICrossSectionalDataStructureObject as there are no CrossSectional Measures defined");
-            }
+            //if (keyFamilyType.Components == null || !CrossSectionalUtil.IsCrossSectional(keyFamilyType))
+            //{
+            //    throw new SdmxSemmanticException("Can not create ICrossSectionalDataStructureObject as there are no CrossSectional Measures defined");
+            //}
 
             foreach (CrossSectionalMeasureType xsMeasureType in keyFamilyType.Components.CrossSectionalMeasure)
             {
@@ -279,25 +280,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             if (keyFamilyType.Components.TimeDimension != null)
             {
                 TimeDimensionType timeDimensionType = keyFamilyType.Components.TimeDimension;
-                string conceptRef = timeDimensionType.conceptRef;
                 if (timeDimensionType.crossSectionalAttachDataSet != null && timeDimensionType.crossSectionalAttachDataSet.Value)
                 {
-                    this.AddComponentToList(conceptRef, this._crossSectionalAttachDataSet);
+                    this.AddComponentToList(DimensionObject.TimeDimensionFixedId, this._crossSectionalAttachDataSet);
                 }
 
                 if (timeDimensionType.crossSectionalAttachGroup != null && timeDimensionType.crossSectionalAttachGroup.Value)
                 {
-                    this.AddComponentToList(conceptRef, this._crossSectionalAttachGroup);
+                    this.AddComponentToList(DimensionObject.TimeDimensionFixedId, this._crossSectionalAttachGroup);
                 }
 
                 if (timeDimensionType.crossSectionalAttachObservation != null && timeDimensionType.crossSectionalAttachObservation.Value)
                 {
-                    this.AddComponentToList(conceptRef, this._crossSectionalAttachObservation);
+                    this.AddComponentToList(DimensionObject.TimeDimensionFixedId, this._crossSectionalAttachObservation);
                 }
 
                 if (timeDimensionType.crossSectionalAttachSection != null && timeDimensionType.crossSectionalAttachSection.Value)
                 {
-                    this.AddComponentToList(conceptRef, this._crossSectionalAttachSection);
+                    this.AddComponentToList(DimensionObject.TimeDimensionFixedId, this._crossSectionalAttachSection);
                 }
             }
 
@@ -369,6 +369,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 return new CrossSectionalDataStructureMutableCore(this);
             }
         }
+
+        /// <summary>
+        ///     Gets the components.
+        /// </summary>
+        public override IList<IComponent> Components
+        {
+            get
+            {
+                IList<IComponent> components = base.Components;
+                components.AddAll(this._crossSectionalAttachDataSet);
+                components.AddAll(this._crossSectionalAttachGroup);
+                components.AddAll(this._crossSectionalAttachObservation);
+                components.AddAll(this._crossSectionalAttachSection);
+                return components;
+            }
+        }
+
 
         #endregion
 
@@ -802,6 +819,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
         }
+
+       	///////////////////////////////////////////////////////////////////////////////////////////////////
+	    ////////////COMPOSITES				 //////////////////////////////////////////////////
+	    ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        /// <summary>
+        ///   The get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal() 
+        {
+	    	ISet<ISdmxObject> composites = base.GetCompositesInternal();
+	    	base.AddToCompositeSet(this._crossSectionalAttachDataSet, composites);
+	    	base.AddToCompositeSet(this._crossSectionalAttachGroup, composites);
+	    	base.AddToCompositeSet(this._crossSectionalAttachSection, composites);
+	    	base.AddToCompositeSet(this._crossSectionalAttachObservation, composites);
+		    base.AddToCompositeSet(this._crossSectionalMeasures, composites);
+		    return composites;
+	    }
 
         #endregion
     }

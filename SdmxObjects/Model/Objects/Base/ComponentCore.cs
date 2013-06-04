@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 	using Org.Sdmxsource.Sdmx.Util.Objects;
 	using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 	using Org.Sdmxsource.Util;
+    using System.Collections.Generic;
 
 	using TextFormatType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.TextFormatType;
 
@@ -82,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 			}
 			catch (Exception th)
 			{
-                throw new SdmxException(th, "IsError creating component: " + this.ToString());
+                throw new SdmxException(th, "IsError creating component: " + this);
 			}
 
 			this.ValidateComponentAttributes();
@@ -325,7 +326,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 					return this._conceptRef.ChildReference.Id;
 				}
 
-                throw new SdmxSemmanticException("Id not set for component");
+				throw new SdmxSemmanticException("Id not set for component");
 			}
 		}
 
@@ -416,14 +417,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
 		protected internal void ValidateComponentAttributes()
 		{
-			if (!(this is IIdentifiableTarget) && this._conceptRef == null)
-			{
-                throw new SdmxSemmanticException(
-					ExceptionCode.ObjectMissingRequiredAttribute, this.StructureType.Type, "conceptRef");
-			}
-
+            ValidateComponetReference();
 			base.ValidateId(false);
 		}
+
+        protected void ValidateComponetReference()
+        {
+            if (this._conceptRef == null)
+            {
+                throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredAttribute, _structureType.GetType(), "conceptRef");
+            }
+            if (this._conceptRef.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept))
+            {
+                throw new SdmxSemmanticException("Component reference is invalid, expected " + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept).GetType() + " reference, got " + this._conceptRef.TargetReference.GetType() + " reference");
+            }
+        }
 
 		/// <summary>
 		/// The validate id.
@@ -436,6 +444,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 			// Do nothing yet, not yet fully built
 		}
 
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES                           //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+    
+        /// <summary>
+        /// The get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal() 
+        {
+    	  ISet<ISdmxObject> composites = base.GetCompositesInternal();
+    	  base.AddToCompositeSet(LocalRepresentation, composites);
+    	  return composites;
+        }
 		#endregion
 	}
 }

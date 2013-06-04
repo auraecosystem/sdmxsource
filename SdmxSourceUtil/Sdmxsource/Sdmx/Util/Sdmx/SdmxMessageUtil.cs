@@ -1,14 +1,37 @@
 // --------------------------------------------------------------------------------------------------------------------
 // <copyright file="SdmxMessageUtil.cs" company="EUROSTAT">
-//   TODO
+// Copyright (c) 2012 Metadata Technology Ltd.
+// All rights reserved. This program and the accompanying materials
+// are made available under the terms of the GNU Public License v3.0
+// which accompanies this distribution, and is available at
+// http://www.gnu.org/licenses/gpl.html
+// 
+// This file is part of the SDMX Component Library.
+// 
+// The SDMX Component Library is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+// 
+// The SDMX Component Library is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+// 
+// You should have received a copy of the GNU General Public License
+// along with The SDMX Component Library If not, see <http://www.gnu.org/licenses/>.
+// 
+// Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // <summary>
 //   The <c>SDMX</c> message utility class
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-
 namespace Org.Sdmxsource.Sdmx.Util.Sdmx
 {
+    #region Using directives
+
     using System;
     using System.Collections.Generic;
     using System.IO;
@@ -23,6 +46,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
     using Org.Sdmxsource.Sdmx.Util.Xml;
     using Org.Sdmxsource.Util.Io;
 
+    #endregion
+
+
     /// <summary>
     /// The <c>SDMX</c> message utility class
     /// </summary>
@@ -30,11 +56,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
     {
         #region Public Methods and Operators
 
-            public static void ParseSdmxErrorMessage(IReadableDataLocation dataLocation) 
-            {
+        public static void ParseSdmxErrorMessage(IReadableDataLocation dataLocation) 
+        {
            
-       
-
             using (var stream = dataLocation.InputStream)
             {
                 using (XmlReader reader = XmlReader.Create(stream))
@@ -65,10 +89,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                     }
                 }
             }
-        
           
-          
-    }
+        }
 
 
 
@@ -207,13 +229,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         }
 
         /// <summary>
-        /// Gets the query message types.
+        /// Determines the query message types for an input SDMX-ML query message
         /// </summary>
         /// <param name="sourceData">
         /// The source data. 
         /// </param>
         /// <returns>
-        /// The query message types. 
+        /// For v2.1 it will be always one query message due to schema constraints. 
         /// </returns>
         /// <exception cref="ArgumentException">
         /// "Can not determine query type
@@ -233,7 +255,30 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             {
                 using (XmlReader reader = XmlReader.Create(stream))
                 {
+
+                    reader.ReadStartElement();
+
+                    // Determine by the root node if it is a v2.1 DataQuery
+                    bool skippedHeader = StaxUtil.SkipToEndNode(reader, "Header");
+                    if (!skippedHeader)
+                    {
+                        throw new ArgumentException("Could not get root start element!");
+                    }
+
+                    string rootNode = reader.LocalName;
+
+                    if (rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.GenericDataQuery).NodeName) || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.StructureSpecificDataQuery).NodeName) ||
+                            rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.GenericTimeSeriesDataQuery).NodeName) || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.StructureSpecificTimeSeriesDataQuery).NodeName)
+                            || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.GenericMetadataQuery).NodeName) || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.StructureSpecificMetadataQuery).NodeName))
+                    { // don't like but checking with parsingString exception is worse. May be boolean isQueryMessageType() in enum
+
+                        returnList.Add(QueryMessageType.ParseString(rootNode).EnumType);
+                        return returnList;
+                    }
+
                     reader.ReadToFollowing("Query");
+
+                    // continue determine type by  Where elements after Query 
                     bool getOut = false;
                     while (!getOut && reader.Read())
                     {
@@ -243,13 +288,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                             case XmlNodeType.Element:
                                 nodeName = reader.LocalName;
 
-                                QueryMessageEnumType queryMessage;
-                                if (Enum.TryParse(nodeName, true, out queryMessage))
-                                {
-                                    returnList.Add(queryMessage);
+                                if (nodeName.Equals("ReturnDetails")) 
+                                { //Skip details of 2.1 queries
+                                    StaxUtil.SkipToEndNode(reader, "ReturnDetails");
                                 }
+                                else
+                                {
+                                    QueryMessageEnumType queryMessage;
+                                    if (Enum.TryParse(nodeName, true, out queryMessage))
+                                    {
+                                        returnList.Add(queryMessage);
+                                    }   
                                 
-                                reader.Skip();
+                                    reader.Skip();
+                                    }
                                 break;
                             case XmlNodeType.EndElement:
                                 nodeName = reader.LocalName;

@@ -238,7 +238,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.DataStructure
         /// <returns>
         /// list of attributes
         /// </returns>
-        /// <exception cref="IllegalArgumentException">
+        /// <exception cref="ArgumentException">
         /// If the groupId does not match any groups for this Data Structure
         /// </exception>
         IList<IAttributeObjectBase> GetGroupAttributes(string groupId, bool includeDimensionGroups);

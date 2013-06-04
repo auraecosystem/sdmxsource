@@ -1,21 +1,47 @@
 // --------------------------------------------------------------------------------------------------------------------
 // <copyright file="IdentifiableRefObjetcImpl.cs" company="EUROSTAT">
-//   TODO
+// Copyright (c) 2012 Metadata Technology Ltd.
+// All rights reserved. This program and the accompanying materials
+// are made available under the terms of the GNU Public License v3.0
+// which accompanies this distribution, and is available at
+// http://www.gnu.org/licenses/gpl.html
+// 
+// This file is part of the SDMX Component Library.
+// 
+// The SDMX Component Library is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+// 
+// The SDMX Component Library is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+// 
+// You should have received a copy of the GNU General Public License
+// along with The SDMX Component Library If not, see <http://www.gnu.org/licenses/>.
+// 
+// Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // <summary>
 //   The identifiable ref objetc impl.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-
 namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 {
+    #region Using directives
+
     using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Util;
+
+    #endregion
 
     /// <summary>
     /// The identifiable ref objetc impl.
@@ -82,6 +108,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             this._structureEnumType = targetStructureEnumType;
             this._maintainableParent = maintainableParent;
             this._id = id;
+
+            Validate();
         }
 
         /// <summary>
@@ -101,11 +129,31 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             this._structureEnumType = SetStructureType(targetStructureEnumType, 0);
             this._maintainableParent = maintainableParent;
+
+            if (this._structureEnumType.HasFixedId)
+            {
+                if (!idArr[0].Equals(this._structureEnumType.FixedId))
+                {
+                    //Change the id array by inserting a new fixed id
+                    string[] tempArray = new string[idArr.Count + 1];
+                    tempArray[0] = this._structureEnumType.FixedId;
+
+                    for (int i = 0; i < idArr.Count; i++)
+                    {
+                        tempArray[i + 1] = idArr[i];
+                    }
+
+                    idArr = tempArray;
+                }
+            }
+
             this._id = idArr[0];
             if (idArr.Count > 1)
             {
-                this._childReference = new IdentifiableRefObjetcImpl(this, idArr, 1, this._structureEnumType);
+                this._childReference = new IdentifiableRefObjetcImpl(this, idArr, 1, targetStructureEnumType);
             }
+
+            Validate();
         }
 
         /// <summary>
@@ -137,22 +185,42 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             {
                 this._childReference = new IdentifiableRefObjetcImpl(this, id, currentDepth, targetStructureEnumType);
             }
+
+            Validate();
         }
+
+        ///// <summary>
+        ///// Initializes a new instance of the <see cref="IdentifiableRefObjetcImpl"/> class.
+        ///// </summary>
+        ///// <param name="maintainableParent">
+        ///// The maintainable parent.
+        ///// </param>
+        ///// <param name="ids">
+        ///// The ids.
+        ///// </param>
+        ///// <param name="targetStructureEnumType">
+        ///// The target structure enum type.
+        ///// </param>
+        //public IdentifiableRefObjetcImpl(IStructureReference maintainableParent,
+        //    ICollection<string> ids, SdmxStructureType targetStructureEnumType)
+        //{
+        //    SetStructureType(targetStructureEnumType, 0);
+        //    this._maintainableParent = maintainableParent;
+        //    var idArr = new string[ids.Count];
+        //    ids.CopyTo(idArr, 0);
+        //    this._id = idArr[0];
+        //    if (idArr.Length > 1)
+        //    {
+        //        this._childReference = new IdentifiableRefObjetcImpl(this, idArr, 1,
+        //                targetStructureEnumType);
+        //    }
+
+        //    Validate();
+        //}
 
         #endregion
 
-        ////public IdentifiableRefObjetcImpl(IStructureReference maintainableParent,
-        ////      ICollection<string> ids, SdmxStructureType targetStructureEnumType) {
-        ////  SetStructureType(targetStructureEnumType, 0);
-        ////  this._maintainableParent = maintainableParent;
-        ////  var idArr = new string[ids.Count];
-        ////  ids.CopyTo(idArr, 0);
-        ////  this._id = idArr[0];
-        ////  if (idArr.Length > 1) {
-        ////      this._childReference = new IdentifiableRefObjetcImpl(this, idArr, 1,
-        ////              _structureEnumType);
-        ////  }
-        ////}
+        
         #region Public Properties
 
         /// <summary>
@@ -379,7 +447,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// </summary>
         private void Validate()
         {
-            // FUNC 2.1 validate
+            if (this._structureEnumType.HasFixedId && ObjectUtil.ValidString(this._id))
+            {
+                if (!this._id.Equals(this._structureEnumType.FixedId))
+                {
+                    throw new SdmxSemmanticException(this._structureEnumType.Type + " has a fixed id of '" + this._structureEnumType.FixedId + "'.  Identifiable reference can not set this to '" + this._id + "'");
+                }
+            }
         }
 
         #endregion

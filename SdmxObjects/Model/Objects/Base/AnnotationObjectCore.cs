@@ -107,6 +107,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 this.Validate();
             }
+            catch (SdmxException ex)
+            {
+                throw new SdmxException(ex, "Annotation is not valid");
+            }
             catch (Exception th)
             {
                 throw new SdmxException(th, "Annotation is not valid");
@@ -178,6 +182,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 this.Validate();
             }
+            catch (SdmxException ex)
+            {
+                throw new SdmxException(ex, "Annotation is not valid");
+            }
             catch (Exception th)
             {
                 throw new SdmxException(th, "Annotation is not valid");
@@ -212,6 +220,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             try
             {
                 this.Validate();
+            }
+            catch (SdmxException ex)
+            {
+                throw new SdmxException(ex, "Annotation is not valid");
             }
             catch (Exception th)
             {
@@ -407,6 +419,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         private void Validate()
         {
             ValidationUtil.ValidateTextType(this._text, null);
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES				 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////	
+
+        /// <summary>
+        /// The get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
+            base.AddToCompositeSet(this._text, composites);
+            return composites;
         }
 
         #endregion

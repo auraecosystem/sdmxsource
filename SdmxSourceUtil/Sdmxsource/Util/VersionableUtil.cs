@@ -1,16 +1,42 @@
 // --------------------------------------------------------------------------------------------------------------------
 // <copyright file="VersionableUtil.cs" company="EUROSTAT">
-//   TODO
+// Copyright (c) 2012 Metadata Technology Ltd.
+// All rights reserved. This program and the accompanying materials
+// are made available under the terms of the GNU Public License v3.0
+// which accompanies this distribution, and is available at
+// http://www.gnu.org/licenses/gpl.html
+// 
+// This file is part of the SDMX Component Library.
+// 
+// The SDMX Component Library is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+// 
+// The SDMX Component Library is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+// 
+// You should have received a copy of the GNU General Public License
+// along with The SDMX Component Library If not, see <http://www.gnu.org/licenses/>.
+// 
+// Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // <summary>
 //   Utility class providing helper methods to determine if a String is a valid version1.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-
 namespace Org.Sdmxsource.Util
 {
+    #region Using directives
+
     using System;
     using System.Text.RegularExpressions;
+
+    #endregion
+
 
     /// <summary>
     ///  Utility class providing helper methods to determine if a String is a valid version1.
@@ -132,10 +158,10 @@ namespace Org.Sdmxsource.Util
         /// <summary>
         /// Verifies a version1 is in the correct format.
         ///  The accepted format is a positive integer followed by zero or more sub-values, where a sub-value is 
-        ///  a period (.) followed by a positive integer.
+        ///  a period (.) followed by a positive integer. There may only be 10 characters in total.
         ///  Examples of legal values: 1 , 1.1 , 1.2.3.4.5.6.7 . 12341.122423221 .
         ///  <p/>
-        ///  An IllegalArgumentException is thrown if the String argument cannot be represented as a number.
+        ///  An ArgumentException is thrown if the String argument cannot be represented as a number.
         /// </summary>
         /// <param name="version">
         /// The string representation of the version1 
@@ -153,6 +179,11 @@ namespace Org.Sdmxsource.Util
             if (!_versionRegex.IsMatch(version))
             {
                 throw new ArgumentException("Illegal in version1 supplied '" + version + "'");
+            }
+
+            if (version.Length > 10)
+            {
+                throw new ArgumentException("Supplied version contains more characters than is allowed. The version can only be 10 characters at most.");
             }
         }
 

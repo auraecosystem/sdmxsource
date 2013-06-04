@@ -287,6 +287,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
         }
 
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+       ////////////COMPOSITES				 //////////////////////////////////////////////////
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        /// <summary>
+        ///   Get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal() 
+        {
+        	ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            base.AddToCompositeSet(this.categoryMaps, composites);
+            return composites;
+        }
+
         #endregion
     }
 }

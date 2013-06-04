@@ -19,6 +19,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Util;
+    using System.Collections.Generic;
 
     /// <summary>
     ///   The data source core.
@@ -388,6 +389,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
 
             return null;
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES                           //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////	
+
+        /// <summary>
+        /// The get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            return new HashSet<ISdmxObject>();
         }
 
         #endregion

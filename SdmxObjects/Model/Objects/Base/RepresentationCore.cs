@@ -22,6 +22,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using System.Collections.Generic;
 
     using TextFormatType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.TextFormatType;
 
@@ -332,6 +333,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new SdmxSemmanticException("Representation must have a codelist reference or text format");
             }
         }
+
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+       ////////////COMPOSITES				 //////////////////////////////////////////////////
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        /// <summary>
+        ///   The get composites internal.
+        /// </summary>
+        protected  override ISet<ISdmxObject> GetCompositesInternal() 
+        {
+	    	ISet<ISdmxObject> composites = base.GetCompositesInternal();
+		    base.AddToCompositeSet(textFormat, composites);
+		    return composites;
+	    }
 
         #endregion
     }
