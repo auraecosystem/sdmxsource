@@ -235,7 +235,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Reference
           {
 			  return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationScheme);
 		  }
-		  else return SdmxStructureType.ParseClass(str);
+		  return SdmxStructureType.ParseClass(str);
        }
 
        #endregion

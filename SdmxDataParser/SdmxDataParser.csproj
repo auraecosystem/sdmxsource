@@ -47,6 +47,7 @@
     <Compile Include="Engine\IFixedConceptEngine.cs" />
     <Compile Include="Engine\IReportedDateEngine.cs" />
     <Compile Include="Factory\DataWriterFactory.cs" />
+    <Compile Include="Manager\DataWriterManager.cs" />
     <Compile Include="Manager\IDataInformationManager.cs" />
     <Compile Include="Manager\IDataParseManager.cs" />
     <Compile Include="Manager\IDataReaderManager.cs" />

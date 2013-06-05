@@ -183,10 +183,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Reference
        /// The evaluate.
        /// </summary>
        /// <param name="queryString">
-       /// The parameters. 
+       /// The query string. 
        /// </param>
        /// <param name="queryParameters">
-       /// The parameters. 
+       /// The query parameters. 
        /// </param>
        private void Evaluate(string[] queryString, IDictionary<string, string> queryParameters)
        {
@@ -212,7 +212,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Reference
        /// The parse query string.
        /// </summary>
        /// <param name="queryString">
-       /// The parameters. 
+       /// The query string. 
        /// </param>
 	    private void ParseQueryString(string[] queryString)
         {
