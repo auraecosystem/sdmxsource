@@ -9,7 +9,7 @@ using Org.Sdmxsource.Sdmx.Api.Exception;
 
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 {
-    class ComplexComponentValueImpl : IComplexComponentValue
+    public class ComplexComponentValueImpl : IComplexComponentValue
     {
         #region Fields
 

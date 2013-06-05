@@ -10,7 +10,7 @@ using Org.Sdmxsource.Util.Extensions;
 
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 {
-    class ComplexDataQuerySelectionImpl : IComplexDataQuerySelection
+    public class ComplexDataQuerySelectionImpl : IComplexDataQuerySelection
     {
         #region Fields
 
