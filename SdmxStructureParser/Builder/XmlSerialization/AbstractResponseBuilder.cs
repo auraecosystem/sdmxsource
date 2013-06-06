@@ -49,11 +49,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
         /// <returns>
         /// list of <typeparamref name="T"/> from <paramref name="buildFrom"/>
         /// </returns>
-        /// <exception cref="SdmxException">
+        /// <exception cref="BuilderException">
         /// <paramref name="buildFrom"/>
         ///     Not XML or parsing error
         /// </exception>
-        /// <exception cref="SdmxNotImplementedException">
+        /// <exception cref="UnsupportedException">
         /// Unsupported SDMX version
         /// </exception>
         public virtual IList<T> Build(IReadableDataLocation buildFrom)

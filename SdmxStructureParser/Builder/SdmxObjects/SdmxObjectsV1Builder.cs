@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         /// an <see cref="ISdmxObjects"/> object from the specified <paramref name="structuresDoc"/>
         /// </returns>
-        /// <exception cref="SdmxException">
+        /// <exception cref="BuilderException">
         /// - If anything goes wrong during the build process
         /// </exception>
         public virtual ISdmxObjects Build(Structure structuresDoc)
@@ -63,10 +63,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     catch (Exception th)
                     {
                         throw new MaintainableBeanException(
-                            th, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList), 
-                            currentType.agency, 
-                            currentType.id, 
+                            th,
+                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList),
+                            currentType.agency,
+                            currentType.id,
                             currentType.version);
                     }
                 }
@@ -100,10 +100,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 catch (Exception th1)
                 {
                     throw new MaintainableBeanException(
-                        th1, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme), 
-                        currentConceptAgency.Key, 
-                        ConceptSchemeObject.DefaultSchemeId, 
+                        th1,
+                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme),
+                        currentConceptAgency.Key,
+                        ConceptSchemeObject.DefaultSchemeId,
                         ConceptSchemeObject.DefaultSchemeVersion);
                 }
             }
@@ -120,10 +120,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     catch (Exception th3)
                     {
                         throw new MaintainableBeanException(
-                            th3, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), 
-                            currentType2.agency, 
-                            currentType2.id, 
+                            th3,
+                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd),
+                            currentType2.agency,
+                            currentType2.id,
                             currentType2.version);
                     }
                 }

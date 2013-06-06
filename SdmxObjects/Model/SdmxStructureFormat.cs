@@ -4,7 +4,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
 {
     using System;
 

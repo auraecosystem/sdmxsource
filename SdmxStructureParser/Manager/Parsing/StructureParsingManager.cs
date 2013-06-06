@@ -91,16 +91,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <summary>
         /// Initializes a new instance of the <see cref="StructureParsingManager"/> class.
         /// </summary>
-        public StructureParsingManager()
-            : this(SdmxSchemaEnumType.Null)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="StructureParsingManager"/> class.
-        /// </summary>
         /// <param name="sdmxSchema">
-        /// The SDMX schema.
+        /// The sdmx schema.
         /// </param>
         public StructureParsingManager(SdmxSchemaEnumType sdmxSchema)
             : base(sdmxSchema)
@@ -136,10 +128,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             }
 
             return new StructureWorkspace(
-                sdmxObjects, 
-                retrievalManager, 
-                settings.ResolveCrossReferences, 
-                settings.ResolveAgencyReferences, 
+                sdmxObjects,
+                retrievalManager,
+                settings.ResolveCrossReferences,
+                settings.ResolveAgencyReferences,
                 settings.ResolutionDepth);
         }
 
@@ -260,14 +252,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                                 throw new NotImplementedException(
                                     "NO SDMX-EDI support for structures in this implementation");
 
-                                ////EDIWorkspace ediWorkspace = ediParseManager
-                                ////        .ParseEDIMessage(dataLocation);
-                                ////if (ediWorkspace.HasStructures()) {
-                                ////    sdmxObjects = ediWorkspace.MergedBeans;
-                                ////} else {
-                                ////    sdmxObjects = new SdmxObjectsImpl();
-                                ////}
-                                ////break;
+                            ////EDIWorkspace ediWorkspace = ediParseManager
+                            ////        .ParseEDIMessage(dataLocation);
+                            ////if (ediWorkspace.HasStructures()) {
+                            ////    sdmxObjects = ediWorkspace.MergedBeans;
+                            ////} else {
+                            ////    sdmxObjects = new SdmxObjectsImpl();
+                            ////}
+                            ////break;
                             default:
                                 throw new ArgumentException("Schema version unsupported: " + schemaVersion.ToString());
                         }
@@ -300,7 +292,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <exception cref="ArgumentException">
         /// Schema version unsupported for RegistryInterface
         /// </exception>
-        /// <exception cref="SdmxNotImplementedException">
+        /// <exception cref="UnsupportedException">
         /// IStructureParsingManager does not support message
         /// </exception>
         private ISdmxObjects ProcessRegistryInterfaceDocument(
@@ -343,7 +335,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                                     return this._sdmxObjectsBuilder.Build(rid21);
                                 default:
                                     throw new ArgumentException(
-                                        "Schema version unsupported for RegistryInterface: " + schemaVersion, 
+                                        "Schema version unsupported for RegistryInterface: " + schemaVersion,
                                         "schemaVersion");
                             }
                         }
@@ -354,7 +346,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                     break;
                 default:
                     throw new SdmxNotImplementedException(
-                        "IStructureParsingManager does not support message of type : " + registryMessage.ToString());
+                        "IStructureParsingManager does not support message of type : " + registryMessage);
             }
 
             return returnBeans;

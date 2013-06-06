@@ -14,6 +14,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.message;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
 
     /// <summary>
     ///     Builds Query reference objects from SDMX query messages.
@@ -43,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         /// provision references
         /// </returns>
-        IStructureReference Build(QueryRegistrationRequestType queryRegistrationRequestType);
+        IStructureReference Build(Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry.QueryRegistrationRequestType queryRegistrationRequestType);
 
         /// <summary>
         /// Builds a list of provision references from a version 2.1 registry query registration request message
@@ -89,6 +91,118 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// list of structure references
         /// </returns>
         IList<IStructureReference> Build(Org.Sdmx.Resources.SdmxMl.Schemas.V20.message.QueryMessageType queryMessage);
+
+        /**
+	     * Builds a {@link IComplexStructureQuery} from a version 2.1 Codelist query message
+	     * @param codelistQueryMsg
+	     * @return
+	     */
+        IComplexStructureQuery Build(CodelistQueryType codelistQueryMsg);
+
+        /**
+         * Builds a {@link IComplexStructureQuery} from a version 2.1 Dataflow query message
+         * @param dataflowQueryMsg
+         * @return
+         */
+        IComplexStructureQuery Build(DataflowQueryType dataflowQueryMsg);
+
+        /**
+         * Builds a {@link IComplexStructureQuery} from a version 2.1 Metadataflow query message
+         * @param metadataflowQueryMsg
+         * @return
+         */
+        IComplexStructureQuery Build(MetadataflowQueryType metadataflowQueryMsg);
+
+        /**
+         * Builds a {@link IComplexStructureQuery} from a version 2.1 Datastructure query message
+         * @param metadataflowQueryMsg
+         * @return
+         */
+        IComplexStructureQuery Build(DataStructureQueryType dataStructureQueryMsg);
+
+        /**
+         * Builds a {@link IComplexStructureQuery} from a version 2.1 Metadatastructure query message
+         * @param metadataStructureQueryMsg
+         * @return
+         */
+        IComplexStructureQuery Build(MetadataStructureQueryType metadataStructureQueryMsg);
+
+        /**
+         * Builds a {@link IComplexStructureQuery} from a version 2.1 CategoryScheme query message
+         * @param categorySchemeQueryMsg
+         * @return
+         */
+        IComplexStructureQuery Build(CategorySchemeQueryType categorySchemeQueryMsg);
+
+        /**
+         * Builds a {@link IComplexStructureQuery} from a version 2.1 ConceptScheme query message
+         * @param conceptSchemeQueryMsg
+         * @return
+         */
+        IComplexStructureQuery Build(ConceptSchemeQueryType conceptSchemeQueryMsg);
+
+        /**
+         * Builds a {@link IComplexStructureQuery} from a version 2.1 HierarchicalCodelist query message
+         * @param hierarchicalCodelistQueryMsg
+         * @return
+         */
+        IComplexStructureQuery Build(HierarchicalCodelistQueryType hierarchicalCodelistQueryMsg);
+
+        /**
+         * Builds a {@link IComplexStructureQuery} from a version 2.1 OrganisationScheme query message
+         * @param organisationSchemeQueryMsg
+         * @return
+         */
+        IComplexStructureQuery Build(OrganisationSchemeQueryType organisationSchemeQueryMsg);
+
+        /**
+         * Builds a {@link IComplexStructureQuery} from a version 2.1 ReportingTaxonomy query message
+         * @param reportingTaxonomyQueryMsg
+         * @return
+         */
+        IComplexStructureQuery Build(ReportingTaxonomyQueryType reportingTaxonomyQueryMsg);
+
+        /**
+         * Builds a {@link IComplexStructureQuery} from a version 2.1 StructureSet query message
+         * @param structureSetQueryMsg
+         * @return
+         */
+        IComplexStructureQuery Build(StructureSetQueryType structureSetQueryMsg);
+
+        /**
+         * Builds a {@link IComplexStructureQuery} from a version 2.1 Process query message
+         * @param processQueryMsg
+         * @return
+         */
+        IComplexStructureQuery Build(ProcessQueryType processQueryMsg);
+
+        /**
+         * Builds a {@link IComplexStructureQuery} from a version 2.1 Categorisation query message
+         * @param categorisationQueryMsg
+         * @return
+         */
+        IComplexStructureQuery Build(CategorisationQueryType categorisationQueryMsg);
+
+        /**
+         * Builds a {@link IComplexStructureQuery} from a version 2.1 ProvisionAgreement query message
+         * @param provisionAgreementQueryMsg
+         * @return
+         */
+        IComplexStructureQuery Build(ProvisionAgreementQueryType provisionAgreementQueryMsg);
+
+        /**
+         * Builds a {@link IComplexStructureQuery} from a version 2.1 Constraint query message
+         * @param constraintQueryMsg
+         * @return
+         */
+        IComplexStructureQuery Build(ConstraintQueryType constraintQueryMsg);
+
+        /**
+         * Builds a {@link IComplexStructureQuery} from a version 2.1 Structures query message
+         * @param structuresQueryMsg
+         * @return
+         */
+        IComplexStructureQuery Build(StructuresQueryType structuresQueryMsg);
 
         #endregion
     }

@@ -22,7 +22,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     /// <summary>
     ///     Builds error and success responses for querying registrations.
     /// </summary>
-    public class QueryRegistrationResponseBuilder : IQueryRegistrationResponseBuilder
+    public class QueryRegistrationResponseBuilder : XmlObjectBuilder, IQueryRegistrationResponseBuilder
     {
         #region Fields
 
@@ -72,15 +72,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// </returns>
         public virtual XTypedElement BuildErrorResponse(Exception exception, SdmxSchemaEnumType schemaVersion)
         {
+            XTypedElement response = null;
             switch (schemaVersion)
             {
                 case SdmxSchemaEnumType.VersionTwo:
-                    return this._queryRegistrationResponseBuilderV2.BuildErrorResponse(exception);
+                    response = this._queryRegistrationResponseBuilderV2.BuildErrorResponse(exception);
+                    break;
                 case SdmxSchemaEnumType.VersionTwoPointOne:
-                    return this._v21Builder.BuildErrorResponse(exception);
+                    response = this._v21Builder.BuildErrorResponse(exception);
+                    break;
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }
+            base.WriteSchemaLocation(response, schemaVersion);
+            return response;
         }
 
         /// <summary>
@@ -98,20 +103,25 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         public virtual XTypedElement BuildSuccessResponse(
             ICollection<IRegistrationObject> registrations, SdmxSchemaEnumType schemaVersion)
         {
+            XTypedElement response = null;
             switch (schemaVersion)
             {
                 case SdmxSchemaEnumType.VersionTwo:
-                    return this._queryRegistrationResponseBuilderV2.BuildSuccessResponse(registrations);
+                    response = this._queryRegistrationResponseBuilderV2.BuildSuccessResponse(registrations);
+                    break;
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                     if (registrations.Count == 0)
                     {
-                        return this._errorResponseBuilder.BuildErrorResponse(SdmxErrorCodeEnumType.NoResultsFound);
+                        response = this._errorResponseBuilder.BuildErrorResponse(SdmxErrorCodeEnumType.NoResultsFound);
                     }
 
-                    return this._v21Builder.BuildSuccessResponse(registrations);
+                    response = this._v21Builder.BuildSuccessResponse(registrations);
+                    break;
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }
+            base.WriteSchemaLocation(response, schemaVersion);
+            return response;
         }
 
         #endregion

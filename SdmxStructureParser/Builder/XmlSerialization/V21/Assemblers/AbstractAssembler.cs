@@ -27,6 +27,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
     {
         #region Constants
 
+        // This character MUST be a character that is not a valid character in an ID.
+        private const string DELIMITER = "~";
+
         /// <summary>
         ///     The default lang.
         /// </summary>
@@ -216,7 +219,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         ///     -or-
         ///     <paramref name="refBase"/> is null
         /// </exception>
-        /// <exception cref="SdmxSemmanticException">
+        /// <exception cref="ValidationException">
         /// URN class is null
         /// </exception>
         protected internal void SetReference(RefBaseType refBase, IStructureReference crossReference)
@@ -236,7 +239,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             {
                 string fullId = GetFullIdentifiableId(crossReference);
 
-                int lastIndexOf = fullId.LastIndexOf('.');
+                int lastIndexOf = fullId.LastIndexOf(DELIMITER);
                 if (lastIndexOf > -1)
                 {
                     string containerId = fullId.Substring(0, lastIndexOf);
@@ -288,20 +291,26 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             //// TODO Assume that the PackageTypeCodelistType are the same as in SdmxStructureType.UrnPackage
             string urnPackage = sdmxStructureType.UrnPackage;
             refBase.package = urnPackage; //// PackageTypeCodelistType.TypeDefinition.
-            string urnClass = sdmxStructureType.UrnClass;
 
-            ////ObjectTypeCodelistType.Enum classEnum = ObjectTypeCodelistType.Enum.ForString(urnClass);
-            ////if (classEnum == null)
-            ////{
-            ////    throw new SdmxSemmanticException("Unknown urnClass : " + classEnum);
-            ////}
-            if (urnClass == null)
+            string classEnum;
+            switch (crossReference.TargetReference.EnumType)
             {
-                throw new SdmxSemmanticException("urnClass is null");
+                //Place any exclusions to the rule in this case statement
+                case SdmxStructureEnumType.DataAttribute:
+                    classEnum = ObjectTypeCodelistTypeConstants.Attribute;
+                    break;
+                default:
+                    string urnClass = crossReference.TargetReference.UrnClass;
+                    classEnum = urnClass;//ObjectTypeCodelistType.Enum.forString(urnClass);
+                    break;
             }
 
-            //// TODO Assume that the ObjectTypeCodelistType are the same as in SdmxStructureType.UrnClass
-            refBase.@class = urnClass;
+            if (classEnum == null)
+            {
+                throw new SdmxSemmanticException("Unknown urnClass : " + crossReference.TargetReference.UrnClass);
+            }
+
+            refBase.@class = classEnum;
         }
 
         /// <summary>
@@ -318,9 +327,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             string returnString = string.Empty;
             IIdentifiableRefObject childReference = crossReference.ChildReference;
             string concat = string.Empty;
+            SdmxStructureType type = null;
             while (childReference != null)
             {
+                if (type != null && childReference.StructureEnumType != type)
+                {
+                    // Change the concat character into a symbol that is not in an ID.
+                    // We do this so we can't hunt for it later
+                    concat = DELIMITER;
+                }
                 returnString += concat + childReference.Id;
+                type = childReference.StructureEnumType;  //Store the previous type
                 concat = ".";
                 childReference = childReference.ChildReference;
             }

@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         /// an <see cref="ISdmxObjects"/> object from the specified <paramref name="structuresDoc"/>
         /// </returns>
-        /// <exception cref="SdmxException">
+        /// <exception cref="BuilderException">
         /// - If anything goes wrong during the build process
         /// </exception>
         public virtual ISdmxObjects Build(Structure structuresDoc)

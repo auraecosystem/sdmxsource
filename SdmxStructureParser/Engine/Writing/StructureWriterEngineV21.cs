@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// controls if output should be pretty (indented and no duplicate namespaces)
         /// </param>
         public StructureWriterEngineV21(Stream outputStream, bool prettyFy)
-            : base(outputStream, prettyFy)
+            : base(SdmxSchemaEnumType.VersionTwoPointOne, outputStream, prettyFy)
         {
         }
 
@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// The output stream.
         /// </param>
         public StructureWriterEngineV21(Stream outputStream)
-            : base(outputStream, true)
+            : base(SdmxSchemaEnumType.VersionTwoPointOne, outputStream, true)
         {
         }
 

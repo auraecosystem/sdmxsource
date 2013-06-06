@@ -64,14 +64,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
         /// The <see cref="IContentConstraintObject"/>.
         /// </returns>
         public virtual IContentConstraintObject BuildConstraint(
-            IDataReaderEngine dataReaderEngine, 
-            IStructureReference attachment, 
-            IDataSource dataSourceAttachment, 
-            bool indexAttributes, 
-            bool indexDataset, 
-            bool indexReportingPeriod, 
-            bool indexTimeSeries, 
-            bool definingDataPresent, 
+            IDataReaderEngine dataReaderEngine,
+            IStructureReference attachment,
+            IDataSource dataSourceAttachment,
+            bool indexAttributes,
+            bool indexDataset,
+            bool indexReportingPeriod,
+            bool indexTimeSeries,
+            bool definingDataPresent,
             IMaintainableRefObject refParameters)
         {
             dataReaderEngine.Reset();

@@ -4,7 +4,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Mutable.Base
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
     #region Using directives
 

@@ -18,6 +18,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using Xml.Schema.Linq;
 
     using log4net;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
 
     /// <summary>
     ///     The registry query response writing engine v 2.
@@ -65,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// controls if output should be pretty (indented and no duplicate namespaces)
         /// </param>
         public RegistryQueryResponseWriterEngineV2(Stream outputStream, bool prettyFy)
-            : base(outputStream, prettyFy)
+            : base(SdmxSchemaEnumType.VersionTwo, outputStream, prettyFy)
         {
         }
 
@@ -76,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// The output stream.
         /// </param>
         public RegistryQueryResponseWriterEngineV2(Stream outputStream)
-            : base(outputStream, true)
+            : base(SdmxSchemaEnumType.VersionTwo, outputStream, true)
         {
         }
 

@@ -9,12 +9,11 @@
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 {
     using System.Collections.Generic;
-
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.query;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Query;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
-
+    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
     using DataWhereType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.query.DataWhereType;
 
     /// <summary>
@@ -53,8 +52,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// a data query from a <c>dataWhereType</c>
         /// </returns>
         IList<IDataQuery> BuildDataQuery(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V20.query.QueryType queryType, 
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.query.QueryType queryType,
             ISdmxObjectRetrievalManager structureRetrievalManager);
+
+        /**
+         * Builds a data query from a dataQueryType
+         * @param dataQueryType - the XMLBean to build the domain object (DataQuery) from
+         * @param structureRetrievalManager optional, if supplied the retrieval manager to use to retrieve the DSD, which is stored on the query,
+         * if not supplied then the DSD will not be stored on the query
+         * @return
+         */
+        IList<IComplexDataQuery> BuildComplexDataQuery(DataQueryType dataQueryType, ISdmxObjectRetrievalManager beanRetrievalManager);
+
 
         /// <summary>
         /// Builds a data query from a <c>dataWhereType</c>
@@ -85,7 +94,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// a data query from a <c>dataWhereType</c>
         /// </returns>
         IDataQuery BuildDataQuery(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V10.query.DataWhereType dataWhereType, 
+            Org.Sdmx.Resources.SdmxMl.Schemas.V10.query.DataWhereType dataWhereType,
             ISdmxObjectRetrievalManager structureRetrievalManager);
 
         #endregion

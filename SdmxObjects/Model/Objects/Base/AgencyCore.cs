@@ -14,7 +14,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using V21 = Org.Sdmx.Resources.SdmxMl.Schemas.V21;
     using V20 = Org.Sdmx.Resources.SdmxMl.Schemas.V20;
     using V10 = Org.Sdmx.Resources.SdmxMl.Schemas.V10;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;

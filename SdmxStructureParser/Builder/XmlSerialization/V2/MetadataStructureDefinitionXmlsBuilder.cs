@@ -28,7 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// <param name="buildFrom">
         /// The build from.
         /// </param>
-        /// <exception cref="SdmxNotImplementedException">
+        /// <exception cref="UnsupportedException">
         /// Metadata Structure Definition at SMDX v2.0 - please use SDMX v2.1
         /// </exception>
         /// <returns>

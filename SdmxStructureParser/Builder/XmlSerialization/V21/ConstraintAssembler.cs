@@ -76,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 BuildDataKeySet(metadataType, assembleFrom.IncludedMetadataKeys, true);
             }
 
-            if (assembleFrom.ExcludedSeriesKeys != null)
+            if (assembleFrom.ExcludedMetadataKeys != null)
             {
                 if (metadataType == null)
                 {

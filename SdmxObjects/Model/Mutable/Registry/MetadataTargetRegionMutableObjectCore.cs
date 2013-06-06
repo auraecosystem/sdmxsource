@@ -4,7 +4,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Mutable.Registry
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 {
 
 	using System.Collections.Generic;

@@ -136,14 +136,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     mutable.StructureReference = dataflowRefType.URN != null
                                                      ? new StructureReferenceImpl(dataflowRefType.URN)
                                                      : new StructureReferenceImpl(
-                                                           dataflowRefType.AgencyID, 
-                                                           dataflowRefType.DataflowID, 
-                                                           dataflowRefType.Version, 
+                                                           dataflowRefType.AgencyID,
+                                                           dataflowRefType.DataflowID,
+                                                           dataflowRefType.Version,
                                                            SdmxStructureEnumType.Dataflow);
                     mutable.Id = string.Format(
-                        CultureInfo.InvariantCulture, 
-                        "{0}_{1}", 
-                        mutable.CategoryReference.GetHashCode(), 
+                        CultureInfo.InvariantCulture,
+                        "{0}_{1}",
+                        mutable.CategoryReference.GetHashCode(),
                         mutable.StructureReference.GetHashCode());
 
                     // TODO use MT fix in java when is done. Mantis ticket:
@@ -191,10 +191,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     catch (Exception th)
                     {
                         throw new MaintainableBeanException(
-                            th, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme), 
-                            currentType.agencyID, 
-                            currentType.id, 
+                            th,
+                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme),
+                            currentType.agencyID,
+                            currentType.id,
                             currentType.version);
                     }
                 }
@@ -243,9 +243,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
                                 mutable.StructureReference = currentDataflow.AsReference;
                                 mutable.Id = string.Format(
-                                    CultureInfo.InvariantCulture, 
-                                    "{0}_{1}", 
-                                    mutable.CategoryReference.GetHashCode(), 
+                                    CultureInfo.InvariantCulture,
+                                    "{0}_{1}",
+                                    mutable.CategoryReference.GetHashCode(),
                                     mutable.StructureReference.GetHashCode());
 
                                 // TODO use MT fix in java when is done. Mantis ticket:
@@ -259,10 +259,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     catch (Exception th)
                     {
                         throw new MaintainableBeanException(
-                            th, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow), 
-                            currentType.agencyID, 
-                            currentType.id, 
+                            th,
+                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow),
+                            currentType.agencyID,
+                            currentType.id,
                             currentType.version);
                     }
                 }
@@ -306,10 +306,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     catch (Exception th)
                     {
                         throw new MaintainableBeanException(
-                            th, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow), 
-                            currentType.agencyID, 
-                            currentType.id, 
+                            th,
+                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow),
+                            currentType.agencyID,
+                            currentType.id,
                             currentType.version);
                     }
                 }
@@ -322,7 +322,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <param name="metadataStructureDefinitionsType">
         /// The metadata structure definitions type.
         /// </param>
-        /// <exception cref="SdmxNotImplementedException">
+        /// <exception cref="UnsupportedException">
         /// Metadata Structure Definition at SMDX v2.0 - please use SDMX v2.1
         /// </exception>
         protected static void ProcessMetadataStructureDefinitions(
@@ -338,18 +338,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 ////{
                 throw new SdmxNotImplementedException(
                     ExceptionCode.Unsupported, "Metadata Structure Definition at SMDX v2.0 - please use SDMX v2.1");
-
-                ////}
-                ////catch (Exception th9)
-                ////{
-                ////    throw new MaintainableBeanException(
-                ////        th9, 
-                ////        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd), 
-                ////        currentType8.agencyID, 
-                ////        currentType8.id, 
-                ////        currentType8.version);
-                ////}
-                ////}
             }
         }
 
@@ -382,10 +370,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     catch (Exception th)
                     {
                         throw new MaintainableBeanException(
-                            th, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList), 
-                            currentType.agencyID, 
-                            currentType.id, 
+                            th,
+                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList),
+                            currentType.agencyID,
+                            currentType.id,
                             currentType.version);
                     }
                 }
@@ -499,10 +487,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     catch (Exception th5)
                     {
                         throw new MaintainableBeanException(
-                            th5, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist), 
-                            currentType4.agencyID, 
-                            currentType4.id, 
+                            th5,
+                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist),
+                            currentType4.agencyID,
+                            currentType4.id,
                             currentType4.version);
                     }
                 }
@@ -533,13 +521,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 {
                     try
                     {
-                        if (CrossSectionalUtil.IsCrossSectional(currentType))
+                        if (IsXsDataStructure(currentType))
                         {
                             ICrossSectionalDataStructureObject xsdBean = new CrossSectionalDataStructureObjectCore(currentType);
                             ICrossSectionalDataStructureMutableObject mutable = xsdBean.MutableInstance;
                             if (currentType.Components.CrossSectionalMeasure.Count > 0)
                             {
-                                // HACK HORRIBLE HACK
+                                //Set the measure dimensions references
                                 ICrossSectionalMeasureMutableObject xsMutable = mutable.CrossSectionalMeasures[0];
                                 IStructureReference conceptRef = xsMutable.ConceptRef;
 
@@ -567,14 +555,64 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     catch (Exception th7)
                     {
                         throw new MaintainableBeanException(
-                            th7, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), 
-                            currentType.agencyID, 
-                            currentType.id, 
+                            th7,
+                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd),
+                            currentType.agencyID,
+                            currentType.id,
                             currentType.version);
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// The is xs data structure.
+        /// </summary>
+        /// <param name="currentType">
+        /// The current type.
+        /// </param>
+        /// <returns>
+        /// The <see cref="bool"/>.
+        /// </returns>
+        /// <exception cref="NotImplementedException">
+        /// </exception>
+        private bool IsXsDataStructure(KeyFamilyType currentType)
+        {
+            ComponentsType components = currentType.Components;
+            if (components != null)
+            {
+                if (ObjectUtil.ValidCollection(components.Dimension))
+                {
+                    foreach (DimensionType dim in components.Dimension)
+                    {
+                        if ((dim.crossSectionalAttachDataSet.HasValue && dim.crossSectionalAttachDataSet.Value)
+                            || (dim.crossSectionalAttachGroup.HasValue && dim.crossSectionalAttachGroup.Value)
+                            || (dim.crossSectionalAttachSection.HasValue && dim.crossSectionalAttachSection.Value)
+                            ||
+                            (dim.crossSectionalAttachObservation.HasValue && dim.crossSectionalAttachObservation.Value))
+                        {
+                            return true;
+                        }
+                    }
+                }
+
+                if (ObjectUtil.ValidCollection(components.Attribute))
+                {
+                    foreach (AttributeType att in components.Attribute)
+                    {
+                        if ((att.crossSectionalAttachDataSet.HasValue && att.crossSectionalAttachDataSet.Value)
+                            || (att.crossSectionalAttachGroup.HasValue && att.crossSectionalAttachGroup.Value)
+                            || (att.crossSectionalAttachSection.HasValue && att.crossSectionalAttachSection.Value)
+                            ||
+                            (att.crossSectionalAttachObservation.HasValue && att.crossSectionalAttachObservation.Value))
+                        {
+                            return true;
+                        }
+                    }
+                }
+            }
+
+            return false;
         }
 
         /// <summary>
@@ -609,10 +647,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         catch (Exception th11)
                         {
                             throw new MaintainableBeanException(
-                                th11, 
-                                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AgencyScheme), 
-                                currentType10.agencyID, 
-                                currentType10.id, 
+                                th11,
+                                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AgencyScheme),
+                                currentType10.agencyID,
+                                currentType10.id,
                                 currentType10.version);
                         }
                     }
@@ -626,10 +664,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         catch (Exception th12)
                         {
                             throw new MaintainableBeanException(
-                                th12, 
-                                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataConsumerScheme), 
-                                currentType10.agencyID, 
-                                currentType10.id, 
+                                th12,
+                                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataConsumerScheme),
+                                currentType10.agencyID,
+                                currentType10.id,
                                 currentType10.version);
                         }
                     }
@@ -643,12 +681,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         catch (Exception th13)
                         {
                             throw new MaintainableBeanException(
-                                th13, 
-                                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProviderScheme), 
-                                currentType10.agencyID, 
-                                currentType10.id, 
+                                th13,
+                                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProviderScheme),
+                                currentType10.agencyID,
+                                currentType10.id,
                                 currentType10.version);
                         }
+                    }
+
+                    // If the organisation scheme contains no elements, then this is an error
+                    if (currentType10.Agencies.Count == 0 &&
+                        currentType10.DataConsumers.Count == 0 &&
+                        currentType10.DataProviders.Count == 0)
+                    {
+                        throw new SdmxSemmanticException(ExceptionCode.StructureInvalidOrganisationSchemeNoContent, currentType10.agencyID, currentType10.id);
                     }
                 }
             }
@@ -683,10 +729,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     catch (Exception th15)
                     {
                         throw new MaintainableBeanException(
-                            th15, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process), 
-                            currentType14.agencyID, 
-                            currentType14.id, 
+                            th15,
+                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process),
+                            currentType14.agencyID,
+                            currentType14.id,
                             currentType14.version);
                     }
                 }
@@ -723,10 +769,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     catch (Exception th17)
                     {
                         throw new MaintainableBeanException(
-                            th17, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingTaxonomy), 
-                            currentType16.agencyID, 
-                            currentType16.id, 
+                            th17,
+                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingTaxonomy),
+                            currentType16.agencyID,
+                            currentType16.id,
                             currentType16.version);
                     }
                 }
@@ -762,10 +808,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     catch (Exception th19)
                     {
                         throw new MaintainableBeanException(
-                            th19, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureSet), 
-                            currentType18.agencyID, 
-                            currentType18.id, 
+                            th19,
+                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureSet),
+                            currentType18.agencyID,
+                            currentType18.id,
                             currentType18.version);
                     }
                 }

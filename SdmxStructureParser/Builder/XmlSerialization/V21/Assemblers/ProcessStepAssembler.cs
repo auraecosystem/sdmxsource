@@ -191,12 +191,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                 transitionType.TargetStep = procRef;
                 var xref = new LocalProcessStepRefType();
                 procRef.Ref = xref;
-                xref.id = transitionBean.TargetStep.Id;
+                xref.id = transitionBean.TargetStep.GetFullIdPath(false);
             }
 
             if (ObjectUtil.ValidCollection(transitionBean.Condition))
             {
                 transitionType.Condition = this.GetTextType(transitionBean.Condition);
+            }
+            else
+            {
+                transitionType.Condition.Add(new TextType());
             }
         }
 

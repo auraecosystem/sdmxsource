@@ -40,6 +40,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// </summary>
         private readonly IList<IStructureReference> _simpleStructureQueries;
 
+        /// <summary>
+        ///     The complex structure query.
+        /// </summary>
+        private IComplexStructureQuery _complexStructureQuery;
+
         #endregion
 
         #region Constructors and Destructors
@@ -62,6 +67,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// <summary>
         /// Initializes a new instance of the <see cref="QueryWorkspace"/> class.
         /// </summary>
+        /// <param name="complexStructureQuery">
+        /// The complex structure reference.
+        /// </param>
+        public QueryWorkspace(IComplexStructureQuery complexStructureQuery)
+        {
+            this._complexStructureQuery = complexStructureQuery;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="QueryWorkspace"/> class.
+        /// </summary>
         /// <param name="provisionReferences0">
         /// The provision references 0.
         /// </param>
@@ -75,9 +91,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// The resolve references 2.
         /// </param>
         public QueryWorkspace(
-            IStructureReference provisionReferences0, 
-            IStructureReference registrationReferences1, 
-            IList<IStructureReference> structureReferences, 
+            IStructureReference provisionReferences0,
+            IStructureReference registrationReferences1,
+            IList<IStructureReference> structureReferences,
             bool resolveReferences2)
         {
             this._provisionReferences = provisionReferences0;
@@ -101,11 +117,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
             }
         }
 
-        public IComplexStructureQuery ComplexStructureQuery 
-        { 
-            get 
+        public IComplexStructureQuery ComplexStructureQuery
+        {
+            get
             {
-                return null;
+                return this._complexStructureQuery;
             }
         }
 

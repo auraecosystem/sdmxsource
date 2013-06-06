@@ -21,6 +21,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
     using Xml.Schema.Linq;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
+    using System.Collections.Generic;
 
     /// <summary>
     ///     The abstract writing engine.
@@ -40,9 +43,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         private readonly bool _prettyfy;
 
         /// <summary>
+        ///     the schema version
+        /// </summary>
+        private readonly SdmxSchemaEnumType _schemaVersion;
+
+        /// <summary>
         ///     The xml writer.
         /// </summary>
         private readonly XmlWriter _writer;
+
+        private SchemaLocationWriter schemaLocationWriter;
 
         #endregion
 
@@ -79,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <exception cref="ArgumentNullException">
         /// <paramref name="outputStream"/> is null
         /// </exception>
-        protected AbstractWriterEngine(Stream outputStream, bool prettyfy)
+        protected AbstractWriterEngine(SdmxSchemaEnumType schemaVersion, Stream outputStream, bool prettyfy)
         {
             if (outputStream == null)
             {
@@ -87,6 +97,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             }
 
             this._outputStream = outputStream;
+            this._schemaVersion = schemaVersion;
             this._prettyfy = prettyfy;
         }
 
@@ -123,6 +134,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             else
             {
                 var settings = new XmlWriterSettings();
+                if (schemaLocationWriter != null)
+                {
+                    List<string> schemaUri = new List<string>();
+                    switch (_schemaVersion)
+                    {
+                        case SdmxSchemaEnumType.VersionOne:
+                            schemaUri.Add(SdmxConstants.MessageNs10);
+                            break;
+                        case SdmxSchemaEnumType.VersionTwo:
+                            schemaUri.Add(SdmxConstants.MessageNs20);
+                            break;
+                        case SdmxSchemaEnumType.VersionTwoPointOne:
+                            schemaUri.Add(SdmxConstants.MessageNs21);
+                            break;
+                        default: throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "Schema Version " + _schemaVersion);
+                    }
+                    schemaLocationWriter.WriteSchemaLocation(docV21, schemaUri.ToArray());
+                }
                 if (this._prettyfy)
                 {
                     settings.Indent = true;

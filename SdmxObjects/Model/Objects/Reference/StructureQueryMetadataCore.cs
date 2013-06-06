@@ -3,7 +3,7 @@
 // TODO: Update copyright text.
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Reference
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
     #region Using directives
 

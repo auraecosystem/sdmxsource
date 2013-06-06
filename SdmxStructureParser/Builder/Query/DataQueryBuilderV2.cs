@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             {
                 // TODO java 0.9.9 no support for default limit. Opened : http://www.metadatatechnology.com/mantis/view.php?id=1427
                 DataQueryProcessor dataQueryProcessor = null;
-                
+
                 if (queryType.defaultLimit.HasValue && queryType.defaultLimit.Value < int.MaxValue)
                 {
                     int limit = decimal.ToInt32(queryType.defaultLimit.Value);
@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 }
                 else
                 {
-                   dataQueryProcessor = new DataQueryProcessor(); 
+                    dataQueryProcessor = new DataQueryProcessor();
                 }
 
                 returnList.Add(dataQueryProcessor.BuildDataQuery(dataWhere, structureRetrievalManager));
@@ -163,7 +163,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             /// <param name="defaultLimit">
             /// The default Limit.
             /// </param>
-            public DataQueryProcessor(int defaultLimit) : this()
+            public DataQueryProcessor(int defaultLimit)
+                : this()
             {
                 this._defaultLimit = defaultLimit;
             }
@@ -200,26 +201,26 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 IDataflowObject dataflow = structureRetrievalManager.GetDataflow(flowRef);
                 if (dataflow == null)
                 {
-                    throw new ArgumentException("Dataflow not found: " + flowRef, "structureRetrievalManager");
+                    throw new Exception("Dataflow not found: " + flowRef);
                 }
 
                 IMaintainableRefObject dsdRef = dataflow.DataStructureRef.MaintainableReference;
                 IDataStructureObject dataStructureBean = structureRetrievalManager.GetDataStructure(dsdRef);
                 if (dataStructureBean == null)
                 {
-                    throw new ArgumentException("Data Structure not found: " + dataflow.DataStructureRef, "structureRetrievalManager");
+                    throw new Exception("Data Structure not found: " + dataflow.DataStructureRef);
                 }
 
                 // FUNC Data Provider
                 return new DataQueryImpl(
-                    dataStructureBean, 
-                    null, 
-                    null, 
-                    this._defaultLimit /* was null TODO */, 
-                    true, 
-                    null, 
-                    dataflow, 
-                    null, 
+                    dataStructureBean,
+                    null,
+                    null,
+                    this._defaultLimit /* was null TODO */,
+                    true,
+                    null,
+                    dataflow,
+                    null,
                     this._dataQuerySelectionGroups);
             }
 

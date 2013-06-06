@@ -8,7 +8,7 @@ using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Util.Extensions;
 
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Data.Query.Complex
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 {
     public class ComplexDataQuerySelectionImpl : IComplexDataQuerySelection
     {

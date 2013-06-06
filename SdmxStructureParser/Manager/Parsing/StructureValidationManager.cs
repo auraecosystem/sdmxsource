@@ -10,7 +10,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
     using System.IO;
 
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Output;

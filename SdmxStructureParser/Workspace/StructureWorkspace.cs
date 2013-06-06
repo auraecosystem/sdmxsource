@@ -12,7 +12,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
     using System.Collections.Generic;
     using System.IO;
 
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Manager.Output;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;

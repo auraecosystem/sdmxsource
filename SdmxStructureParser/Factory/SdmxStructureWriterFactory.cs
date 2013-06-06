@@ -3,11 +3,11 @@
 // TODO: Update copyright text.
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
 {
     using System.IO;
     using System.Xml;
-
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -88,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         /// <returns>
         /// The <see cref="IStructureWriterEngine"/>.
         /// </returns>
-        /// <exception cref="SdmxNotImplementedException">
+        /// <exception cref="UnsupportedException">
         /// The specified value at <paramref name="schemaVersion"/> is not supported
         /// </exception>
         private IStructureWriterEngine GetObjectEngine(SdmxSchema schemaVersion, Stream stream)

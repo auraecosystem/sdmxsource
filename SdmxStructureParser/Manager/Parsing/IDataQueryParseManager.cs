@@ -13,6 +13,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
 
     /// <summary>
     ///     The DataQueryParseManager interface.
@@ -53,6 +54,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// The <see cref="IDataQuery"/> from <paramref name="query"/>.
         /// </returns>
         IDataQuery ParseRestQuery(string query, ISdmxObjectRetrievalManager beanRetrievalManager);
+
+        /**
+	     * Builds Complex Data Queries for 2.1 data query messages
+	     * @param dataLocation
+	     * @param beanRetrievalManager, if given will retrieve the data structure bean the query is for
+	     * @return
+	     */
+        IList<IComplexDataQuery> BuildComplexDataQuery(IReadableDataLocation dataLocation, ISdmxObjectRetrievalManager beanRetrievalManager);
+
 
         #endregion
     }

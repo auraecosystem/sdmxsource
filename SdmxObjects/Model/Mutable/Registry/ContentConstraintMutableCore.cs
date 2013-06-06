@@ -11,7 +11,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 {
     using System;
 
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.Mutable.Registry;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;

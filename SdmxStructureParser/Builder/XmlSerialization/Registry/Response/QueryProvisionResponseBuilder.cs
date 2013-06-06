@@ -24,7 +24,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     /// <summary>
     ///     Builds error and success responses for querying provisions.
     /// </summary>
-    public class QueryProvisionResponseBuilder : IQueryProvisionResponseBuilder
+    public class QueryProvisionResponseBuilder : XmlObjectBuilder, IQueryProvisionResponseBuilder
     {
         #region Fields
 
@@ -75,15 +75,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// </returns>
         public virtual XTypedElement BuildErrorResponse(Exception exception, SdmxSchemaEnumType schemaVersion)
         {
+            XTypedElement response = null;
             switch (schemaVersion)
             {
                 case SdmxSchemaEnumType.VersionTwo:
-                    return this._queryProvisionResponseBuilderV2.BuildErrorResponse(exception);
+                    response = this._queryProvisionResponseBuilderV2.BuildErrorResponse(exception);
+                    break;
                 case SdmxSchemaEnumType.VersionTwoPointOne:
-                    return this._errorResponseBuilder21.BuildErrorResponse(exception);
+                    response = this._errorResponseBuilder21.BuildErrorResponse(exception);
+                    break;
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }
+
+            base.WriteSchemaLocation(response, schemaVersion);
+            return response;
         }
 
         /// <summary>
@@ -103,17 +109,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         public virtual XTypedElement BuildSuccessResponse(
             ICollection<IProvisionAgreementObject> provisions, SdmxSchemaEnumType schemaVersion)
         {
+            XTypedElement response = null;
             switch (schemaVersion)
             {
                 case SdmxSchemaEnumType.VersionTwo:
-                    return this._queryProvisionResponseBuilderV2.BuildSuccessResponse(provisions);
+                    response = this._queryProvisionResponseBuilderV2.BuildSuccessResponse(provisions);
+                    break;
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                     ISdmxObjects beans = new SdmxObjectsImpl();
                     beans.AddIdentifiables(provisions);
-                    return this._queryStructureResponseBuilder.BuildSuccessResponse(beans, schemaVersion, false);
+                    response = this._queryStructureResponseBuilder.BuildSuccessResponse(beans, schemaVersion, false);
+                    break;
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }
+
+            base.WriteSchemaLocation(response, schemaVersion);
+            return response;
         }
 
         #endregion

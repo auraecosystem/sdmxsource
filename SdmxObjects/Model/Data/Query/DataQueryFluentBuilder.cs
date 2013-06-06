@@ -4,7 +4,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Data.Query
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 {
     using System;
     using System.Collections.Generic;

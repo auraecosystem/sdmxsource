@@ -30,7 +30,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <returns>
         /// Mutable bean copies
         /// </returns>
-        /// <exception cref="SdmxException">
+        /// <exception cref="BuilderException">
         /// - If anything goes wrong during the build process
         /// </exception>
         public virtual IMutableObjects Build(ISdmxObjects buildFrom)

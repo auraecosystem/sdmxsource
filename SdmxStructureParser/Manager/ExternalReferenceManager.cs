@@ -10,14 +10,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 {
     using System;
     using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Factory;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-
     using log4net;
-
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
@@ -25,7 +21,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.Util.Log;
 
     /// <summary>
@@ -109,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         public virtual ISdmxObjects ResolveExternalReferences(
             ISdmxObjects structures, bool isSubstitute, bool isLienient)
         {
-            _log.Debug("Check for External References, Substititue=" +isSubstitute+ " Lienient="+isLienient);
+            _log.Debug("Check for External References, Substititue=" + isSubstitute + " Lienient=" + isLienient);
             ISdmxObjects returnBeans = new SdmxObjectsImpl();
             if (structures == null)
             {
@@ -144,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <param name="isLenient">
         /// Lenient.behavior against exception
         /// </param>
-        /// <exception cref="CrossReferenceException">
+        /// <exception cref="ReferenceException">
         /// External Structure Not Found A tUri
         /// </exception>
         private static void AddException(IMaintainableObject maintBean, bool isLenient)
@@ -213,7 +208,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                 }
                 else
                 {
-                    IReadableDataLocation dataLocation =_readableDataLocationFactory.GetReadableDataLocation(urlLocation);
+                    IReadableDataLocation dataLocation = _readableDataLocationFactory.GetReadableDataLocation(urlLocation);
                     IStructureWorkspace sw = this._structureParsingManager.ParseStructures(
                         dataLocation, _retriervalSettings, null);
                     return sw.GetStructureObjects(false);
@@ -274,8 +269,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                     if (retrievedStructures != null)
                     {
                         IMaintainableObject resolvedReference =
-                            MaintainableUtil<ICodelistObject>.ResolveReference(
-                                retrievedStructures.Codelists, currentBean.AsReference);
+                            MaintainableUtil<T0>.ResolveReference(retrievedStructures.Codelists, currentBean.AsReference.MaintainableReference);
                         if (resolvedReference == null)
                         {
                             if (_log.IsDebugEnabled)

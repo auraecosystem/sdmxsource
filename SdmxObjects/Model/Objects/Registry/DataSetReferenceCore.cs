@@ -4,7 +4,7 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Registry
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 {
     #region Using directives
 

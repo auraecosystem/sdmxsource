@@ -12,7 +12,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 	using System;
 	using System.Collections.Generic;
 
-	using Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Registry;
+	using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
 	using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 	using Org.Sdmxsource.Sdmx.Api.Model.Data;
 	using Org.Sdmxsource.Util.Extensions;

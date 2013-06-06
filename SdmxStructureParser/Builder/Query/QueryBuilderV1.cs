@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         /// a <see cref="IStructureReference"/> list from the specified SDMX v1.0 <paramref name="queryMessage"/>.
         /// </returns>
-        /// <exception cref="SdmxNotImplementedException">
+        /// <exception cref="UnsupportedException">
         /// Not supported.
         /// </exception>
         public IList<IStructureReference> Build(QueryMessageType queryMessage)

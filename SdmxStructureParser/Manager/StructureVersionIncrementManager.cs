@@ -3,6 +3,7 @@
 // TODO: Update copyright text.
 // </copyright>
 // -----------------------------------------------------------------------
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 {
     using System;
@@ -10,7 +11,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.CrossReference;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -21,6 +21,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
     using Org.Sdmxsource.Util.Extensions;
 
     using log4net;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.CrossReference;
 
     /// <summary>
     ///   TODO: Update summary.
@@ -29,21 +30,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
     {
         private static readonly ILog _log = LogManager.GetLogger(typeof(ExternalReferenceManager));
 
-        private IStructureVersionRetrievalManager structureVersionRetrievalManager;
-
         private ISdmxObjectRetrievalManager beanRetrievalManager;
 
-        private ICrossReferencedRetrievalManager crssRef;
+        private IStructureVersionRetrievalManager structureVersionRetrievalManager;
+
+        private ICrossReferencingRetrievalManager crssRef;
 
         private ICrossReferenceReversionEngine crossReferenceReversionEngine;
 
-        public IStructureVersionRetrievalManager StructureVersionRetrievalManager
-        {
-            set
-            {
-                this.structureVersionRetrievalManager = value;
-            }
-        }
 
         public ISdmxObjectRetrievalManager BeanRetrievalManager
         {
@@ -53,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             }
         }
 
-        public ICrossReferencedRetrievalManager CrssRef
+        public ICrossReferencingRetrievalManager CrssRef
         {
             set
             {
@@ -87,43 +81,54 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                 IMaintainableObject persistedMaintainable = this.structureVersionRetrievalManager.GetLatest(currentMaint);
                 if (persistedMaintainable == null)
                 {
-                    persistedMaintainable = this.beanRetrievalManager.GetMaintainable((IStructureReference)currentMaint, false);
+                    persistedMaintainable = this.beanRetrievalManager.GetMaintainable(currentMaint.AsReference, false);
                 }
-                if (persistedMaintainable != null
-                    &&
-                    (persistedMaintainable.Version.Equals(currentMaint.Version)
-                     || VersionableUtil.IsHigherVersion(persistedMaintainable.Version, currentMaint.Version)))
+                if (persistedMaintainable != null)
                 {
-                    _log.Debug("Latest version is '" + persistedMaintainable.Version + "' perform update checks");
-                    if (!currentMaint.DeepEquals(persistedMaintainable, true))
+                    if (VersionableUtil.IsHigherVersion(persistedMaintainable.Version, currentMaint.Version))
                     {
-                        ISet<IIdentifiableObject> allIdentifiables1 = currentMaint.IdentifiableComposites;
-                        ISet<IIdentifiableObject> allIdentifiables2 = persistedMaintainable.IdentifiableComposites;
+                        //Modify version of maintainable to be the same as persisted maintainable
+                        IMaintainableMutableObject mutableInstance = currentMaint.MutableInstance;
+                        mutableInstance.Version = persistedMaintainable.Version;
 
-                        bool containsAll = allIdentifiables1.ContainsAll(allIdentifiables2)
-                                           && allIdentifiables2.ContainsAll(allIdentifiables1);
-                        if (_log.IsInfoEnabled)
-                        {
-                            string increment = containsAll ? "Minor" : "Major";
-                            _log.Info("Perform " + increment + " Version Increment for structure:" + currentMaint.Urn);
-                        }
-
-                        //Increment the version number
-                        IMaintainableObject newVersion = this.IncrmentVersion(
-                            currentMaint, persistedMaintainable.Version, !containsAll);
-
-                        //Remove the Maintainable from the submission
+                        //Remove the Maintainable from the submission - as we've changed the versions
                         sdmxObjects.RemoveMaintainable(currentMaint);
 
-                        //Store the newly updated maintainable in a container for further processing
-                        updatedMaintainables.Add(newVersion);
-                        oldMaintainables.Add(currentMaint);
-                        //Store the old version number mappings to the new version number
-                        oldMaintVsNew.Add(currentMaint, newVersion);
-                        oldVsNew.Add(currentMaint.AsReference, newVersion.AsReference);
+                        //currentMaint = mutableInstance.ImmutableInstance;
+                    }
+                    if (persistedMaintainable.Version.Equals(currentMaint.Version))
+                    {
+                        _log.Debug("Latest version is '" + persistedMaintainable.Version + "' perform update checks");
+                        if (!currentMaint.DeepEquals(persistedMaintainable, true))
+                        {
+                            ISet<IIdentifiableObject> allIdentifiables1 = currentMaint.IdentifiableComposites;
+                            ISet<IIdentifiableObject> allIdentifiables2 = persistedMaintainable.IdentifiableComposites;
 
-                        string oldVersionNumber = currentMaint.Version;
-                        AddOldVsNewReferences(oldVersionNumber, newVersion, oldVsNew);
+                            bool containsAll = allIdentifiables1.ContainsAll(allIdentifiables2)
+                                               && allIdentifiables2.ContainsAll(allIdentifiables1);
+                            if (_log.IsInfoEnabled)
+                            {
+                                string increment = containsAll ? "Minor" : "Major";
+                                _log.Info("Perform " + increment + " Version Increment for structure:" + currentMaint.Urn);
+                            }
+
+                            //Increment the version number
+                            IMaintainableObject newVersion = this.IncrmentVersion(
+                                currentMaint, persistedMaintainable.Version, !containsAll);
+
+                            //Remove the Maintainable from the submission
+                            sdmxObjects.RemoveMaintainable(currentMaint);
+
+                            //Store the newly updated maintainable in a container for further processing
+                            updatedMaintainables.Add(newVersion);
+                            oldMaintainables.Add(currentMaint);
+                            //Store the old version number mappings to the new version number
+                            oldMaintVsNew.Add(currentMaint, newVersion);
+                            oldVsNew.Add(currentMaint.AsReference, newVersion.AsReference);
+
+                            string oldVersionNumber = currentMaint.Version;
+                            AddOldVsNewReferences(oldVersionNumber, newVersion, oldVsNew);
+                        }
                     }
                 }
             }
@@ -194,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 
             foreach (IMaintainableObject oldBean in getParentsFor)
             {
-                crossReferencingStructures.AddAll(this.crssRef.GetCrossReferencedStructures(oldBean.AsReference, false));
+                crossReferencingStructures.AddAll(this.crssRef.GetCrossReferencingStructures(oldBean.AsReference, false));
             }
             //Filter out the parents we do not want to reversion
             crossReferencingStructures.RemoveItemList(ignoreParents);

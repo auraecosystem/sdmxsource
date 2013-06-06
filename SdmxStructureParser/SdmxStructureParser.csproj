@@ -49,6 +49,7 @@
     <Compile Include="Builder\Constraint\ConstraintBuilder.cs" />
     <Compile Include="Builder\Query\DataQueryBuilder.cs" />
     <Compile Include="Builder\Query\DataQueryBuilderV2.cs" />
+    <Compile Include="Builder\Query\DataQueryBuilderV21.cs" />
     <Compile Include="Builder\Query\IDataQueryBuilder.cs" />
     <Compile Include="Builder\Query\IQueryBuilder.cs" />
     <Compile Include="Builder\Query\QueryBuilder.cs" />
@@ -216,6 +217,10 @@
     <Compile Include="Builder\XmlSerialization\V2\StructureSetXmlBuilder.cs" />
     <Compile Include="Builder\XmlSerialization\V2\StructureXmlBuilder.cs" />
     <Compile Include="Builder\XmlSerialization\V2\TimeDimensionXmlBuilder.cs" />
+    <Compile Include="Builder\XmlSerialization\XmlObjectBuilder.cs" />
+    <Compile Include="Engine\Writing\ErrorWriterEngineV21.cs" />
+    <Compile Include="Engine\Writing\SchemaLocationWriter.cs" />
+    <Compile Include="Factory\SdmxErrorWriterFactory.cs" />
     <Compile Include="Factory\SdmxStructureWriterFactory.cs" />
     <Compile Include="Engine\ICategorisationCrossReferenceUpdaterEngine.cs" />
     <Compile Include="Engine\IConceptSchemeCrossReferenceUpdaterEngine.cs" />
@@ -253,6 +258,7 @@
     <Compile Include="Engine\Writing\StructureWriterEngineV1.cs" />
     <Compile Include="Engine\Writing\StructureWriterEngineV2.cs" />
     <Compile Include="Engine\Writing\StructureWriterEngineV21.cs" />
+    <Compile Include="Manager\ErrorWriterManager.cs" />
     <Compile Include="Manager\ExternalReferenceManager.cs" />
     <Compile Include="Manager\IExternalReferenceManager.cs" />
     <Compile Include="Manager\Parsing\BaseParsingManager.cs" />
@@ -271,8 +277,10 @@
     <Compile Include="Manager\Parsing\StructureParsingManager.cs" />
     <Compile Include="Manager\Parsing\StructureValidationManager.cs" />
     <Compile Include="Manager\Parsing\SubscriptionParsingManager.cs" />
+    <Compile Include="Manager\Rest\RestStructureQueryManager.cs" />
     <Compile Include="Manager\StructureVersionIncrementManager.cs" />
     <Compile Include="Manager\StructureWritingManager.cs" />
+    <Compile Include="Model\SdmxErrorFormat.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Workspace\IProvisionWorkspace.cs" />
     <Compile Include="Workspace\IQueryWorkspace.cs" />

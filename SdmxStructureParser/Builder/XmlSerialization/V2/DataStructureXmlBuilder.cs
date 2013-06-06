@@ -18,6 +18,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The data structure xml bean builder.
@@ -255,6 +256,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 foreach (IAttributeObject currentAttr in currentAttrs)
                 {
                     AttributeType newAttribute = this._attributeXmlBuilder.Build(currentAttr);
+
+                    if (currentAttr.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup)
+                    {
+                        //If the group of dimensions is also a group, do not create the attribute;
+                        IList<string> dimensionReferences = currentAttr.DimensionReferences;
+                        foreach (IGroup grp in buildFrom.Groups)
+                        {
+                            if (grp.DimensionRefs.ContainsAll(dimensionReferences) &&
+                                    dimensionReferences.ContainsAll(grp.DimensionRefs))
+                            {
+                                newAttribute.attachmentLevel = AttachmentLevelTypeConstants.Group;
+                                newAttribute.AttachmentGroup.Add(grp.Id);
+                                break;
+                            }
+                        }
+                    }
                     if (crossSectionalAttachDataSet.Contains(currentAttr))
                     {
                         newAttribute.crossSectionalAttachDataSet = true;

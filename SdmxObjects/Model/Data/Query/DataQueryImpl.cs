@@ -24,7 +24,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.Data.Query;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query;
 
     /// <summary>
     ///   The data query impl.

@@ -7,7 +7,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Base;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Data.Query.Complex
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 {
     public class ComplexDataQuerySelectionGroupImpl : IComplexDataQuerySelectionGroup
     {

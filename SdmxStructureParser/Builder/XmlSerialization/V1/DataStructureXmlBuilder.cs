@@ -18,6 +18,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The data structure xml bean builder.
@@ -162,7 +163,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
                 /* foreach */
                 foreach (IAttributeObject currentAttr in currentAttrs)
                 {
-                    componentsType.Attribute.Add(this._attributeXmlBuilder.Build(currentAttr));
+                    AttributeType attribute = _attributeXmlBuilder.Build(currentAttr);
+                    if (currentAttr.AttachmentLevel == AttributeAttachmentLevel.DimensionGroup)
+                    {
+                        //If the group of dimensions is also a group, do not create the attribute;
+                        IList<string> dimensionReferences = currentAttr.DimensionReferences;
+                        foreach (IGroup grp in buildFrom.Groups)
+                        {
+                            if (dimensionReferences.ContainsAll(grp.DimensionRefs) &&
+                                    grp.DimensionRefs.ContainsAll(dimensionReferences))
+                            {
+                                attribute.attachmentLevel = AttachmentLevelTypeConstants.Group;
+                                attribute.AttachmentGroup.Add(grp.Id);
+                                break;
+                            }
+                        }
+                    }
+                    componentsType.Attribute.Add(attribute);
                 }
             }
 

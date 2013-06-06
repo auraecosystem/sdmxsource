@@ -14,7 +14,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
 using ITimeRange = Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex.ITimeRange;
 
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Data.Query.Complex
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 {
     public class ComplexDataQueryImpl : BaseDataQuery, IComplexDataQuery
     {

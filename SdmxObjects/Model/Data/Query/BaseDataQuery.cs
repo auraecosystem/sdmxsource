@@ -6,7 +6,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Data.Query
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 {
     public abstract class BaseDataQuery
     {

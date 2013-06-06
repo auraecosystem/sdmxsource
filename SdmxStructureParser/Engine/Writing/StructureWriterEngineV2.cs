@@ -15,6 +15,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
 
     using Xml.Schema.Linq;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
 
     /// <summary>
     ///     The structure writing engine v 2.
@@ -53,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// controls if output should be pretty (indented and no duplicate namespaces)
         /// </param>
         public StructureWriterEngineV2(Stream outputStream, bool prettyFy)
-            : base(outputStream, prettyFy)
+            : base(SdmxSchemaEnumType.VersionTwo, outputStream, prettyFy)
         {
         }
 
@@ -64,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// The output stream.
         /// </param>
         public StructureWriterEngineV2(Stream outputStream)
-            : base(outputStream, true)
+            : base(SdmxSchemaEnumType.VersionTwo, outputStream, true)
         {
         }
 

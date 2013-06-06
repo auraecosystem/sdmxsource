@@ -13,6 +13,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.message;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+
 
     /// <summary>
     ///     Builds query structure objects from SDMX query messages, this includes structure queries, registration queries and provision queries
@@ -101,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         /// provision references
         /// </returns>
-        public virtual IStructureReference Build(QueryRegistrationRequestType queryRegistrationRequestType)
+        public virtual IStructureReference Build(Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry.QueryRegistrationRequestType queryRegistrationRequestType)
         {
             return this._queryBuilderV2.Build(queryRegistrationRequestType);
         }
@@ -115,8 +118,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         /// The <see cref="IStructureReference"/>.
         /// </returns>
-        public virtual IStructureReference Build(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.QueryRegistrationRequestType queryRegistrationRequestType)
+        public virtual IStructureReference Build(Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.QueryRegistrationRequestType queryRegistrationRequestType)
         {
             return this._queryBuilderV21.Build(queryRegistrationRequestType);
         }
@@ -162,6 +164,87 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.message.QueryMessageType queryMessage)
         {
             return this._queryBuilderV2.Build(queryMessage);
+        }
+
+
+        public virtual IComplexStructureQuery Build(CodelistQueryType codelistQueryMessage)
+        {
+            return this._queryBuilderV21.Build(codelistQueryMessage);
+        }
+
+        public virtual IComplexStructureQuery Build(DataflowQueryType dataflowQueryMessage)
+        {
+            return this._queryBuilderV21.Build(dataflowQueryMessage);
+        }
+
+        public virtual IComplexStructureQuery Build(MetadataflowQueryType metadataflowQueryMessage)
+        {
+            return this._queryBuilderV21.Build(metadataflowQueryMessage);
+        }
+
+        public virtual IComplexStructureQuery Build(DataStructureQueryType dataStructureQueryMessage)
+        {
+            return this._queryBuilderV21.Build(dataStructureQueryMessage);
+        }
+
+        public virtual IComplexStructureQuery Build(MetadataStructureQueryType metadataStructureQueryMessage)
+        {
+            return this._queryBuilderV21.Build(metadataStructureQueryMessage);
+        }
+
+        public virtual IComplexStructureQuery Build(CategorySchemeQueryType categorySchemeQueryMessage)
+        {
+            return this._queryBuilderV21.Build(categorySchemeQueryMessage);
+        }
+
+        public virtual IComplexStructureQuery Build(ConceptSchemeQueryType conceptSchemeQueryMessage)
+        {
+            return _queryBuilderV21.Build(conceptSchemeQueryMessage);
+        }
+
+        public virtual IComplexStructureQuery Build(HierarchicalCodelistQueryType hierarchicalCodelistQueryMessage)
+        {
+            return _queryBuilderV21.Build(hierarchicalCodelistQueryMessage);
+        }
+
+        public virtual IComplexStructureQuery Build(OrganisationSchemeQueryType organisationSchemeQueryMessage)
+        {
+            return _queryBuilderV21.Build(organisationSchemeQueryMessage);
+        }
+
+        public virtual IComplexStructureQuery Build(ReportingTaxonomyQueryType reportingTaxonomyQueryMessage)
+        {
+            return _queryBuilderV21.Build(reportingTaxonomyQueryMessage);
+        }
+
+        public virtual IComplexStructureQuery Build(StructureSetQueryType structureSetQueryMessage)
+        {
+            return _queryBuilderV21.Build(structureSetQueryMessage);
+        }
+
+        public virtual IComplexStructureQuery Build(ProcessQueryType processQueryMessage)
+        {
+            return _queryBuilderV21.Build(processQueryMessage);
+        }
+
+        public virtual IComplexStructureQuery Build(CategorisationQueryType categorisationQueryMessage)
+        {
+            return _queryBuilderV21.Build(categorisationQueryMessage);
+        }
+
+        public virtual IComplexStructureQuery Build(ProvisionAgreementQueryType provisionAgreementQueryMessage)
+        {
+            return _queryBuilderV21.Build(provisionAgreementQueryMessage);
+        }
+
+        public virtual IComplexStructureQuery Build(ConstraintQueryType constraintQueryMessage)
+        {
+            return _queryBuilderV21.Build(constraintQueryMessage);
+        }
+
+        public virtual IComplexStructureQuery Build(StructuresQueryType structuresQueryMessage)
+        {
+            return _queryBuilderV21.Build(structuresQueryMessage);
         }
 
         #endregion

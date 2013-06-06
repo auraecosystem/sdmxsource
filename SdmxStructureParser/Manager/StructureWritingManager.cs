@@ -6,12 +6,11 @@
 //   The structure writing manager implementation.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
+
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 {
     using System.IO;
-
     using log4net;
-
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Factory;
@@ -62,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             this._structureWriterFactory = structureWriterFactory ?? new SdmxStructureWriterFactory();
         }
 
-         #endregion
+        #endregion
 
         /// <summary>
         /// Writes the contents of the beans out to the output stream in the format specified.

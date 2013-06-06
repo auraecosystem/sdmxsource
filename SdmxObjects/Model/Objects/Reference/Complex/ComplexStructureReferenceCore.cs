@@ -8,7 +8,7 @@
 // --------------------------------------------------------------------------------------------------------------------
 
 
-namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
+namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
 {
     #region Using directives
 

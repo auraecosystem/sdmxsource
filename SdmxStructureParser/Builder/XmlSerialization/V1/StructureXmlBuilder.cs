@@ -84,6 +84,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
             else
             {
                 headerType = new HeaderType();
+                returnType.Header = headerType;
+
                 V1Helper.SetHeader(headerType, buildFrom);
             }
 
@@ -171,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
                 if (!supportedStructres.Contains(maintainableBean.StructureType.EnumType))
                 {
                     throw new SdmxNotImplementedException(
-                        ExceptionCode.Unsupported, 
+                        ExceptionCode.Unsupported,
                         maintainableBean.StructureType.Type + " at SMDX v1.0 - please use SDMX v2.0 or v2.1");
                 }
             }
