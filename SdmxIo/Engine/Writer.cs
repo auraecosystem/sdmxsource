@@ -21,6 +21,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Date;
+    using Org.Sdmxsource.Util;
 
     /// <summary>
     ///     The base class for all SDMX-ML writers.
@@ -788,16 +789,30 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (annotations != null && annotations.Count > 0)
             {
-                this.WriteStartElement(this.DefaultNS, element);
+                if (IsTwoPointOne)
+                {
+                    this.WriteStartElement(this.Namespaces.Common, ElementNameTable.Annotations);
+                }
+                else
+                {
+                    this.WriteStartElement(this.DefaultNS, element);
+                }
                 foreach (IAnnotation annotation in annotations)
                 {
                     this.WriteStartElement(this.Namespaces.Common, ElementNameTable.Annotation);
+                    if (IsTwoPointOne && !string.IsNullOrEmpty(annotation.Id))
+                    {
+                        this.WriteAttributeString("id", annotation.Id);
+                    }
                     this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationTitle, annotation.Title);
                     this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationType, annotation.Type);
                     this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationURL, annotation.Uri);
-                    foreach (ITextTypeWrapper text in annotation.Text)
+                    if (ObjectUtil.ValidCollection(annotation.Text))
                     {
-                        this.WriteTextType(this.Namespaces.Common, text, ElementNameTable.AnnotationText);
+                        foreach (ITextTypeWrapper text in annotation.Text)
+                        {
+                            this.WriteTextType(this.Namespaces.Common, text, ElementNameTable.AnnotationText);
+                        }
                     }
 
                     this._writer.WriteEndElement();
@@ -820,16 +835,30 @@ namespace Estat.Sri.SdmxParseBase.Engine
         {
             if (annotations != null && annotations.Count > 0)
             {
-                this.WriteStartElement(this.DefaultNS, element);
+                if (IsTwoPointOne)
+                {
+                    this.WriteStartElement(this.Namespaces.Common, ElementNameTable.Annotations);
+                }
+                else
+                {
+                    this.WriteStartElement(this.DefaultNS, element);
+                }
                 foreach (var annotation in annotations)
                 {
                     this.WriteStartElement(this.Namespaces.Common, ElementNameTable.Annotation);
+                    if (IsTwoPointOne && !string.IsNullOrEmpty(annotation.Id))
+                    {
+                        this.WriteAttributeString("id", annotation.Id);
+                    }
                     this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationTitle, annotation.Title);
                     this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationType, annotation.Type);
                     this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationURL, annotation.Uri);
-                    foreach (var text in annotation.Text)
+                    if (ObjectUtil.ValidCollection(annotation.Text))
                     {
-                        this.WriteTextType(this.Namespaces.Common, text, ElementNameTable.AnnotationText);
+                        foreach (var text in annotation.Text)
+                        {
+                            this.WriteTextType(this.Namespaces.Common, text, ElementNameTable.AnnotationText);
+                        }
                     }
 
                     this._writer.WriteEndElement();

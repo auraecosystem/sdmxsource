@@ -22,6 +22,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Date;
+    using Estat.Sri.SdmxXmlConstants;
 
     /// <summary>
     ///     The data writer engine base.
@@ -283,5 +284,43 @@ namespace Estat.Sri.SdmxDataParser.Engine
         }
 
         #endregion
+
+        #region Methods
+
+
+        /// <summary>
+        ///   The write footer.
+        /// </summary>
+        protected void WriteFooter(params IFooterMessage[] footer)
+        {
+	
+		    if(footer != null && footer.Length > 0 && IsTwoPointOne) 
+            {
+              
+               this.WriteStartElement(new NamespacePrefixPair("http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message/footer", "footer"), 
+                          ElementNameTable.Footer);
+
+			   foreach(IFooterMessage currentFooter in footer)
+               {
+			
+                   this.WriteStartElement(new NamespacePrefixPair("http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message/footer", "footer"), 
+                         ElementNameTable.Message);
+
+                   this.WriteAttributeString("code", currentFooter.Code);
+						
+                   this.WriteAttributeString("severity", currentFooter.Severity.ToString());
+						
+				   foreach(ITextTypeWrapper ttw in currentFooter.FooterText)
+                   {
+                       this.WriteTextType(this.Namespaces.Common, ttw, ElementNameTable.AnnotationText);
+				   }
+				  this.WriteEndElement(); //End Message
+			  }
+			  this.WriteEndElement(); //End footer
+		    }
+        }
+
+        #endregion
+
     }
 }

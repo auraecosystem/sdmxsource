@@ -82,6 +82,26 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// </summary>
         private string _obsConcept;
 
+        /// <summary>
+        ///     The dataset annotations
+        /// </summary>
+        private IAnnotation[] _datasetAnnotations;
+
+        /// <summary>
+        ///     The series annotations
+        /// </summary>
+        private IAnnotation[] _seriesAnnotations;
+
+        /// <summary>
+        ///     The group annotations
+        /// </summary>
+        private IAnnotation[] _groupAnnotations;
+
+        /// <summary>
+        ///     The obs annotations
+        /// </summary>
+        private IAnnotation[] _obsAnnotations;  
+
         #endregion
 
         #region Constructors and Destructors
@@ -204,6 +224,10 @@ namespace Estat.Sri.SdmxDataParser.Engine
             this.EndObservation();
             this.EndSeries();
             this.EndDataSet();
+            if (IsTwoPointOne)
+            {
+                this.WriteFooter(messages);
+            }
             this.CloseMessageTag();
         }
 
@@ -230,6 +254,14 @@ namespace Estat.Sri.SdmxDataParser.Engine
             this._obsConcept = this.IsTwoPointOne
                                    ? this.DimensionAtObservation
                                    : ConceptRefUtil.GetConceptId(this.KeyFamily.TimeDimension.ConceptRef);
+            if (IsTwoPointOne)
+            {
+                WriteAnnotations(ElementNameTable.AnnotationType, annotations);
+            }
+            else
+            {
+                _datasetAnnotations = annotations;
+            }
         }
 
         /// <summary>
@@ -259,9 +291,11 @@ namespace Estat.Sri.SdmxDataParser.Engine
                 string format = string.Format(
                     CultureInfo.InvariantCulture, "{0}:{1}", this.Namespaces.DataSetStructureSpecific.NS, groupId);
                 this.WriteAttributeString(this.Namespaces.Xsi, AttributeNameTable.type, format);
+                WriteAnnotations(ElementNameTable.AnnotationType, annotations);
             }
             else
             {
+                _groupAnnotations = annotations;
                 this.WriteStartElement(this.Namespaces.DataSetStructureSpecific, groupId);
             }
 
@@ -286,6 +320,11 @@ namespace Estat.Sri.SdmxDataParser.Engine
 
             this._startedSeries = true;
             this._totalSeriesWritten++;
+            _seriesAnnotations = annotations;
+            if (IsTwoPointOne)
+            {
+                WriteAnnotations(ElementNameTable.AnnotationType, annotations);
+            }
         }
 
         /// <summary>
@@ -356,6 +395,13 @@ namespace Estat.Sri.SdmxDataParser.Engine
             this.TryWriteAttribute(this.KeyFamily.PrimaryMeasure.Id, obsValue);
             this._startedObservation = true;
             this._totalObservationsWritten++;
+            _obsAnnotations = annotations;  //STORE THE ANNOTATIONS
+
+            if (IsTwoPointOne)
+            {
+                WriteAnnotations(ElementNameTable.AnnotationType, annotations);
+            }
+
         }
 
         /// <summary>
@@ -387,6 +433,11 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// </summary>
         protected override void EndDataSet()
         {
+            if (!IsTwoPointOne)
+            {
+                WriteAnnotations(ElementNameTable.AnnotationType, _datasetAnnotations);
+                _datasetAnnotations = null;
+            }
             base.EndDataSet();
             if (this._startedDataSet)
             {
@@ -422,8 +473,13 @@ namespace Estat.Sri.SdmxDataParser.Engine
         {
             if (this._startedGroup)
             {
-                this.WriteEndElement();
-                this._startedGroup = false;
+               if (!IsTwoPointOne)
+               {
+                   WriteAnnotations(ElementNameTable.AnnotationType, _groupAnnotations);
+                   _groupAnnotations = null;
+               }
+               this.WriteEndElement();
+               this._startedGroup = false;
             }
         }
 
@@ -434,6 +490,11 @@ namespace Estat.Sri.SdmxDataParser.Engine
         {
             if (this._startedObservation)
             {
+                if (!IsTwoPointOne)
+                {
+                    WriteAnnotations(ElementNameTable.AnnotationType, _obsAnnotations);
+                    _obsAnnotations = null;
+                }
                 this.WriteEndElement();
                 this._startedObservation = false;
             }
@@ -448,6 +509,11 @@ namespace Estat.Sri.SdmxDataParser.Engine
 
             if (this._startedSeries)
             {
+                if (!IsTwoPointOne)
+                {
+                    WriteAnnotations(ElementNameTable.AnnotationType, _seriesAnnotations);
+                    _seriesAnnotations = null;
+                }
                 // in which case close it
                 this.WriteEndElement();
                 this._startedSeries = false;
