@@ -21,6 +21,8 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using System.Collections.Generic;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
 
     /// <summary>
     ///     This is a base class for all the Writers classes that writes xml files.
@@ -90,6 +92,11 @@ namespace Estat.Sri.SdmxDataParser.Engine
         ///     A value indicating whether the header has been written
         /// </summary>
         private bool _startedHeader;
+
+        /// <summary>
+        ///    Contains a mapping from component id - to concept id
+        /// </summary>
+        private IDictionary<string, string> componentIdMapping = new Dictionary<string, string>();
 
         #endregion
 
@@ -288,6 +295,12 @@ namespace Estat.Sri.SdmxDataParser.Engine
             {
                 throw new ArgumentNullException("dataStructure");
             }
+
+            componentIdMapping = new Dictionary<string, string>();
+            foreach (IComponent currentComponent in dataStructure.Components)
+            {
+			    componentIdMapping.Add(currentComponent.Id, GetComponentId(currentComponent));
+		    }
 
             this._keyFamilyBean = dataStructure;
 
@@ -680,6 +693,43 @@ namespace Estat.Sri.SdmxDataParser.Engine
                     "One or more of the required namespaces are not set. Please set Message, Common, Xsi and either DataSetStructureSpecific or Generic namespaces. Else use another ctor to use the defaults.");
             }
         }
+
+        /// <summary>
+        /// The get component id.
+        /// Returns the id that should be output for a component Id.  For a 1.0 and 2.0 data message this is the Id of the Concept.
+        /// </summary>
+        /// <param name="componentId">
+        /// The component id.
+        /// </param>
+        protected string GetComponentId(string componentId)
+        {
+            if (IsTwoPointOne)
+            {
+                return componentId;
+            }
+            if (componentIdMapping.ContainsKey(componentId))
+            {
+                return componentIdMapping[componentId];
+            }
+            return componentId;
+        }
+
+        /// <summary>
+        /// The get component id.
+        /// </summary>
+        protected string GetComponentId(IComponent component)
+        {
+            if (component == null)
+            {
+                return null;
+            }
+            if (IsTwoPointOne)
+            {
+                return component.Id;
+            }
+            return ConceptRefUtil.GetConceptId(component.ConceptRef);
+        }
+
 
         #endregion
     }

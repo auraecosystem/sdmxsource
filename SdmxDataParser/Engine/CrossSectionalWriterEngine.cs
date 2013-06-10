@@ -309,6 +309,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// </param>
         public void WriteAttributeValue(string attribute, string value)
         {
+            attribute = GetComponentId(attribute);
             this.CheckDataSet("Can not WriteAttributeValue, no call has been made to StartDataset");
             this.WriteAttributeString(attribute, value);
         }
@@ -324,6 +325,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// </param>
         public void WriteSectionKeyValue(string key, string value)
         {
+            key = GetComponentId(key);
             this.CheckDataSet("Can not WriteSectionKeyValue, no call has been made to StartDataset");
             if (!this._startedSection)
             {
@@ -344,6 +346,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// </param>
         public void WriteXSDataSetKeyValue(string key, string value)
         {
+            key = GetComponentId(key);
             this.CheckDataSet("Can not WriteXSDataSetKeyValue, no call has been made to StartDataset");
             this.WriteAttributeString(key, value);
         }
@@ -359,6 +362,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// </param>
         public void WriteXSGroupKeyValue(string key, string value)
         {
+            key = GetComponentId(key);
             this.CheckDataSet("Can not WriteXSGroupKeyValue, no call has been made to StartDataset");
             if (!this._startedGroup)
             {
@@ -379,6 +383,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// </param>
         public void WriteXSObservationKeyValue(string key, string value)
         {
+            key = GetComponentId(key);
             this.CheckDataSet("Can not WriteXSObservationKeyValue, no call has been made to StartDataset");
             if (!this._startedObservation)
             {

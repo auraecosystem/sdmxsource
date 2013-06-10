@@ -363,6 +363,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// </param>
         public override void WriteAttributeValue(string attribute, string valueRen)
         {
+            attribute = GetComponentId(attribute);
             base.WriteAttributeValue(attribute, valueRen);
             this.EndKey();
             this.StartAttribute();
@@ -380,6 +381,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// </param>
         public override void WriteGroupKeyValue(string key, string valueRen)
         {
+            key = GetComponentId(key);
             base.WriteGroupKeyValue(key, valueRen);
             if (this._startedGroup)
             {
@@ -421,6 +423,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <param name="annotations"> </param>
         public override void WriteObservation(string observationConceptId, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)
         {
+            observationConceptId = GetComponentId(observationConceptId); 
             if (observationConceptId == null)
             {
                 throw new ArgumentNullException("observationConceptId");
@@ -467,6 +470,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// </param>
         public override void WriteSeriesKeyValue(string key, string value)
         {
+            key = GetComponentId(key);
             base.WriteSeriesKeyValue(key, value);
             if (!this._startedSeries)
             {

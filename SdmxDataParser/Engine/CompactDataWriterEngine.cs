@@ -100,7 +100,12 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         ///     The obs annotations
         /// </summary>
-        private IAnnotation[] _obsAnnotations;  
+        private IAnnotation[] _obsAnnotations;
+
+        /// <summary>
+        ///     The primary measure concept
+        /// </summary>
+        private string _primaryMeasureConcept;
 
         #endregion
 
@@ -248,6 +253,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         public override void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
         {
             base.StartDataset(dataflow, dsd, header, annotations);
+            this._primaryMeasureConcept = GetComponentId(dsd.PrimaryMeasure);
             this._compactNs = this.TargetSchema.EnumType != SdmxSchemaEnumType.VersionTwoPointOne
                                   ? this.Namespaces.DataSetStructureSpecific
                                   : NamespacePrefixPair.Empty;
@@ -338,6 +344,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// </param>
         public override void WriteAttributeValue(string attribute, string valueRen)
         {
+            attribute = GetComponentId(attribute);
             base.WriteAttributeValue(attribute, valueRen);
             this.WriteAttributeString(attribute, valueRen);
         }
@@ -353,6 +360,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// </param>
         public override void WriteGroupKeyValue(string key, string valueRen)
         {
+            key = GetComponentId(key);
             base.WriteGroupKeyValue(key, valueRen);
             if (this._startedGroup)
             {
@@ -380,6 +388,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <param name="annotations"> </param>
         public override void WriteObservation(string observationConceptId, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)
         {
+            observationConceptId = GetComponentId(observationConceptId);
             base.WriteObservation(observationConceptId, obsConceptValue, primaryMeasureValue, annotations);
             
             if (!this._startedSeries && this.TargetSchema.EnumType != SdmxSchemaEnumType.VersionTwoPointOne)
@@ -392,7 +401,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
             this.WriteStartElement(this._compactNs, ElementNameTable.Obs);
             this.WriteAttributeString(observationConceptId, obsConceptValue);
             string obsValue = string.IsNullOrEmpty(primaryMeasureValue) ? this.DefaultObs : primaryMeasureValue;
-            this.TryWriteAttribute(this.KeyFamily.PrimaryMeasure.Id, obsValue);
+            this.TryWriteAttribute(_primaryMeasureConcept, obsValue);
             this._startedObservation = true;
             this._totalObservationsWritten++;
             _obsAnnotations = annotations;  //STORE THE ANNOTATIONS
@@ -401,7 +410,6 @@ namespace Estat.Sri.SdmxDataParser.Engine
             {
                 WriteAnnotations(ElementNameTable.AnnotationType, annotations);
             }
-
         }
 
         /// <summary>
@@ -415,6 +423,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// </param>
         public override void WriteSeriesKeyValue(string key, string value)
         {
+            key = GetComponentId(key);
             base.WriteSeriesKeyValue(key, value);
             if (!this._startedSeries)
             {
