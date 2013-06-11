@@ -176,6 +176,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IServiceRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IStructureSearchManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IStructureVersionRetrievalManager.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Mutable\IAdvancedMutableStructureSearchManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Mutable\ICrossReferenceMutableRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Mutable\IMutableObjectRetrievalManagerBase.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Mutable\IMutableStructureSearchManager.cs" />
