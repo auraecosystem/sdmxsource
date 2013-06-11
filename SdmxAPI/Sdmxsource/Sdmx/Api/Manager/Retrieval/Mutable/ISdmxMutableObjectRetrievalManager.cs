@@ -697,6 +697,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// </returns>
         IMaintainableMutableObject GetMutableMaintainable(IStructureReference query);
 
+        /// <summary>
+        /// Gets a set of maintainable objects which includes the maintainable being queried for, defined by the StructureQueryObject parameter.
+        ///     <p/>
+        ///     Expects only ONE maintainable to be returned from this query
+        /// </summary>
+        /// <param name="query">
+        /// The query.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IMaintainableMutableObject"/> .
+        /// </returns>
+        IMaintainableMutableObject GetMutableMaintainable(IStructureReference query, bool returnStub);
+
         ///// <summary>
         ///// Gets a set of maintainable objects which includes the maintainable(s) being queried for, defined by the StructureQueryObject parameter,
         /////     and all the objects that are cross referenced by either the returned maintainable or any other maintainable in the returned set.
@@ -715,10 +731,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <param name="query">
         /// The query.
         /// </param>
+        /// <param name="returnLatest">
+        /// The return Latest.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
         /// <returns>
         /// The <see cref="ISet{IMaintainableMutableObject}"/> .
         /// </returns>
-        ISet<IMaintainableMutableObject> GetMutableMaintainables(IStructureReference query);
+        ISet<IMaintainableMutableObject> GetMutableMaintainables(IStructureReference query, bool returnLatest, bool returnStub);
 
         /// <summary>
         /// Gets a single MetadataStructure , this expects the ref object either to contain
