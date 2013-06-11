@@ -296,7 +296,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
                 throw new ArgumentNullException("dataStructure");
             }
 
-            componentIdMapping = new Dictionary<string, string>();
+            componentIdMapping = new Dictionary<string, string>(StringComparer.Ordinal);
             foreach (IComponent currentComponent in dataStructure.Components)
             {
 			    componentIdMapping.Add(currentComponent.Id, GetComponentId(currentComponent));
@@ -707,9 +707,10 @@ namespace Estat.Sri.SdmxDataParser.Engine
             {
                 return componentId;
             }
-            if (componentIdMapping.ContainsKey(componentId))
+            string value;
+            if (componentIdMapping.TryGetValue(componentId, out value))
             {
-                return componentIdMapping[componentId];
+                return value;
             }
             return componentId;
         }
