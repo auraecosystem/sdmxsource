@@ -1,34 +1,14 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="ISdmxMutableObjectRetrievalManager.cs" company="EUROSTAT">
-// Copyright (c) 2012 Metadata Technology Ltd.
-// All rights reserved. This program and the accompanying materials
-// are made available under the terms of the GNU Public License v3.0
-// which accompanies this distribution, and is available at
-// http://www.gnu.org/licenses/gpl.html
-// 
-// This file is part of the SDMX Component Library.
-// 
-// The SDMX Component Library is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
-// (at your option) any later version.
-// 
-// The SDMX Component Library is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU General Public License for more details.
-// 
-// You should have received a copy of the GNU General Public License
-// along with The SDMX Component Library If not, see <http://www.gnu.org/licenses/>.
-// 
-// Contributors:
-//     Metadata Technology - initial API and implementation
+// <copyright file="ISdmxMutableObjectRetrievalManager.cs" company="Eurostat">
+//   Date Created : 2013-01-29
+//   //   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
+//   //   Licensed under the European Union Public License (EUPL) version 1.1. 
+//   //   If you do not accept this license, you are not allowed to make any use of this file.
 // </copyright>
 // <summary>
 //   Manages the retrieval of MaintainableMutableObject structures
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
 {
     #region Using directives
@@ -69,6 +49,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         IAgencySchemeMutableObject GetMutableAgencyScheme(IMaintainableRefObject xref);
 
         /// <summary>
+        /// Gets a single Agency Scheme, this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IAgencySchemeMutableObject"/> .
+        /// </returns>
+        IAgencySchemeMutableObject GetMutableAgencyScheme(IMaintainableRefObject xref, bool returnStub);
+
+        /// <summary>
         /// Gets AgencySchemeMutableObject that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
         /// </summary>
@@ -79,6 +75,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// list of sdmxObjects that match the search criteria
         /// </returns>
         ISet<IAgencySchemeMutableObject> GetMutableAgencySchemeObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets AgencySchemeMutableObject that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnLatest">
+        /// The return Latest.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// list of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IAgencySchemeMutableObject> GetMutableAgencySchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub);
 
         /// <summary>
         /// Gets a single Categorisation, this expects the ref object either to contain
@@ -94,6 +108,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         ICategorisationMutableObject GetMutableCategorisation(IMaintainableRefObject xref);
 
         /// <summary>
+        /// Gets a single Categorisation, this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ICategorisationMutableObject"/> .
+        /// </returns>
+        ICategorisationMutableObject GetMutableCategorisation(IMaintainableRefObject xref, bool returnStub);
+
+        /// <summary>
         /// Gets CategorisationObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
         /// </summary>
@@ -104,6 +134,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// list of sdmxObjects that match the search criteria
         /// </returns>
         ISet<ICategorisationMutableObject> GetMutableCategorisationObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets CategorisationObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnLatest">
+        /// The return Latest.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// list of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<ICategorisationMutableObject> GetMutableCategorisationObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub);
 
         /// <summary>
         /// Gets a single CategoryScheme , this expects the ref object either to contain
@@ -119,6 +167,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         ICategorySchemeMutableObject GetMutableCategoryScheme(IMaintainableRefObject xref);
 
         /// <summary>
+        /// Gets a single CategoryScheme , this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ICategorySchemeMutableObject"/> .
+        /// </returns>
+        ICategorySchemeMutableObject GetMutableCategoryScheme(IMaintainableRefObject xref, bool returnStub);
+
+        /// <summary>
         /// Gets CategorySchemeObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all CategorySchemeObjects
         /// </summary>
@@ -129,6 +193,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// list of sdmxObjects that match the search criteria
         /// </returns>
         ISet<ICategorySchemeMutableObject> GetMutableCategorySchemeObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets CategorySchemeObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all CategorySchemeObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnLatest">
+        /// The return Latest.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// list of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<ICategorySchemeMutableObject> GetMutableCategorySchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub);
 
         /// <summary>
         /// Gets a single CodeList , this expects the ref object either to contain
@@ -144,6 +226,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         ICodelistMutableObject GetMutableCodelist(IMaintainableRefObject xref);
 
         /// <summary>
+        /// Gets a single CodeList , this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ICodelistMutableObject"/> .
+        /// </returns>
+        ICodelistMutableObject GetMutableCodelist(IMaintainableRefObject xref, bool returnStub);
+
+        /// <summary>
         /// Gets CodelistObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
         /// </summary>
@@ -154,6 +252,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// list of sdmxObjects that match the search criteria
         /// </returns>
         ISet<ICodelistMutableObject> GetMutableCodelistObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets CodelistObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnLatest">
+        /// The return Latest.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// list of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<ICodelistMutableObject> GetMutableCodelistObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub);
 
         /// <summary>
         /// Gets a single ConceptScheme , this expects the ref object either to contain
@@ -169,6 +285,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         IConceptSchemeMutableObject GetMutableConceptScheme(IMaintainableRefObject xref);
 
         /// <summary>
+        /// Gets a single ConceptScheme , this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IConceptSchemeMutableObject"/> .
+        /// </returns>
+        IConceptSchemeMutableObject GetMutableConceptScheme(IMaintainableRefObject xref, bool returnStub);
+
+        /// <summary>
         /// Gets ConceptSchemeObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all ConceptSchemeObjects
         /// </summary>
@@ -179,6 +311,83 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// list of sdmxObjects that match the search criteria
         /// </returns>
         ISet<IConceptSchemeMutableObject> GetMutableConceptSchemeObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets ConceptSchemeObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all ConceptSchemeObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnLatest">
+        /// The return Latest.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// list of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IConceptSchemeMutableObject> GetMutableConceptSchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub);
+
+        /// <summary>
+        /// Returns a single Content Constraint, this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The Content constraint.
+        /// </returns>
+        IContentConstraintMutableObject GetMutableContentConstraint(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Returns a single Content Constraint, this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// The Content constraint.
+        /// </returns>
+        IContentConstraintMutableObject GetMutableContentConstraint(IMaintainableRefObject xref, bool returnStub);
+
+        /// <summary>
+        /// Returns ContentConstraintBeans that match the parameters in the ref bean.  If the ref bean is null or
+        ///     has no attributes set, then this will be interpreted as a search for all ContentConstraintObjects
+        /// </summary>
+        /// <param name="xref">
+        /// the reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <returns>
+        /// list of objects that match the search criteria
+        /// </returns>
+        ISet<IContentConstraintMutableObject> GetMutableContentConstraintObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Returns ContentConstraintBeans that match the parameters in the ref bean.  If the ref bean is null or
+        ///     has no attributes set, then this will be interpreted as a search for all ContentConstraintObjects
+        /// </summary>
+        /// <param name="xref">
+        /// the reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnLatest">
+        /// The return Latest.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// list of objects that match the search criteria
+        /// </returns>
+        ISet<IContentConstraintMutableObject> GetMutableContentConstraintObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub);
 
         /// <summary>
         /// Gets a single data consumer scheme, this expects the ref object either to contain
@@ -194,21 +403,20 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         IDataConsumerSchemeMutableObject GetMutableDataConsumerScheme(IMaintainableRefObject xref);
 
         /// <summary>
-        /// Returns a single Content Constraint, this expects the ref object either to contain
-        /// a URN or all the attributes required to uniquely identify the object.  If version information
-        /// is missing then the latest version is assumed.
+        /// Gets a single data consumer scheme, this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
         /// </summary>
-        /// <param name="xref"></param>
-        /// <returns></returns>
-        IContentConstraintMutableObject GetMutableContentConstraint(IMaintainableRefObject xref);
-
-        /// <summary>
-        /// Returns ContentConstraintBeans that match the parameters in the ref bean.  If the ref bean is null or 
-        /// has no attributes set, then this will be interpreted as a search for all ContentConstraintObjects
-        /// </summary>
-        /// <param name="xref">the reference object defining the search parameters, can be empty or null</param>
-        /// <returns>list of objects that match the search criteria</returns>
-        ISet<IContentConstraintMutableObject> GetMutableContentConstraintObjects(IMaintainableRefObject xref);
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IDataConsumerSchemeMutableObject"/> .
+        /// </returns>
+        IDataConsumerSchemeMutableObject GetMutableDataConsumerScheme(IMaintainableRefObject xref, bool returnStub);
 
         /// <summary>
         /// Gets DataConsumerSchemeMutableObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -222,32 +430,23 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// </returns>
         ISet<IDataConsumerSchemeMutableObject> GetMutableDataConsumerSchemeObjects(IMaintainableRefObject xref);
 
-
-          /// <summary>
-        /// Gets a single Dataflow , this expects the ref object either to contain
-        ///     a URN or all the attributes required to uniquely identify the object.  If version information
-        ///     is missing then the latest version is assumed.
+        /// <summary>
+        /// Gets DataConsumerSchemeMutableObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
         /// </summary>
         /// <param name="xref">
         /// The maintainable reference.
         /// </param>
-        /// <returns>
-        /// The <see cref="IDataflowMutableObject"/> .
-        /// </returns>
-        IDataflowMutableObject GetMutableDataflow(IMaintainableRefObject xref);
-
-        /// <summary>
-        /// Gets DataflowObjects that match the parameters in the ref @object.  If the ref @object is null or
-        ///     has no attributes set, then this will be interpreted as a search for all DataflowObjects
-        /// </summary>
-        /// <param name="xref">
-        /// The maintainable reference.
+        /// <param name="returnLatest">
+        /// The return Latest.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
         /// </param>
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IDataflowMutableObject> GetMutableDataflowObjects(IMaintainableRefObject xref);
-
+        ISet<IDataConsumerSchemeMutableObject> GetMutableDataConsumerSchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub);
 
         /// <summary>
         /// Gets a single Data Provider Scheme, this expects the ref object either to contain
@@ -263,6 +462,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         IDataProviderSchemeMutableObject GetMutableDataProviderScheme(IMaintainableRefObject xref);
 
         /// <summary>
+        /// Gets a single Data Provider Scheme, this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IDataProviderSchemeMutableObject"/> .
+        /// </returns>
+        IDataProviderSchemeMutableObject GetMutableDataProviderScheme(IMaintainableRefObject xref, bool returnStub);
+
+        /// <summary>
         /// Gets DataProviderSchemeMutableObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
         /// </summary>
@@ -273,6 +488,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// list of sdmxObjects that match the search criteria
         /// </returns>
         ISet<IDataProviderSchemeMutableObject> GetMutableDataProviderSchemeObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets DataProviderSchemeMutableObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all CodelistObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnLatest">
+        /// The return Latest.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// list of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IDataProviderSchemeMutableObject> GetMutableDataProviderSchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub);
 
         /// <summary>
         /// Gets a single DataStructure.
@@ -288,6 +521,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         IDataStructureMutableObject GetMutableDataStructure(IMaintainableRefObject xref);
 
         /// <summary>
+        /// Gets a single DataStructure.
+        ///     This expects the ref object either to contain a URN or all the attributes required to uniquely identify the object.
+        ///     If version information is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IDataStructureMutableObject"/> .
+        /// </returns>
+        IDataStructureMutableObject GetMutableDataStructure(IMaintainableRefObject xref, bool returnStub);
+
+        /// <summary>
         /// Gets DataStructureObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all dataStructureObjects
         /// </summary>
@@ -298,6 +547,83 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// list of sdmxObjects that match the search criteria
         /// </returns>
         ISet<IDataStructureMutableObject> GetMutableDataStructureObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets DataStructureObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all dataStructureObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnLatest">
+        /// The return Latest.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// list of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IDataStructureMutableObject> GetMutableDataStructureObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub);
+
+        /// <summary>
+        /// Gets a single Dataflow , this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IDataflowMutableObject"/> .
+        /// </returns>
+        IDataflowMutableObject GetMutableDataflow(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets a single Dataflow , this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IDataflowMutableObject"/> .
+        /// </returns>
+        IDataflowMutableObject GetMutableDataflow(IMaintainableRefObject xref, bool returnStub);
+
+        /// <summary>
+        /// Gets DataflowObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all DataflowObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// list of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IDataflowMutableObject> GetMutableDataflowObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets DataflowObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all DataflowObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnLatest">
+        /// The return Latest.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// list of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IDataflowMutableObject> GetMutableDataflowObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub);
 
         /// <summary>
         /// Gets a single HierarchicCodeList , this expects the ref object either to contain
@@ -313,6 +639,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         IHierarchicalCodelistMutableObject GetMutableHierarchicCodeList(IMaintainableRefObject xref);
 
         /// <summary>
+        /// Gets a single HierarchicCodeList , this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IHierarchicalCodelistMutableObject"/> .
+        /// </returns>
+        IHierarchicalCodelistMutableObject GetMutableHierarchicCodeList(IMaintainableRefObject xref, bool returnStub);
+
+        /// <summary>
         /// Gets HierarchicalCodelistObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all HierarchicalCodelistObjects
         /// </summary>
@@ -323,6 +665,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// list of sdmxObjects that match the search criteria
         /// </returns>
         ISet<IHierarchicalCodelistMutableObject> GetMutableHierarchicCodeListObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets HierarchicalCodelistObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all HierarchicalCodelistObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnLatest">
+        /// The return Latest.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// list of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IHierarchicalCodelistMutableObject> GetMutableHierarchicCodeListObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub);
 
         /// <summary>
         /// Gets a set of maintainable objects which includes the maintainable being queried for, defined by the StructureQueryObject parameter.
@@ -337,6 +697,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// </returns>
         IMaintainableMutableObject GetMutableMaintainable(IStructureReference query);
 
+        /// <summary>
+        /// Gets a set of maintainable objects which includes the maintainable being queried for, defined by the StructureQueryObject parameter.
+        ///     <p/>
+        ///     Expects only ONE maintainable to be returned from this query
+        /// </summary>
+        /// <param name="query">
+        /// The query.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IMaintainableMutableObject"/> .
+        /// </returns>
+        IMaintainableMutableObject GetMutableMaintainable(IStructureReference query, bool returnStub);
+
         ///// <summary>
         ///// Gets a set of maintainable objects which includes the maintainable(s) being queried for, defined by the StructureQueryObject parameter,
         /////     and all the objects that are cross referenced by either the returned maintainable or any other maintainable in the returned set.
@@ -347,7 +723,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         ///// <returns>
         ///// The <see cref="ISet{IMaintainableMutableObject}"/> .
         ///// </returns>
-        //ISet<IMaintainableMutableObject> GetMutableMaintainableWithReferences(IStructureReference query);
+        // ISet<IMaintainableMutableObject> GetMutableMaintainableWithReferences(IStructureReference query);
 
         /// <summary>
         /// Gets a set of maintainable objects which includes the maintainable being queried for, defined by the StructureQueryObject parameter.
@@ -355,10 +731,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <param name="query">
         /// The query.
         /// </param>
+        /// <param name="returnLatest">
+        /// The return Latest.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
         /// <returns>
         /// The <see cref="ISet{IMaintainableMutableObject}"/> .
         /// </returns>
-        ISet<IMaintainableMutableObject> GetMutableMaintainables(IStructureReference query);
+        ISet<IMaintainableMutableObject> GetMutableMaintainables(IStructureReference query, bool returnLatest, bool returnStub);
 
         /// <summary>
         /// Gets a single MetadataStructure , this expects the ref object either to contain
@@ -374,6 +756,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         IMetadataStructureDefinitionMutableObject GetMutableMetadataStructure(IMaintainableRefObject xref);
 
         /// <summary>
+        /// Gets a single MetadataStructure , this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IMetadataStructureDefinitionMutableObject"/> .
+        /// </returns>
+        IMetadataStructureDefinitionMutableObject GetMutableMetadataStructure(IMaintainableRefObject xref, bool returnStub);
+
+        /// <summary>
         /// Gets MetadataStructureObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all MetadataStructureObjects
         /// </summary>
@@ -384,6 +782,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// list of sdmxObjects that match the search criteria
         /// </returns>
         ISet<IMetadataStructureDefinitionMutableObject> GetMutableMetadataStructureObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets MetadataStructureObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all MetadataStructureObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnLatest">
+        /// The return Latest.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// list of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IMetadataStructureDefinitionMutableObject> GetMutableMetadataStructureObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub);
 
         /// <summary>
         /// Gets a single Metadataflow , this expects the ref object either to contain
@@ -399,6 +815,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         IMetadataFlowMutableObject GetMutableMetadataflow(IMaintainableRefObject xref);
 
         /// <summary>
+        /// Gets a single Metadataflow , this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IMetadataFlowMutableObject"/> .
+        /// </returns>
+        IMetadataFlowMutableObject GetMutableMetadataflow(IMaintainableRefObject xref, bool returnStub);
+
+        /// <summary>
         /// Gets MetadataFlowObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all MetadataFlowObjects
         /// </summary>
@@ -411,7 +843,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         ISet<IMetadataFlowMutableObject> GetMutableMetadataflowObjects(IMaintainableRefObject xref);
 
         /// <summary>
-        /// Gets a single organisation scheme, this expects the ref object either to contain
+        /// Gets MetadataFlowObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all MetadataFlowObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnLatest">
+        /// The return Latest.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// list of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IMetadataFlowMutableObject> GetMutableMetadataflowObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub);
+
+        /// <summary>
+        /// Gets a single organization scheme, this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
         /// </summary>
@@ -424,6 +874,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         IOrganisationUnitSchemeMutableObject GetMutableOrganisationUnitScheme(IMaintainableRefObject xref);
 
         /// <summary>
+        /// Gets a single organization scheme, this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IOrganisationUnitSchemeMutableObject"/> .
+        /// </returns>
+        IOrganisationUnitSchemeMutableObject GetMutableOrganisationUnitScheme(IMaintainableRefObject xref, bool returnStub);
+
+        /// <summary>
         /// Gets OrganisationUnitSchemeMutableObject that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all OrganisationUnitSchemeMutableObject
         /// </summary>
@@ -434,6 +900,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// list of sdmxObjects that match the search criteria
         /// </returns>
         ISet<IOrganisationUnitSchemeMutableObject> GetMutableOrganisationUnitSchemeObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets OrganisationUnitSchemeMutableObject that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all OrganisationUnitSchemeMutableObject
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnLatest">
+        /// The return Latest.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// list of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IOrganisationUnitSchemeMutableObject> GetMutableOrganisationUnitSchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub);
 
         /// <summary>
         /// Gets a process @object, this expects the ref object either to contain
@@ -449,6 +933,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         IProcessMutableObject GetMutableProcessObject(IMaintainableRefObject xref);
 
         /// <summary>
+        /// Gets a process @object, this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IProcessMutableObject"/> .
+        /// </returns>
+        IProcessMutableObject GetMutableProcessObject(IMaintainableRefObject xref, bool returnStub);
+
+        /// <summary>
         /// Gets ProcessObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all IProcessObject
         /// </summary>
@@ -461,21 +961,81 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         ISet<IProcessMutableObject> GetMutableProcessObjects(IMaintainableRefObject xref);
 
         /// <summary>
-        /// Returns a provision agreement bean, this expects the ref object to contain
-        /// all the attributes required to uniquely identify the object.  If version information
-        /// is missing then the latest version is assumed.
+        /// Gets ProcessObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all IProcessObject
         /// </summary>
-        /// <param name="xref"></param>
-        /// <returns></returns>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnLatest">
+        /// The return Latest.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// list of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IProcessMutableObject> GetMutableProcessObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub);
+
+        /// <summary>
+        /// Returns a provision agreement bean, this expects the ref object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <returns>
+        /// list of sdmxObjects that match the search criteria
+        /// </returns>
         IProvisionAgreementMutableObject GetMutableProvisionAgreement(IMaintainableRefObject xref);
 
         /// <summary>
-        /// Returns ProvisionAgreement beans that match the parameters in the ref bean. If the ref bean is null or 
-        /// has no attributes set, then this will be interpreted as a search for all ProvisionAgreement beans.
+        /// Returns a provision agreement bean, this expects the ref object to contain
+        ///     all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
         /// </summary>
-        /// <param name="xref">the reference object defining the search parameters, can be empty or null</param>
-        /// <returns>list of objects that match the search criteria</returns>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// list of sdmxObjects that match the search criteria
+        /// </returns>
+        IProvisionAgreementMutableObject GetMutableProvisionAgreement(IMaintainableRefObject xref, bool returnStub);
+
+        /// <summary>
+        /// Returns ProvisionAgreement beans that match the parameters in the ref bean. If the ref bean is null or
+        ///     has no attributes set, then this will be interpreted as a search for all ProvisionAgreement beans.
+        /// </summary>
+        /// <param name="xref">
+        /// the reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <returns>
+        /// list of objects that match the search criteria
+        /// </returns>
         ISet<IProvisionAgreementMutableObject> GetMutableProvisionAgreementBeans(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Returns ProvisionAgreement beans that match the parameters in the ref bean. If the ref bean is null or
+        ///     has no attributes set, then this will be interpreted as a search for all ProvisionAgreement beans.
+        /// </summary>
+        /// <param name="xref">
+        /// the reference object defining the search parameters, can be empty or null
+        /// </param>
+        /// <param name="returnLatest">
+        /// The return Latest.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// list of objects that match the search criteria
+        /// </returns>
+        ISet<IProvisionAgreementMutableObject> GetMutableProvisionAgreementBeans(IMaintainableRefObject xref, bool returnLatest, bool returnStub);
 
         /// <summary>
         /// Gets a reporting taxonomy @object, this expects the ref object either to contain
@@ -491,6 +1051,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         IReportingTaxonomyMutableObject GetMutableReportingTaxonomy(IMaintainableRefObject xref);
 
         /// <summary>
+        /// Gets a reporting taxonomy @object, this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IReportingTaxonomyMutableObject"/> .
+        /// </returns>
+        IReportingTaxonomyMutableObject GetMutableReportingTaxonomy(IMaintainableRefObject xref, bool returnStub);
+
+        /// <summary>
         /// Gets ReportingTaxonomyObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all ReportingTaxonomyObjects
         /// </summary>
@@ -501,6 +1077,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// list of sdmxObjects that match the search criteria
         /// </returns>
         ISet<IReportingTaxonomyMutableObject> GetMutableReportingTaxonomyObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets ReportingTaxonomyObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all ReportingTaxonomyObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnLatest">
+        /// The return Latest.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// list of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IReportingTaxonomyMutableObject> GetMutableReportingTaxonomyObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub);
 
         /// <summary>
         /// Gets a structure set @object, this expects the ref object either to contain
@@ -516,6 +1110,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         IStructureSetMutableObject GetMutableStructureSet(IMaintainableRefObject xref);
 
         /// <summary>
+        /// Gets a structure set @object, this expects the ref object either to contain
+        ///     a URN or all the attributes required to uniquely identify the object.  If version information
+        ///     is missing then the latest version is assumed.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IStructureSetMutableObject"/> .
+        /// </returns>
+        IStructureSetMutableObject GetMutableStructureSet(IMaintainableRefObject xref, bool returnStub);
+
+        /// <summary>
         /// Gets StructureSetObjects that match the parameters in the ref @object.  If the ref @object is null or
         ///     has no attributes set, then this will be interpreted as a search for all StructureSetObjects
         /// </summary>
@@ -526,6 +1136,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// list of sdmxObjects that match the search criteria
         /// </returns>
         ISet<IStructureSetMutableObject> GetMutableStructureSetObjects(IMaintainableRefObject xref);
+
+        /// <summary>
+        /// Gets StructureSetObjects that match the parameters in the ref @object.  If the ref @object is null or
+        ///     has no attributes set, then this will be interpreted as a search for all StructureSetObjects
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference.
+        /// </param>
+        /// <param name="returnLatest">
+        /// The return Latest.
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
+        /// <returns>
+        /// list of sdmxObjects that match the search criteria
+        /// </returns>
+        ISet<IStructureSetMutableObject> GetMutableStructureSetObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub);
 
         #endregion
     }

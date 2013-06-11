@@ -34,6 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
     #region Using directives
 
     using Org.Sdmxsource.Sdmx.Api.Engine;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     #endregion
