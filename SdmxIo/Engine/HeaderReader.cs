@@ -17,8 +17,6 @@ namespace Estat.Sri.SdmxParseBase.Engine
     using Estat.Sri.SdmxParseBase.Model;
     using Estat.Sri.SdmxXmlConstants;
 
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;

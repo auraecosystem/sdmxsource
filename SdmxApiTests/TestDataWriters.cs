@@ -64,7 +64,7 @@ namespace SdmxApiTests
         {
             ISdmxObjects objects;
             FileInfo file = new FileInfo(dsd);
-            IStructureParsingManager manager = new StructureParsingManager();
+            IStructureParsingManager manager = new StructureParsingManager(SdmxSchemaEnumType.Null);
             using (var readable = new FileReadableDataLocation(file))
             {
                 IStructureWorkspace structureWorkspace = manager.ParseStructures(readable);

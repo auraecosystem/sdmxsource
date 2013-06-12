@@ -16,7 +16,7 @@ namespace SdmxApiTests
 
     using NUnit.Framework;
 
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
