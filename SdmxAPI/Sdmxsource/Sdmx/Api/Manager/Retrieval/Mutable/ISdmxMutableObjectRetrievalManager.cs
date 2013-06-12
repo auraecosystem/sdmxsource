@@ -731,6 +731,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <param name="query">
         /// The query.
         /// </param>
+        /// <returns>
+        /// The <see cref="ISet{IMaintainableMutableObject}"/> .
+        /// </returns>
+        ISet<IMaintainableMutableObject> GetMutableMaintainables(IStructureReference query);
+
+        /// <summary>
+        /// Gets a set of maintainable objects which includes the maintainable being queried for, defined by the StructureQueryObject parameter.
+        /// </summary>
+        /// <param name="query">
+        /// The query.
+        /// </param>
         /// <param name="returnLatest">
         /// The return Latest.
         /// </param>
