@@ -23,16 +23,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
     ///     The CrossReferenceRetrievalMutableManager is used to retrieve mutable structures that cross reference or are cross referenced by the
     ///     given structures.
     /// </summary>
-    /// <remarks>This interface might be moved to a namespace under <see cref="N:Org.Sdmxsource.Sdmx.Api"/> in the future</remarks>
     public interface ICrossReferenceMutableRetrievalManager
     {
         #region Public Methods and Operators
 
         /// <summary>
         /// Returns a tree structure representing the <paramref name="maintainableObject"/> and all the structures that cross reference it, and the structures that reference them, and so on.
-        ///     </summary>
+        /// </summary>
         /// <param name="maintainableObject">
-        ///     The maintainable object to build the tree for.
+        /// The maintainable object to build the tree for.
         /// </param>
         /// <returns>
         /// The <see cref="ICrossReferencingTree"/>.
@@ -41,51 +40,63 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
 
         /// <summary>
         /// Returns a list of MaintainableObject that cross reference the structure(s) that match the reference parameter
-        ///     </summary>
+        /// </summary>
         /// <param name="structureReference">
         /// - What Do I Reference?
         /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
         /// <param name="structures">
         /// an optional parameter to further filter the list by structure type
         /// </param>
         /// <returns>
         /// The <see cref="IList{IMaintainableMutableObject}"/>.
         /// </returns>
-        IList<IMaintainableMutableObject> GetCrossReferencedStructures(IStructureReference structureReference, params SdmxStructureType[] structures);
+        IList<IMaintainableMutableObject> GetCrossReferencedStructures(IStructureReference structureReference, bool returnStub, params SdmxStructureType[] structures);
 
         /// <summary>
         /// Returns a list of MaintainableObject that are cross referenced by the given identifiable structure
-        ///     </summary>
+        /// </summary>
         /// <param name="identifiable">
         /// the identifiable bean to retrieve the references for - What Do I Reference?
         /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
         /// <param name="structures">
         /// an optional parameter to further filter the list by structure type
         /// </param>
         /// <returns>
         /// The <see cref="IList{IMaintainableMutableObject}"/>.
         /// </returns>
-        IList<IMaintainableMutableObject> GetCrossReferencedStructures(IIdentifiableMutableObject identifiable, params SdmxStructureType[] structures);
+        IList<IMaintainableMutableObject> GetCrossReferencedStructures(IIdentifiableMutableObject identifiable, bool returnStub, params SdmxStructureType[] structures);
 
         /// <summary>
         /// Returns a list of MaintainableObject that cross reference the structure(s) that match the reference parameter
-        ///     </summary>
+        /// </summary>
         /// <param name="structureReference">
         /// Who References Me?
         /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
+        /// </param>
         /// <param name="structures">
         /// an optional parameter to further filter the list by structure type
         /// </param>
         /// <returns>
         /// The <see cref="IList{IMaintainableMutableObject}"/>.
         /// </returns>
-        IList<IMaintainableMutableObject> GetCrossReferencingStructures(IStructureReference structureReference, params SdmxStructureType[] structures);
+        IList<IMaintainableMutableObject> GetCrossReferencingStructures(IStructureReference structureReference, bool returnStub, params SdmxStructureType[] structures);
 
         /// <summary>
         /// Returns a list of MaintainableObject that cross reference the given identifiable structure
-        ///     </summary>
+        /// </summary>
         /// <param name="identifiable">
         /// the identifiable bean to retrieve the references for - Who References Me?
+        /// </param>
+        /// <param name="returnStub">
+        /// The return Stub.
         /// </param>
         /// <param name="structures">
         /// an optional parameter to further filter the list by structure type
@@ -93,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The <see cref="IList{IMaintainableMutableObject}"/>.
         /// </returns>
-        IList<IMaintainableMutableObject> GetCrossReferencingStructures(IIdentifiableMutableObject identifiable, params SdmxStructureType[] structures);
+        IList<IMaintainableMutableObject> GetCrossReferencingStructures(IIdentifiableMutableObject identifiable, bool returnStub, params SdmxStructureType[] structures);
 
         #endregion
     }
