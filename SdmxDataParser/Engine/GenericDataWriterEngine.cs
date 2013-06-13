@@ -22,6 +22,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using System.Collections.Generic;
 
     /// <summary>
     ///     The generic stream data writer.
@@ -44,7 +45,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         ///     The write observation method.
         /// </summary>
-        private readonly Action<string> _writeObservationMethod;
+        private Action<string> _writeObservationMethod;
 
         /// <summary>
         ///     This field holds a value that indicates whether the attribute element is open.
@@ -109,7 +110,12 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         ///     The obs annotations
         /// </summary>
-        private IAnnotation[] _obsAnnotations;  
+        private IAnnotation[] _obsAnnotations;
+
+        /// <summary>
+        ///     The component vals
+        /// </summary>
+        private IDictionary<string, string> _componentVals = new Dictionary<string, string>();
 
         #endregion
 
@@ -288,6 +294,10 @@ namespace Estat.Sri.SdmxDataParser.Engine
             {
                 _datasetAnnotations = annotations;
             }
+            if (IsFlat)
+            {
+                this._writeObservationMethod = this.WriteObservation21Flat;
+            }
         }
 
         /// <summary>
@@ -331,24 +341,31 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <param name="annotations"> </param>
         public override void StartSeries(params IAnnotation[] annotations)
         {
-            base.StartSeries(annotations);
-            this.EndAttribute();
-            this.EndKey();
-            this.EndGroup();
-            this.EndObservation();
-            this.EndSeries();
-
-            // <generic:Series>
-            this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Series);
-            this._totalSeriesWritten++;
-            this._startedSeries = true;
-            if (IsTwoPointOne)
+            if (IsFlat)
             {
-                WriteAnnotations(ElementNameTable.AnnotationType, annotations);
+                _componentVals = new Dictionary<string, string>(StringComparer.Ordinal);
             }
             else
             {
-                _seriesAnnotations = annotations;
+                base.StartSeries(annotations);
+                this.EndAttribute();
+                this.EndKey();
+                this.EndGroup();
+                this.EndObservation();
+                this.EndSeries();
+
+                // <generic:Series>
+                this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Series);
+                this._totalSeriesWritten++;
+                this._startedSeries = true;
+                if (IsTwoPointOne)
+                {
+                    WriteAnnotations(ElementNameTable.AnnotationType, annotations);
+                }
+                else
+                {
+                    _seriesAnnotations = annotations;
+                }
             }
         }
 
@@ -402,6 +419,11 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <param name="annotations">Any additional annotations that are attached to the observation, can be null if no annotations exist</param>
         public override void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
+            if (IsFlat)
+            {
+                throw new ArgumentNullException("Can not write observation, as no observation concept id was given, and this is writing a flat dataset. " +
+                        "Plase use the method: WriteObservation(string observationConceptId, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)");
+            }
             string obsConcept = this.IsTwoPointOne ? this._dimensionAtObservation : ConceptRefUtil.GetConceptId(this.KeyFamily.TimeDimension.ConceptRef);
 
             this.WriteObservation(obsConcept, obsConceptValue, obsValue, annotations);
@@ -471,14 +493,21 @@ namespace Estat.Sri.SdmxDataParser.Engine
         public override void WriteSeriesKeyValue(string key, string value)
         {
             key = GetComponentId(key);
-            base.WriteSeriesKeyValue(key, value);
-            if (!this._startedSeries)
+            if (IsFlat)
             {
-                this.StartSeries();
+                _componentVals.Add(key, value);
             }
+            else
+            {
+                base.WriteSeriesKeyValue(key, value);
+                if (!this._startedSeries)
+                {
+                    this.StartSeries();
+                }
 
-            this.StartKey(ElementNameTable.SeriesKey);
-            this.WriteConceptValue(key, value);
+                this.StartKey(ElementNameTable.SeriesKey);
+                this.WriteConceptValue(key, value);
+            }
         }
 
         #endregion
@@ -699,6 +728,20 @@ namespace Estat.Sri.SdmxDataParser.Engine
 
             this.WriteAttributeString(AttributeNameTable.value, obsConcept);
             this.WriteEndElement();
+        }
+
+        private void WriteObservation21Flat(string obsConcept)
+        {
+            _componentVals.Add(this.DimensionAtObservation, obsConcept);
+            this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.ObsKey);
+            foreach (string componentId in _componentVals.Keys)
+            {
+               this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Value);
+               WriteAttributeString(AttributeNameTable.id, componentId);
+               WriteAttributeString(AttributeNameTable.value, _componentVals[componentId]);
+               WriteEndElement(); //END Value
+            }
+            this.WriteEndElement(); //END ObsKey
         }
 
         #endregion

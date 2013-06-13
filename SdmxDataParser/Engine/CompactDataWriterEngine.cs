@@ -23,6 +23,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Objects;
+    using System.Collections.Generic;
 
     /// <summary>
     ///     This class is responsible for writing Compact SDMX-ML data messages
@@ -106,6 +107,11 @@ namespace Estat.Sri.SdmxDataParser.Engine
         ///     The primary measure concept
         /// </summary>
         private string _primaryMeasureConcept;
+
+        /// <summary>
+        ///     The component vals
+        /// </summary>
+        private IDictionary<string, string> _componentVals = new Dictionary<string, string>();
 
         #endregion
 
@@ -316,20 +322,27 @@ namespace Estat.Sri.SdmxDataParser.Engine
         public override void StartSeries(params IAnnotation[] annotations)
         {
             base.StartSeries(annotations);
-            this.EndGroup();
-
-            // check if there is an already open series element
-            this.EndSeries();
-
-            // write the series element
-            this.WriteStartElement(this._compactNs, ElementNameTable.Series);
-
-            this._startedSeries = true;
-            this._totalSeriesWritten++;
-            _seriesAnnotations = annotations;
-            if (IsTwoPointOne)
+            if (IsFlat)
             {
-                WriteAnnotations(ElementNameTable.AnnotationType, annotations);
+                _componentVals = new Dictionary<string, string>(StringComparer.Ordinal);
+            }
+            else
+            {
+                this.EndGroup();
+
+                // check if there is an already open series element
+                this.EndSeries();
+
+                // write the series element
+                this.WriteStartElement(this._compactNs, ElementNameTable.Series);
+
+                this._startedSeries = true;
+                this._totalSeriesWritten++;
+                _seriesAnnotations = annotations;
+                if (IsTwoPointOne)
+                {
+                    WriteAnnotations(ElementNameTable.AnnotationType, annotations);
+                }
             }
         }
 
@@ -374,6 +387,12 @@ namespace Estat.Sri.SdmxDataParser.Engine
 
         public override void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
+            if (IsFlat)
+            {
+                throw new ArgumentNullException("Can not write observation, as no observation concept id was given, and this is writing a flat dataset. " +
+                        "Plase use the method: WriteObservation(string observationConceptId, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)");
+            }
+            
             this.WriteObservation(this._obsConcept, obsConceptValue, obsValue, annotations);
         }
 
@@ -399,6 +418,13 @@ namespace Estat.Sri.SdmxDataParser.Engine
             this.EndObservation();
 
             this.WriteStartElement(this._compactNs, ElementNameTable.Obs);
+            if (IsFlat)
+            {
+                foreach (string key in _componentVals.Keys)
+                {
+                    this.WriteAttributeString(key, _componentVals[key]);
+                }
+            } 
             this.WriteAttributeString(observationConceptId, obsConceptValue);
             string obsValue = string.IsNullOrEmpty(primaryMeasureValue) ? this.DefaultObs : primaryMeasureValue;
             this.TryWriteAttribute(_primaryMeasureConcept, obsValue);
@@ -425,12 +451,19 @@ namespace Estat.Sri.SdmxDataParser.Engine
         {
             key = GetComponentId(key);
             base.WriteSeriesKeyValue(key, value);
-            if (!this._startedSeries)
+            if (IsFlat)
             {
-                this.StartSeries();
+                _componentVals.Add(key, value);
             }
+            else
+            {
+                if (!this._startedSeries)
+                {
+                    this.StartSeries();
+                }
 
-            this.WriteAttributeString(key, value);
+                this.WriteAttributeString(key, value);
+            }
         }
 
         #endregion

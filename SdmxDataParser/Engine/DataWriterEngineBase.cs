@@ -23,6 +23,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Estat.Sri.SdmxXmlConstants;
+    using Constants = Org.Sdmxsource.Sdmx.Api.Constants;
 
     /// <summary>
     ///     The data writer engine base.
@@ -40,6 +41,11 @@ namespace Estat.Sri.SdmxDataParser.Engine
         ///     A value indicating whether the <see cref="StartGroup" /> has been called
         /// </summary>
         private bool _startedGroup;
+
+        /// <summary>
+        ///     The is flat
+        /// </summary>
+        private bool _isFlat;
 
         #endregion
 
@@ -91,6 +97,17 @@ namespace Estat.Sri.SdmxDataParser.Engine
             }
         }
 
+        /// <summary>
+        ///     Gets a value indicating whether is flat.
+        /// </summary>
+        protected bool IsFlat
+        {
+            get
+            {
+                return this._isFlat;
+            }
+        }
+
         #endregion
 
         #region Public Methods and Operators
@@ -137,6 +154,20 @@ namespace Estat.Sri.SdmxDataParser.Engine
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                     this._isCrossSectional =
                         DimensionObject.TimeDimensionFixedId.Equals(this.DimensionAtObservation);
+                    _isFlat = this.DimensionAtObservation.Equals(Constants.DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value);
+
+                    if (!_isFlat)
+                    {
+                        IDimension dimension = dsd.GetDimension(this.DimensionAtObservation);
+                        if (dimension == null)
+                        {
+                            throw new ArgumentNullException(
+                                "Can not start dataset.  The dimension at observation has been set to '" +
+                                this.DimensionAtObservation + "', but this dimension does not exist in the datastructure '" +
+                                dsd.Urn + "'");
+                        }
+                    }
+
                     break;
             }
         }
