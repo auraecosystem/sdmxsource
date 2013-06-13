@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The <see cref="IAgencySchemeMutableObject"/> .
         /// </returns>
-        IAgencySchemeMutableObject GetMutableAgencyScheme(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        IAgencySchemeMutableObject GetMutableAgencyScheme(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets AgencySchemeMutableObject that match the parameters in the ref @object.  If the ref @object is null or
@@ -65,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IAgencySchemeMutableObject> GetMutableAgencySchemeObjects(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IAgencySchemeMutableObject> GetMutableAgencySchemeObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets a single Categorisation, this expects the ref object either to contain
@@ -81,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The <see cref="ICategorisationMutableObject"/> .
         /// </returns>
-        ICategorisationMutableObject GetMutableCategorisation(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ICategorisationMutableObject GetMutableCategorisation(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets CategorisationObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -96,7 +96,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<ICategorisationMutableObject> GetMutableCategorisationObjects(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<ICategorisationMutableObject> GetMutableCategorisationObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets a single CategoryScheme , this expects the ref object either to contain
@@ -112,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The <see cref="ICategorySchemeMutableObject"/> .
         /// </returns>
-        ICategorySchemeMutableObject GetMutableCategoryScheme(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ICategorySchemeMutableObject GetMutableCategoryScheme(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets CategorySchemeObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -127,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<ICategorySchemeMutableObject> GetMutableCategorySchemeObjects(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<ICategorySchemeMutableObject> GetMutableCategorySchemeObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets a single CodeList , this expects the ref object either to contain
@@ -143,7 +143,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The <see cref="ICodelistMutableObject"/> .
         /// </returns>
-        ICodelistMutableObject GetMutableCodelist(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ICodelistMutableObject GetMutableCodelist(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets CodelistObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -158,7 +158,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<ICodelistMutableObject> GetMutableCodelistObjects(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<ICodelistMutableObject> GetMutableCodelistObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets a single ConceptScheme , this expects the ref object either to contain
@@ -174,7 +174,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The <see cref="IConceptSchemeMutableObject"/> .
         /// </returns>
-        IConceptSchemeMutableObject GetMutableConceptScheme(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        IConceptSchemeMutableObject GetMutableConceptScheme(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets ConceptSchemeObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -189,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IConceptSchemeMutableObject> GetMutableConceptSchemeObjects(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IConceptSchemeMutableObject> GetMutableConceptSchemeObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Returns a single Content Constraint, this expects the ref object either to contain
@@ -205,7 +205,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The Content constraint.
         /// </returns>
-        IContentConstraintMutableObject GetMutableContentConstraint(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        IContentConstraintMutableObject GetMutableContentConstraint(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Returns ContentConstraintBeans that match the parameters in the ref bean.  If the ref bean is null or
@@ -220,7 +220,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of objects that match the search criteria
         /// </returns>
-        ISet<IContentConstraintMutableObject> GetMutableContentConstraintObjects(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IContentConstraintMutableObject> GetMutableContentConstraintObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets a single data consumer scheme, this expects the ref object either to contain
@@ -236,7 +236,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The <see cref="IDataConsumerSchemeMutableObject"/> .
         /// </returns>
-        IDataConsumerSchemeMutableObject GetMutableDataConsumerScheme(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        IDataConsumerSchemeMutableObject GetMutableDataConsumerScheme(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets DataConsumerSchemeMutableObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -251,7 +251,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IDataConsumerSchemeMutableObject> GetMutableDataConsumerSchemeObjects(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IDataConsumerSchemeMutableObject> GetMutableDataConsumerSchemeObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets a single Data Provider Scheme, this expects the ref object either to contain
@@ -267,7 +267,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The <see cref="IDataProviderSchemeMutableObject"/> .
         /// </returns>
-        IDataProviderSchemeMutableObject GetMutableDataProviderScheme(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        IDataProviderSchemeMutableObject GetMutableDataProviderScheme(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets DataProviderSchemeMutableObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -282,7 +282,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IDataProviderSchemeMutableObject> GetMutableDataProviderSchemeObjects(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IDataProviderSchemeMutableObject> GetMutableDataProviderSchemeObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets a single DataStructure.
@@ -298,7 +298,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The <see cref="IDataStructureMutableObject"/> .
         /// </returns>
-        IDataStructureMutableObject GetMutableDataStructure(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        IDataStructureMutableObject GetMutableDataStructure(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets DataStructureObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -313,7 +313,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IDataStructureMutableObject> GetMutableDataStructureObjects(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IDataStructureMutableObject> GetMutableDataStructureObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets a single Dataflow , this expects the ref object either to contain
@@ -329,7 +329,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The <see cref="IDataflowMutableObject"/> .
         /// </returns>
-        IDataflowMutableObject GetMutableDataflow(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        IDataflowMutableObject GetMutableDataflow(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets DataflowObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -344,7 +344,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IDataflowMutableObject> GetMutableDataflowObjects(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IDataflowMutableObject> GetMutableDataflowObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets a single HierarchicCodeList , this expects the ref object either to contain
@@ -360,7 +360,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The <see cref="IHierarchicalCodelistMutableObject"/> .
         /// </returns>
-        IHierarchicalCodelistMutableObject GetMutableHierarchicCodeList(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        IHierarchicalCodelistMutableObject GetMutableHierarchicCodeList(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets HierarchicalCodelistObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -375,7 +375,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IHierarchicalCodelistMutableObject> GetMutableHierarchicCodeListObjects(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IHierarchicalCodelistMutableObject> GetMutableHierarchicCodeListObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets a set of maintainable objects which includes the maintainable being queried for, defined by the StructureQueryObject parameter.
@@ -391,7 +391,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The <see cref="IMaintainableMutableObject"/> .
         /// </returns>
-        IMaintainableMutableObject GetMutableMaintainable(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        IMaintainableMutableObject GetMutableMaintainable(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         ///// <summary>
         ///// Gets a set of maintainable objects which includes the maintainable(s) being queried for, defined by the StructureQueryObject parameter,
@@ -417,7 +417,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The <see cref="ISet{IMaintainableMutableObject}"/> .
         /// </returns>
-        ISet<IMaintainableMutableObject> GetMutableMaintainables(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetaiy);
+        ISet<IMaintainableMutableObject> GetMutableMaintainables(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetaiy);
 
         /// <summary>
         /// Gets a single MetadataStructure , this expects the ref object either to contain
@@ -433,7 +433,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The <see cref="IMetadataStructureDefinitionMutableObject"/> .
         /// </returns>
-        IMetadataStructureDefinitionMutableObject GetMutableMetadataStructure(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        IMetadataStructureDefinitionMutableObject GetMutableMetadataStructure(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets MetadataStructureObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -448,7 +448,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IMetadataStructureDefinitionMutableObject> GetMutableMetadataStructureObjects(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IMetadataStructureDefinitionMutableObject> GetMutableMetadataStructureObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets a single Metadataflow , this expects the ref object either to contain
@@ -464,7 +464,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The <see cref="IMetadataFlowMutableObject"/> .
         /// </returns>
-        IMetadataFlowMutableObject GetMutableMetadataflow(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        IMetadataFlowMutableObject GetMutableMetadataflow(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets MetadataFlowObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -479,7 +479,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IMetadataFlowMutableObject> GetMutableMetadataflowObjects(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IMetadataFlowMutableObject> GetMutableMetadataflowObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets a single organization scheme, this expects the ref object either to contain
@@ -495,7 +495,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The <see cref="IOrganisationUnitSchemeMutableObject"/> .
         /// </returns>
-        IOrganisationUnitSchemeMutableObject GetMutableOrganisationUnitScheme(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        IOrganisationUnitSchemeMutableObject GetMutableOrganisationUnitScheme(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets OrganisationUnitSchemeMutableObject that match the parameters in the ref @object.  If the ref @object is null or
@@ -510,7 +510,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IOrganisationUnitSchemeMutableObject> GetMutableOrganisationUnitSchemeObjects(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IOrganisationUnitSchemeMutableObject> GetMutableOrganisationUnitSchemeObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets a process @object, this expects the ref object either to contain
@@ -526,7 +526,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The <see cref="IProcessMutableObject"/> .
         /// </returns>
-        IProcessMutableObject GetMutableProcessObject(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        IProcessMutableObject GetMutableProcessObject(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets ProcessObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -541,7 +541,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IProcessMutableObject> GetMutableProcessObjects(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IProcessMutableObject> GetMutableProcessObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Returns a provision agreement bean, this expects the ref object to contain
@@ -557,7 +557,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        IProvisionAgreementMutableObject GetMutableProvisionAgreement(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        IProvisionAgreementMutableObject GetMutableProvisionAgreement(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Returns ProvisionAgreement beans that match the parameters in the ref bean. If the ref bean is null or
@@ -572,7 +572,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of objects that match the search criteria
         /// </returns>
-        ISet<IProvisionAgreementMutableObject> GetMutableProvisionAgreementBeans(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IProvisionAgreementMutableObject> GetMutableProvisionAgreementBeans(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets a reporting taxonomy @object, this expects the ref object either to contain
@@ -588,7 +588,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The <see cref="IReportingTaxonomyMutableObject"/> .
         /// </returns>
-        IReportingTaxonomyMutableObject GetMutableReportingTaxonomy(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        IReportingTaxonomyMutableObject GetMutableReportingTaxonomy(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets ReportingTaxonomyObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -603,7 +603,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IReportingTaxonomyMutableObject> GetMutableReportingTaxonomyObjects(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IReportingTaxonomyMutableObject> GetMutableReportingTaxonomyObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets a structure set @object, this expects the ref object either to contain
@@ -619,7 +619,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// The <see cref="IStructureSetMutableObject"/> .
         /// </returns>
-        IStructureSetMutableObject GetMutableStructureSet(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        IStructureSetMutableObject GetMutableStructureSet(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         /// <summary>
         /// Gets StructureSetObjects that match the parameters in the ref @object.  If the ref @object is null or
@@ -634,7 +634,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of sdmxObjects that match the search criteria
         /// </returns>
-        ISet<IStructureSetMutableObject> GetMutableStructureSetObjects(IComplexStructureQuery complexRef, ComplexStructureQueryDetail returnDetail);
+        ISet<IStructureSetMutableObject> GetMutableStructureSetObjects(IComplexStructureReferenceObject complexRef, ComplexStructureQueryDetail returnDetail);
 
         #endregion
     }
