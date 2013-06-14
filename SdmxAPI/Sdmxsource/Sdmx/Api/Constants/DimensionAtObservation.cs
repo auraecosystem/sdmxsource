@@ -93,5 +93,41 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                  return Instances.Values;
              }
          }
+
+         /// <summary>
+         /// The value
+         /// </summary>
+         public string Value
+         {
+             get
+             {
+                 return this._value;
+             }
+         }
+
+         #region Public Methods and Operators
+
+         /// <summary>
+         /// Gets the instance of <see cref="DimensionAtObservation"/> mapped to <paramref name="enumType"/>
+         /// </summary>
+         /// <param name="enumType">
+         /// The <c>enum</c> type
+         /// </param>
+         /// <returns>
+         /// the instance of <see cref="DimensionAtObservation"/> mapped to <paramref name="enumType"/>
+         /// </returns>
+         public static DimensionAtObservation GetFromEnum(DimensionAtObservationEnumType enumType)
+         {
+             DimensionAtObservation output;
+             if (Instances.TryGetValue(enumType, out output))
+             {
+                 return output;
+             }
+
+             return null;
+         }
+
+         #endregion
+
      }
 }
