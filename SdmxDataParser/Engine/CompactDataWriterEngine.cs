@@ -338,11 +338,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
 
                 this._startedSeries = true;
                 this._totalSeriesWritten++;
-                _seriesAnnotations = annotations;
-                if (IsTwoPointOne)
-                {
-                    WriteAnnotations(ElementNameTable.AnnotationType, annotations);
-                }
+                this._seriesAnnotations = annotations;
             }
         }
 
@@ -397,16 +393,22 @@ namespace Estat.Sri.SdmxDataParser.Engine
         }
 
         /// <summary>
-        /// Write the <paramref name="obsIdValue"/> and the <paramref name="primaryMeasureValue"/>
+        /// Write the <paramref name="observationConceptId"/> and the <paramref name="primaryMeasureValue"/>
         /// </summary>
-        /// <param name="observationConceptId"> </param>
-        /// <param name="obsConceptValue"> </param>
+        /// <param name="observationConceptId">The observation component ID </param>
+        /// <param name="obsConceptValue"> The co</param>
         /// <param name="primaryMeasureValue">
         /// The primary measure value
         /// </param>
         /// <param name="annotations"> </param>
         public override void WriteObservation(string observationConceptId, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)
         {
+            if (this._seriesAnnotations != null && IsTwoPointOne)
+            {
+                WriteAnnotations(ElementNameTable.AnnotationType, this._seriesAnnotations);
+                this._seriesAnnotations = null;
+            }
+
             observationConceptId = GetComponentId(observationConceptId);
             base.WriteObservation(observationConceptId, obsConceptValue, primaryMeasureValue, annotations);
             
@@ -420,21 +422,25 @@ namespace Estat.Sri.SdmxDataParser.Engine
             this.WriteStartElement(this._compactNs, ElementNameTable.Obs);
             if (IsFlat)
             {
-                foreach (string key in _componentVals.Keys)
+                foreach (var keyValuePair in _componentVals)
                 {
-                    this.WriteAttributeString(key, _componentVals[key]);
+                    this.WriteAttributeString(keyValuePair.Key, keyValuePair.Value);
                 }
-            } 
+            }
+
             this.WriteAttributeString(observationConceptId, obsConceptValue);
             string obsValue = string.IsNullOrEmpty(primaryMeasureValue) ? this.DefaultObs : primaryMeasureValue;
             this.TryWriteAttribute(_primaryMeasureConcept, obsValue);
             this._startedObservation = true;
             this._totalObservationsWritten++;
-            _obsAnnotations = annotations;  //STORE THE ANNOTATIONS
 
             if (IsTwoPointOne)
             {
                 WriteAnnotations(ElementNameTable.AnnotationType, annotations);
+            }
+            else
+            {
+                this._obsAnnotations = annotations;  //STORE THE ANNOTATIONS
             }
         }
 
