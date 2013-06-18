@@ -12,9 +12,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Rest
     {
         #region Static Fields
 
-        private static IStructureWriterManager _structureWritingManager = new StructureWritingManager();
+        private readonly IStructureWriterManager _structureWritingManager;// = new StructureWritingManager();
 
-        private static IStructureSearchManager _structureSearchManager = new StructureSearchManager();
+        private readonly IStructureSearchManager _structureSearchManager;// = new StructureSearchManager();
 
         #endregion
 
@@ -23,12 +23,30 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Rest
         /// <summary>
         ///     sets the structure search manager
         /// </summary>
-        public static IStructureSearchManager structureSearchManager
+        //public IStructureSearchManager structureSearchManager
+        //{
+        //    set
+        //    {
+        //        _structureSearchManager = value;
+        //    }
+        //}
+
+        #endregion
+
+        #region Constructors
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RestStructureQueryManager"/> class.
+        /// </summary>
+        /// <param name="structureWritingManager">
+        /// The structure writer manager.
+        /// </param>
+        /// /// <param name="structureSearchManager">
+        /// The structure search manager.
+        /// </param>
+        public RestStructureQueryManager(IStructureWriterManager structureWritingManager, IStructureSearchManager structureSearchManager)
         {
-            set
-            {
-                _structureSearchManager = value;
-            }
+            _structureWritingManager = structureWritingManager;
+            _structureSearchManager = structureSearchManager;
         }
 
         #endregion
