@@ -299,8 +299,8 @@ namespace Estat.Sri.SdmxDataParser.Engine
             componentIdMapping = new Dictionary<string, string>(StringComparer.Ordinal);
             foreach (IComponent currentComponent in dataStructure.Components)
             {
-			    componentIdMapping.Add(currentComponent.Id, GetComponentId(currentComponent));
-		    }
+                componentIdMapping.Add(currentComponent.Id, GetComponentId(currentComponent));
+            }
 
             this._keyFamilyBean = dataStructure;
 

@@ -109,9 +109,9 @@ namespace Estat.Sri.SdmxDataParser.Engine
         private string _primaryMeasureConcept;
 
         /// <summary>
-        ///     The component vals
+        ///     The component values
         /// </summary>
-        private IDictionary<string, string> _componentVals = new Dictionary<string, string>();
+        private readonly List<KeyValuePair<string, string>> _componentVals = new List<KeyValuePair<string, string>>();
 
         #endregion
 
@@ -321,22 +321,21 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <param name="annotations"> </param>
         public override void StartSeries(params IAnnotation[] annotations)
         {
+            this.EndGroup();
+
+            // check if there is an already open series element
+            this.EndSeries();
             base.StartSeries(annotations);
+            this._startedSeries = true;
             if (IsFlat)
             {
-                _componentVals = new Dictionary<string, string>(StringComparer.Ordinal);
+                this._componentVals.Clear();
             }
             else
             {
-                this.EndGroup();
-
-                // check if there is an already open series element
-                this.EndSeries();
-
                 // write the series element
                 this.WriteStartElement(this._compactNs, ElementNameTable.Series);
 
-                this._startedSeries = true;
                 this._totalSeriesWritten++;
                 this._seriesAnnotations = annotations;
             }
@@ -355,7 +354,14 @@ namespace Estat.Sri.SdmxDataParser.Engine
         {
             attribute = GetComponentId(attribute);
             base.WriteAttributeValue(attribute, valueRen);
-            this.WriteAttributeString(attribute, valueRen);
+            if (this.IsFlat && this._startedSeries && !this._startedObservation)
+            {
+                this._componentVals.Add(new KeyValuePair<string, string>(attribute, valueRen));
+            }
+            else
+            {
+                this.WriteAttributeString(attribute, valueRen);
+            }
         }
 
         /// <summary>
@@ -459,7 +465,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
             base.WriteSeriesKeyValue(key, value);
             if (IsFlat)
             {
-                _componentVals.Add(key, value);
+                _componentVals.Add(new KeyValuePair<string, string>(key, value));
             }
             else
             {
@@ -562,9 +568,15 @@ namespace Estat.Sri.SdmxDataParser.Engine
                     WriteAnnotations(ElementNameTable.AnnotationType, _seriesAnnotations);
                     _seriesAnnotations = null;
                 }
-                // in which case close it
-                this.WriteEndElement();
+
+                if (!this.IsFlat)
+                {
+                    // in which case close it
+                    this.WriteEndElement();
+                }
+
                 this._startedSeries = false;
+                
             }
         }
 
