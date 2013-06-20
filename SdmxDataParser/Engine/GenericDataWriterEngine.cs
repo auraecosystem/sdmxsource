@@ -9,6 +9,7 @@
 namespace Estat.Sri.SdmxDataParser.Engine
 {
     using System;
+    using System.Collections.Generic;
     using System.Xml;
 
     using Estat.Sri.SdmxDataParser.Properties;
@@ -20,9 +21,8 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using System.Collections.Generic;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
 
     /// <summary>
     ///     The generic stream data writer.
@@ -115,7 +115,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         ///     The component vals
         /// </summary>
-        private IDictionary<string, string> _componentVals = new Dictionary<string, string>();
+        private readonly List<KeyValuePair<string, string>> _componentVals = new List<KeyValuePair<string, string>>();
 
         #endregion
 
@@ -294,6 +294,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
             {
                 _datasetAnnotations = annotations;
             }
+
             if (IsFlat)
             {
                 this._writeObservationMethod = this.WriteObservation21Flat;
@@ -341,23 +342,21 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <param name="annotations"> </param>
         public override void StartSeries(params IAnnotation[] annotations)
         {
+            base.StartSeries(annotations);
+            this.EndAttribute();
+            this.EndKey();
+            this.EndGroup();
+            this.EndObservation();
+            this.EndSeries();
             if (IsFlat)
             {
-                _componentVals = new Dictionary<string, string>(StringComparer.Ordinal);
+                _componentVals.Clear();
             }
             else
             {
-                base.StartSeries(annotations);
-                this.EndAttribute();
-                this.EndKey();
-                this.EndGroup();
-                this.EndObservation();
-                this.EndSeries();
-
                 // <generic:Series>
                 this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Series);
                 this._totalSeriesWritten++;
-                this._startedSeries = true;
                 if (IsTwoPointOne)
                 {
                     WriteAnnotations(ElementNameTable.AnnotationType, annotations);
@@ -367,6 +366,8 @@ namespace Estat.Sri.SdmxDataParser.Engine
                     _seriesAnnotations = annotations;
                 }
             }
+
+            this._startedSeries = true;
         }
 
         /// <summary>
@@ -383,8 +384,15 @@ namespace Estat.Sri.SdmxDataParser.Engine
             attribute = GetComponentId(attribute);
             base.WriteAttributeValue(attribute, valueRen);
             this.EndKey();
-            this.StartAttribute();
-            this.WriteConceptValue(attribute, valueRen);
+            if (this.IsFlat && this._startedSeries && !this._startedObservation)
+            {
+                this._componentVals.Add(new KeyValuePair<string, string>(attribute, valueRen));
+            }
+            else
+            {
+                this.StartAttribute();
+                this.WriteConceptValue(attribute, valueRen);
+            }
         }
 
         /// <summary>
@@ -437,12 +445,12 @@ namespace Estat.Sri.SdmxDataParser.Engine
         ///     If this is a time series dataset then the <paramref name="observationConceptId"/> is expected to be the observation time - for example 2006-12-12
         ///     <p/>
         /// </summary>
-        /// <param name="observationConceptId"> </param>
-        /// <param name="obsConceptValue"> </param>
+        /// <param name="observationConceptId"> the observation dimension id </param>
+        /// <param name="obsConceptValue"> the observation dimension value </param>
         /// <param name="primaryMeasureValue">
         /// the observation value - can be numerical
         /// </param>
-        /// <param name="annotations"> </param>
+        /// <param name="annotations">The observation annotations </param>
         public override void WriteObservation(string observationConceptId, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)
         {
             observationConceptId = GetComponentId(observationConceptId); 
@@ -493,13 +501,13 @@ namespace Estat.Sri.SdmxDataParser.Engine
         public override void WriteSeriesKeyValue(string key, string value)
         {
             key = GetComponentId(key);
+            base.WriteSeriesKeyValue(key, value);
             if (IsFlat)
             {
-                _componentVals.Add(key, value);
+                _componentVals.Add(new KeyValuePair<string, string>(key, value));
             }
             else
             {
-                base.WriteSeriesKeyValue(key, value);
                 if (!this._startedSeries)
                 {
                     this.StartSeries();
@@ -730,17 +738,30 @@ namespace Estat.Sri.SdmxDataParser.Engine
             this.WriteEndElement();
         }
 
+        /// <summary>
+        /// Write the SDMX 2.1 (flat) part of the observation .
+        /// </summary>
+        /// <param name="obsConcept">
+        /// The observation concept.
+        /// </param>
         private void WriteObservation21Flat(string obsConcept)
         {
-            _componentVals.Add(this.DimensionAtObservation, obsConcept);
             this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.ObsKey);
-            foreach (string componentId in _componentVals.Keys)
+
+            this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Value);
+            WriteAttributeString(AttributeNameTable.id, this._dimensionAtObservation);
+            WriteAttributeString(AttributeNameTable.value, obsConcept);
+
+            WriteEndElement(); //END Value
+
+            foreach (var componentId in _componentVals)
             {
                this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Value);
-               WriteAttributeString(AttributeNameTable.id, componentId);
-               WriteAttributeString(AttributeNameTable.value, _componentVals[componentId]);
+               WriteAttributeString(AttributeNameTable.id, componentId.Key);
+               WriteAttributeString(AttributeNameTable.value, componentId.Value);
                WriteEndElement(); //END Value
             }
+
             this.WriteEndElement(); //END ObsKey
         }
 
