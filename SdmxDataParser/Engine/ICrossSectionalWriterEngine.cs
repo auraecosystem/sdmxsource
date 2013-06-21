@@ -26,6 +26,9 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         /// Starts a dataset with the data conforming to the <paramref name="dsd"/>
         /// </summary>
+        /// <param name="dataflow">
+        /// The <see cref="IDataflowObject"/>
+        /// </param>
         /// <param name="dsd">
         /// The <see cref="ICrossSectionalDataStructureObject"/>
         /// </param>
@@ -35,7 +38,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <exception cref="System.ArgumentNullException">
         /// if the <paramref name="dsd"/> is null
         /// </exception>
-        void StartDataset(ICrossSectionalDataStructureObject dsd, IDatasetHeader header);
+        void StartDataset(IDataflowObject dataflow, ICrossSectionalDataStructureObject dsd, IDatasetHeader header);
 
         /// <summary>
         ///     Start a Cross Sectional Section
@@ -89,7 +92,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <param name="value">
         /// The value
         /// </param>
-        void WriteXSDataSetKeyValue(string key, string value);
+        void WriteDataSetKeyValue(string key, string value);
 
         /// <summary>
         /// Write a Cross Sectional Group <paramref name="key"/> and the <paramref name="value"/>
@@ -112,6 +115,11 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// The value
         /// </param>
         void WriteXSObservationKeyValue(string key, string value);
+
+        /// <summary>
+        /// Closes the writer. Makes to close any opened XSObservation/Section/XSGroup and write the closing dataset/message elements.
+        /// </summary>
+        void Close();
 
         #endregion
     }

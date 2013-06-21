@@ -221,6 +221,9 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <summary>
         /// Starts a dataset with the data conforming to the <paramref name="dsd"/>
         /// </summary>
+        /// <param name="dataflow">
+        /// The <see cref="IDataflowObject"/>
+        /// </param>
         /// <param name="dsd">
         /// The <see cref="ICrossSectionalDataStructureObject"/>
         /// </param>
@@ -230,7 +233,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <exception cref="System.ArgumentNullException">
         /// if the <paramref name="dsd"/> is null
         /// </exception>
-        public void StartDataset(ICrossSectionalDataStructureObject dsd, IDatasetHeader header)
+        public void StartDataset(IDataflowObject dataflow, ICrossSectionalDataStructureObject dsd, IDatasetHeader header)
         {
             if (dsd == null)
             {
@@ -344,7 +347,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <param name="value">
         /// The value
         /// </param>
-        public void WriteXSDataSetKeyValue(string key, string value)
+        public void WriteDataSetKeyValue(string key, string value)
         {
             key = GetComponentId(key);
             this.CheckDataSet("Can not WriteXSDataSetKeyValue, no call has been made to StartDataset");
