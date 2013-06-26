@@ -79,13 +79,13 @@ namespace SdmxApiTests
                 {
                     var crossWriter = new CrossSectionalWriterEngine(writer, SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwo));
                     crossWriter.WriteHeader(new HeaderImpl("TEST", "TEST"));
-                    crossWriter.StartDataset(crossDsd, null);
+                    crossWriter.StartDataset(null, crossDsd, null);
                     foreach (var component in crossDsd.GetCrossSectionalAttachDataSet(true))
                     {
                         switch (component.StructureType.EnumType)
                         {
                                 case SdmxStructureEnumType.Dimension:
-                                crossWriter.WriteXSDataSetKeyValue(component.ConceptRef.ChildReference.Id,"DS");
+                                crossWriter.WriteDataSetKeyValue(component.ConceptRef.ChildReference.Id,"DS");
                                 break;
                                 case SdmxStructureEnumType.DataAttribute:
                                 crossWriter.WriteAttributeValue(component.ConceptRef.ChildReference.Id,"DS");
