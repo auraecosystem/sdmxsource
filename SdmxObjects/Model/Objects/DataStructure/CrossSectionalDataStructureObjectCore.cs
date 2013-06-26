@@ -202,10 +202,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             this._codelistMap = new Dictionary<string, ICrossReference>();
 
             //// TODO java 0.9.9 bug. XS DSD may not have any XS Measures
-            //if (keyFamilyType.Components == null || !CrossSectionalUtil.IsCrossSectional(keyFamilyType))
-            //{
-            //    throw new SdmxSemmanticException("Can not create ICrossSectionalDataStructureObject as there are no CrossSectional Measures defined");
-            //}
+            //// Reverted changes that were made during sync
+            //// Please do not change unless you are sure.
+            if (keyFamilyType.Components == null || !CrossSectionalUtil.IsCrossSectional(keyFamilyType))
+            {
+                throw new SdmxSemmanticException("Can not create ICrossSectionalDataStructureObject as there are no CrossSectional Measures defined");
+            }
 
             foreach (CrossSectionalMeasureType xsMeasureType in keyFamilyType.Components.CrossSectionalMeasure)
             {
@@ -758,7 +760,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </summary>
         private void Validate()
         {
-            /* ISet<IComponent> crossSectionalAttached = new HashSet<IComponent>(this._crossSectionalAttachDataSet);
+            //// Reverted changes that were made during sync
+            //// Please do not change unless you are sure.
+             ISet<IComponent> crossSectionalAttached = new HashSet<IComponent>(this._crossSectionalAttachDataSet);
             crossSectionalAttached.UnionWith(this._crossSectionalAttachGroup);
             crossSectionalAttached.UnionWith(this._crossSectionalAttachSection);
             crossSectionalAttached.UnionWith(this._crossSectionalAttachObservation);
@@ -779,44 +783,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 {
                     throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Can not create Cross Sectional Data Structure, attribute '{0}' doesn't have cross sectional attachment level.", attribute.Id));
                 }
-            }*/
-
-            foreach (IDimension dim in GetDimensions(SdmxStructureEnumType.Dimension))
-            {
-                if (!dim.FrequencyDimension)
-                {
-                    if (!_crossSectionalAttachDataSet.Contains(dim) && !_crossSectionalAttachGroup.Contains(dim)
-                        && !_crossSectionalAttachSection.Contains(dim)
-                        && !_crossSectionalAttachObservation.Contains(dim))
-                    {
-                        string[] identifiableIds = dim.ConceptRef.IdentifiableIds.ToArray();
-                        string conceptId = "";
-
-                        if (identifiableIds.Length >= 1)
-                        {
-                            conceptId = identifiableIds[0];
-                        }
-                        throw new SdmxSemmanticException(
-                            "Can not craete Cross Sectional Data Structure, dimension '" + conceptId
-                            + "' doesn't have cross sectional attachement level.");
-                    }
-                }
-            }
-            foreach (IAttributeObject att in Attributes)
-            {
-                if (!_crossSectionalAttachDataSet.Contains(att) && !_crossSectionalAttachGroup.Contains(att)
-                    && !_crossSectionalAttachSection.Contains(att) && !_crossSectionalAttachObservation.Contains(att))
-                {
-                    string[] identifiableIds = att.ConceptRef.IdentifiableIds.ToArray();
-                    string conceptId = "";
-                    if (identifiableIds.Length >= 1)
-                    {
-                        conceptId = identifiableIds[0];
-                    }
-                    throw new SdmxSemmanticException(
-                        "Can not craete Cross Sectional Data Structure, attribute '" + conceptId
-                        + "' doesn't have cross sectional attachement level.");
-                }
             }
         }
 
@@ -827,16 +793,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///   The get composites internal.
         /// </summary>
-        protected override ISet<ISdmxObject> GetCompositesInternal() 
+        protected override ISet<ISdmxObject> GetCompositesInternal()
         {
-	    	ISet<ISdmxObject> composites = base.GetCompositesInternal();
-	    	base.AddToCompositeSet(this._crossSectionalAttachDataSet, composites);
-	    	base.AddToCompositeSet(this._crossSectionalAttachGroup, composites);
-	    	base.AddToCompositeSet(this._crossSectionalAttachSection, composites);
-	    	base.AddToCompositeSet(this._crossSectionalAttachObservation, composites);
-		    base.AddToCompositeSet(this._crossSectionalMeasures, composites);
-		    return composites;
-	    }
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            base.AddToCompositeSet(this._crossSectionalAttachDataSet, composites);
+            base.AddToCompositeSet(this._crossSectionalAttachGroup, composites);
+            base.AddToCompositeSet(this._crossSectionalAttachSection, composites);
+            base.AddToCompositeSet(this._crossSectionalAttachObservation, composites);
+            base.AddToCompositeSet(this._crossSectionalMeasures, composites);
+            return composites;
+        }
 
         #endregion
     }
