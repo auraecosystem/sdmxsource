@@ -259,9 +259,9 @@ namespace SdmxApiTests
                 }
             }
 
-            foreach (var categoryScheme in mutableObjects.AllMaintainables)
+            foreach (var categoryScheme in mutableObjects.CategorySchemes)
             {
-                Assert.IsNotEmpty(categoryScheme.Annotations);
+                Assert.IsNotEmpty(categoryScheme.Annotations, categoryScheme.Id);
             }
 
         }
