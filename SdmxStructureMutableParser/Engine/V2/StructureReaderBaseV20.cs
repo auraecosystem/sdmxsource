@@ -555,7 +555,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             if (NameTableCache.IsElement(localName, ElementNameTable.Annotations))
             {
-                return this.BuildElementActions<ICollection<IAnnotationMutableObject>>(parent.Annotations, this.HandleChildElements, DoNothing);
+                return this.BuildElementActions(parent.Annotations, this.HandleChildElements, DoNothing);
             }
 
             return null;
@@ -897,8 +897,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         {
             return localName =>
                 {
-                    baseAction(parent, localName);
-                    return action(parent, localName);
+                    var fromBaseAction = baseAction(parent, localName);
+                    return fromBaseAction ?? action(parent, localName);
                 };
         }
 
