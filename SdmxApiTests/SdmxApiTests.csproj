@@ -191,6 +191,9 @@
     <Content Include="tests\v20\CL_SEX_v1.1.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="tests\v20\CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME_annotations.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="tests\v20\DataQuery\defaultLimit2.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

@@ -154,6 +154,7 @@ namespace SdmxApiTests
         /// </param>
         [Test]
         [TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME.xml")]
+        [TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME_annotations.xml")]
         [TestCase("tests/v20/CENSUSHUB+ESTAT+1.1_alllevels.xml")]
         [TestCase("tests/v20/CL_SEX_v1.1.xml")]
         [TestCase("tests/v20/ESTAT+DEMOGRAPHY+2.1.xml")]
@@ -238,6 +239,33 @@ namespace SdmxApiTests
                 CompareArtefacts(newStructure.HierarchicalCodelists, structure.GetHierarchicalCodelists);
             }
         }
+
+        [TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME_annotations.xml")]
+        public void TestV20Annotations(string file)
+        {
+            var structureReader = new StructureReaderV2();
+            var fileInfo = new FileInfo(file);
+            IMutableObjects mutableObjects;
+            XmlReaderSettings settings = XMLParser.GetSdmxXmlReaderSettings(SdmxSchemaEnumType.VersionTwo);
+            settings.ValidationEventHandler += OnValidationEventHandler;
+            ISdmxObjects structure;
+            using (FileStream stream = fileInfo.OpenRead())
+            {
+                settings.NameTable = NameTableCache.Instance.NameTable;
+                using (XmlReader reader = XmlReader.Create(stream, settings))
+                {
+                    mutableObjects = structureReader.Read(reader);
+                    Assert.NotNull(mutableObjects);
+                }
+            }
+
+            foreach (var categoryScheme in mutableObjects.AllMaintainables)
+            {
+                Assert.IsNotEmpty(categoryScheme.Annotations);
+            }
+
+        }
+
 
         /// <summary>
         /// The test v 21.
