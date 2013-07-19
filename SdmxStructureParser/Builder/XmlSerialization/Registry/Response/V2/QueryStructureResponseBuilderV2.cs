@@ -171,9 +171,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             var responseType = new RegistryInterface();
 
             RegistryInterfaceType regInterface = responseType.Content;
-            var returnType = new QueryStructureResponseType();
-            regInterface.QueryStructureResponse = returnType;
-
             HeaderType headerType;
 
             if (buildFrom.Header != null)
@@ -187,6 +184,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 regInterface.Header = headerType;
                 V2Helper.SetHeader(headerType, buildFrom);
             }
+            
+            var returnType = new QueryStructureResponseType();
+            regInterface.QueryStructureResponse = returnType;
 
             var statusMessage = new StatusMessageType();
             returnType.StatusMessage = statusMessage;
@@ -235,7 +235,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             // GET CODELISTS
             if (buildFrom.Codelists.Count > 0)
             {
-                CodeListsType codeListsType = returnType.CodeLists;
+                CodeListsType codeListsType = new CodeListsType();
+                returnType.CodeLists = codeListsType;
+                //CodeListsType codeListsType = returnType.CodeLists;
 
                 /* foreach */
                 foreach (ICodelistObject codelistBean in buildFrom.Codelists)
@@ -247,7 +249,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             // CONCEPT SCHEMES
             if (buildFrom.ConceptSchemes.Count > 0)
             {
-                ConceptsType conceptsType = returnType.Concepts;
+                ConceptsType conceptsType =  new ConceptsType();
+                returnType.Concepts = conceptsType;
 
                 /* foreach */
                 foreach (IConceptSchemeObject conceptSchemeBean in buildFrom.ConceptSchemes)
@@ -259,7 +262,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             // DATAFLOWS
             if (buildFrom.Dataflows.Count > 0)
             {
-                DataflowsType dataflowsType = returnType.Dataflows;
+                
+                var dataflowsType =  new DataflowsType();
+                returnType.Dataflows = dataflowsType;
 
                 /* foreach */
                 foreach (IDataflowObject currentBean in buildFrom.Dataflows)
@@ -272,7 +277,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             // HIERARCIC CODELIST
             if (buildFrom.HierarchicalCodelists.Count > 0)
             {
-                HierarchicalCodelistsType hierarchicalCodelistsType = returnType.HierarchicalCodelists;
+                HierarchicalCodelistsType hierarchicalCodelistsType = new HierarchicalCodelistsType();
+                returnType.HierarchicalCodelists = hierarchicalCodelistsType;
 
                 /* foreach */
                 foreach (IHierarchicalCodelistObject currentBean0 in buildFrom.HierarchicalCodelists)
