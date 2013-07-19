@@ -168,6 +168,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// </returns>
         public RegistryInterface BuildSuccessResponse(ISdmxObjects buildFrom, string warningMessage)
         {
+
+            // PLEASE NOTE. The code here is slightly different than in Java.
+            // That is because of the differences between Java XmlBeans and .NET Linq2Xsd generated classes.
+            // Please consult GIT log before making any changes.
             var responseType = new RegistryInterface();
 
             RegistryInterfaceType regInterface = responseType.Content;
