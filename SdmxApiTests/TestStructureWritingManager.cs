@@ -42,7 +42,7 @@ namespace SdmxApiTests
         public void Setup()
         {
             this._writerManager = new StructureWritingManager();
-            this._parsingManager = new StructureMutableParsingManager();
+            this._parsingManager = new StructureParsingManager();
         }
 
         /// <summary>
