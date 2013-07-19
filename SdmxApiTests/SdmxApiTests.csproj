@@ -66,6 +66,7 @@
     <None Include="tests\TestFile.csv">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <Compile Include="TestStructureWritingManager.cs" />
     <Compile Include="UtilTests\TestSdmxXmlStream.cs" />
     <Compile Include="UtilTests\TestConceptRefUtil.cs" />
     <Compile Include="UtilTests\TestDataStructureUtil.cs" />
