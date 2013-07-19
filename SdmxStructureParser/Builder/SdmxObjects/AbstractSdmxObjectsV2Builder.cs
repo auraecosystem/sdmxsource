@@ -149,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     // TODO use MT fix in java when is done. Mantis ticket:
                     // http://www.metadatatechnology.com/mantis/view.php?id=1341
                     // sdmxObjects.AddCategorisation(new CategorisationObjectCore(categoryBean, dataflowRefType));
-                    //sdmxObjects.AddCategorisation(new CategorisationObjectCore(mutable));
+                    beans.AddCategorisation(new CategorisationObjectCore(mutable));
                 }
             }
 
