@@ -106,6 +106,8 @@ namespace SdmxApiTests
         [TestCase("tests/v21/ecb_exr_ng_full.xml")]
         [TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(MaintainableBeanException))]
         [TestCase("tests/v21/repsonse_cl_all.xml")]
+        [TestCase("tests/v21/ESTAT_STS_3.0.xml")]
+        [TestCase("tests/v21/ESTAT_STS_3.1.xml")]
         public void TestIStructureParsingManagerV21(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);

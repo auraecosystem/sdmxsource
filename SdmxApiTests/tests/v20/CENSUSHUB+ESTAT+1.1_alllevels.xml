@@ -110,43 +110,43 @@
     <structure:CodeList id="CL_GEO" agencyID="ESTAT" isFinal="true" version="2.0">
       <structure:Name xml:lang="en">Geographical code list</structure:Name>
       <structure:Code value="CZ">
-        <structure:Description xml:lang="cz">Česká republika</structure:Description>
+        <structure:Description xml:lang="cs">Česká republika</structure:Description>
       </structure:Code>
       <structure:Code value="CZ0" parentCode="CZ">
-        <structure:Description xml:lang="cz">Česká republika</structure:Description>
+        <structure:Description xml:lang="cs">Česká republika</structure:Description>
       </structure:Code>
       <structure:Code value="CZ02" parentCode="CZ0">
-        <structure:Description xml:lang="cz">Střední Čechy</structure:Description>
+        <structure:Description xml:lang="cs">Střední Čechy</structure:Description>
       </structure:Code>
       <structure:Code value="CZ020" parentCode="CZ02">
-        <structure:Description xml:lang="cz">Středočeský kraj</structure:Description>
+        <structure:Description xml:lang="cs">Středočeský kraj</structure:Description>
       </structure:Code>
       <structure:Code value="CZ020513482" parentCode="CZ020">
-        <structure:Description xml:lang="cz">Vysoký Újezd</structure:Description>
+        <structure:Description xml:lang="cs">Vysoký Újezd</structure:Description>
       </structure:Code>
       <structure:Code value="CZ020529303" parentCode="CZ020">
-        <structure:Description xml:lang="cz">Benešov</structure:Description>
+        <structure:Description xml:lang="cs">Benešov</structure:Description>
       </structure:Code>
       <structure:Code value="CZ03" parentCode="CZ0">
-        <structure:Description xml:lang="cz">Jihozápad</structure:Description>
+        <structure:Description xml:lang="cs">Jihozápad</structure:Description>
       </structure:Code>
       <structure:Code value="CZ031" parentCode="CZ03">
-        <structure:Description xml:lang="cz">Jihočeský kraj</structure:Description>
+        <structure:Description xml:lang="cs">Jihočeský kraj</structure:Description>
       </structure:Code>
       <structure:Code value="CZ031529729" parentCode="CZ031">
-        <structure:Description xml:lang="cz">Kvítkovice</structure:Description>
+        <structure:Description xml:lang="cs">Kvítkovice</structure:Description>
       </structure:Code>
       <structure:Code value="CZ031535176" parentCode="CZ031">
-        <structure:Description xml:lang="cz">Planá</structure:Description>
+        <structure:Description xml:lang="cs">Planá</structure:Description>
       </structure:Code>
       <structure:Code value="CZ032" parentCode="CZ03">
-        <structure:Description xml:lang="cz">Plzeňský kraj</structure:Description>
+        <structure:Description xml:lang="cs">Plzeňský kraj</structure:Description>
       </structure:Code>
       <structure:Code value="CZ032553425" parentCode="CZ032">
-        <structure:Description xml:lang="cz">Domažlice</structure:Description>
+        <structure:Description xml:lang="cs">Domažlice</structure:Description>
       </structure:Code>
       <structure:Code value="CZ032553433" parentCode="CZ032">
-        <structure:Description xml:lang="cz">Babylon</structure:Description>
+        <structure:Description xml:lang="cs">Babylon</structure:Description>
       </structure:Code>
     </structure:CodeList>
     <structure:CodeList id="CL_SEX" agencyID="ESTAT" isFinal="true" version="1.0">

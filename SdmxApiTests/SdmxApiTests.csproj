@@ -474,6 +474,12 @@
     <Content Include="tests\v21\ecb_exr_ng_full.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="tests\v21\ESTAT_STS_3.0.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tests\v21\ESTAT_STS_3.1.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="tests\v21\query_cl_all.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
