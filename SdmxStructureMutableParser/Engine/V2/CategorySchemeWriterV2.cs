@@ -23,6 +23,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Util.Extension;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util.Collections;
 
@@ -96,7 +97,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                         if (categorySchemeRef.Equals(categoryRef.MaintainableReference))
                         {
                             IList<ICategorisationMutableObject> categoryDataflows;
-                            string categoryId = categoryRef.ChildReference.Id;
+                            string categoryId = categoryRef.ChildReference.GetLastId();
                             if (!categorisationMap.TryGetValue(categoryId, out categoryDataflows))
                             {
                                 categoryDataflows = new List<ICategorisationMutableObject>();
