@@ -1227,11 +1227,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 string id = component.Id;
                 this._componentIdToComponent.Add(id, component);
-                string conceptRef = component.ConceptRef.ChildReference.Id;
-                if (!id.Equals(conceptRef))
-                {
-                    this._componentIdToComponent.Add(conceptRef, component);
-                }
             }
         }
 
@@ -1243,9 +1238,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             if (!this.IsExternalReference.IsTrue)
             {
-                IDictionary<string, IDimension> dimensionMap = new Dictionary<string, IDimension>();
+                IDictionary<string, IDimension> dimensionMap = new Dictionary<string, IDimension>(StringComparer.Ordinal);
 
-                ISet<string> conceptIds = new HashSet<string>();
+                ISet<string> conceptIds = new HashSet<string>(StringComparer.Ordinal);
                 ISet<int> dimPos = new HashSet<int>();
 
                 // VALIDATE DIMENSIONS
