@@ -149,7 +149,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </returns>
         public virtual IDataQuerySelection GetSelectionsForConcept(string dimensionId)
         {
-            return this._selectionForConcept[dimensionId];
+            IDataQuerySelection selection;
+            if (dimensionId == null || !this._selectionForConcept.TryGetValue(dimensionId, out selection))
+            {
+                return null;
+            }
+
+            return selection;
         }
 
         /// <summary>
@@ -163,7 +169,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// </returns>
         public virtual bool HasSelectionForConcept(string dimensionId)
         {
-            return this._selectionForConcept.ContainsKey(dimensionId);
+            return dimensionId != null && this._selectionForConcept.ContainsKey(dimensionId);
         }
 
         /// <summary>
