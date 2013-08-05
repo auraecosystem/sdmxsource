@@ -42,3 +42,5 @@ Help/
 ApiDocumentation/*.*_tasos
 packages/*
 *.VisualState.xml
+UpgradeLog*
+_UpgradeReport_Files/*
