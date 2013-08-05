@@ -141,8 +141,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </param>
         private static void BuildContact(ContactType contactType, IContact contact)
         {
-            ProcessTextTypes(contact.Departments, contactType.Department);
+            // Please check the XSD not the Java version for the correct order.
+            // The order in .NET must be the same as in the XSD. 
             ProcessTextTypes(contact.Name, contactType.Name);
+            ProcessTextTypes(contact.Departments, contactType.Department);
             ProcessTextTypes(contact.Role, contactType.Role);
 
             if (contact.Email != null)
@@ -165,7 +167,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 /* foreach */
                 foreach (string uriString in contact.Uri)
                 {
-                    contactType.URI.Add(new Uri(uriString));
+                    // Please check GIT log before reverting changes that were fixes.
+                    var uriBuilder = new UriBuilder(uriString);
+                    contactType.URI.Add(uriBuilder.Uri);
                 }
             }
 
