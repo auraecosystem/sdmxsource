@@ -14,10 +14,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
     using System.Collections.Generic;
     using System.Text;
 
+    using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Structureparser.Builder.Query;
     using Org.Sdmxsource.Sdmx.Util.Date;
 
     #endregion
@@ -25,7 +27,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
     /// <summary>
     /// TODO
     /// </summary>
-    public class DataQueryBuilderRest
+    public class DataQueryBuilderRest : IDataQueryBuilder<string>
     {
 
         #region Public Methods and Operators
@@ -37,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         /// The data query
         /// </param>
         /// <returns></returns>
-        public string BuildRestDataQuery(IDataQuery dataQuery) 
+        public string BuildDataQuery(IDataQuery dataQuery) 
         {
             if (dataQuery == null) 
             {
