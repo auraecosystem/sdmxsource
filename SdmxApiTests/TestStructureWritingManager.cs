@@ -84,7 +84,7 @@ namespace SdmxApiTests
                 objects = structureWorkspace.GetStructureObjects(false);
             }
 
-            StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2RegistryQueryResponseDocument);
+            StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument);
             var sdmxStructureFormat = new SdmxStructureFormat(format);
             var outputFileName = string.Format("{0}-output.xml", fileInfo.Name);
             using (var stream = File.Create(outputFileName))
