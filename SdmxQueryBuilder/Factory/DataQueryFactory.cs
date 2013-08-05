@@ -15,6 +15,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Model.Format;
+    using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder;
     using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
@@ -41,8 +42,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
 
         private readonly DataQueryBuilderRest _dataQueryBuilderRest = new DataQueryBuilderRest();
 
+        /// <summary>
+        /// The _default header
+        /// </summary>
+        private readonly IHeader _defaultHeader;
+
         #endregion
 
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataQueryFactory"/> class.
+        /// </summary>
+        /// <param name="defaultHeader">The default header.</param>
+        public DataQueryFactory(IHeader defaultHeader)
+        {
+            //// TODO header factory.
+            this._defaultHeader = defaultHeader;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataQueryFactory"/> class.
+        /// </summary>
+        public DataQueryFactory()
+        {
+            this._defaultHeader = new HeaderImpl(UnknownId, UnknownId);
+        }
 
         #region Public Methods and Operators
 
@@ -68,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
             if (format is QueryMessageV2Format)
             {
                 IDataQueryBuilder<XDocument> dataQueryBuilder =
-                    new XDocumentDataQueryBuilderV2(new HeaderImpl(UnknownId, UnknownId), new StructureHeaderXmlBuilder());
+                    new XDocumentDataQueryBuilderV2(this._defaultHeader, new StructureHeaderXmlBuilder());
                 return dataQueryBuilder as IDataQueryBuilder<T>;
             }
 
