@@ -84,6 +84,7 @@ namespace Estat.Sri.SdmxDataParser.Manager
         /// </summary>
         private IEnumerable<IDataWriterFactory> GetDataWriterFactories() 
         {
+           //BAD DESIGN !!!!!!!!!!!!!!!!!!!!!!!!!!!!! TODO: refactor this!!!!!!!!!!!!!!!!!!!
             return new[] { this._factory };
         }
 
