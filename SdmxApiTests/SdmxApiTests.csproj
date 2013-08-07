@@ -332,6 +332,7 @@
     </Content>
     <Content Include="tests\v20\QueryStructureRequest.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
     </Content>
     <Content Include="tests\v20\QueryStructureRequestDataflowCodelist.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -488,6 +489,7 @@
     </Content>
     <Content Include="tests\v21\query_demo_stub.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
     </Content>
     <Content Include="tests\v21\query_esms_children.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
