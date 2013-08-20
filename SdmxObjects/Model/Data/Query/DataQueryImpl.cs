@@ -202,8 +202,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             IDataStructureObject dataStructure,
             ISdmxDate lastUpdated,
             DataQueryDetail dataQueryDetail,
-            int firstNObs,
-            int lastNObs,
+            int? firstNObs,
+            int? lastNObs,
             ISet<IDataProvider> dataProviders,
             IDataflowObject dataflow,
             string dimensionAtObservation,
@@ -428,7 +428,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             }
         }
 
-        public int LastNObservations
+        public int? LastNObservations
         {
             get
             {
@@ -436,7 +436,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             }
         }
 
-        public int FirstNObservations
+        public int? FirstNObservations
         {
             get
             {

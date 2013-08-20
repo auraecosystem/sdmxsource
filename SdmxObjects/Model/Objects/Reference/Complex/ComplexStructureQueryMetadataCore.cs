@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         /// <summary>
         ///   The reference specific structures.
         /// </summary>
-	    private List<SdmxStructureType> _referenceSpecificStructures;
+	    private IList<SdmxStructureType> _referenceSpecificStructures;
 
         /// <summary>
         ///   The references query detail.
@@ -78,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         /// </param>
         public ComplexStructureQueryMetadataCore(bool returnMatchedArtefact, ComplexStructureQueryDetail queryDetail, 
             ComplexMaintainableQueryDetail referencesQueryDetail, StructureReferenceDetail referenceDetail,
-            List<SdmxStructureType> referenceSpecificStructures) 
+            IList<SdmxStructureType> referenceSpecificStructures) 
         {
 		
 	  	   this._returnMatchedArtefact = returnMatchedArtefact;
