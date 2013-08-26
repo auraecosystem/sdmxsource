@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex
         /// <summary>
         /// Returns the suggested maximum response size or null if unspecified
         /// </summary>
-        int DefaultLimit
+        int? DefaultLimit
         {
             get;
         }

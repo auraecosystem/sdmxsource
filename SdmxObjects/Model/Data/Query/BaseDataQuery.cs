@@ -14,9 +14,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
         protected string _dimensionAtObservation;
 
-	    protected int _firstNObs;
+	    protected int? _firstNObs;
 
-	    protected int _lastNObs;
+	    protected int? _lastNObs;
 
 	    protected IDataflowObject _dataflow;
 

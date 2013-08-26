@@ -22,7 +22,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 
         //private static sealed long serialVersionUID = 2107508015963353910L;
 
-	    private int _defaultLimit;
+	    private int? _defaultLimit;
 
 	    private ObservationAction _obsAction;
 
@@ -54,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 								IProvisionAgreementObject provisionAgreement,  
 								IList<ITimeRange> lastUpdatedDate, 
 								int maxObs, 
-								int defaultLimit, 
+								int? defaultLimit, 
 								bool orderAsc, 
 								ObservationAction obsAction, 
 								string dimensionAtObservation,
@@ -140,7 +140,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
                                 IDataflowObject dataFlow,
 			                    IProvisionAgreementObject provisionAgreement, 
                                 IList<ITimeRange> lastUpdatedDate,  
-			                    int firstNObs, int lastNObs, int defaultLimit, 
+			                    int? firstNObs, int? lastNObs, int? defaultLimit, 
                                 ObservationAction obsAction, string dimensionAtObservation,
 			                    bool hasExplicitMeasures, DataQueryDetail queryDetail, 
                                 ICollection<IComplexDataQuerySelectionGroup> complexDataQuerySelectionGroup)
@@ -224,7 +224,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
             IDataflowObject dataFlow,
 			IProvisionAgreementObject provisionAgreement, 
             IList<ITimeRange> lastUpdatedDate,   
-			int maxObs, bool orderAsc, int defaultLimit, 
+			int maxObs, bool orderAsc, int? defaultLimit, 
             ObservationAction obsAction, string dimensionAtObservation,
 			bool hasExplicitMeasures, DataQueryDetail queryDetail, 
             IList<IComplexDataQuerySelectionGroup> complexDataQuerySelectionGroup)
@@ -317,7 +317,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 			                        IDataStructureObject dataStructure, IDataflowObject dataFlow,
 			                        IProvisionAgreementObject provisionAgreement, 
                                     IList<ITimeRange> lastUpdatedDate,  
-			                        int maxObs, bool orderAsc, int defaultLimit, 
+			                        int maxObs, bool orderAsc, int? defaultLimit, 
                                     ObservationAction obsAction, 
 			                        string dimensionAtObservation, bool hasExplicitMeasures, 
                                     DataQueryDetail queryDetail,  
@@ -420,7 +420,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 			                        IDataStructureObject dataStructure, IDataflowObject dataFlow,
 			                        IProvisionAgreementObject provisionAgreement, 
                                     IList<ITimeRange> lastUpdatedDate,  
-			                        int firstNObs, int lastNObs, int defaultLimit, 
+			                        int? firstNObs, int? lastNObs, int? defaultLimit, 
                                     ObservationAction obsAction, string dimensionAtObservation,
 			                        bool hasExplicitMeasures, DataQueryDetail queryDetail, 
                                     ISet<IComplexDataQuerySelection> complexSelections, 
@@ -562,7 +562,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 
         #region Public Properties
 
-        public int  DefaultLimit
+        public int?  DefaultLimit
         {
 	        get { return _defaultLimit; }
         }
@@ -627,12 +627,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
             get { return new HashSet<IDataProvider>(_dataProviders); }
         }
 
-        public int LastNObservations
+        public int? LastNObservations
         {
             get { return _lastNObs; }
         }
 
-        public int  FirstNObservations
+        public int?  FirstNObservations
         {
  	        get { return _firstNObs; }
         }

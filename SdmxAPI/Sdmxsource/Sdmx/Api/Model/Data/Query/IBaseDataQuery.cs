@@ -73,12 +73,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         /// <summary>
         /// Returns the first 'n' observations, for each series key,  to return as a result of a data query.
         /// </summary>
-        int FirstNObservations { get; }
+        int? FirstNObservations { get; }
 
         /// <summary>
         /// Returns the last 'n' observations, for each series key, to return as a result of a data query.
         /// </summary>
-        int LastNObservations { get; }
+        int? LastNObservations { get; }
 
         #endregion
 
