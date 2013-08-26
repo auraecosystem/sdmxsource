@@ -13,7 +13,6 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using System.Xml;
 
     using Estat.Sri.SdmxDataParser.Properties;
-    using Estat.Sri.SdmxParseBase.Helper;
     using Estat.Sri.SdmxParseBase.Model;
     using Estat.Sri.SdmxXmlConstants;
 
@@ -84,12 +83,34 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// keyFamily is null
         /// </exception>
         public CrossSectionalWriterEngine(XmlWriter writer, SdmxSchema sdmxVersion)
+            : this(writer, sdmxVersion, true)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CrossSectionalWriterEngine"/> class.
+        /// </summary>
+        /// <param name="writer">
+        /// The output <see cref="XmlWriter"/>
+        /// </param>
+        /// <param name="sdmxVersion">
+        /// The SDMX Version.
+        /// </param>
+        /// <param name="useEstatUrn">
+        /// The use ESTAT URN format.
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// keyFamily is null
+        /// </exception>
+        public CrossSectionalWriterEngine(XmlWriter writer, SdmxSchema sdmxVersion, bool useEstatUrn)
             : base(writer, sdmxVersion)
         {
             if (sdmxVersion.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
             {
                 throw new ArgumentException(Resources.ErrorCrossWith21, "sdmxVersion");
             }
+
+            this.Namespaces.UseEstatUrn = useEstatUrn;
         }
 
         /// <summary>
