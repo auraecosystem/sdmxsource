@@ -87,33 +87,6 @@ namespace Estat.Sri.SdmxParseBase.Helper
             {
                 return "Not a cross-sectional DSD";
             }
-
-            var xsSet = new HashSet<IComponent>(crossSectionalDataStructure.GetCrossSectionalAttachDataSet(false));
-            xsSet.UnionWith(crossSectionalDataStructure.GetCrossSectionalAttachGroup(false));
-            xsSet.UnionWith(crossSectionalDataStructure.GetCrossSectionalAttachSection(false));
-            xsSet.UnionWith(crossSectionalDataStructure.GetCrossSectionalAttachObservation());
-
-            // this is where the message of a possible exception will be gradually built up
-            var crosstext = new StringBuilder();
-
-            foreach (IDimension dimension in crossSectionalDataStructure.DimensionList.Dimensions)
-            {
-                if (!xsSet.Contains(dimension) && !dimension.FrequencyDimension)
-                {
-                    crosstext.AppendFormat(Resources.ErrorDimensionNoCrossSectionalLevelFormat1, dimension.ConceptRef);
-                }
-            }
-
-            foreach (IAttributeObject attribute in keyFamily.Attributes)
-            {
-                if (xsSet.Contains(attribute))
-                {
-                    crosstext.AppendFormat(
-                        "Attribute {0} does not have a Cross-Sectional attachment level.\n", attribute.ConceptRef);
-                }
-            }
-
-            return crosstext.ToString();
         }
 
         #endregion
