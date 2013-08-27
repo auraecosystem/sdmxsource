@@ -87,6 +87,8 @@ namespace Estat.Sri.SdmxParseBase.Helper
             {
                 return "Not a cross-sectional DSD";
             }
+
+            return string.Empty;
         }
 
         #endregion
