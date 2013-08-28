@@ -23,6 +23,8 @@ using TimeRangeCore = Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Co
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 {
+    using Org.Sdmxsource.Sdmx.Api.Exception;
+
     class DataQueryBuilderV21
     {
         /**
@@ -205,7 +207,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 dataFlow = structureRetrievalManager.GetDataflow(flowRef);
                 if (dataFlow == null)
                 {
-                    throw new SystemException("Dataflow not found: " + flowRef);
+                    throw new SdmxException("Dataflow not found: " + flowRef, SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.NoResultsFound));
                 }
             }
             else
@@ -250,7 +252,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 			    dataStructure = structureRetrievalManager.GetDataStructure(dsdRef);
 			    if(dataStructure == null) 
                 {
-				    throw new SystemException("Data Structure not found: " + dataFlow.DataStructureRef);
+                    throw new SdmxException("Data Structure not found: " + dsdRef, SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.NoResultsFound));
 			    }			
 		    }
 		    return dataStructure;
