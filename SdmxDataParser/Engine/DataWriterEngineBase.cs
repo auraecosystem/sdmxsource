@@ -1,11 +1,13 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="DataWriterEngineBase.cs" company="EUROSTAT">
-//   TODO
+// <copyright file="DataWriterEngineBase.cs" company="Eurostat">
+//   Date Created : 2013-04-01
+//   //   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
+//   // 
+//   //   Licensed under the European Union Public License (EUPL) version 1.1. 
+//   //   If you do not accept this license, you are not allowed to make any use of this file.
 // </copyright>
-// <summary>
-//   The data writer engine base.
-// </summary>
 // --------------------------------------------------------------------------------------------------------------------
+
 namespace Estat.Sri.SdmxDataParser.Engine
 {
     using System;
@@ -13,6 +15,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
 
     using Estat.Sri.SdmxParseBase.Helper;
     using Estat.Sri.SdmxParseBase.Model;
+    using Estat.Sri.SdmxXmlConstants;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
@@ -22,7 +25,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Date;
-    using Estat.Sri.SdmxXmlConstants;
+
     using Constants = Org.Sdmxsource.Sdmx.Api.Constants;
 
     /// <summary>

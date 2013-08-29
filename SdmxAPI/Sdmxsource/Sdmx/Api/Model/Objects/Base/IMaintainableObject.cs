@@ -1,38 +1,11 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="IMaintainableObject.cs" company="EUROSTAT">
-// Copyright (c) 2012 Metadata Technology Ltd.
-// All rights reserved. This program and the accompanying materials
-// are made available under the terms of the GNU Public License v3.0
-// which accompanies this distribution, and is available at
-// http://www.gnu.org/licenses/gpl.html
-// 
-// This file is part of the SDMX Component Library.
-// 
-// The SDMX Component Library is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
-// (at your option) any later version.
-// 
-// The SDMX Component Library is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU General Public License for more details.
-// 
-// You should have received a copy of the GNU General Public License
-// along with The SDMX Component Library If not, see <http://www.gnu.org/licenses/>.
-// 
-// Contributors:
-//     Metadata Technology - initial API and implementation
+// <copyright file="IMaintainableObject.cs" company="Eurostat">
+//   Date Created : 2013-04-01
+//   //   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
+//   // 
+//   //   Licensed under the European Union Public License (EUPL) version 1.1. 
+//   //   If you do not accept this license, you are not allowed to make any use of this file.
 // </copyright>
-// <summary>
-//   A IMaintainableObject is a top level Object (contains no parents), it has a reference to an Agency <c>getAgencyId()</c>
-//   and has a <b>mandatory id</b> and a <b>mandatory version</b>, defaulting to 1.0.
-//   <p />
-//   The unique identifier of a maintainable artefact is the AgencyId, Id and Version.
-//   <p />
-//   Each maintainable artefact can create a mutable representation of itself (<c>getMutableInstance()</c>)
-//   and can also return a stub representation of itself <c>getStub()</c>.
-// </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
