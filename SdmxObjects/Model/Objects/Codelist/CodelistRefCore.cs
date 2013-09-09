@@ -112,6 +112,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             this.Validate();
         }
 
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CodelistRefCore"/> class.
+        /// </summary>
+        /// <param name="urn">
+        /// The urn. 
+        /// </param>
+        /// <param name="alias0">
+        /// The alias 0. 
+        /// </param>
+        /// <param name="parent">
+        /// The parent. 
+        /// </param>
+        public CodelistRefCore(Uri urn, string alias0, ISdmxStructure parent)
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeListRef), parent)
+        {
+            this.alias = alias0;
+            this.codelistReference = new CrossReferenceImpl(this, urn);
+            this.Validate();
+        }
+
+
         #endregion
 
         #region Public Properties

@@ -11,6 +11,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
@@ -142,17 +143,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 {
                     foreach (IncludedCodelistReferenceType currentRef in hierarchicalCodelist.IncludedCodelist)
                     {
-                        if (currentRef.Ref == null)
+                        var codelistRefType = currentRef.GetTypedRef<Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.CodelistRefType>();
+                        if (codelistRefType == null)
                         {
-                            this._codelistRef.Add(new CodelistRefCore(currentRef.URN.ToString(), currentRef.alias, this));
+                            this._codelistRef.Add(new CodelistRefCore(currentRef.URN.FirstOrDefault(), currentRef.alias, this));
                         }
                         else
                         {
                             this._codelistRef.Add(
                                 new CodelistRefCore(
-                                    currentRef.Ref.agencyID, 
-                                    currentRef.Ref.id, 
-                                    currentRef.Ref.version, 
+                                    codelistRefType.agencyID,
+                                    codelistRefType.id,
+                                    codelistRefType.version, 
                                     currentRef.alias, 
                                     this));
                         }
@@ -235,7 +237,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                             try
                             {
                                 this._codelistRef.Add(
-                                    new CodelistRefCore(currentRef.URN.ToString(), currentRef.Alias, this));
+                                    new CodelistRefCore(currentRef.URN, currentRef.Alias, this));
                             }
                             catch (Exception th)
                             {

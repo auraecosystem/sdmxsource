@@ -17,7 +17,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     using System.Linq;
     using System.Text.RegularExpressions;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -30,6 +30,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+
+    using CodeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.CodeRefType;
 
     /// <summary>
     ///   ICodeRef represents a Codelist item in a IHierarchicalCodelistObject, named from the 2.0 SDMX Schema (in 2.1 it is called a HierarchicalCode).
@@ -264,11 +266,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             this._codeRefs = new List<IHierarchicalCode>();
 
             // Either a Code ref is local or not
-            if (codeRef.CodeID != null && codeRef.CodeID.Ref != null && codeRef.CodelistAliasRef != null)
+            if (codeRef.CodeID != null)
             {
-                // Local - has CodelistAliasRef and CodeID
-                this._codeId = codeRef.CodeID.Ref.id;
-                this._codelistAliasRef = codeRef.CodelistAliasRef;
+                var refBaseType = codeRef.CodeID.GetTypedRef<LocalCodeRefType>();
+                if (refBaseType != null && codeRef.CodelistAliasRef != null)
+                {
+                    // Local - has CodelistAliasRef and CodeID
+                    this._codeId = refBaseType.id;
+                    this._codelistAliasRef = codeRef.CodelistAliasRef;
+                }
             }
 
             if (codeRef.Level != null)

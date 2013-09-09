@@ -63,15 +63,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                     this.SetReference(codeRefType, crossReference);
                 }
 
-                // LEVEL
-                if (assembleFrom.GetLevel(false) != null)
-                {
-                    var ref0 = new LocalLevelReferenceType();
-                    assembleInto.Level = ref0;
-                    assembleInto.Level.SetTypedRef(
-                        new LocalLevelRefType { id = assembleFrom.GetLevel(false).GetFullIdPath(false) });
-                }
-
                 // Children
                 foreach (IHierarchicalCode eachCodeRefBean in assembleFrom.CodeRefs)
                 {
@@ -81,6 +72,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
                         new KeyValuePair<HierarchicalCodeType, IHierarchicalCode>(eachHierarchicalCode, eachCodeRefBean));
 
                     //// this.Assemble(eachHierarchicalCode, eachCodeRefBean);
+                }
+
+                // LEVEL
+                if (assembleFrom.GetLevel(false) != null)
+                {
+                    var ref0 = new LocalLevelReferenceType();
+                    assembleInto.Level = ref0;
+                    assembleInto.Level.SetTypedRef(
+                        new LocalLevelRefType { id = assembleFrom.GetLevel(false).GetFullIdPath(false) });
                 }
             }
         }
