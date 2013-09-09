@@ -52,32 +52,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         {
             var headerType = new T();
             string value = buildFrom.Id;
+
+            // NOTE Please before changing the order of the statements please consult the SDMXMessage.xsd *HeaderType.
+            // The order has changed compared to Java version because the Linq2Xsd used by .NET expects everything to be in same order as in the XSD.
+            // In other words do not change the order of the statements in this method because the Java has different order. It is ok. 
             if (!string.IsNullOrWhiteSpace(value))
             {
                 headerType.ID = buildFrom.Id;
             }
 
             headerType.Test = buildFrom.Test;
-
-            if (buildFrom.Name != null)
-            {
-                /* foreach */
-                foreach (ITextTypeWrapper name in buildFrom.Name)
-                {
-                    var textType = new TextType { lang = name.Locale, TypedValue = name.Value };
-                    headerType.Name.Add(new Name(textType));
-                }
-            }
-
-            if (buildFrom.Source != null)
-            {
-                /* foreach */
-                foreach (ITextTypeWrapper source in buildFrom.Source)
-                {
-                    var textType = new TextType { lang = source.Locale, TypedValue = source.Value };
-                    headerType.Source.Add(textType);
-                }
-            }
 
             // ALL DATE RELATED INFO
             if (buildFrom.Prepared != null)
@@ -149,6 +133,27 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 receiverType7.id = UnknownId;
             }
 
+            if (buildFrom.Name != null)
+            {
+                /* foreach */
+                foreach (ITextTypeWrapper name in buildFrom.Name)
+                {
+                    var textType = new TextType { lang = name.Locale, TypedValue = name.Value };
+                    headerType.Name.Add(new Name(textType));
+                }
+            }
+
+            if (buildFrom.Source != null)
+            {
+                /* foreach */
+                foreach (ITextTypeWrapper source in buildFrom.Source)
+                {
+                    var textType = new TextType { lang = source.Locale, TypedValue = source.Value };
+                    headerType.Source.Add(textType);
+                }
+            }
+
+
             return headerType;
         }
 
@@ -167,16 +172,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// </param>
         private static void BuildContact(ContactType contactType, IContact contact)
         {
-            if (contact.Departments != null)
-            {
-                /* foreach */
-                foreach (ITextTypeWrapper department in contact.Departments)
-                {
-                    var textType = new TextType { lang = department.Locale, TypedValue = department.Value };
-                    contactType.Department.Add(textType);
-                }
-            }
-
+            // Please before changing the order of the statements please consult the SDMXMessage.xsd ContactType.
+            // The order has changed compared to Java version because the Linq2Xsd used by .NET expects everything to be in same order as in the XSD.
+            // In other words do not change the order of the statements in this method because the Java has different order. It is ok. 
             if (contact.Name != null)
             {
                 /* foreach */
@@ -184,6 +182,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 {
                     var textType = new TextType { lang = name.Locale, TypedValue = name.Value };
                     contactType.Name.Add(new Name(textType));
+                }
+            }
+
+            if (contact.Departments != null)
+            {
+                /* foreach */
+                foreach (ITextTypeWrapper department in contact.Departments)
+                {
+                    var textType = new TextType { lang = department.Locale, TypedValue = department.Value };
+                    contactType.Department.Add(textType);
                 }
             }
 
