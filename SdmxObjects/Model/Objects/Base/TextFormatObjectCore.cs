@@ -228,7 +228,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 this._maxValue = textFormatType.maxValue.Value;
             }
 
-            if (textFormatType.minLength.HasValue)
+            if (textFormatType.minValue.HasValue)
             {
                 this._minValue = (long)textFormatType.minValue.Value;
             }
