@@ -20,6 +20,7 @@ namespace SdmxApiTests
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager;
+    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.XmlHelper;
 
@@ -52,9 +53,10 @@ namespace SdmxApiTests
         [TestCase("tests/v20/queryResponse-estat-sts.xml")]
         [TestCase("tests/v20/QueryResponseDataflowCategories.xml")]
         [TestCase("tests/v20/QueryStructureResponse.xml")]
+        [TestCase("tests/v20/ESTAT+STS+3.1-dependencies.xml")]
         public void TestWriteStructures(string file)
         {
-            var structureReader = new StructureMutableParsingManager();
+            var structureReader = new StructureParsingManager();
             var fileInfo = new FileInfo(file);
             IStructureWorkspace structureWorkspace;
             using (var readable = new FileReadableDataLocation(fileInfo))
@@ -74,6 +76,8 @@ namespace SdmxApiTests
             using (var readable = new FileReadableDataLocation(output))
             {
                 XMLParser.ValidateXml(readable, SdmxSchemaEnumType.VersionTwoPointOne);
+                var structures = structureReader.ParseStructures(readable);
+                Assert.NotNull(structures);
             }
         }
 

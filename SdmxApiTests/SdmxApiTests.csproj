@@ -204,6 +204,9 @@
     <Content Include="tests\v20\DataQuery\empty-query.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="tests\v20\ESTAT+STS+3.1-dependencies.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="tests\v20\QUESTIONNAIRE_MSD_v0-correct.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
