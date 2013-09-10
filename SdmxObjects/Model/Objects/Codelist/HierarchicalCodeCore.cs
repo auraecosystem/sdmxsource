@@ -200,12 +200,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             this._codeRefs = new List<IHierarchicalCode>();
 
-            // Either a Code ref is local or not
-            if (codeRef.CodeID != null && codeRef.CodeID.Ref != null && codeRef.CodelistAliasRef != null)
+           // Either a Code ref is local or not
+            if (codeRef.CodeID != null)
             {
-                // Local - has CodelistAliasRef and CodeID
-                this._codeId = codeRef.CodeID.Ref.id;
-                this._codelistAliasRef = codeRef.CodelistAliasRef;
+                var refBaseType = codeRef.CodeID.GetTypedRef<LocalCodeRefType>();
+                if (refBaseType != null && codeRef.CodelistAliasRef != null)
+                {
+                    // Local - has CodelistAliasRef and CodeID
+                    this._codeId = refBaseType.id;
+                    this._codelistAliasRef = codeRef.CodelistAliasRef;
+                }
             }
 
             if (codeRef.Level != null)
