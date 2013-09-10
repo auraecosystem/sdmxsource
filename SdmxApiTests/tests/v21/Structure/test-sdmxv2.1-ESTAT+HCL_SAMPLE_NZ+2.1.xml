@@ -1,11 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Structure xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message">
   <Header>
-    <ID>IDREF14</ID>
+    <ID>REGISTRY_RESPONSE</ID>
     <Test>false</Test>
-    <Prepared>2013-01-24T12:43:21.7462+02:00</Prepared>
-    <Sender id="Unknown" />
-    <Receiver id="Unknown" />
+    <Prepared>2013-09-10T09:08:16.8398+02:00</Prepared>
+    <Sender id="ESTAT" />
+    <Receiver id="unknown" />
   </Header>
   <Structures>
     <HierarchicalCodelists xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">

@@ -15,10 +15,10 @@
 	<CodeLists>
 		<structure:CodeList id="CL_SEX" agencyID="ESTAT" version="1.1" isFinal="true">
 			<structure:Name xml:lang="en">Sex codelist</structure:Name>
-			<structure:Code value="F">
+			<structure:Code value="F" parentCode="T">
 				<structure:Description xml:lang="en">Female</structure:Description>
 			</structure:Code>
-			<structure:Code value="M">
+			<structure:Code value="M" parentCode="T">
 				<structure:Description xml:lang="en">Male</structure:Description>
 			</structure:Code>
 			<structure:Code value="T">

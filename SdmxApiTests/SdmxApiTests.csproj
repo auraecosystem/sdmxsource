@@ -542,6 +542,9 @@
     <Content Include="tests\v21\Structure\test-sdmxv2.1-ESTAT+STS+2.0.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="tests\v21\Structure\test-sdmxv2.1-ESTAT+STS+3.1-dependencies.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="tests\v21\Structure\test-sdmxv2.1-ESTAT+TESTLEVELS+1.0.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

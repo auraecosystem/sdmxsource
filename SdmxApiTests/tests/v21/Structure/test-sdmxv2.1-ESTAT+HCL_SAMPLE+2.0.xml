@@ -1,11 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Structure xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message">
   <Header>
-    <ID>IDREF13</ID>
+    <ID>REGISTRY_RESPONSE</ID>
     <Test>false</Test>
-    <Prepared>2013-01-24T12:43:21.4512+02:00</Prepared>
-    <Sender id="Unknown" />
-    <Receiver id="Unknown" />
+    <Prepared>2013-09-10T09:08:16.7378+02:00</Prepared>
+    <Sender id="ESTAT" />
+    <Receiver id="unknown" />
   </Header>
   <Structures>
     <HierarchicalCodelists xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
@@ -36,25 +36,40 @@
                 <CodeID>
                   <Ref id="FR" xmlns="" />
                 </CodeID>
+                <Level>
+                  <Ref id="1.2.3" xmlns="" />
+                </Level>
               </HierarchicalCode>
               <HierarchicalCode id="GR" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ESTAT:HCL_SAMPLE(2.0).HIERARCHY_CASE1.A1.E1.GR">
                 <CodelistAliasRef>CL_COUNTRIES@ECB@10</CodelistAliasRef>
                 <CodeID>
                   <Ref id="GR" xmlns="" />
                 </CodeID>
+                <Level>
+                  <Ref id="1.2.3" xmlns="" />
+                </Level>
               </HierarchicalCode>
               <HierarchicalCode id="IT" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ESTAT:HCL_SAMPLE(2.0).HIERARCHY_CASE1.A1.E1.IT">
                 <CodelistAliasRef>CL_COUNTRIES@ECB@10</CodelistAliasRef>
                 <CodeID>
                   <Ref id="IT" xmlns="" />
                 </CodeID>
+                <Level>
+                  <Ref id="1.2.3" xmlns="" />
+                </Level>
               </HierarchicalCode>
               <HierarchicalCode id="ES" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ESTAT:HCL_SAMPLE(2.0).HIERARCHY_CASE1.A1.E1.ES">
                 <CodelistAliasRef>CL_COUNTRIES@ECB@10</CodelistAliasRef>
                 <CodeID>
                   <Ref id="ES" xmlns="" />
                 </CodeID>
+                <Level>
+                  <Ref id="1.2.3" xmlns="" />
+                </Level>
               </HierarchicalCode>
+              <Level>
+                <Ref id="1.2" xmlns="" />
+              </Level>
             </HierarchicalCode>
             <HierarchicalCode id="E4" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ESTAT:HCL_SAMPLE(2.0).HIERARCHY_CASE1.A1.E4">
               <CodelistAliasRef>CL_COUNTRIES@ECB@10</CodelistAliasRef>
@@ -66,19 +81,31 @@
                 <CodeID>
                   <Ref id="ZW" xmlns="" />
                 </CodeID>
+                <Level>
+                  <Ref id="1.2.3" xmlns="" />
+                </Level>
               </HierarchicalCode>
               <HierarchicalCode id="EG" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ESTAT:HCL_SAMPLE(2.0).HIERARCHY_CASE1.A1.E4.EG">
                 <CodelistAliasRef>CL_COUNTRIES@ECB@10</CodelistAliasRef>
                 <CodeID>
                   <Ref id="EG" xmlns="" />
                 </CodeID>
+                <Level>
+                  <Ref id="1.2.3" xmlns="" />
+                </Level>
               </HierarchicalCode>
               <HierarchicalCode id="MA" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ESTAT:HCL_SAMPLE(2.0).HIERARCHY_CASE1.A1.E4.MA">
                 <CodelistAliasRef>CL_COUNTRIES@ECB@10</CodelistAliasRef>
                 <CodeID>
                   <Ref id="MA" xmlns="" />
                 </CodeID>
+                <Level>
+                  <Ref id="1.2.3" xmlns="" />
+                </Level>
               </HierarchicalCode>
+              <Level>
+                <Ref id="1.2" xmlns="" />
+              </Level>
             </HierarchicalCode>
             <HierarchicalCode id="E7" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ESTAT:HCL_SAMPLE(2.0).HIERARCHY_CASE1.A1.E7">
               <CodelistAliasRef>CL_COUNTRIES@ECB@10</CodelistAliasRef>
@@ -90,19 +117,31 @@
                 <CodeID>
                   <Ref id="US" xmlns="" />
                 </CodeID>
+                <Level>
+                  <Ref id="1.2.3" xmlns="" />
+                </Level>
               </HierarchicalCode>
               <HierarchicalCode id="BR" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ESTAT:HCL_SAMPLE(2.0).HIERARCHY_CASE1.A1.E7.BR">
                 <CodelistAliasRef>CL_COUNTRIES@ECB@10</CodelistAliasRef>
                 <CodeID>
                   <Ref id="BR" xmlns="" />
                 </CodeID>
+                <Level>
+                  <Ref id="1.2.3" xmlns="" />
+                </Level>
               </HierarchicalCode>
               <HierarchicalCode id="AR" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ESTAT:HCL_SAMPLE(2.0).HIERARCHY_CASE1.A1.E7.AR">
                 <CodelistAliasRef>CL_COUNTRIES@ECB@10</CodelistAliasRef>
                 <CodeID>
                   <Ref id="AR" xmlns="" />
                 </CodeID>
+                <Level>
+                  <Ref id="1.2.3" xmlns="" />
+                </Level>
               </HierarchicalCode>
+              <Level>
+                <Ref id="1.2" xmlns="" />
+              </Level>
             </HierarchicalCode>
             <HierarchicalCode id="F2" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ESTAT:HCL_SAMPLE(2.0).HIERARCHY_CASE1.A1.F2">
               <CodelistAliasRef>CL_COUNTRIES@ECB@10</CodelistAliasRef>
@@ -114,14 +153,26 @@
                 <CodeID>
                   <Ref id="CN" xmlns="" />
                 </CodeID>
+                <Level>
+                  <Ref id="1.2.3" xmlns="" />
+                </Level>
               </HierarchicalCode>
               <HierarchicalCode id="JP" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ESTAT:HCL_SAMPLE(2.0).HIERARCHY_CASE1.A1.F2.JP">
                 <CodelistAliasRef>CL_COUNTRIES@ECB@10</CodelistAliasRef>
                 <CodeID>
                   <Ref id="JP" xmlns="" />
                 </CodeID>
+                <Level>
+                  <Ref id="1.2.3" xmlns="" />
+                </Level>
               </HierarchicalCode>
+              <Level>
+                <Ref id="1.2" xmlns="" />
+              </Level>
             </HierarchicalCode>
+            <Level>
+              <Ref id="1" xmlns="" />
+            </Level>
           </HierarchicalCode>
           <Level id="1" urn="urn:sdmx:org.sdmx.infomodel.codelist.Level=ESTAT:HCL_SAMPLE(2.0).HIERARCHY_CASE1.1">
             <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Top level</Name>

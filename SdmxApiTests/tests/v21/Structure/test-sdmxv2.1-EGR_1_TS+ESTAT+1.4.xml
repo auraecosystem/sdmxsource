@@ -1,11 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Structure xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message">
   <Header>
-    <ID>IDREF1</ID>
-    <Test>false</Test>
-    <Prepared>2013-01-24T12:43:13.9094+02:00</Prepared>
-    <Sender id="Unknown" />
-    <Receiver id="Unknown" />
+    <ID>REGISTRY_RESPONSE</ID>
+    <Test>true</Test>
+    <Prepared>2013-09-10T09:08:16.0398+02:00</Prepared>
+    <Sender id="EUROSTAT" />
+    <Receiver id="unknown" />
   </Header>
   <Structures>
     <Codelists xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">

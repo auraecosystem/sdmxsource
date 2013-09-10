@@ -1,11 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Structure xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message">
   <Header>
-    <ID>IDREF12</ID>
+    <ID>DEMOGRAPHY_RAPID_V21</ID>
     <Test>false</Test>
-    <Prepared>2013-01-24T12:43:21.3122+02:00</Prepared>
-    <Sender id="Unknown" />
-    <Receiver id="Unknown" />
+    <Prepared>2013-09-10T09:08:16.6418+02:00</Prepared>
+    <Sender id="ESTAT">
+      <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Statistical Office of the European Communities</Name>
+    </Sender>
+    <Receiver id="unknown" />
+    <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Demography Rapid Questionnaire DSD</Name>
   </Header>
   <Structures>
     <Codelists xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">

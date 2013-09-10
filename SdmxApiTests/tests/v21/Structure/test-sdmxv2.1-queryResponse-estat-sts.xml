@@ -1,11 +1,25 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Structure xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message">
   <Header>
-    <ID>IDREF9</ID>
-    <Test>false</Test>
-    <Prepared>2013-01-24T12:43:20.9672+02:00</Prepared>
-    <Sender id="Unknown" />
-    <Receiver id="Unknown" />
+    <ID>JD014</ID>
+    <Test>true</Test>
+    <Prepared>2013-09-10T09:08:16.4388+02:00</Prepared>
+    <Sender id="BIS">
+      <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Bank for International Settlements</Name>
+      <Contact>
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">G.B. Smith</Name>
+        <Telephone>+000.000.0000</Telephone>
+      </Contact>
+    </Sender>
+    <Receiver id="ECB">
+      <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">European Central Bank</Name>
+      <Contact>
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">B.S. Featherstone</Name>
+        <Department xml:lang="en">Statistics Division</Department>
+        <Telephone>+000.000.0001</Telephone>
+      </Contact>
+    </Receiver>
+    <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Trans46302</Name>
   </Header>
   <Structures>
     <Codelists xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
@@ -6355,34 +6369,34 @@
           </DimensionList>
           <Group id="Sibling" urn="urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:STS(2.0).Sibling">
             <GroupDimension>
-              <DimensionReferences>
+              <DimensionReference>
                 <Ref id="STS_BASE_YEAR" xmlns="" />
-              </DimensionReferences>
+              </DimensionReference>
             </GroupDimension>
             <GroupDimension>
-              <DimensionReferences>
+              <DimensionReference>
                 <Ref id="STS_INSTITUTION" xmlns="" />
-              </DimensionReferences>
+              </DimensionReference>
             </GroupDimension>
             <GroupDimension>
-              <DimensionReferences>
+              <DimensionReference>
                 <Ref id="STS_ACTIVITY" xmlns="" />
-              </DimensionReferences>
+              </DimensionReference>
             </GroupDimension>
             <GroupDimension>
-              <DimensionReferences>
+              <DimensionReference>
                 <Ref id="STS_INDICATOR" xmlns="" />
-              </DimensionReferences>
+              </DimensionReference>
             </GroupDimension>
             <GroupDimension>
-              <DimensionReferences>
+              <DimensionReference>
                 <Ref id="ADJUSTMENT" xmlns="" />
-              </DimensionReferences>
+              </DimensionReference>
             </GroupDimension>
             <GroupDimension>
-              <DimensionReferences>
+              <DimensionReference>
                 <Ref id="REF_AREA" xmlns="" />
-              </DimensionReferences>
+              </DimensionReference>
             </GroupDimension>
           </Group>
           <AttributeList id="AttributeDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.AttributeDescriptor=ESTAT:STS(2.0).AttributeDescriptor">

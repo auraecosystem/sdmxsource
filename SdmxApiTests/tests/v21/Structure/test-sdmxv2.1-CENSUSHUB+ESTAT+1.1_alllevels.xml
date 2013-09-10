@@ -1,11 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Structure xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message">
   <Header>
-    <ID>IDREF10</ID>
-    <Test>false</Test>
-    <Prepared>2013-01-24T12:43:21.0642+02:00</Prepared>
-    <Sender id="Unknown" />
-    <Receiver id="Unknown" />
+    <ID>REGISTRY_RESPONSE</ID>
+    <Test>true</Test>
+    <Prepared>2013-09-10T09:08:15.6668+02:00</Prepared>
+    <Sender id="EUROSTAT" />
+    <Receiver id="unknown" />
   </Header>
   <Structures>
     <Codelists xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
@@ -192,76 +192,76 @@
       <Codelist id="CL_GEO" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_GEO(2.0)" agencyID="ESTAT" version="2.0" isFinal="true">
         <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Geographical code list</Name>
         <Code id="CZ" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_GEO(2.0).CZ">
-          <Name xml:lang="cz" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Česká republika</Name>
+          <Name xml:lang="cs" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Česká republika</Name>
         </Code>
         <Code id="CZ0" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_GEO(2.0).CZ0">
-          <Name xml:lang="cz" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Česká republika</Name>
+          <Name xml:lang="cs" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Česká republika</Name>
           <Parent>
             <Ref id="CZ" xmlns="" />
           </Parent>
         </Code>
         <Code id="CZ02" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_GEO(2.0).CZ02">
-          <Name xml:lang="cz" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Střední Čechy</Name>
+          <Name xml:lang="cs" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Střední Čechy</Name>
           <Parent>
             <Ref id="CZ0" xmlns="" />
           </Parent>
         </Code>
         <Code id="CZ020" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_GEO(2.0).CZ020">
-          <Name xml:lang="cz" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Středočeský kraj</Name>
+          <Name xml:lang="cs" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Středočeský kraj</Name>
           <Parent>
             <Ref id="CZ02" xmlns="" />
           </Parent>
         </Code>
         <Code id="CZ020513482" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_GEO(2.0).CZ020513482">
-          <Name xml:lang="cz" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Vysoký Újezd</Name>
+          <Name xml:lang="cs" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Vysoký Újezd</Name>
           <Parent>
             <Ref id="CZ020" xmlns="" />
           </Parent>
         </Code>
         <Code id="CZ020529303" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_GEO(2.0).CZ020529303">
-          <Name xml:lang="cz" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Benešov</Name>
+          <Name xml:lang="cs" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Benešov</Name>
           <Parent>
             <Ref id="CZ020" xmlns="" />
           </Parent>
         </Code>
         <Code id="CZ03" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_GEO(2.0).CZ03">
-          <Name xml:lang="cz" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Jihozápad</Name>
+          <Name xml:lang="cs" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Jihozápad</Name>
           <Parent>
             <Ref id="CZ0" xmlns="" />
           </Parent>
         </Code>
         <Code id="CZ031" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_GEO(2.0).CZ031">
-          <Name xml:lang="cz" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Jihočeský kraj</Name>
+          <Name xml:lang="cs" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Jihočeský kraj</Name>
           <Parent>
             <Ref id="CZ03" xmlns="" />
           </Parent>
         </Code>
         <Code id="CZ031529729" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_GEO(2.0).CZ031529729">
-          <Name xml:lang="cz" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Kvítkovice</Name>
+          <Name xml:lang="cs" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Kvítkovice</Name>
           <Parent>
             <Ref id="CZ031" xmlns="" />
           </Parent>
         </Code>
         <Code id="CZ031535176" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_GEO(2.0).CZ031535176">
-          <Name xml:lang="cz" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Planá</Name>
+          <Name xml:lang="cs" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Planá</Name>
           <Parent>
             <Ref id="CZ031" xmlns="" />
           </Parent>
         </Code>
         <Code id="CZ032" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_GEO(2.0).CZ032">
-          <Name xml:lang="cz" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Plzeňský kraj</Name>
+          <Name xml:lang="cs" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Plzeňský kraj</Name>
           <Parent>
             <Ref id="CZ03" xmlns="" />
           </Parent>
         </Code>
         <Code id="CZ032553425" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_GEO(2.0).CZ032553425">
-          <Name xml:lang="cz" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Domažlice</Name>
+          <Name xml:lang="cs" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Domažlice</Name>
           <Parent>
             <Ref id="CZ032" xmlns="" />
           </Parent>
         </Code>
         <Code id="CZ032553433" urn="urn:sdmx:org.sdmx.infomodel.codelist.Code=ESTAT:CL_GEO(2.0).CZ032553433">
-          <Name xml:lang="cz" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Babylon</Name>
+          <Name xml:lang="cs" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Babylon</Name>
           <Parent>
             <Ref id="CZ032" xmlns="" />
           </Parent>

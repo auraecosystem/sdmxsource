@@ -1,11 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Structure xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message">
   <Header>
-    <ID>IDREF8</ID>
-    <Test>false</Test>
-    <Prepared>2013-01-24T12:43:20.7582+02:00</Prepared>
-    <Sender id="Unknown" />
-    <Receiver id="Unknown" />
+    <ID>ESTAT_CPI</ID>
+    <Test>true</Test>
+    <Prepared>2013-09-10T09:08:09.5594+02:00</Prepared>
+    <Sender id="ESTAT">
+      <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Statistical Office of the European Communities</Name>
+    </Sender>
+    <Receiver id="unknown" />
+    <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Consumer Price Index DSD</Name>
   </Header>
   <Structures>
     <Codelists xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
@@ -2666,24 +2669,24 @@
           </DimensionList>
           <Group id="Sibling" urn="urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:CPI(1.0).Sibling">
             <GroupDimension>
-              <DimensionReferences>
+              <DimensionReference>
                 <Ref id="REF_AREA" xmlns="" />
-              </DimensionReferences>
+              </DimensionReference>
             </GroupDimension>
             <GroupDimension>
-              <DimensionReferences>
+              <DimensionReference>
                 <Ref id="CPI_ITEM" xmlns="" />
-              </DimensionReferences>
+              </DimensionReference>
             </GroupDimension>
             <GroupDimension>
-              <DimensionReferences>
+              <DimensionReference>
                 <Ref id="CPI_SUFFIX" xmlns="" />
-              </DimensionReferences>
+              </DimensionReference>
             </GroupDimension>
             <GroupDimension>
-              <DimensionReferences>
+              <DimensionReference>
                 <Ref id="IND_REF_YEAR" xmlns="" />
-              </DimensionReferences>
+              </DimensionReference>
             </GroupDimension>
           </Group>
           <AttributeList id="AttributeDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.AttributeDescriptor=ESTAT:CPI(1.0).AttributeDescriptor">
