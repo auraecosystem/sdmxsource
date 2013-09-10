@@ -54,6 +54,7 @@ namespace SdmxApiTests
         [TestCase("tests/v20/QueryResponseDataflowCategories.xml")]
         [TestCase("tests/v20/QueryStructureResponse.xml")]
         [TestCase("tests/v20/ESTAT+STS+3.1-dependencies.xml")]
+        [TestCase("tests/v20/allcodelists-for-hcl.xml")]
         public void TestWriteStructures(string file)
         {
             var structureReader = new StructureParsingManager();

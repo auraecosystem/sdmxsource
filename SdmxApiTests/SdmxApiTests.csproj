@@ -180,6 +180,9 @@
     <Content Include="tests\Data\Generic-VersionTwoPointOne.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="tests\v20\allcodelists-for-hcl.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="tests\v20\CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
