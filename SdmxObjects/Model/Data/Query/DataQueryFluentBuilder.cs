@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
         private bool _orderAsc;
 
-        private DataQueryDetail _dataQueryDetail = null;
+        private DataQueryDetail _dataQueryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
 
         private IDataStructureObject _dataStructure = null;
 
@@ -68,7 +68,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
         public IDataQueryFluentBuilder WithDataQueryDetail(DataQueryDetail dataQueryDetail)
         {
-            this._dataQueryDetail = dataQueryDetail;
+            if(dataQueryDetail != null)
+                this._dataQueryDetail = dataQueryDetail;
             return this;
         }
 
