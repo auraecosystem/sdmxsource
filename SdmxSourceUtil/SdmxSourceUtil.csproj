@@ -91,6 +91,7 @@
     <Compile Include="Sdmxsource\Sdmx\Util\Sdmx\SdmxMessageUtil.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Sort\IdentifiableComparator.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Sort\MaintainableSortByIdentifiers.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Xml\SoapUtils.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Xml\StaxUtil.cs" />
     <Compile Include="Sdmxsource\Util\Collections\DictionaryOfLists.cs" />
     <Compile Include="Sdmxsource\Util\Collections\DictionaryOfSets.cs" />
