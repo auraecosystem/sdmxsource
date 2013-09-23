@@ -553,7 +553,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 	    private string GetDimensionAtObservationLevel(IDataStructureObject dataStructure) 
         {
 		    if (dataStructure.TimeDimension != null)
-			    return DimensionAtObservationEnumType.Time.ToString();
+                return Api.Constants.DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.Time).Value;
 		    else //get the measure dimension id
 			    return dataStructure.GetDimensions(SdmxStructureEnumType.MeasureDimension)[0].Id;
 	    }
