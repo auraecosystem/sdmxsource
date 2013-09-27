@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             string returnUrl = "";
 
             IStructureReference structureReference = structureQuery.StructureReference;
-            returnUrl += structureReference.MaintainableStructureEnumType.UrnClass + "/";
+            returnUrl += structureReference.MaintainableStructureEnumType.UrnClass.ToLower() + "/";
             IMaintainableRefObject maintainableRefObject = structureReference.MaintainableReference;
 
             if (!string.IsNullOrWhiteSpace(maintainableRefObject.AgencyId))

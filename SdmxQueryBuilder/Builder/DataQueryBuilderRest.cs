@@ -139,8 +139,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 			    }
 		    }
 
-		    if(!"all".Equals(providerId)) {
-                if (!"all".Equals(providerAgency)) 
+            if (!"all".Equals(providerId) && (providerId != null))
+            {
+                if (!"all".Equals(providerAgency ) && (providerAgency != null))
                 {
                     sb.Append("/" + providerAgency + "," + providerId + "/");
 			    } 
