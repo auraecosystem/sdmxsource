@@ -158,12 +158,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 
 
 		    bool firstAppend=true;
-            if (dataQuery.FirstNObservations != null & dataQuery.FirstNObservations!=0) 
+            if (dataQuery.FirstNObservations != null && dataQuery.FirstNObservations!=0) 
             {
                 AppendParam(firstAppend, "firstNObservations", dataQuery.FirstNObservations, sb);
 			    firstAppend = false;
 		    }
-            if (dataQuery.LastNObservations != null & dataQuery.LastNObservations!=0) 
+            if (dataQuery.LastNObservations != null && dataQuery.LastNObservations!=0) 
             {
                 AppendParam(firstAppend, "lastNObservations", dataQuery.LastNObservations, sb);
 			    firstAppend = false;
