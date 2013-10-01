@@ -44,6 +44,4 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyFileVersion("0.3.0.0")]
 [assembly: CLSCompliant(true)]
 
-// Configure log4net using the .config file
-[assembly: log4net.Config.XmlConfigurator(Watch = true)]
 [assembly: NeutralResourcesLanguage("")]

@@ -33,8 +33,13 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Moq">
-      <HintPath>..\packages\Moq.4.0.10827\lib\NET40\Moq.dll</HintPath>
+    <Reference Include="log4net, Version=1.2.12.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\log4net.2.0.1\lib\net40-full\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Moq, Version=4.1.1309.1617, Culture=neutral, PublicKeyToken=69f491c39445e920, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Moq.4.1.1309.1617\lib\net40\Moq.dll</HintPath>
     </Reference>
     <Reference Include="nunit.framework, Version=2.6.2.12296, Culture=neutral, PublicKeyToken=96d09a1eb7f44a77, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -49,6 +54,7 @@
     <Compile Include="GuideTests\ReadingStructures.cs" />
     <Compile Include="GuideTests\ResolveStructures.cs" />
     <Compile Include="GuideTests\TestGuideSamples.cs" />
+    <Compile Include="Properties\AssemblyInfo.log4net.cs" />
     <Compile Include="TestCrossReferenceResolverEngineV20.cs" />
     <Compile Include="TestCrossReferenceResolverEngineV21.cs" />
     <Compile Include="TestDataQueryParser.cs" />
@@ -63,6 +69,7 @@
     <Compile Include="TestSdmxV20ToV21.cs" />
     <Compile Include="TestsQueryParsingManager.cs" />
     <Compile Include="TestStructureWorkspace.cs" />
+    <None Include="app.config" />
     <None Include="tests\TestFile.csv">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
