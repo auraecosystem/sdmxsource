@@ -132,16 +132,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 				    }
                     if (providerId != null && !providerId.Equals(currentProvider.Id)) 
                     {
-					    providerId = "all";
+					    providerId = "ALL";
 				    } else {
 					    providerId = currentProvider.Id;
 				    }
 			    }
 		    }
 
-            if (!"all".Equals(providerId) && (providerId != null))
+            if (!"ALL".Equals(providerId) && (providerId != null))
             {
-                if (!"all".Equals(providerAgency ) && (providerAgency != null))
+                if (!"ALL".Equals(providerAgency ) && (providerAgency != null))
                 {
                     sb.Append("/" + providerAgency + "," + providerId + "/");
 			    } 
@@ -152,18 +152,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 		    } 
             else 
             {
-                sb.Append("/all/");
+                sb.Append("/ALL/");
 		    }
 		
 
 
 		    bool firstAppend=true;
-            if (dataQuery.FirstNObservations != null) 
+            if (dataQuery.FirstNObservations != null && dataQuery.FirstNObservations!=0) 
             {
                 AppendParam(firstAppend, "firstNObservations", dataQuery.FirstNObservations, sb);
 			    firstAppend = false;
 		    }
-            if (dataQuery.LastNObservations != null) 
+            if (dataQuery.LastNObservations != null && dataQuery.LastNObservations!=0) 
             {
                 AppendParam(firstAppend, "lastNObservations", dataQuery.LastNObservations, sb);
 			    firstAppend = false;
