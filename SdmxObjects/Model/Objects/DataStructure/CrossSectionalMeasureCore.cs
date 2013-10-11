@@ -100,7 +100,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 createdFrom.TextFormat, 
                 createdFrom.codelistAgency, 
                 createdFrom.codelist, 
-                createdFrom.conceptVersion, 
+                createdFrom.codelistVersion, 
                 createdFrom.conceptSchemeAgency, 
                 createdFrom.conceptSchemeRef,
                 GetConceptSchemeVersion(createdFrom), 
