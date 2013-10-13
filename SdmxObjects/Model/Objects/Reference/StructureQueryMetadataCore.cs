@@ -100,7 +100,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             if (querystring.Length >= 4)
             {
-                if (querystring[3].Equals("LATEST", StringComparison.InvariantCultureIgnoreCase))
+                if ("LATEST".Equals(querystring[3], StringComparison.OrdinalIgnoreCase))
                 {
                     this.isReturnLatest = true;
                 }
@@ -118,14 +118,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 foreach (string key in queryParameters.Keys)
                 {
                     string value = queryParameters[key];
-                    if (key.Equals("detail", StringComparison.InvariantCultureIgnoreCase))
+                    if (key.Equals("detail", StringComparison.OrdinalIgnoreCase))
                     {
                         if (!Enum.TryParse(value, out structureQueryDetail))
                         {
                             throw new SdmxSemmanticException("unable to parse value for key " + key);
                         }
                     }
-                    else if (key.Equals("references", StringComparison.InvariantCultureIgnoreCase))
+                    else if (key.Equals("references", StringComparison.OrdinalIgnoreCase))
                     {
                         try
                         {
