@@ -15,10 +15,12 @@ namespace Org.Sdmxsource.Util.ResourceBundle
     using System;
     using System.Collections.Generic;
     using System.Globalization;
+    using System.Linq;
     using System.Resources;
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
     #endregion
 
@@ -100,7 +102,7 @@ namespace Org.Sdmxsource.Util.ResourceBundle
                 return id;
             }
 
-            return string.Format(ExceptionMessages.ResourceManager.GetString(id, _loc), args);
+            return string.Format(GetString(id, _loc), args);
         }
 
         /// <summary>
@@ -117,7 +119,7 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         /// </returns>
         public static string DecodeMessageDefaultLocale(string id, params object[] args) 
         {
-            return string.Format(ExceptionMessages.ResourceManager.GetString(id, _loc), args);
+            return string.Format(GetString(id, _loc), args);
         }
 
         /// <summary>
@@ -143,7 +145,8 @@ namespace Org.Sdmxsource.Util.ResourceBundle
                 return id;
             }
 
-            return string.Format(ExceptionMessages.ResourceManager.GetString(id, _loc), args);
+            var format = GetString(id, _loc);
+            return string.Format(format, args);
         }
 
         /// <summary>
@@ -162,13 +165,29 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         /// The message
         /// </returns>
         public string ResolveMessage(string messageCode, CultureInfo locale, params object[] args) {
-            try 
+            try
             {
-                return string.Format(ExceptionMessages.ResourceManager.GetString(messageCode, locale), args);
-            } 
-            catch(Exception th) 
-            {
+                var format = GetString(messageCode, locale);
+                if (args != null && args.Length > 0)
+                {
+                    if (format != null)
+                    {
+                        return string.Format(format, args);
+                    }
+
+                    return messageCode + " - " + string.Join(" - ", args.Where(o => o != null).Select(o => o.ToString()));
+                }
+                
+                if (format != null)
+                {
+                    return format;
+                }
+
                 return messageCode;
+            }
+            catch (Exception th) 
+            {
+                return messageCode + " - " + th.Message;
             }
         }
 
@@ -183,7 +202,23 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         }
 
         #endregion
-        
+
+        /// <summary>
+        /// Gets the string.
+        /// </summary>
+        /// <param name="messageCode">The message code.</param>
+        /// <param name="locale">The locale.</param>
+        /// <returns>the message for this locale;otherwise null.</returns>
+        private static string GetString(string messageCode, CultureInfo locale)
+        {
+            var name = "ID" + messageCode;
+            if (locale == null)
+            {
+                return ExceptionMessages.ResourceManager.GetString(name);
+            }
+
+            return ExceptionMessages.ResourceManager.GetString(name, locale);
+        }
     }
 }
 

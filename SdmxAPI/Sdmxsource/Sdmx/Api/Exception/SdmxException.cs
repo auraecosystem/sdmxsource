@@ -259,7 +259,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                     return base.Message;
                 }
 
-                return this.GetMessage(this._exception, this._codeStr, this._args);
+                return string.Format("{0} - {1}", base.Message, this.GetMessage(this._exception, this._codeStr, this._args));
             }
         }
 
@@ -402,7 +402,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// </returns>
         public virtual string GetMessage(Exception nestedException, string code, object[] args)
         {
-            string nestedMessage = nestedException != null ? nestedException.Message : string.Empty;
+            string nestedMessage = nestedException != null ? nestedException.Message : base.Message;
 
             // if(th != null) {
             // nestedMessage = "Nested Message : " + th.getMessage();

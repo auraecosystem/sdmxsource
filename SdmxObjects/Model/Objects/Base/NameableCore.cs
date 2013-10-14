@@ -14,6 +14,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using System.Collections.ObjectModel;
     using System.Xml.Serialization;
 
+    using log4net;
+
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -33,6 +35,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     public abstract class NameableCore : IdentifiableCore, INameableObject
     {
         #region Fields
+
+        /// <summary>
+        /// The _log
+        /// </summary>
+        private static readonly ILog _log = LogManager.GetLogger(typeof(NameableCore));
 
         /// <summary>
         ///   The description.
@@ -381,6 +388,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (this.name == null || this.name.Count == 0)
                 {
+                    _log.WarnFormat("No names found for structure '{0}' with id '{1}'", this.StructureType, this.Id);
                     throw new SdmxSemmanticException(ExceptionCode.StructureIdentifiableMissingName, this.StructureType + "  "+ this.Id);
                 }
 
