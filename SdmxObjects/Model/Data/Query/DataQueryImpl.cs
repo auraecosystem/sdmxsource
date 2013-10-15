@@ -72,10 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         public DataQueryImpl(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager)
         {
             this._lastUpdated = dataQuery.UpdatedAfter;
-            if (dataQuery.QueryDetail != null)
-            {
-                this._dataQueryDetail = dataQuery.QueryDetail;
-            }
+            this._dataQueryDetail = dataQuery.QueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
 
             this._firstNObs = dataQuery.FirstNObservations;
             this._lastNObs = dataQuery.LastNObsertations;
@@ -151,7 +148,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             IDataStructureObject dataStructure, IDataflowObject dataflow, DataQueryDetail dataQueryDetail)
         {
             this._dataStructure = dataStructure;
-            this._dataQueryDetail = dataQueryDetail;
+            this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
             this._dataflow = dataflow;
             ValidateQuery();
         }
@@ -233,7 +230,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             }
             this._dataflow = dataflow;
             this._lastUpdated = lastUpdated;
-            this._dataQueryDetail = dataQueryDetail;
+            this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
             this._dimensionAtObservation = dimensionAtObservation;
             this._firstNObs = firstNObs;
             this._lastNObs = lastNObs;
@@ -255,10 +252,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             this._dataStructure = dataStructure;
             this._lastUpdated = lastUpdated;
-            if (dataQueryDetail != null)
-            {
-                this._dataQueryDetail = dataQueryDetail;
-            }
+            this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
             if (orderAsc)
             {
                 this._firstNObs = maxObs;
@@ -287,8 +281,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                     sdmxDateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.Date);
                 }
                 //TODO: move to fluent interface
-                this._dataQuerySelectionGroups.Add(
-                    new DataQuerySelectionGroupImpl(selections, sdmxDateFrom, sdmxDateTo));
+                this._dataQuerySelectionGroups.Add(new DataQuerySelectionGroupImpl(selections, sdmxDateFrom, sdmxDateTo));
             }
             ValidateQuery();
         }
@@ -336,10 +329,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         {
             this._dataStructure = dataStructure;
             this._lastUpdated = lastUpdated;
-            if (dataQueryDetail != null)
-            {
-                this._dataQueryDetail = dataQueryDetail;
-            }
+            this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
             if (orderAsc)
             {
                 this._firstNObs = maxObs;
