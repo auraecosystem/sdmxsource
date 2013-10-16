@@ -81,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// The error message
         /// </param>
         public SdmxSemmanticException(string errorMessage)
-            : base(errorMessage, SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.NoResultsFound))
+            : base(errorMessage, SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SemanticError))
         {
 	    }
 
