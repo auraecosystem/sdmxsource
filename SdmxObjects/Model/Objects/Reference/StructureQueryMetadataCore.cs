@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     string value = queryParameters[key];
                     if (key.Equals("detail", StringComparison.OrdinalIgnoreCase))
                     {
-                        if (!Enum.TryParse(value, out structureQueryDetail))
+                        if (!Enum.TryParse(value, true, out this.structureQueryDetail))
                         {
                             throw new SdmxSemmanticException("unable to parse value for key " + key);
                         }
