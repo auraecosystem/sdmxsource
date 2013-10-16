@@ -334,14 +334,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             {
                 if (!value.Equals(ALL))
                 {
-                    string[] split = value.Split('\\');
+                    // NOTE in .NET Split does not accept regex like in Java.
+                    string[] split = value.Split('.');
 
                     foreach (string currentKey  in  split)
                     {
                         ISet<string> selectionsList = new HashSet<string>();
                         queryList.Add(selectionsList);
 
-                        foreach (string currentSelection  in  Regex.Split(currentKey, "\\+"))
+                        // NOTE in .NET Split does not accept regex like in Java.
+                        foreach (string currentSelection in currentKey.Split('+'))
                         {
                             if (ObjectUtil.ValidString(currentSelection))
                             {
@@ -400,31 +402,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 /* foreach */
                 foreach (string key  in  paramsDict.Keys)
                 {
-                    if (key.Equals("startPeriod", StringComparison.InvariantCultureIgnoreCase))
+                    if (key.Equals("startPeriod", StringComparison.OrdinalIgnoreCase))
                     {
                         SetStartPeriod(paramsDict[key]);
                     }
-                    else if (key.Equals("endPeriod", StringComparison.InvariantCultureIgnoreCase))
+                    else if (key.Equals("endPeriod", StringComparison.OrdinalIgnoreCase))
                     {
                         SetEndPeriod(paramsDict[key]);
                     }
-                    else if (key.Equals("updatedAfter", StringComparison.InvariantCultureIgnoreCase))
+                    else if (key.Equals("updatedAfter", StringComparison.OrdinalIgnoreCase))
                     {
                         this.SetUpdatedAfter(paramsDict[key]);
                     }
-                    else if (key.Equals("firstNObservations", StringComparison.InvariantCultureIgnoreCase))
+                    else if (key.Equals("firstNObservations", StringComparison.OrdinalIgnoreCase))
                     {
                         FirstXObs = paramsDict[key];
                     }
-                    else if (key.Equals("lastNObservations", StringComparison.InvariantCultureIgnoreCase))
+                    else if (key.Equals("lastNObservations", StringComparison.OrdinalIgnoreCase))
                     {
                         LastXObs = paramsDict[key];
                     }
-                    else if (key.Equals("dimensionAtObservation", StringComparison.InvariantCultureIgnoreCase))
+                    else if (key.Equals("dimensionAtObservation", StringComparison.OrdinalIgnoreCase))
                     {
                         DimensionAtObservation = paramsDict[key];
                     }
-                    else if (key.Equals("detail", StringComparison.InvariantCultureIgnoreCase))
+                    else if (key.Equals("detail", StringComparison.OrdinalIgnoreCase))
                     {
                         Detail = paramsDict[key];
                     }
