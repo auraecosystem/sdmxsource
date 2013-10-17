@@ -90,25 +90,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         OrderedOperatorEnumType.GreaterThanOrEqual, 
                         new OrderedOperator(
                         OrderedOperatorEnumType.GreaterThanOrEqual, 
-                        "greaterthanorequal")
+                        "greaterThanOrEqual")
                     }, 
                     {
                         OrderedOperatorEnumType.LessThanOrEqual, 
                         new OrderedOperator(
                         OrderedOperatorEnumType.LessThanOrEqual, 
-                        "lessthanorequal")
+                        "lessThanOrEqual")
                     }, 
                     {
                         OrderedOperatorEnumType.GreaterThan, 
                         new OrderedOperator(
                         OrderedOperatorEnumType.GreaterThan, 
-                        "greaterthan")
+                        "greaterThan")
                     }, 
                     {
                         OrderedOperatorEnumType.LessThan, 
                         new OrderedOperator(
                         OrderedOperatorEnumType.LessThan, 
-                        "lessthan")
+                        "lessThan")
                     }, 
                     {
                         OrderedOperatorEnumType.Equal, 
@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         OrderedOperatorEnumType.NotEqual, 
                         new OrderedOperator(
                         OrderedOperatorEnumType.NotEqual, 
-                        "notequal")
+                        "notEqual")
                     }
                 };
 
