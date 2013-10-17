@@ -13,6 +13,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
     using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -114,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             if (dataQuery.QueryList.Count > 0)
             {
                 int i = 0;
-                foreach (IDimension dimension in _dataStructure.GetDimensions(SdmxStructureEnumType.Dimension))
+                foreach (IDimension dimension in this._dataStructure.GetDimensions(SdmxStructureEnumType.Dimension).OrderBy(dimension => dimension.Position))
                 {
                     if (dataQuery.QueryList.Count <= i)
                     {
