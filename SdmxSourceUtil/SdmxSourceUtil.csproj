@@ -162,6 +162,7 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Sdmxsource\Util\ResourceBundle\MessageDecoder.cs" />
+    <Compile Include="Sdmxsource\Util\Url\UriUtils.cs" />
     <Compile Include="Sdmxsource\Util\VersionableUtil.cs">
       <SubType>Code</SubType>
     </Compile>
