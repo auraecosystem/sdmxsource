@@ -380,10 +380,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             get
             {
                 IList<IComponent> components = base.Components;
-                components.AddAll(this._crossSectionalAttachDataSet);
-                components.AddAll(this._crossSectionalAttachGroup);
-                components.AddAll(this._crossSectionalAttachObservation);
-                components.AddAll(this._crossSectionalAttachSection);
+                components.AddAll(this.CrossSectionalMeasures);
                 return components;
             }
         }
