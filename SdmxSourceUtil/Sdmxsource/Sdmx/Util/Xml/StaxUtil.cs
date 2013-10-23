@@ -461,7 +461,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
 
         /// <summary>
         /// Moves the parser position forward to the next instance of the node with the given name
-        /// This just calls <see cref="XmlReader.ReadToFollowing(string)"/>. Use <see cref="XmlReader.ReadToFollowing(string)"/> instead.
         /// </summary>
         /// <param name="parser">The xml reader
         /// </param>
@@ -471,25 +470,23 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
         /// <returns>
         /// True if the <paramref name="nodeName"/> was found; otherwise false
         /// </returns>
-        [Obsolete("This just calls XmlReader.ReadToFollowing(). Use XmlReader.ReadToFollowing() instead.")]
         public static bool SkipToNode(XmlReader parser, string nodeName)
         {
-            return parser.ReadToFollowing(nodeName);
+            while (parser.Read())
+            {
+                switch (parser.NodeType)
+                {
+                    case XmlNodeType.Element:
+                        if (parser.LocalName.Equals(nodeName))
+                        {
+                            return true;
+                        }
 
-            ////while (parser.Read())
-            ////{
-            ////  switch (parser.NodeType)
-            ////  {
-            ////      case XmlNodeType.Element:
-            ////          if (parser.LocalName.Equals(nodeName))
-            ////          {
-            ////              parser.Skip();
-            ////              return true;
-            ////          }
-            ////          break;
-            ////  }
-            ////}
-            ////return false;
+                        break;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>

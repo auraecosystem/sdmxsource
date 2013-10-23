@@ -233,14 +233,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
 
             using (Stream stream = sourceData.InputStream)
             {
-                using (XmlReader reader = XmlReader.Create(stream))
+                using (XmlReader reader = XmlReader.Create(stream, new XmlReaderSettings() { IgnoreComments = true, IgnoreWhitespace = true, IgnoreProcessingInstructions = true }))
                 {
 
-                    reader.ReadStartElement();
+                    reader.MoveToContent();
 
                     // Determine by the root node if it is a v2.1 DataQuery
-                    bool skippedHeader = StaxUtil.SkipToEndNode(reader, "Header");
-                    if (!skippedHeader)
+                    var rootStartEvent = reader.NodeType;
+                    if (rootStartEvent != XmlNodeType.Element)
                     {
                         throw new ArgumentException("Could not get root start element!");
                     }
@@ -256,7 +256,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                         return returnList;
                     }
 
-                    reader.ReadToFollowing("Query");
+                    StaxUtil.SkipToNode(reader, "Query");
 
                     // continue determine type by  Where elements after Query 
                     bool getOut = false;
@@ -274,14 +274,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                                 }
                                 else
                                 {
-                                    QueryMessageEnumType queryMessage;
-                                    if (Enum.TryParse(nodeName, true, out queryMessage))
+                                    var queryMessageType = QueryMessageType.ParseString(nodeName);
+                                    if (queryMessageType != null)
                                     {
-                                        returnList.Add(queryMessage);
-                                    }   
+                                        returnList.Add(queryMessageType.EnumType);
+                                    }
                                 
                                     reader.Skip();
-                                    }
+                                }
                                 break;
                             case XmlNodeType.EndElement:
                                 nodeName = reader.LocalName;
