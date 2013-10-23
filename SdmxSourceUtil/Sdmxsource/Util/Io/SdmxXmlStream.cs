@@ -11,7 +11,9 @@
 namespace Org.Sdmxsource.Util.Io
 {
     using System;
+    using System.Collections.Generic;
     using System.IO;
+    using System.Linq;
     using System.Xml;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -54,6 +56,11 @@ namespace Org.Sdmxsource.Util.Io
         /// The _writer.
         /// </summary>
         private readonly XmlWriter _writer;
+
+        /// <summary>
+        /// The _query message type
+        /// </summary>
+        private IList<QueryMessageEnumType> _queryMessageTypes;
 
         #endregion
 
@@ -195,6 +202,7 @@ namespace Org.Sdmxsource.Util.Io
                 this._messageType = xmlStream.MessageType;
                 this._sdmxVersion = xmlStream.SdmxVersion;
                 this._registryType = xmlStream.RegistryType;
+                this._queryMessageTypes = xmlStream.QueryMessageTypes;
             }
             else
             {
@@ -206,6 +214,11 @@ namespace Org.Sdmxsource.Util.Io
 
                 this._messageType = SdmxMessageUtil.GetMessageType(readableDataLocation);
                 this._registryType = this._messageType != MessageEnumType.RegistryInterface ? RegistryMessageEnumType.Null : SdmxMessageUtil.GetRegistryMessageType(readableDataLocation);
+                if (this._messageType == MessageEnumType.Query)
+                {
+                    this._queryMessageTypes = SdmxMessageUtil.GetQueryMessageTypes(readableDataLocation);
+                }
+            
                 this._reader = XMLParser.CreateSdmxMlReader(readableDataLocation.InputStream, this._sdmxVersion);
                 this.AddDisposable(this._reader);
             }
@@ -259,6 +272,17 @@ namespace Org.Sdmxsource.Util.Io
             get
             {
                 return this._messageType;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the query message type.
+        /// </summary>
+        public IList<QueryMessageEnumType> QueryMessageTypes
+        {
+            get
+            {
+                return this._queryMessageTypes;
             }
         }
 

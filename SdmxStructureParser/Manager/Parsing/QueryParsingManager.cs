@@ -10,6 +10,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
     using System.Xml;
 
     using log4net;
@@ -168,7 +169,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                 }
                 else if (schemaVersion == SdmxSchemaEnumType.VersionTwoPointOne)
                 {
-                    QueryMessageEnumType queryMessageType = (QueryMessageEnumType)dataLocation.MessageType; // Only one *Where element according to 2.1 Schema
+                    QueryMessageEnumType queryMessageType = dataLocation.QueryMessageTypes.FirstOrDefault(); // Only one *Where element according to 2.1 Schema
                     if (messageType != MessageEnumType.Query)
                     {
                         //TODO should this be IllegalArgumentException?

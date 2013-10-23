@@ -11,6 +11,7 @@
 namespace Org.Sdmxsource.Util.Io
 {
     using System;
+    using System.Collections.Generic;
     using System.Xml;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -40,6 +41,11 @@ namespace Org.Sdmxsource.Util.Io
         ///     Gets the message type.
         /// </summary>
         MessageEnumType MessageType { get; }
+
+        /// <summary>
+        ///     Gets the query message type.
+        /// </summary>
+        IList<QueryMessageEnumType> QueryMessageTypes { get; }
 
         /// <summary>
         ///     Gets the reader.
