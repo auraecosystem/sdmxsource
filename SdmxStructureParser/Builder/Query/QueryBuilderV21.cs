@@ -282,24 +282,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             if (timeRangeValueType.AfterPeriod != null)
             {
                 TimePeriodRangeType afterPeriod = timeRangeValueType.AfterPeriod;
-                startDate = new SdmxDateCore(afterPeriod.ToString());
+                startDate = new SdmxDateCore(afterPeriod.TypedValue.ToString());
                 startInclusive = afterPeriod.isInclusive;
             }
             else if (timeRangeValueType.BeforePeriod != null)
             {
                 TimePeriodRangeType beforePeriod = timeRangeValueType.BeforePeriod;
-                endDate = new SdmxDateCore(beforePeriod.ToString());
+                endDate = new SdmxDateCore(beforePeriod.TypedValue.ToString());
                 endInclusive = beforePeriod.isInclusive;
             }
             else
             { //case that range is set
                 range = true;
                 TimePeriodRangeType startPeriod = timeRangeValueType.StartPeriod;
-                startDate = new SdmxDateCore(startPeriod.ToString());
+                startDate = new SdmxDateCore(startPeriod.TypedValue.ToString());
                 startInclusive = startPeriod.isInclusive;
 
                 TimePeriodRangeType endPeriod = timeRangeValueType.EndPeriod;
-                endDate = new SdmxDateCore(endPeriod.ToString());
+                endDate = new SdmxDateCore(endPeriod.TypedValue.ToString());
                 endInclusive = endPeriod.isInclusive;
             }
 
