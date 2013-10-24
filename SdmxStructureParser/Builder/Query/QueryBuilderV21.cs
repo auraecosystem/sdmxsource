@@ -152,7 +152,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 id = BuildTextReference(null, queryIDType.@operator.ToString(), queryIDType.ToString());
             }
 
-            IComplexVersionReference versionRef = BuildVersionReference(maintainableWhere.Version.ToString(), maintainableWhere.VersionFrom, maintainableWhere.VersionTo);
+            IComplexVersionReference versionRef = BuildVersionReference(maintainableWhere.Version != null ? maintainableWhere.Version.ToString() : null, maintainableWhere.VersionFrom, maintainableWhere.VersionTo);
 
             SdmxStructureType structureType;
             if (maintainableWhere.type.Equals("OrganisationScheme"))
@@ -241,7 +241,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         {
             TertiaryBool returnLatest = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             string emptyCheckedString = null;
-            if (version != null && version.Trim().Length > 1)// StringUtils.hasText(version)) 
+            if (!string.IsNullOrWhiteSpace(version))
             {
                 if (version.Equals("*"))
                 {
