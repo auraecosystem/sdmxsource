@@ -346,7 +346,7 @@ namespace Org.Sdmxsource.XmlHelper
                 args.Exception.Message);
             Trace.WriteLine(message);
             _log.Warn(message, args.Exception);
-            throw args.Exception;
+            throw new SdmxSemmanticException(args.Exception, ExceptionCode.FailValidation);
         }
 
         #endregion
