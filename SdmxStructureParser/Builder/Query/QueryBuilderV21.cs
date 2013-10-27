@@ -142,14 +142,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             IComplexTextReference agencyId = null;
             if (agencyIDType != null)
             {
-                agencyId = BuildTextReference(null, agencyIDType.@operator.ToString(), agencyIDType.ToString());
+                agencyId = BuildTextReference(null, agencyIDType.@operator.ToString(), agencyIDType.TypedValue);
             }
 
             QueryIDType queryIDType = maintainableWhere.ID;
             IComplexTextReference id = null;
             if (queryIDType != null)
             {
-                id = BuildTextReference(null, queryIDType.@operator.ToString(), queryIDType.ToString());
+                id = BuildTextReference(null, queryIDType.@operator.ToString(), queryIDType.TypedValue.ToString());
             }
 
             IComplexVersionReference versionRef = BuildVersionReference(maintainableWhere.Version != null ? maintainableWhere.Version.ToString() : null, maintainableWhere.VersionFrom, maintainableWhere.VersionTo);
@@ -178,7 +178,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             IComplexTextReference nameRef = null;
             if (nameType != null)
             {
-                nameRef = BuildTextReference(nameType.lang, nameType.@operator.ToString(), nameType.ToString());
+                nameRef = BuildTextReference(nameType.lang, nameType.@operator.ToString(), nameType.TypedValue.ToString());
             }
 
 
@@ -186,7 +186,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             IComplexTextReference descriptionRef = null;
             if (descriptionType != null)
             {
-                descriptionRef = BuildTextReference(descriptionType.lang, descriptionType.@operator.ToString(), descriptionType.ToString());
+                descriptionRef = BuildTextReference(descriptionType.lang, descriptionType.@operator.ToString(), descriptionType.TypedValue.ToString());
             }
 
 
