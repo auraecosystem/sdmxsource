@@ -24,6 +24,7 @@ using TimeRangeCore = Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Co
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 {
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
 
     class DataQueryBuilderV21
     {
@@ -197,11 +198,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             IDataflowObject dataFlow = null;
             if (dataWhere.Dataflow != null && dataWhere.Dataflow.Count > 0)
             {
-                string dataFlowAgency = dataWhere.Dataflow[0].Ref.agencyID;
-                string dataFlowId = dataWhere.Dataflow[0].Ref.id;
+                var dataflowRefType = dataWhere.Dataflow[0].GetTypedRef<DataflowRefType>();
+                string dataFlowAgency = dataflowRefType.agencyID;
+                string dataFlowId = dataflowRefType.id;
                 string dataFlowVersion = "1.0";
-                if (dataWhere.Dataflow[0].Ref.version != null)
-                    dataFlowVersion = dataWhere.Dataflow[0].Ref.version;
+                if (dataflowRefType.version != null)
+                {
+                    dataFlowVersion = dataflowRefType.version;
+                }
 
                 IMaintainableRefObject flowRef = new MaintainableRefObjectImpl(dataFlowAgency, dataFlowId, dataFlowVersion);
                 dataFlow = structureRetrievalManager.GetDataflow(flowRef);
@@ -233,11 +237,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 
 		    if (dataWhere.DataStructure != null && dataWhere.DataStructure.Count > 0)
             {
-			    string dataStructureAgency = dataWhere.DataStructure[0].Ref.agencyID;
-			    string dataStructureId= dataWhere.DataStructure[0].Ref.id;
+                var refBaseType = dataWhere.DataStructure[0].GetTypedRef<DataStructureRefType>();
+                string dataStructureAgency = refBaseType.agencyID;
+			    string dataStructureId= refBaseType.id;
 			    string dataStructureVersion ="1.0";
-			    if (dataWhere.DataStructure[0].Ref.version != null)
-				    dataStructureVersion = dataWhere.DataStructure[0].Ref.version;
+			    if (refBaseType.version != null)
+				    dataStructureVersion = refBaseType.version;
 
 			    IMaintainableRefObject dsdRef = new MaintainableRefObjectImpl(dataStructureAgency, dataStructureId, dataStructureVersion);
 			    dataStructure = structureRetrievalManager.GetDataStructure(dsdRef);
@@ -271,11 +276,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 
             if (dataWhere.ProvisionAgreement != null && dataWhere.ProvisionAgreement.Count > 0)
             {
-                String praAgency = dataWhere.ProvisionAgreement[0].Ref.agencyID;
-                String praId = dataWhere.ProvisionAgreement[0].Ref.id;
+                var refBaseType = dataWhere.ProvisionAgreement[0].GetTypedRef<ProvisionAgreementRefType>();
+                String praAgency = refBaseType.agencyID;
+                String praId = refBaseType.id;
                 String praVersion = "1.0";
-                if (dataWhere.ProvisionAgreement[0].Ref.version != null)
-                    praVersion = dataWhere.ProvisionAgreement[0].Ref.version;
+                if (refBaseType.version != null)
+                    praVersion = refBaseType.version;
                 IMaintainableRefObject praRef = new MaintainableRefObjectImpl(praAgency, praId, praVersion);
                 provisionAgreement = structureRetrievalManager.GetProvisionAgreementObject(praRef);
                 if (provisionAgreement == null)
