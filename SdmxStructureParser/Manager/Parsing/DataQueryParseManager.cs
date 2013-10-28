@@ -182,47 +182,47 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         public IList<IComplexDataQuery> BuildComplexDataQuery(IReadableDataLocation dataQueryLocation, ISdmxObjectRetrievalManager beanRetrievalManager)
         {
             _log.Debug("DataParseManagerImpl.buildComplexDataQuery");
-            Stream inputStream = null;
 
             SdmxSchemaEnumType schemaVersion = SdmxMessageUtil.GetSchemaVersion(dataQueryLocation);
             LoggingUtil.Debug(_log, "Schema Version Determined to be : " + schemaVersion);
             XMLParser.ValidateXml(dataQueryLocation, schemaVersion);
 
-            inputStream = dataQueryLocation.InputStream;
-
-            switch (schemaVersion)
+            using (Stream inputStream = dataQueryLocation.InputStream)
+            using (var textReader = new StreamReader(inputStream))
             {
-                case SdmxSchemaEnumType.VersionOne:
-                    throw new ArgumentException("Build Complex Data Query concerns sdmx messages of schema version 2.1 ");
-                case SdmxSchemaEnumType.VersionTwo:
-                    throw new ArgumentException("Build Complex Data Query concerns sdmx messages of schema version 2.1 ");
-                case SdmxSchemaEnumType.VersionTwoPointOne:
-                    IList<QueryMessageEnumType> queryMessageTypes = SdmxMessageUtil.GetQueryMessageTypes(dataQueryLocation);
-                    QueryMessageEnumType queryMessageType = queryMessageTypes[0];
-                    if (queryMessageType.Equals(QueryMessageEnumType.GenericDataQuery))
-                    {
-                        GenericDataQuery queryV21 = GenericDataQuery.Parse(inputStream.ToString());
-                        return _dataQueryBuilder.BuildComplexDataQuery(queryV21.Content.BaseDataQueryType, beanRetrievalManager);
-                    }
-                    else if (queryMessageType.Equals(QueryMessageEnumType.GenericTimeSeriesDataQuery))
-                    {
-                        GenericTimeSeriesDataQuery queryV21 = GenericTimeSeriesDataQuery.Parse(inputStream.ToString());
-                        return _dataQueryBuilder.BuildComplexDataQuery(queryV21.Content.BaseDataQueryType, beanRetrievalManager);
-                    }
-                    else if (queryMessageType.Equals(QueryMessageEnumType.StructureSpecificDataQuery))
-                    {
-                        StructureSpecificDataQuery queryV21 = StructureSpecificDataQuery.Parse(inputStream.ToString());
-                        return _dataQueryBuilder.BuildComplexDataQuery(queryV21.Content.BaseDataQueryType, beanRetrievalManager);
-                    }
-                    else //if (queryMessageType.Equals(QueryMessageEnumType.StructureSpecificTimeSeriesDataQuery))
-                    {
-                        StructureSpecificTimeSeriesDataQuery queryV21 = StructureSpecificTimeSeriesDataQuery.Parse(inputStream.ToString());
-                        return _dataQueryBuilder.BuildComplexDataQuery(queryV21.Content.BaseDataQueryType, beanRetrievalManager);
-                    }
-                default:
-                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "buildComplexDataQuery in version " + schemaVersion);
+                switch (schemaVersion)
+                {
+                    case SdmxSchemaEnumType.VersionOne:
+                        throw new ArgumentException("Build Complex Data Query concerns sdmx messages of schema version 2.1 ");
+                    case SdmxSchemaEnumType.VersionTwo:
+                        throw new ArgumentException("Build Complex Data Query concerns sdmx messages of schema version 2.1 ");
+                    case SdmxSchemaEnumType.VersionTwoPointOne:
+                        IList<QueryMessageEnumType> queryMessageTypes = SdmxMessageUtil.GetQueryMessageTypes(dataQueryLocation);
+                        QueryMessageEnumType queryMessageType = queryMessageTypes[0];
+                        if (queryMessageType.Equals(QueryMessageEnumType.GenericDataQuery))
+                        {
+                            GenericDataQuery queryV21 = GenericDataQuery.Load(textReader);
+                            return this._dataQueryBuilder.BuildComplexDataQuery(queryV21.Content.BaseDataQueryType, beanRetrievalManager);
+                        }
+                        else if (queryMessageType.Equals(QueryMessageEnumType.GenericTimeSeriesDataQuery))
+                        {
+                            GenericTimeSeriesDataQuery queryV21 = GenericTimeSeriesDataQuery.Load(textReader);
+                            return this._dataQueryBuilder.BuildComplexDataQuery(queryV21.Content.BaseDataQueryType, beanRetrievalManager);
+                        }
+                        else if (queryMessageType.Equals(QueryMessageEnumType.StructureSpecificDataQuery))
+                        {
+                            StructureSpecificDataQuery queryV21 = StructureSpecificDataQuery.Load(textReader);
+                            return this._dataQueryBuilder.BuildComplexDataQuery(queryV21.Content.BaseDataQueryType, beanRetrievalManager);
+                        }
+                        else //if (queryMessageType.Equals(QueryMessageEnumType.StructureSpecificTimeSeriesDataQuery))
+                        {
+                            StructureSpecificTimeSeriesDataQuery queryV21 = StructureSpecificTimeSeriesDataQuery.Load(textReader);
+                            return this._dataQueryBuilder.BuildComplexDataQuery(queryV21.Content.BaseDataQueryType, beanRetrievalManager);
+                        }
+                    default:
+                        throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "buildComplexDataQuery in version " + schemaVersion);
+                }
             }
-
         }
 
         #endregion
