@@ -392,13 +392,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 referenceSpecificStructures = new List<SdmxStructureType>();
 
                 MaintainableObjectTypeListType specificObjects = references.SpecificObjects;
+
                 //domNode = specificObjects.getDomNode();
                 IEnumerable<XNode> childNodes = specificObjects.Untyped.DescendantNodes();
-                foreach (XNode item in childNodes)
+                foreach (XElement item in childNodes)
                 {
-                    if (item.ToString() != null && item.ToString().Length > 1)
+                    var tagName = item.Name.LocalName;
+                    if (!string.IsNullOrWhiteSpace(tagName))
                     {
-                        referenceSpecificStructures.Add(SdmxStructureType.ParseClass(item.ToString()));
+                        referenceSpecificStructures.Add(SdmxStructureType.ParseClass(tagName));
                     }
                 }
             }
