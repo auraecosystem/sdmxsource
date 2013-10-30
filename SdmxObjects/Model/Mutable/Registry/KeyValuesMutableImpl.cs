@@ -75,11 +75,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         public KeyValuesMutableImpl(IKeyValues immutable)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.KeyValues))
         {
-            this.values = new List<string>();
+            this.values = new List<string>(immutable.Values);
             this.cascadeList = new List<string>();
             this.id = immutable.Id;
-            immutable.Values.AddAll(this.values);
-
+            
             foreach (string each in this.values)
             {
                 if (immutable.IsCascadeValue(each))
