@@ -23,6 +23,8 @@ using TimeRangeCore = Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Co
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 {
+    using System.Globalization;
+
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
 
@@ -173,13 +175,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             if (dataWhere.DataSetID != null && dataWhere.DataSetID.Count > 0)
             {
                 datasetArray = new string[2];
-                datasetId = dataWhere.DataSetID[0].ToString();
+                datasetId = dataWhere.DataSetID[0].TypedValue;
                 datasetArray[0] = datasetId;
-                string sOperator = dataWhere.DataSetID[0].@operator.ToString();
-                if (sOperator != null)
+                var @operator = dataWhere.DataSetID[0].@operator;
+                if (@operator != null)
+                {
+                    string sOperator = @operator.ToString();
                     datasetIdOperator = sOperator;
+                }
                 else
+                {
                     datasetIdOperator = "equals";
+                }
+
                 datasetArray[1] = datasetIdOperator;
             }
             return datasetArray;
@@ -308,24 +316,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             if (timeRangeValueType.AfterPeriod != null)
             {
                 TimePeriodRangeType afterPeriod = timeRangeValueType.AfterPeriod;
-                startDate = new SdmxDateCore(afterPeriod.ToString());
+                startDate = new SdmxDateCore(afterPeriod.TypedValue.ToString());
                 startInclusive = afterPeriod.isInclusive;
             }
             else if (timeRangeValueType.BeforePeriod != null)
             {
                 TimePeriodRangeType beforePeriod = timeRangeValueType.BeforePeriod;
-                endDate = new SdmxDateCore(beforePeriod.ToString());
+                endDate = new SdmxDateCore(beforePeriod.TypedValue.ToString());
                 endInclusive = beforePeriod.isInclusive;
             }
             else
             { //case that range is set
                 range = true;
                 TimePeriodRangeType startPeriod = timeRangeValueType.StartPeriod;
-                startDate = new SdmxDateCore(startPeriod.ToString());
+                startDate = new SdmxDateCore(startPeriod.TypedValue.ToString());
                 startInclusive = startPeriod.isInclusive;
 
                 TimePeriodRangeType endPeriod = timeRangeValueType.EndPeriod;
-                endDate = new SdmxDateCore(endPeriod.ToString());
+                endDate = new SdmxDateCore(endPeriod.TypedValue.ToString());
                 endInclusive = endPeriod.isInclusive;
             }
             return new TimeRangeCore(range, startDate, endDate, startInclusive, endInclusive);
@@ -367,7 +375,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 foreach (NumericValue numerValue in compValue.NumericValue)
                 {
                     OrderedOperator orderedOperator = OrderedOperator.ParseString(numerValue.@operator.ToString());
-                    comValue = new ComplexComponentValueImpl(numerValue.ToString(), orderedOperator, compType);
+                    comValue = new ComplexComponentValueImpl(numerValue.TypedValue.ToString(CultureInfo.InvariantCulture), orderedOperator, compType);
                 }
             }
             //Time Value
@@ -376,7 +384,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 foreach (TimeValue timeValue in compValue.TimeValue)
                 {
                     OrderedOperator orderedOperator = OrderedOperator.ParseString(timeValue.@operator.ToString());
-                    comValue = new ComplexComponentValueImpl(timeValue.ToString(), orderedOperator, compType);
+                    comValue = new ComplexComponentValueImpl(timeValue.TypedValue.ToString(), orderedOperator, compType);
                 }
             }
             //Text Value applicable only for attribute and primary measure
@@ -387,7 +395,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     foreach (TextValue textValue in compValue.TextValue)
                     {
                         TextSearch textOperator = TextSearch.ParseString(textValue.@operator.ToString());
-                        comValue = new ComplexComponentValueImpl(textValue.ToString(), textOperator, compType);
+                        comValue = new ComplexComponentValueImpl(textValue.Content.TypedValue, textOperator, compType);
                     }
                 }
             }
@@ -395,10 +403,65 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             if (compValue.Value != null)
             {
                 OrderedOperator orderedOperator = OrderedOperator.ParseString(compValue.Value.@operator.ToString());
-                comValue = new ComplexComponentValueImpl(compValue.Value.ToString(), orderedOperator, compType);
+                comValue = new ComplexComponentValueImpl(compValue.Value.TypedValue, orderedOperator, compType);
             }
             return comValue;
         }
+
+        /**
+     * This method parses the value types of the incoming component value type, and returns the complex component value to construct in the selection
+     * @param compValue, either a dimension, time dimension, attribute or primary measure
+     * @param compType
+     * @return 
+     */
+        private IList<IComplexComponentValue> GetComplexComponentValues(DataStructureComponentValueQueryType compValue, SdmxStructureEnumType compType)
+        {
+            var compValues = new List<IComplexComponentValue>();
+
+            //Numeric Values
+            if (compValue.NumericValue != null)
+            {
+                foreach (NumericValue numerValue in compValue.NumericValue)
+                {
+                    OrderedOperator orderedOperator = OrderedOperator.ParseString(numerValue.@operator.ToString());
+                    compValues.Add(new ComplexComponentValueImpl(numerValue.TypedValue.ToString(CultureInfo.InvariantCulture), orderedOperator, compType));
+
+                }
+            }
+
+            //Time Value
+            if (compValue.TimeValue != null)
+            {
+                foreach (TimeValue timeValue in compValue.TimeValue)
+                {
+                    OrderedOperator orderedOperator = OrderedOperator.ParseString(timeValue.@operator.ToString());
+                    compValues.Add( new ComplexComponentValueImpl(timeValue.TypedValue.ToString(), orderedOperator, compType));
+                }
+            }
+
+            //Text Value applicable only for attribute and primary measure
+            if (compType.Equals(SdmxStructureEnumType.PrimaryMeasure) || compType.Equals(SdmxStructureEnumType.DataAttribute))
+            {
+                if (compValue.TextValue != null)
+                {
+                    foreach (TextValue textValue in compValue.TextValue)
+                    {
+                        TextSearch textOperator = TextSearch.ParseString(textValue.@operator.ToString());
+                        compValues.Add(new ComplexComponentValueImpl(textValue.Content.TypedValue, textOperator, compType));
+                    }
+                }
+            }
+            
+            //Value
+            if (compValue.Value != null)
+            {
+                OrderedOperator orderedOperator = OrderedOperator.ParseString(compValue.Value.@operator.ToString());
+                compValues.Add(new ComplexComponentValueImpl(compValue.Value.TypedValue, orderedOperator, compType));
+            }
+
+            return compValues;
+        }
+
 
         /**
 	     * Adds a selection value, either into an existing ComplexDataQuerySelection with the given concept, or a new DataQuerySelection if none exist with the given concept.
@@ -465,8 +528,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             {
                 foreach (PrimaryMeasureValueType measureValue in orType.PrimaryMeasureValue)
                 {
-                    IComplexComponentValue comValue = GetComplexComponentValue(measureValue, SdmxStructureEnumType.PrimaryMeasure);
-                    AddComponentSelection(complexSelections, measureValue.ID, comValue);
+                    var comValue = GetComplexComponentValues(measureValue, SdmxStructureEnumType.PrimaryMeasure);
+                    this.AddComponentSelection(complexSelections, measureValue.ID, comValue);
                 }
             }
             //add complex selections for time dimension
@@ -474,12 +537,32 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             {
                 foreach (TimeDimensionValueType timeValue in orType.TimeDimensionValue)
                 {
-                    IComplexComponentValue comValue = GetComplexComponentValue(timeValue, SdmxStructureEnumType.TimeDimension);
+                    var comValue = GetComplexComponentValues(timeValue, SdmxStructureEnumType.TimeDimension);
                     AddComponentSelection(complexSelections, timeValue.ID, comValue);
                 }
             }
             //TODO analyse to support in the future 
             //processParametersAndType(orType.getAndList(), complexSelections);		
+        }
+
+        private void AddComponentSelection(ISet<IComplexDataQuerySelection> complexSelections, string conceptId, IList<IComplexComponentValue> comValue)
+        {
+            foreach (IComplexDataQuerySelection selection in complexSelections)
+            {
+                if (selection.ComponentId.Equals(conceptId))
+                {
+                    foreach (var value in comValue)
+                    {
+                        // TODO fix this. We need mutable IComplexDataQuerySelection...
+                        ((ComplexDataQuerySelectionImpl)selection).AddValue(value);
+                    }
+
+                    return;
+                }
+            }
+
+            IComplexDataQuerySelection newSelection = new ComplexDataQuerySelectionImpl(conceptId, comValue);
+            complexSelections.Add(newSelection);
         }
 
         ///**
@@ -570,26 +653,82 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             if (dataWhere.PrimaryMeasureValue != null && (dataWhere.PrimaryMeasureValue.Count > 0))
             {
                 PrimaryMeasureValueType primaryMeasure = dataWhere.PrimaryMeasureValue[0];
-                IComplexComponentValue complexValue = GetComplexComponentValue(primaryMeasure, SdmxStructureEnumType.PrimaryMeasure);
-                primaryMeasureValues.Add(complexValue);
+                var complexValues = GetComplexComponentValues(primaryMeasure, SdmxStructureEnumType.PrimaryMeasure);
+                foreach (var complexValue in complexValues)
+                {
+                    primaryMeasureValues.Add(complexValue);
+                }
             }
             //time dimension
             if (dataWhere.TimeDimensionValue != null && dataWhere.TimeDimensionValue.Count > 0)
             {
                 TimeDimensionValueType timeValue = dataWhere.TimeDimensionValue[0];
-                IComplexComponentValue complexValue = GetComplexComponentValue(timeValue, SdmxStructureEnumType.TimeDimension);
-                //according to xsd there exists one Time Dimension, thus we cannot define a range
-                if (complexValue.OrderedOperator.Equals(OrderedOperatorEnumType.GreaterThan)
-                        || complexValue.OrderedOperator.Equals(OrderedOperatorEnumType.GreaterThanOrEqual)
-                        || complexValue.OrderedOperator.Equals(OrderedOperatorEnumType.Equal))
+                var complexValues = GetComplexComponentValues(timeValue, SdmxStructureEnumType.TimeDimension);
+
+                if (complexValues != null && complexValues.Count > 0)
                 {
-                    dateFromOperator = complexValue.OrderedOperator;
-                    dateFrom = new SdmxDateCore(complexValue.Value);
-                }
-                else
-                {
-                    dateToOperator = complexValue.OrderedOperator;
-                    dateTo = new SdmxDateCore(complexValue.Value);
+                    var complexValue = complexValues[0];
+                    switch (complexValue.OrderedOperator.EnumType)
+                    {
+                        case OrderedOperatorEnumType.GreaterThan:
+                        case OrderedOperatorEnumType.GreaterThanOrEqual:
+                        case OrderedOperatorEnumType.Equal:
+                            dateFromOperator = complexValue.OrderedOperator;
+                            dateFrom = new SdmxDateCore(complexValue.Value);
+                            if (complexValues.Count == 2)
+                            {
+                                dateTo = new SdmxDateCore(complexValues[1].Value);
+                                dateToOperator = complexValues[1].OrderedOperator;
+                            }
+
+                            break;
+                        default:
+                            dateToOperator = complexValue.OrderedOperator;
+                            dateTo = new SdmxDateCore(complexValue.Value);
+                            if (complexValues.Count == 2)
+                            {
+                                dateFrom = new SdmxDateCore(complexValues[1].Value);
+                                dateFromOperator = complexValues[1].OrderedOperator;
+                            }
+
+                            break;
+                    }
+
+                    if (complexValues.Count == 2)
+                    {
+                        if (dateFrom != null && dateFrom.IsLater(dateTo))
+                        {
+                            // interchange dates if not the correct order
+                            var tempDate = dateTo;
+                            dateTo = dateFrom;
+                            dateFrom = tempDate;
+                            var tempOperator = dateToOperator;
+                            dateToOperator = dateFromOperator;
+                            dateFromOperator = tempOperator;
+                        }
+
+                        // cases when same operator is used
+                        if (dateToOperator.Equals(dateFromOperator))
+                        {
+                            switch (dateToOperator.EnumType)
+                            {
+                                case OrderedOperatorEnumType.GreaterThan:
+                                case OrderedOperatorEnumType.GreaterThanOrEqual:
+
+                                    // only the greatest date is considered
+                                    dateFrom = dateTo;
+                                    dateTo = null;
+                                    break;
+                                case OrderedOperatorEnumType.LessThan:
+                                case OrderedOperatorEnumType.LessThanOrEqual:
+
+                                    // only the lowest date is considered
+                                    dateTo = dateFrom;
+                                    dateFrom = null;
+                                    break;
+                            }
+                        }
+                    }
                 }
             }
             //dimensions
