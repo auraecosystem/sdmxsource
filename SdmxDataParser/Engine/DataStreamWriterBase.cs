@@ -490,7 +490,13 @@ namespace Estat.Sri.SdmxDataParser.Engine
             if (header != null)
             {
                 this.TryWriteAttribute(AttributeNameTable.publicationPeriod, header.PublicationPeriod);
-                this.TryWriteAttribute(AttributeNameTable.publicationYear, header.PublicationYear);
+
+                // PublicationYear seems to default to -1.
+                if (header.PublicationYear > 0)
+                {
+                    this.TryWriteAttribute(AttributeNameTable.publicationYear, header.PublicationYear);
+                }
+
                 this.TryWriteAttribute(AttributeNameTable.validFrom, header.ValidFrom);
                 this.TryWriteAttribute(AttributeNameTable.validTo, header.ValidTo);
 
