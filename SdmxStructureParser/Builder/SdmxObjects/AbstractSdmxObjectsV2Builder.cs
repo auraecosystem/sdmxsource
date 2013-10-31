@@ -541,7 +541,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                                 {
                                     if (dim.MeasureDimension)
                                     {
-                                        mapping.Add(dim.Id, dim.Representation.Representation);
+                                        if (!mapping.ContainsKey(dim.Id))
+                                        {
+                                            mapping.Add(dim.Id, dim.Representation.Representation);
+                                        }
+
                                         dim.Representation.Representation = cocneptSchemeRef;
                                     }
                                 }
