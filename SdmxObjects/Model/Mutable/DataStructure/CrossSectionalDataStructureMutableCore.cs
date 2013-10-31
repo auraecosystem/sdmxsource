@@ -12,6 +12,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
     using System;
     using System.Collections.Generic;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -116,6 +117,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             foreach (ICrossSectionalMeasure measure in objTarget.CrossSectionalMeasures)
             {
                 this._crossSectionalMeasures.Add(new CrossSectionalMeasureMutableCore(measure));
+            }
+
+            foreach (var dimension in objTarget.GetDimensions(SdmxStructureEnumType.MeasureDimension))
+            {
+                var codelistForMeasureDimension = objTarget.GetCodelistForMeasureDimension(dimension.Id);
+                if (codelistForMeasureDimension != null)
+                {
+                    this._measureCodelistMapping[dimension.Id] = codelistForMeasureDimension.CreateMutableInstance();
+                }
+                
             }
         }
 
