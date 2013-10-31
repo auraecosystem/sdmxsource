@@ -175,12 +175,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 		    }
 		    if(dateFrom != null) 
             {
-                AppendParam(firstAppend, "startPeriod", DateUtil.FormatDate(dateFrom), sb);
+                AppendParam(firstAppend, "startPeriod", DateUtil.FormatDate(dateFrom.Value, TimeFormatEnumType.Date), sb);
 			    firstAppend = false;
 		    }
 		    if(dateTo != null) 
             {
-                AppendParam(firstAppend, "endPeriod", DateUtil.FormatDate(dateTo), sb);
+                AppendParam(firstAppend, "endPeriod", DateUtil.FormatDate(dateTo.Value, TimeFormatEnumType.Date), sb);
 			    firstAppend = false;
 		    }
 		    return sb.ToString();
