@@ -436,7 +436,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         public virtual ICrossReference GetCodelistForMeasureDimension(string dimensionId)
         {
-            return this._codelistMap[dimensionId];
+            ICrossReference codelistRef;
+            if (this._codelistMap.TryGetValue(dimensionId, out codelistRef))
+            {
+                return codelistRef;
+            }
+
+            return null;
         }
 
         /// <summary>
