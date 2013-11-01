@@ -209,7 +209,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         {
             get
             {
-                return NameTableCache.GetElementName(ElementNameTable.CompactData);
+                return NameTableCache.GetElementName(IsTwoPointOne ? ElementNameTable.StructureSpecificData : ElementNameTable.CompactData);
             }
         }
 
