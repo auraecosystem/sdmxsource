@@ -85,14 +85,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             this._dataflow = retrievalManager.GetDataflow(dataQuery.FlowRef.MaintainableReference);
             if (_dataflow == null)
             {
-                throw new SdmxSemmanticException("Data Flow could not be found for query : " + dataQuery.FlowRef);
+                throw new SdmxNoResultsException("Data Flow could not be found for query : " + dataQuery.FlowRef);
             }
 
             this._dataStructure =
                 retrievalManager.GetDataStructure(_dataflow.DataStructureRef.MaintainableReference);
             if (_dataStructure == null)
             {
-                throw new SdmxSemmanticException("DSD could not be found for query : " + _dataflow.DataStructureRef);
+                throw new SdmxNoResultsException("DSD could not be found for query : " + _dataflow.DataStructureRef);
             }
 
             ISet<IDataProvider> dataProviders = new HashSet<IDataProvider>();
