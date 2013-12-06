@@ -106,7 +106,6 @@ Global
 		{ED9DCC4E-68DF-4724-BFF1-A77F948EA648}.DebugTest|Mixed Platforms.Build.0 = DebugTest|Any CPU
 		{ED9DCC4E-68DF-4724-BFF1-A77F948EA648}.DebugTest|x86.ActiveCfg = DebugTest|Any CPU
 		{ED9DCC4E-68DF-4724-BFF1-A77F948EA648}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{ED9DCC4E-68DF-4724-BFF1-A77F948EA648}.Release|Any CPU.Build.0 = Release|Any CPU
 		{ED9DCC4E-68DF-4724-BFF1-A77F948EA648}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
 		{ED9DCC4E-68DF-4724-BFF1-A77F948EA648}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{ED9DCC4E-68DF-4724-BFF1-A77F948EA648}.Release|x86.ActiveCfg = Release|Any CPU
@@ -323,7 +322,6 @@ Global
 		{CA0B7842-EBB1-4A4E-B404-9011E1624C27}.DebugTest|Mixed Platforms.Build.0 = DebugTest|Any CPU
 		{CA0B7842-EBB1-4A4E-B404-9011E1624C27}.DebugTest|x86.ActiveCfg = DebugTest|Any CPU
 		{CA0B7842-EBB1-4A4E-B404-9011E1624C27}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{CA0B7842-EBB1-4A4E-B404-9011E1624C27}.Release|Any CPU.Build.0 = Release|Any CPU
 		{CA0B7842-EBB1-4A4E-B404-9011E1624C27}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
 		{CA0B7842-EBB1-4A4E-B404-9011E1624C27}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{CA0B7842-EBB1-4A4E-B404-9011E1624C27}.Release|x86.ActiveCfg = Release|Any CPU
