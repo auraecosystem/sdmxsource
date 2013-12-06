@@ -365,6 +365,9 @@
     <Content Include="tests\v20\QUESTIONNAIRE_MSD_v0.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="tests\v20\response.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="tests\v20\SDMX_Query_Type_A_NO_TRANS.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

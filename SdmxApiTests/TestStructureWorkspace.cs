@@ -79,6 +79,7 @@ namespace SdmxApiTests
         [TestCase("tests/v20/SubmitRegistrationResponse.xml")]
         [TestCase("tests/v20/SubmitStructureRequest.xml")]
         [TestCase("tests/v20/SubmitStructureResponse.xml")]
+        [TestCase("tests/v20/response.xml")]
         [TestCase("tests/v20/SubmitSubscriptionRequest.xml", ExpectedException = typeof(SdmxNotImplementedException))] // unsuported schema version 2
         [TestCase("tests/v20/SubmitSubscriptionResponse.xml", ExpectedException = typeof(SdmxNotImplementedException))] // unsuported schema version 2
         public void TestIStructureParsingManagerV20(string file)
