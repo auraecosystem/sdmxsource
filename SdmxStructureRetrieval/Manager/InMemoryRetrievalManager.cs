@@ -151,6 +151,17 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// <param name="objects">
         /// The beans 0.
         /// </param>
+        public InMemoryRetrievalManager(ISdmxObjects objects)
+            : this(objects, (IStructureParsingManager)null)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="InMemoryRetrievalManager"/> class.
+        /// </summary>
+        /// <param name="objects">
+        /// The beans 0.
+        /// </param>
         /// <param name="structureParsingManager">
         /// The structure Parsing Manager.
         /// </param>
