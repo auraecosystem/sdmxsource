@@ -45,7 +45,7 @@ namespace ReUsingExamples.Structure
                 // 3. Get the IStructureWorkspace
                 IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(dataLocation);
 
-                // 4. Get the ISdmxObjects with resolving cross-references.
+                // 4. Get the ISdmxObjects without resolving cross-references.
                 ISdmxObjects structureObjects = structureWorkspace.GetStructureObjects(false);
 
                 if (structureObjects == null)
