@@ -36,11 +36,12 @@ namespace Chapter2ReadingStructures
         /// <summary>
         /// Test unit for <see cref="ReadingStructures.readStructures"/> 
         /// </summary>
-        [Test]
-        public void TestResolveStructuresMain()
+        [TestCase("tests/v21/codelists_concepts.xml", "tests/v21/dsd.xml")]
+        [TestCase("tests/v21/Structures_codelists_concepts.xml", "tests/v21/Structures_dsd_dataflow.xml")]
+        public void TestResolveStructuresMain(string dependencies, string structure)
         {
             ResolveStructures resolv = new ResolveStructures();
-            resolv.resolveStructures("tests/v21/codelists_concepts.xml", "tests/v21/dsd.xml", SdmxSchemaEnumType.VersionTwoPointOne);
+            resolv.resolveStructures(dependencies, structure, SdmxSchemaEnumType.VersionTwoPointOne);
         }
     }
 }

@@ -532,6 +532,12 @@
     <Content Include="tests\v21\structures.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="tests\v21\Structures_codelists_concepts.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tests\v21\Structures_dsd_dataflow.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="tests\v21\Structure\test-sdmxv2.1-CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
