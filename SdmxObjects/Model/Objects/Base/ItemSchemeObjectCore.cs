@@ -355,7 +355,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         /// Get composites internal.
         /// </summary>
-        public new ISet<ISdmxObject> GetCompositesInternal() 
+        //// NOTE In Java it is public. It is probably a bug in Java. Do not make this method "public new" else it will break a lot of things. 
+        //// It should be an "override" method.
+        protected override ISet<ISdmxObject> GetCompositesInternal() 
         {
 		  ISet<ISdmxObject> composites = base.GetCompositesInternal();
 		  base.AddToCompositeSet(items, composites);
