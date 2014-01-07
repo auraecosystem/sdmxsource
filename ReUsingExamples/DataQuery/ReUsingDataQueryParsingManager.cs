@@ -30,6 +30,8 @@ namespace ReUsingExamples.DataQuery
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+    using Org.Sdmxsource.Sdmx.Structureretrieval.Manager;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Util.Io;
 
     /// <summary>
@@ -50,7 +52,19 @@ namespace ReUsingExamples.DataQuery
             // 1. initialize the ISdmxObjectRetrievalManager we will use for retrieving Dataflow and DSD. 
             // Depending on the implementation, they could be retrieved from the registry or mapping store.
             // but in this example we used a simple implementation which retrieves them from files.
-            ISdmxObjectRetrievalManager retrievalManager = new TestRetrievalManager("ESTAT+SSTSCONS_PROD_M+2.0.xml", "ESTAT+STS+2.0.xml");
+            IStructureParsingManager parsingManager = new StructureParsingManager();
+            ISdmxObjects objects = new SdmxObjectsImpl();
+            using (IReadableDataLocation location = new FileReadableDataLocation("ESTAT+STS+2.0.xml"))
+            {
+                objects.Merge(parsingManager.ParseStructures(location).GetStructureObjects(false));
+            }
+
+            using (IReadableDataLocation location = new FileReadableDataLocation("ESTAT+SSTSCONS_PROD_M+2.0.xml"))
+            {
+                objects.Merge(parsingManager.ParseStructures(location).GetStructureObjects(false));
+            }
+
+            ISdmxObjectRetrievalManager retrievalManager = new InMemoryRetrievalManager(objects);
 
             // 2. initialize the IDataQueryParseManager implementation. 
             IDataQueryParseManager parseManager = new DataQueryParseManager(SdmxSchemaEnumType.VersionTwo);
