@@ -48,7 +48,7 @@ namespace Chapter2ReadingStructures
 			ResolutionSettings settings = new ResolutionSettings(ResolveExternalSetting.Resolve, ResolveCrossReferences.ResolveExcludeAgencies);
 								
 			IStructureWorkspace workspace = spm.ParseStructures(dsdRdl, settings, retManager);
-			ISdmxObjects sdmxObjects = workspace.GetStructureObjects(false);
+			ISdmxObjects sdmxObjects = workspace.GetStructureObjects(true);
 			
 			ISet<IMaintainableObject> maintainables =  sdmxObjects.GetAllMaintainables();
 			foreach (IMaintainableObject m in maintainables) {
