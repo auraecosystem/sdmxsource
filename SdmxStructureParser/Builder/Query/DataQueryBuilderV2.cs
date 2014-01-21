@@ -211,6 +211,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     throw new SdmxException("Data Structure not found: " + dsdRef, SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.NoResultsFound));
                 }
 
+                // TODO check if DSD is v2.0 compatible
+                if (!dataStructureBean.IsCompatible(SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwo)))
+                {
+                    throw new SdmxSemmanticException("DataStructure used for this dataflow is not SDMX v2.0 compatible.");
+                }
+
+                var convertedDataQuerySelectionGroups = ConvertConceptIdToComponentId(this._dataQuerySelectionGroups, dataStructureBean);
+
                 // FUNC Data Provider
                 return new DataQueryImpl(
                     dataStructureBean,
@@ -221,12 +229,56 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     null,
                     dataflow,
                     null,
-                    this._dataQuerySelectionGroups);
+                    convertedDataQuerySelectionGroups);
             }
 
             #endregion
 
             #region Methods
+
+            /// <summary>
+            /// Converts the concept identifier to component identifier.
+            /// </summary>
+            /// <param name="dataQuerySelectionGroups">The data query selection groups.</param>
+            /// <param name="dataStructureBean">The data structure bean.</param>
+            /// <returns>The selections groups with concept i</returns>
+            private static ISet<IDataQuerySelectionGroup> ConvertConceptIdToComponentId(IEnumerable<IDataQuerySelectionGroup> dataQuerySelectionGroups, IDataStructureObject dataStructureBean)
+            {
+                // build
+                IDictionary<string, string> idDictionary = new Dictionary<string, string>(StringComparer.Ordinal);
+                foreach (var component in dataStructureBean.Components)
+                {
+                    if (!string.Equals(component.Id, component.ConceptRef.ChildReference.Id))
+                    {
+                        idDictionary.Add(component.ConceptRef.ChildReference.Id, component.Id);
+                    }
+                }
+
+                ISet<IDataQuerySelectionGroup> newDataQuerySelectionGroups = new HashSet<IDataQuerySelectionGroup>();
+
+                foreach (var dataQuerySelectionGroup in dataQuerySelectionGroups)
+                {
+                    ISet<IDataQuerySelection> selections = new HashSet<IDataQuerySelection>();
+                    foreach (var dataQuerySelection in dataQuerySelectionGroup.Selections)
+                    {
+                        string componentId;
+                        if (idDictionary.TryGetValue(dataQuerySelection.ComponentId, out componentId))
+                        {
+                            IDataQuerySelection newSelection = dataQuerySelection.HasMultipleValues ? new DataQueryDimensionSelectionImpl(componentId, dataQuerySelection.Values) : new DataQueryDimensionSelectionImpl(componentId, dataQuerySelection.Value);
+                            selections.Add(newSelection);
+                        }
+                        else
+                        {
+                            selections.Add(dataQuerySelection);
+                        }
+                    }
+
+                    newDataQuerySelectionGroups.Add(new DataQuerySelectionGroupImpl(selections, dataQuerySelectionGroup.DateFrom, dataQuerySelectionGroup.DateTo));
+                }
+
+                return newDataQuerySelectionGroups;
+            }
+
 
             /// <summary>
             /// Adds a selection value, either into an existing DataQuerySelection with the given concept, or a new DataQuerySelection if none exist with the given concept.
