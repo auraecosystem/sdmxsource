@@ -9,6 +9,7 @@
 namespace SdmxApiTests
 {
     using System.Collections.Generic;
+    using System.IO;
     using System.Linq;
     using System.Text;
     using System.Xml.Linq;
@@ -26,10 +27,13 @@ namespace SdmxApiTests
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory;
     using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.Query;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+    using Org.Sdmxsource.Sdmx.Structureretrieval.Manager;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Util.Io;
 
 
@@ -84,8 +88,8 @@ namespace SdmxApiTests
             IDataflowObject dataflowObject;
             IDataStructureObject dataStructureObject;
 
-            dataQueryParseManager = new DataQueryParseManager(SdmxSchemaEnumType.VersionTwo);
-            parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwo);
+            dataQueryParseManager = new DataQueryParseManager(SdmxSchemaEnumType.Null);
+            parsingManager = new StructureParsingManager();
             beanRetrivalManager = new Mock<ISdmxObjectRetrievalManager>();
 
             using (var fileDataFlowReadableDataLocation = new FileReadableDataLocation(FileDataFlow))
@@ -196,6 +200,30 @@ namespace SdmxApiTests
             }
         }
 
+        [TestCase("tests/v21/query/SOAPUI_HC01-300k-Query-failed.xml","tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
+        [TestCase("tests/v21/query/TC_HC01-Query_failed.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
+        [TestCase("tests/v21/query/TC_HC01-Query_working.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
+        public void TestDataQueryParserManagerV21(string file,string dataflowFile, string dsdFile)
+        {
+            ISdmxObjects objects = new SdmxObjectsImpl();
+            using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dataflowFile))
+            {
+                var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
+                objects.Merge(structureWorkspace.GetStructureObjects(false));
+            }
+            using (IReadableDataLocation readableDataLocation = new FileReadableDataLocation(dsdFile))
+            {
+                var structureWorkspace = this.parsingManager.ParseStructures(readableDataLocation);
+                objects.Merge(structureWorkspace.GetStructureObjects(false));
+            }
+
+            var retrievalManager = new InMemoryRetrievalManager(objects);
+            using (var fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                var dataQuery = this.dataQueryParseManager.BuildComplexDataQuery(fileReadableDataLocation, retrievalManager);
+                Assert.IsNotEmpty(dataQuery);
+            }
+        }
         [TestCase("tests/v20/DataQuery/TC-1.3.1.2_SSTSCONS_PROD_QT_StartTime_Q.xml")]
         [TestCase("tests/v20/DataQuery/TC-1.3.2.1_SSTSCONS_PROD_MT_TimeRange_M.xml")]
         [TestCase("tests/v20/DataQuery/TC-1.3.2.2_SSTSCONS_PROD_MT_StartTime_M.xml")]
