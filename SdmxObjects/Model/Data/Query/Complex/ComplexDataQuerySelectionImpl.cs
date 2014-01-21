@@ -99,13 +99,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 
 	    public override bool Equals(Object obj) 
         {
-		    if (obj.GetType() == typeof(IComplexDataQuerySelection)) 
+	        var selection = obj as IComplexDataQuerySelection;
+	        if (selection != null) 
             {
-			    if (this.ComponentId.Equals(((IComplexDataQuerySelection)obj).ComponentId)) 
+			    if (this.ComponentId.Equals(selection.ComponentId)) 
                 {
-				    if (this.Values.ContainsAll(((IComplexDataQuerySelection)obj).Values))
+				    if (this.Values.SetEquals(selection.Values))
                     {
-					    if ( ((IComplexDataQuerySelection)obj).Values.ContainsAll(this.Values)) 
+					    if ( selection.Values.ContainsAll(this.Values)) 
                         {
 						    return true;
 					    }

@@ -13,11 +13,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
     {
         #region Fields
 
-        private string _value;
+        private readonly string _value;
 
-	    private TextSearch _textOperator;
+	    private readonly TextSearch _textOperator;
 
-	    private OrderedOperator _orderedOperator;
+	    private readonly OrderedOperator _orderedOperator;
 
         #endregion
 
@@ -78,28 +78,43 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         #endregion
 
         #region Public Methods and Operators
-        
-        public bool Equals(Object obj)
+
+        /// <summary>
+        /// Determines whether the specified <see cref="T:System.Object"/> is equal to the current <see cref="T:System.Object"/>.
+        /// </summary>
+        /// <returns>
+        /// true if the specified <see cref="T:System.Object"/> is equal to the current <see cref="T:System.Object"/>; otherwise, false.
+        /// </returns>
+        /// <param name="obj">The object to compare with the current object. </param><filterpriority>2</filterpriority>
+        public override bool Equals(object obj)
         {
-            if (obj.GetType() == typeof(IComplexComponentValue)
-                    && ((IComplexComponentValue)obj).Value.Equals(this._value)
-                    && ((IComplexComponentValue)obj).OrderedOperator.Equals(this._orderedOperator)
-                    && ((IComplexComponentValue)obj).TextSearchOperator.Equals(this._textOperator))
-            {
-                return true;
-            }
-            else
-            {
-                return false;
-            }
+            var value = obj as IComplexComponentValue;
+            return value != null
+                   && value.Value.Equals(this._value)
+                   && value.OrderedOperator.Equals(this._orderedOperator)
+                   && value.TextSearchOperator.Equals(this._textOperator);
+        }
+
+        /// <summary>
+        /// Serves as a hash function for a particular type. 
+        /// </summary>
+        /// <returns>
+        /// A hash code for the current <see cref="T:System.Object"/>.
+        /// </returns>
+        /// <filterpriority>2</filterpriority>
+        public override int GetHashCode() 
+        {
+		    return this.ToString().GetHashCode();
 	    }
 
-	    public int GetHashCode() 
-        {
-		    return ToString().GetHashCode();
-	    }
-
-	    public string ToString() 
+        /// <summary>
+        /// Returns a string that represents the current object.
+        /// </summary>
+        /// <returns>
+        /// A string that represents the current object.
+        /// </returns>
+        /// <filterpriority>2</filterpriority>
+        public override string ToString() 
         {
 		    StringBuilder sb = new StringBuilder();
 		    sb.Append("Operator");
