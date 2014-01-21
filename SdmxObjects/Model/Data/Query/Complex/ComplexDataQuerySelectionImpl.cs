@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 		    this._values.Add(value);
 	    }
 
-	    public bool Equals(Object obj) 
+	    public override bool Equals(Object obj) 
         {
 		    if (obj.GetType() == typeof(IComplexDataQuerySelection)) 
             {
@@ -115,12 +115,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 		    return false;
 	    }
 
-	    public int GetHashCode() 
+	    public override int GetHashCode() 
         {
 		    return ToString().GetHashCode();
 	    }
 	
-	    public string ToString() 
+	    public override string ToString() 
         {
 		    StringBuilder sb = new StringBuilder();
 		    sb.Append("");
