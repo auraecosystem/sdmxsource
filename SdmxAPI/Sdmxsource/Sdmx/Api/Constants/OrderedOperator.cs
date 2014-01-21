@@ -234,7 +234,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
 
             throw new SdmxSemmanticException("Unknown Parameter " + str + " allowed parameters: " + sb.ToString());
+        }
 
+        /// <summary>
+        /// Returns a string that represents the current object.
+        /// </summary>
+        /// <returns>
+        /// A string that represents the current object.
+        /// </returns>
+        public override string ToString()
+        {
+            return this._ordOperator;
         }
 
         #endregion

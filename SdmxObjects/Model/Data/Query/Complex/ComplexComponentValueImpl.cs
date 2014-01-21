@@ -9,6 +9,8 @@ using Org.Sdmxsource.Sdmx.Api.Exception;
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 {
+    using Org.Sdmxsource.Util;
+
     public class ComplexComponentValueImpl : IComplexComponentValue
     {
         #region Fields
@@ -90,9 +92,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         {
             var value = obj as IComplexComponentValue;
             return value != null
-                   && value.Value.Equals(this._value)
-                   && value.OrderedOperator.Equals(this._orderedOperator)
-                   && value.TextSearchOperator.Equals(this._textOperator);
+                   && string.Equals(value.Value, this._value)
+                   && Equals(value.OrderedOperator, this._orderedOperator)
+                   && Equals(value.TextSearchOperator, this._textOperator);
         }
 
         /// <summary>
@@ -119,12 +121,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 		    StringBuilder sb = new StringBuilder();
 		    sb.Append("Operator");
 		    sb.Append(" : ");
-		    if (_textOperator != null)
-			    sb.Append(_textOperator.ToString());
-		    if (_orderedOperator != null)
-			    sb.Append(_orderedOperator.ToString());
-		    sb.Append("applied upon ");
-		    sb.Append(_value);
+            if (this._textOperator != null)
+            {
+                sb.Append(this._textOperator);
+            }
+            if (this._orderedOperator != null)
+            {
+                sb.Append(this._orderedOperator);
+            }
+            sb.Append("applied upon ");
+            sb.Append(_value);
 		    return sb.ToString();
         }
 
