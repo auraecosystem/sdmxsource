@@ -226,7 +226,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
 
             gesmesWriter.Write(this.TimeFormatRange);
 
-            string prefixSeparator = GesmesConstants.PlusSeparator.ToString(CultureInfo.InvariantCulture);
+            string plusSeparator = GesmesConstants.PlusSeparator.ToString(CultureInfo.InvariantCulture);
+            string prefixSeparator = GesmesConstants.ColonSeparator.ToString(CultureInfo.InvariantCulture);
             int lastperiod = this._observations[0].TimePeriodValue;
 
             for (int i = 0; i < this._observations.Count; i++)
@@ -240,6 +241,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
 
                 lastperiod = observation.TimePeriodValue;
                 observation.StreamToGesmes(gesmesWriter, prefixSeparator);
+                prefixSeparator = plusSeparator;
             }
 
             gesmesWriter.WriteLine(GesmesConstants.SegmentSeparator);
