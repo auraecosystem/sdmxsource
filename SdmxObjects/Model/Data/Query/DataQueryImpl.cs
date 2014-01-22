@@ -288,6 +288,54 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="DataQueryImpl" /> class.
+        /// </summary>
+        /// <param name="dataStructure">The data structure.</param>
+        /// <param name="lastUpdated">The last updated.</param>
+        /// <param name="dataQueryDetail">The data query detail.</param>
+        /// <param name="firstNObs">The first asynchronous obs.</param>
+        /// <param name="lastNObs">The last asynchronous obs.</param>
+        /// <param name="dataProviders">The data providers.</param>
+        /// <param name="dataflow">The dataflow.</param>
+        /// <param name="dimensionAtObservation">The dimension at observation.</param>
+        /// <param name="selectionGroup">The selection group.</param>
+        public DataQueryImpl(
+            IDataStructureObject dataStructure,
+            ISdmxDate lastUpdated,
+            DataQueryDetail dataQueryDetail,
+            int? firstNObs,
+            int? lastNObs,
+            IEnumerable<IDataProvider> dataProviders,
+            IDataflowObject dataflow,
+            string dimensionAtObservation,
+            IEnumerable<IDataQuerySelectionGroup> selectionGroup)
+        {
+            this._dataStructure = dataStructure;
+            this._lastUpdated = lastUpdated;
+            this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
+            this._firstNObs = firstNObs;
+            this._lastNObs = lastNObs;
+            if (dataProviders != null)
+            {
+                this._dataProviders = new HashSet<IDataProvider>(dataProviders);
+            }
+            this._dataflow = dataflow;
+            this._dimensionAtObservation = dimensionAtObservation;
+
+            if (selectionGroup != null)
+            {
+                foreach (IDataQuerySelectionGroup dqsg in selectionGroup)
+                {
+                    if (dqsg != null)
+                    {
+                        this._dataQuerySelectionGroups.Add(dqsg);
+                    }
+                }
+            }
+            ValidateQuery();
+        }
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="DataQueryImpl"/> class.
         /// </summary>
         /// <param name="dataStructure">
