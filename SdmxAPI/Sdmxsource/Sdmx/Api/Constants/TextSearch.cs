@@ -191,6 +191,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         #region Public Methods and Operators
 
         /// <summary>
+        /// Implicit conversion from <see cref="TextSearchEnumType"/> to <see cref="TextSearch"/>
+        /// </summary>
+        /// <param name="enumType">The <see cref="TextSearchEnumType"/>.</param>
+        /// <returns>
+        /// the instance of <see cref="TextSearch"/> mapped to <paramref name="enumType"/>
+        /// </returns>
+        public static implicit operator TextSearch(TextSearchEnumType enumType)
+        {
+            return GetFromEnum(enumType);
+        }
+
+        /// <summary>
         /// Gets the instance of <see cref="TextSearch"/> mapped to <paramref name="enumType"/>
         /// </summary>
         /// <param name="enumType">

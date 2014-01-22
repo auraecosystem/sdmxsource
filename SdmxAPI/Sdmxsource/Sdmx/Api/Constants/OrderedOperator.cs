@@ -183,6 +183,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         #region Public Methods and Operators
 
         /// <summary>
+        /// Implicit convert the ordered operator
+        /// </summary>
+        /// <param name="enumType">The <c>Enum</c>.</param>
+        /// <returns>The ordered operator</returns>
+        public static implicit operator OrderedOperator(OrderedOperatorEnumType enumType)
+        {
+            return GetFromEnum(enumType);
+        }
+
+        /// <summary>
         /// Gets the instance of <see cref="OrderedOperator"/> mapped to <paramref name="enumType"/>
         /// </summary>
         /// <param name="enumType">

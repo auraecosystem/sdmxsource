@@ -67,5 +67,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         #endregion
+
+        /// <summary>
+        /// Attributes the specified constant type.
+        /// </summary>
+        /// <param name="constantType">Type of the constant.</param>
+        /// <returns></returns>
+        public static implicit operator T(BaseConstantType<T> constantType)
+        {
+            return constantType == null ? default(T) : constantType.EnumType;
+        }
     }
 }
