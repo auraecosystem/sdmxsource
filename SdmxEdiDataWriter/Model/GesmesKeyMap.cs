@@ -10,7 +10,12 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
 {
     using System;
     using System.Collections.Generic;
+    using System.Globalization;
+    using System.Runtime.Remoting.Messaging;
 
+    using log4net;
+
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Objects;
 
@@ -20,6 +25,11 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
     internal class GesmesKeyMap : Dictionary<string, int>
     {
         #region Fields
+
+        /// <summary>
+        /// The log
+        /// </summary>
+        private static readonly ILog _log = LogManager.GetLogger(typeof(GesmesKeyMap));
 
         /// <summary>
         ///     The DSD
@@ -43,9 +53,27 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
             var dimensions = new List<IDimension>(this._keyFamily.DimensionList.Dimensions);
             dimensions.Sort((x, y) =>
                 {
+                    if (Equals(x, y))
+                    {
+                        return 0;
+                    }
+
+                    if (x.TimeDimension == y.TimeDimension && x.FrequencyDimension == y.FrequencyDimension)
+                    {
+                        return x.CompareTo(y);
+                    }
+
+
                     // time dimension is always last
                     if (x.TimeDimension)
                     {
+                        if (y.TimeDimension)
+                        {
+                            var errorMessage = string.Format(CultureInfo.InvariantCulture, "Two TimeDimensions {0} {1}", x, y);
+                            _log.Error(errorMessage);
+                            throw new SdmxSemmanticException(errorMessage);
+                        }
+
                         return 1;
                     }
 
@@ -57,6 +85,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
                     // freq dimension is always first
                     if (x.FrequencyDimension)
                     {
+                        if (y.FrequencyDimension)
+                        {
+                            var errorMessage = string.Format(CultureInfo.InvariantCulture, "Two Frequencies {0} {1}", x, y);
+                            _log.Error(errorMessage);
+                            throw new SdmxSemmanticException(errorMessage);
+                        }
+
                         return -1;
                     }
 
@@ -65,7 +100,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
                         return 1;
                     }
 
-                    return Comparer<int>.Default.Compare(x.Position, y.Position);
+                    return x.CompareTo(y);
                 });
             for (int i = 0; i < dimensions.Count; i++)
             {
