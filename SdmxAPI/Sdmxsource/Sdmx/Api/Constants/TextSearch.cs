@@ -91,31 +91,31 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         TextSearchEnumType.StartsWith, 
                         new TextSearch(
                         TextSearchEnumType.StartsWith, 
-                        "startswith")
+                        "startsWith")
                     }, 
                     {
                         TextSearchEnumType.EndsWith, 
                         new TextSearch(
                         TextSearchEnumType.EndsWith, 
-                        "endswith")
+                        "endsWith")
                     }, 
                     {
                         TextSearchEnumType.DoesNotContain, 
                         new TextSearch(
                         TextSearchEnumType.DoesNotContain, 
-                        "doesnotcontain")
+                        "doesNotContain")
                     }, 
                     {
                         TextSearchEnumType.DoesNotStartWith, 
                         new TextSearch(
                         TextSearchEnumType.DoesNotStartWith, 
-                        "doesnotstartwith")
+                        "doesNotStartWith")
                     }, 
                     {
                         TextSearchEnumType.DoesNotEndWith, 
                         new TextSearch(
                         TextSearchEnumType.DoesNotEndWith, 
-                        "doesnotendwith")
+                        "doesNotEndWith")
                     }, 
                     {
                         TextSearchEnumType.Equal, 
@@ -127,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         TextSearchEnumType.NotEqual, 
                         new TextSearch(
                         TextSearchEnumType.NotEqual, 
-                        "notequal")
+                        "notEqual")
                     }
                 };
 
