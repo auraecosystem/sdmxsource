@@ -201,14 +201,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 IDataflowObject dataflow = structureRetrievalManager.GetDataflow(flowRef);
                 if (dataflow == null)
                 {
-                    throw new SdmxException("Dataflow not found: " + flowRef, SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.NoResultsFound));
+                    throw new SdmxNoResultsException("Dataflow not found: " + flowRef);
                 }
 
                 IMaintainableRefObject dsdRef = dataflow.DataStructureRef.MaintainableReference;
                 IDataStructureObject dataStructureBean = structureRetrievalManager.GetDataStructure(dsdRef);
                 if (dataStructureBean == null)
                 {
-                    throw new SdmxException("Data Structure not found: " + dsdRef, SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.NoResultsFound));
+                    throw new SdmxNoResultsException("Data Structure not found: " + dsdRef);
                 }
 
                 // TODO check if DSD is v2.0 compatible
