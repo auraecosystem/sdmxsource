@@ -26,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                throw new NotImplementedException();
+                return this._dataType;
             }
         }
 
