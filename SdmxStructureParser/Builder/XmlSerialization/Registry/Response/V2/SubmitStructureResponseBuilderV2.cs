@@ -68,9 +68,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         {
             var responseType = new RegistryInterface();
             RegistryInterfaceType regInterface = responseType.Content;
+            V2Helper.Header = regInterface;
             var returnType = new SubmitStructureResponseType();
             regInterface.SubmitStructureResponse = returnType;
-            V2Helper.Header = regInterface;
             ProcessMaintainable(returnType, errorBean, exception);
             return responseType;
         }
@@ -88,8 +88,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         {
             var responseType = new RegistryInterface();
             RegistryInterfaceType regInterface = responseType.Content;
-            var returnType = new SubmitStructureResponseType();
-            regInterface.SubmitStructureResponse = returnType;
 
             HeaderType headerType;
             if (beans.Header != null)
@@ -104,6 +102,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 V2Helper.SetHeader(headerType, beans);
             }
 
+            var returnType = new SubmitStructureResponseType();
+            regInterface.SubmitStructureResponse = returnType;
             ProcessMaintainables(returnType, beans.GetAllMaintainables());
             return responseType;
         }
