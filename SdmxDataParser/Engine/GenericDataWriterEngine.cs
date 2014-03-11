@@ -731,10 +731,10 @@ namespace Estat.Sri.SdmxDataParser.Engine
         private void WriteObservation21(string obsConcept)
         {
             this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.ObsDimension);
-            if (this.IsCrossSectional)
-            {
+            //if (this.IsCrossSectional)
+            //{
                 this.WriteAttributeString(AttributeNameTable.id, this.DimensionAtObservation);
-            }
+            //}
 
             this.WriteAttributeString(AttributeNameTable.value, obsConcept);
             this.WriteEndElement();
