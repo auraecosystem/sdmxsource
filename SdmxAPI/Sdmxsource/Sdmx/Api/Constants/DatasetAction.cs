@@ -172,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 concat = ", ";
             }
 
-            throw new ArgumentException("Unknown argument, allowed parameters are '" + sb + "'");
+            throw new ArgumentException("Unknown Dataset Action, allowed values are  '" + sb + "'");
         }
 
         /// <summary>

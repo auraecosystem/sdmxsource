@@ -27,6 +27,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
     /// </summary>
     public interface ISdmxSubscriptionRetrievalManager
     {
+
+        /// <summary>
+        /// Gets all the subscription count in the system..
+        /// </summary>
+        /// <value>
+        /// The subscription count.
+        /// </value>
+        int SubscriptionCount { get; }
+
         #region Public Methods and Operators
 
         /// <summary>

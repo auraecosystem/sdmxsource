@@ -12,6 +12,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base
 {
     #region Using directives
 
+    using System.Collections.Generic;
+
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     #endregion
@@ -24,9 +26,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base
         #region Public Properties
 
         /// <summary>
-        ///     Gets the built from.
+        ///     Gets the object that was used to build this object base.
         /// </summary>
         ISdmxObject BuiltFrom { get; }
+
+        /// <summary>
+        /// Gets the composite objects that were used to build this object base.
+        /// </summary>
+        /// <value>
+        /// The composite objects.
+        /// </value>
+        ISet<IMaintainableObject> CompositeObjects { get; }
 
         #endregion
     }

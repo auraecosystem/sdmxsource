@@ -79,15 +79,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         Uri StructureUrl { get; }
 
         /// <summary>
-        ///     Gets a value indicating whether the the structure is a stub.
-        ///     <p />
-        ///     A stub Object only contains Maintainable and Identifiable Attributes, not the composite Objects that are
-        ///     contained within the Maintainable
-        /// </summary>
-        /// <value> </value>
-        bool Stub { get; }
-
-        /// <summary>
         ///     Gets the version of this maintainable artifact, default version is 1.0
         ///     <p />
         ///     Version is a integer value with period '.' separators between integers, for example 1.2.3.19

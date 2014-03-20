@@ -42,6 +42,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         /// </summary>
         bool Partial { get; }
 
+        /// <summary>
+        /// Filters the items.
+        /// </summary>
+        /// <param name="filterIds">The filter ids.</param>
+        /// <param name="isKeepSet">if set to <c>true</c> [is keep set].</param>
+        /// <returns>A new <see cref="IItemSchemeObject{T}"/> with filtered items</returns>
+        IItemSchemeObject<T> FilterItems(IList<string> filterIds, bool isKeepSet);
+
         #endregion
     }
 }

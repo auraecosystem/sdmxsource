@@ -13,8 +13,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data
     #region Using directives
 
     using System;
+    using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     #endregion
 
@@ -69,6 +71,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data
         /// </summary>
         /// <value> </value>
         string ObservationValue { get; }
+
+        /// <summary>
+        /// Gets a copy of the annotations.
+        /// </summary>
+        /// <value>
+        /// The annotations.
+        /// </value>
+        IList<IAnnotation> Annotations { get; }
 
         #endregion
     }

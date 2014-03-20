@@ -35,44 +35,63 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         #region Constructors and Destructors
 
         /// <summary>
-        /// 
+        /// Initializes a new instance of the <see cref="CrossReferenceException"/> class.
         /// </summary>
-        /// <param name="crossReference">
-        /// The cross reference
-        /// </param>
+        /// <param name="crossReference">The cross reference</param>
         public CrossReferenceException(ICrossReference crossReference)
             : base(ExceptionCode.ReferenceErrorUnresolvable, crossReference.ReferencedFrom.GetParent<IIdentifiableObject>(true).Urn, crossReference.TargetUrn)
         {
-		    this._crossReference = crossReference;
-	    }
+            this._crossReference = crossReference;
+        }
 
         #endregion
 
 
         #region Public Properties
 
-    	/**
-	     * Returns the cross reference that could not be resolved
-	     * @return
-	     */
-	    public ICrossReference CrossReference 
+
+        /// <summary>
+        /// Gets the cross reference that could not be resolved.
+        /// </summary>
+        /// <value>
+        /// The cross reference.
+        /// </value>
+        public ICrossReference CrossReference 
         {
             get
             {
                 return this._crossReference;
             }
-	    }
+        }
 
 
-	    public override string ErrorType 
+        /// <summary>
+        /// Gets the error type.
+        /// </summary>
+        public override string ErrorType
         {
             get
             {
-		        return "Reference Exception";
+                return "Reference Exception";
             }
-	    }
+        }
 
         #endregion
 
+        /// <summary>
+        /// Gets the reference from identifier.
+        /// </summary>
+        /// <param name="crossReference">The cross reference.</param>
+        /// <returns>A string containing the URN or the <see cref="ISdmxObject"/> it referenced</returns>
+        public static string GetReferenceFromIdentifier(ICrossReference crossReference)
+        {
+            var parentIdentifiable = crossReference.ReferencedFrom.GetParent<IIdentifiableObject>(true);
+            if (parentIdentifiable != null)
+            {
+                return parentIdentifiable.Urn.ToString();
+            }
+
+            return crossReference.ReferencedFrom.ToString();
+        }
     }
 }

@@ -29,7 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.CrossReference
         #region Public Methods and Operators
 
         /// <summary>
-        /// Returns a list of MaintainableObjects that cross reference the structure(s) that match the reference parameter
+        /// Returns a set of MaintainableObjects that are cross referenced by the structure(s) that match the reference parameter
         /// </summary>
         /// <param name="structureReference">
         /// The structureReference  - What Do I Reference?
@@ -43,10 +43,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.CrossReference
         /// <returns>
         /// The MaintainableObjects
         /// </returns>
-        IList<IMaintainableObject> GetCrossReferencedStructures(IStructureReference structureReference, bool returnStub, params SdmxStructureType[] structures);
+        ISet<IMaintainableObject> GetCrossReferencedStructures(IStructureReference structureReference, bool returnStub, params SdmxStructureType[] structures);
 
         /// <summary>
-        /// Returns a list of MaintainableObject that are cross referenced by the given identifiable structure
+        /// Returns a set of MaintainableObject that are cross referenced by the given identifiable structure
         /// </summary>
         /// <param name="identifiable">
         /// The identifiable object to retrieve the references for - What Do I Reference?
@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.CrossReference
         /// <returns>
         /// The MaintainableObjects
         /// </returns>
-        IList<IMaintainableObject> GetCrossReferencedStructures(IIdentifiableObject identifiable, bool returnStub, params SdmxStructureType[] structures);
+        ISet<IMaintainableObject> GetCrossReferencedStructures(IIdentifiableObject identifiable, bool returnStub, params SdmxStructureType [] structures);
 
         #endregion
     }

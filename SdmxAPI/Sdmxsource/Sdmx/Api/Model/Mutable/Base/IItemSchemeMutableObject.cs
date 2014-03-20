@@ -42,12 +42,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         #region Public Methods and Operators
 
         /// <summary>
-        /// The add item.
+        /// Adds the item.
         /// </summary>
-        /// <param name="item">
-        /// The item.
-        /// </param>
+        /// <param name="item">The item.</param>
         void AddItem(T item);
+
+        /// <summary>
+        /// Removes the item with the given id, if it exists.
+        /// </summary>
+        /// <param name="id">The unique identifier.</param>
+        /// <returns>true if the item was successfully removed, false otherwise</returns>
+        bool RemoveItem(string id);
 
         /// <summary>
         /// Creates an item and adds it to the scheme

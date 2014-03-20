@@ -33,6 +33,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
         IAttributeListMutableObject AttributeList { get; set; }
 
         /// <summary>
+        /// Gets the attributes.this may return null or an empty list if none exist
+        /// </summary>
+        /// <value>
+        /// The attributes.
+        /// </value>
+        IList<IAttributeMutableObject> Attributes { get; }
+
+        /// <summary>
         ///     Gets or sets the dimension list.
         /// </summary>
         IDimensionListMutableObject DimensionList { get; set; }
@@ -66,7 +74,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
 
         #endregion
 
-
         #region Public Methods and Operators
 
         /// <summary>
@@ -78,49 +85,62 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
         void AddAttribute(IAttributeMutableObject attribute);
 
         /// <summary>
-        /// TODO
+        /// Adds the attribute.
         /// </summary>
-        /// <param name="conceptRef">
-        /// The concept reference
-        /// </param>
-        /// <param name="codelistRef">
-        /// The code list reference
-        /// </param>
+        /// <param name="conceptRef">The concept reference</param>
+        /// <param name="codelistRef">The code list reference</param>
         /// <returns>
         /// The attribute
         /// </returns>
         IAttributeMutableObject AddAttribute(IStructureReference conceptRef, IStructureReference codelistRef);
 
         /// <summary>
-        /// The add dimension.
+        /// Adds the dimension.
         /// </summary>
-        /// <param name="dimension">
-        /// The dimension.
-        /// </param>
+        /// <param name="dimension">The dimension.</param>
         void AddDimension(IDimensionMutableObject dimension);
 
         /// <summary>
-        /// 
+        /// Adds the dimension.
         /// </summary>
-        /// <param name="conceptRef"></param>
-        /// <param name="codelistRef"></param>
-        /// <returns></returns>
+        /// <param name="conceptRef">The concept preference.</param>
+        /// <param name="codelistRef">The codelist preference.</param>
+        /// <returns>The dimension that was created.</returns>
         IDimensionMutableObject AddDimension(IStructureReference conceptRef, IStructureReference codelistRef);
 
         /// <summary>
-        /// 
+        /// Adds the primary measure.
         /// </summary>
-        /// <param name="conceptRef"></param>
-        /// <returns></returns>
+        /// <param name="conceptRef">The concept preference.</param>
+        /// <returns>The primary measure created.</returns>
         IPrimaryMeasureMutableObject AddPrimaryMeasure(IStructureReference conceptRef);
 
         /// <summary>
-        /// The add group.
+        /// Adds the group.
         /// </summary>
-        /// <param name="group">
-        /// The group.
-        /// </param>
+        /// <param name="group">The group.</param>
         void AddGroup(IGroupMutableObject group);
+
+        /// <summary>
+        /// Removes the component  (dimension or attribute) with the given id
+        /// </summary>
+        /// <param name="id">The unique identifier.</param>
+        /// <returns>this instance</returns>
+        IDataStructureMutableObject RemoveComponent(string id);
+
+        /// <summary>
+        /// Gets the dimension.
+        /// </summary>
+        /// <param name="id">The unique identifier.</param>
+        /// <returns>Returns the dimension with the given id, or null if there is no match.</returns>
+        IDimensionMutableObject GetDimension(string id);
+
+        /// <summary>
+        /// Gets the attribute.
+        /// </summary>
+        /// <param name="id">The unique identifier.</param>
+        /// <returns> Returns the attribute with the given id, or null if there is no match.</returns>
+        IAttributeMutableObject GetAttribute(string id);
 
         #endregion
     }

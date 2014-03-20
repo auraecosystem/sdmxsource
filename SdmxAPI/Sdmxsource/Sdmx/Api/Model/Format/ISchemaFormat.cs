@@ -14,6 +14,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Format
     /// Defines a Schema format 
     /// </summary>
     public interface ISchemaFormat
-    {
+    { 
+        /// <summary>
+        /// Gets a string representation of the format, that can be used for auditing and debugging purposes.
+        /// <p/>
+        /// This is expected to return a not null response.
+        /// </summary>
+        string FormatAsString { get; }
     }
 }

@@ -17,8 +17,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
 
     using System;
     using System.Globalization;
+    using System.Runtime.Remoting.Messaging;
     using System.Runtime.Serialization;
     using System.Text;
+
+    using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Util;

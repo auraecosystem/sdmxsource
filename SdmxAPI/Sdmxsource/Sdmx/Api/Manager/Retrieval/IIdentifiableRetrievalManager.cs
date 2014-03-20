@@ -13,6 +13,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
     #region Using directives
 
     using System;
+    using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -28,6 +29,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         #region Public Methods and Operators
 
         /// <summary>
+        /// Returns the agency with the given Id, if the Agency is a child of another Agency (other then SDMX), then it should be a dot separated id, for 
+        /// example DEMO.SUBDEMO
+        /// </summary>
+        /// <param name="id">The unique identifier.</param>
+        /// <returns>agency, or null if none could be found with the supplied id</returns>
+        IAgency GetAgency(string id);
+
+        /// <summary>
+        /// Gets the identifiable objects.
+        /// </summary>
+        /// <typeparam name="T">The type of the identifiable objects to return.</typeparam>
+        /// <param name="structureReference">The structure reference.</param>
+        /// <returns>Returns a set of identifiable objects that match the structure reference, which may be a full or partial reference to a maintainable or identifiable</returns>
+        ISet<T> GetIdentifiableObjects<T>(IStructureReference structureReference) where T : IIdentifiableObject;
+        
+            /// <summary>
         /// Resolves an identifiable reference
         /// </summary>
         /// <param name="crossReference"> Crossreference object

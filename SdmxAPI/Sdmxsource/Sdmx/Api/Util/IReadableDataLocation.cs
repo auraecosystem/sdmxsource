@@ -34,6 +34,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Util
         /// </summary>
         Stream InputStream { get; }
 
+        /// <summary>
+        /// Gets the name. If this ReadableDataLocation originated from a file, then this will be the original file name, regardless of where the stream is held.
+        /// This may return null if it is not relevant.
+        /// </summary>
+        /// <value>
+        /// The name.
+        /// </value>
+        string Name { get; }
+
         #endregion
 
         #region Public Methods and Operators

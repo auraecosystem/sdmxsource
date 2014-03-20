@@ -18,6 +18,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
 
     #endregion
 
@@ -107,6 +108,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         /// <value> </value>
         int ObsPosition { get; }
 
+        /// <summary>
+        /// Gets the provision agreement that this data is for.
+        /// </summary>
+        /// <value>
+        /// The provision agreement.
+        /// </value>
+        /// <remarks>This is not guaranteed to return a ProvisionAgreementBean, as it may be unknown or not applicable, in this case null will be returned
+        /// Note this will return null unless there has been a call to <see cref="MoveNextDataset"/>, this Provision Agreement returned by this method call may change when reading a new dataset
+        /// </remarks>
+        IProvisionAgreementObject ProvisionAgreement { get; }
+
         #endregion
 
         #region Public Methods and Operators
@@ -155,10 +167,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         bool MoveNextObservation();
 
         /// <summary>
-        ///     Moves the read position back to the start of the Data Set (getKeyablePosition() moved back to -1)
+        ///     Moves the read position back to the start of the Data Set (<see cref="KeyablePosition"/> moved back to -1)
         /// </summary>
         void Reset();
 
+      
         #endregion
     }
 }

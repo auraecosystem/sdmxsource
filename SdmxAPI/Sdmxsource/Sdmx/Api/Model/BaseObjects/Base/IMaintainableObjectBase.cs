@@ -41,11 +41,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base
         bool Final { get; }
 
         /// <summary>
-        ///     Gets a value indicating whether stub.
-        /// </summary>
-        bool Stub { get; }
-
-        /// <summary>
         ///     Gets the version of this maintainable object
         /// </summary>
         /// <value> </value>

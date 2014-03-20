@@ -26,13 +26,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         #region Public Properties
 
         /// <summary>
-        ///     Gets the identifier of the dimension that the values are for
+        ///     Gets the identifier of the component that the values are for
         /// </summary>
         /// <value> </value>
         string Id { get; }
 
         /// <summary>
-        ///     Gets the time range that is being constrained, this is mutually exclusive with the getValues()
+        ///     Gets the time range that is being constrained, this is mutually exclusive with the <see cref="Values"/>
         /// </summary>
         /// <value> </value>
         ITimeRange TimeRange { get; }
@@ -40,10 +40,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         /// <summary>
         ///     Gets a copy of the list of the allowed / disallowed values in the constraint.
         ///     <p />
-        ///     This is mutually exclusive with the getTimeRange() method, and will return an empty list if getTimeRange() returns a non-null value
+        ///     This is mutually exclusive with the <see cref="TimeRange"/> method, and will return an empty list if <see cref="TimeRange"/> returns a non-null value
         /// </summary>
         /// <value> </value>
         IList<string> Values { get; }
+
+        /// <summary>
+        /// Gets the cascade values.
+        /// </summary>
+        /// <value>
+        /// Returns a list of all the values which are cascade values
+        /// </value>
+        IList<string> CascadeValues { get; }
 
         #endregion
 
@@ -51,15 +59,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
 
         /// <summary>
         /// Where the values are coded, and the codes have child codes, if a value if to be cascaded, then include all the child
-        ///     codes in the constraint for inclusion / exclusion
+        /// codes in the constraint for inclusion / exclusion
         /// </summary>
-        /// <param name="value_ren">
-        /// The value_ren.
-        /// </param>
+        /// <param name="value">The value.</param>
         /// <returns>
         /// true if the value is set to be cascaded
         /// </returns>
-        bool IsCascadeValue(string value_ren);
+        bool IsCascadeValue(string value);
 
         #endregion
     }

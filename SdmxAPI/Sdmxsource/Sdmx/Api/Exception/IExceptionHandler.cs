@@ -20,10 +20,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <summary>
         /// Handle exceptions that are thrown in the system
         /// </summary>
-        /// <param name="ex">
-        /// The SdmxException
-        /// </param>
-        void HandleException(SdmxException ex);
+        /// <param name="ex">The exception.</param>
+        /// <exception cref="System.Exception">When a limit is hit.</exception>
+        void HandleException(System.Exception ex);
 
         #endregion
     }

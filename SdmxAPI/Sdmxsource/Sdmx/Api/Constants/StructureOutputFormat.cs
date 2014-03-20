@@ -69,7 +69,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///   The csv.
         /// </summary>
-        Csv
+        Csv,
+
+        /// <summary>
+        /// The XLSX
+        /// </summary>
+        Xlsx
+        
+
     }
 
     /// <summary>
@@ -148,6 +155,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         StructureOutputFormatEnumType.Csv, 
                         new StructureOutputFormat(StructureOutputFormatEnumType.Csv, SdmxSchemaEnumType.Csv, false, false)
+                    }, 
+                    {
+                        StructureOutputFormatEnumType.Xlsx, 
+                        new StructureOutputFormat(StructureOutputFormatEnumType.Xlsx, SdmxSchemaEnumType.Xlsx, false, false)
                     }, 
                 };
 

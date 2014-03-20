@@ -60,6 +60,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme
         /// </param>
         new IConceptSchemeObject GetStub(Uri actualLocation, bool isServiceUrl);
 
+        /// <summary>
+        /// Gets the item by unique identifier.
+        /// </summary>
+        /// <param name="id">The unique identifier.</param>
+        /// <returns>Returns the concept by id, or null if there is no concept with the given id</returns>
+        IConceptObject GetItemById(string id);
+
         #endregion
     }
 }

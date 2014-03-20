@@ -17,6 +17,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Util;
 
     #endregion
 
@@ -45,7 +46,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping
         /// <summary>
         ///     Gets the value mappings.
         /// </summary>
-        IDictionary<string, string> ValueMappings { get; }
+        IDictionaryOfSets<string, string> ValueMappings { get; }
+
+        /// <summary>
+        /// Maps the component id to the component with the given value
+        /// </summary>
+        /// <param name="componentId">The component unique identifier.</param>
+        /// <param name="componentValue">The component value.</param>
+        void AddMapping(string componentId, string componentValue);
 
         #endregion
     }

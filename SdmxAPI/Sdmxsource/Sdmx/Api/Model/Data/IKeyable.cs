@@ -16,6 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 
     #endregion
@@ -107,6 +108,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data
         /// </summary>
         /// <value> </value>
         bool TimeSeries { get; }
+
+        /// <summary>
+        /// Gets a copy of the annotations.
+        /// </summary>
+        /// <value>
+        /// The annotations.
+        /// </value>
+        IList<IAnnotation> Annotations { get; } 
 
         #endregion
 

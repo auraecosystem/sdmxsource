@@ -57,9 +57,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         Csv,
 
         /// <summary>
-        /// Json
+        /// JSON
         /// </summary>
-        Json
+        Json,
+
+        /// <summary>
+        /// The XLSX
+        /// </summary>
+        Xlsx
     }
 
     /// <summary>
@@ -103,6 +108,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         SdmxSchemaEnumType.Json, 
                         new SdmxSchema(SdmxSchemaEnumType.Json, false)
+                    },
+                    {
+                        SdmxSchemaEnumType.Xlsx, 
+                        new SdmxSchema(SdmxSchemaEnumType.Xlsx, false)
                     }
                 };
 
@@ -225,6 +234,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     return "ECV";
                 case SdmxSchemaEnumType.Json:
                     return "JSON";
+                case SdmxSchemaEnumType.Xlsx:
+                    return "XLSX";
             }
 
             return this.EnumType.ToString();

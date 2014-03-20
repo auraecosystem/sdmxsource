@@ -23,30 +23,31 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
     public interface IContactMutableObject : IMutableObject
     {
         /// <summary>
-        /// Returns or sets the id of the contact
+        /// Gets or sets the id of the contact
         /// </summary>
         string Id { get; set; }
 
-        /**
-         * Returns the names of the contact
-         * @return list of names, or an empty list if none exist
-         */
         /// <summary>
-        /// 
+        /// Gets or sets the names of the contact.
         /// </summary>
-        IList<ITextTypeWrapperMutableObject> Name  { get; set; }
+        /// <value>
+        /// list of names, or an empty list if none exist
+        /// </value>
+        IList<ITextTypeWrapperMutableObject> Names { get; set; }
 
         /// <summary>
         /// Adds a new name to the list, creates a new list if it is null
         /// </summary>
-        /// <param name="name"></param>
+        /// <param name="name">The name.</param>
         void AddName(ITextTypeWrapperMutableObject name);
 
-       
         /// <summary>
-        /// Returns  or sets the roles of the contact
+        /// Gets or sets the roles of the contact
         /// </summary>
-        IList<ITextTypeWrapperMutableObject> Role { get; set; }
+        /// <value>
+        /// The roles.
+        /// </value>
+        IList<ITextTypeWrapperMutableObject> Roles { get; set; }
 
         /// <summary>
         /// Adds a new role to the list, creates a new list if it is null

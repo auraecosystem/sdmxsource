@@ -313,6 +313,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </summary>
         public const string XmlNs = "http://www.w3.org/XML/1998/namespace";
 
+        /// <summary>
+        /// The rest wild card
+        /// </summary>
+        public const string RestWildcard = "*";
+
         #endregion
 
         #region Static Fields

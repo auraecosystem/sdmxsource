@@ -39,10 +39,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         ISet<ICategorisationObject> GetCategorisations(IIdentifiableObject identifiable);
 
         /// <summary>
-        /// 
+        /// Gets the categorisations for category.
         /// </summary>
-        /// <param name="category"></param>
-        /// <returns></returns>
+        /// <param name="category">The category.</param>
+        /// <returns>all categorisations for the given category</returns>
         ISet<ICategorisationObject> GetCategorisationsForCategory(ICategoryObject category);
 
         /// <summary>
@@ -69,7 +69,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// </returns>
         ISet<ICategorisationObjectBase> GetCategorisationBaseObjectForCategory(ICategoryObject category, params SdmxStructureType[] includeTypes);
 
-
+        /// <summary>
+        /// Gets the categorizations for category scheme.
+        /// </summary>
+        /// <param name="scheme">The scheme.</param>
+        /// <returns>all categorizations for the given category scheme</returns>
+        ISet<ICategorisationObject> GetCategorisationsForCategoryScheme(ICategorySchemeObject scheme);
 
         #endregion
     }

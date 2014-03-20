@@ -17,6 +17,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Util;
 
     #endregion
 
@@ -45,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping
         /// <summary>
         ///     Gets the value mappings.
         /// </summary>
-        IDictionary<string, string> ValueMappings { get; }
+        IDictionaryOfSets<string, string> ValueMappings { get; }
 
         #endregion
     }

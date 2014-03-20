@@ -23,5 +23,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data
         /// If this is not describing an SDMX message then this will return null and the implementation class will be expected to expose additional methods to understand the data
         /// </summary>
         DataType SdmxDataFormat { get; }
+
+        /// <summary>
+        /// Gets a string representation of the format, that can be used for auditing and debugging purposes.
+        /// <p/>
+        /// This is expected to return a not null response.
+        /// </summary>
+        string FormatAsString { get; }
     }
 }

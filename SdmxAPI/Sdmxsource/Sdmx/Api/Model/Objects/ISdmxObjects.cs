@@ -174,6 +174,101 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// </summary>
         ISet<ISubscriptionObject> Subscriptions { get; }
 
+        /// <summary>
+        /// Gets a value indicating whether there are attachment constraints in this container
+        /// </summary>
+        bool HasAttachmentConstraints { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether there are agency schemes in this container
+        /// </summary>
+        bool HasAgenciesSchemes { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether there are content constraints in this container
+        /// </summary>
+        bool HasContentConstraintBeans { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether there are organisation unit schemes in this container
+        /// </summary>
+        bool HasOrganisationUnitSchemes { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether there are data consumer schemes in this container
+        /// </summary>
+        bool HasDataConsumerSchemes { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether there are dataflows in this container
+        /// </summary>
+        bool HasDataflows { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether there are data provider schemes in this container
+        /// </summary>
+        bool HasDataProviderSchemes { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether there are metadataflows in this container
+        /// </summary>
+        bool HasMetadataflows { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether there are category schemes in this container
+        /// </summary>
+        bool HasCategorySchemes { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether there are codelists in this container
+        /// </summary>
+        bool HasCodelists { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether there are hierarchical codelists in this container
+        /// </summary>
+        bool HasHierarchicalCodelists { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether there are categorisations in this container
+        /// </summary>
+        bool HasCategorisations { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether there are concept schemes in this container
+        /// </summary>
+        bool HasConceptSchemes { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether there are metadata structures in this container
+        /// </summary>
+        bool HasMetadataStructures { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether there are data structures in this container
+        /// </summary>
+        bool HasDataStructures { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether there are reporting taxonomies in this container
+        /// </summary>
+        bool HasReportingTaxonomys { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether there are structure sets in this container
+        /// </summary>
+        bool HasStructureSets { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether there are processes in this container
+        /// </summary>
+        bool HasProcesses { get; }
+
+        /// <summary>
+        /// Gets a value indicating whether there are provision agreements in this container
+        /// </summary>
+        bool HasProvisionAgreements { get; }
+
         #endregion
 
         #region Public Methods and Operators
@@ -384,15 +479,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         ISet<IAgency> GetAgencies(IMaintainableRefObject maintainableRefObject);
 
         /// <summary>
-        /// Gets all the agency schemes in this container that are maintained by the given agency, returns an empty set if no agencies exist
+        /// Gets the agency schemes in this container that are maintained by the given agency, returns null if no agencies exist
         /// </summary>
         /// <param name="agencyId">
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet{IAgencyScheme}"/> .
+        /// The <see cref="IAgencyScheme"/>; otherwise null if no agencies exist.
         /// </returns>
-        ISet<IAgencyScheme> GetAgenciesSchemes(string agencyId);
+        IAgencyScheme GetAgenciesScheme(string agencyId);
 
         /// <summary>
         /// Gets all the agency schemes in this container, returns an empty set if no agencies exist
@@ -549,15 +644,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         ISet<IContentConstraintObject> GetContentConstraintObjects(IMaintainableRefObject maintainableRefObject);
 
         /// <summary>
-        /// Gets all the data consumers in this container that are maintained by the given agency, returns an empty set if no data consumers exist
+        /// Gets all the data consumer scheme in this container that is maintained by the given agency, returns null if no data consumer scheme exists
         /// </summary>
         /// <param name="agencyId">
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet{IDataConsumerScheme}"/> .
+        /// The <see cref="IDataConsumerScheme"/> .
         /// </returns>
-        ISet<IDataConsumerScheme> GetDataConsumerSchemes(string agencyId);
+        IDataConsumerScheme GetDataConsumerScheme(string agencyId);
 
         /// <summary>
         /// Gets all the data consumers in this container, returns an empty set if no data consumers exist
@@ -571,15 +666,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         ISet<IDataConsumerScheme> GetDataConsumerSchemes(IMaintainableRefObject maintainableRefObject);
 
         /// <summary>
-        /// Gets all the data provider in this container that are maintained by the given agency, returns an empty set if no data providers exist
+        /// Returns the data provider scheme in this container that are maintained by the given agency, returns an empty set if no data provider scheme exist
         /// </summary>
         /// <param name="agencyId">
         /// The agency Id.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet{IDataProviderScheme}"/> .
+        /// The <see cref="IDataProviderScheme"/> .
         /// </returns>
-        ISet<IDataProviderScheme> GetDataProviderSchemes(string agencyId);
+        IDataProviderScheme GetDataProviderScheme(string agencyId);
 
         /// <summary>
         /// Gets all the data provider in this container, returns an empty set if no data providers exist
