@@ -257,7 +257,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType tt in contactType.Department)
                 {
                    // Only add departments that are non-null
-                    if (ObjectUtil.ValidString(tt.ToString()))
+                    if (ObjectUtil.ValidString(tt.TypedValue))
                     {
                         departments.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                     }
