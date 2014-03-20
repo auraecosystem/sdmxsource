@@ -63,11 +63,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         private TertiaryBool _isFinal;
 
         /// <summary>
-        ///   The is stub.
-        /// </summary>
-        private bool _isStub;
-
-        /// <summary>
         ///   The start date.
         /// </summary>
         private ISdmxDate _startDate;
@@ -114,7 +109,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             this._isFinal = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._isExternalReference = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this.IsStub = true;
             this._endDate = agencyScheme.EndDate;
             this._startDate = agencyScheme.StartDate;
             this._version = agencyScheme.Version;
@@ -190,7 +184,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._agencyId = itemMutableObject.AgencyId;
 
             // missing fix from 0.9.9
-            this._isStub = itemMutableObject.Stub;
             if (itemMutableObject.StartDate != null)
             {
                 this._startDate = new SdmxDateCore(itemMutableObject.StartDate, TimeFormatEnumType.DateTime);
@@ -209,6 +202,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (itemMutableObject.ExternalReference != null)
             {
                 this._isExternalReference = itemMutableObject.ExternalReference;
+            }
+
+            if (itemMutableObject.Stub)
+            {
+                this._isExternalReference = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.True);
             }
 
             if (itemMutableObject.ServiceURL != null)
@@ -636,27 +634,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        /// <summary>
-        ///   Gets or sets a value indicating whether the object is stub.
-        /// </summary>
-        public bool IsStub
-        {
-            get
-            {
-                return this._isStub;
-            }
-        
-            set
-            {
-                this._isStub = value;
-            }
-        }
 
         /// <summary>
         ///   Gets the is external reference.
         /// </summary>
         /// <returns> The <see cref="TertiaryBool" /> . </returns>
-        public virtual TertiaryBool IsExternalReference
+        public TertiaryBool IsExternalReference
         {
             get
             {
@@ -759,7 +742,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this._isExternalReference, maintainableObject.IsExternalReference))
+                if (!ObjectUtil.Equivalent(this._isExternalReference.IsTrue, maintainableObject.IsExternalReference.IsTrue))
                 {
                     return false;
                 }
@@ -780,7 +763,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            if (!ObjectUtil.Equivalent(this._isFinal, maintainableObject.IsFinal))
+            if (!ObjectUtil.Equivalent(this._isFinal.IsTrue, maintainableObject.IsFinal.IsTrue))
             {
                 return false;
             }
@@ -832,7 +815,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (this._isExternalReference.IsTrue)
             {
-                if (this._structureUrl == null)
+                if (this._structureUrl == null && this._serviceUrl == null)
                 {
                     throw new SdmxSemmanticException(ExceptionCode.ExternalStructureMissingUri);
                 }

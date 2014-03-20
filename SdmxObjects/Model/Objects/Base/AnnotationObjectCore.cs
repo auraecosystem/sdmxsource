@@ -372,38 +372,78 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject.StructureType.EnumType == SdmxStructureEnumType.Annotation)
+            if (sdmxObject == null)
             {
-                var annotation = (IAnnotation)sdmxObject;
-                if (!ObjectUtil.Equivalent(this._id, annotation.Id))
-                {
-                    return false;
-                }
-
-                if (!ObjectUtil.Equivalent(this._title, annotation.Title))
-                {
-                    return false;
-                }
-
-                if (!ObjectUtil.Equivalent(this._type, annotation.Type))
-                {
-                    return false;
-                }
-
-                if (!ObjectUtil.Equivalent(this.uri, annotation.Uri))
-                {
-                    return false;
-                }
-
-                if (!base.Equivalent(this._text, annotation.Text, includeFinalProperties))
-                {
-                    return false;
-                }
-
+                return false;
+            }
+            if (!includeFinalProperties)
+            {
+                //If we don't care about the final properties, then don't check this
                 return true;
             }
+            return this.Equals(sdmxObject);
+        }
 
-            return false;
+        /// <summary>
+        /// The equals.
+        /// </summary>
+        /// <param name="other">
+        /// The annotationObject. 
+        /// </param>
+        protected bool Equals(AnnotationObjectCore other)
+        {
+          if (other is AnnotationObjectCore)
+          {
+             AnnotationObjectCore annotation = (AnnotationObjectCore)other;
+             if (!string.Equals(this._id, annotation.Id))
+             {
+                 return false;
+             }
+             if (!string.Equals(this._title, annotation.Title))
+             {
+                 return false;
+             }
+
+             if (!string.Equals(this._type, annotation.Type))
+             {
+                 return false;
+             }
+             if (!string.Equals(this.uri, annotation.Uri))
+             {
+                 return false;
+             }
+             if (!base.Equivalent(this._text, annotation.Text, true))
+             {
+                 return false;
+             }
+             return true;
+         }
+         return false;
+        }
+
+        public override bool Equals(object obj)
+        {
+            if (ReferenceEquals(null, obj)) return false;
+            if (ReferenceEquals(this, obj)) return true;
+            if (obj.GetType() != this.GetType()) return false;
+            return Equals((AnnotationObjectCore) obj);
+        }
+
+        public override int GetHashCode()
+        {
+            unchecked
+            {
+                int hashCode = (_id != null ? _id.GetHashCode() : 0);
+                foreach (var tt in this._text) 
+                {
+                    hashCode = (hashCode * 397) ^ (tt.Locale != null ? tt.Locale.GetHashCode() : 0);
+                    hashCode = (hashCode * 397) ^ (tt.Value != null ? tt.Value.GetHashCode() : 0);
+                }
+                hashCode = (hashCode*397) ^ (_title != null ? _title.GetHashCode() : 0);
+                hashCode = (hashCode*397) ^ (_type != null ? _type.GetHashCode() : 0);
+                hashCode = (hashCode*397) ^ (uri != null ? uri.GetHashCode() : 0);
+                return hashCode;
+            }
         }
 
         #endregion

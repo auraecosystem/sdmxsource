@@ -25,9 +25,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     {
         private String id;
 
-        private IList<ITextTypeWrapperMutableObject> name = new List<ITextTypeWrapperMutableObject>();
+        private IList<ITextTypeWrapperMutableObject> names = new List<ITextTypeWrapperMutableObject>();
 
-        private IList<ITextTypeWrapperMutableObject> role = new List<ITextTypeWrapperMutableObject>();
+        private IList<ITextTypeWrapperMutableObject> roles = new List<ITextTypeWrapperMutableObject>();
 
         private IList<ITextTypeWrapperMutableObject> departments = new List<ITextTypeWrapperMutableObject>();
 
@@ -51,8 +51,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             this.id = contact.Id;
 
-            CopyTextTypes(contact.Name, name);
-            CopyTextTypes(contact.Role, role);
+            CopyTextTypes(contact.Name, names);
+            CopyTextTypes(contact.Role, roles);
             CopyTextTypes(contact.Departments, departments);
             this.email = new List<string>(contact.Email);
             this.fax = new List<string>(contact.Fax);
@@ -90,42 +90,42 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return name;
+                return names;
             }
             set
             {
-                name = value;
+                names = value;
             }
         }
 
         public void AddName(ITextTypeWrapperMutableObject name)
         {
-            if (this.name == null)
+            if (this.names == null)
             {
-                this.name = new List<ITextTypeWrapperMutableObject>();
+                this.names = new List<ITextTypeWrapperMutableObject>();
             }
-            this.name.Add(name);
+            this.names.Add(name);
         }
 
         public IList<ITextTypeWrapperMutableObject> Role
         {
             get
             {
-                return role;
+                return roles;
             }
             set
             {
-                role = value;
+                roles = value;
             }
         }
 
         public void AddRole(ITextTypeWrapperMutableObject role)
         {
-            if (this.role == null)
+            if (this.roles == null)
             {
-                this.role = new List<ITextTypeWrapperMutableObject>();
+                this.roles = new List<ITextTypeWrapperMutableObject>();
             }
-            this.role.Add(role);
+            this.roles.Add(role);
         }
 
         public IList<ITextTypeWrapperMutableObject> Departments
