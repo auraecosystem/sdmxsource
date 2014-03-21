@@ -7,6 +7,7 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
@@ -363,6 +364,40 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 		  base.AddToCompositeSet(items, composites);
 		  return composites;
         }
+
+        
+	    public virtual IItemSchemeObject<TItem> FilterItems(ICollection<string> filterIds, bool isKeepSet) 
+        {
+            IItemSchemeMutableObject<IItemMutableObject> mutableScheme = (IItemSchemeMutableObject<IItemMutableObject>) MutableInstance;
+		
+	    	ICollection<string> removeSet = null;
+		    if(isKeepSet) 
+            {
+			   ISet<string> itemsInScheme = new HashSet<string>();
+			   foreach(TItem item in Items)
+               {
+				  itemsInScheme.Add(item.Id);
+			   }
+		   
+			   itemsInScheme.ExceptWith(filterIds);
+
+			   if(itemsInScheme.Count == 0)
+               {
+				  return this;
+			   }
+			     removeSet =  itemsInScheme;
+		    }
+            else 
+            {
+			     removeSet = filterIds;
+	  	    }
+		    foreach(string currentRemoveId in removeSet)
+            {
+		      	mutableScheme.RemoveItem(currentRemoveId);
+		    }
+		   
+            return (IItemSchemeObject<TItem>) mutableScheme.ImmutableInstance;
+	    }
 
         #endregion
     }

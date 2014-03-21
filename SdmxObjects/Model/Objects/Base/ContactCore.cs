@@ -63,8 +63,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             : base(mutableBean, parent)
         {
             this.id = mutableBean.Id;
-            CopyTextTypes(name, mutableBean.Name);
-            CopyTextTypes(role, mutableBean.Role);
+            CopyTextTypes(name, mutableBean.Names);
+            CopyTextTypes(role, mutableBean.Names);
             CopyTextTypes(departments, mutableBean.Departments);
 
             if (mutableBean.Email != null)
@@ -256,7 +256,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType tt in contactType.Department)
                 {
-                    departments.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
+                   // Only add departments that are non-null
+                    if (ObjectUtil.ValidString(tt.TypedValue))
+                    {
+                        departments.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
+                    }
                 }
             }
             if (ObjectUtil.ValidCollection(contactType.Email))
@@ -271,14 +275,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType tt in contactType.Name)
                 {
-                    name.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
+                   // Only add names that are non-null
+			  	   if (ObjectUtil.ValidString(tt.TypedValue))
+                   {
+                      name.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
+                   }
                 }
             }
             if (ObjectUtil.ValidCollection(contactType.Role))
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType tt in contactType.Role)
                 {
-                    role.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
+                    // Only add roles that are non-null 
+                    if (ObjectUtil.ValidString(tt.TypedValue))
+                    {
+                      role.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
+                    }
                 }
             }
             if (ObjectUtil.ValidCollection(contactType.Telephone))
