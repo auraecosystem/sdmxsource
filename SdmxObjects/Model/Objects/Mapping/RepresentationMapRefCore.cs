@@ -7,9 +7,6 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-using Org.Sdmxsource.Sdmx.Api.Util;
-using Org.Sdmxsource.Util.Collections;
-
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 {
     using System;
@@ -27,6 +24,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Util.Collections;
 
     using TextFormatType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.TextFormatType;
     using ToValueTypeTypeConstants = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.ToValueTypeTypeConstants;
