@@ -27,6 +27,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant
         /// </summary>
         public const string DefaultSchemeVersion = "1.0";
 
+        /// <summary>
+        /// The default scheme name
+        /// </summary>
+        public const string DefaultSchemeName = "Default Scheme";
+
         #endregion
     }
 }
