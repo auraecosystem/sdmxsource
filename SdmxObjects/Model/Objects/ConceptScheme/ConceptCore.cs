@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         public ConceptCore(IConceptSchemeObject parent, IConceptMutableObject itemMutableObject)
             : base(itemMutableObject, parent)
         {
-            if (itemMutableObject.CoreRepresentation != null && itemMutableObject.CoreRepresentation.TextFormat != null) 
+            if(itemMutableObject.CoreRepresentation != null && (itemMutableObject.CoreRepresentation.TextFormat != null || itemMutableObject.CoreRepresentation.Representation != null))
             {
                 this.coreRepresentation = new RepresentationCore(itemMutableObject.CoreRepresentation, this);
             }
@@ -174,7 +174,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                     this);
             }
 
-            if (concept.TextFormat != null)
+            else if (concept.TextFormat != null)
             {
                 this.coreRepresentation = new RepresentationCore(concept.TextFormat, null, null, null, this);
             }

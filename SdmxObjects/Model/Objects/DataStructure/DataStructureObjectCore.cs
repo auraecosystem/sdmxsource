@@ -379,11 +379,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                 this.PopulateComponentDic();
             }
-            else
-            {
-                this.IsStub = true;
-            }
-
+         
             try
             {
                 this.Validate();
@@ -1322,7 +1318,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 {
                     this.IValidateUniqueComponent(conceptIds, this.PrimaryMeasure);
                 }
-                else if (!this.IsStub)
+                else if (!IsExternalReference.IsTrue)
                 {
                     throw new SdmxSemmanticException(
                         ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "PrimaryMeasure");

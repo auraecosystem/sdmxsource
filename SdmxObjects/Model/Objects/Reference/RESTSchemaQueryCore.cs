@@ -7,6 +7,8 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using Org.Sdmxsource.Util;
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
     #region Using directives
@@ -68,6 +70,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
           #endregion
 
           #region Constructors and Destructors
+
+          public RESTSchemaQueryCore(IStructureReference reference, string dimAtObs): this(reference, dimAtObs, true)
+          {
+        	    
+          }
+	
+          public RESTSchemaQueryCore(IStructureReference reference, string dimAtObs, bool explicitMeasure) 
+          {
+		     this._reference = reference;
+		     if(ObjectUtil.ValidString(dimAtObs)) 
+             {
+			      this._dimAtObs = dimAtObs;
+		     }
+		     this._explicitMeasure = explicitMeasure;
+	      }
 
           /// <summary>
           /// Initializes a new instance of the <see cref="RESTSchemaQueryCore"/> class. 

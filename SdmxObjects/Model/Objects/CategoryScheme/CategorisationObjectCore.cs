@@ -452,16 +452,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            if (this.structureReference == null)
+            if (!IsExternalReference.IsTrue)
             {
-                throw new SdmxSemmanticException(
-                    ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "StructureReference");
-            }
+                if (this.structureReference == null)
+                {
+                    throw new SdmxSemmanticException(
+                        ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "StructureReference");
+                }
 
-            if (this.categoryReference == null)
-            {
-                throw new SdmxSemmanticException(
-                    ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "CategoryReference");
+                if (this.categoryReference == null)
+                {
+                    throw new SdmxSemmanticException(
+                        ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "CategoryReference");
+                }
             }
 
             base.ValidateId(true);

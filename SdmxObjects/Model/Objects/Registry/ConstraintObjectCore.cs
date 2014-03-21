@@ -79,6 +79,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public ConstraintObjectCore(IConstraintMutableObject itemMutableObject)
             : base(itemMutableObject)
         {
+            if(this.MaintainableParent.IsExternalReference.IsTrue)
+            {
+			   return;
+		    }
             if (itemMutableObject.IncludedSeriesKeys != null
                 && itemMutableObject.IncludedSeriesKeys.ConstrainedDataKeys != null
                 && itemMutableObject.IncludedSeriesKeys.ConstrainedDataKeys.Count > 0)
@@ -344,7 +348,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     return false;
                 }
 
-                return DeepEqualsInternal(that, includeFinalProperties);
+                return base.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;
