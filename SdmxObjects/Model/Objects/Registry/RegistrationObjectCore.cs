@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///   The _last updated.
         /// </summary>
-        private readonly ISdmxDate _lastUpdated;
+        private  ISdmxDate _lastUpdated;
 
         /// <summary>
         ///   The _provision agreement ref.
@@ -644,6 +644,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 // If an Id was not provided then generate one
                 this.Id = this.GenerateId();
             }
+
+            if(this._lastUpdated == null) 
+            {
+			  this._lastUpdated = new SdmxDateCore(new DateTime(), TimeFormatEnumType.DateTime);	
+		    }
 
             base.ValidateId(true);
             base.ValidateAgencyId();

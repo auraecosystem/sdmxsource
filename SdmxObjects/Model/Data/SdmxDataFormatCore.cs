@@ -44,5 +44,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             return _dataType.ToString();
         }
+
+        public virtual string FormatAsString()
+        {
+		    return ToString();
+	    }
     }
 }

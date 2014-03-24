@@ -18,7 +18,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     /// <summary>
     ///   The keyable impl.
@@ -64,6 +64,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         ///   The _key map.
         /// </summary>
         private readonly IDictionary<string, string> _keyMap;
+
+        /// <summary>
+        ///   The _annotations.
+        /// </summary>
+        private  readonly IList<IAnnotation> _annotations ;
 
         /// <summary>
         ///   The _obs time.
@@ -126,8 +131,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             IList<IKeyValue> key, IList<IKeyValue> attributes,
             TimeFormat timeFormat,
             string crossSectionConcept,
-            string obsTime)
-            : this(dataflowObject, dataStructureObject, key, attributes, null, timeFormat)
+            string obsTime, params IAnnotation[] annotations)
+            : this(dataflowObject, dataStructureObject, key, attributes, null, timeFormat, annotations)
         {
             this._isTimeSeries = false;
             this._crossSectionConcept = crossSectionConcept;
@@ -151,8 +156,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// The time format 2. 
         /// </param>
         public KeyableImpl(IDataflowObject dataflowObject,
-            IDataStructureObject dataStructureObject, IList<IKeyValue> key, IList<IKeyValue> attributes, TimeFormat timeFormat)
-            : this(dataflowObject, dataStructureObject, key, attributes, null, timeFormat)
+            IDataStructureObject dataStructureObject, IList<IKeyValue> key, IList<IKeyValue> attributes, TimeFormat timeFormat
+            ,params IAnnotation[] annotations)
+            : this(dataflowObject, dataStructureObject, key, attributes, null, timeFormat, annotations)
         {
         }
 
@@ -169,8 +175,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// The group name 2. 
         /// </param>
         public KeyableImpl(IDataflowObject dataflowObject,
-            IDataStructureObject dataStructureObject, IList<IKeyValue> key, IList<IKeyValue> attributes, string groupName)
-            : this(dataflowObject, dataStructureObject, key, attributes, groupName, default(TimeFormat))
+            IDataStructureObject dataStructureObject, IList<IKeyValue> key, IList<IKeyValue> attributes, string groupName
+            ,params IAnnotation[] annotations)
+            : this(dataflowObject, dataStructureObject, key, attributes, groupName, default(TimeFormat), annotations)
         {
         }
 
@@ -191,7 +198,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// </param>
         public KeyableImpl(IDataflowObject dataflowObject,
             IDataStructureObject dataStructureObject,
-            IList<IKeyValue> key, IList<IKeyValue> attributes, string groupName, TimeFormat timeFormat)
+            IList<IKeyValue> key, IList<IKeyValue> attributes, string groupName, TimeFormat timeFormat
+            ,params IAnnotation[] annotations)
         {
             this._dataStructure = dataStructureObject;
             this._dataflow = dataflowObject;
@@ -199,6 +207,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             this._key = new List<IKeyValue>();
             this._attributeMap = new Dictionary<string, IKeyValue>();
             this._keyMap = new Dictionary<string, string>();
+            this._annotations = new List<IAnnotation>();
             this._isTimeSeries = true;
 
             if (_dataStructure == null)
@@ -227,6 +236,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 }
             }
 
+            if(annotations != null)
+            {
+			   foreach(IAnnotation currentAnnotation in annotations) 
+               {
+				  this._annotations.Add(currentAnnotation);
+			   }
+		    }
+
             this._groupName = groupName;
             this._timeFormat = timeFormat;
         }
@@ -246,7 +263,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             }
         }
 
-        public IDataStructureObject DataStructure
+        /// <summary>
+        ///   Gets a value indicating annotations.
+        /// </summary>
+        public virtual IList<IAnnotation> Annotations
+        {
+            get
+            {
+                return new List<IAnnotation>(_annotations);
+            }
+        }
+
+        public virtual IDataStructureObject DataStructure
         {
             get
             {
@@ -371,6 +399,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             }
         }
 
+      
         #endregion
 
         #region Public Methods and Operators
