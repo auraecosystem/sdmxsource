@@ -223,6 +223,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 
         #region Methods
 
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+	   ////////////DEEP EQUALS							 //////////////////////////////////////////////////
+	   ///////////////////////////////////////////////////////////////////////////////////////////////////
+	
+	    public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties) 
+        {
+            if (sdmxObject == null) 
+            {
+			  return false;
+		    }
+            if (sdmxObject.StructureType == this.StructureType)
+            {
+               IMetadataReport that = (IMetadataReport)sdmxObject;
+			   if(!string.Equals(this.id, that.Id))
+               {
+				  return false;
+			   }
+			   if(!base.Equivalent(_target, that.Target, includeFinalProperties)) 
+               {
+				  return false;
+			   }
+		 	   if(!base.Equivalent(_reportedAttributes, that.ReportedAttributes, includeFinalProperties)) 
+               {
+				  return false;
+			   }
+		       return base.DeepEqualsInternal(that, includeFinalProperties);
+	      }
+
+		  return false;
+  	    }
+
         /// <summary>
         ///   Gets the internal composites.
         /// </summary>

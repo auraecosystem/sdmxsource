@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-
-
+using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Util;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
@@ -516,14 +515,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 			    //get the dataflow id, version and agency 
 			    ICrossReference dataflowReference = _provisionAgreement.StructureUseage;
 			    if (dataflowReference == null)
-				    throw new ArgumentException("Can not create DataQuery, Dataflow is required");
+				    throw new SdmxException("Can not create DataQuery, Dataflow is required",
+                        SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SemanticError));
 			    else
                 {
 				    if (!dataflowReference.MaintainableReference.MaintainableId.Equals(_dataflow.Id) 
                             || !dataflowReference.MaintainableReference.Version.Equals(_dataflow.Version)
                             || !dataflowReference.MaintainableReference.AgencyId.Equals(_dataflow.AgencyId))
                     {
-					    throw new ArgumentException("Can not create DataQuery, Dataflow provided is not referenced by the Provision Agreement");				
+					    throw new SdmxException("Can not create DataQuery, Dataflow provided is not referenced by the Provision Agreement",
+                            SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SemanticError));				
 				    }
 			    }
 

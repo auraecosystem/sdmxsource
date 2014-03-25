@@ -473,7 +473,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         private static IMaintainableRefObject GetDataflowReference(XmlReader parser)
         {
             string dataflowAgencyId = null;
-            string dataflowAgency = null;
+            string dataflowId = null;
 
             if (parser.GetAttribute("dataflowAgencyID") != null)
             {
@@ -482,12 +482,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             if (parser.GetAttribute("dataflowID") != null)
             {
-                dataflowAgency = parser.GetAttribute("dataflowID");
+                dataflowId = parser.GetAttribute("dataflowID");
             }
 
             if (!string.IsNullOrWhiteSpace(dataflowAgencyId))
             {
-                return new MaintainableRefObjectImpl(dataflowAgency, dataflowAgencyId, MaintainableObject.DefaultVersion);
+                return new MaintainableRefObjectImpl(dataflowAgencyId, dataflowId, MaintainableObject.DefaultVersion);
             }
 
             return null;

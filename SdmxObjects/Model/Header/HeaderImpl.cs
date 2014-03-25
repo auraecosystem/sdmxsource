@@ -140,6 +140,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             this._source = new List<ITextTypeWrapper>();
             this._receiver = new List<IParty>();
             this._structureReferences = new List<IDatasetStructureReference>();
+
+            if (id == null)
+            {
+			   throw new ArgumentException("The ID may not be null");
+		    }
+
+		    if (Char.IsDigit(id, 0))
+            {
+			   throw new ArgumentException("An ID may not start with a digit!");
+		    }
+
             this._id = id;
             this._sender = new PartyCore(null, senderId, null, null);
             this._prepared = DateTime.Now;
@@ -161,7 +172,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// </param>
         /// <param name="sender">Sender list
         /// </param>
-        public HeaderImpl(string id, DateTime prepared, DateTime reportingBegin, DateTime reportingEnd, IList<IParty> receiver, IParty sender)
+        public HeaderImpl(string id, DateTime prepared, DateTime reportingBegin, DateTime reportingEnd, IList<IParty> receiver, IParty sender
+            ,bool isTest)
             : this(
                 null,
                 null,
@@ -178,7 +190,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 null,
                 receiver,
                 sender,
-                false)
+                isTest)
         {
         }
 
