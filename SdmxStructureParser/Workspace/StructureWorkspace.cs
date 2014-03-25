@@ -11,8 +11,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
     using System;
     using System.Collections.Generic;
     using System.IO;
-
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Manager.Output;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
@@ -23,8 +21,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
     using Org.Sdmxsource.Sdmx.Util.Objects;
@@ -52,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// <summary>
         ///     The retrieval manager.
         /// </summary>
-        private readonly ISdmxObjectRetrievalManager _retrievalManager;
+        private readonly IIdentifiableRetrievalManager _retrievalManager;
 
         /// <summary>
         ///     The retrieve agencies.
@@ -63,18 +61,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         ///     The retrieve cross references.
         /// </summary>
         private readonly bool _retrieveCrossRefefences;
-
-        /// <summary>
-        ///     The structure writing manager.
-        /// </summary>
-        private readonly IStructureWriterManager _structureWritingManager = new StructureWritingManager();
-
-        /*
-        /// <summary>
-        ///     The super sdmxObjects builder.
-        /// </summary>
-        private readonly IBaseObjectsBuilder superBeansBuilder = null;
-*/
 
         /// <summary>
         ///     The all sdmxObjects.
@@ -90,6 +76,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         ///     The cross referenced sdmxObjects.
         /// </summary>
         private IDictionaryOfSets<IIdentifiableObject, IIdentifiableObject> _crossReferencedObjects;
+
+        /// <summary>
+        ///     The structure writing manager.
+        /// </summary>
+        private readonly IStructureWriterManager _structureWritingManager = new StructureWriterManager();
+
 
         #endregion
 
@@ -126,10 +118,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         /// The resolution Depth.
         /// </param>
         public StructureWorkspace(
-            ISdmxObjects sdmxObjects, 
-            ISdmxObjectRetrievalManager retrievalManager, 
-            bool retrieveCrossReferences, 
-            bool retrieveAgencies, 
+            ISdmxObjects sdmxObjects,
+            IIdentifiableRetrievalManager retrievalManager,
+            bool retrieveCrossReferences,
+            bool retrieveAgencies,
             int resolutionDepth4)
         {
             if (sdmxObjects == null)
@@ -156,7 +148,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         private StructureWorkspace(
             ISdmxObjects sdmxObjects, IDictionaryOfSets<IIdentifiableObject, IIdentifiableObject> crossReferencedBeans1)
         {
-            if(sdmxObjects == null)
+            if (sdmxObjects == null)
                 throw new ArgumentException("Cannot instantiate a StructureWorkspace with beans as a null reference.");
 
             this._sdmxObjects = sdmxObjects;
@@ -203,11 +195,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
             get
             {
                 throw new NotImplementedException("BaseObjects/BaseObjects are not supported in this implementation");
-
-                ////if (superBeans == null) {
-                ////    superBeans = superBeansBuilder.Build(allBeans);
-                ////}
-                ////return superBeans;
             }
         }
 

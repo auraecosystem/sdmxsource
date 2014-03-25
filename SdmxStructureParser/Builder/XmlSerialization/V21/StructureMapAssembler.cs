@@ -116,16 +116,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                     {
                         var vmt = new ValueMapType();
                         repMap.ValueMap = vmt;
-                        IDictionary<string, string> valueMappings = repMapRef.ValueMappings;
+
+                        IDictionary<string, ISet<string>> valueMappings = repMapRef.ValueMappings;
 
                         /* foreach */
-                        foreach (KeyValuePair<string, string> currentKey in valueMappings)
-                        {
-                            var valueMappingType = new ValueMappingType();
-                            vmt.ValueMapping.Add(valueMappingType);
-                            valueMappingType.source = currentKey.Key;
-                            valueMappingType.target = currentKey.Value;
-                        }
+                        foreach (string currentKey in valueMappings.Keys)
+                            foreach (string currentValue in valueMappings[currentKey])
+                            {
+                                var valueMappingType = new ValueMappingType();
+                                vmt.ValueMapping.Add(valueMappingType);
+
+                                valueMappingType.source = currentKey;
+                                valueMappingType.target = currentValue;
+                            }
                     }
                 }
             }

@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             ISdmxObjects structures,
             bool resolveAgencies,
             int resolutionDepth,
-            ISdmxObjectRetrievalManager retrievalManager)
+            IIdentifiableRetrievalManager retrievalManager)
         {
             ICrossReferenceResolverEngine crossReferenceResolver = new CrossReferenceResolverEngineCore();
             return crossReferenceResolver.ResolveReferences(

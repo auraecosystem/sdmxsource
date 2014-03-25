@@ -162,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                     /* foreach */
                     foreach (ICategorisationObject cat in categorisations)
                     {
-                        if (cat.Stub)
+                        if (cat.IsExternalReference.IsTrue)
                         {
                             continue;
                         }
@@ -282,7 +282,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             if (organisationUnitSchemeObjects.Count > 0)
             {
                 throw new SdmxNotImplementedException(
-                    ExceptionCode.Unsupported, 
+                    ExceptionCode.Unsupported,
                     SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme).Type);
             }
 
@@ -642,7 +642,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             IMaintainableObject maintainable, IEnumerable<ICategorisationObject> categorisations)
         {
             ISet<ICategorisationObject> returnSet = new HashSet<ICategorisationObject>();
-            if (maintainable.Stub)
+            if (maintainable.IsExternalReference.IsTrue)
             {
                 return returnSet;
             }
@@ -650,7 +650,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             /* foreach */
             foreach (ICategorisationObject cat in categorisations)
             {
-                if (cat.Stub)
+                if (cat.IsExternalReference.IsTrue)
                 {
                     continue;
                 }

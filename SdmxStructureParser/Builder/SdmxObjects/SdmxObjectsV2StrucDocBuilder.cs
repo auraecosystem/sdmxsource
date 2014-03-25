@@ -13,7 +13,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.message;
     using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
@@ -66,7 +65,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             this.ProcessMetadataFlows(structures.Metadataflows, beans);
 
             // METADATASTRUCTURE DEFINITIONS
-            ProcessMetadataStructureDefinitions(structures.MetadataStructureDefinitions);
+            ProcessMetadataStructureDefinitions(structures.MetadataStructureDefinitions, beans, urns);
 
             // ORGANISATION SCHEMES
             this.ProcessOrganisationSchemes(structures.OrganisationSchemes, beans, urns);

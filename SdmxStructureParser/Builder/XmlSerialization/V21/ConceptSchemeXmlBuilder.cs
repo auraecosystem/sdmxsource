@@ -43,6 +43,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             // Create outgoing build
             var builtObj = new ConceptSchemeType();
 
+            if (buildFrom.Partial)
+                builtObj.isPartial = true;
+
             // Populate it from inherited super
             this.AssembleMaintainable(builtObj, buildFrom);
 

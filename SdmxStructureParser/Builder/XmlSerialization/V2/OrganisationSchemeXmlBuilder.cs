@@ -8,10 +8,10 @@
 // --------------------------------------------------------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
-    using System;
     using System.Collections.Generic;
-
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Util;
 
@@ -43,15 +43,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         public OrganisationSchemeType Build(IDataProviderScheme dataProviderSchemeBean)
         {
             OrganisationSchemeType builtObj = this.GetOrganisationSchemeType(dataProviderSchemeBean);
-            var type = new DataProvidersType();
-            builtObj.DataProviders.Add(type);
-
-            /* foreach */
-            foreach (IDataProvider currentDc in dataProviderSchemeBean.Items)
+            if (dataProviderSchemeBean.Items.Count > 0)
             {
-                type.DataProvider.Add(this._organisationRoleXmlBuilder.Build(currentDc));
-            }
+                var type = new DataProvidersType();
+                builtObj.DataProviders.Add(type);
 
+                /* foreach */
+                foreach (IDataProvider currentDc in dataProviderSchemeBean.Items)
+                {
+                    type.DataProvider.Add(this._organisationRoleXmlBuilder.Build(currentDc));
+                }
+            }
             return builtObj;
         }
 
@@ -67,15 +69,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         public OrganisationSchemeType Build(IDataConsumerScheme dataConsumerScheme)
         {
             OrganisationSchemeType builtObj = this.GetOrganisationSchemeType(dataConsumerScheme);
-            var dataConsumersType = new DataConsumersType();
-            builtObj.DataConsumers.Add(dataConsumersType);
-
-            /* foreach */
-            foreach (IDataConsumer currentDc in dataConsumerScheme.Items)
+            if (dataConsumerScheme.Items.Count > 0)
             {
-                dataConsumersType.DataConsumer.Add(this._organisationRoleXmlBuilder.Build(currentDc));
-            }
+                var dataConsumersType = new DataConsumersType();
+                builtObj.DataConsumers.Add(dataConsumersType);
 
+                /* foreach */
+                foreach (IDataConsumer currentDc in dataConsumerScheme.Items)
+                {
+                    dataConsumersType.DataConsumer.Add(this._organisationRoleXmlBuilder.Build(currentDc));
+                }
+            }
             return builtObj;
         }
 
@@ -91,16 +95,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         public OrganisationSchemeType Build(IAgencyScheme agencySchemeBean)
         {
             OrganisationSchemeType builtObj = this.GetOrganisationSchemeType(agencySchemeBean);
-            var type = new AgenciesType();
-            builtObj.Agencies.Add(type);
-
-            /* foreach */
-            foreach (IAgency currentBean in agencySchemeBean.Items)
+            if (agencySchemeBean.Items.Count > 0)
             {
-                type.Agency.Add(this._organisationRoleXmlBuilder.Build(currentBean));
-            }
+                var type = new AgenciesType();
+                builtObj.Agencies.Add(type);
 
+                /* foreach */
+                foreach (IAgency currentBean in agencySchemeBean.Items)
+                {
+                    type.Agency.Add(this._organisationRoleXmlBuilder.Build(currentBean));
+                }
+            }
             return builtObj;
+        }
+
+        public OrganisationSchemeType Build(IOrganisationUnitSchemeObject currentBean)
+        {
+            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, SdmxStructureEnumType.OrganisationUnitScheme.GetType());
         }
 
         #endregion

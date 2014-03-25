@@ -167,13 +167,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                 }
                 else if (schemaVersion == SdmxSchemaEnumType.VersionTwoPointOne)
                 {
-                    QueryMessageEnumType queryMessageType = dataLocation.QueryMessageTypes.FirstOrDefault(); // Only one *Where element according to 2.1 Schema
-                    if (messageType != MessageEnumType.Query)
+                    if (messageType == MessageEnumType.RegistryInterface)
                     {
-                        //TODO should this be IllegalArgumentException?
-                        throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "Not a structure query message:" + queryMessageType);
+                        RegistryMessageEnumType registryMessageType = dataLocation.RegistryType;
+                        return ProcessRegistryQueryMessage(reader, schemaVersion, registryMessageType);
                     }
-                    return ProcessQueryMessage(reader, queryMessageType);
+                    else
+                    {
+                        QueryMessageEnumType queryMessageType = dataLocation.QueryMessageTypes.FirstOrDefault(); // Only one *Where element according to 2.1 Schema
+                        if (messageType != MessageEnumType.Query)
+                        {
+                            //TODO should this be IllegalArgumentException?
+                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "Not a structure query message:" + queryMessageType);
+                        }
+                        return ProcessQueryMessage(reader, queryMessageType);
+                    }
                 }
             }
 

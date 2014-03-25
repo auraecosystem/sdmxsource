@@ -238,10 +238,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                         attached = currentRef.TargetReference.EnumType;
                         attachment = currentRef;
                         break;
+                    default:
+                        continue;
                 }
+                AddAttachment(type, attached, attachment);
             }
+        }
 
-            switch (attached)
+        private void AddAttachment(ConstraintAttachmentType type, SdmxStructureEnumType attachedTo, ICrossReference attachment)
+        {
+            switch (attachedTo)
             {
                 case SdmxStructureEnumType.DataProvider:
                     {

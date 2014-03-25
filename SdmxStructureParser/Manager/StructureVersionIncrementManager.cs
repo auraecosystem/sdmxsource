@@ -8,9 +8,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 {
     using System;
     using System.Collections.Generic;
-
+    using log4net;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.CrossReference;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -20,38 +21,27 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
 
-    using log4net;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.CrossReference;
-
     /// <summary>
     ///   TODO: Update summary.
     /// </summary>
     public class StructureVersionIncrementManager : IStructureVersionIncrementManager
     {
-        private static readonly ILog _log = LogManager.GetLogger(typeof(ExternalReferenceManager));
-
-        private ISdmxObjectRetrievalManager beanRetrievalManager;
+        private static readonly ILog _log = LogManager.GetLogger(typeof(StructureVersionIncrementManager));
 
         private IStructureVersionRetrievalManager structureVersionRetrievalManager;
 
-        private ICrossReferencingRetrievalManager crssRef;
+        private ICrossReferencingRetrievalManager crossReferencingRetrievalManager;
 
         private ICrossReferenceReversionEngine crossReferenceReversionEngine;
 
+        private ISdmxObjectRetrievalManager beanRetrievalManager;
 
-        public ISdmxObjectRetrievalManager BeanRetrievalManager
+
+        public ICrossReferencingRetrievalManager CrossReferencingRetrievalManager
         {
             set
             {
-                this.beanRetrievalManager = value;
-            }
-        }
-
-        public ICrossReferencingRetrievalManager CrssRef
-        {
-            set
-            {
-                this.crssRef = value;
+                this.crossReferencingRetrievalManager = value;
             }
         }
 
@@ -81,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                 IMaintainableObject persistedMaintainable = this.structureVersionRetrievalManager.GetLatest(currentMaint);
                 if (persistedMaintainable == null)
                 {
-                    persistedMaintainable = this.beanRetrievalManager.GetMaintainable(currentMaint.AsReference, false);
+                    persistedMaintainable = this.beanRetrievalManager.GetMaintainableObject(currentMaint.AsReference);
                 }
                 if (persistedMaintainable != null)
                 {
@@ -183,12 +173,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         }
 
         /**
- * Recurse all the way up the tree until all referenced structures are found - in the order in which they are found
- * @param beans
- * @param oldVsNew
- * @param ignoreParents
- * @return
- */
+         * Recurse all the way up the tree until all referenced structures are found - in the order in which they are found
+         * @param beans
+         * @param oldVsNew
+         * @param ignoreParents
+         * @return
+         */
 
         private IEnumerable<IMaintainableObject> RecurseUpTree(
             IEnumerable<IMaintainableObject> getParentsFor,
@@ -199,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 
             foreach (IMaintainableObject oldBean in getParentsFor)
             {
-                crossReferencingStructures.AddAll(this.crssRef.GetCrossReferencingStructures(oldBean.AsReference, false));
+                crossReferencingStructures.AddAll(this.crossReferencingRetrievalManager.GetCrossReferencingStructures(oldBean.AsReference, false));
             }
             //Filter out the parents we do not want to reversion
             crossReferencingStructures.RemoveItemList(ignoreParents);

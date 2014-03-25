@@ -9,14 +9,13 @@
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
     using System;
-    using System.Collections.Generic;
-
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
+    using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Util;
 
     /// <summary>
@@ -51,6 +50,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         public virtual T Build(IHeader buildFrom)
         {
             var headerType = new T();
+
+            if (buildFrom == null)
+            {
+                headerType.ID = "IDREF" + Guid.NewGuid().ToString();
+                headerType.Prepared = DateUtil.CreateCalendar(new DateTime());
+                SenderType senderType = new SenderType();
+                senderType.id = UnknownId;
+                headerType.Sender = senderType;
+                PartyType receiverType = new PartyType();
+                receiverType.id = UnknownId;
+                headerType.Receiver.Add(receiverType);
+                return headerType;
+            }
+
             string value = buildFrom.Id;
 
             // NOTE Please before changing the order of the statements please consult the SDMXMessage.xsd *HeaderType.

@@ -14,22 +14,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Rest
 
         private readonly IStructureWriterManager _structureWritingManager;// = new StructureWritingManager();
 
-        private readonly IStructureSearchManager _structureSearchManager;// = new StructureSearchManager();
+        private ISdmxObjectRetrievalManager _beanRetrievalManager;
 
         #endregion
 
         #region Public Properties
 
-        /// <summary>
-        ///     sets the structure search manager
-        /// </summary>
-        //public IStructureSearchManager structureSearchManager
-        //{
-        //    set
-        //    {
-        //        _structureSearchManager = value;
-        //    }
-        //}
+        //<summary>
+        //    sets the sdmxobjects retrieval manager
+        //</summary>
+        public ISdmxObjectRetrievalManager BeanRetrievalManager
+        {
+            set
+            {
+                _beanRetrievalManager = value;
+            }
+        }
 
         #endregion
 
@@ -43,10 +43,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Rest
         /// /// <param name="structureSearchManager">
         /// The structure search manager.
         /// </param>
-        public RestStructureQueryManager(IStructureWriterManager structureWritingManager, IStructureSearchManager structureSearchManager)
+        public RestStructureQueryManager(IStructureWriterManager structureWritingManager, ISdmxObjectRetrievalManager beanRetrievalManager)
         {
             _structureWritingManager = structureWritingManager;
-            _structureSearchManager = structureSearchManager;
+            _beanRetrievalManager = beanRetrievalManager;
         }
 
         #endregion
@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Rest
 
         public void GetStructures(IRestStructureQuery query, Stream outPutStream, IStructureFormat outputFormat)
         {
-            ISdmxObjects beans = _structureSearchManager.GetMaintainables(query);
+            ISdmxObjects beans = _beanRetrievalManager.GetMaintainables(query);
             _structureWritingManager.WriteStructures(beans, outputFormat, outPutStream);
         }
 

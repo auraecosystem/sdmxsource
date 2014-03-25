@@ -325,19 +325,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <exception cref="UnsupportedException">
         /// Metadata Structure Definition at SMDX v2.0 - please use SDMX v2.1
         /// </exception>
-        protected static void ProcessMetadataStructureDefinitions(
-            MetadataStructureDefinitionsType metadataStructureDefinitionsType)
+        protected internal void ProcessMetadataStructureDefinitions(
+            MetadataStructureDefinitionsType metadataStructureDefinitionsType, ISdmxObjects beans, ISet<Uri> urns)
         {
             if (metadataStructureDefinitionsType != null
                 && metadataStructureDefinitionsType.MetadataStructureDefinition != null)
             {
-                ////foreach (MetadataStructureDefinitionType currentType8 in
-                ////    metadataStructureDefinitionsType.MetadataStructureDefinition)
-                ////{
-                ////try
-                ////{
-                throw new SdmxNotImplementedException(
-                    ExceptionCode.Unsupported, "Metadata Structure Definition at SMDX v2.0 - please use SDMX v2.1");
+                foreach (MetadataStructureDefinitionType currentType in metadataStructureDefinitionsType.MetadataStructureDefinition)
+                {
+                    try
+                    {
+                        AddIfNotDuplicateURN(beans, urns, new MetadataStructureDefinitionObjectCore(currentType));
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new MaintainableBeanException(ex, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd), currentType.agencyID, currentType.id, currentType.version);
+                    }
+                }
             }
         }
 

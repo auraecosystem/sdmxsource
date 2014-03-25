@@ -12,29 +12,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     using System.Collections.Generic;
     using System.IO;
     using System.Text.RegularExpressions;
-    using System.Xml;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query;
-    using Org.Sdmxsource.Util.Io;
-
     using log4net;
-
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V10;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.message;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
     using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.Query;
-    using Org.Sdmxsource.Util.Log;
-
-    using QueryMessageType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.QueryMessageType;
-    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
+    using Org.Sdmxsource.Util.Io;
+    using Org.Sdmxsource.Util.Log;
     using Org.Sdmxsource.XmlHelper;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
+    using QueryMessageType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.QueryMessageType;
 
     /// <summary>
     ///     The data query parse manager implementation
@@ -157,25 +152,25 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 
             string[] split = Regex.Split(query, "\\?");
 
-            string queryPrefix = split[0];
-
+            //Everything one split[1] this point are query parameters
             IDictionary<string, string> queryParameters = new Dictionary<string, string>(StringComparer.Ordinal);
             if (split.Length > 1)
             {
-                string[] queryPostFix = Regex.Split(split[1], "=");
-                if (queryPostFix.Length % 2 != 0)
+                string[] queryParametersSplit = Regex.Split(split[1], "&");
+                for (int i = 0; i < queryParametersSplit.Length; i++)
                 {
-                    throw new SdmxSemmanticException("Missing equals '=' in query parameters '" + split[1] + "'");
-                }
+                    string[] queryParam = Regex.Split(queryParametersSplit[i], "=");
+                    if (queryParam.Length != 2)
+                    {
+                        throw new SdmxSemmanticException("Missing equals '=' in query parameters '" + split[i] + "'");
+                    }
 
-                for (int i = 0; i < queryPostFix.Length; i = i + 2)
-                {
-                    queryParameters.Add(queryPostFix[i], queryPostFix[i + 1]);
+                    queryParameters.Add(queryParam[0], queryParam[1]);
                 }
             }
 
+            string queryPrefix = split[0];
             var dataQuery = new RESTDataQueryCore(queryPrefix.Split('/'), queryParameters);
-            // return this._dataQueryBuilder.BuildDataQuery(dataQuery, beanRetrievalManager);
             return new DataQueryImpl(dataQuery, beanRetrievalManager);
         }
 

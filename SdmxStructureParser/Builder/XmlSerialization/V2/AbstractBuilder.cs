@@ -334,6 +334,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                     case TextEnumType.Incremental:
                         textFormatType.textType = TextTypeTypeConstants.Incremental;
                         break;
+                    case TextEnumType.Integer:
+                        textFormatType.textType = TextTypeTypeConstants.Integer;
+                        break;
                     case TextEnumType.Long:
                         textFormatType.textType = TextTypeTypeConstants.Long;
                         break;

@@ -10,11 +10,10 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 using Org.Sdmxsource.Util;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex;
-
 using DataStructureRequestType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.DataStructureRequestType;
 using ITimeRange = Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex.ITimeRange;
 using TimeRangeCore = Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex.TimeRangeCore;
@@ -26,16 +25,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
     using System.Globalization;
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
 
     class DataQueryBuilderV21
     {
         /**
-	     * Processes an XML return details to return the detail parameters. 
-	     * DEFAULT set to FULL
-	     * @param returnDetails
-	     * @return
-	     */
+         * Processes an XML return details to return the detail parameters. 
+         * DEFAULT set to FULL
+         * @param returnDetails
+         * @return
+         */
         private DataQueryDetail GetReturnDetailsDetail(DataReturnDetailsType returnDetails)
         {
             if (returnDetails.detail != null)//isSetDetail()
@@ -46,10 +44,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /**
-	     * Processes an XML return details to return the first N observations
-	     * @param returnDetails
-	     * @return, can be NULL
-	     */
+         * Processes an XML return details to return the first N observations
+         * @param returnDetails
+         * @return, can be NULL
+         */
         private int GetReturnDetailsFirstNobs(DataReturnDetailsType returnDetails)
         {
             if (returnDetails.FirstNObservations != null)//isSetFirstNObservations()
@@ -72,10 +70,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /**
-	     *  Processes an XML return details to return the default limit value
-	     * @param returnDetails
-	     * @return
-	     */
+         *  Processes an XML return details to return the default limit value
+         * @param returnDetails
+         * @return
+         */
         private int GetReturnDetailsDefaultLimit(DataReturnDetailsType returnDetails)
         {
             if (returnDetails.defaultLimit != null)//.isSetDefaultLimit())
@@ -98,10 +96,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /**
-	     * Processes an XML return details to return the structure ref elements.
-	     * @return a List with the structure ref details, first element is the dimensionAtObservation
-	     * and second element of the list the hasExplicitMeasures value if exists. Can be NULL if a structure Ref is not specified
-	     */
+         * Processes an XML return details to return the structure ref elements.
+         * @return a List with the structure ref details, first element is the dimensionAtObservation
+         * and second element of the list the hasExplicitMeasures value if exists. Can be NULL if a structure Ref is not specified
+         */
         private IList<object> GetStructureRefDetails(DataReturnDetailsType returnDetails)
         {
             IList<object> structureRefDetails = null;
@@ -119,11 +117,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /**
-	     * Builds a data provider bean from DataProviderReferenceType from XML
-	     * @param dataProvider
-	     * @param structureRetrievalManager
-	     * @return, can be NULL
-	     */
+         * Builds a data provider bean from DataProviderReferenceType from XML
+         * @param dataProvider
+         * @param structureRetrievalManager
+         * @return, can be NULL
+         */
         private IDataProvider ProcessDataProviderType(DataProviderReferenceType dataProviderRef, ISdmxObjectRetrievalManager structureRetrievalManager)
         {
             string agencyId = dataProviderRef.Ref.agencyID;
@@ -131,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             string version = dataProviderRef.Ref.maintainableParentVersion;
 
             IMaintainableRefObject orgSchemeRef = new MaintainableRefObjectImpl(agencyId, id, version);
-            IDataProviderScheme dataProviderScheme = structureRetrievalManager.GetDataProviderSchemeObject(orgSchemeRef);
+            IDataProviderScheme dataProviderScheme = structureRetrievalManager.GetMaintainableObject(typeof(IDataProviderScheme), orgSchemeRef);
             foreach (IDataProvider dp in dataProviderScheme.Items)
             {
                 if (dp.Id.Equals(dataProviderRef.Ref.id))
@@ -143,11 +141,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /**
-	     * Processes an XML data where element to return the data providers. 
-	     * @param dataWhere
-	     * @param structureRetrievalManager
-	     * @return an empty list if unspecified in the data query
-	     */
+         * Processes an XML data where element to return the data providers. 
+         * @param dataWhere
+         * @param structureRetrievalManager
+         * @return an empty list if unspecified in the data query
+         */
         private ISet<IDataProvider> GetDataWhereDataProviders(DataParametersAndType dataWhere, ISdmxObjectRetrievalManager structureRetrievalManager)
         {
             ISet<IDataProvider> dataProviders = new HashSet<IDataProvider>();
@@ -163,10 +161,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /**
-	     * Processes an XML data where element to return the data set identification and its operator
-	     * @param dataWhere
-	     * @return, can be NULL, if not specified in the xml data query
-	     */
+         * Processes an XML data where element to return the data set identification and its operator
+         * @param dataWhere
+         * @return, can be NULL, if not specified in the xml data query
+         */
         private string[] GetDataWhereDatasetId(DataParametersAndType dataWhere)
         {
             string[] datasetArray = null;
@@ -194,13 +192,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /**
-	     * Processes the dataWhere element to get the dataflow reference and retrieve the respective dataflow.
-	     * It throws an exception if the dataflow retrieved is null
-	     * @param dataWhere
-	     * @param structureRetrievalManager
-	     * @param dataFlow
-	     * @return, cannot be NULL
-	     */
+         * Processes the dataWhere element to get the dataflow reference and retrieve the respective dataflow.
+         * It throws an exception if the dataflow retrieved is null
+         * @param dataWhere
+         * @param structureRetrievalManager
+         * @param dataFlow
+         * @return, cannot be NULL
+         */
         private IDataflowObject GetDataWhereDataFlow(DataParametersAndType dataWhere, ISdmxObjectRetrievalManager structureRetrievalManager)
         {
             IDataflowObject dataFlow = null;
@@ -209,14 +207,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 var dataflowRefType = dataWhere.Dataflow[0].GetTypedRef<DataflowRefType>();
                 string dataFlowAgency = dataflowRefType.agencyID;
                 string dataFlowId = dataflowRefType.id;
-                string dataFlowVersion = "1.0";
-                if (dataflowRefType.version != null)
+                string dataFlowVersion = null; // null if not specified so as to get the latest
+                if (dataflowRefType.IsSetVersion)
                 {
                     dataFlowVersion = dataflowRefType.version;
                 }
 
                 IMaintainableRefObject flowRef = new MaintainableRefObjectImpl(dataFlowAgency, dataFlowId, dataFlowVersion);
-                dataFlow = structureRetrievalManager.GetDataflow(flowRef);
+                dataFlow = structureRetrievalManager.GetMaintainableObject(typeof(IDataflowObject), flowRef);
                 if (dataFlow == null)
                 {
                     throw new SdmxNoResultsException("Dataflow not found: " + flowRef);
@@ -230,54 +228,54 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /**
-	     *  Processes the dataWhere element to get the DSD reference and retrieve the respective DSD.
-	     *  It throws an exception if the DSD cannot be retrieved
-	     * @param dataWhere
-	     * @param structureRetrievalManager
-	     * @param dataFlow
-	     * @return, cannot be NULL
-	     */
+         *  Processes the dataWhere element to get the DSD reference and retrieve the respective DSD.
+         *  It throws an exception if the DSD cannot be retrieved
+         * @param dataWhere
+         * @param structureRetrievalManager
+         * @param dataFlow
+         * @return, cannot be NULL
+         */
         private IDataStructureObject GetDataWhereDataStrucuture(DataParametersAndType dataWhere,
                                             ISdmxObjectRetrievalManager structureRetrievalManager,
-                                            IDataflowObject dataFlow) 
+                                            IDataflowObject dataFlow)
         {
-		    IDataStructureObject dataStructure = null;
+            IDataStructureObject dataStructure = null;
 
-		    if (dataWhere.DataStructure != null && dataWhere.DataStructure.Count > 0)
+            if (dataWhere.DataStructure != null && dataWhere.DataStructure.Count > 0)
             {
                 var refBaseType = dataWhere.DataStructure[0].GetTypedRef<DataStructureRefType>();
                 string dataStructureAgency = refBaseType.agencyID;
-			    string dataStructureId= refBaseType.id;
-			    string dataStructureVersion ="1.0";
-			    if (refBaseType.version != null)
-				    dataStructureVersion = refBaseType.version;
+                string dataStructureId = refBaseType.id;
+                string dataStructureVersion = null;
+                if (refBaseType.IsSetVersion)
+                    dataStructureVersion = refBaseType.version;
 
-			    IMaintainableRefObject dsdRef = new MaintainableRefObjectImpl(dataStructureAgency, dataStructureId, dataStructureVersion);
-			    dataStructure = structureRetrievalManager.GetDataStructure(dsdRef);
-			    if(dataStructure == null) 
+                IMaintainableRefObject dsdRef = new MaintainableRefObjectImpl(dataStructureAgency, dataStructureId, dataStructureVersion);
+                dataStructure = structureRetrievalManager.GetMaintainableObject(typeof(IDataStructureObject), dsdRef);
+                if (dataStructure == null)
                 {
-				    throw new SystemException("DSD not found: " + dsdRef);
-			    }	
-		    }
+                    throw new SdmxNoResultsException("DSD not found: " + dsdRef);
+                }
+            }
             else
             {
-			    IMaintainableRefObject dsdRef = dataFlow.DataStructureRef.MaintainableReference;
-			    dataStructure = structureRetrievalManager.GetDataStructure(dsdRef);
-			    if(dataStructure == null) 
+                IMaintainableRefObject dsdRef = dataFlow.DataStructureRef.MaintainableReference;
+                dataStructure = structureRetrievalManager.GetMaintainableObject(typeof(IDataStructureObject), dsdRef);
+                if (dataStructure == null)
                 {
                     throw new SdmxNoResultsException("Data Structure not found: " + dsdRef);
-			    }			
-		    }
-		    return dataStructure;
-	    }
+                }
+            }
+            return dataStructure;
+        }
 
         /**
-	     * Processes the dataWhere element to get the Provisionn Agreeement reference and retrieve the respective artefact bean.
-	     * If the provision agreement cannot be found it throws an exception 
-	     * @param dataWhere
-	     * @param structureRetrievalManager
-	     * @return, can be NULL.
-	     */
+         * Processes the dataWhere element to get the Provisionn Agreeement reference and retrieve the respective artefact bean.
+         * If the provision agreement cannot be found it throws an exception 
+         * @param dataWhere
+         * @param structureRetrievalManager
+         * @return, can be NULL.
+         */
         private IProvisionAgreementObject GetProvisionAgreement(DataParametersAndType dataWhere, ISdmxObjectRetrievalManager structureRetrievalManager)
         {
             IProvisionAgreementObject provisionAgreement = null;
@@ -285,26 +283,26 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             if (dataWhere.ProvisionAgreement != null && dataWhere.ProvisionAgreement.Count > 0)
             {
                 var refBaseType = dataWhere.ProvisionAgreement[0].GetTypedRef<ProvisionAgreementRefType>();
-                String praAgency = refBaseType.agencyID;
-                String praId = refBaseType.id;
-                String praVersion = "1.0";
-                if (refBaseType.version != null)
+                string praAgency = refBaseType.agencyID;
+                string praId = refBaseType.id;
+                string praVersion = null;
+                if (refBaseType.IsSetVersion)
                     praVersion = refBaseType.version;
                 IMaintainableRefObject praRef = new MaintainableRefObjectImpl(praAgency, praId, praVersion);
-                provisionAgreement = structureRetrievalManager.GetProvisionAgreementObject(praRef);
+                provisionAgreement = structureRetrievalManager.GetMaintainableObject(typeof(IProvisionAgreementObject), praRef);
                 if (provisionAgreement == null)
                 {
-                    throw new SystemException("Provision Agreement not found: " + praRef);
+                    throw new SdmxNoResultsException("Provision Agreement not found: " + praRef);
                 }
             }
             return provisionAgreement;
         }
 
         /**
-	     * Builds a time range from time range value from XML
-	     * @param timeRangeValueType
-	     * @return
-	     */
+         * Builds a time range from time range value from XML
+         * @param timeRangeValueType
+         * @return
+         */
         private ITimeRange BuildTimeRange(TimeRangeValueType timeRangeValueType)
         {
             bool range = false;
@@ -360,11 +358,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /**
-	     * This method parses the value types of the incoming component value type, and returns the complex component value to construct in the selection
-	     * @param compValue, either a dimension, time dimension, attribute or primary measure
-	     * @param compType
-	     * @return 
-	     */
+         * This method parses the value types of the incoming component value type, and returns the complex component value to construct in the selection
+         * @param compValue, either a dimension, time dimension, attribute or primary measure
+         * @param compType
+         * @return 
+         */
         private IComplexComponentValue GetComplexComponentValue(DataStructureComponentValueQueryType compValue, SdmxStructureEnumType compType)
         {
             IComplexComponentValue comValue = null;
@@ -390,6 +388,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             //Text Value applicable only for attribute and primary measure
             if (compType.Equals(SdmxStructureEnumType.PrimaryMeasure) || compType.Equals(SdmxStructureEnumType.DataAttribute))
             {
+                //It's a generic type but the type will always be one
                 if (compValue.TextValue != null)
                 {
                     foreach (TextValue textValue in compValue.TextValue)
@@ -409,14 +408,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /**
-     * This method parses the value types of the incoming component value type, and returns the complex component value to construct in the selection
-     * @param compValue, either a dimension, time dimension, attribute or primary measure
-     * @param compType
-     * @return 
-     */
+         * This method parses the value types of the incoming component value type, and returns the complex component value to construct in the selection
+         * @param compValue, either a dimension, time dimension, attribute or primary measure
+         * @param comValues
+         * @return the Set with the ComplexCompoentValue objects 
+         */
         private IList<IComplexComponentValue> GetComplexComponentValues(DataStructureComponentValueQueryType compValue, SdmxStructureEnumType compType)
         {
-            var compValues = new List<IComplexComponentValue>();
+            IList<IComplexComponentValue> comValues = new List<IComplexComponentValue>();
+            IComplexComponentValue comValue = null;
 
             //Numeric Values
             if (compValue.NumericValue != null)
@@ -424,8 +424,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 foreach (NumericValue numerValue in compValue.NumericValue)
                 {
                     OrderedOperator orderedOperator = OrderedOperator.ParseString(numerValue.@operator.ToString());
-                    compValues.Add(new ComplexComponentValueImpl(numerValue.TypedValue.ToString(CultureInfo.InvariantCulture), orderedOperator, compType));
-
+                    comValue = new ComplexComponentValueImpl(numerValue.TypedValue.ToString(CultureInfo.InvariantCulture), orderedOperator, compType);
+                    comValues.Add(comValue);
                 }
             }
 
@@ -435,40 +435,44 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 foreach (TimeValue timeValue in compValue.TimeValue)
                 {
                     OrderedOperator orderedOperator = OrderedOperator.ParseString(timeValue.@operator.ToString());
-                    compValues.Add( new ComplexComponentValueImpl(timeValue.TypedValue.ToString(), orderedOperator, compType));
+                    comValue = new ComplexComponentValueImpl(timeValue.TypedValue.ToString(), orderedOperator, compType);
+                    comValues.Add(comValue);
                 }
             }
 
             //Text Value applicable only for attribute and primary measure
             if (compType.Equals(SdmxStructureEnumType.PrimaryMeasure) || compType.Equals(SdmxStructureEnumType.DataAttribute))
             {
+                //It's a generic type but the type will always be one
                 if (compValue.TextValue != null)
                 {
                     foreach (TextValue textValue in compValue.TextValue)
                     {
                         TextSearch textOperator = TextSearch.ParseString(textValue.@operator.ToString());
-                        compValues.Add(new ComplexComponentValueImpl(textValue.Content.TypedValue, textOperator, compType));
+                        comValue = new ComplexComponentValueImpl(textValue.ToString(), textOperator, compType);
+                        comValues.Add(comValue);
                     }
                 }
             }
-            
+
             //Value
             if (compValue.Value != null)
             {
                 OrderedOperator orderedOperator = OrderedOperator.ParseString(compValue.Value.@operator.ToString());
-                compValues.Add(new ComplexComponentValueImpl(compValue.Value.TypedValue, orderedOperator, compType));
+                comValue = new ComplexComponentValueImpl(compValue.Value.ToString(), orderedOperator, compType);
+                comValues.Add(comValue);
             }
 
-            return compValues;
+            return comValues;
         }
 
 
         /**
-	     * Adds a selection value, either into an existing ComplexDataQuerySelection with the given concept, or a new DataQuerySelection if none exist with the given concept.
-	     * @param selections
-	     * @param conceptId
-	     * @param value
-	     */
+         * Adds a selection value, either into an existing ComplexDataQuerySelection with the given concept, or a new DataQuerySelection if none exist with the given concept.
+         * @param selections
+         * @param conceptId
+         * @param value
+         */
         private void AddComponentSelection(ISet<IComplexDataQuerySelection> complexSelections, string conceptId, IComplexComponentValue value)
         {
             foreach (IComplexDataQuerySelection selection in complexSelections)
@@ -487,10 +491,33 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /**
-	     * Builds complex selections from DataParametersOr from XML
-	     * @param orType
-	     * @param complexSelections
-	     */
+         * Adds a selection value, either into an existing ComplexDataQuerySelection with the given concept, or a new DataQuerySelection if none exist with the given concept.
+         * @param selections
+         * @param conceptId
+         * @param values
+         */
+        private void AddComponentSelection(ISet<IComplexDataQuerySelection> complexSelections, String conceptId, ISet<IComplexComponentValue> values)
+        {
+            foreach (IComplexDataQuerySelection selection in complexSelections)
+            {
+                if (selection.ComponentId.Equals(conceptId))
+                {
+                    foreach (IComplexComponentValue value in values)
+                    {
+                        ((ComplexDataQuerySelectionImpl)selection).AddValue(value);
+                    }
+                    return;
+                }
+            }
+            IComplexDataQuerySelection newSelection = new ComplexDataQuerySelectionImpl(conceptId, values);
+            complexSelections.Add(newSelection);
+        }
+
+        /**
+         * Builds complex selections from DataParametersOr from XML
+         * @param orType
+         * @param complexSelections
+         */
         private void ProcessParametersOrType(DataParametersOrType orType,
                                                 ISet<IComplexDataQuerySelection> complexSelections,
                                                 ISdmxObjectRetrievalManager structureRetrievalManager,
@@ -528,8 +555,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             {
                 foreach (PrimaryMeasureValueType measureValue in orType.PrimaryMeasureValue)
                 {
-                    var comValue = GetComplexComponentValues(measureValue, SdmxStructureEnumType.PrimaryMeasure);
-                    this.AddComponentSelection(complexSelections, measureValue.ID, comValue);
+                    IList<IComplexComponentValue> comValues = GetComplexComponentValues(measureValue, SdmxStructureEnumType.PrimaryMeasure);
+                    this.AddComponentSelection(complexSelections, measureValue.ID, comValues);
                 }
             }
             //add complex selections for time dimension
@@ -537,8 +564,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             {
                 foreach (TimeDimensionValueType timeValue in orType.TimeDimensionValue)
                 {
-                    var comValue = GetComplexComponentValues(timeValue, SdmxStructureEnumType.TimeDimension);
-                    AddComponentSelection(complexSelections, timeValue.ID, comValue);
+                    IList<IComplexComponentValue> comValues = GetComplexComponentValues(timeValue, SdmxStructureEnumType.TimeDimension);
+                    AddComponentSelection(complexSelections, timeValue.ID, comValues);
                 }
             }
             //TODO analyse to support in the future 
@@ -565,34 +592,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             complexSelections.Add(newSelection);
         }
 
-        ///**
-        // * Iterates through an unbound number of DataParametersOrType and call the respective method to process the OrType
-        // * @param orTypeList
-        // * @param complexSelections
-        // * @param structureRetrievalManager
-        // * @param dataProviders
-        // */
-        //private void ProcessParametersOrType(IList<DataParametersOrType> orTypeList, 
-        //                                        ISet<IComplexDataQuerySelection> complexSelections, 
-        //                                        ISdmxObjectRetrievalManager structureRetrievalManager, 
-        //                                        ISet<IDataProvider> dataProviders)
-        //{
-        //    if(orTypeList != null) 
-        //    {
-        //        foreach (DataParametersOrType orType in orTypeList) 
-        //        {
-        //            ProcessParametersOrType(orType, complexSelections, structureRetrievalManager, dataProviders);
-        //        }
-        //    }
-        //}
-
         /**
-	     * Iterates through an unbound number of DataParametersOrType and call the respective method to process the OrType
-	     * @param orTypeList
-	     * @param complexSelections
-	     * @param structureRetrievalManager
-	     * @param dataProviders
-	     */
+         * Iterates through an unbound number of DataParametersOrType and call the respective method to process the OrType
+         * @param orTypeList
+         * @param complexSelections
+         * @param structureRetrievalManager
+         * @param dataProviders
+         */
         private void ProcessParametersOrType(IList<DataParametersOrType> orTypeList,
                                             ISet<IComplexDataQuerySelection> complexSelections,
                                             ISdmxObjectRetrievalManager structureRetrievalManager,
@@ -608,16 +614,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /**
-	     * Id adds a selection group only if it has at least one of the following date from, date to, valid collection of primary measure values, valid collection of complex selections. <br>
-	     * A collection is considered valid when it is not null and contains at least one element.
-	     * @param complexSelections
-	     * @param dateFrom
-	     * @param dateFromOperator
-	     * @param dateTo
-	     * @param dateToOperator
-	     * @param primaryMeasureValues
-	     * @param complexDataQuerySelectionGroups
-	     */
+         * Id adds a selection group only if it has at least one of the following date from, date to, valid collection of primary measure values, valid collection of complex selections. <br>
+         * A collection is considered valid when it is not null and contains at least one element.
+         * @param complexSelections
+         * @param dateFrom
+         * @param dateFromOperator
+         * @param dateTo
+         * @param dateToOperator
+         * @param primaryMeasureValues
+         * @param complexDataQuerySelectionGroups
+         */
         private void AddGroupIfSelectionsExist(ISet<IComplexDataQuerySelection> complexSelections,
                                                 ISdmxDate dateFrom, OrderedOperator dateFromOperator,
                                                 ISdmxDate dateTo, OrderedOperator dateToOperator,
@@ -631,14 +637,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /**
-	     * Builds the complex data query groups, by processing the or types, dimension/primary measure/attribute/time dimension values.
-	     * It then calls the 'addGroupIfSelectionsExist' method in order to add the newly built-in ComplexDataQuerySelectionGroup. It returns
-	     * a set of Complex Data Query Selection Groups.
-	     * @param dataWhere
-	     * @param structureRetrievalManager
-	     * @param dataProviders
-	     * @return 
-	     */
+         * Builds the complex data query groups, by processing the or types, dimension/primary measure/attribute/time dimension values.
+         * It then calls the 'addGroupIfSelectionsExist' method in order to add the newly built-in ComplexDataQuerySelectionGroup. It returns
+         * a set of Complex Data Query Selection Groups.
+         * @param dataWhere
+         * @param structureRetrievalManager
+         * @param dataProviders
+         * @return 
+         */
         private ISet<IComplexDataQuerySelectionGroup> BuildComplexDataQueryGroups(DataParametersAndType dataWhere, ISdmxObjectRetrievalManager structureRetrievalManager, ISet<IDataProvider> dataProviders)
         {
             ISet<IComplexDataQuerySelectionGroup> complexDataQuerySelectionGroups = new HashSet<IComplexDataQuerySelectionGroup>();
@@ -804,17 +810,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
          * @param andType
          * @param complexSelections
          */
-        private void ProcessParametersAndType(DataParametersAndType andType, 
+        private void ProcessParametersAndType(DataParametersAndType andType,
                                                 ISet<IComplexDataQuerySelection> complexSelections)
         {
             //ProcessParametersOrType(andType.getOrList(),complexSelections);
         }
 
         /**
-	     * Iterates through an unbound number of DataParametersAndType and call the respective method to process the AndType
-	     * @param andTypeList
-	     * @param complexSelections
-	     */
+         * Iterates through an unbound number of DataParametersAndType and call the respective method to process the AndType
+         * @param andTypeList
+         * @param complexSelections
+         */
         private void ProcessParametersAndType(IList<DataParametersAndType> andTypeList,
                                                     ISet<IComplexDataQuerySelection> complexSelections)
         {
@@ -826,5 +832,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 }
             }
         }
-    }	
+    }
 }

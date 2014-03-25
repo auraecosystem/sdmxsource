@@ -7,7 +7,7 @@
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 {
     using System.Collections.Generic;
-
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -39,7 +39,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             string newVersionNumber)
         {
             IConceptSchemeMutableObject conceptScheme = maintainable.MutableInstance;
-            conceptScheme.Version = newVersionNumber;
+            if (!conceptScheme.Id.Equals(ConceptSchemeObject.DefaultSchemeId))
+                conceptScheme.Version = newVersionNumber;
             foreach (IConceptMutableObject concept in conceptScheme.Items)
             {
                 this.UpdateRepresentationReference(concept.CoreRepresentation, updateReferences);

@@ -8,34 +8,19 @@
 // --------------------------------------------------------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Xml;
-
     using log4net;
-
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.message;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects;
+    using Org.Sdmxsource.Sdmx.Structureparser.Factory;
     using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Sdmx.Util.Sdmx;
     using Org.Sdmxsource.Util.Log;
-    using Org.Sdmxsource.XmlHelper;
 
-    using Structure = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.Structure;
-    using StructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.StructureType;
-
-    ////using Org.Sdmxsource.Sdmx.Ediparser.Manager;
-    ////using Org.Sdmxsource.Sdmx.Ediparser.Model;
 
     /// <summary>
     ///     The structure parsing manager implementation.
@@ -62,27 +47,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// </summary>
         private readonly IExternalReferenceManager _externalReferenceManager = new ExternalReferenceManager();
 
-        ////private EdiParseManager ediParseManager;
-
         /// <summary>
-        ///     The provision parsing manager.
+        ///     The structure parser factory
         /// </summary>
-        private readonly IProvisionParsingManager _provisionParsingManager = new ProvisionParsingManager();
+        private readonly IStructureParserFactory _structureParserFactory;
 
-        /// <summary>
-        ///     The registration parsing manager.
-        /// </summary>
-        private readonly IRegistrationParsingManager _registrationParsingManager = new RegistrationParsingManager();
+        #endregion
 
-        /// <summary>
-        ///     The _sdmx objects builder.
-        /// </summary>
-        private readonly ISdmxObjectsBuilder _sdmxObjectsBuilder = new SdmxObjectsBuilder();
+        #region Public properties
 
-        /// <summary>
-        ///     The subscription parsing manager.
-        /// </summary>
-        private readonly ISubscriptionParsingManager _subscriptionParsingManager = new SubscriptionParsingManager();
+        public IStructureParserFactory StructureParserFactory
+        {
+            get { return _structureParserFactory; }
+        }
 
         #endregion
 
@@ -104,6 +81,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         public StructureParsingManager(SdmxSchemaEnumType sdmxSchema)
             : base(sdmxSchema)
         {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StructureWritingManager"/> class.
+        /// </summary>
+        /// <param name="structureWriterFactory">
+        /// The structure writer factory. If set to null the default factory will be used: <see cref="SdmxStructureWriterFactory"/>
+        /// </param>
+        public StructureParsingManager(IStructureParserFactory structureParserFactory)
+        {
+            this._structureParserFactory = structureParserFactory; //?? new SdmxStructureParserFactory();
         }
 
         #endregion
@@ -188,175 +176,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             IReadableDataLocation dataLocation, ResolutionSettings settings, ISdmxObjectRetrievalManager retrievalManager)
         {
             LoggingUtil.Debug(_log, "Parse Structure request, for xml at location: " + dataLocation);
-            SdmxSchemaEnumType schemaVersion = this.GetSchemaVersion(dataLocation);
 
-            MessageEnumType structureType = this.GetMessageType(dataLocation);
-
-            //// NOTE validation is performed during parsing, if enable.
-            ////if (schemaVersionClass.IsXmlFormat())
-            ////{
-            ////    XMLParser.ValidateXml(dataLocation, schemaVersion);
-            ////    LoggingUtil.Debug(LOG, "XML VALID");
-            ////}
-            ISdmxObjects beans;
-
-            if (structureType == MessageEnumType.RegistryInterface)
-            {
-                RegistryMessageEnumType registryMessage = SdmxMessageUtil.GetRegistryMessageType(dataLocation);
-                beans = this.ProcessRegistryInterfaceDocument(dataLocation, RegistryMessageType.GetFromEnum(registryMessage), schemaVersion);
-            }
-            else
-            {
-                using (Stream stream = dataLocation.InputStream)
-                {
-                    using (XmlReader reader = XMLParser.CreateSdmxMlReader(stream, schemaVersion))
-                    {
-                        switch (schemaVersion)
-                        {
-                            case SdmxSchemaEnumType.VersionOne:
-                                Structure structurev1 = MessageFactory.Load<Structure, StructureType>(reader);
-
-                                beans = this._sdmxObjectsBuilder.Build(structurev1);
-                                break;
-                            case SdmxSchemaEnumType.VersionTwo:
-                                switch (structureType)
-                                {
-                                    case MessageEnumType.Structure:
-                                        Org.Sdmx.Resources.SdmxMl.Schemas.V20.message.Structure structurev2 =
-                                            Org.Sdmx.Resources.SdmxMl.Schemas.V20.message.Structure.Load(reader);
-                                        beans = this._sdmxObjectsBuilder.Build(structurev2);
-                                        break;
-                                    case MessageEnumType.RegistryInterface:
-                                        RegistryInterface registryInterface = RegistryInterface.Load(reader);
-                                        beans = this._sdmxObjectsBuilder.Build(registryInterface);
-                                        break;
-                                    default:
-                                        throw new ArgumentException(
-                                            "StructureParsingManager can not parse document '" + structureType
-                                            + "' was expecting Structure document or RegistryInterface document");
-                                }
-
-                                break;
-                            case SdmxSchemaEnumType.VersionTwoPointOne:
-                                switch (structureType)
-                                {
-                                    case MessageEnumType.Structure:
-                                        Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.Structure structurev21 =
-                                            Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.Structure.Load(reader);
-                                        beans = this._sdmxObjectsBuilder.Build(structurev21);
-                                        break;
-                                    case MessageEnumType.Error:
-                                        beans = new SdmxObjectsImpl();
-                                        break;
-                                    default:
-                                        throw new ArgumentException(
-                                            "StructureParsingManager can not parse document '" + structureType
-                                            + "' was expecting Structure document or Error document");
-                                }
-
-                                break;
-                            case SdmxSchemaEnumType.Edi:
-                                throw new NotImplementedException(
-                                    "NO SDMX-EDI support for structures in this implementation");
-
-                            ////EDIWorkspace ediWorkspace = ediParseManager
-                            ////        .ParseEDIMessage(dataLocation);
-                            ////if (ediWorkspace.HasStructures()) {
-                            ////    sdmxObjects = ediWorkspace.MergedBeans;
-                            ////} else {
-                            ////    sdmxObjects = new SdmxObjectsImpl();
-                            ////}
-                            ////break;
-                            default:
-                                throw new ArgumentException("Schema version unsupported: " + schemaVersion.ToString());
-                        }
-                    }
-                }
-            }
-
-            return this.BuildWorkspace(beans, settings, retrievalManager);
+            return this.BuildWorkspace(GetSdmxObjects(dataLocation), settings, retrievalManager);
         }
 
-        #endregion
-
-        #region Methods
-
-        /// <summary>
-        /// The process registry interface document.
-        /// </summary>
-        /// <param name="dataLocation">
-        /// The data location.
-        /// </param>
-        /// <param name="registryMessage">
-        /// The registry message.
-        /// </param>
-        /// <param name="schemaVersion">
-        /// The schema version.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISdmxObjects"/>.
-        /// </returns>
-        /// <exception cref="ArgumentException">
-        /// Schema version unsupported for RegistryInterface
-        /// </exception>
-        /// <exception cref="UnsupportedException">
-        /// IStructureParsingManager does not support message
-        /// </exception>
-        private ISdmxObjects ProcessRegistryInterfaceDocument(
-            IReadableDataLocation dataLocation, RegistryMessageType registryMessage, SdmxSchemaEnumType schemaVersion)
+        private ISdmxObjects GetSdmxObjects(IReadableDataLocation sourceData)
         {
-            ArtifactType artifactType = registryMessage.ArtifactType;
-            ISdmxObjects returnBeans = new SdmxObjectsImpl();
-            switch (artifactType)
-            {
-                case ArtifactType.Provision:
-                    returnBeans.AddIdentifiables(this._provisionParsingManager.ParseXML(dataLocation));
-                    break;
-                case ArtifactType.Registration:
-                    {
-                        /* foreach */
-                        IList<IRegistrationInformation> regInfos =
-                            this._registrationParsingManager.ParseRegXML(dataLocation);
-                        foreach (IRegistrationInformation regInfo in regInfos)
-                        {
-                            returnBeans.AddRegistration(regInfo.Registration);
-                        }
-                    }
+            ISdmxObjects beans = this._structureParserFactory.GetSdmxObjects(sourceData);
+            if (beans != null)
+                return beans;
 
-                    break;
-                case ArtifactType.Structure:
-                    using (Stream stream = dataLocation.InputStream)
-                    {
-                        using (XmlReader reader = XMLParser.CreateSdmxMlReader(stream, schemaVersion))
-                        {
-                            switch (schemaVersion)
-                            {
-                                case SdmxSchemaEnumType.VersionTwo:
-                                    RegistryInterface rid = RegistryInterface.Load(reader);
-
-                                    return this._sdmxObjectsBuilder.Build(rid);
-                                case SdmxSchemaEnumType.VersionTwoPointOne:
-                                    Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.RegistryInterface rid21 =
-                                        Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message.RegistryInterface.Load(reader);
-
-                                    return this._sdmxObjectsBuilder.Build(rid21);
-                                default:
-                                    throw new ArgumentException(
-                                        "Schema version unsupported for RegistryInterface: " + schemaVersion,
-                                        "schemaVersion");
-                            }
-                        }
-                    }
-
-                case ArtifactType.Subscription:
-                    returnBeans.AddIdentifiables(this._subscriptionParsingManager.ParseSubscriptionXML(dataLocation));
-                    break;
-                default:
-                    throw new SdmxNotImplementedException(
-                        "IStructureParsingManager does not support message of type : " + registryMessage);
-            }
-
-            return returnBeans;
+            throw new SdmxNotImplementedException("Can not parse structures.  Structure format is either not supported, or has an invalid syntax");
         }
 
         #endregion

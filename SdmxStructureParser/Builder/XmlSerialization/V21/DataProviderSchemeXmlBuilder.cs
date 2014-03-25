@@ -16,7 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     /// <summary>
     ///     The data provider scheme xml bean builder.
     /// </summary>
-    public class DataProviderSchemeXmlBuilder : MaintainableAssembler, 
+    public class DataProviderSchemeXmlBuilder : MaintainableAssembler,
                                                 IBuilder<DataProviderSchemeType, IDataProviderScheme>
     {
         private OrganisationXmlAssembler _organisationXmlAssembler;
@@ -35,6 +35,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         public virtual DataProviderSchemeType Build(IDataProviderScheme buildFrom)
         {
             var returnType = new DataProviderSchemeType();
+
+            if (buildFrom.Partial)
+                returnType.isPartial = true;
+
             this.AssembleMaintainable(returnType, buildFrom);
             if (buildFrom.Items != null)
             {
