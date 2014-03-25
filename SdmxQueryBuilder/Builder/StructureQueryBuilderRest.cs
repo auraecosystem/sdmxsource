@@ -11,8 +11,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
     #region Using Directives
 
     using System;
-
     using Org.Sdmxsource.Sdmx.Api.Builder;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
@@ -45,7 +45,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             string returnUrl = "";
 
             IStructureReference structureReference = structureQuery.StructureReference;
-            returnUrl += structureReference.MaintainableStructureEnumType.UrnClass.ToLower() + "/";
+
+            if (structureReference.MaintainableStructureEnumType == SdmxStructureEnumType.Any)
+            {
+                returnUrl += "structure/";
+            }
+            else if (structureReference.MaintainableStructureEnumType == SdmxStructureEnumType.OrganisationScheme)
+            {
+                returnUrl += "organisationscheme/";
+            }
+            else
+            {
+                returnUrl += structureReference.MaintainableStructureEnumType.UrnClass.ToLower() + "/";
+            }
+
             IMaintainableRefObject maintainableRefObject = structureReference.MaintainableReference;
 
             if (!string.IsNullOrWhiteSpace(maintainableRefObject.AgencyId))
@@ -54,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             }
             else
             {
-                returnUrl += "ALL/";
+                returnUrl += "all/";
             }
 
             if (!string.IsNullOrWhiteSpace(maintainableRefObject.MaintainableId))
@@ -63,13 +76,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             }
             else
             {
-                returnUrl += "ALL/";
+                returnUrl += "all/";
             }
 
             IStructureQueryMetadata structureQueryMetadata = structureQuery.StructureQueryMetadata;
             if (structureQueryMetadata.IsReturnLatest)
             {
-                returnUrl += "LATEST/";
+                returnUrl += "latest/";
             }
             else if (!string.IsNullOrWhiteSpace(maintainableRefObject.Version))
             {
@@ -77,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             }
             else
             {
-                returnUrl += "ALL/";
+                returnUrl += "all/";
             }
 
             string concat = "?";

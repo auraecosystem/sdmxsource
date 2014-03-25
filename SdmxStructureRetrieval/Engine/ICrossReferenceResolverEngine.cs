@@ -33,14 +33,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <param name="sdmxObjects">
         /// The included <c>SDMX</c> objects
         /// </param>
-        /// <param name="retrievalManager">
-        /// The <see cref="ISdmxObjectRetrievalManager"/>
+        /// <param name="identifiableRetrievalManager">
+        /// The <see cref="IIdentifiableRetrievalManager"/>
         /// </param>
         /// <returns>
         /// The included <paramref name="sdmxObjects"/>, returns a map of agency URN to maintainable Bean that references the agency
         /// </returns>
         IDictionary<string, ISet<IMaintainableObject>> GetMissingAgencies(
-            ISdmxObjects sdmxObjects, ISdmxObjectRetrievalManager retrievalManager);
+            ISdmxObjects sdmxObjects, IIdentifiableRetrievalManager identifiableRetrievalManager);
 
         /// <summary>
         /// Gets a Dictionary of <see cref="IIdentifiableObject"/> alongside any cross references they declare that could not be found in the set of
@@ -55,14 +55,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <param name="numberLevelsDeep">
         /// references, an argument of 0 (zero) implies there is no limit, and the resolver engine will continue re-cursing  until it has found every directly and indirectly referenced
         /// </param>
-        /// <param name="retrievalManager">
+        /// <param name="identifiableRetrievalManager">
         /// - Used to resolve the structure references. Can be null, if supplied this is used to resolve any references that do not exist in the supplied beans
         /// </param>
         /// <returns>
         /// Map of IIdentifiableObject with a Set of CrossReferences that could not be resolved for the IIdentifiableObject - an empty Map is returned if all cross references are present
         /// </returns>
         IDictionary<IIdentifiableObject, ISet<ICrossReference>> GetMissingCrossReferences(
-            ISdmxObjects beans, int numberLevelsDeep, ISdmxObjectRetrievalManager retrievalManager);
+            ISdmxObjects beans, int numberLevelsDeep, IIdentifiableRetrievalManager identifiableRetrievalManager);
 
         /// <summary>
         /// Resolves a reference from <paramref name="crossReference"/>
@@ -70,14 +70,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <param name="crossReference">
         /// The cross reference instance
         /// </param>
-        /// <param name="structRetrievalManager">
-        /// The structure Retrieval Manager.
+        /// <param name="identifiableRetrievalManager">
+        /// The identifiable Retrieval Manager.
         /// </param>
         /// <returns>
         /// a reference from <paramref name="crossReference"/>
         /// </returns>
         IIdentifiableObject ResolveCrossReference(
-            ICrossReference crossReference, ISdmxObjectRetrievalManager structRetrievalManager);
+            ICrossReference crossReference, IIdentifiableRetrievalManager identifiableRetrievalManager);
 
         /// <summary>
         /// Resolves all references and returns a Map containing all the input beans and the objects that are cross referenced,
@@ -92,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <param name="numberLevelsDeep">
         /// references, an argument of 0 (zero) implies there is no limit, and the resolver engine will continue re-cursing until it has found every directly and indirectly referenced artifact. Note that there is no risk of infinite recursion in calling this.
         /// </param>
-        /// <param name="retrievalManager">
+        /// <param name="identifiableRetrievalManager">
         /// - Used to resolve the structure references. Can be null, if supplied this is used to resolve any references that do not exist in the supplied beans
         /// </param>
         /// <returns>
@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// - if any of the references could not be resolved
         /// </exception>
         IDictionaryOfSets<IIdentifiableObject, IIdentifiableObject> ResolveReferences(
-            ISdmxObjects beans, bool resolveAgencies, int numberLevelsDeep, ISdmxObjectRetrievalManager retrievalManager);
+            ISdmxObjects beans, bool resolveAgencies, int numberLevelsDeep, IIdentifiableRetrievalManager identifiableRetrievalManager);
 
         /// <summary>
         /// Returns a set of IdentifiableBeans that the IMaintainableObject cross references
@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <param name="numberLevelsDeep">
         /// references, an argument of 0 (zero) implies there is no limit, and the resolver engine will continue re-cursing until it has found every directly and indirectly referenced artifact. Note that there is no risk of infinite recursion in calling this.
         /// </param>
-        /// <param name="retrievalManager">
+        /// <param name="identifiableRetrievalManager">
         /// - Used to resolve the structure references. Can be null, if supplied this is used to resolve any references that do not exist in the supplied beans
         /// </param>
         /// <exception cref="CrossReferenceException">
@@ -126,19 +126,16 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// a set of IdentifiableBeans that the IMaintainableObject cross references
         /// </returns>
         ISet<IIdentifiableObject> ResolveReferences(
-            IMaintainableObject bean, 
-            bool resolveAgencies, 
-            int numberLevelsDeep, 
-            ISdmxObjectRetrievalManager retrievalManager);
+            IMaintainableObject bean,
+            bool resolveAgencies,
+            int numberLevelsDeep,
+            IIdentifiableRetrievalManager identifiableRetrievalManager);
 
         /// <summary>
         /// Returns a set of IdentifiableBeans that are directly referenced from this registration
         /// </summary>
         /// <param name="registation">
         /// - the registration to resolve the references for
-        /// </param>
-        /// <param name="structRetrievalManager">
-        /// - Used to resolve the structure references. can be null if level = 1 and registration is linked to a provision (as only the provision manager is needed)
         /// </param>
         /// <param name="provRetrievalManager">
         /// - Used to resolve the provision references. Can be null if registration is not linked to a provision
@@ -147,8 +144,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// a set of IdentifiableBeans that are directly referenced from this registration
         /// </returns>
         ISet<IIdentifiableObject> ResolveReferences(
-            IRegistrationObject registation, 
-            ISdmxObjectRetrievalManager structRetrievalManager, 
+            IRegistrationObject registation,
             IProvisionRetrievalManager provRetrievalManager);
 
         /// <summary>
@@ -157,14 +153,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <param name="provision">
         /// - the provision to resolve the references for
         /// </param>
-        /// <param name="structRetrievalManager">
+        /// <param name="identifiableRetrievalManager">
         /// - must not be null as this will be used to resolve the references
         /// </param>
         /// <returns>
         /// a set of structures that are directly referenced from this provision
         /// </returns>
         ISet<IIdentifiableObject> ResolveReferences(
-            IProvisionAgreementObject provision, ISdmxObjectRetrievalManager structRetrievalManager);
+            IProvisionAgreementObject provision, IIdentifiableRetrievalManager identifiableRetrievalManager);
 
         #endregion
     }

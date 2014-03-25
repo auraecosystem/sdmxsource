@@ -71,6 +71,16 @@ namespace Estat.Sri.SdmxEdiDataWriter.Constants
         public const string DefaultPartyId = "ZZ9";
 
         /// <summary>
+        ///     Default Sender id
+        /// </summary>
+        public const string DefaultSenderId = "unknown";
+
+        /// <summary>
+        ///     Default Receiver id
+        /// </summary>
+        public const string DefaultRecieverId = "unknown";
+
+        /// <summary>
         ///     Code for Deleting dataset. It follows a <see cref="ArrTag" />
         /// </summary>
         public const string DeleteDataSet = "0";

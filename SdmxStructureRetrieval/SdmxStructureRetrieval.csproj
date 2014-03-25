@@ -54,14 +54,22 @@
   <ItemGroup>
     <Compile Include="Engine\ICrossReferenceResolverEngine.cs" />
     <Compile Include="Engine\CrossReferenceResolverEngineCore.cs" />
+    <Compile Include="Engine\IMaintainableCrossReferenceRetrieverEngine.cs" />
+    <Compile Include="Engine\MaintainableCrossReferenceRetrieverEngine.cs" />
     <Compile Include="Manager\AbstractRetrievalManager.cs" />
+    <Compile Include="Manager\HeaderRetrievalManager.cs" />
     <Compile Include="Manager\InMemoryRetrievalManager.cs" />
+    <Compile Include="Manager\RESTSdmxObjectRetrievalManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj">
       <Project>{C13FCF38-348B-4848-BCFF-A7BD4D75911C}</Project>
       <Name>SdmxAPI</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SdmxObjects\SdmxObjects.csproj">
+      <Project>{ECC53B22-BD93-49FF-8575-1DDFA2FE9A04}</Project>
+      <Name>SdmxObjects</Name>
     </ProjectReference>
     <ProjectReference Include="..\SdmxSourceUtil\SdmxSourceUtil.csproj">
       <Project>{206D467D-2C89-4FA4-826E-CEFDE000A334}</Project>

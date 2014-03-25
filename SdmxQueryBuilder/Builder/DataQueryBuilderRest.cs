@@ -19,7 +19,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.Query;
     using Org.Sdmxsource.Sdmx.Util.Date;
 
     #endregion
@@ -39,20 +38,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         /// The data query
         /// </param>
         /// <returns></returns>
-        public string BuildDataQuery(IDataQuery dataQuery) 
+        public string BuildDataQuery(IDataQuery dataQuery)
         {
-            if (dataQuery == null) 
+            if (dataQuery == null)
             {
                 throw new ArgumentNullException("dataQuery");
-		    }
+            }
 
             IDataStructureObject keyFamily = dataQuery.DataStructure;
 
-		    StringBuilder sb = new StringBuilder();
+            StringBuilder sb = new StringBuilder();
 
             sb.Append("data/");
 
-            if (dataQuery.Dataflow != null) 
+            if (dataQuery.Dataflow != null)
             {
                 IDataflowObject dataflow = dataQuery.Dataflow;
                 sb.Append(dataflow.AgencyId);
@@ -61,135 +60,138 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
                 sb.Append(",");
                 sb.Append(dataflow.Version);
                 sb.Append("/");
-		    } 
-            else 
+            }
+            else
             {
                 throw new ArgumentNullException("dataQuery");
-		    }
+            }
 
             IDictionary<string, ISet<string>> selections = new Dictionary<string, ISet<string>>();
 
             DateTime? dateFrom = null;
             DateTime? dateTo = null;
 
-            if (dataQuery.HasSelections()) 
+            if (dataQuery.HasSelections())
             {
                 IDataQuerySelectionGroup dataQuerySelectionGroup = dataQuery.SelectionGroups[0];
-                if (dataQuerySelectionGroup.DateFrom != null) 
+                if (dataQuerySelectionGroup.DateFrom != null)
                 {
                     dateFrom = dataQuerySelectionGroup.DateFrom.Date;
-			    }
-                if (dataQuerySelectionGroup.DateTo != null) 
+                }
+                if (dataQuerySelectionGroup.DateTo != null)
                 {
                     dateTo = dataQuerySelectionGroup.DateTo.Date;
-			    }
-                foreach (IDataQuerySelection currentSelection in dataQuerySelectionGroup.Selections) 
+                }
+                foreach (IDataQuerySelection currentSelection in dataQuerySelectionGroup.Selections)
                 {
-				    selections.Add(currentSelection.ComponentId, currentSelection.Values);
-			    }
-		    }
+                    selections.Add(currentSelection.ComponentId, currentSelection.Values);
+                }
+            }
 
-		    if(selections.Count == 0) 
+            if (selections.Count == 0)
             {
-                sb.Append("ALL");
-		    } 
-            else 
+                sb.Append("all");
+            }
+            else
             {
-			    string concatPeriod = "";
+                string concatPeriod = "";
 
-                foreach (IDimension dim in keyFamily.GetDimensions(SdmxStructureEnumType.Dimension)) 
+                foreach (IDimension dim in keyFamily.GetDimensions(SdmxStructureEnumType.Dimension))
                 {
                     sb.Append(concatPeriod);
-				    string conceptId = dim.Id;
-				    if(selections.ContainsKey(conceptId)) 
+                    string conceptId = dim.Id;
+                    if (selections.ContainsKey(conceptId))
                     {
-					    string concatPlus = "";
+                        string concatPlus = "";
 
-					    foreach(string currentSelection in selections[conceptId]) 
+                        foreach (string currentSelection in selections[conceptId])
                         {
                             sb.Append(concatPlus);
                             sb.Append(currentSelection);
-						    concatPlus = "+";
-					    }
-				    } 
-				    concatPeriod = ".";
-			    }
-		    }
-		
-		    string providerAgency = null;
-		    string providerId = null;
+                            concatPlus = "+";
+                        }
+                    }
+                    concatPeriod = ".";
+                }
+            }
+
+            string providerAgency = null;
+            string providerId = null;
 
             if (dataQuery.DataProvider != null)
             {
-                foreach (IDataProvider currentProvider in dataQuery.DataProvider) 
+                foreach (IDataProvider currentProvider in dataQuery.DataProvider)
                 {
-                    if (providerAgency != null && !providerAgency.Equals(currentProvider.MaintainableParent.AgencyId)) 
+                    if (providerAgency != null && !providerAgency.Equals(currentProvider.MaintainableParent.AgencyId))
                     {
-					    providerAgency = "*";
-				    } else 
+                        providerAgency = "*";
+                    }
+                    else
                     {
-					    providerAgency = currentProvider.MaintainableParent.AgencyId;
-				    }
-                    if (providerId != null && !providerId.Equals(currentProvider.Id)) 
+                        providerAgency = currentProvider.MaintainableParent.AgencyId;
+                    }
+                    if (providerId != null && !providerId.Equals(currentProvider.Id))
                     {
-					    providerId = "ALL";
-				    } else {
-					    providerId = currentProvider.Id;
-				    }
-			    }
-		    }
+                        providerId = "ALL";
+                    }
+                    else
+                    {
+                        providerId = currentProvider.Id;
+                    }
+                }
+            }
 
-            if (!"ALL".Equals(providerId) && (providerId != null))
+            if (!"all".Equals(providerId) && (providerId != null))
             {
-                if (!"ALL".Equals(providerAgency ) && (providerAgency != null))
+                if (!"all".Equals(providerAgency) && (providerAgency != null))
                 {
                     sb.Append("/" + providerAgency + "," + providerId + "/");
-			    } 
-                else 
+                }
+                else
                 {
                     sb.Append("/" + providerId + "/");
-			    }
-		    } 
-            else 
+                }
+            }
+            else
             {
                 sb.Append("/ALL/");
-		    }
-		
+            }
 
 
-		    bool firstAppend=true;
-            if (dataQuery.FirstNObservations != null && dataQuery.FirstNObservations!=0) 
+
+            bool firstAppend = true;
+            if (dataQuery.FirstNObservations != null && dataQuery.FirstNObservations != 0)
             {
                 AppendParam(firstAppend, "firstNObservations", dataQuery.FirstNObservations, sb);
-			    firstAppend = false;
-		    }
-            if (dataQuery.LastNObservations != null && dataQuery.LastNObservations!=0) 
+                firstAppend = false;
+            }
+            if (dataQuery.LastNObservations != null && dataQuery.LastNObservations != 0)
             {
                 AppendParam(firstAppend, "lastNObservations", dataQuery.LastNObservations, sb);
-			    firstAppend = false;
-		    }
-            if (dataQuery.DataQueryDetail != null) 
+                firstAppend = false;
+            }
+            if (dataQuery.DataQueryDetail != null)
             {
                 AppendParam(firstAppend, "detail", dataQuery.DataQueryDetail.RestParam, sb);
-			    firstAppend = false;
-		    }
-		    if(dateFrom != null) 
+                firstAppend = false;
+            }
+            if (dateFrom != null)
             {
                 AppendParam(firstAppend, "startPeriod", DateUtil.FormatDate(dateFrom.Value, TimeFormatEnumType.Date), sb);
-			    firstAppend = false;
-		    }
-		    if(dateTo != null) 
+                firstAppend = false;
+            }
+            if (dateTo != null)
             {
                 AppendParam(firstAppend, "endPeriod", DateUtil.FormatDate(dateTo.Value, TimeFormatEnumType.Date), sb);
-			    firstAppend = false;
-		    }
+                firstAppend = false;
+            }
             if (dataQuery.DimensionAtObservation() != null)
             {
                 AppendParam(firstAppend, "dimensionAtObservation", dataQuery.DimensionAtObservation(), sb);
                 firstAppend = false;
             }
-		    return sb.ToString();
-	    }
+            return sb.ToString();
+        }
 
         #endregion
 

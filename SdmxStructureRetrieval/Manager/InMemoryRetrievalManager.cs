@@ -92,6 +92,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         private readonly ResultExtractor<IProvisionAgreementObject> _provisionAgreementExtractor = new ResultExtractor<IProvisionAgreementObject>(new MaintainableUtil<IProvisionAgreementObject>());
         private readonly ResultExtractor<IReportingTaxonomyObject> _reportingTaxonomyExtractor = new ResultExtractor<IReportingTaxonomyObject>(new MaintainableUtil<IReportingTaxonomyObject>());
         private readonly ResultExtractor<IStructureSetObject> _structureSetExtractor = new ResultExtractor<IStructureSetObject>(new MaintainableUtil<IStructureSetObject>());
+        private readonly ResultExtractor<ISubscriptionObject> _subscriptionExtractor = new ResultExtractor<ISubscriptionObject>(new MaintainableUtil<ISubscriptionObject>());
 
         #endregion
 
@@ -182,6 +183,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// </param>
         public void DeleteStructure(IMaintainableObject maintainable)
         {
+            _log.Info("deleteStructure:" + maintainable.Urn);
             this._sdmxObjects.RemoveMaintainable(maintainable);
         }
 
@@ -193,6 +195,8 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// </param>
         public virtual void DeleteStructures(ISdmxObjects beans0)
         {
+            _log.Info("deleteStructure:" + beans0.ToString());
+
             foreach (IMaintainableObject currentMaint in beans0.GetAllMaintainables())
             {
                 this._sdmxObjects.RemoveMaintainable(currentMaint);
@@ -1529,6 +1533,20 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
             return this._sdmxObjects.GetProvisionAgreements(xref);
         }
 
+        // <summary>
+        /// The get subscription agreement objects.
+        /// </summary>
+        /// <param name="xref">
+        /// The maintainable reference..
+        /// </param>
+        /// <returns>
+        /// The <see cref="IProvisionAgreementObject"/>.
+        /// </returns>
+        public virtual ISet<ISubscriptionObject> GetSubscriptionObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        {
+            return _subscriptionExtractor.FilterResults(_sdmxObjects.GetSubscriptions(xref), returnLatest, returnStub);
+        }
+
         /// <summary>
         /// Returns ProvisionAgreementObjects that match the parameters in the ref object.  If the ref object is null or
         /// has no attributes set, then this will be interpreted as a search for all ProvisionAgreementObjects
@@ -1705,6 +1723,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// </param>
         public void SaveStructure(IMaintainableObject maintainable)
         {
+            _log.Info("saveStructure:" + maintainable.Urn);
             this._sdmxObjects.AddIdentifiable(maintainable);
         }
 
@@ -1716,6 +1735,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// </param>
         public virtual void SaveStructures(ISdmxObjects beans0)
         {
+            _log.Info("saveStructure:" + beans0.ToString());
             this._sdmxObjects.Merge(beans0);
         }
 
@@ -1899,10 +1919,10 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
             /// <param name="maintainableUtil">
             /// The maintainable util
             /// </param>
-		    public ResultExtractor(MaintainableUtil<T> maintainableUtil) 
+            public ResultExtractor(MaintainableUtil<T> maintainableUtil)
             {
-			    this._maintainableUtil = maintainableUtil;
-		    }
+                this._maintainableUtil = maintainableUtil;
+            }
 
             #endregion
 
@@ -1922,28 +1942,28 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
             /// <returns>
             /// The set of maintainable objects
             /// </returns>
-            public ISet<T> FilterResults(ISet<T> results, bool returnLatest, bool returnStub) 
+            public ISet<T> FilterResults(ISet<T> results, bool returnLatest, bool returnStub)
             {
 
-			    if(returnLatest && this._maintainableUtil != null) 
+                if (returnLatest && this._maintainableUtil != null)
                 {
-				    results = this._maintainableUtil.FilterCollectionGetLatestOfType(results);
-			    }
+                    results = this._maintainableUtil.FilterCollectionGetLatestOfType(results);
+                }
 
-			    if(returnStub && _serviceRetrievalManager != null) 
+                if (returnStub && _serviceRetrievalManager != null)
                 {
-				    ISet<T> newSet = new HashSet<T>();
-				    foreach(T result in results) 
+                    ISet<T> newSet = new HashSet<T>();
+                    foreach (T result in results)
                     {
-					    newSet.Add((T)_serviceRetrievalManager.CreateStub(result));
-				    }
+                        newSet.Add((T)_serviceRetrievalManager.CreateStub(result));
+                    }
 
-				    results = newSet;
-			    }
+                    results = newSet;
+                }
 
-			    return results;
-		    }
-	    }
+                return results;
+            }
+        }
 
         #endregion
 

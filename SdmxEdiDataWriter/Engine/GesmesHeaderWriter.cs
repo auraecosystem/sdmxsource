@@ -121,17 +121,17 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             /// <summary>
             ///     The CC contact role.
             /// </summary>
-            Cc, 
+            Cc,
 
             /// <summary>
             ///     The CF. contact role.
             /// </summary>
-            Cf, 
+            Cf,
 
             /// <summary>
             ///     The CP. contact role.
             /// </summary>
-            Cp, 
+            Cp,
 
             /// <summary>
             ///     The CE. contact role.
@@ -231,7 +231,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             // NAD+MR+4D0'
             GesmesHelper.StartSegment(buffer, GesmesConstants.NadTag)
                         .Append(GesmesConstants.SenderMr)
-                        .Append(GetParty(this._header.Receiver));
+                        .Append(GetParty(false, this._header.Receiver));
             GesmesHelper.EndSegment(buffer);
 
             // _writer.WriteLine("NAD+MR+{0}'", GetParty(_header.Receivers));
@@ -240,7 +240,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             // NAD+MS+AT1'
             GesmesHelper.StartSegment(buffer, GesmesConstants.NadTag)
                         .Append(GesmesConstants.SenderMs)
-                        .Append(GetParty(this._header.Sender));
+                        .Append(GetParty(true, this._header.Sender));
             GesmesHelper.EndSegment(buffer);
 
             // _writer.WriteLine("NAD+MS+{0}'", GetParty(_header.Senders));
@@ -371,14 +371,14 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <returns>
         /// the first PartyTimeBean id or ZZ9
         /// </returns>
-        private static string GetParty(IList<IParty> parties)
+        private static string GetParty(bool bSender, IList<IParty> parties)
         {
             if (parties != null && parties.Count > 0 && !string.IsNullOrEmpty(parties[0].Id))
             {
                 return parties[0].Id;
             }
 
-            return GesmesConstants.DefaultPartyId;
+            return bSender ? GesmesConstants.DefaultSenderId : GesmesConstants.DefaultRecieverId;// GesmesConstants.DefaultPartyId;
         }
 
         /// <summary>
@@ -391,10 +391,10 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <returns>
         /// the first PartyTimeBean id or ZZ9
         /// </returns>
-        private static string GetParty(params IParty[] parties)
+        private static string GetParty(bool bSender, params IParty[] parties)
         {
             IList<IParty> list = parties;
-            return GetParty(list);
+            return GetParty(bSender, list);
         }
 
         /// <summary>
@@ -668,9 +668,9 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         {
             GesmesHelper.StartSegment(unb, GesmesConstants.UnbTag);
 
-            unb.Append(GetParty(this._header.Sender));
+            unb.Append(GetParty(true, this._header.Sender));
             unb.Append(GesmesConstants.PlusSeparator);
-            unb.Append(GetParty(this._header.Receiver));
+            unb.Append(GetParty(false, this._header.Receiver));
             unb.Append(GesmesConstants.PlusSeparator);
             unb.Append(this.GetPreparationDate());
             unb.Append(GesmesConstants.PlusSeparator);
