@@ -17,6 +17,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     /// <summary>
     ///   The observation impl.
@@ -67,6 +68,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// </summary>
         private TimeFormat timeFormat;
 
+        /// <summary>
+        ///   The _annotations.
+        /// </summary>
+        private readonly IList<IAnnotation> annotations;
+
         #endregion
 
         #region Constructors and Destructors
@@ -86,12 +92,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <param name="crossSectionValue">
         /// The cross section value 3. 
         /// </param>
+        /// <param name="annotations">
+        /// The cross section value 3. 
+        /// </param>
         public ObservationImpl(IKeyable seriesKey,
-            string obsTime, string obsValue, IList<IKeyValue> attributes, IKeyValue crossSectionValue)
+            string obsTime, string obsValue, IList<IKeyValue> attributes, IKeyValue crossSectionValue, 
+            params IAnnotation[] annotations)
         {
             this._seriesKey = seriesKey;
             this.attributes = new List<IKeyValue>();
             this.attributeMap = new Dictionary<string, IKeyValue>();
+            this.annotations = new List<IAnnotation>();
             this.obsValue = obsValue;
             this.obsTime = obsTime;
 
@@ -107,6 +118,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                     this.attributeMap.Add(currentKv.Concept, currentKv);
                 }
             }
+
+            if(annotations != null) 
+            {
+			   foreach(IAnnotation currentAnnotation in annotations)
+               {
+				  this.annotations.Add(currentAnnotation);
+			   }
+		    }
 
             this.crossSectionValue = crossSectionValue;
             this.isCrossSection = true;
@@ -124,7 +143,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <param name="attributes">
         /// The attributes 2. 
         /// </param>
-        public ObservationImpl(IKeyable seriesKey, string obsTime, string obsValue, IList<IKeyValue> attributes)
+        public ObservationImpl(IKeyable seriesKey, string obsTime, string obsValue, IList<IKeyValue> attributes
+            ,params IAnnotation[] annotations)
         {
             this.obsValue = obsValue;
             this._seriesKey = seriesKey;
@@ -144,10 +164,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                     "Observation for Key '" + seriesKey + "' does not specify the observation concept: "
                     + seriesKey.CrossSectionConcept);
             }
-            if (!ObjectUtil.ValidString(obsValue))
-            {
-                this.obsValue = SdmxConstants.MissingDataValue;
-            }
+       
             this.obsTime = obsTime;
             if (attributes != null)
             {
@@ -157,6 +174,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                     attributeMap.Add(currentKv.Concept, currentKv);
                 }
             }
+
+            if(annotations != null)
+            {
+			  foreach(IAnnotation currentAnnotation in annotations) 
+              {
+				 this.annotations.Add(currentAnnotation);
+			  }
+	 	    }
             this.isCrossSection = false;
         }
 
@@ -175,7 +200,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             }
         }
 
-        public IKeyable SeriesKey
+        /// <summary>
+        ///   Gets a value indicating annotations.
+        /// </summary>
+        public virtual IList<IAnnotation> Annotations
+        {
+            get
+            {
+                return new List<IAnnotation>(annotations);
+            }
+        }
+
+        public virtual IKeyable SeriesKey
         {
             get
             {

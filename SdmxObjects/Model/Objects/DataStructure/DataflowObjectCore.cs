@@ -218,7 +218,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             get
             {
                 IList<ICrossReference> returnList = new List<ICrossReference>();
-                returnList.Add(this.DataStructureRef);
+                if (keyFamilyRef != null)
+                {
+                    returnList.Add(this.DataStructureRef);
+                }
                 return returnList;
             }
         }
@@ -289,7 +292,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         private void Validate()
         {
             //// back port from 0.9.18
-            if (!this.Stub)
+            if (!this.IsExternalReference.IsTrue)
             {
                 if (keyFamilyRef == null)
                 {

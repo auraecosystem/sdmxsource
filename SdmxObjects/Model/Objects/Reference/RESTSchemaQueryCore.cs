@@ -19,6 +19,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util;
 
     #endregion
 
@@ -68,6 +69,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
           #endregion
 
           #region Constructors and Destructors
+
+          public RESTSchemaQueryCore(IStructureReference reference, string dimAtObs): this(reference, dimAtObs, true)
+          {
+        	    
+          }
+	
+          public RESTSchemaQueryCore(IStructureReference reference, string dimAtObs, bool explicitMeasure) 
+          {
+		     this._reference = reference;
+		     if(ObjectUtil.ValidString(dimAtObs)) 
+             {
+			      this._dimAtObs = dimAtObs;
+		     }
+		     this._explicitMeasure = explicitMeasure;
+	      }
 
           /// <summary>
           /// Initializes a new instance of the <see cref="RESTSchemaQueryCore"/> class. 

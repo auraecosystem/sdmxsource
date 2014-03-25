@@ -227,6 +227,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
+        /// Get cascade values.
+        /// </summary>
+       	public virtual IList<string> GetCascadeValues() 
+        {
+		   return new List<string>(caseCadeList);
+	    }
+
+
+        /// <summary>
         /// The is cascade value.
         /// </summary>
         /// <param name="value">

@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     /// </summary>
     public class RESTDataQueryCore : IRestDataQuery
     {
-        public static string ALL = "ALL";
+        public static readonly string ALL = "all";
 
         private IStructureReference flowRef;
 
@@ -50,7 +50,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
         private int lastNObs;
 
-        private DataQueryDetail queryDetail;
+        private DataQueryDetail queryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
 
         private string dimensionAtObservation;
 
@@ -104,6 +104,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 foreach (string currentParam  in paras.Split('&'))
                 {
                     string[] param = Regex.Split(currentParam, "=");
+                  	if (param.Length < 2) 
+                    {
+					   throw new SdmxSemmanticException("Incomplete assignment in data query! Parameter at fault: " + param);
+				    }
                     queryParameters.Add(param[0], param[1]);
                 }
             }
@@ -129,9 +133,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             if (querystring.Length < 3)
             {
-                throw new SdmxSemmanticException("Data query expected to contain a Key as the third argument");
-            }
-            Key = querystring[2];
+                Key = ALL;
+	    	}
+            else
+            {
+                Key = querystring[2];
+		    }
+         
             if (querystring.Length > 3)
             {
                 Provider = querystring[3];
@@ -152,7 +160,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
         public void SetFlowRef(string flowRef)
         {
-            if (!flowRef.Equals(ALL))
+            if (!flowRef.Equals(ALL, StringComparison.OrdinalIgnoreCase))
             {
                 this.flowRef = ParseFlowRef(flowRef);
             }
@@ -171,6 +179,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             get
             {
                 return startPeriod;
+            }
+        }
+
+        private void SetDetail(string detail)
+        {
+            if (detail != null)
+            {
+                queryDetail = DataQueryDetail.ParseString(detail);
             }
         }
 
@@ -278,7 +294,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             set
             {
-                if (!value.Equals(ALL))
+                if (!value.Equals(ALL, StringComparison.OrdinalIgnoreCase))
                 {
                     this.providerRef = ParseProviderRef(value);
                 }
@@ -314,6 +330,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     "Unexpected number of reference arguments (, seperated) for reference: " + str
                     + " - expecting a maximum of three arguments (Agency Id, Id, and Version)");
             }
+            if(split.Length > 2 && split[2].Equals(ALL, StringComparison.OrdinalIgnoreCase))
+            {
+			   split[2] = null;
+		    }
+		    if(split.Length > 1 && split[1].Equals(ALL, StringComparison.OrdinalIgnoreCase))
+            {
+			   split[1] = null;
+		    }
+		    if(split.Length > 0 && split[0].Equals(ALL, StringComparison.OrdinalIgnoreCase))
+            {
+			   split[0] = null;
+ 		    }
             if (split.Length == 3)
             {
                 return new StructureReferenceImpl(
@@ -332,7 +360,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             set
             {
-                if (!value.Equals(ALL))
+                if (!value.Equals(ALL, StringComparison.OrdinalIgnoreCase))
                 {
                     // NOTE in .NET Split does not accept regex like in Java.
                     string[] split = value.Split('.');
@@ -352,14 +380,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                         }
                     }
                 }
-            }
-        }
-
-        private string Detail
-        {
-            set
-            {
-                queryDetail = DataQueryDetail.ParseString(value);
             }
         }
 
@@ -428,7 +448,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     }
                     else if (key.Equals("detail", StringComparison.OrdinalIgnoreCase))
                     {
-                        Detail = paramsDict[key];
+                        SetDetail(paramsDict[key]);
                     }
                     else
                     {

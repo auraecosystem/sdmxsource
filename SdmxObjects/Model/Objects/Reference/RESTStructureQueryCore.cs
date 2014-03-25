@@ -56,6 +56,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 	    public RESTStructureQueryCore(IStructureReference structureReference)
         {
 		    this._structureReference = structureReference;
+            if(structureReference.Version != null)
+            {
+		  	  _structureQueryMetadata = new StructureQueryMetadataCore(StructureQueryDetail.Null, null, null, false);
+		    }
 	    }
 
         /// <summary>
@@ -82,31 +86,61 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 		       this._structureQueryMetadata = new StructureQueryMetadataCore(structureQueryDetail, structureReferenceDetail, specificStructureReference, returnLatest);
 		       this._structureReference = structureReference;
 	     }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RESTStructureQueryCore"/> class. 
+        /// </summary>
+        /// <param name="restString">
+        /// The rest string. 
+        /// </param>
+        public RESTStructureQueryCore(string restString) : 	this(restString, null)
+        {
+	
+     	}
 	
          /// <summary>
          /// Initializes a new instance of the <see cref="RESTStructureQueryCore"/> class. 
          ///  Constructs a REST query from the rest query string, example:
          /// /dataflow/ALL/ALL/ALL
          /// </summary>
-         /// <param name="restQueryString">
-         /// The rest query string. 
-         /// </param>
-         /// <param name="parameters">
-         /// The parameters. 
-         /// </param>
-	     public RESTStructureQueryCore(string restQueryString, IDictionary<string, string> parameters) 
+        /// <param name="queryString">
+        /// The rest query string. 
+        /// </param>
+        /// <param name="queryParameters">
+        /// The parameters. 
+        /// </param>
+        public RESTStructureQueryCore(string queryString, IDictionary<string, string> queryParameters)
          {
-		     if(restQueryString.StartsWith("/"))
+             if (queryString.StartsWith("/"))
              {
-			       restQueryString = restQueryString.Substring(1);
-		     }
-		     string[] args = restQueryString.Split('/');
-		
-		     ParserQueryString(args);
-		     _structureQueryMetadata = new StructureQueryMetadataCore(args, parameters);
-	     }
+                 queryString = queryString.Substring(1);
+             }
 
-         /// <summary>
+             if (queryParameters == null)
+             {
+                 queryParameters = new Dictionary<string, string>();
+             }
+
+             //Parse any additional parameters
+             if (queryString.IndexOf("?", StringComparison.Ordinal) > 0)
+             {
+                 string paramters = queryString.Substring(queryString.IndexOf("?", StringComparison.Ordinal) + 1);
+                 queryString = queryString.Substring(0, queryString.IndexOf("?", StringComparison.Ordinal));
+
+                 foreach (string currentParam in paramters.Split('&'))
+                 {
+                     string[] param = currentParam.Split('=');
+                     queryParameters.Add(param[0], param[1]);
+                 }
+
+                 string[] args = queryString.Split('/');
+
+                 ParserQueryString(args);
+                 _structureQueryMetadata = new StructureQueryMetadataCore(args, queryParameters);
+             }
+         }
+
+        /// <summary>
          /// Initializes a new instance of the <see cref="RESTStructureQueryCore"/> class. 
          /// </summary>
          /// <param name="queryString">
@@ -156,9 +190,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
          /// </summary>
          public override string ToString()
          {
-             return "ref: " + _structureReference + "-detail:" + _structureQueryMetadata.StructureQueryDetail
-                 + "-references:" + _structureReference + "-specific" + _structureQueryMetadata.SpecificStructureReference
-                 + "latest" + _structureQueryMetadata.IsReturnLatest;
+             return "ref: " + _structureReference + 
+                 "-detail:" + _structureQueryMetadata.StructureQueryDetail
+                 + "-references:" + _structureReference +
+                 "-specific" + _structureQueryMetadata.SpecificStructureReference + 
+                 "latest" + _structureQueryMetadata.IsReturnLatest;
          }
 
          #endregion
@@ -208,11 +244,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
            {
 			   return null;
 		   }
-		   if(query.Equals("ALL", StringComparison.InvariantCultureIgnoreCase)) 
+		   if(query.Equals("all", StringComparison.InvariantCultureIgnoreCase)) 
            {
-			   return null;
+			   return "*";
 		   }
-		   if(query.Equals("LATEST", StringComparison.InvariantCultureIgnoreCase))
+		   if(query.Equals("latest", StringComparison.InvariantCultureIgnoreCase))
            {
 			   return null;
 		   }

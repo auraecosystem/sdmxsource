@@ -82,14 +82,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 this._dimensionAtObservation = dataQuery.DimensionAtObservation;
             }
 
-            this._dataflow = retrievalManager.GetDataflow(dataQuery.FlowRef.MaintainableReference);
+            this._dataflow = retrievalManager.GetMaintainableObject<IDataflowObject>(dataQuery.FlowRef.MaintainableReference);
             if (_dataflow == null)
             {
                 throw new SdmxNoResultsException("Data Flow could not be found for query : " + dataQuery.FlowRef);
             }
 
             this._dataStructure =
-                retrievalManager.GetDataStructure(_dataflow.DataStructureRef.MaintainableReference);
+                retrievalManager.GetMaintainableObject<IDataStructureObject>(_dataflow.DataStructureRef.MaintainableReference);
             if (_dataStructure == null)
             {
                 throw new SdmxNoResultsException("DSD could not be found for query : " + _dataflow.DataStructureRef);
@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             if (dataQuery.ProviderRef != null)
             {
                 ISet<IDataProviderScheme> dataProviderSchemes =
-                    retrievalManager.GetDataProviderSchemeObjects(dataQuery.ProviderRef.MaintainableReference);
+                    retrievalManager.GetMaintainableObjects<IDataProviderScheme>(dataQuery.ProviderRef.MaintainableReference);
                 foreach (IDataProviderScheme currentDpScheme in dataProviderSchemes)
                 {
                     foreach (IDataProvider dataProvider in currentDpScheme.Items)
@@ -115,13 +115,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             if (dataQuery.QueryList.Count > 0)
             {
                 int i = 0;
-                foreach (IDimension dimension in this._dataStructure.GetDimensions(SdmxStructureEnumType.Dimension).OrderBy(dimension => dimension.Position))
+                foreach (IDimension dimension in this._dataStructure.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension).OrderBy(dimension => dimension.Position))
                 {
                     if (dataQuery.QueryList.Count <= i)
                     {
                         throw new SdmxSemmanticException(
                             "Not enough key values in query, expecting "
-                            + _dataStructure.GetDimensions(SdmxStructureEnumType.Dimension).Count + " got "
+                            + _dataStructure.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension).Count + " got "
                             + dataQuery.QueryList.Count);
                     }
                     ISet<string> queriesForDimension = dataQuery.QueryList[i];
@@ -536,19 +536,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         public override string ToString()
         {
             var sb = new StringBuilder();
-            sb.Append("DataQueryImpl");
 
-            // ADD QUERY FROM INFORMATION
-            // ADD KEY FAMILY INFORMATION
+            string newLine = Environment.NewLine;
             if (this._dataStructure != null)
             {
-                sb.Append("\nKey Family  : ").Append(this._dataStructure.Urn);
+                sb.Append(newLine).Append("Data Structure : " ).Append(this._dataStructure.Urn);
             }
 
             if (this._dataflow != null)
             {
-                sb.Append("\nDataflow : ").Append(this._dataflow.Urn);
+                sb.Append(newLine).Append("Dataflow : ").Append(this._dataflow.Urn);
             }
+
+            if(_dataProviders != null) 
+            {
+		       foreach(IDataProvider dataProvider in _dataProviders) 
+               {
+			      sb.Append(newLine).Append("Data Provider  : ").Append(dataProvider.Urn);
+		       }
+ 		    } 
 
             // ADD SELECTION INFORMATION
             if (this.HasSelections())

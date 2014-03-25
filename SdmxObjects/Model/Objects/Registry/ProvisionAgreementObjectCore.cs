@@ -66,10 +66,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
         #endregion
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-
+      
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -228,11 +225,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
                     }
 
-                    // FUNC - these can be put into a static method and put on the constructor
-                    this.AgencyId = this._structureUseage.MaintainableReference.AgencyId;
                 }
-
-                if (provisionAgreementType.MetadataflowRef != null)
+                else if (provisionAgreementType.MetadataflowRef != null)
                 {
                     MetadataflowRefType mdfRef = provisionAgreementType.MetadataflowRef;
                     if (mdfRef.URN != null)
@@ -249,7 +243,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
                     }
 
-                    this.AgencyId = this._structureUseage.MaintainableReference.AgencyId;
                 }
 
                 if (provisionAgreementType.DataProviderRef != null)
@@ -270,6 +263,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                             dataProviderRef.DataProviderID);
                     }
                 }
+                //Set Agency ID, Id and Name
+                base.AgencyId = _structureUseage.MaintainableReference.AgencyId;
+
+                if (this.OriginalId== null)
+                {
+                    this.OriginalId = Guid.NewGuid().ToString();
+                }
+                if (base.name == null)
+                {
+                    base.name = new List<ITextTypeWrapper>(); 
+                    base.name.Add(new TextTypeWrapperImpl("en", _dataproviderRef.ChildReference.Id + " provising for " + _structureUseage.MaintainableId, this));
+                }
             }
             catch (Exception th)
             {
@@ -289,24 +294,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 LOG.Debug("IProvisionAgreementObject Built " + this.Urn);
             }
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ProvisionAgreementObjectCore"/> class.
-        /// </summary>
-        /// <param name="agencyScheme">
-        /// The agencyScheme. 
-        /// </param>
-        /// <param name="actualLocation">
-        /// The actual location. 
-        /// </param>
-        /// <param name="isServiceUrl">
-        /// The is service url. 
-        /// </param>
-        private ProvisionAgreementObjectCore(IProvisionAgreementObject agencyScheme, Uri actualLocation, bool isServiceUrl)
-            : base(agencyScheme, actualLocation, isServiceUrl)
-        {
-            LOG.Debug("Stub IProvisionAgreementObject Built");
         }
 
         #endregion
@@ -440,7 +427,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </returns>
         public override IProvisionAgreementObject GetStub(Uri actualLocation, bool isServiceUrl)
         {
-            return new ProvisionAgreementObjectCore(this, actualLocation, isServiceUrl);
+           if(actualLocation == null)
+           {
+	         return this;
+	       }
+		   IProvisionAgreementMutableObject mutable = this.MutableInstance;
+           mutable.ExternalReference = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.True);
+		   if (isServiceUrl)
+           {
+			  mutable.ServiceURL= actualLocation;
+		   } 
+           else
+           {
+		      mutable.StructureURL = actualLocation;
+		   }
+		   return mutable.ImmutableInstance; 
         }
 
         #endregion
@@ -480,24 +481,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
 
             base.ValidateAgencyId();
-        }
-
-        protected internal override void ValidateIdentifiableAttributes()
-        {
-            if (this.Id == null)
-            {
-                this.Id = Guid.NewGuid().ToString();
-            }
             base.ValidateIdentifiableAttributes();
+            base.ValidateNameableAttributes();
         }
 
-        protected internal override void ValidateId(bool startWithIntAllowed)
+        protected internal new void ValidateNameableAttributes()
         {
-            if (!ObjectUtil.ValidString(Id))
-            {
-                Id = Guid.NewGuid().ToString();
-            }
-            base.ValidateId(startWithIntAllowed);
+            //Do nothing yet, not yet fully built
+        }
+
+        protected internal virtual  void ValidateIdentifiableAttributes(bool startWithIntAllowed)
+        {
+            //Do nothing yet, not yet fully built
         }
         #endregion
     }

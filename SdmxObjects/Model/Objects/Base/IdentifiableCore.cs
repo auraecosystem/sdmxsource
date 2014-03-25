@@ -259,6 +259,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
+        ///     Gets or sets the original id.
+        /// </summary>
+        protected  string OriginalId
+        {
+            get
+            {
+                return this._id;
+            }
+
+            set
+            {
+                this._id = value;
+            }
+        }
+
+        /// <summary>
         ///     Gets the uri.
         /// </summary>
         public Uri Uri

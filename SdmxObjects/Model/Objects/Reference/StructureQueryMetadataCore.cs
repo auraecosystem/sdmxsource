@@ -100,7 +100,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             if (querystring.Length >= 4)
             {
-                if ("LATEST".Equals(querystring[3], StringComparison.OrdinalIgnoreCase))
+                if ("latest".Equals(querystring[3], StringComparison.OrdinalIgnoreCase))
                 {
                     this.isReturnLatest = true;
                 }

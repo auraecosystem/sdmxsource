@@ -44,6 +44,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         ///   The log.
         /// </summary>
         private static readonly ILog Log = LogManager.GetLogger(typeof(IConceptSchemeObject));
+        [NonSerialized()]
+        private IDictionary<string, IConceptObject> itemById = new Dictionary<string, IConceptObject>();
 
         #endregion
 
@@ -439,7 +441,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 IList<TextType> returnList = new List<TextType>();
 
-                var tt = new TextType { TypedValue = "Default Scheme" };
+                var tt = new TextType { TypedValue = DefaultSchemeName };
                 returnList.Add(tt);
                 return returnList;
             }
@@ -508,6 +510,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         {
             // Not allowed to start with an integer
             base.ValidateId(false);
+        }
+
+        /// <summary>
+        /// Get item by id.
+        /// </summary>
+        /// <param name="id">
+        /// The id.
+        /// </param>
+        public IConceptObject GetItemById(string id)
+        {
+            if (itemById == null || itemById.Count == 0)
+            {
+                itemById = new Dictionary<string, IConceptObject>();
+                foreach (IConceptObject currentConcept in base.Items)
+                {
+                    itemById.Add(currentConcept.Id, currentConcept);
+                }
+            }
+
+            return itemById[id];
         }
 
         /// <summary>

@@ -163,6 +163,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     var reflectCrossReference = new ReflectUtil<ICrossReference>();
                     ISet<ICrossReference> returnSet = reflectCrossReference.GetCompositeObjects(
                         this, this.GetType().GetProperty("CrossReferences"));
+                    returnSet.Remove(null);
                     if (this.StructureType.IsMaintainable)
                     {
                         ISet<ISdmxObject> compositSet = this.Composites;
@@ -281,7 +282,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </exception>
         public virtual bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            throw new SdmxNotImplementedException(string.Empty);
+            throw new SdmxNotImplementedException("Deep Equals on " + this.ToString());
         }
 
         /// <summary>

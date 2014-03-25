@@ -24,6 +24,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Util.Collections;
 
     using TextFormatType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.TextFormatType;
     using ToValueTypeTypeConstants = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.ToValueTypeTypeConstants;
@@ -54,7 +56,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///   The value mappings.
         /// </summary>
-        private readonly IDictionary<string, string> valueMappings;
+        private readonly IDictionaryOfSets<string, string> valueMappings;
+      
 
         #endregion
 
@@ -82,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         public RepresentationMapRefCore(RepresentationMapType representationMapType, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.RepresentationMap), parent)
         {
-            this.valueMappings = new Dictionary<string, string>();
+            this.valueMappings = new DictionaryOfSets<string, string>();
 
             if (representationMapType.CodelistMap != null)
             {
@@ -119,7 +122,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 foreach (ValueMappingType vmt in representationMapType.ValueMap.ValueMapping)
                 {
-                    this.valueMappings.Add(vmt.source, vmt.target);
+                    ISet<string> mappings = valueMappings[vmt.source];
+                    if (mappings==null)
+                    {
+                        mappings = new HashSet<string>();
+                        valueMappings.Add(vmt.source, mappings);
+                    }
+                    mappings.Add(vmt.target);
                 }
             }
 
@@ -156,7 +165,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         public RepresentationMapRefCore(TextFormatType textFormatType, string toValueType, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.RepresentationMap), parent)
         {
-            this.valueMappings = new Dictionary<string, string>();
+            this.valueMappings = new DictionaryOfSets<string, string>();
             this.toTextFormat = new TextFormatObjectCore(textFormatType, this);
             if (toValueType != null)
             {
@@ -192,7 +201,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         public RepresentationMapRefCore(RepresentationMapRefType representationMapRefType, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.RepresentationMap), parent)
         {
-            this.valueMappings = new Dictionary<string, string>();
+            this.valueMappings = new DictionaryOfSets<string, string>();
 
             this.codelistMap = new CrossReferenceImpl(
                 this, 
@@ -229,7 +238,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         protected internal RepresentationMapRefCore(IRepresentationMapRefMutableObject xref, ISdmxStructure parent)
             : base(xref, parent)
         {
-            this.valueMappings = new Dictionary<string, string>();
+            this.valueMappings = new DictionaryOfSets<string, string>();
             if (xref.CodelistMap != null)
             {
                 this.codelistMap = new CrossReferenceImpl(this, xref.CodelistMap);
@@ -242,7 +251,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 
             if (xref.ValueMappings != null)
             {
-                this.valueMappings = new Dictionary<string, string>(xref.ValueMappings);
+                this.valueMappings = new DictionaryOfSets<string, string>(xref.ValueMappings);
             }
 
             this.toValueType = xref.ToValueType;
@@ -303,11 +312,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///   Gets the value mappings.
         /// </summary>
-        public virtual IDictionary<string, string> ValueMappings
+        public virtual IDictionaryOfSets<string, string> ValueMappings
         {
             get
             {
-                return new Dictionary<string, string>(this.valueMappings);
+                return new DictionaryOfSets<string, string>(this.valueMappings);
             }
         }
 
