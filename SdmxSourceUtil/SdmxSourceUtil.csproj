@@ -150,9 +150,6 @@
     <Compile Include="Sdmxsource\Util\Model\Impl\ErrorReport.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="Sdmxsource\Util\Model\Listener.cs">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="Sdmxsource\Util\ObjectUtil.cs">
       <SubType>Code</SubType>
     </Compile>

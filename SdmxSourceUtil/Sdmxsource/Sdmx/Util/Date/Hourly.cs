@@ -224,6 +224,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <param name="time">
         /// The <see cref="DateTime"/> object to convert 
         /// </param>
+        /// <param name="format">
+        /// The <see cref="string"/> time format to convert to
+        /// </param>
         /// <returns>
         /// A string with the SDMX Time Period 
         /// </returns>
@@ -238,6 +241,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 default:
                     return time.ToString(SdmxDateTimeFormat, CultureInfo.InvariantCulture);
             }
+        }
+
+        /// <summary>
+        /// Convert the specified <paramref name="time"/> to SDMX Time Period type representation
+        /// </summary>
+        /// <param name="time">
+        /// The <see cref="DateTime"/> object to convert 
+        /// </param>
+        /// <returns>
+        /// A string with the SDMX Time Period 
+        /// </returns>
+        public string ToString(DateTime time)
+        {
+            return time.ToString(SdmxDateTimeFormat, CultureInfo.InvariantCulture);
         }
 
         #endregion
