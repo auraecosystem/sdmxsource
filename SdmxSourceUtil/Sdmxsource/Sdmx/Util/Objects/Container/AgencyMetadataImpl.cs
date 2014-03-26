@@ -59,15 +59,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             this._structureMap = new Dictionary<SdmxStructureEnumType, int>();
             this._agencyId = agencyId;
-            this._structureMap.Add(SdmxStructureEnumType.AgencyScheme, objects.GetAgenciesSchemes(agencyId).Count);
+            this._structureMap.Add(SdmxStructureEnumType.AgencyScheme, objects.GetAgenciesScheme(agencyId) == null ? 0 : 1);
             this._structureMap.Add(
                 SdmxStructureEnumType.AttachmentConstraint, objects.GetAttachmentConstraints(agencyId).Count);
             this._structureMap.Add(
                 SdmxStructureEnumType.ContentConstraint, objects.GetContentConstraintObjects(agencyId).Count);
             this._structureMap.Add(
-                SdmxStructureEnumType.DataProviderScheme, objects.GetDataProviderSchemes(agencyId).Count);
+                SdmxStructureEnumType.DataProviderScheme, objects.GetDataProviderScheme(agencyId) == null ? 0 : 1);
             this._structureMap.Add(
-                SdmxStructureEnumType.DataConsumerScheme, objects.GetDataConsumerSchemes(agencyId).Count);
+                SdmxStructureEnumType.DataConsumerScheme, objects.GetDataConsumerScheme(agencyId) == null ? 0 : 1);
             this._structureMap.Add(
                 SdmxStructureEnumType.OrganisationUnitScheme, objects.GetOrganisationUnitSchemes(agencyId).Count);
             this._structureMap.Add(SdmxStructureEnumType.Categorisation, objects.GetCategorisations(agencyId).Count);

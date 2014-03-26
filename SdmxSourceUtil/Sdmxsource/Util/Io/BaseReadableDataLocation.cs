@@ -38,6 +38,11 @@ namespace Org.Sdmxsource.Util.Io
         /// </summary>
         public abstract Stream InputStream { get; }
 
+        public string Name
+        {
+            get { return Name; }
+        }
+
         #endregion
 
         #region Public Methods and Operators

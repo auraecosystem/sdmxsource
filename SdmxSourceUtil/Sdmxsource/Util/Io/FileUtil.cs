@@ -327,7 +327,7 @@ namespace Org.Sdmxsource.Util.Io
             {
                 _log.Warn(
                     "There is an open handle on the file, and the operating system is Windows XP or earlier. "
-                    + file, 
+                    + file,
                     e);
             }
             catch (SecurityException e)
@@ -399,7 +399,6 @@ namespace Org.Sdmxsource.Util.Io
                     {
                         oldestFileTime = lastModified;
                         oldestFile = currentFile;
-                        Console.Out.WriteLine("OLDEST " + oldestFile + " :: " + oldestFileTime);
                     }
                 }
 
@@ -465,7 +464,7 @@ namespace Org.Sdmxsource.Util.Io
             ////return f;
         }
 
-       
+
         /// <summary>
         /// Returns a list of strings - representing all the file and directory names in the given directory
         /// </summary>
@@ -600,16 +599,34 @@ namespace Org.Sdmxsource.Util.Io
         /// </exception>
         public static string ReadFileAsString(string filePath)
         {
+            return Encoding.UTF8.GetString(ReadFileAsBytes(filePath));
+        }
+
+        /// <summary>
+        /// The read file as array of bytes.
+        /// </summary>
+        /// <param name="filePath">
+        /// The file path. 
+        /// </param>
+        /// <returns>
+        /// The <see cref="byte[]"/> . 
+        /// </returns>
+        /// <exception cref="ArgumentException">Throws ArgumentException
+        /// </exception>
+        public static byte[] ReadFileAsBytes(string filePath)
+        {
             var f = new FileInfo(filePath);
 
-            var sb = new StringBuilder();
-            
             using (var fr = new StreamReader(f.OpenWrite()))
+            using (var ms = new MemoryStream())
             {
-                sb.Append(fr.ReadToEnd());
+                TextWriter tw = new StreamWriter(ms);
+                tw.WriteLine(fr.ReadToEnd());
+                ms.Flush();
+                tw.Close();
+
+                return ms.ToArray();
             }
-            
-            return sb.ToString();
         }
 
         /// <summary>
@@ -736,7 +753,7 @@ namespace Org.Sdmxsource.Util.Io
             int size = 0;
             var bis = new BufferedStream(stream);
             var ba = new byte[1024];
-            
+
             try
             {
                 while (bis.Read(ba, 0, ba.Length) != -1)
@@ -774,6 +791,24 @@ namespace Org.Sdmxsource.Util.Io
             }
 
             return size;
+        }
+
+        public static IList<string> GetAllLines(FileInfo f, Encoding charset)
+        {
+            IList<string> lines = new List<string>();
+            StreamReader sr = null;
+
+            using (Stream fs = ObtainInputStream(f))
+            {
+                sr = new StreamReader(fs, charset);
+                string line;
+                while ((line = sr.ReadLine()) != null)
+                {
+                    lines.Add(line);
+                }
+            }
+
+            return lines;
         }
 
         #endregion

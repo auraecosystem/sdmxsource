@@ -42,11 +42,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             "^[0-9][0-9][0-9][0-9]-" + "((01|03|05|07|08|10|12)-((0[1-9])|(1[0-9])|(2[0-9])|3[0-1])"
             + "|02-((0[1-9])|(1[0-9])|(2[0-9]))" + "|(04|06|09|11)-((0[1-9])|(1[0-9])|(2[0-9])|30))";
 
+        private const string XMLHourPatternString = "([0-1][0-9]|2[0-3])";
+
         /// <summary>
         /// The xml time pattern string.
         /// </summary>
-        private const string XMLTimePatternString =
-            "([0-1][0-9]|2[0-3]):([0-5][0-9])(:[0-5][0-9])?(.[0-9]*)?(Z|((\\+|-)([0-1][0-9]|2[0-3]):([0-5][0-9])))?";
+        private const string XMLTimePatternString = XMLHourPatternString + ":([0-5][0-9])(:[0-5][0-9])?(.[0-9]*)?(Z|((\\+|-)([0-1][0-9]|2[0-3]):([0-5][0-9])))?";
 
         #endregion
 
@@ -61,6 +62,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// The xml hourly pattern.
         /// </summary>
         private static readonly Regex _xmlHourlyPattern =
+            new Regex(XMLDatePatternString + "T" + XMLHourPatternString + "$", RegexOptions.Compiled);
+
+        /// <summary>
+        /// The xml minutely pattern.
+        /// </summary>
+        private static readonly Regex _xmlMinutelyPattern =
             new Regex(XMLDatePatternString + "T" + XMLTimePatternString + "$", RegexOptions.Compiled);
 
         /// <summary>
@@ -115,6 +122,40 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// returned DateFormat object, it must conform to the ISO8601 Standard Date/Time format.
         /// </summary>
         /// <value> DateFormat object </value>
+        public static string HourDateTimeFormat
+        {
+            get
+            {
+                // ISO8601 Standard Date/Time format
+                return Hourly.SdmxHourDateTimeFormat;
+            }
+        }
+
+        /// <summary>
+        /// Gets a DateFormat object that can be used to format a date 
+        /// string as a date object.  
+        /// <p />
+        /// For a String to be successfully formatted as a Date using the 
+        /// returned DateFormat object, it must conform to the ISO8601 Standard Date/Time format.
+        /// </summary>
+        /// <value> DateFormat object </value>
+        public static string HourMinuteDateTimeFormat
+        {
+            get
+            {
+                // ISO8601 Standard Date/Time format
+                return Hourly.SdmxHourMinuteDateTimeFormat;
+            }
+        }
+
+        /// <summary>
+        /// Gets a DateFormat object that can be used to format a date 
+        /// string as a date object.  
+        /// <p />
+        /// For a String to be successfully formatted as a Date using the 
+        /// returned DateFormat object, it must conform to the ISO8601 Standard Date/Time format.
+        /// </summary>
+        /// <value> DateFormat object </value>
         public static string DateTimeFormat
         {
             get
@@ -123,7 +164,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 return Hourly.SdmxDateTimeFormat;
             }
         }
-
         /// <summary>
         /// Gets the date time string now.
         /// </summary>
@@ -204,7 +244,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 case TimeFormatEnumType.DateTime:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, format);
 
-                        // FUNC Support iteration of date time    
+                // FUNC Support iteration of date time    
                 case TimeFormatEnumType.Date:
                 case TimeFormatEnumType.HalfOfYear:
 
@@ -530,6 +570,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                 returnTimeFormatEnumType = TimeFormatEnumType.Date;
             }
             else if (_xmlHourlyPattern.IsMatch(dateStr))
+            {
+                returnTimeFormatEnumType = TimeFormatEnumType.Hour;
+            }
+            else if (_xmlMinutelyPattern.IsMatch(dateStr))
             {
                 returnTimeFormatEnumType = TimeFormatEnumType.Hour;
             }

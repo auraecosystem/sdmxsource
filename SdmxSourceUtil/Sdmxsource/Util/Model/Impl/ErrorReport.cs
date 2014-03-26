@@ -59,6 +59,11 @@ namespace Org.Sdmxsource.Util.Model.Impl
         /// </summary>
         private int id;
 
+        /// <summary>
+        /// The exception.
+        /// </summary>
+        private Exception ex;
+
         #endregion
 
         // DEFAULT CONSTRUCTOR
@@ -84,7 +89,7 @@ namespace Org.Sdmxsource.Util.Model.Impl
             this.errorMessagesAsByteArray = new List<byte[]>();
             this.errorMessage = new List<string>();
             this.AddErrorMessage(e);
-
+            this.ex = e;
             this.errorMessage.Reverse();
 
             // TODO errorMessagesAsByteArray = su.SerializeAsChunkedByteArray(errorMessage,
@@ -122,6 +127,7 @@ namespace Org.Sdmxsource.Util.Model.Impl
             this.errorMessagesAsByteArray = new List<byte[]>();
             this.errorMessage = new List<string>();
             this.AddErrorMessage(msg, e);
+            this.ex = e;
             this.errorMessage.Reverse();
 
             // TODO errorMessagesAsByteArray = su.SerializeAsChunkedByteArray(errorMessage,
@@ -172,6 +178,17 @@ namespace Org.Sdmxsource.Util.Model.Impl
             set
             {
                 this.id = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets the exception.
+        /// </summary>
+        public Exception Exception
+        {
+            get
+            {
+                return this.ex;
             }
         }
 
@@ -264,10 +281,10 @@ namespace Org.Sdmxsource.Util.Model.Impl
         {
             var report = new ErrorReport();
 
-            foreach(string currentMsg in msg) 
+            foreach (string currentMsg in msg)
             {
-			    report.AddErrorMessage(currentMsg);
-		    }
+                report.AddErrorMessage(currentMsg);
+            }
 
             return report;
         }
@@ -302,7 +319,7 @@ namespace Org.Sdmxsource.Util.Model.Impl
 
             foreach (string currentMessage in this.errorMessage)
             {
-                sb.Append("Caused By " + currentMessage);
+                sb.Append(currentMessage);
             }
 
             return sb.ToString();
@@ -333,9 +350,9 @@ namespace Org.Sdmxsource.Util.Model.Impl
                     foreach (string currentError in currentErrors)
                     {
                         this.errorMessage.Add(currentError);
-                    }    
+                    }
                 }
-                
+
 
                 this.AddErrorMessage(e.InnerException);
             }

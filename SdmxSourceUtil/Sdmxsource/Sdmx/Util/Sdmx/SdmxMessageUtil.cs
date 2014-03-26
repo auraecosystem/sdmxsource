@@ -22,9 +22,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.Util.Exception;
     using Org.Sdmxsource.Sdmx.Util.Xml;
-    using Org.Sdmxsource.Util.Io;
+
 
     #endregion
 
@@ -36,9 +35,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
     {
         #region Public Methods and Operators
 
-        public static void ParseSdmxErrorMessage(IReadableDataLocation dataLocation) 
+        public static void ParseSdmxErrorMessage(IReadableDataLocation dataLocation)
         {
-           
+
             using (var stream = dataLocation.InputStream)
             {
                 using (XmlReader reader = XmlReader.Create(stream))
@@ -62,14 +61,37 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                                     {
                                         errorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.InternalServerError);
                                     }
-                                    throw new SdmxException(reader.Value, errorCode); 
+
+                                    switch (errorCode.EnumType)
+                                    {
+                                        case SdmxErrorCodeEnumType.NoResultsFound:
+                                            throw new SdmxNoResultsException(reader.Value);
+                                        case SdmxErrorCodeEnumType.NotImplemented:
+                                            throw new SdmxNotImplementedException(reader.Value);
+                                        case SdmxErrorCodeEnumType.SemanticError:
+                                            throw new SdmxSemmanticException(reader.Value);
+                                        case SdmxErrorCodeEnumType.Unauthorised:
+                                            throw new SdmxUnauthorisedException(reader.Value);
+                                        case SdmxErrorCodeEnumType.ServiceUnavailable:
+                                            throw new SdmxServiceUnavailableException(reader.Value);
+                                        case SdmxErrorCodeEnumType.SyntaxError:
+                                            throw new SdmxSyntaxException(reader.Value);
+                                        case SdmxErrorCodeEnumType.ResponseSizeExceedsServiceLimit:
+                                            throw new SdmxResponseSizeExceedsLimitException(reader.Value);
+                                        case SdmxErrorCodeEnumType.ResponseTooLarge:
+                                            throw new SdmxResponseTooLargeException(reader.Value);
+                                        case SdmxErrorCodeEnumType.InternalServerError:
+                                            throw new SdmxInternalServerException(reader.Value);
+                                        default:
+                                            throw new SdmxException(reader.Value, errorCode);
+                                    }
                                 }
                                 break;
                         }
                     }
                 }
             }
-          
+
         }
 
 
@@ -85,9 +107,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         /// </returns>
         public static DatasetActionEnumType GetDataSetAction(IReadableDataLocation sourceData)
         {
-            ////         if(!XmlUtil.isXML(uri)) {
-            ////             throw new ParseException(ExceptionCode.PARSE_ERROR_NOT_XML);
-            ////         }
             MessageEnumType message = GetMessageType(sourceData);
             bool continueToSubmitStructureRequest = false;
             if (message == MessageEnumType.RegistryInterface)
@@ -182,14 +201,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                 return MessageEnumType.SdmxEdi;
             }
 
-            if (IsEcv(sourceData))
-            {
-                return MessageEnumType.Ecv;
-            }
-
-            // if(!XmlUtil.isXML(uri)) {
-            // throw new ParseException(ExceptionCode.PARSE_ERROR_NOT_XML_OR_EDI);
-            // }
             using (Stream stream = sourceData.InputStream)
             {
                 using (XmlReader reader = XmlReader.Create(stream))
@@ -268,7 +279,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                             case XmlNodeType.Element:
                                 nodeName = reader.LocalName;
 
-                                if (nodeName.Equals("ReturnDetails")) 
+                                if (nodeName.Equals("ReturnDetails"))
                                 { //Skip details of 2.1 queries
                                     StaxUtil.SkipToEndNode(reader, "ReturnDetails");
                                 }
@@ -279,7 +290,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                                     {
                                         returnList.Add(queryMessageType.EnumType);
                                     }
-                                
+
                                     reader.Skip();
                                 }
                                 break;
@@ -330,9 +341,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                 return RegistryMessageEnumType.Null;
             }
 
-            ////         if(!XmlUtil.isXML(uri)) {
-            ////             throw new ParseException(ExceptionCode.PARSE_ERROR_NOT_XML);
-            ////         }
             using (Stream stream = sourceData.InputStream)
             {
                 using (XmlReader reader = XmlReader.Create(stream))
@@ -468,8 +476,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                                         }
                                     }
 
-                                    throw new ArgumentException(
-                                            "Can not determine structure type unknown namespaces defined - please ensure namespaces are defined in the root node");
+                                    throw new SdmxSyntaxException("Can not get Scheme Version from SDMX message.  Unable to determine structure type from Namespaces- please ensure this is a valid SDMX document");
                             }
                         }
                     }

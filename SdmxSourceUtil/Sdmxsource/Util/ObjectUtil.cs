@@ -13,6 +13,7 @@ namespace Org.Sdmxsource.Util
     using System;
     using System.Collections;
     using System.Collections.Generic;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     /// Utility class providing helper methods for generic Objects.
@@ -50,23 +51,7 @@ namespace Org.Sdmxsource.Util
             return o1.Equals(o2);
         }
 
-        /// <summary>
-        /// The equivalent collection.
-        /// </summary>
-        /// <param name="c1">
-        /// The c 1. 
-        /// </param>
-        /// <param name="c2">
-        /// The c 2. 
-        /// </param>
-        /// <typeparam name="T0">Generic type param
-        /// </typeparam>
-        /// <typeparam name="T1">Second generic type param
-        /// </typeparam>
-        /// <returns>
-        /// The <see cref="bool"/> . 
-        /// </returns>
-        public static bool EquivalentCollection<T0, T1>(ICollection<T0> c1, ICollection<T1> c2)
+        public static bool ContainsAll<T>(ICollection<T> c1, ICollection<T> c2)
         {
             if (c1 == null && c2 == null)
             {
@@ -88,8 +73,41 @@ namespace Org.Sdmxsource.Util
                 return false;
             }
 
-            IEnumerator<T0> it1 = c1.GetEnumerator();
-            IEnumerator<T1> it2 = c2.GetEnumerator();
+            if (!c1.ContainsAll(c2))
+            {
+                return false;
+            }
+
+            if (!c2.ContainsAll(c1))
+            {
+                return false;
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// The equivalent collection.
+        /// </summary>
+        /// <param name="c1">
+        /// The c 1. 
+        /// </param>
+        /// <param name="c2">
+        /// The c 2. 
+        /// </param>
+        /// <typeparam name="T0">Generic type param
+        /// </typeparam>
+        /// <typeparam name="T1">Second generic type param
+        /// </typeparam>
+        /// <returns>
+        /// The <see cref="bool"/> . 
+        /// </returns>
+        public static bool EquivalentCollection<T>(ICollection<T> c1, ICollection<T> c2)
+        {
+            ContainsAll(c1, c2);
+
+            IEnumerator<T> it1 = c1.GetEnumerator();
+            IEnumerator<T> it2 = c2.GetEnumerator();
             while (it1.MoveNext() && it2.MoveNext())
             {
                 object obj1 = it1.Current;

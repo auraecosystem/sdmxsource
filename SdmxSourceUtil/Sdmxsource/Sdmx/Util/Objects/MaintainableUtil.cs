@@ -110,34 +110,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 return true;
             }
 
-            if (structureReference.MaintainableUrn != null)
-            {
-                return maint.Urn.Equals(structureReference.MaintainableUrn);
-            }
-
-            bool match = true;
-            if (string.IsNullOrWhiteSpace(structureReference.MaintainableReference.AgencyId))
-            {
-                match = maint.AgencyId.Equals(structureReference.MaintainableReference.AgencyId);
-            }
-
-            if (match)
-            {
-                if (string.IsNullOrWhiteSpace(structureReference.MaintainableReference.MaintainableId))
-                {
-                    match = maint.Id.Equals(structureReference.MaintainableReference.MaintainableId);
-                }
-            }
-
-            if (match)
-            {
-                if (string.IsNullOrWhiteSpace(structureReference.MaintainableReference.Version))
-                {
-                    match = maint.Version.Equals(structureReference.MaintainableReference.Version);
-                }
-            }
-
-            return match;
+            return structureReference.IsMatch(maint);
         }
 
         /// <summary>
@@ -173,24 +146,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             {
                 throw new ArgumentException("Ref requires a URN or AgencyId, Maintainable Id and Version");
             }
-            
+
             if (maintianables != null)
             {
                 foreach (T currentMaintainable in maintianables)
                 {
-                    if (currentMaintainable.StructureType == structureReference.MaintainableStructureEnumType)
+                    if (Match(currentMaintainable, structureReference))
                     {
-                        if (maintainableReference.AgencyId == null || currentMaintainable.AgencyId.Equals(maintainableReference.AgencyId))
-                        {
-                            if (maintainableReference.AgencyId == null || currentMaintainable.Id.Equals(maintainableReference.MaintainableId))
-                            {
-                                if (maintainableReference.Version == null || currentMaintainable.Version.Equals(maintainableReference.Version))
-                                {
-                                    return currentMaintainable;
-                                }
-                            }
-                        }
+                        return currentMaintainable;
                     }
+
                 }
             }
 
@@ -229,7 +194,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 {
                     if (maintainableRef.AgencyId == null || currentMaintainable.AgencyId.Equals(maintainableRef.AgencyId))
                     {
-                        if (maintainableRef.MaintainableId==null || currentMaintainable.Id.Equals(maintainableRef.MaintainableId))
+                        if (maintainableRef.MaintainableId == null || currentMaintainable.Id.Equals(maintainableRef.MaintainableId))
                         {
                             if (maintainableRef.Version == null || currentMaintainable.Version.Equals(maintainableRef.Version))
                             {
@@ -363,40 +328,40 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <returns>
         /// The a subset of <paramref name="maintainables" /> that match <paramref name="maintainableRef" />
         /// </returns>
-        public ISet<T> FilterCollectionGetLatestOfType(ICollection<T> maintainables) 
+        public ISet<T> FilterCollectionGetLatestOfType(ICollection<T> maintainables)
         {
-		    IDictionary<string, T> resultMap = new Dictionary<string, T>();
+            IDictionary<string, T> resultMap = new Dictionary<string, T>();
 
-		    bool filteredResponse = false;
+            bool filteredResponse = false;
 
-		    foreach(T currentMaint in maintainables) 
+            foreach (T currentMaint in maintainables)
             {
-			    string key = currentMaint.AgencyId + "_" + currentMaint.Id;
+                string key = currentMaint.AgencyId + "_" + currentMaint.Id;
 
-			    if(resultMap.ContainsKey(key)) 
+                if (resultMap.ContainsKey(key))
                 {
-				    filteredResponse = true;
-				    T storedAgainstKey = resultMap[key];
+                    filteredResponse = true;
+                    T storedAgainstKey = resultMap[key];
 
-				    if(VersionableUtil.IsHigherVersion(currentMaint.Version, storedAgainstKey.Version)) 
+                    if (VersionableUtil.IsHigherVersion(currentMaint.Version, storedAgainstKey.Version))
                     {
                         resultMap.Add(key, currentMaint);
-				    }
+                    }
 
-			    } 
-                else 
+                }
+                else
                 {
-				    resultMap.Add(key, currentMaint);
-			    }
-		    }
+                    resultMap.Add(key, currentMaint);
+                }
+            }
 
-		    if (filteredResponse) 
+            if (filteredResponse)
             {
-			    return new HashSet<T>(resultMap.Values);
-		    }
+                return new HashSet<T>(resultMap.Values);
+            }
 
-		    return new HashSet<T>(maintainables);
-	    }
+            return new HashSet<T>(maintainables);
+        }
 
         #endregion
     }

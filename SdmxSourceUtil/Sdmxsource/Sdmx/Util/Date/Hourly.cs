@@ -23,6 +23,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         #region Constants
 
         /// <summary>
+        /// The SDMX just hour format
+        /// </summary>
+        public const string SdmxHourDateTimeFormat = "yyyy-MM-dd'T'HH";
+
+        /// <summary>
+        /// The SDMX minutes included format
+        /// </summary>
+        public const string SdmxHourMinuteDateTimeFormat = "yyyy-MM-dd'T'HH:mm";
+
+        /// <summary>
         /// The SDMX date format
         /// </summary>
         public const string SdmxDateTimeFormat = "yyyy-MM-dd'T'HH:mm:ss";
@@ -55,12 +65,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// Gesmes period information
         /// </summary>
         private static readonly GesmesPeriod _gesmesPeriod = new GesmesPeriod
-            {
-                DateFormat = GesmesPeriodCode.Hourly, 
-                RangeFormat = GesmesPeriodCode.None, 
-                PeriodFormat = SdmxFormat, 
-                PeriodMax = 31 // TODO
-            };
+        {
+            DateFormat = GesmesPeriodCode.Hourly,
+            RangeFormat = GesmesPeriodCode.None,
+            PeriodFormat = SdmxFormat,
+            PeriodMax = 31 // TODO
+        };
 
         /// <summary>
         /// The singleton instance
@@ -217,9 +227,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <returns>
         /// A string with the SDMX Time Period 
         /// </returns>
-        public string ToString(DateTime time)
+        public string ToString(DateTime time, string format)
         {
-            return time.ToString(SdmxDateTimeFormat, CultureInfo.InvariantCulture);
+            switch (format)
+            {
+                case SdmxHourDateTimeFormat:
+                case SdmxHourMinuteDateTimeFormat:
+                case SdmxDateTimeFormat:
+                    return time.ToString(format, CultureInfo.InvariantCulture);
+                default:
+                    return time.ToString(SdmxDateTimeFormat, CultureInfo.InvariantCulture);
+            }
         }
 
         #endregion

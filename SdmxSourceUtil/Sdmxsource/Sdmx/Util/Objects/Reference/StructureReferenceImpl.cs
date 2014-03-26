@@ -20,6 +20,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
+    using System.Text.RegularExpressions;
 
     #endregion
 
@@ -206,7 +208,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         public StructureReferenceImpl(IMaintainableObject parentMaint, SdmxStructureType targetStructure, IList<string> identfiableIds)
         {
             this.SetInformationFromList(parentMaint.AgencyId, parentMaint.Id, parentMaint.Version, targetStructure, identfiableIds);
-	    }
+        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="StructureReferenceImpl"/> class.
@@ -227,10 +229,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// The identifiable ids. 
         /// </param>
         public StructureReferenceImpl(
-            string agencyId, 
-            string maintainableId, 
-            string version, 
-            SdmxStructureType targetStructureEnum, 
+            string agencyId,
+            string maintainableId,
+            string version,
+            SdmxStructureType targetStructureEnum,
             IList<string> identfiableIds)
         {
             this._hashcode = -1;
@@ -256,10 +258,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// The identifiable ids. 
         /// </param>
         public StructureReferenceImpl(
-            string agencyId, 
-            string maintainableId, 
-            string version, 
-            SdmxStructureType targetStructureEnum, 
+            string agencyId,
+            string maintainableId,
+            string version,
+            SdmxStructureType targetStructureEnum,
             params string[] identfiableIds)
         {
             this._hashcode = -1;
@@ -285,10 +287,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// The identifiable ids. 
         /// </param>
         public StructureReferenceImpl(
-            string agencyId, 
-            string maintainableId, 
-            string version, 
-            SdmxStructureEnumType targetStructureEnum, 
+            string agencyId,
+            string maintainableId,
+            string version,
+            SdmxStructureEnumType targetStructureEnum,
             params string[] identfiableIds)
             : this(agencyId, maintainableId, version, SdmxStructureType.GetFromEnum(targetStructureEnum), identfiableIds)
         {
@@ -344,32 +346,32 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// </summary>
         public string FullId
         {
-            get 
-            { 
-                if(this._childReference == null) 
+            get
+            {
+                if (this._childReference == null)
                 {
-			        return null;
-		        }
-		
-		        string returnString = string.Empty;
+                    return null;
+                }
 
-		        string concat = string.Empty;
+                string returnString = string.Empty;
 
-		        foreach(string currentId in IdentifiableIds) 
+                string concat = string.Empty;
+
+                foreach (string currentId in IdentifiableIds)
                 {
-			        returnString += concat+currentId;
-			        concat = ".";
-		        }
+                    returnString += concat + currentId;
+                    concat = ".";
+                }
 
-                if (this._targetStructureType.EnumType == SdmxStructureEnumType.Agency) 
+                if (this._targetStructureType.EnumType == SdmxStructureEnumType.Agency)
                 {
-                    if (this._agencyId != null && !this._agencyId.Equals(AgencyScheme.DefaultScheme)) 
+                    if (this._agencyId != null && !this._agencyId.Equals(AgencyScheme.DefaultScheme))
                     {
-				        returnString = this._agencyId+"."+returnString;
-			        }
-		        }
+                        returnString = this._agencyId + "." + returnString;
+                    }
+                }
 
-		        return returnString;
+                return returnString;
             }
         }
 
@@ -438,6 +440,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             set
             {
                 this._structureEnumType = value;
+
+                if (!value.IsIdentifiable)
+                    throw new SdmxException("Can not set maintainable structure type to '" + value + "' as it is not identifiable or maintainable ");
+
                 if (value != null && !value.IsMaintainable)
                 {
                     SdmxStructureType targetStructureEnum = value;
@@ -537,11 +543,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                                     }
                                     break;
 
-                                default: 
+                                default:
                                     ids.Add(currentRef.Id);
                                     break;
                             }
-                            
+
                             currentRef = currentRef.ChildReference;
                         }
                     }
@@ -652,27 +658,49 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             if (this.MaintainableStructureEnumType == maintainbleBean.StructureType)
             {
-                if (!string.IsNullOrWhiteSpace(this.AgencyId))
+                if (ObjectUtil.ValidString(this.AgencyId))
                 {
-                    if (!this.AgencyId.Equals(maintainbleBean.AgencyId))
+                    // If the AgencyId has the wildcard character then we will use Java's matches method to see if the value matches
+                    // otherwise just use the equals method. Only use 'matches' when the wildcard is present to avoid any other side-effects
+                    // of RegEx (e.g. the dot character)
+                    if (AgencyId.Contains("*"))
                     {
-                        return null;
+                        string y = Regex.Replace(AgencyId, "\\*", ".*");
+                        if (!Regex.IsMatch(maintainbleBean.AgencyId, y))
+                            return null;
+                    }
+                    else
+                    {
+                        if (!this.AgencyId.Equals(maintainbleBean.AgencyId))
+                        {
+                            return null;
+                        }
                     }
                 }
 
-                if (!string.IsNullOrWhiteSpace(this.MaintainableId))
+                if (ObjectUtil.ValidString(this.MaintainableId))
                 {
-                    if (!this.MaintainableId.Equals(maintainbleBean.Id))
+                    if (MaintainableId.Contains("*"))
                     {
-                        return null;
+                        string y = Regex.Replace(MaintainableId, "\\*", ".*");
+                        if (!Regex.IsMatch(maintainbleBean.Id, y))
+                            return null;
+                    }
+                    else
+                    {
+                        if (!this.MaintainableId.Equals(maintainbleBean.Id))
+                            return null;
                     }
                 }
 
-                if (!string.IsNullOrWhiteSpace(this.Version))
+                if (ObjectUtil.ValidString(this.Version))
                 {
-                    if (!this.Version.Equals(maintainbleBean.Version))
+                    if (!Version.Equals("*"))
                     {
-                        return null;
+                        if (!Version.Equals(maintainbleBean.Version))
+                        {
+                            return null;
+                        }
                     }
                 }
 
@@ -702,7 +730,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <returns> The <see cref="bool" /> . </returns>
         public bool HasAgencyId()
         {
-            return !string.IsNullOrWhiteSpace(this._agencyId);
+            return ObjectUtil.ValidString(_agencyId);
         }
 
         /// <summary>
@@ -720,7 +748,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <returns> The <see cref="bool" /> . </returns>
         public bool HasMaintainableId()
         {
-            return !string.IsNullOrWhiteSpace(this._maintainableId);
+            return ObjectUtil.ValidString(_maintainableId);
         }
 
         /// <summary>
@@ -747,7 +775,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <returns> The <see cref="bool" /> . </returns>
         public bool HasVersion()
         {
-            return !string.IsNullOrWhiteSpace(this._version);
+            return ObjectUtil.ValidString(_version);
         }
 
         /// <summary>
@@ -847,15 +875,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// Can not create reference, target structure is not maintainable, and no identifiable reference parameters present
         /// </exception>
         private void SetInformationFromList(
-            string agencyId, 
-            string maintainableId, 
-            string version, 
-            SdmxStructureType targetStructureEnum, 
+            string agencyId,
+            string maintainableId,
+            string version,
+            SdmxStructureType targetStructureEnum,
             IList<string> identfiableIds)
         {
             this._agencyId = agencyId;
             this._maintainableId = maintainableId;
-            
+
             if (!string.IsNullOrWhiteSpace(version))
             {
                 this._version = VersionableUtil.FormatVersion(version);
@@ -900,6 +928,5 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         #endregion
-
     }
 }

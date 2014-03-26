@@ -156,6 +156,11 @@ namespace Org.Sdmxsource.Util
                 throw new ArgumentException("Null version1 supplied.");
             }
 
+            if (version.Equals("*"))
+            {
+                return;
+            }
+
             if (!_versionRegex.IsMatch(version))
             {
                 throw new ArgumentException("Illegal in version1 supplied '" + version + "'");

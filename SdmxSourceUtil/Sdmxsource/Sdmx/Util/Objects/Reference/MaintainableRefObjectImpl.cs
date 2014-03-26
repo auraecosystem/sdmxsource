@@ -11,7 +11,6 @@
 namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 {
     using System;
-    using System.Globalization;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
@@ -210,7 +209,25 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <filterpriority>2</filterpriority>
         public override string ToString()
         {
-            return string.Format(CultureInfo.InvariantCulture, "Agency Id: {0}, Id: {1}, Version: {2}", this._agencyId, this._id, this._version);
+            string returnString = "";
+            string concat = "";
+            if (_agencyId != null)
+            {
+                returnString += "agency: " + _agencyId;
+                concat = ", ";
+            }
+            if (_id != null)
+            {
+                returnString += concat + "id: " + _id;
+                concat = ", ";
+            }
+            if (_version != null)
+                returnString += concat + "version: " + _version;
+
+            if (returnString.Length > 0)
+                return returnString;
+
+            return "Empty Reference (no parameters defined)";
         }
 
         #endregion

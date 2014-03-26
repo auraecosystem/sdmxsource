@@ -12,8 +12,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Sort
 {
     using System;
     using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
@@ -27,7 +25,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Sort
             string id1 = x.Id;
             string id2 = y.Id;
 
-            return String.Compare(id1, id2, System.StringComparison.Ordinal);
+            int compare = String.Compare(id1, id2, System.StringComparison.Ordinal);
+
+            if (compare == 0)
+                return Uri.Compare(x.Urn, y.Urn, UriComponents.AbsoluteUri, UriFormat.SafeUnescaped, System.StringComparison.Ordinal);
+
+            return compare;
         }
     }
 }

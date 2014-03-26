@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         ///     The _hcls.
         /// </summary>
         private readonly ISet<IHierarchicalCodelistObject> _hcls;
-        
+
         /// <summary>
         ///     The _metadata structures.
         /// </summary>
@@ -231,7 +231,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </summary>
         /// <param name="header"></param>
         /// <param name="action"></param>
-        public SdmxObjectsImpl(IHeader header, DatasetAction action) : this()
+        public SdmxObjectsImpl(IHeader header, DatasetAction action)
+            : this()
         {
             this._header = header;
             this._action = action;
@@ -1183,20 +1184,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <summary>
         /// Gets the agencies schemes.
         /// </summary>
-        /// <param name="agencyId">
-        /// The agency id.
-        /// </param>
-        /// <returns>
-        /// A copy of the set of requested objects
-        /// </returns>
-        public ISet<IAgencyScheme> GetAgenciesSchemes(string agencyId)
-        {
-            return new AgencyFilter<IAgencyScheme>().FilterSet(agencyId, this._agencySchemes);
-        }
-
-        /// <summary>
-        /// Gets the agencies schemes.
-        /// </summary>
         /// <param name="xref">
         /// The <see cref="IMaintainableRefObject"/>..
         /// </param>
@@ -1224,7 +1211,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             ISet<SdmxStructureEnumType> enumValues =
                 new HashSet<SdmxStructureEnumType>(exclude ?? new SdmxStructureEnumType[0]);
 
-            foreach (var structureType in SdmxStructureType.Values)
+            foreach (var structureType in SdmxStructureType.MaintainableStructureTypes)
             {
                 if (!enumValues.Contains(structureType.EnumType)
                     && structureType.IsMaintainable
@@ -1417,20 +1404,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <summary>
         /// Gets the data consumer schemes.
         /// </summary>
-        /// <param name="agencyId">
-        /// The agency id.
-        /// </param>
-        /// <returns>
-        /// A copy of the set of requested objects
-        /// </returns>
-        public ISet<IDataConsumerScheme> GetDataConsumerSchemes(string agencyId)
-        {
-            return new AgencyFilter<IDataConsumerScheme>().FilterSet(agencyId, this._dataConsumerSchemes);
-        }
-
-        /// <summary>
-        /// Gets the data consumer schemes.
-        /// </summary>
         /// <param name="maintainableRefObject">
         /// The <see cref="IMaintainableRefObject"/>..
         /// </param>
@@ -1442,20 +1415,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             return
                 new Filter<IDataConsumerScheme>(SdmxStructureEnumType.DataConsumerScheme).FilterSet(
                     this._dataConsumerSchemes, maintainableRefObject);
-        }
-
-        /// <summary>
-        /// Gets the data provider schemes.
-        /// </summary>
-        /// <param name="agencyId">
-        /// The agency id.
-        /// </param>
-        /// <returns>
-        /// A copy of the set of requested objects
-        /// </returns>
-        public ISet<IDataProviderScheme> GetDataProviderSchemes(string agencyId)
-        {
-            return new AgencyFilter<IDataProviderScheme>().FilterSet(agencyId, this._dataProviderSchemes);
         }
 
         /// <summary>
@@ -2615,29 +2574,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     }
                 }
 
-                if (!maintainableRefObject.HasVersion())
-                {
-                    // We need to return latest
-                    IDictionary<string, T> versionMap = new Dictionary<string, T>(StringComparer.Ordinal);
-
-                    foreach (T currentReturn in returnSet)
-                    {
-                        string key = currentReturn.AgencyId + "_" + currentReturn.Id;
-                        if (versionMap.ContainsKey(key))
-                        {
-                            if (VersionableUtil.IsHigherVersion(versionMap[key].Version, currentReturn.Version))
-                            {
-                                continue;
-                            }
-                        }
-
-                        versionMap[key] = currentReturn;
-                    }
-
-                    returnSet = new SortedSet<T>(new MaintainableSortByIdentifiers<T>());
-                    returnSet.AddAll(versionMap.Values);
-                }
-
                 return returnSet;
             }
 
@@ -2672,6 +2608,132 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             }
 
             #endregion
+        }
+
+
+        public bool HasAttachmentConstraints
+        {
+            get { return ObjectUtil.ValidCollection(_attachmentConstraints); }
+        }
+
+        public bool HasAgenciesSchemes
+        {
+            get { return ObjectUtil.ValidCollection(_agencySchemes); }
+        }
+
+        public bool HasContentConstraintBeans
+        {
+            get { return ObjectUtil.ValidCollection(_contentConstraints); }
+        }
+
+        public bool HasOrganisationUnitSchemes
+        {
+            get { return ObjectUtil.ValidCollection(_organisationUnitSchemes); }
+        }
+
+        public bool HasDataConsumerSchemes
+        {
+            get { return ObjectUtil.ValidCollection(_dataConsumerSchemes); }
+        }
+
+        public bool HasDataflows
+        {
+            get { return ObjectUtil.ValidCollection(_dataflows); }
+        }
+
+        public bool HasDataProviderSchemes
+        {
+            get { return ObjectUtil.ValidCollection(_dataProviderSchemes); }
+        }
+
+        public bool HasMetadataflows
+        {
+            get { return ObjectUtil.ValidCollection(_metadataflows); }
+        }
+
+        public bool HasCategorySchemes
+        {
+            get { return ObjectUtil.ValidCollection(_categorySchemes); }
+        }
+
+        public bool HasCodelists
+        {
+            get { return ObjectUtil.ValidCollection(_codelists); }
+        }
+
+        public bool HasHierarchicalCodelists
+        {
+            get { return ObjectUtil.ValidCollection(_hcls); }
+        }
+
+        public bool HasCategorisations
+        {
+            get { return ObjectUtil.ValidCollection(_categorisation); }
+        }
+
+        public bool HasConceptSchemes
+        {
+            get { return ObjectUtil.ValidCollection(_conceptSchemes); }
+        }
+
+        public bool HasMetadataStructures
+        {
+            get { return ObjectUtil.ValidCollection(_metadataStructures); }
+        }
+
+        public bool HasDataStructures
+        {
+            get { return ObjectUtil.ValidCollection(_dataStructures); }
+        }
+
+        public bool HasReportingTaxonomys
+        {
+            get { return ObjectUtil.ValidCollection(_reportingTaxonomy); }
+        }
+
+        public bool HasStructureSets
+        {
+            get { return ObjectUtil.ValidCollection(_structureSet); }
+        }
+
+        public bool HasProcesses
+        {
+            get { return ObjectUtil.ValidCollection(_processes); }
+        }
+
+        public bool HasProvisionAgreements
+        {
+            get { return ObjectUtil.ValidCollection(_provisionAgreement); }
+        }
+
+        public IAgencyScheme GetAgenciesScheme(string agencyId)
+        {
+            foreach (IAgencyScheme acyScheme in _agencySchemes)
+            {
+                if (acyScheme.AgencyId.Equals(agencyId))
+                    return acyScheme;
+            }
+            return null;
+        }
+
+        public IDataConsumerScheme GetDataConsumerScheme(string agencyId)
+        {
+            foreach (IDataConsumerScheme scheme in _dataConsumerSchemes)
+            {
+                if (scheme.AgencyId.Equals(agencyId))
+                    return scheme;
+            }
+            return null;
+        }
+
+        public IDataProviderScheme GetDataProviderScheme(string agencyId)
+        {
+            foreach (IDataProviderScheme scheme in _dataProviderSchemes)
+            {
+                if (scheme.AgencyId.Equals(agencyId))
+                    return scheme;
+            }
+            return null;
         }
     }
 }

@@ -10,7 +10,9 @@
 
 namespace Org.Sdmxsource.Util.Io
 {
+    using System;
     using System.IO;
+    using System.Net;
 
     /// <summary>
     /// Memory based buffer
@@ -24,6 +26,11 @@ namespace Org.Sdmxsource.Util.Io
         /// </summary>
         private readonly byte[] _buffer;
 
+        /// <summary>
+        /// The name.
+        /// </summary>
+        private readonly string _name;
+
         #endregion
 
         #region Constructors and Destructors
@@ -35,10 +42,56 @@ namespace Org.Sdmxsource.Util.Io
         /// The buffer. 
         /// </param>
         public MemoryReadableLocation(byte[] buffer)
+            : this(buffer, null)
         {
-            this._buffer = buffer;
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MemoryReadableLocation"/> class.
+        /// </summary>
+        /// <param name="buffer">
+        /// The buffer. 
+        /// </param>
+        /// /// <param name="name">
+        /// The name. 
+        /// </param>
+        public MemoryReadableLocation(byte[] buffer, string name)
+        {
+            this._buffer = buffer;
+            this._name = name;
+        }
+
+        public MemoryReadableLocation(string uriStr)
+        {
+            if (uriStr == null)
+            {
+                throw new ArgumentException("Can not create StreamSourceData - uriStr can not be null");
+            }
+            _name = uriStr;
+            try
+            {
+                Uri uri = new Uri(uriStr);
+                if (uri.IsAbsoluteUri)
+                {
+                    if (!uri.IsFile)
+                    {
+                        _buffer = StreamUtil.ToByteArray(URLUtil.GetInputStream(uri.AbsolutePath));
+                    }
+                    else
+                    {
+                        _buffer = FileUtil.ReadFileAsBytes(uri.LocalPath);
+                    }
+                }
+            }
+            catch (UriFormatException e)
+            {
+                Console.Error.WriteLine(e.StackTrace);
+            }
+            catch (WebException e)
+            {
+                Console.Error.WriteLine(e.StackTrace);
+            }
+        }
         #endregion
 
         #region Public Properties
@@ -56,6 +109,12 @@ namespace Org.Sdmxsource.Util.Io
                 return memoryStream;
             }
         }
+
+        public string Name
+        {
+            get { return _name; }
+        }
+
 
         #endregion
     }
