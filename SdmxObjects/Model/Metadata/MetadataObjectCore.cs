@@ -20,6 +20,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///   The metadata object core.
@@ -65,6 +66,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MetadataObjectCore"/> class.
+        /// </summary>
+        /// <param name="metadataSets">
+        /// The metadata. 
+        /// </param>
+        public MetadataObjectCore(ICollection<IMetadataSet> metadataSets)
+            :base (SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataDocument), null)
+        {
+		
+		   if(metadataSets != null)
+           {
+			   this.metadataSets.AddAll(metadataSets);
+		   }
+	    }
+
         #endregion
 
         #region Public Properties
@@ -93,6 +110,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 
         #endregion
 
+
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+	   ////////////DEEP EQUALS							 //////////////////////////////////////////////////
+	   ///////////////////////////////////////////////////////////////////////////////////////////////////
+	
+	   public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
+       {
+           if (sdmxObject == null)
+           {
+			  return false;
+		   }
+
+           if (sdmxObject.StructureType == this.StructureType)
+           {
+			  IMetadata that = (IMetadata) sdmxObject;
+			  if(!base.Equivalent(this.metadataSets, that.MetadataSet, includeFinalProperties))
+              {
+				 return false;
+			  }
+
+			return base.DeepEqualsInternal(that, includeFinalProperties);
+		}
+
+		return false;
+	}
+
+  	    ///////////////////////////////////////////////////////////////////////////////////////////////////
+ 	    ////////////COMPOSITES		                     //////////////////////////////////////////////////
+ 	    ///////////////////////////////////////////////////////////////////////////////////////////////////
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();

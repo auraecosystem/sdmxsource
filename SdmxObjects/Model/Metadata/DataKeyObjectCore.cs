@@ -97,6 +97,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 
         #endregion
 
+        ////////////DEEP EQUALS							 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+	    public  override  bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties) 
+        {
+            if (sdmxObject == null)
+            {
+			   return false;
+		    }
+            if (sdmxObject.StructureType == this._structureType)
+            {
+               IDataKey that = (IDataKey)sdmxObject;
+			   if(this.included != that.Included)
+               {
+				   return false;
+			   }
+			   if(!string.Equals(this.keyValue, that.KeyValue)) 
+               {
+				   return false;
+			   }
+
+			   return base.DeepEqualsInternal(that, includeFinalProperties);
+		    }
+
+	      	return false;
+	    }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+	    ////////////COMPOSITES		                     //////////////////////////////////////////////////
+	    ///////////////////////////////////////////////////////////////////////////////////////////////////
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             return new HashSet<ISdmxObject>();
