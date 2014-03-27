@@ -44,3 +44,4 @@ packages/*
 *.VisualState.xml
 UpgradeLog*
 _UpgradeReport_Files/*
+*.nupkg
