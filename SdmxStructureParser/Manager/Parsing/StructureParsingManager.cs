@@ -56,6 +56,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 
         #region Public properties
 
+        /// <summary>
+        /// Gets the structure parser factory
+        /// </summary>
         public IStructureParserFactory StructureParserFactory
         {
             get { return _structureParserFactory; }
@@ -180,6 +183,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             return this.BuildWorkspace(GetSdmxObjects(dataLocation), settings, retrievalManager);
         }
 
+        /// <summary>
+        /// Gets the sdmx objects from the source data location..
+        /// </summary>
+        /// <param name="sourceData">
+        /// - the supplied structures
+        /// </param>
+        /// <returns>
+        /// The Sdmx objects
+        /// </returns>
         private ISdmxObjects GetSdmxObjects(IReadableDataLocation sourceData)
         {
             ISdmxObjects beans = this._structureParserFactory.GetSdmxObjects(sourceData);

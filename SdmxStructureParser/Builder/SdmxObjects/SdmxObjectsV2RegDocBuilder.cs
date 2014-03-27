@@ -14,7 +14,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.message;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry;
     using Org.Sdmxsource.Sdmx.Api.Builder;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;

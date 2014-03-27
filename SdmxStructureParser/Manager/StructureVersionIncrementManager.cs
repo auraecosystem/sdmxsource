@@ -26,17 +26,41 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
     /// </summary>
     public class StructureVersionIncrementManager : IStructureVersionIncrementManager
     {
+        #region Fields
+
+        /// <summary>
+        ///     The log.
+        /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(StructureVersionIncrementManager));
 
+        /// <summary>
+        ///     The structure version retrieval manager.
+        /// </summary>
         private IStructureVersionRetrievalManager structureVersionRetrievalManager;
 
+        /// <summary>
+        ///     The cross referencing retrieval manager.
+        /// </summary>
         private ICrossReferencingRetrievalManager crossReferencingRetrievalManager;
 
+        /// <summary>
+        ///     The cross reference reversion engine.
+        /// </summary>
         private ICrossReferenceReversionEngine crossReferenceReversionEngine;
 
+        /// <summary>
+        ///     The object retrieval manager.
+        /// </summary>
         private ISdmxObjectRetrievalManager beanRetrievalManager;
 
+        #endregion
 
+
+        #region Public Properties
+
+        /// <summary>
+        /// Sets the cross referencing retrieval manager.
+        /// </summary>
         public ICrossReferencingRetrievalManager CrossReferencingRetrievalManager
         {
             set
@@ -45,6 +69,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             }
         }
 
+        /// <summary>
+        ///Sets the cross reference reversion engine.
+        /// </summary>
         public ICrossReferenceReversionEngine CrossReferenceReversionEngine
         {
             set
@@ -53,6 +80,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             }
         }
 
+        #endregion
+
+        /// <summary>
+        /// Increments the versions of sdmx objects
+        /// </summary>
+        /// <param name="sdmxObjects">
+        /// The sdmx objects.
+        /// </param>
         public void IncrementVersions(ISdmxObjects sdmxObjects)
         {
             _log.Info("Update Versions of Structures if existing structures found");
@@ -172,14 +207,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             }
         }
 
-        /**
-         * Recurse all the way up the tree until all referenced structures are found - in the order in which they are found
-         * @param beans
-         * @param oldVsNew
-         * @param ignoreParents
-         * @return
-         */
-
+        /// <summary>
+        /// Recurse all the way up the tree until all referenced structures are found - in the order in which they are found
+        /// </summary>
+        /// <param name="getParentsFor">
+        /// The list of structures to get the parents for.
+        /// </param>
+        /// <param name="ignoreParents">
+        /// The list of structures to ignore the parents.
+        /// </param>
+        /// <param name="filterSet">
+        /// The filter set.
+        /// </param>
+        /// /// <returns>
+        /// The referenced structures.
+        /// </returns>
         private IEnumerable<IMaintainableObject> RecurseUpTree(
             IEnumerable<IMaintainableObject> getParentsFor,
             ISet<IMaintainableObject> ignoreParents,
@@ -212,6 +254,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             return crossReferencingStructures;
         }
 
+        /// <summary>
+        /// Filters referencing structures
+        /// </summary>
+        /// <param name="refereningStructures">
+        /// The collection of referencing structures.
+        /// </param>
+        /// <param name="alreadyReversionedMaintainables">
+        /// The set of already reversioned maintainables.
+        /// </param>
         private void FilterReferencingStructures(
             ICollection<IMaintainableObject> refereningStructures,
             ISet<IMaintainableObject> alreadyReversionedMaintainables)
@@ -236,6 +287,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             refereningStructures.RemoveItemList(removeSet);
         }
 
+        /// <summary>
+        /// Maps old versus new references.
+        /// </summary>
+        /// <param name="oldVersionNumber">
+        /// The old version number.
+        /// </param>
+        /// <param name="newVersion">
+        /// The new version object.
+        /// </param>
+        /// <param name="oldVsNew">
+        /// The old vs new map.
+        /// </param>
         private void AddOldVsNewReferences(
             String oldVersionNumber,
             IMaintainableObject newVersion,
@@ -248,6 +311,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             }
         }
 
+        /// <summary>
+        /// Adds new elements to the old versus new references.
+        /// </summary>
+        /// <param name="oldVersionNumber">
+        /// The old version number.
+        /// </param>
+        /// <param name="newVersion">
+        /// The new version object.
+        /// </param>
+        /// <param name="oldVsNew">
+        /// The old vs new map.
+        /// </param>
         private void AddOldVsNewReferencesToMap(
             String oldVersionNumber,
             IIdentifiableObject newVersion,
@@ -264,15 +339,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             oldVsNew.Add(oldReference, asReference);
         }
 
-        /**
-         * Increments the version of the old maintainable
-         * @param beans
-         * @param updatedMaintainables
-         * @param currentMaint
-         * @param majorIncrement
-         * @return
-         */
-
+        /// <summary>
+        /// Increments the version of the old maintainable
+        /// </summary>
+        /// <param name="currentMaint">
+        /// current maintainable
+        /// </param>
+        /// <param name="incrementFromVersion">
+        /// the increment from version
+        /// </param>
+        /// <param name="majorIncrement">
+        /// the major increment
+        /// </param>
+        /// <returns>
+        /// The mantainable object with incremented version
+        /// </returns>
         private IMaintainableObject IncrmentVersion(
             IMaintainableObject currentMaint, String incrementFromVersion, bool majorIncrement)
         {

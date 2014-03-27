@@ -245,6 +245,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             }
         }
 
+        /// <summary>
+        /// Adds constraint attachment.
+        /// </summary>
+        /// <param name="type">
+        /// The constraint attachment type.
+        /// </param>
+        /// <param name="attachedTo">
+        /// The type of the destination to attach to.
+        /// </param>
+        /// <param name="attachment">
+        /// The attachment.
+        /// </param>
         private void AddAttachment(ConstraintAttachmentType type, SdmxStructureEnumType attachedTo, ICrossReference attachment)
         {
             switch (attachedTo)
