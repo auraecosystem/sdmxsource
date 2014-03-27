@@ -86,6 +86,10 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
             this._allIdentifiables = new Dictionary<Uri, IIdentifiableObject>();
         }
 
+        /// <summary>
+        ///   Initializes a new instance of the <see cref="CrossReferenceResolverEngineCore" /> class.
+        /// </summary>
+        /// <param name="sdmxObjects"> The sdmx objects. </param>
         public CrossReferenceResolverEngineCore(ISdmxObjects sdmxObjects)
             : this()
         {

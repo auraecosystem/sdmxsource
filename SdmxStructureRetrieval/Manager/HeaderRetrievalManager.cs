@@ -15,14 +15,23 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
     public class HeaderRetrievalManager : IHeaderRetrievalManager
     {
+        /// <summary>
+        ///     The sender id.
+        /// </summary>
         private string _senderId = "unknown";
 
+        /// <summary>
+        /// Gets and sets the sender id.
+        /// </summary>
         public string SenderId
         {
             get { return _senderId; }
             set { _senderId = value; }
         }
 
+        /// <summary>
+        ///     Gets the header object
+        /// </summary>
         public IHeader Header
         {
             get { return new HeaderImpl("IDREF" + Guid.NewGuid().ToString(), _senderId); }
