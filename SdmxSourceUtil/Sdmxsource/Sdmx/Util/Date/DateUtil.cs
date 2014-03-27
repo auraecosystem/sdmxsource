@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
         /// <summary>
         /// Gets a DateFormat object that can be used to format a date 
-        /// string as a date object.  
+        /// string as a date object. The hour only format: "yyyy-MM-dd'T'HH" 
         /// <p />
         /// For a String to be successfully formatted as a Date using the 
         /// returned DateFormat object, it must conform to the ISO8601 Standard Date/Time format.
@@ -133,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
         /// <summary>
         /// Gets a DateFormat object that can be used to format a date 
-        /// string as a date object.  
+        /// string as a date object. The hour:minute format: "yyyy-MM-dd'T'HH:mm"
         /// <p />
         /// For a String to be successfully formatted as a Date using the 
         /// returned DateFormat object, it must conform to the ISO8601 Standard Date/Time format.

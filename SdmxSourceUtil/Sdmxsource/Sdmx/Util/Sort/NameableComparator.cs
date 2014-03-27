@@ -8,17 +8,25 @@
 // </copyright>
 // --------------------------------------------------------------------------------------------------------------------
 
-using System;
-using System.Collections.Generic;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-
 namespace Org.Sdmxsource.Sdmx.Util.Sort
 {
+    using System;
+    using System.Collections.Generic;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+
+    /// <summary>
+    /// The Nameable Comparator.
+    /// </summary>
     public class NameableComparator : IComparer<INameableObject>
     {
         /// <summary>
-        /// Compares two nameables by name
+        /// Compares two nameables by name or by Urn
         /// </summary>
+        /// <returns>
+        /// A signed integer that indicates the relative values of <paramref name="x"/> and <paramref name="y"/>, as shown in the following table.Value Meaning Less than zero<paramref name="x"/> is less than <paramref name="y"/>.Zero<paramref name="x"/> equals <paramref name="y"/>.Greater than zero<paramref name="x"/> is greater than <paramref name="y"/>.
+        /// </returns>
+        /// <param name="x">The first INameableObject to compare.</param>
+        /// <param name="y">The second INameableObject to compare.</param>
         public int Compare(INameableObject x, INameableObject y)
         {
             string id1 = x.Id;

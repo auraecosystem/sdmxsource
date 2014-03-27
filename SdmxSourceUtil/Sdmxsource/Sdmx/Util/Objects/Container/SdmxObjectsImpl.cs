@@ -2610,102 +2610,167 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             #endregion
         }
 
-
+        /// <summary>
+        /// Gets a value indicating whether there are attachment constraints in this container
+        /// </summary>
         public bool HasAttachmentConstraints
         {
             get { return ObjectUtil.ValidCollection(_attachmentConstraints); }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether there are agency schemes in this container
+        /// </summary>
         public bool HasAgenciesSchemes
         {
             get { return ObjectUtil.ValidCollection(_agencySchemes); }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether there are content constraints in this container
+        /// </summary>
         public bool HasContentConstraintBeans
         {
             get { return ObjectUtil.ValidCollection(_contentConstraints); }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether there are organisation unit schemes in this container
+        /// </summary>
         public bool HasOrganisationUnitSchemes
         {
             get { return ObjectUtil.ValidCollection(_organisationUnitSchemes); }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether there are data consumer schemes in this container
+        /// </summary>
         public bool HasDataConsumerSchemes
         {
             get { return ObjectUtil.ValidCollection(_dataConsumerSchemes); }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether there are dataflows in this container
+        /// </summary>
         public bool HasDataflows
         {
             get { return ObjectUtil.ValidCollection(_dataflows); }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether there are data provider schemes in this container
+        /// </summary>
         public bool HasDataProviderSchemes
         {
             get { return ObjectUtil.ValidCollection(_dataProviderSchemes); }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether there are metadataflows in this container
+        /// </summary>
         public bool HasMetadataflows
         {
             get { return ObjectUtil.ValidCollection(_metadataflows); }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether there are category schemes in this container
+        /// </summary>
         public bool HasCategorySchemes
         {
             get { return ObjectUtil.ValidCollection(_categorySchemes); }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether there are codelists in this container
+        /// </summary>
         public bool HasCodelists
         {
             get { return ObjectUtil.ValidCollection(_codelists); }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether there are codelists in this container
+        /// </summary>
         public bool HasHierarchicalCodelists
         {
             get { return ObjectUtil.ValidCollection(_hcls); }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether there are categorisations in this container
+        /// </summary>
         public bool HasCategorisations
         {
             get { return ObjectUtil.ValidCollection(_categorisation); }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether there are concept schemes in this container
+        /// </summary>
         public bool HasConceptSchemes
         {
             get { return ObjectUtil.ValidCollection(_conceptSchemes); }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether there are metadata structures in this container
+        /// </summary>
         public bool HasMetadataStructures
         {
             get { return ObjectUtil.ValidCollection(_metadataStructures); }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether there are data structures in this container
+        /// </summary>
         public bool HasDataStructures
         {
             get { return ObjectUtil.ValidCollection(_dataStructures); }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether there are reporting taxonomies in this container
+        /// </summary>
         public bool HasReportingTaxonomys
         {
             get { return ObjectUtil.ValidCollection(_reportingTaxonomy); }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether there are structure sets in this container
+        /// </summary>
         public bool HasStructureSets
         {
             get { return ObjectUtil.ValidCollection(_structureSet); }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether there are processes in this container
+        /// </summary>
         public bool HasProcesses
         {
             get { return ObjectUtil.ValidCollection(_processes); }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether there are provision agreements in this container
+        /// </summary>
         public bool HasProvisionAgreements
         {
             get { return ObjectUtil.ValidCollection(_provisionAgreement); }
         }
 
+        /// <summary>
+        /// Gets the agency schemes in this container that are maintained by the given agency, returns null if no agencies exist
+        /// </summary>
+        /// <param name="agencyId">
+        /// The agency Id.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IAgencyScheme"/>; otherwise null if no agencies exist.
+        /// </returns>
         public IAgencyScheme GetAgenciesScheme(string agencyId)
         {
             foreach (IAgencyScheme acyScheme in _agencySchemes)
@@ -2716,6 +2781,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             return null;
         }
 
+        /// <summary>
+        /// Gets all the data consumer scheme in this container that is maintained by the given agency, returns null if no data consumer scheme exists
+        /// </summary>
+        /// <param name="agencyId">
+        /// The agency Id.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IDataConsumerScheme"/> .
+        /// </returns>
         public IDataConsumerScheme GetDataConsumerScheme(string agencyId)
         {
             foreach (IDataConsumerScheme scheme in _dataConsumerSchemes)
@@ -2726,6 +2800,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             return null;
         }
 
+        /// <summary>
+        /// Returns the data provider scheme in this container that are maintained by the given agency, returns an empty set if no data provider scheme exist
+        /// </summary>
+        /// <param name="agencyId">
+        /// The agency Id.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IDataProviderScheme"/> .
+        /// </returns>
         public IDataProviderScheme GetDataProviderScheme(string agencyId)
         {
             foreach (IDataProviderScheme scheme in _dataProviderSchemes)
