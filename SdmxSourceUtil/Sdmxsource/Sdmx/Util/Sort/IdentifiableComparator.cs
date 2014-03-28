@@ -16,10 +16,18 @@ namespace Org.Sdmxsource.Sdmx.Util.Sort
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     /// <summary>
-    /// TODO: Update summary.
+    /// The Identifiable Comparator.
     /// </summary>
     public class IdentifiableComparator : IComparer<IIdentifiableObject>
     {
+        /// <summary>
+        /// Compares two identifiables by name or by Urn
+        /// </summary>
+        /// <returns>
+        /// A signed integer that indicates the relative values of <paramref name="x"/> and <paramref name="y"/>, as shown in the following table.Value Meaning Less than zero<paramref name="x"/> is less than <paramref name="y"/>.Zero<paramref name="x"/> equals <paramref name="y"/>.Greater than zero<paramref name="x"/> is greater than <paramref name="y"/>.
+        /// </returns>
+        /// <param name="x">The first IIdentifiableObject to compare.</param>
+        /// <param name="y">The second IIdentifiableObject to compare.</param>
         public int Compare(IIdentifiableObject x, IIdentifiableObject y)
         {
             string id1 = x.Id;

@@ -52,11 +52,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
 
         /// <summary>
         /// </summary>
-        /// <param name="structures"> </param>
-        /// <param name="resolveAgencies"> </param>
-        /// <param name="resolutionDepth"> </param>
-        /// <param name="retrievalManager"> </param>
-        /// <returns> </returns>
+        /// <param name="structures"> The structures</param>
+        /// <param name="resolveAgencies"> Flag indicating resolve agencies .</param>
+        /// <param name="resolutionDepth"> The resolution depth. </param>
+        /// <param name="retrievalManager"> The retrieval manager </param>
+        /// <returns> The references </returns>
         public IDictionary<IIdentifiableObject, ISet<IIdentifiableObject>> ResolveReferences(
             ISdmxObjects structures,
             bool resolveAgencies,

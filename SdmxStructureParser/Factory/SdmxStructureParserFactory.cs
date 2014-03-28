@@ -1,5 +1,8 @@
-﻿
-
+﻿// -----------------------------------------------------------------------
+// <copyright file="SdmxStructureParserFactory.cs" company="Microsoft">
+// TODO: Update copyright text.
+// </copyright>
+// -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
 {
     using System;
@@ -23,21 +26,46 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
     class SdmxStructureParserFactory : IStructureParserFactory
     {
         #region Fields
+
         /// <summary>
         ///     The log.
         /// </summary>
         private readonly ILog _log = LogManager.GetLogger(typeof(SdmxStructureParserFactory));
 
+        /// <summary>
+        ///     The sdmx objects builder.
+        /// </summary>
         private ISdmxObjectsBuilder _sdmxBeansBuilder;
 
+        /// <summary>
+        ///     The provision parsing manager.
+        /// </summary>
         private IProvisionParsingManager _provisionParsingManager;
 
+        /// <summary>
+        ///     The registration parsing manager.
+        /// </summary>
         private IRegistrationParsingManager _registrationParsingManager;
 
+        /// <summary>
+        ///     The subscription parsing manager.
+        /// </summary>
         private ISubscriptionParsingManager _subscriptionParsingManager;
 
         #endregion
 
+        /// <summary>
+        /// Returns the <see cref="ISdmxObjects"/>.
+        /// </summary>
+        /// <param name="dataLocation">
+        /// The data location.
+        /// </param>
+        /// <param name="stream">
+        /// The stream.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ISdmxObjects"/>.
+        /// </returns>
         public ISdmxObjects GetSdmxObjects(IReadableDataLocation dataLocation)
         {
             SdmxSchemaEnumType schemaVersion = SdmxSchemaEnumType.Null;
@@ -91,6 +119,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
             }
         }
 
+        /// <summary>
+        /// parses the sdmx structure message.
+        /// </summary>
+        /// <param name="stream">
+        /// The stream.
+        /// </param>
+        /// <param name="schemaVersion">
+        /// The schema version type.
+        /// </param>
+        /// <param name="messageType">
+        /// The message type.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ISdmxObjects"/>.
+        /// </returns>
         private ISdmxObjects ParseSdmxStructureMessage(Stream stream, SdmxSchemaEnumType schemaVersion, MessageEnumType messageType)
         {
             switch (schemaVersion)
@@ -125,6 +168,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
             return null;
         }
 
+        /// <summary>
+        /// Processes the registry interface document.
+        /// </summary>
+        /// <param name="dataLocation">
+        /// The data location.
+        /// </param>
+        /// <param name="registryMessage">
+        /// The registry message type.
+        /// </param>
+        /// <param name="schemaVersion">
+        /// The schema version type.
+        /// </param>
+        /// <returns>
+        /// The <see cref="ISdmxObjects"/>.
+        /// </returns>
         private ISdmxObjects ProcessRegistryInterfaceDocument(IReadableDataLocation dataLocation, RegistryMessageEnumType registryMessage, SdmxSchemaEnumType schemaVersion)
         {
             ArtifactType artifactType = registryMessage.GetArtifactType();

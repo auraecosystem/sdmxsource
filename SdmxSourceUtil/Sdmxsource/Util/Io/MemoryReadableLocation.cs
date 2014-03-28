@@ -33,6 +33,34 @@ namespace Org.Sdmxsource.Util.Io
 
         #endregion
 
+
+        #region Public Properties
+
+        /// <summary>
+        /// Gets a guaranteed new input stream on each Property call.  
+        /// The input stream will be reading the same underlying data source.
+        /// </summary>
+        public override Stream InputStream
+        {
+            get
+            {
+                var memoryStream = new MemoryStream(this._buffer);
+                this.AddDisposable(memoryStream);
+                return memoryStream;
+            }
+        }
+
+        /// <summary>
+        /// Gets the name
+        /// </summary>
+        public string Name
+        {
+            get { return _name; }
+        }
+
+
+        #endregion
+
         #region Constructors and Destructors
 
         /// <summary>
@@ -61,6 +89,11 @@ namespace Org.Sdmxsource.Util.Io
             this._name = name;
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MemoryReadableLocation"/> class.
+        /// </summary>
+        /// <param name="uriStr">
+        /// The uri. 
         public MemoryReadableLocation(string uriStr)
         {
             if (uriStr == null)
@@ -92,30 +125,6 @@ namespace Org.Sdmxsource.Util.Io
                 Console.Error.WriteLine(e.StackTrace);
             }
         }
-        #endregion
-
-        #region Public Properties
-
-        /// <summary>
-        /// Gets a guaranteed new input stream on each Property call.  
-        /// The input stream will be reading the same underlying data source.
-        /// </summary>
-        public override Stream InputStream
-        {
-            get
-            {
-                var memoryStream = new MemoryStream(this._buffer);
-                this.AddDisposable(memoryStream);
-                return memoryStream;
-            }
-        }
-
-        public string Name
-        {
-            get { return _name; }
-        }
-
-
         #endregion
     }
 }

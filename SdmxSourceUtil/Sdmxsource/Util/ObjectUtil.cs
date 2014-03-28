@@ -51,6 +51,20 @@ namespace Org.Sdmxsource.Util
             return o1.Equals(o2);
         }
 
+        // <summary>
+        /// Returns true if:
+        /// <ul>
+        ///   <li>Both objects are null</li>
+        ///   <li>The first collection contains all elements of the 2nd and the 2nd contains all elements of the 1st</li>
+        /// </ul>
+        /// </summary>
+        /// <param name="c1">First collection
+        /// </param>
+        /// <param name="c2">Second collection
+        /// </param>
+        /// <returns>
+        /// The <see cref="bool"/> . 
+        /// </returns>
         public static bool ContainsAll<T>(ICollection<T> c1, ICollection<T> c2)
         {
             if (c1 == null && c2 == null)
@@ -95,9 +109,7 @@ namespace Org.Sdmxsource.Util
         /// <param name="c2">
         /// The c 2. 
         /// </param>
-        /// <typeparam name="T0">Generic type param
-        /// </typeparam>
-        /// <typeparam name="T1">Second generic type param
+        /// <typeparam name="T">Generic type param
         /// </typeparam>
         /// <returns>
         /// The <see cref="bool"/> . 

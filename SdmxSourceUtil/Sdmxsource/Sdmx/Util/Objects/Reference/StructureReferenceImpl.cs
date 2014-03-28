@@ -14,14 +14,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 
     using System;
     using System.Collections.Generic;
-
+    using System.Text.RegularExpressions;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using System.Text.RegularExpressions;
 
     #endregion
 
@@ -725,9 +724,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
-        /// The has agency id.
+        ///     Gets a value indicating whether the there is an agency Id set
         /// </summary>
-        /// <returns> The <see cref="bool" /> . </returns>
+        /// <returns>
+        ///     The <see cref="bool" /> .
+        /// </returns>
         public bool HasAgencyId()
         {
             return ObjectUtil.ValidString(_agencyId);
@@ -743,9 +744,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
-        /// The has maintainable id.
+        ///     Gets a value indicating whether the there is a maintainable id set
         /// </summary>
-        /// <returns> The <see cref="bool" /> . </returns>
+        /// <returns>
+        ///     The <see cref="bool" /> .
+        /// </returns>
         public bool HasMaintainableId()
         {
             return ObjectUtil.ValidString(_maintainableId);
@@ -770,9 +773,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
-        /// The has version.
+        ///     Gets a value indicating whether the there is a value for version set
         /// </summary>
-        /// <returns> The <see cref="bool" /> . </returns>
+        /// <returns>
+        ///     The <see cref="bool" /> .
+        /// </returns>
         public bool HasVersion()
         {
             return ObjectUtil.ValidString(_version);

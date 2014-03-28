@@ -109,6 +109,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             return builtObj;
         }
 
+        /// <summary>
+        /// The build.
+        /// </summary>
+        /// <param name="currentBean">
+        /// The organisation unit scheme object.
+        /// </param>
+        /// <returns>
+        /// The <see cref="OrganisationSchemeType"/> .
+        /// </returns>
         public OrganisationSchemeType Build(IOrganisationUnitSchemeObject currentBean)
         {
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, SdmxStructureEnumType.OrganisationUnitScheme.GetType());

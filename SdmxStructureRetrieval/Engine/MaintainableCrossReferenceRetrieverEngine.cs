@@ -1,4 +1,12 @@
-﻿namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="MaintainableCrossReferenceRetrieverEngine.cs" company="EUROSTAT">
+//   TODO
+// </copyright>
+// <summary>
+//   The <see cref="IMaintainableCrossReferenceRetrieverEngine" /> implementation
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
 {
     using System;
     using System.Collections.Generic;
@@ -16,22 +24,40 @@
     {
         #region Fields
 
+        /// <summary>
+        ///   The sdmx objects retrieval manager.
+        /// </summary>
         private ISdmxObjectRetrievalManager _beanRetrievalManager;
- 
+
         #endregion
 
         #region Public properties
 
+        /// <summary>
+        ///Gets and sets the sdmx objects retrieval manager.
+        /// </summary>
         public ISdmxObjectRetrievalManager BeanRetrievalManager
         {
             get { return _beanRetrievalManager; }
             set { _beanRetrievalManager = value; }
-        } 
+        }
 
         #endregion
 
-        #region Methods 
+        #region Methods
 
+        /// <summary>
+        /// Returns the set of cross referenced structures from this maintainable.
+        /// </summary>
+        /// <param name="retrievalManager">
+        /// The retrieval manager
+        /// </param>
+        /// <param name="maintainable">
+        /// The maintainable object
+        /// </param>
+        /// <returns>
+        /// The cross references set.
+        /// </returns>
         public ISet<ICrossReference> GetCrossReferences(ISdmxObjectRetrievalManager retrievalManager, IMaintainableObject maintainable)
         {
             switch (maintainable.StructureType.EnumType)
@@ -43,6 +69,18 @@
             }
         }
 
+        /// <summary>
+        /// Returns the set of cross referenced structures.
+        /// </summary>
+        /// <param name="retrievalManager">
+        /// The retrieval manager
+        /// </param>
+        /// <param name="constraintBean">
+        /// The constraint object
+        /// </param>
+        /// <returns>
+        /// The cross references set.
+        /// </returns>
         private ISet<ICrossReference> GetCrossReferences(ISdmxObjectRetrievalManager retrievalManager, IContentConstraintObject constraintBean)
         {
             ISet<ICrossReference> returnReferences = constraintBean.CrossReferences;
@@ -88,6 +126,18 @@
             return returnReferences;
         }
 
+        /// <summary>
+        /// Adds components to the component map.
+        /// </summary>
+        /// <param name="retrievalManager">
+        /// The retrieval manager
+        /// </param>
+        /// <param name="crossRef">
+        /// The cross reference object
+        /// </param>
+        /// <param name="componentMap">
+        /// The components map
+        /// </param>
         private void AddComponenents(ISdmxObjectRetrievalManager retrievalManager, ICrossReference crossRef, IDictionary<String, IComponent> componentMap)
         {
             switch (crossRef.TargetReference.EnumType)
@@ -123,7 +173,21 @@
             }
         }
 
-
+        /// <summary>
+        /// Adds cross references for a constraint key to components map.
+        /// </summary>
+        /// <param name="constraintBean">
+        /// The constraint object
+        /// </param>
+        /// <param name="returnReferences">
+        /// The returned references
+        /// </param>
+        /// <param name="componentMap">
+        /// The components map
+        /// </param>
+        /// <param name="constraintDataKey">
+        /// The constraint data key
+        /// </param>
         private void AddCrossReferencesForConstraintKey(IContentConstraintObject constraintBean,
                                                         ISet<ICrossReference> returnReferences,
                                                         IDictionary<String, IComponent> componentMap,
@@ -155,6 +219,21 @@
             }
         }
 
+        /// <summary>
+        /// Adds cross references for a cube region to components map.
+        /// </summary>
+        /// <param name="constraintBean">
+        /// The constraint object
+        /// </param>
+        /// <param name="returnReferences">
+        /// The returned references
+        /// </param>
+        /// <param name="componentMap">
+        /// The components map
+        /// </param>
+        /// <param name="cubeRegionBean">
+        /// The cube region object
+        /// </param>
         private void AddCrossReferencesForCubeRegion(IContentConstraintObject constraintBean,
                                                      ISet<ICrossReference> returnReferences,
                                                      IDictionary<String, IComponent> componentMap,
@@ -167,6 +246,21 @@
             AddCrossReferencesForCubeRegion(constraintBean, returnReferences, componentMap, cubeRegionBean.AttributeValues);
         }
 
+        /// <summary>
+        /// Adds cross references for a cube region to components map.
+        /// </summary>
+        /// <param name="constraintBean">
+        /// The constraint object
+        /// </param>
+        /// <param name="returnReferences">
+        /// The returned references
+        /// </param>
+        /// <param name="componentMap">
+        /// The components map
+        /// </param>
+        /// <param name="keyValues">
+        /// The key values
+        /// </param>
         private void AddCrossReferencesForCubeRegion(IContentConstraintObject constraintBean,
                                                     ISet<ICrossReference> returnReferences,
                                                     IDictionary<string, IComponent> componentMap,
@@ -182,6 +276,21 @@
             }
         }
 
+        /// <summary>
+        /// Gets the codes list reference for a component.
+        /// </summary>
+        /// <param name="constraintBean">
+        /// The constraint object.
+        /// </param>
+        /// <param name="componentId">
+        /// The component id.
+        /// </param>
+        /// <param name="componentMap">
+        /// The components map.
+        /// </param>
+        /// <returns>
+        /// The cross reference object.
+        /// </returns>
         private ICrossReference GetCodelistReferenceForComponent(IContentConstraintObject constraintBean, string componentId, IDictionary<string, IComponent> componentMap)
         {
             IComponent component = componentMap[componentId];
@@ -197,6 +306,21 @@
             return component.Representation.Representation;
         }
 
+        /// <summary>
+        /// Adds code references.
+        /// </summary>
+        /// <param name="constraintBean">
+        /// The constraint object.
+        /// </param>
+        /// <param name="returnReferences">
+        /// The returned references.
+        /// </param>
+        /// <param name="codelistRef">
+        /// The code list reference object.
+        /// </param>
+        /// <param name="codeIds">
+        /// The code ids.
+        /// </param>
         private void AddCodeReferences(IContentConstraintObject constraintBean, ISet<ICrossReference> returnReferences, ICrossReference codelistRef, ICollection<string> codeIds)
         {
             string agencyId = codelistRef.AgencyId;
@@ -207,7 +331,7 @@
                 ICrossReference codeRef = new CrossReferenceImpl(constraintBean, agencyId, codelistId, version, SdmxStructureEnumType.Code, codeId);
                 returnReferences.Add(codeRef);
             }
-        } 
+        }
 
         #endregion
     }

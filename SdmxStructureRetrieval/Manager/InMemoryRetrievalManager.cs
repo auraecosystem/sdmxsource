@@ -1540,7 +1540,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="IProvisionAgreementObject"/>.
+        /// The <see cref="ISet<ISubscriptionObject>"/>.
         /// </returns>
         public virtual ISet<ISubscriptionObject> GetSubscriptionObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {

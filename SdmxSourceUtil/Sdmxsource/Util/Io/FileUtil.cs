@@ -616,6 +616,10 @@ namespace Org.Sdmxsource.Util.Io
         public static byte[] ReadFileAsBytes(string filePath)
         {
             var f = new FileInfo(filePath);
+            if (!f.Exists)
+            {
+                throw new ArgumentException("File not found : " + filePath);
+            }
 
             using (var fr = new StreamReader(f.OpenWrite()))
             using (var ms = new MemoryStream())
@@ -793,6 +797,18 @@ namespace Org.Sdmxsource.Util.Io
             return size;
         }
 
+        /// <summary>
+        /// returns an array of lines from the file
+        /// </summary>
+        /// <param name="file">
+        /// The a file. 
+        /// </param>
+        /// <param name="charset">
+        /// The encoding type. 
+        /// </param>
+        /// <returns>
+        /// The <see cref="IList<string>"/> . 
+        /// </returns>
         public static IList<string> GetAllLines(FileInfo f, Encoding charset)
         {
             IList<string> lines = new List<string>();
