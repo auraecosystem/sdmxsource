@@ -109,7 +109,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 
             if (type.ReportPeriod != null)
             {
-                reportPeriod = new SdmxDateCore(type.ReportPeriod);
+                reportPeriod = new SdmxDateCore(type.ReportPeriod.ToString());
             }
 
             this.Validate();
@@ -210,6 +210,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 {
                     return TargetType.ReportPeriod;
                 }
+                if(identifiableReference != null) 
+                {
+		            return TargetType.Identifiable;
+		        }
                 //THIS POINT SHOULD NEVER BE REACHED AND PICKED UP BY THE VALIDATE METHOD
                 throw new Exception("Reference value is not referencing anything");
             }
@@ -263,6 +267,52 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 
         #region Methods
 
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+	    ////////////DEEP EQUALS							 //////////////////////////////////////////////////
+	    ///////////////////////////////////////////////////////////////////////////////////////////////////
+	
+	    public override bool DeepEquals(ISdmxObject bean, bool includeFinalProperties)
+        {
+	        if(bean == null) 
+            {
+			    return false;
+		    }
+	        if(bean.StructureType == this.StructureType) 
+            {
+			    IReferenceValue that = (IReferenceValue) bean;
+			    if(!string.Equals(this.id, that.Id)) 
+                {
+				    return false;
+		        }
+		        if(!string.Equals(this.datasetId, that.DatasetId)) 
+                {
+				    return false;
+			    }
+			    if(!string.Equals(this.constraintReference, that.ContentConstraintReference)) 
+                {
+				    return false;
+			    }
+		        if(!string.Equals(this.identifiableReference, that.IdentifiableReference)) 
+                {
+				    return false;
+			    }
+			    if(!string.Equals(this.reportPeriod, that.ReportPeriod))
+                {
+				    return false;
+			    }
+		        if(!base.Equivalent(dataKeys, that.DataKeys, includeFinalProperties))
+                {
+			        return false;
+		        }
+		    	return base.DeepEqualsInternal(that, includeFinalProperties);
+	        }
+	        return false;
+	     }
+
+	    ///////////////////////////////////////////////////////////////////////////////////////////////////
+ 	    ////////////COMPOSITES		                     //////////////////////////////////////////////////
+ 	    ///////////////////////////////////////////////////////////////////////////////////////////////////
+
         /// <summary>
         ///   Gets the internal composites.
         /// </summary>
@@ -272,6 +322,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             base.AddToCompositeSet(dataKeys, composites);
             return composites;
         }
+
+        
+	    public override string ToString()
+        {
+		    return "Metadata Target Reference " + Id;
+	    }
 
         /// <summary>
         ///   The validate.
@@ -285,12 +341,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
             if (ObjectUtil.ValidString(datasetId))
             {
-                if (identifiableReference != null)
-                {
-                    throw new SdmxSemmanticException(
-                        "Reference Value can only contain one target, a datakey, dataset, report period, or an identifiable.  '"
-                        + id + "' references both a dataset, and an Identifiable");
-                }
+              
                 if (dataKeys.Count > 0)
                 {
                     throw new SdmxSemmanticException(

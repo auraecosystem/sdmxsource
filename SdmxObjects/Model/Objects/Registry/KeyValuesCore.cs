@@ -175,6 +175,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// Get cascade values.
+        /// </summary>
+        public virtual IList<string> CascadeValues
+        {
+            get
+            {
+                return new List<string>(caseCadeList);
+            }
+        }
+
         #endregion
 
         #region Public Methods and Operators
@@ -225,15 +236,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             return false;
         }
-
-        /// <summary>
-        /// Get cascade values.
-        /// </summary>
-       	public virtual IList<string> GetCascadeValues() 
-        {
-		   return new List<string>(caseCadeList);
-	    }
-
 
         /// <summary>
         /// The is cascade value.

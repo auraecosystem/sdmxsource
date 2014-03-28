@@ -298,10 +298,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                     this.PopulateComponentDic();
                 }
-                else
-                {
-                    this.IsStub = true;
-                }
             }
             catch (SdmxSemmanticException ex)
             {

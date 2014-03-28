@@ -27,6 +27,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         protected OrganisationMutableObjectCore(IOrganisation organisation)
             : base(organisation)
         {
+            foreach(IContact contact in organisation.Contacts) 
+            {
+			    AddContact(new ContactMutableObjectCore(contact));
+		    }
         }
 
         protected OrganisationMutableObjectCore(SdmxStructureType structureType)

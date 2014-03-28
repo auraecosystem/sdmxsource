@@ -109,6 +109,40 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
         #region Public Methods and Operators
 
+       	public virtual bool RemoveItem(string id)
+        {
+		     
+            if(_items != null && id != null)
+            {
+
+                TItemMutable item = default(TItemMutable);
+                foreach (TItemMutable currentItem in _items)
+                {
+				   if(currentItem.Id.Equals(id)) 
+                   {
+					  item = currentItem;
+					  break;
+				   }
+			    }
+
+                if (!EqualityComparer<TItemMutable>.Default.Equals(item, default(TItemMutable)))
+                {
+				   return _items.Remove(item);
+			    }
+		    }
+
+		    return false;
+	    }
+
+        /// <summary>
+        /// The set items.
+        /// </summary>
+        public virtual void SetItems(List<TItemMutable> list) 
+        {
+ 		     this._items = list;
+ 	    }
+
+
         /// <summary>
         /// The add item.
         /// </summary>

@@ -582,17 +582,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets a value indicating whether stub.
-        /// </summary>
-        public virtual bool Stub
-        {
-            get
-            {
-                return this.IsStub;
-            }
-        }
-
-        /// <summary>
         ///   Gets the version.
         /// </summary>
         public virtual string Version

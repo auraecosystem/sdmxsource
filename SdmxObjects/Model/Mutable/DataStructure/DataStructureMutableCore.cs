@@ -185,6 +185,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             }
         }
 
+        public virtual IList<IAttributeMutableObject> Attributes
+        {
+            get
+            {
+                if (this._attributeList != null)
+                {
+                    return this._attributeList.Attributes;
+                }
+                return null;
+            }
+        }
+
         /// <summary>
         ///  Gets or sets the primary measure.
         /// </summary>
@@ -231,6 +243,56 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
 
             this._attributeList.AddAttribute(attribute);
         }
+
+        public IDataStructureMutableObject RemoveComponent(string id)
+        {
+            RemoveComponent (_dimensionList.Dimensions, id);
+            RemoveComponent (_attributeList.Attributes, id);
+		     return this;
+	    }
+	
+	
+	    public IDimensionMutableObject GetDimension(string id) 
+        {
+		     return GetComponentById(_dimensionList.Dimensions, id);
+	    }
+
+	    public  virtual IAttributeMutableObject GetAttribute(string id) 
+        {
+		     return GetComponentById(_attributeList.Attributes, id);
+	    }
+	
+	    private void RemoveComponent<T>(IList<T> comps, string removeId) where T :IComponentMutableObject
+        {
+		    if(comps == null) 
+            {
+			   return;
+		    }
+		    T toRemove = GetComponentById(comps, removeId);
+            if (!EqualityComparer<T>.Default.Equals(toRemove, default(T)))
+            {
+			   comps.Remove(toRemove);
+		    }
+	    }
+	
+	    private T GetComponentById<T>(IList<T> comps, string removeId) where T: IComponentMutableObject
+        {
+		     if(comps == null)
+             {
+			    return default(T);
+		     }
+		     foreach(T currentComponent in comps)
+             {
+			     if(currentComponent.Id != null && currentComponent.Id.Equals(removeId))
+                 {
+				   return currentComponent;
+			     }
+		     }
+
+		     return default(T);
+	    }
+	
+
 
         /// <summary>
         /// The add dimension.

@@ -86,6 +86,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
         #region Public Properties
 
         /// <summary>
+        /// Creates a new instance with an id and an english name
+        /// </summary>
+        /// <param name="id">
+        /// The id.
+        /// </param>
+        /// <param name="name">
+        /// The name. 
+        /// </param>
+         public static IConceptMutableObject GetInstance(string id, string name)
+         {
+		    
+            IConceptMutableObject newInstance = new ConceptMutableCore();
+		    newInstance.Id = id;
+		    newInstance.AddName("en", name);
+		    return newInstance;
+	     }
+	
+
+        /// <summary>
         ///   Gets or sets the core representation.
         /// </summary>
         public virtual IRepresentationMutableObject CoreRepresentation

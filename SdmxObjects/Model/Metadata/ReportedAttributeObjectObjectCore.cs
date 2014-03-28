@@ -165,6 +165,46 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 
         #region Public Methods and Operators
 
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS							 //////////////////////////////////////////////////
+ 	    ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
+        {
+		    if(sdmxObject == null) 
+            {
+			   return false;
+	        }
+		    if(sdmxObject.StructureType == this.StructureType) 
+            {
+			    IReportedAttributeObject that = (IReportedAttributeObject) sdmxObject;
+			    if(!string.Equals(this.id, that.Id)) 
+                {
+				    return false;
+		        }		
+                if(!string.Equals(this.simpleValue, that.SimpleValue))
+                {
+				    return false;
+			    }
+			    if(!base.Equivalent(metadataText, that.MetadataText, includeFinalProperties))
+                {
+			        return false;
+		        }
+		        if(!base.Equivalent(reportedAttribute, that.ReportedAttributes, includeFinalProperties))
+                {
+			        return false;
+		        }
+
+		        return base.DeepEqualsInternal(that, includeFinalProperties);
+	         }
+		     
+            return false;
+	    }
+ 
+	    ///////////////////////////////////////////////////////////////////////////////////////////////////
+	    ////////////COMPOSITES		                     //////////////////////////////////////////////////
+	    ///////////////////////////////////////////////////////////////////////////////////////////////////
+
         /// <summary>
         ///   Gets the internal composites.
         /// </summary>

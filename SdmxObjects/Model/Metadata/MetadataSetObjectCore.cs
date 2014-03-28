@@ -120,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// Throws ArgumentNullException.
         /// </exception>
         public MetadataSetObjectCore(IMetadata parent, MetadataSetType createdFrom)
-            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataSet), parent)
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataSet), null)
         {
             if (createdFrom == null)
             {
@@ -325,6 +325,92 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         #endregion
 
         #region Methods
+
+       ///////////////////////////////////////////////////////////////////////////////////////////////////
+	   ////////////DEEP EQUALS							 //////////////////////////////////////////////////
+	   ///////////////////////////////////////////////////////////////////////////////////////////////////
+	
+
+	   public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties) 
+       {
+		   if(sdmxObject == null)
+           {
+			   return false;
+		   }
+		   if(sdmxObject.StructureType == this.StructureType) 
+           {
+	
+               IMetadataSet that = (IMetadataSet) sdmxObject;
+		       if(!string.Equals(SetId, that.SetId)) 
+               {
+				   return false;
+		       }
+		       if(!base.Equivalent(structureRef, that.MsdReference))
+               {
+			       return false;
+		       }
+               if (!string.Equals(reportingBeginDate, that.ReportingBeginDate))
+               {
+				   return false;
+			   }
+			   if(!string.Equals(reportingEndDate, that.ReportingEndDate)) 
+               {
+				   return false;
+			   }
+			   if(!string.Equals(publicationYear, that.PublicationYear))
+               {
+				   return false;
+			   }
+			   if(!string.Equals(validFromDate, that.ValidFromDate))
+               {
+				  return false;
+			   }
+			   if(!string.Equals(validToDate, that.ValidToDate)) 
+               {
+				  return false;
+			   }
+			   if(!string.Equals(publicationPeriod, (string) that.PublicationPeriod))
+               {
+			      return false;
+		       }
+		       if(!string.Equals(dataProviderReference, that.DataProviderReference))
+               {
+			      return false;
+			   }
+		       if(!base.Equivalent(names, that.getNames(), includeFinalProperties))
+               {
+			      return false;
+		       }
+		       if(!base.Equivalent(reports, that.Reports, includeFinalProperties))
+               {
+				  return false;
+			   }
+			
+               return base.DeepEqualsInternal(that, includeFinalProperties);
+		   }
+		   return false;
+	    }
+
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES		                     //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        public bool Equals(object obj)
+        {
+		   if(obj is IMetadataSet) 
+           {
+		    
+               IMetadataSet that = (IMetadataSet)obj;
+		       return that.DeepEquals(this, true);
+	       }
+	       return false;
+       }
+
+	   public override string ToString() 
+       {
+		return SetId;
+	   }
 
         /// <summary>
         ///   Gets the internal composites.

@@ -441,7 +441,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 IList<TextType> returnList = new List<TextType>();
 
-                var tt = new TextType { TypedValue = DefaultSchemeName };
+                var tt = new TextType { TypedValue = ConceptSchemeObject.DefaultSchemeName };
                 returnList.Add(tt);
                 return returnList;
             }

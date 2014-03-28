@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         protected MaintainableMutableCore(IMaintainableObject objTarget)
             : base(objTarget)
         {
-            this._isStub = objTarget.Stub;
+
             this._agencyId = objTarget.AgencyId;
             if (objTarget.StartDate != null)
             {

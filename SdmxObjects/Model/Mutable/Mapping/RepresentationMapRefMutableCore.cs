@@ -7,6 +7,7 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
 {
     using System;
@@ -18,6 +19,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Util.Collections;
 
     /// <summary>
     ///   The representation map ref mutable core.
@@ -45,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <summary>
         ///   The value mappings.
         /// </summary>
-        private IDictionary<string, string> valueMappings;
+        private IDictionaryOfSets<string, string> valueMappings;
 
         #endregion
 
@@ -57,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         public RepresentationMapRefMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.RepresentationMap))
         {
-            this.valueMappings = new Dictionary<string, string>();
+            this.valueMappings = new DictionaryOfSets<string, string>();
         }
 
         /// <summary>
@@ -69,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         public RepresentationMapRefMutableCore(IRepresentationMapRef representationMapRef)
             : base(representationMapRef)
         {
-            this.valueMappings = new Dictionary<string, string>();
+            this.valueMappings = new DictionaryOfSets<string, string>();
             if (representationMapRef.CodelistMap != null)
             {
                 this.codelistMap = representationMapRef.CodelistMap.CreateMutableInstance();
@@ -139,7 +142,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <summary>
         ///   Gets the value mappings.
         /// </summary>
-        public virtual IDictionary<string, string> ValueMappings
+        public virtual IDictionaryOfSets<string, string> ValueMappings
         {
             get
             {
@@ -148,5 +151,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         }
 
         #endregion
+
+	    public virtual void AddMapping(string componentId, string componentValue)
+        {
+		   
+            ISet<string> mappings = valueMappings[componentId];
+		    if(mappings == null)
+            {
+			   mappings = new HashSet<String>();
+			   valueMappings.Add(componentId, mappings);
+		    } 
+
+		    mappings.Add(componentValue);
+	    }
     }
 }

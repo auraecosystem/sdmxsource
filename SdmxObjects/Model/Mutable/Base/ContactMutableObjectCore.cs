@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
         }
 
-        public IList<ITextTypeWrapperMutableObject> Name
+        public virtual  IList<ITextTypeWrapperMutableObject> Names
         {
             get
             {
@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             this.names.Add(name);
         }
 
-        public IList<ITextTypeWrapperMutableObject> Role
+        public virtual IList<ITextTypeWrapperMutableObject> Roles
         {
             get
             {

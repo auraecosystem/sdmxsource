@@ -39,9 +39,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         {
             return this._structureFormat.EnumType.ToString();
         }
-        public string GetFormatAsString() 
+
+        public string FormatAsString 
         {
-            return ToString();
-   	    }
+            get
+            {
+                return ToString();
+            }
+        }
     }
 }
