@@ -30,6 +30,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Codelist
         /// <summary>
         ///     Gets the code built from object.
         /// </summary>
-        ICode BuiltFrom { get; }
+        new ICode BuiltFrom { get; }
     }
 }

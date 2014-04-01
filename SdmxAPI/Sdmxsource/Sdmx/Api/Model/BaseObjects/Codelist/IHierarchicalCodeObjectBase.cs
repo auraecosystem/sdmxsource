@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Codelist
         /// <summary>
         ///     Gets the IHierarchicalCode built from object.
         /// </summary>
-        IHierarchicalCode BuiltFrom { get; }
+        new IHierarchicalCode BuiltFrom { get; }
 
         #endregion
     }

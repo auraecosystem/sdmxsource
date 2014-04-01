@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Process
         /// <summary>
         ///     Gets the process step.
         /// </summary>
-        IProcessStepObject BuiltFrom { get; }
+        new IProcessStepObject BuiltFrom { get; }
 
         /// <summary>
         ///     Gets the process steps.

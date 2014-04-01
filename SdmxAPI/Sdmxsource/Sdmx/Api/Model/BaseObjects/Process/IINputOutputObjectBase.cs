@@ -28,7 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Process
         /// <summary>
         ///     Gets the input output object.
         /// </summary>
-        IInputOutputObject BuiltFrom { get; }
+        new IInputOutputObject BuiltFrom { get; }
 
         /// <summary>
         ///     Gets the localID attribute is an optional identification for the input or output within the process.
