@@ -137,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         /// The set items.
         /// </summary>
-        public virtual void SetItems(List<TItemMutable> list) 
+        public virtual void SetItems(IList<TItemMutable> list) 
         {
  		     this._items = list;
  	    }

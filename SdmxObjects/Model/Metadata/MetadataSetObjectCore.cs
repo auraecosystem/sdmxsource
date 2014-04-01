@@ -337,11 +337,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
            {
 			   return false;
 		   }
-		   if(sdmxObject.StructureType == this.StructureType) 
+		   if(sdmxObject.StructureType == this._structureType) 
            {
 	
                IMetadataSet that = (IMetadataSet) sdmxObject;
-		       if(!string.Equals(SetId, that.SetId)) 
+		       if(!string.Equals(setId, that.SetId)) 
                {
 				   return false;
 		       }
@@ -396,7 +396,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         ////////////COMPOSITES		                     //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
-        public bool Equals(object obj)
+        public override bool Equals(object obj)
         {
 		   if(obj is IMetadataSet) 
            {
@@ -409,7 +409,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 
 	   public override string ToString() 
        {
-		return SetId;
+		return setId;
 	   }
 
         /// <summary>
