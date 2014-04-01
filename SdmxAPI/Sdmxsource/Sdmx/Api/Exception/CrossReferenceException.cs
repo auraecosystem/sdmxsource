@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// </summary>
         /// <param name="crossReference">The cross reference</param>
         public CrossReferenceException(ICrossReference crossReference)
-            : base(ExceptionCode.ReferenceErrorUnresolvable, crossReference.ReferencedFrom.GetParent<IIdentifiableObject>(true).Urn, crossReference.TargetUrn)
+            : base(ExceptionCode.ReferenceErrorUnresolvable, GetReferenceFromIdentifier(crossReference), crossReference.TargetUrn)
         {
             this._crossReference = crossReference;
         }
@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <value>
         /// The cross reference.
         /// </value>
-        public ICrossReference CrossReference 
+        public ICrossReference CrossReference
         {
             get
             {

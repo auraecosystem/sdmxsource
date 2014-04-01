@@ -24,7 +24,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference
         string AgencyId { get; }
 
         /// <summary>
-        ///     Gets the maintainable id attribtute
+        ///     Gets the maintainable id attribute
         /// </summary>
         /// <value> </value>
         string MaintainableId { get; }

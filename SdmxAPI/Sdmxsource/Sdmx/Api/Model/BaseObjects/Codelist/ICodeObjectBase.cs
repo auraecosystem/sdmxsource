@@ -13,6 +13,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Codelist
     #region Using directives
 
     using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 
     #endregion
 
@@ -26,5 +27,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Codelist
     /// </summary>
     public interface ICodeObjectBase : IItemObjectBase<ICodelistObjectBase>, IHierarchical<ICodeObjectBase>
     {
+        /// <summary>
+        ///     Gets the code built from object.
+        /// </summary>
+        ICode BuiltFrom { get; }
     }
 }

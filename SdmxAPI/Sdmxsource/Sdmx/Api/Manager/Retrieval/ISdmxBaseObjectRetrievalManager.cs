@@ -34,6 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// Gets a single ICategorySchemeObjectBase , this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
+        ///     If no category scheme is found with the given reference, then null is returned
         /// </summary>
         /// <param name="xref">
         /// The xref.
@@ -59,6 +60,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// Gets a single ICodelistObjectBase , this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
+        ///     If no codelist is found with the given refernce, then null is returned
         /// </summary>
         /// <param name="xref">
         /// The xref.
@@ -84,6 +86,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// Gets a single IConceptSchemeObjectBase , this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
+        ///     If no concept scheme is found with the given reference, then null is returned
         /// </summary>
         /// <param name="xref">
         /// The xref.
@@ -109,6 +112,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// Gets a single IDataStructureObjectBase , this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
+        ///     If no DSD is found with the given reference, then null is returned
         /// </summary>
         /// <param name="xref">
         /// The xref.
@@ -134,6 +138,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// Gets a single Dataflow , this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
+        ///     If no dataflow is found with the given reference, then null is returned
         /// </summary>
         /// <param name="xref">
         /// The xref.
@@ -159,6 +164,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// Gets a single HierarchicCodeList , this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
+        ///     If no hierarchical codelist is found with the given reference, then null is returned
         /// </summary>
         /// <param name="xref">
         /// The xref.
@@ -184,6 +190,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// Gets a single IProvisionAgreementObjectBase , this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
+        ///     If no Provision Agreement is found with the given reference, then null is returned
         /// </summary>
         /// <param name="xref">
         /// The xref.

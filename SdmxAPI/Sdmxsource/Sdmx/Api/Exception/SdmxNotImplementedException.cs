@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public SdmxNotImplementedException(string errorMessage)
             : base(errorMessage, SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.NotImplemented))
         {
-	    }
+        }
 
         /// <summary>
         /// Creates Exception from an Error code and some arguments
@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public SdmxNotImplementedException(ExceptionCode code, params object[] args)
             : this(null, code, args)
         {
-	    }
+        }
 
         /// <summary>
         /// Creates Exception from some arguments
@@ -66,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public SdmxNotImplementedException(params object[] args)
             : this(null, ExceptionCode.Unsupported, args)
         {
-	    }
+        }
 
         /// <summary>
         /// Creates Exception from an Exception
@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public SdmxNotImplementedException(Exception exception)
             : this(exception, null, null)
         {
-	    }
+        }
 
         /// <summary>
         /// Creates Exception from an Exception, an Exception code and some arguments
@@ -94,7 +94,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public SdmxNotImplementedException(Exception exception, ExceptionCode code, params object[] args)
             : base(exception, SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.NotImplemented), code, args)
         {
-	    }
+        }
 
         #endregion
 
@@ -104,13 +104,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <summary>
         /// Gets the error type.
         /// </summary>
-	    public override string ErrorType
+        public override string ErrorType
         {
             get
             {
-                return "Unsupported Exception";
+                return "Not Implemented Exception";
             }
-	    }
+        }
 
         #endregion
 

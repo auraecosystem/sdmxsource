@@ -163,7 +163,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             string version = dataProviderRef.Ref.maintainableParentVersion;
 
             IMaintainableRefObject orgSchemeRef = new MaintainableRefObjectImpl(agencyId, id, version);
-            IDataProviderScheme dataProviderScheme = structureRetrievalManager.GetMaintainableObject(typeof(IDataProviderScheme), orgSchemeRef);
+            IDataProviderScheme dataProviderScheme = structureRetrievalManager.GetMaintainableObject<IDataProviderScheme>(orgSchemeRef);
             foreach (IDataProvider dp in dataProviderScheme.Items)
             {
                 if (dp.Id.Equals(dataProviderRef.Ref.id))
@@ -263,7 +263,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 }
 
                 IMaintainableRefObject flowRef = new MaintainableRefObjectImpl(dataFlowAgency, dataFlowId, dataFlowVersion);
-                dataFlow = structureRetrievalManager.GetMaintainableObject(typeof(IDataflowObject), flowRef);
+                dataFlow = structureRetrievalManager.GetMaintainableObject<IDataflowObject>(flowRef);
                 if (dataFlow == null)
                 {
                     throw new SdmxNoResultsException("Dataflow not found: " + flowRef);
@@ -308,7 +308,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     dataStructureVersion = refBaseType.version;
 
                 IMaintainableRefObject dsdRef = new MaintainableRefObjectImpl(dataStructureAgency, dataStructureId, dataStructureVersion);
-                dataStructure = structureRetrievalManager.GetMaintainableObject(typeof(IDataStructureObject), dsdRef);
+                dataStructure = structureRetrievalManager.GetMaintainableObject<IDataStructureObject>(dsdRef);
                 if (dataStructure == null)
                 {
                     throw new SdmxNoResultsException("DSD not found: " + dsdRef);
@@ -317,7 +317,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             else
             {
                 IMaintainableRefObject dsdRef = dataFlow.DataStructureRef.MaintainableReference;
-                dataStructure = structureRetrievalManager.GetMaintainableObject(typeof(IDataStructureObject), dsdRef);
+                dataStructure = structureRetrievalManager.GetMaintainableObject<IDataStructureObject>(dsdRef);
                 if (dataStructure == null)
                 {
                     throw new SdmxNoResultsException("Data Structure not found: " + dsdRef);
@@ -352,7 +352,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 if (refBaseType.IsSetVersion)
                     praVersion = refBaseType.version;
                 IMaintainableRefObject praRef = new MaintainableRefObjectImpl(praAgency, praId, praVersion);
-                provisionAgreement = structureRetrievalManager.GetMaintainableObject(typeof(IProvisionAgreementObject), praRef);
+                provisionAgreement = structureRetrievalManager.GetMaintainableObject<IProvisionAgreementObject>(praRef);
                 if (provisionAgreement == null)
                 {
                     throw new SdmxNoResultsException("Provision Agreement not found: " + praRef);

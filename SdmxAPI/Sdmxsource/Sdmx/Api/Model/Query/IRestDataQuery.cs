@@ -11,7 +11,6 @@
 namespace Org.Sdmxsource.Sdmx.Api.Model.Query
 {
     using System.Collections.Generic;
-
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -21,7 +20,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
     /// </summary>
     public interface IRestDataQuery
     {
- 
+
         /// <summary>
         /// Gets a String representation of this query, in SDMX REST format starting from Data/.
         /// <example>

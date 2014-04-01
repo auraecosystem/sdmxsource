@@ -10,11 +10,6 @@
 
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Data
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
-
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
 
@@ -26,6 +21,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Data
     /// </summary>
     public interface ISdmxDataRetrievalWithWriter
     {
+        /// <summary>
+        /// Queries for data conforming to the parameters defined by the DataQuery,
+        /// the response is written to the DataWriterEngine
+        /// </summary>
+        /// <param name="dataQuery">The data query.</param>
+        /// <param name="dataWriter">The data writer.</param>
         void GetData(IDataQuery dataQuery, IDataWriterEngine dataWriter);
     }
 }

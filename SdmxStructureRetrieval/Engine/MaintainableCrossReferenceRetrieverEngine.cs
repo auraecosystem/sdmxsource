@@ -101,14 +101,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                         //It is important to get this from the BeanRetrievalManager and not the ProvisionRetrievalManager
                         //As the ProvisionRetrievalManager relies on CrossReferecnce retrieval, which may not have been built yet (as
                         //This class is responsible for aiding the building of cross references
-                        foreach (IProvisionAgreementObject currentProv in _beanRetrievalManager.GetMaintainableObjects(typeof(IProvisionAgreementObject)))
+                        foreach (IProvisionAgreementObject currentProv in _beanRetrievalManager.GetMaintainableObjects<IProvisionAgreementObject>())
                         {
                             if (currentProv.DataproviderRef.TargetUrn.Equals(crossRef.TargetUrn))
                             {
                                 AddComponenents(retrievalManager, currentProv.StructureUseage, componentMap);
                             }
                         }
-                        foreach (IProvisionAgreementObject currentProv in retrievalManager.GetMaintainableObjects(typeof(IProvisionAgreementObject)))
+                        foreach (IProvisionAgreementObject currentProv in retrievalManager.GetMaintainableObjects<IProvisionAgreementObject>())
                         {
                             if (currentProv.DataproviderRef.TargetUrn.Equals(crossRef.TargetUrn))
                             {
@@ -143,33 +143,36 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
             switch (crossRef.TargetReference.EnumType)
             {
                 case SdmxStructureEnumType.ProvisionAgreement:
-                    IProvisionAgreementObject prov = retrievalManager.GetMaintainableObject(typeof(IProvisionAgreementObject), crossRef);
+                    IProvisionAgreementObject prov = retrievalManager.GetMaintainableObject<IProvisionAgreementObject>(crossRef);
                     if (prov == null)
                     {
-                        prov = _beanRetrievalManager.GetMaintainableObject(typeof(IProvisionAgreementObject), crossRef);
+                        prov = _beanRetrievalManager.GetMaintainableObject<IProvisionAgreementObject>(crossRef);
                         if (prov == null)
                             throw new CrossReferenceException(crossRef);
                     }
                     crossRef = prov.StructureUseage;  //Drop through to the next switch statement
+                    break;
                 case SdmxStructureEnumType.Dataflow:
-                    IDataflowObject flow = retrievalManager.GetMaintainableObject(typeof(IDataflowObject), crossRef);
+                    IDataflowObject flow = retrievalManager.GetMaintainableObject<IDataflowObject>(crossRef);
                     if (flow == null)
                     {
-                        flow = _beanRetrievalManager.GetMaintainableObject(typeof(IDataflowObject), crossRef);
+                        flow = _beanRetrievalManager.GetMaintainableObject<IDataflowObject>(crossRef);
                         if (flow == null)
                             throw new CrossReferenceException(crossRef);
                     }
                     crossRef = flow.DataStructureRef;  //Drop through to the next switch statement
+                    break;
                 case SdmxStructureEnumType.Dsd:
-                    IDataStructureObject dsd = retrievalManager.GetMaintainableObject(typeof(IDataStructureObject), crossRef);
+                    IDataStructureObject dsd = retrievalManager.GetMaintainableObject<IDataStructureObject>(crossRef);
                     if (dsd == null)
                     {
-                        dsd = _beanRetrievalManager.GetMaintainableObject(typeof(IDataStructureObject), crossRef);
+                        dsd = _beanRetrievalManager.GetMaintainableObject<IDataStructureObject>(crossRef);
                         if (dsd == null)
                             throw new CrossReferenceException(crossRef);
                     }
                     foreach (IComponent currentComponent in dsd.Components)
                         componentMap.Add(currentComponent.Id, currentComponent);
+                    break;
             }
         }
 

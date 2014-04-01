@@ -36,6 +36,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Codelist
         /// </summary>
         IList<IHierarchicalCodeObjectBase> CodeRefs { get; }
 
+        /// <summary>
+        ///     Gets the IHierarchicalCode built from object.
+        /// </summary>
+        IHierarchicalCode BuiltFrom { get; }
+
         #endregion
     }
 }

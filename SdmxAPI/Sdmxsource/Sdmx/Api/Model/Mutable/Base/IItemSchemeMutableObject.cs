@@ -28,9 +28,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         #region Public Properties
 
         /// <summary>
-        ///     Gets the items.
+        ///     Gets the list of items, this can be null.
+        ///     and
+        ///     Sets the list of items, overwriting any existing list.  Will set the list to null if the passed in argument is null.
         /// </summary>
-        IList<T> Items { get; }
+        IList<T> Items { get; set; }
 
         /// <summary>
         ///     Gets or sets a value indicating whether it is partial.
@@ -42,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         #region Public Methods and Operators
 
         /// <summary>
-        /// Adds the item.
+        /// Adds the item to the list of items, creates a list if it does not already exist.
         /// </summary>
         /// <param name="item">The item.</param>
         void AddItem(T item);

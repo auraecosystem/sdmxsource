@@ -13,20 +13,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
     #region Using directives
 
     using System.Collections.Generic;
-    using System.Runtime.InteropServices.ComTypes;
 
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
 
     #endregion
@@ -90,16 +81,78 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// </returns>
         IMaintainableObject GetMaintainableObject(IStructureReference structureReference, bool returnStub, bool returnLatest);
 
-        // TODO update documentation from java
-
+        /// <summary>
+        /// Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the IMaintainableRefObject.
+        ///     <p/>
+        ///     Expects only ONE maintainable to be returned from this query
+        /// </summary>
+        /// <param name="maintainableReference">
+        /// The reference object that must match on the returned structure. If version information is missing, then latest version is assumed
+        /// </param>
+        /// <returns>
+        /// The <see cref="IMaintainableObject"/> .
+        /// </returns>
         T GetMaintainableObject<T>(IMaintainableRefObject maintainableReference) where T : IMaintainableObject;
 
+        /// <summary>
+        /// Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the IMaintainableRefObject.
+        ///     <p/>
+        ///     Expects only ONE maintainable to be returned from this query
+        /// </summary>
+        /// <param name="maintainableReference">
+        /// The reference object that must match on the returned structure. If version information is missing, then latest version is assumed
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// /// <param name="returnLatest">
+        /// If true then the latest version is returned, regardless of whether version information is supplied
+        /// </param>
+        /// <returns>
+        /// The <see cref="IMaintainableObject"/> .
+        /// </returns>
         T GetMaintainableObject<T>(IMaintainableRefObject maintainableReference, bool returnStub, bool returnLatest) where T : IMaintainableObject;
 
+        /// <summary>
+        /// Gets a set of all MaintainableObjects of type T
+        ///     <p/>
+        ///     An empty Set will be returned if there are no matches to the query
+        /// </summary>
+        /// <returns>
+        /// The set of <see cref="IMaintainableObject"/> .
+        /// </returns>
         ISet<T> GetMaintainableObjects<T>() where T : IMaintainableObject;
 
+        /// <summary>
+        /// Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject argument.
+        //     <p/>
+        ///     An empty Set will be returned if there are no matches to the query
+        /// </summary>
+        /// <param name="maintainableReference">
+        /// Contains the identifiers of the structures to returns, can include widcarded values (null indicates a wildcard). 
+        /// </param>
+        /// <returns>
+        /// The set of <see cref="IMaintainableObject"/> .
+        /// </returns>
         ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference) where T : IMaintainableObject;
 
+        /// <summary>
+        /// Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject argument.
+        //     <p/>
+        ///     An empty Set will be returned if there are no matches to the query
+        /// </summary>
+        /// <param name="maintainableReference">
+        /// Contains the identifiers of the structures to returns, can include widcarded values (null indicates a wildcard). 
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// /// <param name="returnLatest">
+        /// If true then the latest version is returned, regardless of whether version information is supplied
+        /// </param>
+        /// <returns>
+        /// The set of <see cref="IMaintainableObject"/> .
+        /// </returns>
         ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference, bool returnStub, bool returnLatest) where T : IMaintainableObject;
 
         #endregion

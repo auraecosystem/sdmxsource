@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         bool Indexed { get; }
 
         /// <summary>
-        ///     Gets the last updated.
+        ///     Gets when the registration was last updated.
         /// </summary>
         ISdmxDate LastUpdated { get; }
 

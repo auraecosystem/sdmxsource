@@ -1,4 +1,10 @@
-﻿namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
+﻿// -----------------------------------------------------------------------
+// <copyright file="StructureWriterManager.cs" company="Microsoft">
+// TODO: Update copyright text.
+// </copyright>
+// -----------------------------------------------------------------------
+
+namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 {
     using System.IO;
     using log4net;
@@ -12,20 +18,26 @@
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Structureparser.Factory;
 
-    class StructureWriterManager : IStructureWriterManager
+    public class StructureWriterManager : IStructureWriterManager
     {
         #region Fields
 
-		private static readonly ILog _log = LogManager.GetLogger(typeof(StructureWriterManager));
+        /// <summary>
+        ///     The log.
+        /// </summary>
+        private static readonly ILog _log = LogManager.GetLogger(typeof(StructureWriterManager));
 
-        private readonly IStructureWriterFactory _structureWriterFactory; 
+        /// <summary>
+        ///     The structure writer factory.
+        /// </summary>
+        private readonly IStructureWriterFactory _structureWriterFactory;
 
-	    #endregion
+        #endregion
 
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureWritingManager"/> class.
+        /// Initializes a new instance of the <see cref="StructureWriterManager"/> class.
         /// </summary>
         public StructureWriterManager()
             : this(null)
@@ -33,7 +45,7 @@
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureWritingManager"/> class.
+        /// Initializes a new instance of the <see cref="StructureWriterManager"/> class.
         /// </summary>
         /// <param name="structureWriterFactory">
         /// The structure writer factory. If set to null the default factory will be used: <see cref="SdmxStructureWriterFactory"/>
@@ -106,7 +118,7 @@
             if (engine != null)
                 return engine;
             throw new SdmxNotImplementedException("Could not write structures out in format: " + outputFormat);
-        } 
+        }
 
         #endregion
     }

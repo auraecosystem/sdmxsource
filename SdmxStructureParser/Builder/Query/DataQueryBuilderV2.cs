@@ -196,14 +196,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 
                 IMaintainableRefObject flowRef = new MaintainableRefObjectImpl(
                     this._agencyId, this._dataflowId, this._version);
-                IDataflowObject dataflow = structureRetrievalManager.GetMaintainableObject(typeof(IDataflowObject), flowRef);
+                IDataflowObject dataflow = structureRetrievalManager.GetMaintainableObject<IDataflowObject>(flowRef);
                 if (dataflow == null)
                 {
                     throw new SdmxNoResultsException("Dataflow not found: " + flowRef);
                 }
 
                 IMaintainableRefObject dsdRef = dataflow.DataStructureRef.MaintainableReference;
-                IDataStructureObject dataStructureBean = structureRetrievalManager.GetMaintainableObject(typeof(IDataStructureObject), dsdRef);
+                IDataStructureObject dataStructureBean = structureRetrievalManager.GetMaintainableObject<IDataStructureObject>(dsdRef);
                 if (dataStructureBean == null)
                 {
                     throw new SdmxNoResultsException("Data Structure not found: " + dsdRef);

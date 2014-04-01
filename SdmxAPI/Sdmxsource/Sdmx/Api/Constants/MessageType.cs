@@ -83,11 +83,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         SdmxEdi,
 
         /// <summary>
-        ///     The ecv.
-        /// </summary>
-        Ecv,
-
-        /// <summary>
         ///     The error.
         /// </summary>
         Error,
@@ -163,11 +158,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         MessageEnumType.SdmxEdi, 
                         new MessageType(MessageEnumType.SdmxEdi, "EDI")
-                    }, 
-                    {
-                        MessageEnumType.Ecv, 
-                        new MessageType(MessageEnumType.Ecv, "ECV")
-                    }, 
+                    },  
                     {
                         MessageEnumType.Error, 
                         new MessageType(MessageEnumType.Error, "Error")

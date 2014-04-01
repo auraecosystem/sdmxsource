@@ -193,10 +193,8 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ISdmxBaseObjectRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ISdmxObjectRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ISdmxStructureContentsInformationManager.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ISdmxStructureRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\ISdmxSubscriptionRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IServiceRetrievalManager.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IStructureSearchManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\IStructureVersionRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Mutable\IAdvancedSdmxMutableObjectRetrievalManager.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Manager\Retrieval\Mutable\IAdvancedMutableStructureSearchManager.cs" />
