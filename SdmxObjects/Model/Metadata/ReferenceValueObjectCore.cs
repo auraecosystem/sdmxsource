@@ -194,10 +194,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                 {
                     return TargetType.Constraint;
                 }
-                if (identifiableReference != null)
-                {
-                    return TargetType.Identifiable;
-                }
                 if (ObjectUtil.ValidString(datasetId))
                 {
                     return TargetType.Dataset;
@@ -271,15 +267,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 	    ////////////DEEP EQUALS							 //////////////////////////////////////////////////
 	    ///////////////////////////////////////////////////////////////////////////////////////////////////
 	
-	    public override bool DeepEquals(ISdmxObject bean, bool includeFinalProperties)
+	    public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-	        if(bean == null) 
+            if (sdmxObject == null) 
             {
 			    return false;
 		    }
-	        if(bean.StructureType == this.StructureType) 
+            if (sdmxObject.StructureType == this._structureType) 
             {
-			    IReferenceValue that = (IReferenceValue) bean;
+                IReferenceValue that = (IReferenceValue)sdmxObject;
 			    if(!string.Equals(this.id, that.Id)) 
                 {
 				    return false;
