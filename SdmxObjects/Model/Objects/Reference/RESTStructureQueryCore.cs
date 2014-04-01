@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <summary>
         ///   The structure query metadata.
         /// </summary>
-        private IStructureQueryMetadata _structureQueryMetadata = new StructureQueryMetadataCore(StructureQueryDetail.Null, null, null, true);
+        private IStructureQueryMetadata _structureQueryMetadata = new StructureQueryMetadataCore(StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Null), null, null, true);
 
         #endregion
 
@@ -58,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 		    this._structureReference = structureReference;
             if(structureReference.Version != null)
             {
-		  	  _structureQueryMetadata = new StructureQueryMetadataCore(StructureQueryDetail.Null, null, null, false);
+		  	  _structureQueryMetadata = new StructureQueryMetadataCore(StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Null), null, null, false);
 		    }
 	    }
 

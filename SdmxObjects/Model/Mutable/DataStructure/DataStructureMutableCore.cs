@@ -244,7 +244,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             this._attributeList.AddAttribute(attribute);
         }
 
-        public IDataStructureMutableObject RemoveComponent(string id)
+        public virtual IDataStructureMutableObject RemoveComponent(string id)
         {
             RemoveComponent (_dimensionList.Dimensions, id);
             RemoveComponent (_attributeList.Attributes, id);
@@ -252,7 +252,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
 	    }
 	
 	
-	    public IDimensionMutableObject GetDimension(string id) 
+	    public virtual IDimensionMutableObject GetDimension(string id) 
         {
 		     return GetComponentById(_dimensionList.Dimensions, id);
 	    }

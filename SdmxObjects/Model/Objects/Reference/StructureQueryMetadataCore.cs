@@ -21,7 +21,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     /// </summary>
     public class StructureQueryMetadataCore : IStructureQueryMetadata
     {
-        private StructureQueryDetail structureQueryDetail = StructureQueryDetail.Full;
+        private StructureQueryDetail structureQueryDetail = StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full);
 
         private StructureReferenceDetail structureReferenceDetail =
             StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None);
@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             SdmxStructureType specificStructureReference,
             bool isReturnLatest)
         {
-            if (structureQueryDetail != StructureQueryDetail.Null)
+            if (structureQueryDetail != StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Null))
             {
                 this.structureQueryDetail = structureQueryDetail;
             }
@@ -120,10 +120,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                     string value = queryParameters[key];
                     if (key.Equals("detail", StringComparison.OrdinalIgnoreCase))
                     {
-                        if (!Enum.TryParse(value, true, out this.structureQueryDetail))
+                        var structureQueryDetailEnum = StructureQueryDetailEnumType.Full;
+                        if (!Enum.TryParse(value, true, out structureQueryDetailEnum))
                         {
+                            structureQueryDetail = StructureQueryDetail.GetFromEnum(structureQueryDetailEnum);
                             throw new SdmxSemmanticException("unable to parse value for key " + key);
                         }
+                      
+                        structureQueryDetail = StructureQueryDetail.GetFromEnum(structureQueryDetailEnum);
                     }
                     else if (key.Equals("references", StringComparison.OrdinalIgnoreCase))
                     {
