@@ -158,7 +158,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
             ISet<string> mappings = valueMappings[componentId];
 		    if(mappings == null)
             {
-			   mappings = new HashSet<String>();
+			   mappings = new HashSet<string>();
 			   valueMappings.Add(componentId, mappings);
 		    } 
 
