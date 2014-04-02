@@ -231,7 +231,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
 
             if (NameTableCache.IsElement(localName, ElementNameTable.Name))
             {
-                contact.Name.Add(new TextTypeWrapperMutableCore { Locale = this._lang, Value = this._text });
+                contact.AddName(new TextTypeWrapperMutableCore { Locale = this._lang, Value = this._text });
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Department))
             {
@@ -239,7 +239,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Role))
             {
-                contact.Role.Add(new TextTypeWrapperMutableCore{Locale = this._lang, Value = this._text});
+                contact.AddRole(new TextTypeWrapperMutableCore { Locale = this._lang, Value = this._text });
             }
             else
             {

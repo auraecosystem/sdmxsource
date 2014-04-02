@@ -257,7 +257,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 string dataFlowAgency = dataflowRefType.agencyID;
                 string dataFlowId = dataflowRefType.id;
                 string dataFlowVersion = null; // null if not specified so as to get the latest
-                if (dataflowRefType.IsSetVersion)
+
+                if (dataflowRefType.version != null)
                 {
                     dataFlowVersion = dataflowRefType.version;
                 }
@@ -304,7 +305,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 string dataStructureAgency = refBaseType.agencyID;
                 string dataStructureId = refBaseType.id;
                 string dataStructureVersion = null;
-                if (refBaseType.IsSetVersion)
+                if (refBaseType.version != null)
                     dataStructureVersion = refBaseType.version;
 
                 IMaintainableRefObject dsdRef = new MaintainableRefObjectImpl(dataStructureAgency, dataStructureId, dataStructureVersion);
@@ -349,7 +350,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 string praAgency = refBaseType.agencyID;
                 string praId = refBaseType.id;
                 string praVersion = null;
-                if (refBaseType.IsSetVersion)
+                if (refBaseType.version != null)
                     praVersion = refBaseType.version;
                 IMaintainableRefObject praRef = new MaintainableRefObjectImpl(praAgency, praId, praVersion);
                 provisionAgreement = structureRetrievalManager.GetMaintainableObject<IProvisionAgreementObject>(praRef);

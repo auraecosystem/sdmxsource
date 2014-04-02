@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <summary>
         ///     The structure writing manager.
         /// </summary>
-        private readonly IStructureWriterManager _structureWritingManager = new StructureWritingManager();
+        private readonly IStructureWriterManager _structureWritingManager = new StructureWriterManager();
 
         private readonly IReadableDataLocationFactory readableDataLocationFactory;//$$$= new ReadableDataLocationFactory();
 
@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             {
                 this._structureWritingManager.WriteStructure(maintainableBean, null, new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), memoryStream);
                 memoryStream.Position = 0;
-                
+
                 using (IReadableDataLocation dataLocation = readableDataLocationFactory.GetReadableDataLocation(memoryStream.GetBuffer()))
                 {
                     this._structureParsingManager.ParseStructures(dataLocation);

@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <returns>Returns a set of identifiable objects that match the structure reference, which may be a full or partial reference to a maintainable or identifiable</returns>
         ISet<T> GetIdentifiableObjects<T>(IStructureReference structureReference) where T : IIdentifiableObject;
         
-            /// <summary>
+        /// <summary>
         /// Resolves an identifiable reference
         /// </summary>
         /// <param name="crossReference"> Crossreference object

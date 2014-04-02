@@ -32,7 +32,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
     ///     A sample implementation in C# of <see cref="StructureMutableWritingManager" />.
     ///     <code source="..\ReUsingExamples\Structure\ReUsingStructureWritingManagerFast.cs" lang="cs" />
     /// </example> 
-    public class StructureMutableWritingManager : StructureWritingManager
+    public class StructureMutableWritingManager : StructureWriterManager
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="StructureMutableWritingManager"/> class.
@@ -48,7 +48,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Manager
         /// <summary>
         /// Initializes a new instance of the <see cref="StructureMutableWritingManager"/> class.
         /// </summary>
-        public StructureMutableWritingManager() : base(new SdmxStructureWriterV2Factory())
+        public StructureMutableWritingManager()
+            : base(new SdmxStructureWriterV2Factory())
         {
         }
     }

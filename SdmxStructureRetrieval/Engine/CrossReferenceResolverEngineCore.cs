@@ -649,7 +649,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                     }
                 }
                 IStructureReference agencyRef = new StructureReferenceImpl(parentAgencyId, AgencyScheme.FixedId, AgencyScheme.FixedVersion, SdmxStructureEnumType.Agency, targetAgencyId);
-                agency = identifiableRetrievalManager.GetIdentifiableObject(agencyRef, typeof(IAgency));
+                agency = identifiableRetrievalManager.GetIdentifiableObject<IAgency>(agencyRef, typeof(IAgency));
             }
 
             if (agency == null)

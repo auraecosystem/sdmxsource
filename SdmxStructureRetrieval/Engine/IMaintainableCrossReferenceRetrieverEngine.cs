@@ -29,6 +29,6 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <returns>
         /// The cross references set.
         /// </returns>
-        public ISet<ICrossReference> GetCrossReferences(ISdmxObjectRetrievalManager retrievalManager, IMaintainableObject maintainable);
+        ISet<ICrossReference> GetCrossReferences(ISdmxObjectRetrievalManager retrievalManager, IMaintainableObject maintainable);
     }
 }

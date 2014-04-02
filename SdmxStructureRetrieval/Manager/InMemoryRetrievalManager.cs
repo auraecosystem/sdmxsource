@@ -1967,5 +1967,219 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
 
         #endregion
 
+        /// <summary>
+        /// Get all the maintainable that match the <paramref name="restquery"/>
+        /// </summary>
+        /// <param name="restquery">The REST structure query.</param>
+        /// <returns>the maintainable that match the <paramref name="restquery"/></returns>
+        public ISdmxObjects GetMaintainables(Api.Model.Query.IRestStructureQuery restquery)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Gets the SDMX objects.
+        /// </summary>
+        /// <param name="structureReference">The <see cref="IStructureReference"/> which must not be null.</param>
+        /// <param name="resolveCrossReferences">either 'do not resolve', 'resolve all' or 'resolve all excluding agencies'. If not set to 'do not resolve' then all the structures that are referenced by the resulting structures are also returned (and also their children).  This will be equivalent to descendants for a <c>RESTful</c> query..</param>
+        /// <returns>Returns a <see cref="ISdmxObjects"/> container containing all the Maintainable Objects that match the query parameters as defined by the <paramref name="structureReference"/>.</returns>
+        public ISdmxObjects GetSdmxObjects(IStructureReference structureReference, Api.Model.ResolveCrossReferences resolveCrossReferences)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Gets a maintainable defined by the StructureQueryObject parameter.
+        ///     <p/>
+        ///     Expects only ONE maintainable to be returned from this query
+        /// </summary>
+        /// <param name="structureReference">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one MaintainableObject
+        /// </param>
+        /// <returns>
+        /// The <see cref="IMaintainableObject"/> .
+        /// </returns>
+        public IMaintainableObject GetMaintainableObject(IStructureReference structureReference)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Gets a maintainable defined by the StructureQueryObject parameter.
+        ///     <p/>
+        ///     Expects only ONE maintainable to be returned from this query
+        /// </summary>
+        /// <param name="structureReference">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one MaintainableObject
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// <returns>
+        /// The <see cref="IMaintainableObject"/> .
+        /// </returns>
+        public IMaintainableObject GetMaintainableObject(IStructureReference structureReference, bool returnStub, bool returnLatest)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the IMaintainableRefObject.
+        ///     <p/>
+        ///     Expects only ONE maintainable to be returned from this query
+        /// </summary>
+        /// <param name="maintainableReference">
+        /// The reference object that must match on the returned structure. If version information is missing, then latest version is assumed
+        /// </param>
+        /// <returns>
+        /// The <see cref="IMaintainableObject"/> .
+        /// </returns>
+        public T GetMaintainableObject<T>(IMaintainableRefObject maintainableReference) where T : IMaintainableObject
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the IMaintainableRefObject.
+        ///     <p/>
+        ///     Expects only ONE maintainable to be returned from this query
+        /// </summary>
+        /// <param name="maintainableReference">
+        /// The reference object that must match on the returned structure. If version information is missing, then latest version is assumed
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// /// <param name="returnLatest">
+        /// If true then the latest version is returned, regardless of whether version information is supplied
+        /// </param>
+        /// <returns>
+        /// The <see cref="IMaintainableObject"/> .
+        /// </returns>
+        public T GetMaintainableObject<T>(IMaintainableRefObject maintainableReference, bool returnStub, bool returnLatest) where T : IMaintainableObject
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Gets a set of all MaintainableObjects of type T
+        ///     <p/>
+        ///     An empty Set will be returned if there are no matches to the query
+        /// </summary>
+        /// <returns>
+        /// The set of <see cref="IMaintainableObject"/> .
+        /// </returns>
+        public ISet<T> GetMaintainableObjects<T>() where T : IMaintainableObject
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject argument.
+        //     <p/>
+        ///     An empty Set will be returned if there are no matches to the query
+        /// </summary>
+        /// <param name="maintainableReference">
+        /// Contains the identifiers of the structures to returns, can include widcarded values (null indicates a wildcard). 
+        /// </param>
+        /// <returns>
+        /// The set of <see cref="IMaintainableObject"/> .
+        /// </returns>
+        public ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference) where T : IMaintainableObject
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject argument.
+        //     <p/>
+        ///     An empty Set will be returned if there are no matches to the query
+        /// </summary>
+        /// <param name="maintainableReference">
+        /// Contains the identifiers of the structures to returns, can include widcarded values (null indicates a wildcard). 
+        /// </param>
+        /// <param name="returnStub">
+        /// If true then a stub object will be returned
+        /// </param>
+        /// /// <param name="returnLatest">
+        /// If true then the latest version is returned, regardless of whether version information is supplied
+        /// </param>
+        /// <returns>
+        /// The set of <see cref="IMaintainableObject"/> .
+        /// </returns>
+        public ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference, bool returnStub, bool returnLatest) where T : IMaintainableObject
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Gets the identifiable objects.
+        /// </summary>
+        /// <typeparam name="T">The type of the identifiable objects to return.</typeparam>
+        /// <param name="structureReference">The structure reference.</param>
+        /// <returns>Returns a set of identifiable objects that match the structure reference, which may be a full or partial reference to a maintainable or identifiable</returns>
+        public ISet<T> GetIdentifiableObjects<T>(IStructureReference structureReference) where T : IIdentifiableObject
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Resolves an identifiable reference
+        /// </summary>
+        /// <param name="crossReference"> Crossreference object
+        /// </param>
+        /// <returns>
+        /// The <see cref="IIdentifiableObject"/> .
+        /// </returns>
+        /// <exception cref="CrossReferenceException">
+        /// if the ICrossReference could not resolve to an IIdentifiableObject
+        /// </exception>
+        public IIdentifiableObject GetIdentifiableObject(ICrossReference crossReference)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Resolves an reference to a Object of type T, this will return the Object of the given type, throwing an exception if either the
+        ///     Object can not be resolved or if it is not of type T
+        /// </summary>
+        /// <typeparam name="T"> Generic type prameter. </typeparam>
+        /// <param name="crossReference">
+        /// Crossreference object
+        /// </param>
+        /// <param name="structureType">
+        /// The structure Type.
+        /// </param>
+        /// <returns>
+        /// The <see cref="T"/> .
+        /// </returns>
+        /// <exception cref="CrossReferenceException">
+        /// if the ICrossReference could not resolve to an IIdentifiableObject
+        /// </exception>
+        public T GetIdentifiableObject<T>(ICrossReference crossReference, Type structureType)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Resolves an reference to a Object of type T, this will return the Object of the given type, throwing an exception if e
+        ///     Object is not of type T
+        /// </summary>
+        /// <typeparam name="T">Generic type prameter.
+        /// </typeparam>
+        /// <param name="crossReference">Structurereference object
+        /// </param>
+        /// <param name="structureType">
+        /// The structure Type.
+        /// </param>
+        /// <returns>
+        /// The <see cref="T"/> .
+        /// </returns>
+        /// <exception cref="CrossReferenceException">
+        /// </exception>
+        public T GetIdentifiableObject<T>(IStructureReference crossReference, Type structureType)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

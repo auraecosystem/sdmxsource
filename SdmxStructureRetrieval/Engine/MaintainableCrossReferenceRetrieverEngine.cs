@@ -115,6 +115,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                                 AddComponenents(retrievalManager, currentProv.StructureUseage, componentMap);
                             }
                         }
+                        break;
                 }
             }
 
