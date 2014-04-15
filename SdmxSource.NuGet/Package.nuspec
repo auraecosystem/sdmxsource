@@ -27,9 +27,9 @@
     <tags></tags>
   </metadata>
   <files>
-    <file src="bin\Debug\*.dll" target="lib\net40-full" exclude="bin\Debug\log4net.dll"/>
+    <file src="bin\Debug\*.dll" target="lib\net40-full" exclude="bin\Debug\log4net.dll;bin\Debug\SdmxSource.NuGet.dll"/>
     <file src="bin\Debug\*.xml" target="lib\net40-full" exclude="bin\Debug\log4net.xml"/>
-    <file src="bin\Debug\*.pdb" target="lib\net40-full" exclude="bin\Debug\log4net.pdb"/>
+    <file src="bin\Debug\*.pdb" target="lib\net40-full" exclude="bin\Debug\log4net.pdb;bin\Debug\SdmxSource.NuGet.pdb"/>
     <file src="lib\" target="lib" />
     <file src="tools\" target="tools" />
     <file src="content\" target="content" />
