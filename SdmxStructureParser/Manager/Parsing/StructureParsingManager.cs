@@ -8,6 +8,8 @@
 // --------------------------------------------------------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
+    using System.Collections.Generic;
+
     using log4net;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -19,6 +21,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Structureparser.Factory;
     using Org.Sdmxsource.Sdmx.Structureparser.Workspace;
+    using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Log;
 
 
@@ -29,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     ///     A sample implementation in C# of <see cref="StructureParsingManager" />.
     ///     <code source="..\ReUsingExamples\Structure\ReUsingStructureParsingManager.cs" lang="cs" />
     /// </example>
-    public class StructureParsingManager : BaseParsingManager, IStructureParsingManager
+    public class StructureParsingManager : IStructureParsingManager
     {
         #region Static Fields
 
@@ -50,19 +53,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <summary>
         ///     The structure parser factory
         /// </summary>
-        private readonly IStructureParserFactory _structureParserFactory;
-
-        #endregion
-
-        #region Public properties
-
-        /// <summary>
-        /// Gets the structure parser factory
-        /// </summary>
-        public IStructureParserFactory StructureParserFactory
-        {
-            get { return _structureParserFactory; }
-        }
+        private readonly IList<IStructureParserFactory> _structureParserFactories;
 
         #endregion
 
@@ -71,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <summary>
         /// Initializes a new instance of the <see cref="StructureParsingManager"/> class.
         /// </summary>
-        public StructureParsingManager()
+        public StructureParsingManager() : this(null)
         {
         }
 
@@ -79,22 +70,27 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// Initializes a new instance of the <see cref="StructureParsingManager"/> class.
         /// </summary>
         /// <param name="sdmxSchema">
-        /// The sdmx schema.
+        /// The SDMX schema.
         /// </param>
         public StructureParsingManager(SdmxSchemaEnumType sdmxSchema)
-            : base(sdmxSchema)
         {
+            this._structureParserFactories = new List<IStructureParserFactory> { new SdmxStructureParserFactory(MessageEnumType.Null, sdmxSchema, RegistryMessageEnumType.Null, null, null, null, null) };
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureWritingManager"/> class.
+        /// Initializes a new instance of the <see cref="StructureParsingManager"/> class.
         /// </summary>
-        /// <param name="structureWriterFactory">
-        /// The structure writer factory. If set to null the default factory will be used: <see cref="SdmxStructureWriterFactory"/>
+        /// <param name="structureParserFactory">
+        /// The structure writer factory. If set to null the default factory will be used: <see cref="SdmxStructureParserFactory"/>
         /// </param>
-        public StructureParsingManager(IStructureParserFactory structureParserFactory)
+        public StructureParsingManager(params IStructureParserFactory[] structureParserFactory)
         {
-            this._structureParserFactory = structureParserFactory; //?? new SdmxStructureParserFactory();
+            if (!ObjectUtil.ValidCollection<IStructureParserFactory>(structureParserFactory))
+            {
+                this._structureParserFactories = new List<IStructureParserFactory> { new SdmxStructureParserFactory() };
+            }
+
+            this._structureParserFactories = new List<IStructureParserFactory>(structureParserFactory); 
         }
 
         #endregion
@@ -194,9 +190,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// </returns>
         private ISdmxObjects GetSdmxObjects(IReadableDataLocation sourceData)
         {
-            ISdmxObjects beans = this._structureParserFactory.GetSdmxObjects(sourceData);
-            if (beans != null)
-                return beans;
+            foreach (var structureParserFactory in this._structureParserFactories)
+            {
+                ISdmxObjects beans = structureParserFactory.GetSdmxObjects(sourceData);
+                if (beans != null)
+                {
+                    return beans;
+                }
+            }
 
             throw new SdmxNotImplementedException("Can not parse structures.  Structure format is either not supported, or has an invalid syntax");
         }
