@@ -244,7 +244,7 @@
     <Compile Include="Engine\IProvisionCrossReferenceUpdaterEngine.cs" />
     <Compile Include="Engine\IReportingTaxonomyBeanCrossReferenceUpdaterEngine.cs" />
     <Compile Include="Engine\ISdmxStructureDocumentSplitter.cs" />
-    <Compile Include="Engine\Writing\AbstractWriterEngine.cs" />
+    <Compile Include="Engine\Writing\AbstractWritingEngine.cs" />
     <Compile Include="Engine\ICrossReferenceUpdaterEngine.cs" />
     <Compile Include="Engine\Writing\RegistryQueryResponseWriterEngineV2.cs" />
     <Compile Include="Engine\Reversion\CategorisationCrossReferenceUpdaterEngine.cs" />

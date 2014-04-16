@@ -28,7 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     /// <summary>
     ///     The abstract writing engine.
     /// </summary>
-    public abstract class AbstractWriterEngine : IStructureWriterEngine
+    public abstract class AbstractWritingEngine : IStructureWriterEngine
     {
         #region Fields
 
@@ -52,14 +52,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// </summary>
         private readonly XmlWriter _writer;
 
-        private SchemaLocationWriter schemaLocationWriter;
+        private SchemaLocationWriter _schemaLocationWriter;
 
         #endregion
 
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="AbstractWriterEngine"/> class.
+        /// Initializes a new instance of the <see cref="AbstractWritingEngine"/> class.
         /// </summary>
         /// <param name="writer">
         /// The writer.
@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <exception cref="ArgumentNullException">
         /// <paramref name="writer"/> is null
         /// </exception>
-        protected AbstractWriterEngine(XmlWriter writer)
+        protected AbstractWritingEngine(XmlWriter writer)
         {
             if (writer == null)
             {
@@ -78,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="AbstractWriterEngine"/> class.
+        /// Initializes a new instance of the <see cref="AbstractWritingEngine"/> class.
         /// </summary>
         /// <param name="outputStream">
         /// The output stream.
@@ -89,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         /// <exception cref="ArgumentNullException">
         /// <paramref name="outputStream"/> is null
         /// </exception>
-        protected AbstractWriterEngine(SdmxSchemaEnumType schemaVersion, Stream outputStream, bool prettyfy)
+        protected AbstractWritingEngine(SdmxSchemaEnumType schemaVersion, Stream outputStream, bool prettyfy)
         {
             if (outputStream == null)
             {
@@ -104,6 +104,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
         #endregion
 
         #region Public Methods and Operators
+
+        /// <summary>
+        /// Sets the schema location writer.
+        /// </summary>
+        /// <param name="schemaLocation">The schema location.</param>
+        public void SetSchemaLocationWriter(SchemaLocationWriter schemaLocation)
+        {
+            this._schemaLocationWriter = schemaLocation;
+        }
 
         /// <summary>
         /// The write structure.
@@ -134,7 +143,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
             else
             {
                 var settings = new XmlWriterSettings();
-                if (schemaLocationWriter != null)
+                if (this._schemaLocationWriter != null)
                 {
                     List<string> schemaUri = new List<string>();
                     switch (_schemaVersion)
@@ -150,7 +159,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
                             break;
                         default: throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "Schema Version " + _schemaVersion);
                     }
-                    schemaLocationWriter.WriteSchemaLocation(docV21, schemaUri.ToArray());
+                    this._schemaLocationWriter.WriteSchemaLocation(docV21, schemaUri.ToArray());
                 }
                 if (this._prettyfy)
                 {
