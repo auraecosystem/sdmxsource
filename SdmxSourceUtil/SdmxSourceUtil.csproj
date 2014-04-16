@@ -127,6 +127,7 @@
     <Compile Include="Sdmxsource\Util\Io\MemoryReadableLocation.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Sdmxsource\Util\Io\ReadableDataLocationFactory.cs" />
     <Compile Include="Sdmxsource\Util\Io\ReadableDataLocationTmp.cs">
       <SubType>Code</SubType>
     </Compile>

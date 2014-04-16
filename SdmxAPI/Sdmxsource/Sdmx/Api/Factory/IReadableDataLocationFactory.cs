@@ -33,11 +33,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Factory
         /// <returns></returns>
         IReadableDataLocation GetReadableDataLocation(byte[] bytes);
         /// <summary>
-        /// Create a readable data location from a String, this may represent a URI (file or URL) 
+        /// Create a readable data location from a String, this may represent a URI (file or URL)
         /// </summary>
-        /// <param name="file"></param>
+        /// <param name="file">The file.</param>
         /// <returns></returns>
-        IReadableDataLocation GetReadableDataLocation(FileStream file);
+        IReadableDataLocation GetReadableDataLocation(FileInfo file);
+
         /// <summary>
         /// Create a readable data location from a String, this may represent a URI (file or URL) 
         /// </summary>
@@ -49,6 +50,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Factory
         /// </summary>
         /// <param name="streamReader"></param>
         /// <returns></returns>
-        IReadableDataLocation GetReadableDataLocation(StreamReader streamReader);
+        IReadableDataLocation GetReadableDataLocation(Stream streamReader);
     }
 }
