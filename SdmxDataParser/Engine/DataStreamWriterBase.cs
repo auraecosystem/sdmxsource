@@ -408,6 +408,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         protected void CloseMessageTag()
         {
             this.WriteEndElement();
+            this.WriteEndDocument();
         }
 
         /// <summary>
