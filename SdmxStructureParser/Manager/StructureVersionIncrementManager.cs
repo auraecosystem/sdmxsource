@@ -17,6 +17,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Structureparser.Engine;
+    using Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
@@ -36,48 +37,58 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <summary>
         ///     The structure version retrieval manager.
         /// </summary>
-        private IStructureVersionRetrievalManager structureVersionRetrievalManager;
+        private readonly IStructureVersionRetrievalManager _structureVersionRetrievalManager;
 
         /// <summary>
         ///     The cross referencing retrieval manager.
         /// </summary>
-        private ICrossReferencingRetrievalManager crossReferencingRetrievalManager;
+        private ICrossReferencingRetrievalManager _crossReferencingRetrievalManager;
 
         /// <summary>
         ///     The cross reference reversion engine.
         /// </summary>
-        private ICrossReferenceReversionEngine crossReferenceReversionEngine;
+        private readonly ICrossReferenceReversionEngine _crossReferenceReversionEngine;
 
         /// <summary>
         ///     The object retrieval manager.
         /// </summary>
-        private ISdmxObjectRetrievalManager beanRetrievalManager;
+        private ISdmxObjectRetrievalManager _beanRetrievalManager;
 
         #endregion
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StructureVersionIncrementManager" /> class.
+        /// </summary>
+        /// <param name="beanRetrievalManager">The bean retrieval manager.</param>
+        /// <param name="crossReferenceReversionEngine">The cross reference reversion engine.</param>
+        /// <param name="crossReferencingRetrievalManager">The cross referencing retrieval manager.</param>
+        /// <param name="structureVersionRetrievalManager">The structure version retrieval manager.</param>
+        public StructureVersionIncrementManager(ISdmxObjectRetrievalManager beanRetrievalManager, ICrossReferenceReversionEngine crossReferenceReversionEngine, ICrossReferencingRetrievalManager crossReferencingRetrievalManager, IStructureVersionRetrievalManager structureVersionRetrievalManager)
+        {
+            this._beanRetrievalManager = beanRetrievalManager;
+            this._crossReferenceReversionEngine = crossReferenceReversionEngine ?? new CrossReferenceReversionEngine();
+            this._crossReferencingRetrievalManager = crossReferencingRetrievalManager;
+            this._structureVersionRetrievalManager = structureVersionRetrievalManager;
+        }
 
         #region Public Properties
 
         /// <summary>
         /// Sets the cross referencing retrieval manager.
         /// </summary>
-        public ICrossReferencingRetrievalManager CrossReferencingRetrievalManager
+        /// <param name="value">The value.</param>
+        public void SetCrossReferencingRetrievalManager(ICrossReferencingRetrievalManager value)
         {
-            set
-            {
-                this.crossReferencingRetrievalManager = value;
-            }
+            this._crossReferencingRetrievalManager = value;
         }
 
         /// <summary>
-        ///Sets the cross reference reversion engine.
+        /// Sets the object retrieval manager.
         /// </summary>
-        public ICrossReferenceReversionEngine CrossReferenceReversionEngine
+        /// <param name="value">The value.</param>
+        public void SetObjectRetrievalManager(ISdmxObjectRetrievalManager value)
         {
-            set
-            {
-                this.crossReferenceReversionEngine = value;
-            }
+            this._beanRetrievalManager = value;
         }
 
         #endregion
@@ -103,10 +114,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             {
                 _log.Debug("Auto Version - check latest version for maintainable: " + currentMaint);
 
-                IMaintainableObject persistedMaintainable = this.structureVersionRetrievalManager.GetLatest(currentMaint);
+                IMaintainableObject persistedMaintainable = this._structureVersionRetrievalManager.GetLatest(currentMaint);
                 if (persistedMaintainable == null)
                 {
-                    persistedMaintainable = this.beanRetrievalManager.GetMaintainableObject(currentMaint.AsReference);
+                    persistedMaintainable = this._beanRetrievalManager.GetMaintainableObject(currentMaint.AsReference);
                 }
                 if (persistedMaintainable != null)
                 {
@@ -182,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                     newVersionNumber = VersionableUtil.IncrementVersion(currentReferencingStructure.Version, false);
                 }
                 IMaintainableObject updatedMaintainable =
-                    this.crossReferenceReversionEngine.UdpateReferences(
+                    this._crossReferenceReversionEngine.UdpateReferences(
                         currentReferencingStructure, oldVsNew, newVersionNumber);
                 AddOldVsNewReferences(currentReferencingStructure.Version, updatedMaintainable, oldVsNew);
 
@@ -192,7 +203,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             foreach (IMaintainableObject currentReferencingStructure in updatedMaintainables)
             {
                 IMaintainableObject updatedMaintainable =
-                    this.crossReferenceReversionEngine.UdpateReferences(
+                    this._crossReferenceReversionEngine.UdpateReferences(
                         currentReferencingStructure, oldVsNew, currentReferencingStructure.Version);
                 sdmxObjects.AddIdentifiable(updatedMaintainable);
             }
@@ -201,7 +212,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             foreach (IMaintainableObject currentReferencingStructure in sdmxObjects.GetAllMaintainables())
             {
                 IMaintainableObject updatedMaintainable =
-                    this.crossReferenceReversionEngine.UdpateReferences(
+                    this._crossReferenceReversionEngine.UdpateReferences(
                         currentReferencingStructure, oldVsNew, currentReferencingStructure.Version);
                 sdmxObjects.AddIdentifiable(updatedMaintainable);
             }
@@ -231,7 +242,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 
             foreach (IMaintainableObject oldBean in getParentsFor)
             {
-                crossReferencingStructures.AddAll(this.crossReferencingRetrievalManager.GetCrossReferencingStructures(oldBean.AsReference, false));
+                crossReferencingStructures.AddAll(this._crossReferencingRetrievalManager.GetCrossReferencingStructures(oldBean.AsReference, false));
             }
             //Filter out the parents we do not want to reversion
             crossReferencingStructures.RemoveItemList(ignoreParents);

@@ -22,7 +22,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.Structureretrieval.Manager;
+    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util.Collections;
@@ -63,14 +63,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         private bool _resolveAgencies;
 
         /// <summary>
-        ///   The structure retrieval manager.
-        /// </summary>
-        private IIdentifiableRetrievalManager _structureRetrievalManager;
-
-        /// <summary>
         ///   The maintainable retrieval engine.
         /// </summary>
-        private IMaintainableCrossReferenceRetrieverEngine _maintainableCrossReferenceRetrieverEngine;
+        private readonly IMaintainableCrossReferenceRetrieverEngine _maintainableCrossReferenceRetrieverEngine;
 
         #endregion
 
@@ -79,11 +74,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         /// <summary>
         ///   Initializes a new instance of the <see cref="CrossReferenceResolverEngineCore" /> class.
         /// </summary>
-        public CrossReferenceResolverEngineCore()
+        public CrossReferenceResolverEngineCore() : this(null, null)
         {
-            this._crossReferences = new DictionaryOfSets<IIdentifiableObject, IIdentifiableObject>();
-            this._agencies = new Dictionary<string, IAgency>(StringComparer.Ordinal);
-            this._allIdentifiables = new Dictionary<Uri, IIdentifiableObject>();
+           
         }
 
         /// <summary>
@@ -101,10 +94,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         ///   Initializes a new instance of the <see cref="CrossReferenceResolverEngineCore" /> class.
         /// </summary>
         /// <param name="structureRetrievalManager"> The structure retrieval manager. </param>
-        public CrossReferenceResolverEngineCore(IIdentifiableRetrievalManager structureRetrievalManager)
-            : this()
+        public CrossReferenceResolverEngineCore(IIdentifiableRetrievalManager structureRetrievalManager, IMaintainableCrossReferenceRetrieverEngine maintainableCrossReferenceRetrieverEngine)
         {
-            this._structureRetrievalManager = structureRetrievalManager;
+            this._maintainableCrossReferenceRetrieverEngine = maintainableCrossReferenceRetrieverEngine;
+            this._crossReferences = new DictionaryOfSets<IIdentifiableObject, IIdentifiableObject>();
+            this._agencies = new Dictionary<string, IAgency>(StringComparer.Ordinal);
+            this._allIdentifiables = new Dictionary<Uri, IIdentifiableObject>();
         }
 
         #endregion
@@ -236,19 +231,16 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
         public virtual ISet<IIdentifiableObject> ResolveReferences(
             IProvisionAgreementObject provision, IIdentifiableRetrievalManager structRetrievalManager)
         {
-            if (this._structureRetrievalManager == null && structRetrievalManager == null)
+            if (structRetrievalManager == null)
             {
-                throw new ArgumentException("StructureRetrievalManager can not be null");
+                throw new ArgumentNullException("structRetrievalManager", "StructureRetrievalManager can not be null");
             }
-
-            IIdentifiableRetrievalManager structureRetrievalManager = structRetrievalManager
-                                                                    ?? this._structureRetrievalManager;
 
             ISet<IIdentifiableObject> returnSet = new HashSet<IIdentifiableObject>();
             if (provision.StructureUseage != null)
             {
                 IIdentifiableObject structureUseage =
-                    structureRetrievalManager.GetIdentifiableObject(provision.StructureUseage);
+                    structRetrievalManager.GetIdentifiableObject(provision.StructureUseage);
 
                 if (structureUseage == null)
                 {
@@ -510,7 +502,6 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
             IDictionary<IIdentifiableObject, ISet<ICrossReference>> populateMissingMap)
         {
             _log.Info("Resolve References, bean retrieval manager: " + retrievalManager);
-            this._structureRetrievalManager = retrievalManager;
 
             /* foreach */
             foreach (IAgency currentAgency in sdmxObjects.Agencies)

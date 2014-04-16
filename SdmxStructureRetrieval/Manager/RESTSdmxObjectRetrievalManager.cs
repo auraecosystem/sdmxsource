@@ -33,7 +33,11 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util.Io;
 
+    /// <summary>
+    /// The rest SDMX object retrieval manager.
+    /// </summary>
     public class RESTSdmxObjectRetrievalManager : ISdmxObjectRetrievalManager, IStructurePersistenceManager
     {
         #region Fields
@@ -76,15 +80,33 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         #region Constructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RESTSdmxObjectRetrievalManager"/> class.
+        /// Initializes a new instance of the <see cref="RESTSdmxObjectRetrievalManager" /> class.
         /// </summary>
-        /// /// <param name="restURL">
-        /// The REST url string.
-        /// </param>
-        public RESTSdmxObjectRetrievalManager(string restURL)
-            : base()
+        /// <param name="restUrl">The REST URL string.</param>
+        /// <param name="restQueryBuilder">The rest query builder.</param>
+        /// <param name="spm">The structure parsing manager.</param>
+        /// <param name="rdlFactory">The readable-data location factory.</param>
+        /// <exception cref="System.ArgumentNullException">
+        /// restQueryBuilder
+        /// or
+        /// <paramref name="spm"/>
+        /// </exception>
+        public RESTSdmxObjectRetrievalManager(string restUrl, IStructureQueryBuilder<string> restQueryBuilder, IStructureParsingManager spm, IReadableDataLocationFactory rdlFactory)
         {
-            this._restURL = restURL;
+            if (restQueryBuilder == null)
+            {
+                throw new ArgumentNullException("restQueryBuilder");
+            }
+            
+            if (spm == null)
+            {
+                throw new ArgumentNullException("spm");
+            }
+
+            this._restURL = restUrl;
+            this._restQueryBuilder = restQueryBuilder;
+            this.spm = spm;
+            this.rdlFactory = rdlFactory ?? new ReadableDataLocationFactory();
         }
 
         #endregion

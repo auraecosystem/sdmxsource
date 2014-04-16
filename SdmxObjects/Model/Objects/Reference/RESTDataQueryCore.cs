@@ -222,11 +222,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             try
             {
-                this.endPeriod = new SdmxDateCore(updatedAfter);
+                this.updatedAfter = new SdmxDateCore(updatedAfter);
             }
             catch (FormatException e)
             {
-                throw new SdmxSemmanticException("Could not format 'updatedAfter' value " + updatedAfter + " as a date");
+                throw new SdmxSemmanticException(e, "Could not format 'updatedAfter' value " + updatedAfter + " as a date");
             }
         }
 

@@ -32,9 +32,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
     [Serializable]
     public class MetadataSetObjectCore : SdmxObjectCore, IMetadataSet
     {
-        #region Fields
+                #region Fields
 
-        private string setId;
+        private readonly string setId;
 
         /// <summary>
         ///   The data provider reference.
@@ -81,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// </summary>
         private readonly ISdmxDate validToDate;
 
-        private IList<ITextTypeWrapper> names = new List<ITextTypeWrapper>();
+        private readonly IList<ITextTypeWrapper> names = new List<ITextTypeWrapper>();
 
         #endregion
 
@@ -329,7 +329,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
        ///////////////////////////////////////////////////////////////////////////////////////////////////
 	   ////////////DEEP EQUALS							 //////////////////////////////////////////////////
 	   ///////////////////////////////////////////////////////////////////////////////////////////////////
-	
+
+        /// <summary>
+        /// Serves as a hash function for a particular type. 
+        /// </summary>
+        /// <returns>
+        /// A hash code for the current <see cref="T:System.Object"/>.
+        /// </returns>
+        public override int GetHashCode()
+        {
+            unchecked
+            {
+                var hashCode = this.setId != null ? this.setId.GetHashCode() : 0;
+                hashCode = (hashCode * 397) ^ (this.dataProviderReference != null ? this.dataProviderReference.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (this.publicationPeriod != null ? this.publicationPeriod.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (this.publicationYear != null ? this.publicationYear.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (this.reports != null ? this.reports.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (this.structureRef != null ? this.structureRef.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (this.reportingBeginDate != null ? this.reportingBeginDate.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (this.reportingEndDate != null ? this.reportingEndDate.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (this.validFromDate != null ? this.validFromDate.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (this.validToDate != null ? this.validToDate.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (this.names != null ? this.names.GetHashCode() : 0);
+                return hashCode;
+            }
+        }
+
 
 	   public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties) 
        {
@@ -411,6 +436,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
        {
 		return setId;
 	   }
+
+       /// <summary>
+       /// Equals the specified other.
+       /// </summary>
+       /// <param name="other">The other.</param>
+       /// <returns></returns>
+       protected bool Equals(MetadataSetObjectCore other)
+       {
+           return string.Equals(this.setId, other.setId) && Equals(this.dataProviderReference, other.dataProviderReference) && Equals(this.publicationPeriod, other.publicationPeriod) && Equals(this.publicationYear, other.publicationYear) && Equals(this.reports, other.reports) && Equals(this.structureRef, other.structureRef) && Equals(this.reportingBeginDate, other.reportingBeginDate) && Equals(this.reportingEndDate, other.reportingEndDate) && Equals(this.validFromDate, other.validFromDate) && Equals(this.validToDate, other.validToDate) && Equals(this.names, other.names);
+       }
 
         /// <summary>
         ///   Gets the internal composites.

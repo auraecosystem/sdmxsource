@@ -30,11 +30,6 @@ namespace Org.Sdmxsource.Util.Io
         /// </summary>
         private bool _deleteOnClose;
 
-        /// <summary>
-        ///     The name.
-        /// </summary>
-        private string _name;
-
         #endregion
 
         #region Constructors and Destructors
@@ -75,7 +70,7 @@ namespace Org.Sdmxsource.Util.Io
             {
                 throw new ArgumentException(this.InstanceFile.FullName, "uriStr");
             }
-            this._name = this._file.Name;
+            this.Name = this._file.Name;
         }
 
         /// <summary>
@@ -96,7 +91,7 @@ namespace Org.Sdmxsource.Util.Io
             }
 
             this._file = inputFile;
-            this._name = this._file.Name;
+            this.Name = this._file.Name;
         }
 
         /// <summary>
@@ -117,7 +112,7 @@ namespace Org.Sdmxsource.Util.Io
             }
 
             this._file = URIUtil.TempUriUtil.GetFileFromUri(url);
-            this._name = this._file.Name;
+            this.Name = this._file.Name;
             this._deleteOnClose = true;
         }
 
@@ -131,7 +126,7 @@ namespace Org.Sdmxsource.Util.Io
         {
             this._deleteOnClose = false;
             this._file = URIUtil.TempUriUtil.GetFileFromStream(inputStream);
-            this._name = this._file.Name;
+            this.Name = this._file.Name;
             this._deleteOnClose = true;
         }
 
@@ -194,18 +189,7 @@ namespace Org.Sdmxsource.Util.Io
             }
         }
 
-        /// <summary>
-        ///     Gets the name.
-        /// </summary>
-        public string Name
-        {
-            get
-            {
-                return this._name;
-            }
-        }
-
-        #endregion
+         #endregion
 
         #region Public Methods and Operators
 

@@ -26,11 +26,6 @@ namespace Org.Sdmxsource.Util.Io
         /// </summary>
         private readonly byte[] _buffer;
 
-        /// <summary>
-        /// The name.
-        /// </summary>
-        private readonly string _name;
-
         #endregion
 
 
@@ -49,15 +44,6 @@ namespace Org.Sdmxsource.Util.Io
                 return memoryStream;
             }
         }
-
-        /// <summary>
-        /// Gets the name
-        /// </summary>
-        public string Name
-        {
-            get { return _name; }
-        }
-
 
         #endregion
 
@@ -86,21 +72,21 @@ namespace Org.Sdmxsource.Util.Io
         public MemoryReadableLocation(byte[] buffer, string name)
         {
             this._buffer = buffer;
-            this._name = name;
+            this.Name = name;
         }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MemoryReadableLocation"/> class.
         /// </summary>
-        /// <param name="uriStr">
-        /// The uri. 
+        /// <param name="uriStr">The URI string.</param>
+        /// <exception cref="System.ArgumentNullException">Can not create StreamSourceData - uriStr can not be null</exception>
         public MemoryReadableLocation(string uriStr)
         {
             if (uriStr == null)
             {
-                throw new ArgumentException("Can not create StreamSourceData - uriStr can not be null");
+                throw new ArgumentNullException("uriStr", "Can not create StreamSourceData - uriStr can not be null");
             }
-            _name = uriStr;
+            this.Name = uriStr;
             try
             {
                 Uri uri = new Uri(uriStr);

@@ -45,6 +45,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         public StructureMapMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureMap))
         {
+            this._components = new List<IComponentMapMutableObject>();
         }
 
         /// <summary>

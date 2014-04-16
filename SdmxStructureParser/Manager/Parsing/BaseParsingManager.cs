@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         #region Fields
 
         /// <summary>
-        ///     If set to a value other than <see cref="SdmxSchemaEnumType.Null" />, this message type will be assumed for all input
+        ///     If set to a value other than <see cref="MessageEnumType.Null" />, this message type will be assumed for all input
         /// </summary>
         private readonly MessageEnumType _messageType;
 

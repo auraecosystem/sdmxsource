@@ -10,14 +10,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
 {
     using System.IO;
 
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Output;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-    using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Util.Io;
 
     /// <summary>
@@ -45,13 +44,35 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <summary>
         ///     The structure writing manager.
         /// </summary>
-        private readonly IStructureWriterManager _structureWritingManager = new StructureWriterManager();
+        private readonly IStructureWriterManager _structureWritingManager;
 
-        private readonly IReadableDataLocationFactory readableDataLocationFactory;//$$$= new ReadableDataLocationFactory();
+        /// <summary>
+        /// The _readable data location factory
+        /// </summary>
+        private readonly IReadableDataLocationFactory _readableDataLocationFactory;
 
         #endregion
 
         #region Constructors and Destructors
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StructureValidationManager"/> class. 
+        /// </summary>
+        /// <param name="structureParsingManager">
+        /// The structure parsing manager.
+        /// </param>
+        /// <param name="structureWritingManager">
+        /// The structure writing manager.
+        /// </param>
+        /// <param name="readableDataLocationFactory">
+        /// The readable data location factory.
+        /// </param>
+        public StructureValidationManager(IStructureParsingManager structureParsingManager, IStructureWriterManager structureWritingManager, IReadableDataLocationFactory readableDataLocationFactory)
+        {
+            this._structureParsingManager = structureParsingManager ?? new StructureParsingManager();
+            this._structureWritingManager = structureWritingManager ?? new StructureWriterManager();
+            this._readableDataLocationFactory = readableDataLocationFactory ?? new ReadableDataLocationFactory();
+        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="StructureValidationManager"/> class.
@@ -62,6 +83,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         public StructureValidationManager(SdmxSchemaEnumType sdmxSchema)
             : base(sdmxSchema)
         {
+            this._structureWritingManager = new StructureWriterManager();
             this._structureParsingManager = new StructureParsingManager(sdmxSchema);
         }
 
@@ -80,10 +102,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         {
             using (var memoryStream = new MemoryStream())
             {
-                this._structureWritingManager.WriteStructure(maintainableBean, null, new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), memoryStream);
+                this._structureWritingManager.WriteStructure(maintainableBean, null, new SdmxStructureFormat(_outputFormat), memoryStream);
                 memoryStream.Position = 0;
 
-                using (IReadableDataLocation dataLocation = readableDataLocationFactory.GetReadableDataLocation(memoryStream.GetBuffer()))
+                using (IReadableDataLocation dataLocation = this._readableDataLocationFactory.GetReadableDataLocation(memoryStream.ToArray()))
                 {
                     this._structureParsingManager.ParseStructures(dataLocation);
                 }
