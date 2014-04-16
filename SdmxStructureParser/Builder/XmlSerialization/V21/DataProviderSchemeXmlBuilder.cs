@@ -19,7 +19,27 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     public class DataProviderSchemeXmlBuilder : MaintainableAssembler,
                                                 IBuilder<DataProviderSchemeType, IDataProviderScheme>
     {
-        private OrganisationXmlAssembler _organisationXmlAssembler;
+        /// <summary>
+        /// The organisation XML assembler
+        /// </summary>
+        private readonly OrganisationXmlAssembler _organisationXmlAssembler;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataProviderSchemeXmlBuilder"/> class.
+        /// </summary>
+        public DataProviderSchemeXmlBuilder()
+            : this(null)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataProviderSchemeXmlBuilder"/> class.
+        /// </summary>
+        /// <param name="organisationXmlAssembler">The organisation XML assembler.</param>
+        public DataProviderSchemeXmlBuilder(OrganisationXmlAssembler organisationXmlAssembler)
+        {
+            this._organisationXmlAssembler = organisationXmlAssembler ?? new OrganisationXmlAssembler();
+        }
 
         #region Public Methods and Operators
 
