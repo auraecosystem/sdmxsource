@@ -23,7 +23,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     /// <summary>
     ///     The registry query response writing engine v 2.
     /// </summary>
-    public class RegistryQueryResponseWriterEngineV2 : AbstractWriterEngine
+    public class RegistryQueryResponseWriterEngineV2 : AbstractWritingEngine
     {
         #region Fields
 

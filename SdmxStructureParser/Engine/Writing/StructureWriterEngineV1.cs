@@ -21,7 +21,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
     /// <summary>
     ///     The structure writing engine for SDMX v1.0
     /// </summary>
-    public class StructureWriterEngineV1 : AbstractWriterEngine
+    public class StructureWriterEngineV1 : AbstractWritingEngine
     {
         #region Fields
 
