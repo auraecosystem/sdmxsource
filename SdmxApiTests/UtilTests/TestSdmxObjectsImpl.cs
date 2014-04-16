@@ -513,8 +513,8 @@ namespace SdmxApiTests.UtilTests
             var wildCard = new MaintainableRefObjectImpl("TEST_AGENCY", null, "1.2");
             var nothing = new MaintainableRefObjectImpl("NOTHING", null, "1.0");
 
-            CollectionAssert.IsNotEmpty(s2.GetAgenciesSchemes("TEST_AGENCY"));
-            CollectionAssert.IsEmpty(s2.GetAgenciesSchemes("NOTHING"));
+            CollectionAssert.IsNotEmpty(s2.GetAgenciesSchemes(wildCard));
+            CollectionAssert.IsEmpty(s2.GetAgenciesSchemes(nothing));
             CollectionAssert.IsNotEmpty(
                 s2.GetAgenciesSchemes(
                     new MaintainableRefObjectImpl(agencyScheme.AgencyId, agencyScheme.Id, agencyScheme.Version)));
@@ -576,8 +576,8 @@ namespace SdmxApiTests.UtilTests
             CollectionAssert.IsNotEmpty(s2.GetContentConstraintObjects(wildCard));
             CollectionAssert.IsEmpty(s2.GetContentConstraintObjects(nothing));
 
-            CollectionAssert.IsNotEmpty(s2.GetDataConsumerSchemes("TEST_AGENCY"));
-            CollectionAssert.IsEmpty(s2.GetDataConsumerSchemes("NOTHING"));
+            CollectionAssert.IsNotEmpty(s2.GetDataConsumerSchemes(wildCard));
+            CollectionAssert.IsEmpty(s2.GetDataConsumerSchemes(nothing));
             CollectionAssert.IsNotEmpty(
                 s2.GetDataConsumerSchemes(
                     new MaintainableRefObjectImpl(
@@ -585,8 +585,8 @@ namespace SdmxApiTests.UtilTests
             CollectionAssert.IsNotEmpty(s2.GetDataConsumerSchemes(wildCard));
             CollectionAssert.IsEmpty(s2.GetDataConsumerSchemes(nothing));
 
-            CollectionAssert.IsNotEmpty(s2.GetDataProviderSchemes("TEST_AGENCY"));
-            CollectionAssert.IsEmpty(s2.GetDataProviderSchemes("NOTHING"));
+            CollectionAssert.IsNotEmpty(s2.GetDataProviderSchemes(wildCard));
+            CollectionAssert.IsEmpty(s2.GetDataProviderSchemes(nothing));
             CollectionAssert.IsNotEmpty(
                 s2.GetDataProviderSchemes(
                     new MaintainableRefObjectImpl(

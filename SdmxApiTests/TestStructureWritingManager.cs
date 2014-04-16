@@ -14,7 +14,6 @@ namespace SdmxApiTests
     using System.Xml;
 
     using Estat.Sri.SdmxStructureMutableParser.Factory;
-    using Estat.Sri.SdmxStructureMutableParser.Manager;
 
     using NUnit.Framework;
 
@@ -26,35 +25,43 @@ namespace SdmxApiTests
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
-    using Org.Sdmxsource.Sdmx.Util.Sdmx;
     using Org.Sdmxsource.Util.Io;
 
     /// <summary>
-    /// Test unit for <see cref="StructureWritingManager"/>
+    /// Test unit for <see cref="StructureWriterManager"/>
     /// </summary>
     [TestFixture]
     public class TestStructureWritingManager
     {
-
+        /// <summary>
+        /// The _writer manager
+        /// </summary>
         private IStructureWriterManager _writerManager;
+
+        /// <summary>
+        /// The _parsing manager
+        /// </summary>
         private IStructureParsingManager _parsingManager;
 
+        /// <summary>
+        /// Setups this instance.
+        /// </summary>
         [SetUp]
         public void Setup()
         {
-            this._writerManager = new StructureWritingManager();
+            this._writerManager = new StructureWriterManager();
             this._parsingManager = new StructureParsingManager();
         }
 
         /// <summary>
-        /// Test unit for <see cref="StructureWritingManager.WriteStructures"/> 
+        /// Test unit for <see cref="StructureWriterManager.WriteStructures" />
         /// </summary>
+        /// <param name="file">The file.</param>
         [TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME_annotations.xml")]
         public void TestWriteStructures(string file)
         {
             ISdmxObjects objects;
-            FileInfo fileInfo = new FileInfo(file);
+            var fileInfo = new FileInfo(file);
             using (IReadableDataLocation location = new FileReadableDataLocation(fileInfo))
             {
                 var structureWorkspace = this._parsingManager.ParseStructures(location);
@@ -71,13 +78,14 @@ namespace SdmxApiTests
         }
 
         /// <summary>
-        /// Test unit for <see cref="StructureWritingManager.WriteStructures"/> 
+        /// Test unit for <see cref="StructureWriterManager.WriteStructures" />
         /// </summary>
+        /// <param name="file">The file.</param>
         [TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME_annotations.xml")]
         public void TestWriteStructuresV2(string file)
         {
             ISdmxObjects objects;
-            FileInfo fileInfo = new FileInfo(file);
+            var fileInfo = new FileInfo(file);
             using (IReadableDataLocation location = new FileReadableDataLocation(fileInfo))
             {
                 var structureWorkspace = this._parsingManager.ParseStructures(location);
@@ -89,10 +97,10 @@ namespace SdmxApiTests
             var outputFileName = string.Format("{0}-output.xml", fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
-                XmlWriterSettings settings = new XmlWriterSettings { Indent = true };
+                var settings = new XmlWriterSettings { Indent = true };
                 using (XmlWriter writer = XmlWriter.Create(stream, settings))
                 {
-                    IStructureWriterManager structureWritingManager = new StructureWritingManager(new SdmxStructureWriterV2Factory(writer));
+                    IStructureWriterManager structureWritingManager = new StructureWriterManager(new SdmxStructureWriterV2Factory(writer));
                     structureWritingManager.WriteStructures(objects, sdmxStructureFormat, null);
                     writer.Flush();
                 }

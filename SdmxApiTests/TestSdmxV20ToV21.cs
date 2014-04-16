@@ -11,21 +11,19 @@ namespace SdmxApiTests
     using System.Globalization;
     using System.IO;
 
-    using Estat.Sri.SdmxStructureMutableParser.Manager;
-
     using NUnit.Framework;
 
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.XmlHelper;
 
     /// <summary>
-    ///     Test unit for <see cref="StructureWritingManager" />
+    ///     Test unit for <see cref="StructureWriterManager" />
     /// </summary>
     [TestFixture]
     public class TestSdmxV20ToV21
@@ -33,7 +31,7 @@ namespace SdmxApiTests
         #region Public Methods and Operators
 
         /// <summary>
-        /// Test unit for <see cref="StructureWritingManager.WriteStructures"/>
+        /// Test unit for <see cref="StructureWriterManager.WriteStructures"/>
         /// </summary>
         /// <param name="file">
         /// The file.
@@ -68,7 +66,7 @@ namespace SdmxApiTests
             ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
 
             string output = string.Format(CultureInfo.InvariantCulture, "test-sdmxv2.1-{0}", fileInfo.Name);
-            var writtingManager = new StructureWritingManager();
+            var writtingManager = new StructureWriterManager();
             using (var outputStream = new FileStream(output, FileMode.Create))
             {
                 writtingManager.WriteStructures(structureBeans, new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), outputStream);

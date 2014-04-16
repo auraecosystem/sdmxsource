@@ -108,8 +108,8 @@ namespace SdmxApiTests
                 Assert.IsNotNull(dataStructureObject);
             }
 
-            beanRetrivalManager.Setup(m => m.GetDataflow(It.IsAny<IMaintainableRefObject>())).Returns(dataflowObject);
-            beanRetrivalManager.Setup(m => m.GetDataStructure(It.IsAny<IMaintainableRefObject>())).Returns(dataStructureObject);
+            beanRetrivalManager.Setup(m => m.GetMaintainableObject<IDataflowObject>(It.IsAny<IMaintainableRefObject>())).Returns(dataflowObject);
+            beanRetrivalManager.Setup(m => m.GetMaintainableObject<IDataStructureObject>(It.IsAny<IMaintainableRefObject>())).Returns(dataStructureObject);
         }
 
         /// <summary>

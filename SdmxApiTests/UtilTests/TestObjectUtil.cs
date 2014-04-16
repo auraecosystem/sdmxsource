@@ -140,25 +140,6 @@ namespace SdmxApiTests.UtilTests
         /// <param name="expectedResult">
         /// The expected Result.
         /// </param>
-        [TestCase(new[] { 1 }, new[] { 2.0 }, false)]
-        [TestCase(null, null, true)]
-        public void TestEquivalentCollection(ICollection<int> a, ICollection<double> b, bool expectedResult)
-        {
-            Assert.IsTrue(ObjectUtil.EquivalentCollection(a, b) == expectedResult);
-        }
-
-        /// <summary>
-        /// Test unit for <see cref="ObjectUtil.Equivalent"/>
-        /// </summary>
-        /// <param name="a">
-        /// The a.
-        /// </param>
-        /// <param name="b">
-        /// The b.
-        /// </param>
-        /// <param name="expectedResult">
-        /// The expected Result.
-        /// </param>
         [TestCase(new[] { 1.0 }, new[] { 2.0 }, false)]
         [TestCase(new[] { 2.0 }, new[] { 2.0 }, true)]
         [TestCase(new[] { 1.0, 2.0 }, new[] { 2.0 }, false)]

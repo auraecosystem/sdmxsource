@@ -12,11 +12,9 @@ namespace SdmxApiTests
     using System.Diagnostics;
     using System.Globalization;
     using System.IO;
-    using System.Xml.Schema;
 
     using NUnit.Framework;
 
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
@@ -25,6 +23,7 @@ namespace SdmxApiTests
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager;
@@ -64,7 +63,7 @@ namespace SdmxApiTests
         [TestCase("tests/v20/QueryProvisioningRequest.xml")]
         [TestCase("tests/v20/QueryProvisioningResponse.xml", ExpectedException = typeof(SdmxSemmanticException))]
         [TestCase("tests/v20/QueryRegistrationRequest.xml")]
-        // TODO: BUG with the URI parsing [TestCase("tests/v20/QueryRegistrationResponse.xml")]
+        //// TODO: BUG with the URI parsing [TestCase("tests/v20/QueryRegistrationResponse.xml")]
         [TestCase("tests/v20/queryResponse-estat-sts.xml")]
         [TestCase("tests/v20/QueryResponseDataflowCategories.xml")]
         [TestCase("tests/v20/QueryStructureRequest.xml")]
@@ -147,7 +146,7 @@ namespace SdmxApiTests
 
             var sw = new Stopwatch();
             string output = string.Format(CultureInfo.InvariantCulture, "big-2.0-immutable-codelist-{0}.xml", countStr);
-            var writingManager = new StructureWritingManager();
+            var writingManager = new StructureWriterManager();
             sw.Start();
             ICodelistObject immutableInstance = codelist.ImmutableInstance;
             Trace.WriteLine(string.Format(CultureInfo.InvariantCulture, "To immutable {0} took {1}", countStr, sw.Elapsed));
@@ -202,7 +201,7 @@ namespace SdmxApiTests
 
             var sw = new Stopwatch();
             string output = string.Format(CultureInfo.InvariantCulture, "big-2.1-immutable-codelist-{0}.xml", countStr);
-            var writingManager = new StructureWritingManager();
+            var writingManager = new StructureWriterManager();
             sw.Start();
             ICodelistObject immutableInstance = codelist.ImmutableInstance;
             Trace.WriteLine(string.Format(CultureInfo.InvariantCulture, "To immutable {0} took {1}", countStr, sw.Elapsed));
@@ -238,9 +237,9 @@ namespace SdmxApiTests
         /// The file.
         /// </param>
         [Test]
-        // [TestCase("tests/v21/demography.xml")]
-        // [TestCase("tests/v21/ecb_exr_ng_full.xml")]
-        // [TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(MaintainableBeanException))]
+        //// [TestCase("tests/v21/demography.xml")]
+        //// [TestCase("tests/v21/ecb_exr_ng_full.xml")]
+        //// [TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(MaintainableBeanException))]
         [TestCase("tests/v21/response_esms_descendants.xml")]
         [Ignore("Missing file")]
         public void TestXXX(string file)
@@ -258,28 +257,6 @@ namespace SdmxApiTests
         #endregion
 
         #region Methods
-
-        /// <summary>
-        /// The on validation event handler.
-        /// </summary>
-        /// <param name="sender">
-        /// The sender.
-        /// </param>
-        /// <param name="args">
-        /// The args.
-        /// </param>
-        private static void OnValidationEventHandler(object sender, ValidationEventArgs args)
-        {
-            Trace.WriteLine(args.Message);
-            if (args.Exception == null)
-            {
-                return;
-            }
-
-            Trace.WriteLine(args.Exception);
-            Trace.WriteLine(string.Format("{3}:{0} Column: {1}. Error:\n {2}", args.Exception.SourceUri, args.Exception.LineNumber, args.Exception.LinePosition, args.Exception.Message));
-            throw args.Exception;
-        }
 
         #endregion
     }

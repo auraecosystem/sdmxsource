@@ -123,8 +123,8 @@ namespace SdmxApiTests
                 maintainableObjectSet = structureWorkspace.GetStructureObjects(true).GetAllMaintainables();
             }
 
-            beanRetrivalManager.Setup(m => m.GetDataflow(It.IsAny<IMaintainableRefObject>())).Returns(dataflowObject);
-            beanRetrivalManager.Setup(m => m.GetDataStructure(It.IsAny<IMaintainableRefObject>())).Returns(dataStructureObject);
+            beanRetrivalManager.Setup(m => m.GetMaintainableObject<IDataflowObject>(It.IsAny<IMaintainableRefObject>())).Returns(dataflowObject);
+            beanRetrivalManager.Setup(m => m.GetMaintainableObject<IDataStructureObject>(It.IsAny<IMaintainableRefObject>())).Returns(dataStructureObject);
         }
 
         /// <summary>
@@ -151,7 +151,7 @@ namespace SdmxApiTests
 
                 foreach (IMaintainableObject maintainableObject in maintainableObjectSet)
                 {
-                    beanRetrivalManager.Setup(m => m.GetMaintainable(It.IsAny<IStructureReference>(), false)).Returns(maintainableObject);
+                    beanRetrivalManager.Setup(m => m.GetMaintainableObject(It.IsAny<IStructureReference>(), false, false)).Returns(maintainableObject);
 
                     IIdentifiableObject ret = crossReferenceResolverEngine.ResolveCrossReference(cross, beanRetrivalManager.Object);
                     Assert.IsNotNull(ret);
