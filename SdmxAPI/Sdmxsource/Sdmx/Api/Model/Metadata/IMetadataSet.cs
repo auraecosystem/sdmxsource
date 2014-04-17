@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Metadata
         /// </remarks>
         /// </summary>
         /// <returns></returns>
-        IList<ITextTypeWrapper> getNames();
+        IList<ITextTypeWrapper> Names { get; }
 
 
         /// <summary>

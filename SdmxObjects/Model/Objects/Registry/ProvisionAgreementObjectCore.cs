@@ -485,12 +485,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             base.ValidateNameableAttributes();
         }
 
-        protected internal new void ValidateNameableAttributes()
+        protected  override void ValidateNameableAttributes()
         {
             //Do nothing yet, not yet fully built
         }
 
-        protected internal virtual  void ValidateIdentifiableAttributes(bool startWithIntAllowed)
+        protected internal override  void ValidateIdentifiableAttributes()
         {
             //Do nothing yet, not yet fully built
         }
