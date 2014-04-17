@@ -214,9 +214,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
-        public IList<ITextTypeWrapper> getNames()
+        public IList<ITextTypeWrapper> Names
         {
-            return names;
+            get
+            {
+                return names;
+            }
         }
 
         /// <summary>
@@ -402,7 +405,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                {
 			      return false;
 			   }
-		       if(!base.Equivalent(names, that.getNames(), includeFinalProperties))
+		       if(!base.Equivalent(names, that.Names, includeFinalProperties))
                {
 			      return false;
 		       }
