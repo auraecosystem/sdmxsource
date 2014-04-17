@@ -20,7 +20,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
     /// Responsible for building a Structure Query that can be used to query services external to the 
     /// SdmxSource framework
     /// </summary>
-    public interface IStructureQueryBuilder<T>
+    public interface IStructureQueryBuilder<out T>
     {
         #region Public Methods and Operators
 
