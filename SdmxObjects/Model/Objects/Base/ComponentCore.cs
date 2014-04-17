@@ -425,7 +425,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             if (this._conceptRef == null)
             {
-                throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredAttribute, _structureType.GetType(), "conceptRef");
+                throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredAttribute, this.StructureType.GetType(), "conceptRef");
             }
             if (this._conceptRef.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept))
             {
