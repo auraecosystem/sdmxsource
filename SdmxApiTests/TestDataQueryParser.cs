@@ -32,7 +32,7 @@ namespace SdmxApiTests
     using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.Query;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.Structureretrieval.Manager;
+    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Util.Io;
 

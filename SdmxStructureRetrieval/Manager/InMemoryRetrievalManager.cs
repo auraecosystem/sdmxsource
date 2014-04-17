@@ -11,7 +11,7 @@
 //   This class is able to updated its cache as if it were a local storage with the interface methods provided by the StructurePersistenceManager.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
+namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 {
     using System;
     using System.Collections.Generic;
@@ -424,7 +424,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{T}"/>.
         /// </returns>
         public virtual ISet<ICategorisationObject> GetCategorisationObjects(IMaintainableRefObject xref)
         {
@@ -493,7 +493,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{T}"/>.
         /// </returns>
         public virtual ISet<ICategorySchemeObject> GetCategorySchemeObjects(IMaintainableRefObject xref)
         {
@@ -566,7 +566,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{T}"/>.
         /// </returns>
         public virtual ISet<ICodelistObject> GetCodelistObjects(IMaintainableRefObject xref)
         {
@@ -639,7 +639,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{T}"/>.
         /// </returns>
         public virtual ISet<IConceptSchemeObject> GetConceptSchemeObjects(IMaintainableRefObject xref)
         {
@@ -712,7 +712,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{T}"/>.
         /// </returns>
         public virtual ISet<IContentConstraintObject> GetContentConstraints(IMaintainableRefObject xref)
         {
@@ -785,7 +785,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{T}"/>.
         /// </returns>
         public virtual ISet<IDataConsumerScheme> GetDataConsumerSchemeObjects(IMaintainableRefObject xref)
         {
@@ -854,7 +854,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{T}"/>.
         /// </returns>
         public virtual ISet<IDataProviderScheme> GetDataProviderSchemeObjects(IMaintainableRefObject xref)
         {
@@ -923,7 +923,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{T}"/>.
         /// </returns>
         public virtual ISet<IDataStructureObject> GetDataStructureObjects(IMaintainableRefObject xref)
         {
@@ -996,7 +996,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{T}"/>.
         /// </returns>
         public virtual ISet<IDataflowObject> GetDataflowObjects(IMaintainableRefObject xref)
         {
@@ -1069,7 +1069,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{T}"/>.
         /// </returns>
         public virtual ISet<IHierarchicalCodelistObject> GetHierarchicCodeListObjects(IMaintainableRefObject xref)
         {
@@ -1168,7 +1168,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The query.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{T}"/>.
         /// </returns>
         public virtual ISet<IMaintainableObject> GetMaintainableWithReferences(IStructureReference query)
         {
@@ -1223,7 +1223,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{T}"/>.
         /// </returns>
         public virtual ISet<IMetadataStructureDefinitionObject> GetMetadataStructureObjects(IMaintainableRefObject xref)
         {
@@ -1296,7 +1296,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{T}"/>.
         /// </returns>
         public virtual ISet<IMetadataFlow> GetMetadataflowObjects(IMaintainableRefObject xref)
         {
@@ -1380,7 +1380,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{T}"/>.
         /// </returns>
         public virtual ISet<IOrganisationUnitSchemeObject> GetOrganisationUnitSchemeObjects(IMaintainableRefObject xref)
         {
@@ -1453,7 +1453,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{T}"/>.
         /// </returns>
         public virtual ISet<IProcessObject> GetProcessObjects(IMaintainableRefObject xref)
         {
@@ -1526,7 +1526,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{T}"/>.
         /// </returns>
         public virtual ISet<IProvisionAgreementObject> GetProvisionAgreementObjects(IMaintainableRefObject xref)
         {
@@ -1540,7 +1540,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="ISet<ISubscriptionObject>"/>.
+        /// The <see cref="ISet{T}<ISubscriptionObject>"/>.
         /// </returns>
         public virtual ISet<ISubscriptionObject> GetSubscriptionObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
@@ -1613,7 +1613,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{T}"/>.
         /// </returns>
         public virtual ISet<IReportingTaxonomyObject> GetReportingTaxonomyObjects(IMaintainableRefObject xref)
         {
@@ -1686,7 +1686,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
         /// The maintainable reference..
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="ISet{T}"/>.
         /// </returns>
         public virtual ISet<IStructureSetObject> GetStructureSetObjects(IMaintainableRefObject xref)
         {
@@ -1906,7 +1906,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
             #region Constructors and Destructors
 
             /// <summary>
-            /// Initializes a new instance of the <see cref="ResultExtractor"/> class.
+            /// Initializes a new instance of the <see cref="ResultExtractor{T}"/> class.
             ///     Default constructor
             /// </summary>
             public ResultExtractor()
@@ -1914,7 +1914,7 @@ namespace Org.Sdmxsource.Sdmx.Structureretrieval.Manager
             }
 
             /// <summary>
-            /// Initializes a new instance of the <see cref="ResultExtractor"/> class.
+            /// Initializes a new instance of the <see cref="ResultExtractor{T}"/> class.
             /// </summary>
             /// <param name="maintainableUtil">
             /// The maintainable util

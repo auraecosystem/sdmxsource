@@ -20,7 +20,7 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Util;
 using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
 using Org.Sdmxsource.Util.Io;
-using Org.Sdmxsource.Sdmx.Structureretrieval.Manager;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
 
 namespace Chapter2ReadingStructures
 {
