@@ -225,18 +225,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        /// <summary>
-        /// Gets the composites.
-        /// </summary>
-        protected internal ISet<ISdmxObject> CompositesInternal
-        {
-            get
-            {
-                return this._composites;
-            }
-        }
-
-        #endregion
+       #endregion
 
         #region Public Methods and Operators
 

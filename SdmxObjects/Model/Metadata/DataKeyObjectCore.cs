@@ -87,14 +87,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
-        ISet<ISdmxObject> CompositesInternal
-        {
-            get
-            {
-                return new HashSet<ISdmxObject>();
-            }
-        }
-
         #endregion
 
         ////////////DEEP EQUALS							 //////////////////////////////////////////////////
