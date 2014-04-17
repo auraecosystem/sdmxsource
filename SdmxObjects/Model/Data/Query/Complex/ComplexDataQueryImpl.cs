@@ -74,8 +74,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 			    this._dataProviders = new HashSet<IDataProvider>(dataProviders);
 		    }
 
-		    this._dataStructure = dataStructure;
-		    this._dataflow = dataFlow;
+		    base.DataStructure = dataStructure;
+		    base.Dataflow = dataFlow;
 		    this._provisionAgreement = provisionAgreement;
 
 		    if(lastUpdatedDate != null) 
@@ -84,9 +84,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 		    }
 
 		    if (orderAsc) 
-			    this._firstNObs = maxObs;
+			    base.FirstNObservations = maxObs;
 		    else 
-			    this._lastNObs = maxObs;
+			    base.LastNObservations = maxObs;
 
 		    this._defaultLimit = defaultLimit;
 
@@ -95,19 +95,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 		    else 
 			    this._obsAction = ObservationAction.GetFromEnum(ObservationActionEnumType.Active);
 
-		    this._dimensionAtObservation = dimensionAtObservation;
+		    this.DimensionAtObservation = dimensionAtObservation;
 
 		    if (dimensionAtObservation != null)
             {
 			    //the values: 'AllDimensions' and 'TIME_PERIOD' are valid values.
 			    if (dimensionAtObservation.Equals(DimensionAtObservationEnumType.All.ToString()) || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
-				    this._dimensionAtObservation = dimensionAtObservation;
+				    this.DimensionAtObservation = dimensionAtObservation;
 			    else //check if the value is a dimension Value
 				    CheckDimensionExistence(dimensionAtObservation, dataStructure);
 		    }
             else
             {
-			    this._dimensionAtObservation = GetDimensionAtObservationLevel(dataStructure);
+			    this.DimensionAtObservation = GetDimensionAtObservationLevel(dataStructure);
 		    }
 
 		    this._hasExplicitMeasures = hasExplicitMeasures;
@@ -165,12 +165,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 			    this._lastUpdatedDate = new List<ITimeRange>(lastUpdatedDate);
 		    }
 
-		    this._dimensionAtObservation = dimensionAtObservation;
-		    this._dataStructure = dataStructure;
-		    this._dataflow = dataFlow;
+		    this.DimensionAtObservation = dimensionAtObservation;
+		    base.DataStructure = dataStructure;
+		    base.Dataflow = dataFlow;
 		    this._provisionAgreement = provisionAgreement;
-		    this._firstNObs = firstNObs;
-		    this._lastNObs = lastNObs;
+		    base.FirstNObservations = firstNObs;
+		    base.LastNObservations = lastNObs;
 		    this._defaultLimit = defaultLimit;
 
 		    if (obsAction != null)
@@ -186,13 +186,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
             {
 			    //the values: 'AllDimensions' and 'TIME_PERIOD' are valid values.
 			    if ( dimensionAtObservation.Equals(DimensionAtObservationEnumType.All.ToString()) || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
-				    this._dimensionAtObservation = dimensionAtObservation;
+				    this.DimensionAtObservation = dimensionAtObservation;
 			    else//check if the value is a dimension Value
 				    CheckDimensionExistence(dimensionAtObservation, dataStructure);
 		    }
             else
             {
-			    this._dimensionAtObservation = GetDimensionAtObservationLevel(dataStructure);
+			    this.DimensionAtObservation = GetDimensionAtObservationLevel(dataStructure);
 		    }
 		
 		    this._hasExplicitMeasures = hasExplicitMeasures;
@@ -248,17 +248,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 			    this._lastUpdatedDate = new List<ITimeRange>(lastUpdatedDate);
 		    }
 
-		    this._dimensionAtObservation = dimensionAtObservation;
-		    this._dataStructure = dataStructure;
-		    this._dataflow = dataFlow;
+		    this.DimensionAtObservation = dimensionAtObservation;
+		    base.DataStructure = dataStructure;
+		    base.Dataflow = dataFlow;
 		    this._provisionAgreement = provisionAgreement;
 		    if( orderAsc) 
             {
-			    this._firstNObs = maxObs;
+			    base.FirstNObservations = maxObs;
 		    } 
 		    else 
             {
-			    this._lastNObs = maxObs;
+			    base.LastNObservations = maxObs;
 		    }
 
 		    this._defaultLimit = defaultLimit;
@@ -276,13 +276,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
             {
 			    //the values: 'AllDimensions' and 'TIME_PERIOD' are valid values.
 			    if ( dimensionAtObservation.Equals(DimensionAtObservationEnumType.All.ToString()) || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
-				    this._dimensionAtObservation = dimensionAtObservation;
+				    this.DimensionAtObservation = dimensionAtObservation;
 			    else //check if the value is a dimension Value
 				    CheckDimensionExistence(dimensionAtObservation, dataStructure);
 		    }
             else
             {
-			    this._dimensionAtObservation = GetDimensionAtObservationLevel(dataStructure);
+			    this.DimensionAtObservation = GetDimensionAtObservationLevel(dataStructure);
 		    }
 		
 		    this._hasExplicitMeasures = hasExplicitMeasures;
@@ -346,18 +346,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 		    }
 		
 
-		    this._dimensionAtObservation = dimensionAtObservation;
-		    this._dataStructure = dataStructure;
-		    this._dataflow = dataFlow;
+		    this.DimensionAtObservation = dimensionAtObservation;
+		    base.DataStructure = dataStructure;
+		    base.Dataflow = dataFlow;
 		    this._provisionAgreement = provisionAgreement;
 
 		    if (orderAsc) 
             {
-			    this._firstNObs = maxObs;
+			    base.FirstNObservations = maxObs;
 		    }
 		    else 
             {
-			    this._lastNObs = maxObs;
+			    base.LastNObservations = maxObs;
 		    }
 
 		    this._defaultLimit = defaultLimit;
@@ -372,7 +372,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 			    //the values: 'AllDimensions' and 'TIME_PERIOD' are valid values.
 			    if ( dimensionAtObservation.Equals(DimensionAtObservationEnumType.All.ToString()) || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
                 {
-				    this._dimensionAtObservation = dimensionAtObservation; 
+				    this.DimensionAtObservation = dimensionAtObservation; 
 			    }
 			    else 
                 {
@@ -381,7 +381,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 			    }
 		    } else 
             {
-			    this._dimensionAtObservation = GetDimensionAtObservationLevel(dataStructure);
+			    this.DimensionAtObservation = GetDimensionAtObservationLevel(dataStructure);
 		    }
 		
 		    this._hasExplicitMeasures = hasExplicitMeasures;
@@ -434,12 +434,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 			    this._datasetIdOperator = TextSearch.GetFromEnum(TextSearchEnumType.Equal);
 
 		    this._dataProviders = dataProviders;
-		    this._dataStructure = dataStructure;
-		    this._dataflow = dataFlow;
+		    base.DataStructure = dataStructure;
+		    base.Dataflow = dataFlow;
 		    this._provisionAgreement = provisionAgreement;
 		    this._lastUpdatedDate = lastUpdatedDate;
-		    this._firstNObs = firstNObs;
-		    this._lastNObs = lastNObs;
+		    base.FirstNObservations = firstNObs;
+		    base.LastNObservations = lastNObs;
 		    this._defaultLimit = defaultLimit;
 
 		    if (obsAction != null)
@@ -447,18 +447,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 		    else 
 			    this._obsAction = ObservationAction.GetFromEnum(ObservationActionEnumType.Active);
 
-		    this._dimensionAtObservation = dimensionAtObservation;
+		    this.DimensionAtObservation = dimensionAtObservation;
 		    if (dimensionAtObservation != null)
             {
 			    //the values: 'AllDimensions' and 'TIME_PERIOD' are valid values.
 			    if (dimensionAtObservation.Equals(DimensionAtObservationEnumType.All.ToString()) || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
-				    this._dimensionAtObservation = dimensionAtObservation;
+				    this.DimensionAtObservation = dimensionAtObservation;
 			    else//check if the value is a dimension Value
 				    CheckDimensionExistence(dimensionAtObservation, dataStructure);
 		    }
             else
             {
-			    this._dimensionAtObservation = GetDimensionAtObservationLevel(dataStructure);
+			    this.DimensionAtObservation = GetDimensionAtObservationLevel(dataStructure);
 		    }
 		
 		    this._hasExplicitMeasures = hasExplicitMeasures;
@@ -519,9 +519,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
                         SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SemanticError));
 			    else
                 {
-				    if (!dataflowReference.MaintainableReference.MaintainableId.Equals(_dataflow.Id) 
-                            || !dataflowReference.MaintainableReference.Version.Equals(_dataflow.Version)
-                            || !dataflowReference.MaintainableReference.AgencyId.Equals(_dataflow.AgencyId))
+				    if (!dataflowReference.MaintainableReference.MaintainableId.Equals(base.Dataflow.Id) 
+                            || !dataflowReference.MaintainableReference.Version.Equals(base.Dataflow.Version)
+                            || !dataflowReference.MaintainableReference.AgencyId.Equals(base.Dataflow.AgencyId))
                     {
 					    throw new SdmxException("Can not create DataQuery, Dataflow provided is not referenced by the Provision Agreement",
                             SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SemanticError));				
@@ -603,39 +603,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 	        get { return _provisionAgreement; }
         }
 
-        public new string DimensionAtObservation()
-        {
-            return _dimensionAtObservation;
-        }
-
         public bool  HasSelections()
         {
  	        return _complexDataQuerySelectionGroups.Count > 0;
         }
 
-        public IDataStructureObject DataStructure
-        {
-            get { return _dataStructure; }
-        }
-
-        public IDataflowObject  Dataflow
-        {
-            get { return _dataflow; }
-        }
-
         public ISet<IDataProvider>  DataProvider
         {
             get { return new HashSet<IDataProvider>(_dataProviders); }
-        }
-
-        public int? LastNObservations
-        {
-            get { return _lastNObs; }
-        }
-
-        public int?  FirstNObservations
-        {
- 	        get { return _firstNObs; }
         }
 
         public DataQueryDetail DataQueryDetail

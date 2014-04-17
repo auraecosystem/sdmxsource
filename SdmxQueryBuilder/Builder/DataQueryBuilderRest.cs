@@ -185,9 +185,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
                 AppendParam(firstAppend, "endPeriod", DateUtil.FormatDate(dateTo.Value, TimeFormatEnumType.Date), sb);
                 firstAppend = false;
             }
-            if (dataQuery.DimensionAtObservation() != null)
+            if (dataQuery.DimensionAtObservation != null)
             {
-                AppendParam(firstAppend, "dimensionAtObservation", dataQuery.DimensionAtObservation(), sb);
+                AppendParam(firstAppend, "dimensionAtObservation", dataQuery.DimensionAtObservation, sb);
                 firstAppend = false;
             }
             return sb.ToString();

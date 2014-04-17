@@ -66,13 +66,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         #region Public Methods and Operators
 
         /// <summary>
-        /// Returns the id of the dimension to be attached at the observation level, 
+        /// Gets the id of the dimension to be attached at the observation level,
         /// if not specified the returned data will be time series.
         /// </summary>
-        /// <returns>
+        /// <value>
         /// The dimension
-        /// </returns>
-        string DimensionAtObservation();
+        /// </value>
+        string DimensionAtObservation { get; }
 
         /// <summary>
         /// Returns true if this query has one or more selection groups on it, false means the query is a query for all.

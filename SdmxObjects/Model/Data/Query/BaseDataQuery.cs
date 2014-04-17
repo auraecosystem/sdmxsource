@@ -12,15 +12,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     {
         #region Fields
 
-        protected string _dimensionAtObservation;
+        private string _dimensionAtObservation;
 
-	    protected int? _firstNObs;
+        private int? _firstNObs;
 
-	    protected int? _lastNObs;
+        private int? _lastNObs;
 
-	    protected IDataflowObject _dataflow;
+        private IDataflowObject _dataflow;
 
-	    protected IDataStructureObject _dataStructure;
+        private IDataStructureObject _dataStructure;
 
         #endregion
 
@@ -108,14 +108,70 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
         #region Public Properties
 
+
         /// <summary>
-        ///   Gets dimensionAtObservation.
+        /// Gets or sets the dimension at observation.
         /// </summary>
+        /// <value>
+        /// The dimension at observation.
+        /// </value>
         public string DimensionAtObservation
         {
             get
             {
                 return _dimensionAtObservation;
+            }
+            protected set
+            {
+                this._dimensionAtObservation = value;
+            }
+        }
+
+        public int? FirstNObservations
+        {
+            get
+            {
+                return this._firstNObs;
+            }
+            set
+            {
+                this._firstNObs = value;
+            }
+        }
+
+        public int? LastNObservations
+        {
+            get
+            {
+                return this._lastNObs;
+            }
+            set
+            {
+                this._lastNObs = value;
+            }
+        }
+
+        public IDataflowObject Dataflow
+        {
+            get
+            {
+                return this._dataflow;
+            }
+            set
+            {
+                this._dataflow = value;
+            }
+        }
+
+        public IDataStructureObject DataStructure
+        {
+            get
+            {
+                return this._dataStructure;
+            }
+            set
+            {
+                this._dataStructure = value;
             }
         }
 
