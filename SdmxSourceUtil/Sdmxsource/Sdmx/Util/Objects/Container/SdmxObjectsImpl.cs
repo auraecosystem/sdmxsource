@@ -14,6 +14,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 
     using System;
     using System.Collections.Generic;
+    using System.Linq;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -1177,8 +1178,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public ISet<IAgency> GetAgencies(IMaintainableRefObject maintainableRefObject)
         {
-            // TODO Auto-generated method stub
-            return null;
+            return new HashSet<IAgency>(this._agencySchemes.SelectMany(scheme => scheme.Items));
         }
 
         /// <summary>
