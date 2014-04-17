@@ -12,7 +12,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
 {
     #region Using directives
 
-    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -47,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <summary>
         /// Resolves an identifiable reference
         /// </summary>
-        /// <param name="crossReference"> Crossreference object
+        /// <param name="crossReference"> Cross-reference object
         /// </param>
         /// <returns>
         /// The <see cref="IIdentifiableObject"/> .
@@ -61,12 +60,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// Resolves an reference to a Object of type T, this will return the Object of the given type, throwing an exception if either the
         ///     Object can not be resolved or if it is not of type T
         /// </summary>
-        /// <typeparam name="T"> Generic type prameter. </typeparam>
+        /// <typeparam name="T"> Generic type parameter. </typeparam>
         /// <param name="crossReference">
-        /// Crossreference object
-        /// </param>
-        /// <param name="structureType">
-        /// The structure Type.
+        ///     Cross-reference object
         /// </param>
         /// <returns>
         /// The <see cref="T"/> .
@@ -74,25 +70,23 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <exception cref="CrossReferenceException">
         /// if the ICrossReference could not resolve to an IIdentifiableObject
         /// </exception>
-        T GetIdentifiableObject<T>(ICrossReference crossReference, Type structureType);
+        T GetIdentifiableObject<T>(ICrossReference crossReference);
 
         /// <summary>
         /// Resolves an reference to a Object of type T, this will return the Object of the given type, throwing an exception if e
         ///     Object is not of type T
         /// </summary>
-        /// <typeparam name="T">Generic type prameter.
+        /// <typeparam name="T">Generic type parameter.
         /// </typeparam>
-        /// <param name="crossReference">Structurereference object
-        /// </param>
-        /// <param name="structureType">
-        /// The structure Type.
+        /// <param name="crossReference">Structure-reference object
         /// </param>
         /// <returns>
         /// The <see cref="T"/> .
         /// </returns>
         /// <exception cref="CrossReferenceException">
+        /// if the ICrossReference could not resolve to an IIdentifiableObject
         /// </exception>
-        T GetIdentifiableObject<T>(IStructureReference crossReference, Type structureType);
+        T GetIdentifiableObject<T>(IStructureReference crossReference);
 
         #endregion
     }

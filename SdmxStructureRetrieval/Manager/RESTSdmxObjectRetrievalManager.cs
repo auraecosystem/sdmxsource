@@ -334,10 +334,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         /// <typeparam name="T"> Generic type prameter. </typeparam>
         /// <param name="crossReference">
-        /// Crossreference object
-        /// </param>
-        /// <param name="structureType">
-        /// The structure Type.
+        ///     Crossreference object
         /// </param>
         /// <returns>
         /// The <see cref="T"/> .
@@ -345,7 +342,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <exception cref="CrossReferenceException">
         /// if the ICrossReference could not resolve to an IIdentifiableObject
         /// </exception>
-        public T GetIdentifiableObject<T>(ICrossReference crossReference, Type structureType)
+        public T GetIdentifiableObject<T>(ICrossReference crossReference)
         {
             throw new NotImplementedException();
         }
@@ -358,15 +355,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </typeparam>
         /// <param name="crossReference">Structurereference object
         /// </param>
-        /// <param name="structureType">
-        /// The structure Type.
-        /// </param>
         /// <returns>
         /// The <see cref="T"/> .
         /// </returns>
         /// <exception cref="CrossReferenceException">
         /// </exception>
-        public T GetIdentifiableObject<T>(IStructureReference crossReference, Type structureType)
+        public T GetIdentifiableObject<T>(IStructureReference crossReference)
         {
             throw new NotImplementedException();
         }
