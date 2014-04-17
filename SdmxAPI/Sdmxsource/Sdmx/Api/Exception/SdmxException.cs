@@ -154,7 +154,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                 Console.Error.WriteLine(base.StackTrace);
             }
 
-            _log.Error(this.Message, this);
+            _log.Error(message, this);
         }
 
 

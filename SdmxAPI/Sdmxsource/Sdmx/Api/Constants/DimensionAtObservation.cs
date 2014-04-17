@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
      /// </summary>
      public sealed class DimensionAtObservation : BaseConstantType<DimensionAtObservationEnumType>
      {
-         private string _value;
+         private readonly string _value;
 
          public static readonly IDictionary<DimensionAtObservationEnumType, DimensionAtObservation> Instances =
              new Dictionary<DimensionAtObservationEnumType, DimensionAtObservation>
