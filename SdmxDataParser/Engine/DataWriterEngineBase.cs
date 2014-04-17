@@ -50,6 +50,11 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// </summary>
         private bool _isFlat;
 
+        /// <summary>
+        /// The disposed
+        /// </summary>
+        private bool _disposed;
+
         #endregion
 
         #region Constructors and Destructors
@@ -317,10 +322,34 @@ namespace Estat.Sri.SdmxDataParser.Engine
             this.CheckDataSet("Can not WriteSeriesKeyValue, no call has been made to StartDataset");
         }
 
+        /// <summary>
+        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        /// </summary>
+        public void Dispose()
+        {
+            if (!_disposed)
+            {
+                this.Dispose(true);
+                this._disposed = true;
+                GC.SuppressFinalize(this);
+            }
+        }
+
         #endregion
 
         #region Methods
 
+        /// <summary>
+        /// Releases unmanaged and - optionally - managed resources.
+        /// </summary>
+        /// <param name="disposable"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
+        protected virtual void Dispose(bool disposable)
+        {
+            if (disposable)
+            {
+                this.Close();
+            }
+        }
 
         /// <summary>
         ///   The write footer.

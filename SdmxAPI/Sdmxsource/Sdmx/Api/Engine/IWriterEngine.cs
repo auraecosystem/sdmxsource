@@ -12,6 +12,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
 {
     #region Using directives
 
+    using System;
+
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
 
     #endregion
@@ -19,7 +21,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
     /// <summary>
     ///     A WriterEngine is capable of writing messages
     /// </summary>
-    public interface IWriterEngine
+    public interface IWriterEngine : IDisposable
     {
         #region Public Methods and Operators
 
