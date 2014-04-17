@@ -57,7 +57,9 @@
     <Compile Include="Engine\IMaintainableCrossReferenceRetrieverEngine.cs" />
     <Compile Include="Engine\MaintainableCrossReferenceRetrieverEngine.cs" />
     <Compile Include="Manager\AbstractRetrievalManager.cs" />
+    <Compile Include="Manager\BaseSdmxObjectRetrievalManager.cs" />
     <Compile Include="Manager\HeaderRetrievalManager.cs" />
+    <Compile Include="Manager\IdentifiableRetrievalManagerCore.cs" />
     <Compile Include="Manager\InMemoryRetrievalManager.cs" />
     <Compile Include="Manager\RESTSdmxObjectRetrievalManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

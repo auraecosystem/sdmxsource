@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     ///     <p />
     ///     This class is able to updated its cache as if it were a local storage with the interface methods provided by the StructurePersistenceManager.
     /// </summary>
-    public class InMemoryRetrievalManager : ISdmxObjectRetrievalManager, IStructurePersistenceManager
+    public class InMemoryRetrievalManager : IdentifiableRetrievalManagerCore, ISdmxObjectRetrievalManager, IStructurePersistenceManager
     {
         #region Static Fields
 
@@ -213,29 +213,6 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public void SetServiceRetrievalManager(IServiceRetrievalManager serviceRetrievalManager)
         {
             _serviceRetrievalManager = serviceRetrievalManager;
-        }
-
-
-        /// <summary>
-        /// The get agency.
-        /// </summary>
-        /// <param name="id">
-        /// The id.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IAgency"/>.
-        /// </returns>
-        public virtual IAgency GetAgency(string id)
-        {
-            foreach (IAgency currentAgencyBean in this._sdmxObjects.Agencies)
-            {
-                if (currentAgencyBean.FullId.Equals(id))
-                {
-                    return currentAgencyBean;
-                }
-            }
-
-            return null;
         }
 
         /// <summary>
@@ -2108,76 +2085,6 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// The set of <see cref="IMaintainableObject"/> .
         /// </returns>
         public ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference, bool returnStub, bool returnLatest) where T : IMaintainableObject
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Gets the identifiable objects.
-        /// </summary>
-        /// <typeparam name="T">The type of the identifiable objects to return.</typeparam>
-        /// <param name="structureReference">The structure reference.</param>
-        /// <returns>Returns a set of identifiable objects that match the structure reference, which may be a full or partial reference to a maintainable or identifiable</returns>
-        public ISet<T> GetIdentifiableObjects<T>(IStructureReference structureReference) where T : IIdentifiableObject
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Resolves an identifiable reference
-        /// </summary>
-        /// <param name="crossReference"> Crossreference object
-        /// </param>
-        /// <returns>
-        /// The <see cref="IIdentifiableObject"/> .
-        /// </returns>
-        /// <exception cref="CrossReferenceException">
-        /// if the ICrossReference could not resolve to an IIdentifiableObject
-        /// </exception>
-        public IIdentifiableObject GetIdentifiableObject(ICrossReference crossReference)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Resolves an reference to a Object of type T, this will return the Object of the given type, throwing an exception if either the
-        ///     Object can not be resolved or if it is not of type T
-        /// </summary>
-        /// <typeparam name="T"> Generic type prameter. </typeparam>
-        /// <param name="crossReference">
-        /// Crossreference object
-        /// </param>
-        /// <param name="structureType">
-        /// The structure Type.
-        /// </param>
-        /// <returns>
-        /// The <see cref="T"/> .
-        /// </returns>
-        /// <exception cref="CrossReferenceException">
-        /// if the ICrossReference could not resolve to an IIdentifiableObject
-        /// </exception>
-        public T GetIdentifiableObject<T>(ICrossReference crossReference, Type structureType)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Resolves an reference to a Object of type T, this will return the Object of the given type, throwing an exception if e
-        ///     Object is not of type T
-        /// </summary>
-        /// <typeparam name="T">Generic type prameter.
-        /// </typeparam>
-        /// <param name="crossReference">Structurereference object
-        /// </param>
-        /// <param name="structureType">
-        /// The structure Type.
-        /// </param>
-        /// <returns>
-        /// The <see cref="T"/> .
-        /// </returns>
-        /// <exception cref="CrossReferenceException">
-        /// </exception>
-        public T GetIdentifiableObject<T>(IStructureReference crossReference, Type structureType)
         {
             throw new NotImplementedException();
         }

@@ -83,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <returns>
         /// The <see cref="T"/> .
         /// </returns>
-        /// <exception cref="CrossReferenceException">
+        /// <exception cref="SdmxReferenceException">
         /// if the ICrossReference could not resolve to an IIdentifiableObject
         /// </exception>
         T GetIdentifiableObject<T>(IStructureReference crossReference);

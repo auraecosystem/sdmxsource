@@ -186,6 +186,22 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             return (ISet<T>)GetMaintainables(query).GetMaintainables(sRef.MaintainableStructureEnumType);
         }
 
+        /// <summary>
+        /// Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject argument.
+        /// An empty Set will be returned if there are no matches to the query
+        /// </summary>
+        /// <typeparam name="T">The type of the maintainable. It is constraint  </typeparam>
+        /// <param name="maintainableInterface">The maintainable interface.</param>
+        /// <param name="maintainableReference">Contains the identifiers of the structures to returns, can include wild-carded values (null indicates a wild-card).</param>
+        /// <returns>
+        /// The set of <see cref="IMaintainableObject" /> .
+        /// </returns>
+        /// <remarks>This method exists only for compatibility reasons with Java implementation of this interface which uses raw types and unchecked generics.</remarks>
+        public ISet<T> GetMaintainableObjects<T>(Type maintainableInterface, IMaintainableRefObject maintainableReference) where T : ISdmxObject
+        {
+            // TODO implement. 
+        }
+
         #endregion
 
         /// <summary>
