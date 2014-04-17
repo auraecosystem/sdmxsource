@@ -36,7 +36,7 @@ namespace ReUsingExamples.Structure
         public static void Main(string[] args)
         {
             // 1. Create the StructureWritingManager
-            IStructureWriterManager writingManager = new StructureWritingManager();
+            IStructureWriterManager writingManager = new StructureWriterManager();
 
             // 2. Create a test mutable codelist with Count codes.
             const int Count = 1000;
