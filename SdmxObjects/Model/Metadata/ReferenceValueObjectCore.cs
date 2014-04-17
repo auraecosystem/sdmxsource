@@ -273,7 +273,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             {
 			    return false;
 		    }
-            if (sdmxObject.StructureType == this._structureType) 
+            if (sdmxObject.StructureType == this.StructureType) 
             {
                 IReferenceValue that = (IReferenceValue)sdmxObject;
 			    if(!string.Equals(this.id, that.Id)) 

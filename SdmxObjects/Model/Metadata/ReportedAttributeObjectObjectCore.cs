@@ -175,7 +175,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             {
 			   return false;
 	        }
-		    if(sdmxObject.StructureType == this._structureType) 
+            if (sdmxObject.StructureType == this.StructureType) 
             {
 			    IReportedAttributeObject that = (IReportedAttributeObject) sdmxObject;
 			    if(!string.Equals(this.id, that.Id)) 

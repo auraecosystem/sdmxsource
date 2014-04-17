@@ -362,7 +362,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
            {
 			   return false;
 		   }
-		   if(sdmxObject.StructureType == this._structureType) 
+           if (sdmxObject.StructureType == this.StructureType) 
            {
 	
                IMetadataSet that = (IMetadataSet) sdmxObject;

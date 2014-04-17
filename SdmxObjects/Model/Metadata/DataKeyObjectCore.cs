@@ -97,7 +97,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             {
 			   return false;
 		    }
-            if (sdmxObject.StructureType == this._structureType)
+            if (sdmxObject.StructureType == this.StructureType)
             {
                IDataKey that = (IDataKey)sdmxObject;
 			   if(this.included != that.Included)

@@ -46,11 +46,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         private ISet<ICrossReference> _crossReferences;
 
-    
         /// <summary>
         ///   The structure type.
         /// </summary>
-        protected SdmxStructureType _structureType;
+        private SdmxStructureType _structureType;
 
         #endregion
 
