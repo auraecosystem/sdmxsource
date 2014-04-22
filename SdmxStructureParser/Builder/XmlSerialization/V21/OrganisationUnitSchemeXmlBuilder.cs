@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                         LocalItemReferenceType parent = new LocalAgencyReferenceType();
                         parent.Ref = new LocalOrganisationUnitRefType();
                         parent.Ref.id = item.ParentUnit;
-                        organisationUnitType.Parent = parent;
+                        organisationUnitType.SetTypedParent(parent);
                     }
                 }
             }

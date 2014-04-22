@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             if (!string.IsNullOrWhiteSpace(value))
             {
                 var parent = new LocalConceptReferenceType();
-                assembleInto.Parent = parent;
+                assembleInto.SetTypedParent(parent);
                 var xref = new LocalConceptRefType();
                 parent.SetTypedRef(xref);
                 xref.id = assembleFrom.ParentConcept;

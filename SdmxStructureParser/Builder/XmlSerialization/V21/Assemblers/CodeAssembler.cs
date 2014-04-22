@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             if (!string.IsNullOrWhiteSpace(value))
             {
                 LocalItemReferenceType parent = new LocalCodeReferenceType();
-                assembleInto.Parent = parent;
+                assembleInto.SetTypedParent(parent);
                 var xref = new CodeRefType();
                 parent.SetTypedRef(xref);
                 xref.id = assembleFrom.ParentCode;

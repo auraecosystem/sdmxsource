@@ -95,6 +95,8 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Structure\IdentifiableObjectRepresentationType.cs" />
+    <Compile Include="Structure\Item.cs" />
+    <Compile Include="Structure\ItemType.cs" />
     <Compile Include="Structure\KeyDescriptorValuesRepresentationType.cs" />
     <Compile Include="Structure\MetadataStructureType.cs" />
     <Compile Include="Structure\ReportingYearStartDayRepresentationType.cs" />
