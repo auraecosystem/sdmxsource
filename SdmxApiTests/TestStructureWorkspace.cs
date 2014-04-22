@@ -12,6 +12,7 @@ namespace SdmxApiTests
     using System.Diagnostics;
     using System.Globalization;
     using System.IO;
+    using System.Linq;
 
     using NUnit.Framework;
 
@@ -108,6 +109,7 @@ namespace SdmxApiTests
         [TestCase("tests/v21/repsonse_cl_all.xml")]
         [TestCase("tests/v21/ESTAT_STS_3.0.xml")]
         [TestCase("tests/v21/ESTAT_STS_3.1.xml")]
+        [TestCase("tests/v21/21_IT1+SEP_IND_COSTR_PR+1.3.xml")]
         public void TestIStructureParsingManagerV21(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
@@ -118,6 +120,27 @@ namespace SdmxApiTests
                 ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
                 Assert.NotNull(structureBeans);
             }
+        }
+
+        /// <summary>
+        /// Tests the codelist with parent code.
+        /// </summary>
+        /// <param name="file">The file.</param>
+        [TestCase("tests/v21/CL_CODELIST_PARENT.xml")]
+        [TestCase("tests/v21/CL_CODELIST_PARENT2.xml")]
+        public void TestCodelistWithParentCode(string file)
+        {
+            IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
+            using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
+                Assert.NotNull(structureWorkspace);
+                ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
+                Assert.NotNull(structureBeans);
+                Assert.IsNotEmpty(structureBeans.Codelists);
+                var codelist = structureBeans.Codelists.FirstOrDefault(o => o.Items.Any(code => !string.IsNullOrWhiteSpace(code.ParentCode)));
+                Assert.NotNull(codelist);
+            } 
         }
 
         /// <summary>
