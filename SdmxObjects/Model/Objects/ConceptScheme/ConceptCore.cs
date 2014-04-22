@@ -11,6 +11,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
 {
     using System;
 
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
@@ -117,17 +118,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                     concept.ISOConceptReference.ConceptID);
             }
 
-            if (concept.Parent != null)
+            var localItemReferenceType = concept.GetTypedParent<LocalConceptReferenceType>();
+            if (localItemReferenceType != null)
             {
-                if (ObjectUtil.ValidCollection(concept.Parent.URN))
+                if (ObjectUtil.ValidCollection(localItemReferenceType.URN))
                 {
-                    IStructureReference structureReference = new StructureReferenceImpl(concept.Parent.URN[0]);
+                    IStructureReference structureReference = new StructureReferenceImpl(localItemReferenceType.URN[0]);
                     this.parentConcept = structureReference.ChildReference.Id;
                     this.parentAgency = structureReference.MaintainableReference.AgencyId;
                 }
                 else
                 {
-                    this.parentConcept = concept.Parent.Ref.id;
+                    this.parentConcept = localItemReferenceType.GetTypedRef<LocalConceptRefType>().id;
                     this.parentAgency = this.MaintainableParent.AgencyId;
                 }
             }

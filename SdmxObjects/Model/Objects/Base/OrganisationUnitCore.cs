@@ -11,6 +11,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
 
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -59,7 +60,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public OrganisationUnitCore(OrganisationUnitType type, IOrganisationUnitSchemeObject parent)
             : base(type, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnit), parent)
         {
-            this._parentId = type.Parent != null ? type.Parent.Ref.id : null;
+            var parentItem = type.GetTypedParent<LocalOrganisationUnitReferenceType>();
+            this._parentId = (parentItem != null) ? parentItem.GetTypedRef<LocalOrganisationUnitRefType>().id : null;
         }
 
         #endregion

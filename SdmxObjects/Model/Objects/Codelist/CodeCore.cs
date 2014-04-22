@@ -11,6 +11,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 {
     using System;
 
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
@@ -100,7 +101,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         public CodeCore(ICodelistObject parent, CodeType code)
             : base(code, _codeType, parent)
         {
-            this.parentCode = (code.Parent != null) ? code.Parent.Ref.id : null;
+            var parentItem = code.GetTypedParent<LocalCodeReferenceType>();
+            this.parentCode = (parentItem != null) ? parentItem.GetTypedRef<LocalCodeRefType>().id : null;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
