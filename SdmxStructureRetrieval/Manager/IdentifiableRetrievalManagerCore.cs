@@ -44,6 +44,10 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
         #region Constructors and Destructors
 
+        public IdentifiableRetrievalManagerCore()
+        {
+        }
+
         /// <summary>
         /// Initializes a new instance of the <see cref="IdentifiableRetrievalManagerCore"/> class.
         /// </summary>

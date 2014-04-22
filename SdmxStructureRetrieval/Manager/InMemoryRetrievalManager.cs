@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     ///     <p />
     ///     This class is able to updated its cache as if it were a local storage with the interface methods provided by the StructurePersistenceManager.
     /// </summary>
-    public class InMemoryRetrievalManager : IdentifiableRetrievalManagerCore, ISdmxObjectRetrievalManager, IStructurePersistenceManager
+    public class InMemoryRetrievalManager : BaseSdmxObjectRetrievalManager, IStructurePersistenceManager
     {
         #region Static Fields
 
@@ -53,11 +53,6 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         ///     The log.
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(InMemoryRetrievalManager));
-
-        /// <summary>
-        /// The service retrieval manager
-        /// </summary>
-        protected static IServiceRetrievalManager _serviceRetrievalManager;
 
         #endregion
 
@@ -249,7 +244,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </exception>
         public virtual IAgencyScheme GetAgencySchemeObject(IMaintainableRefObject xref, bool returnStub)
         {
-            throw new NotImplementedException();
+            if (returnStub)
+            {
+                IMaintainableObject maint = _serviceRetrievalManager.CreateStub(MaintainableUtil<IAgencyScheme>.ResolveReference(this._sdmxObjects.AgenciesSchemes, xref));
+                return (IAgencyScheme)maint;
+            }
+            else
+                return GetAgencySchemeObject(xref);
         }
 
         /// <summary>
@@ -318,7 +319,14 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </exception>
         public virtual IAttachmentConstraintObject GetAttachmentConstraint(IMaintainableRefObject xref, bool returnStub)
         {
-            throw new NotImplementedException();
+            if (returnStub)
+            {
+                IMaintainableObject maint = _serviceRetrievalManager.CreateStub(MaintainableUtil<IAttachmentConstraintObject>.ResolveReference(this._sdmxObjects.AttachmentConstraints, xref));
+                return (IAttachmentConstraintObject)maint;
+            }
+            else
+                return GetAttachmentConstraint(xref);
+
         }
 
         /// <summary>
@@ -391,7 +399,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </exception>
         public virtual ICategorisationObject GetCategorisation(IMaintainableRefObject xref, bool returnStub)
         {
-            throw new NotImplementedException();
+            if (returnStub)
+            {
+                IMaintainableObject maint = _serviceRetrievalManager.CreateStub(MaintainableUtil<ICategorisationObject>.ResolveReference(this._sdmxObjects.Categorisations, xref));
+                return (ICategorisationObject)maint;
+            }
+            else
+                return GetCategorisation(xref);
         }
 
         /// <summary>
@@ -460,7 +474,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </exception>
         public virtual ICategorySchemeObject GetCategoryScheme(IMaintainableRefObject xref, bool returnStub)
         {
-            throw new NotImplementedException();
+            if (returnStub)
+            {
+                IMaintainableObject maint = _serviceRetrievalManager.CreateStub(MaintainableUtil<ICategorySchemeObject>.ResolveReference(this._sdmxObjects.CategorySchemes, xref));
+                return (ICategorySchemeObject)maint;
+            }
+            else
+                return GetCategoryScheme(xref);
         }
 
         /// <summary>
@@ -533,7 +553,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </exception>
         public virtual ICodelistObject GetCodelist(IMaintainableRefObject xref, bool returnStub)
         {
-            throw new NotImplementedException();
+            if (returnStub)
+            {
+                IMaintainableObject maint = _serviceRetrievalManager.CreateStub(MaintainableUtil<ICodelistObject>.ResolveReference(this._sdmxObjects.Codelists, xref));
+                return (ICodelistObject)maint;
+            }
+            else
+                return GetCodelist(xref);
         }
 
         /// <summary>
@@ -606,7 +632,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </exception>
         public virtual IConceptSchemeObject GetConceptScheme(IMaintainableRefObject xref, bool returnStub)
         {
-            throw new NotImplementedException();
+            if (returnStub)
+            {
+                IMaintainableObject maint = _serviceRetrievalManager.CreateStub(MaintainableUtil<IConceptSchemeObject>.ResolveReference(this._sdmxObjects.ConceptSchemes, xref));
+                return (IConceptSchemeObject)maint;
+            }
+            else
+                return GetConceptScheme(xref);
         }
 
         /// <summary>
@@ -679,7 +711,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </exception>
         public virtual IContentConstraintObject GetContentConstraint(IMaintainableRefObject xref, bool returnStub)
         {
-            throw new NotImplementedException();
+            if (returnStub)
+            {
+                IMaintainableObject maint = _serviceRetrievalManager.CreateStub(MaintainableUtil<IContentConstraintObject>.ResolveReference(this._sdmxObjects.ContentConstraintObjects, xref));
+                return (IContentConstraintObject)maint;
+            }
+            else
+                return GetContentConstraint(xref);
         }
 
         /// <summary>
@@ -752,7 +790,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </exception>
         public virtual IDataConsumerScheme GetDataConsumerSchemeObject(IMaintainableRefObject xref, bool returnStub)
         {
-            throw new NotImplementedException();
+            if (returnStub)
+            {
+                IMaintainableObject maint = _serviceRetrievalManager.CreateStub(MaintainableUtil<IDataConsumerScheme>.ResolveReference(this._sdmxObjects.DataConsumerSchemes, xref));
+                return (IDataConsumerScheme)maint;
+            }
+            else
+                return GetDataConsumerSchemeObject(xref);
         }
 
         /// <summary>
@@ -821,7 +865,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </exception>
         public virtual IDataProviderScheme GetDataProviderSchemeObject(IMaintainableRefObject xref, bool returnStub)
         {
-            throw new NotImplementedException();
+            if (returnStub)
+            {
+                IMaintainableObject maint = _serviceRetrievalManager.CreateStub(MaintainableUtil<IDataProviderScheme>.ResolveReference(this._sdmxObjects.DataProviderSchemes, xref));
+                return (IDataProviderScheme)maint;
+            }
+            else
+                return GetDataProviderSchemeObject(xref);
         }
 
         /// <summary>
@@ -890,7 +940,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </exception>
         public virtual IDataStructureObject GetDataStructure(IMaintainableRefObject xref, bool returnStub)
         {
-            throw new NotImplementedException();
+            if (returnStub)
+            {
+                IMaintainableObject maint = _serviceRetrievalManager.CreateStub(MaintainableUtil<IDataStructureObject>.ResolveReference(this._sdmxObjects.DataStructures, xref));
+                return (IDataStructureObject)maint;
+            }
+            else
+                return GetDataStructure(xref);
         }
 
         /// <summary>
@@ -963,7 +1019,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </exception>
         public virtual IDataflowObject GetDataflow(IMaintainableRefObject xref, bool returnStub)
         {
-            throw new NotImplementedException();
+            if (returnStub)
+            {
+                IMaintainableObject maint = _serviceRetrievalManager.CreateStub(MaintainableUtil<IDataflowObject>.ResolveReference(this._sdmxObjects.Dataflows, xref));
+                return (IDataflowObject)maint;
+            }
+            else
+                return GetDataflow(xref);
         }
 
         /// <summary>
@@ -1036,7 +1098,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </exception>
         public virtual IHierarchicalCodelistObject GetHierarchicCodeList(IMaintainableRefObject xref, bool returnStub)
         {
-            throw new NotImplementedException();
+            if (returnStub)
+            {
+                IMaintainableObject maint = _serviceRetrievalManager.CreateStub(MaintainableUtil<IHierarchicalCodelistObject>.ResolveReference(this._sdmxObjects.HierarchicalCodelists, xref));
+                return (IHierarchicalCodelistObject)maint;
+            }
+            else
+                return GetHierarchicCodeList(xref);
         }
 
         /// <summary>
@@ -1190,7 +1258,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </exception>
         public virtual IMetadataStructureDefinitionObject GetMetadataStructure(IMaintainableRefObject xref, bool returnStub)
         {
-            throw new NotImplementedException();
+            if (returnStub)
+            {
+                IMaintainableObject maint = _serviceRetrievalManager.CreateStub(MaintainableUtil<IMetadataStructureDefinitionObject>.ResolveReference(this._sdmxObjects.MetadataStructures, xref));
+                return (IMetadataStructureDefinitionObject)maint;
+            }
+            else
+                return GetMetadataStructure(xref);
         }
 
         /// <summary>
@@ -1263,7 +1337,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </exception>
         public virtual IMetadataFlow GetMetadataflow(IMaintainableRefObject xref, bool returnStub)
         {
-            throw new NotImplementedException();
+            if (returnStub)
+            {
+                IMaintainableObject maint = _serviceRetrievalManager.CreateStub(MaintainableUtil<IMetadataFlow>.ResolveReference(this._sdmxObjects.Metadataflows, xref));
+                return (IMetadataFlow)maint;
+            }
+            else
+                return GetMetadataflow(xref);
         }
 
         /// <summary>
@@ -1347,7 +1427,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </exception>
         public virtual IOrganisationUnitSchemeObject GetOrganisationUnitScheme(IMaintainableRefObject xref, bool returnStub)
         {
-            throw new NotImplementedException();
+            if (returnStub)
+            {
+                IMaintainableObject maint = _serviceRetrievalManager.CreateStub(MaintainableUtil<IOrganisationUnitSchemeObject>.ResolveReference(this._sdmxObjects.OrganisationUnitSchemes, xref));
+                return (IOrganisationUnitSchemeObject)maint;
+            }
+            else
+                return GetOrganisationUnitScheme(xref);
         }
 
         /// <summary>
@@ -1420,7 +1506,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </exception>
         public virtual IProcessObject GetProcessObject(IMaintainableRefObject xref, bool returnStub)
         {
-            throw new NotImplementedException();
+            if (returnStub)
+            {
+                IMaintainableObject maint = _serviceRetrievalManager.CreateStub(MaintainableUtil<IProcessObject>.ResolveReference(this._sdmxObjects.Processes, xref));
+                return (IProcessObject)maint;
+            }
+            else
+                return GetProcessObject(xref);
         }
 
         /// <summary>
@@ -1493,7 +1585,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </exception>
         public virtual IProvisionAgreementObject GetProvisionAgreementObject(IMaintainableRefObject xref, bool returnStub)
         {
-            throw new NotImplementedException();
+            if (returnStub)
+            {
+                IMaintainableObject maint = _serviceRetrievalManager.CreateStub(MaintainableUtil<IProvisionAgreementObject>.ResolveReference(this._sdmxObjects.ProvisionAgreements, xref));
+                return (IProvisionAgreementObject)maint;
+            }
+            else
+                return GetProvisionAgreementObject(xref);
         }
 
         /// <summary>
@@ -1580,7 +1678,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </exception>
         public virtual IReportingTaxonomyObject GetReportingTaxonomy(IMaintainableRefObject xref, bool returnStub)
         {
-            throw new NotImplementedException();
+            if (returnStub)
+            {
+                IMaintainableObject maint = _serviceRetrievalManager.CreateStub(MaintainableUtil<IReportingTaxonomyObject>.ResolveReference(this._sdmxObjects.ReportingTaxonomys, xref));
+                return (IReportingTaxonomyObject)maint;
+            }
+            else
+                return GetReportingTaxonomy(xref);
         }
 
         /// <summary>
@@ -1653,7 +1757,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </exception>
         public virtual IStructureSetObject GetStructureSet(IMaintainableRefObject xref, bool returnStub)
         {
-            throw new NotImplementedException();
+            if (returnStub)
+            {
+                IMaintainableObject maint = _serviceRetrievalManager.CreateStub(MaintainableUtil<IStructureSetObject>.ResolveReference(this._sdmxObjects.StructureSets, xref));
+                return (IStructureSetObject)maint;
+            }
+            else
+                return GetStructureSet(xref);
         }
 
         /// <summary>
@@ -1943,150 +2053,5 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         #endregion
-
-        /// <summary>
-        /// Get all the maintainable that match the <paramref name="restquery"/>
-        /// </summary>
-        /// <param name="restquery">The REST structure query.</param>
-        /// <returns>the maintainable that match the <paramref name="restquery"/></returns>
-        public ISdmxObjects GetMaintainables(Api.Model.Query.IRestStructureQuery restquery)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Gets the SDMX objects.
-        /// </summary>
-        /// <param name="structureReference">The <see cref="IStructureReference"/> which must not be null.</param>
-        /// <param name="resolveCrossReferences">either 'do not resolve', 'resolve all' or 'resolve all excluding agencies'. If not set to 'do not resolve' then all the structures that are referenced by the resulting structures are also returned (and also their children).  This will be equivalent to descendants for a <c>RESTful</c> query..</param>
-        /// <returns>Returns a <see cref="ISdmxObjects"/> container containing all the Maintainable Objects that match the query parameters as defined by the <paramref name="structureReference"/>.</returns>
-        public ISdmxObjects GetSdmxObjects(IStructureReference structureReference, Api.Model.ResolveCrossReferences resolveCrossReferences)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Gets a maintainable defined by the StructureQueryObject parameter.
-        ///     <p/>
-        ///     Expects only ONE maintainable to be returned from this query
-        /// </summary>
-        /// <param name="structureReference">
-        /// The reference object defining the search parameters, this is expected to uniquely identify one MaintainableObject
-        /// </param>
-        /// <returns>
-        /// The <see cref="IMaintainableObject"/> .
-        /// </returns>
-        public IMaintainableObject GetMaintainableObject(IStructureReference structureReference)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Gets a maintainable defined by the StructureQueryObject parameter.
-        ///     <p/>
-        ///     Expects only ONE maintainable to be returned from this query
-        /// </summary>
-        /// <param name="structureReference">
-        /// The reference object defining the search parameters, this is expected to uniquely identify one MaintainableObject
-        /// </param>
-        /// <param name="returnStub">
-        /// If true then a stub object will be returned
-        /// </param>
-        /// <returns>
-        /// The <see cref="IMaintainableObject"/> .
-        /// </returns>
-        public IMaintainableObject GetMaintainableObject(IStructureReference structureReference, bool returnStub, bool returnLatest)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the IMaintainableRefObject.
-        ///     <p/>
-        ///     Expects only ONE maintainable to be returned from this query
-        /// </summary>
-        /// <param name="maintainableReference">
-        /// The reference object that must match on the returned structure. If version information is missing, then latest version is assumed
-        /// </param>
-        /// <returns>
-        /// The <see cref="IMaintainableObject"/> .
-        /// </returns>
-        public T GetMaintainableObject<T>(IMaintainableRefObject maintainableReference) where T : IMaintainableObject
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the IMaintainableRefObject.
-        ///     <p/>
-        ///     Expects only ONE maintainable to be returned from this query
-        /// </summary>
-        /// <param name="maintainableReference">
-        /// The reference object that must match on the returned structure. If version information is missing, then latest version is assumed
-        /// </param>
-        /// <param name="returnStub">
-        /// If true then a stub object will be returned
-        /// </param>
-        /// /// <param name="returnLatest">
-        /// If true then the latest version is returned, regardless of whether version information is supplied
-        /// </param>
-        /// <returns>
-        /// The <see cref="IMaintainableObject"/> .
-        /// </returns>
-        public T GetMaintainableObject<T>(IMaintainableRefObject maintainableReference, bool returnStub, bool returnLatest) where T : IMaintainableObject
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Gets a set of all MaintainableObjects of type T
-        ///     <p/>
-        ///     An empty Set will be returned if there are no matches to the query
-        /// </summary>
-        /// <returns>
-        /// The set of <see cref="IMaintainableObject"/> .
-        /// </returns>
-        public ISet<T> GetMaintainableObjects<T>() where T : IMaintainableObject
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject argument.
-        //     <p/>
-        ///     An empty Set will be returned if there are no matches to the query
-        /// </summary>
-        /// <param name="maintainableReference">
-        /// Contains the identifiers of the structures to returns, can include widcarded values (null indicates a wildcard). 
-        /// </param>
-        /// <returns>
-        /// The set of <see cref="IMaintainableObject"/> .
-        /// </returns>
-        public ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference) where T : IMaintainableObject
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject argument.
-        //     <p/>
-        ///     An empty Set will be returned if there are no matches to the query
-        /// </summary>
-        /// <param name="maintainableReference">
-        /// Contains the identifiers of the structures to returns, can include widcarded values (null indicates a wildcard). 
-        /// </param>
-        /// <param name="returnStub">
-        /// If true then a stub object will be returned
-        /// </param>
-        /// /// <param name="returnLatest">
-        /// If true then the latest version is returned, regardless of whether version information is supplied
-        /// </param>
-        /// <returns>
-        /// The set of <see cref="IMaintainableObject"/> .
-        /// </returns>
-        public ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference, bool returnStub, bool returnLatest) where T : IMaintainableObject
-        {
-            throw new NotImplementedException();
-        }
     }
 }
