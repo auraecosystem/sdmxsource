@@ -89,8 +89,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             {
                 this._structureParserFactories = new List<IStructureParserFactory> { new SdmxStructureParserFactory() };
             }
-
-            this._structureParserFactories = new List<IStructureParserFactory>(structureParserFactory); 
+            else
+            {
+                this._structureParserFactories = new List<IStructureParserFactory>(structureParserFactory); 
+            }
         }
 
         #endregion
