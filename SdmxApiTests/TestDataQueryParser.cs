@@ -166,40 +166,43 @@ namespace SdmxApiTests
         /// <summary>
         /// The test data query parser manager v 20.
         /// </summary>
-        /// <param name="file">
-        /// The file.
-        /// </param>
-        [TestCase("tests/v20/DataQuery/TC-1.3.1.2_SSTSCONS_PROD_QT_StartTime_Q.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.2.1_SSTSCONS_PROD_MT_TimeRange_M.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.2.2_SSTSCONS_PROD_MT_StartTime_M.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.2.3_SSTSCONS_PROD_MT_Time_M.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.3.1_SSTSCONS_PROD_QT2_TimeRange_Q.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.3.2_SSTSCONS_PROD_QT2_StartTime_Q.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.3.3_SSTSCONS_PROD_QT2_Time_Q.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.4.1_SSTSCONS_PROD_MT2_TimeRange_M.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.4.2_SSTSCONS_PROD_MT2_StartTime_M.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.5.1_SSTSCONS_PROD_DT_Q_TimeRange_Q.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.6.1_SSTSCONS_PROD_DT_M_TimeRange_M.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.7.1_SSTSCONS_PROD_DT_A_TimeRange_A.xml")]
-        [TestCase("tests/v20/DataQuery/TC-2.1_DEMOGRAPHY_RQ_LargeTimeRange.xml")]
-        [TestCase("tests/v20/DataQuery/TC-2.2_DEMOGRAPHY_RQ_complexConstraints.xml")]
-        [TestCase("tests/v20/DataQuery/TC-2.3_DEMOGRAPHY_RQ_noData.xml")]
-        [TestCase("tests/v20/DataQuery/TC-4.1_CENSUSHUB_TEST_Q_Complex query.xml")]
-        [TestCase("tests/v20/DataQuery/TC-7.1.1_CPI_PCAXIS_AllCountryRows.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.1.1_SSTSCONS_PROD_A_DimsClauses.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.1.2_SSTSCONS_PROD_A_DimsAttsClauses.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.1.3_SSTSCONS_PROD_A_NoData.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.2.1_SSTSCONS_PROD_QT_TRANS.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.1.1_SSTSCONS_PROD_QT_TimeRange_Q.xml")]
-        public void TestDataQueryParserManagerV20(string file)
+        /// <param name="file">The file.</param>
+        /// <param name="dataflowFile">The dataflow file.</param>
+        /// <param name="dsdFile">The DSD file.</param>
+        [TestCase("tests/v20/DataQuery/TC-1.3.1.2_SSTSCONS_PROD_QT_StartTime_Q.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.2.1_SSTSCONS_PROD_MT_TimeRange_M.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.2.2_SSTSCONS_PROD_MT_StartTime_M.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.2.3_SSTSCONS_PROD_MT_Time_M.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.3.1_SSTSCONS_PROD_QT2_TimeRange_Q.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.3.2_SSTSCONS_PROD_QT2_StartTime_Q.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.3.3_SSTSCONS_PROD_QT2_Time_Q.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.4.1_SSTSCONS_PROD_MT2_TimeRange_M.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.4.2_SSTSCONS_PROD_MT2_StartTime_M.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.5.1_SSTSCONS_PROD_DT_Q_TimeRange_Q.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.6.1_SSTSCONS_PROD_DT_M_TimeRange_M.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.7.1_SSTSCONS_PROD_DT_A_TimeRange_A.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-2.1_DEMOGRAPHY_RQ_LargeTimeRange.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+DEMOGRAPHY+3.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-2.2_DEMOGRAPHY_RQ_complexConstraints.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+DEMOGRAPHY+3.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-2.3_DEMOGRAPHY_RQ_noData.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+DEMOGRAPHY+3.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-4.1_CENSUSHUB_TEST_Q_Complex query.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+CENSUSHUB+2.0_fixed.xml")]
+        [TestCase("tests/v20/DataQuery/TC-7.1.1_CPI_PCAXIS_AllCountryRows.xml", "tests/v20/DUMMY_CPI_DATAFLOW1.xml", "tests/v20/ESTAT_CPI_v1.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.1.1_SSTSCONS_PROD_A_DimsClauses.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.1.2_SSTSCONS_PROD_A_DimsAttsClauses.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.1.3_SSTSCONS_PROD_A_NoData.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.2.1_SSTSCONS_PROD_QT_TRANS.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.1.1_SSTSCONS_PROD_QT_TimeRange_Q.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        public void TestDataQueryParserManagerV20(string file, string dataflowFile, string dsdFile)
         {
+            var retrievalManager = this.GetSdmxObjectRetrievalManager(dataflowFile, dsdFile);
+
             using (var fileReadableDataLocation = new FileReadableDataLocation(file))
             {
-                IList<IDataQuery> dataQuery = this.dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, this.beanRetrivalManager.Object);
+                IList<IDataQuery> dataQuery = this.dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, retrievalManager);
                 Assert.IsNotEmpty(dataQuery);
             }
         }
 
+      
         [TestCase("tests/v21/query/SOAPUI_HC01-300k-Query-failed.xml","tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         [TestCase("tests/v21/query/TC_HC01-Query_failed.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         [TestCase("tests/v21/query/TC_HC01-Query_working.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
@@ -361,5 +364,34 @@ namespace SdmxApiTests
         }
 
         #endregion
+
+        /// <summary>
+        /// Gets the SDMX object retrieval manager.
+        /// </summary>
+        /// <param name="dataflowFile">The dataflow file.</param>
+        /// <param name="dsdFile">The DSD file.</param>
+        /// <returns>The SDMX Object retrieval manager</returns>
+        private ISdmxObjectRetrievalManager GetSdmxObjectRetrievalManager(string dataflowFile, string dsdFile)
+        {
+            ISdmxObjects objects = new SdmxObjectsImpl();
+            using (var fileDataFlowReadableDataLocation = new FileReadableDataLocation(dataflowFile))
+            {
+                var structureWorkspace = this.parsingManager.ParseStructures(fileDataFlowReadableDataLocation);
+                ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
+                objects.Merge(structureBeans);
+                Assert.IsNotEmpty(structureBeans.Dataflows);
+            }
+
+            using (var fileKeybeanReadableDataLocation = new FileReadableDataLocation(dsdFile))
+            {
+                var structureWorkspace = this.parsingManager.ParseStructures(fileKeybeanReadableDataLocation);
+                ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
+                objects.Merge(structureBeans);
+                Assert.IsNotEmpty(structureBeans.DataStructures);
+            }
+            ISdmxObjectRetrievalManager retrievalManager = new InMemoryRetrievalManager(objects);
+            return retrievalManager;
+        }
+
     }
 }
