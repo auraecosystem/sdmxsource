@@ -135,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public ISet<T> GetMaintainableObjects<T>(Type maintainableInterface, IMaintainableRefObject maintainableReference) where T : ISdmxObject
         {
             SdmxStructureType type = SdmxStructureType.ParseClass(maintainableInterface);
-            return (ISet<T>)GetMaintainablesOfType(type, maintainableReference, false, false);
+            return (ISet<T>)GetMaintainablesOfType<IMaintainableObject>(type, maintainableReference, false, false);
         }
 
         /// <summary>
@@ -163,7 +163,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>Returns a <see cref="ISdmxObjects"/> container containing all the Maintainable Objects that match the query parameters as defined by the <paramref name="structureReference"/>.</returns>
         public ISdmxObjects GetSdmxObjects(IStructureReference structureReference, ResolveCrossReferences resolveCrossReferences)
         {
-            ISet<IMaintainableObject> maintainables = this.GetMaintainablesOfType(SdmxStructureType.ParseClass(structureReference.MaintainableStructureEnumType.MaintainableInterface),
+            ISet<IMaintainableObject> maintainables = this.GetMaintainablesOfType<IMaintainableObject>(SdmxStructureType.ParseClass(structureReference.MaintainableStructureEnumType.MaintainableInterface),
                                                                 structureReference.MaintainableReference, false, false);
             ISdmxObjects beans = new SdmxObjectsImpl();
             beans.AddIdentifiables(maintainables);
@@ -292,61 +292,61 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             switch (sRef.TargetReference.EnumType)
             {
                 case SdmxStructureEnumType.AgencyScheme:
-                    returnSet = (ISet<T>)(new HashSet<IMaintainableObject>(this.GetAgencySchemeObjects(maintainableReference, returnStub)));
+                    returnSet = (ISet<T>)(this.GetAgencySchemeObjects(maintainableReference, returnStub));
                     break;
                 case SdmxStructureEnumType.DataConsumerScheme:
-                    returnSet = (ISet<T>)(new HashSet<IMaintainableObject>(this.GetDataConsumerSchemeObjects(maintainableReference, returnStub)));
+                    returnSet = (ISet<T>)(this.GetDataConsumerSchemeObjects(maintainableReference, returnStub));
                     break;
                 case SdmxStructureEnumType.AttachmentConstraint:
-                    returnSet = (ISet<T>)(new HashSet<IMaintainableObject>(this.GetAttachmentConstraints(maintainableReference, returnLatest, returnStub)));
+                    returnSet = (ISet<T>)(this.GetAttachmentConstraints(maintainableReference, returnLatest, returnStub));
                     break;
                 case SdmxStructureEnumType.ContentConstraint:
-                    returnSet = (ISet<T>)(new HashSet<IMaintainableObject>(this.GetContentConstraints(maintainableReference, returnLatest, returnStub)));
+                    returnSet = (ISet<T>)(this.GetContentConstraints(maintainableReference, returnLatest, returnStub));
                     break;
                 case SdmxStructureEnumType.DataProviderScheme:
-                    returnSet = (ISet<T>)(new HashSet<IMaintainableObject>(this.GetDataProviderSchemeObjects(maintainableReference, returnStub)));
+                    returnSet = (ISet<T>)(this.GetDataProviderSchemeObjects(maintainableReference, returnStub));
                     break;
                 case SdmxStructureEnumType.Categorisation:
-                    returnSet = (ISet<T>)(new HashSet<IMaintainableObject>(this.GetCategorisationObjects(maintainableReference, returnStub)));
+                    returnSet = (ISet<T>)(this.GetCategorisationObjects(maintainableReference, returnStub));
                     break;
                 case SdmxStructureEnumType.CategoryScheme:
-                    returnSet = (ISet<T>)(new HashSet<IMaintainableObject>(this.GetCategorySchemeObjects(maintainableReference, returnLatest, returnStub)));
+                    returnSet = (ISet<T>)(this.GetCategorySchemeObjects(maintainableReference, returnLatest, returnStub));
                     break;
                 case SdmxStructureEnumType.CodeList:
-                    returnSet = (ISet<T>)(new HashSet<IMaintainableObject>(this.GetCodelistObjects(maintainableReference, returnLatest, returnStub)));
+                    returnSet = (ISet<T>)(this.GetCodelistObjects(maintainableReference, returnLatest, returnStub));
                     break;
                 case SdmxStructureEnumType.ConceptScheme:
-                    returnSet = (ISet<T>)(new HashSet<IMaintainableObject>(this.GetConceptSchemeObjects(maintainableReference, returnLatest, returnStub)));
+                    returnSet = (ISet<T>)(this.GetConceptSchemeObjects(maintainableReference, returnLatest, returnStub));
                     break;
                 case SdmxStructureEnumType.Dataflow:
-                    returnSet = (ISet<T>)(new HashSet<IMaintainableObject>(this.GetDataflowObjects(maintainableReference, returnLatest, returnStub)));
+                    returnSet = (ISet<T>)(this.GetDataflowObjects(maintainableReference, returnLatest, returnStub));
                     break;
                 case SdmxStructureEnumType.HierarchicalCodelist:
-                    returnSet = (ISet<T>)(new HashSet<IMaintainableObject>(this.GetHierarchicCodeListObjects(maintainableReference, returnLatest, returnStub)));
+                    returnSet = (ISet<T>)(this.GetHierarchicCodeListObjects(maintainableReference, returnLatest, returnStub));
                     break;
                 case SdmxStructureEnumType.Dsd:
-                    returnSet = (ISet<T>)(new HashSet<IMaintainableObject>(this.GetDataStructureObjects(maintainableReference, returnLatest, returnStub)));
+                    returnSet = (ISet<T>)(this.GetDataStructureObjects(maintainableReference, returnLatest, returnStub));
                     break;
                 case SdmxStructureEnumType.MetadataFlow:
-                    returnSet = (ISet<T>)(new HashSet<IMaintainableObject>(this.GetMetadataflowObjects(maintainableReference, returnLatest, returnStub)));
+                    returnSet = (ISet<T>)(this.GetMetadataflowObjects(maintainableReference, returnLatest, returnStub));
                     break;
                 case SdmxStructureEnumType.Msd:
-                    returnSet = (ISet<T>)(new HashSet<IMaintainableObject>(this.GetMetadataStructureObjects(maintainableReference, returnLatest, returnStub)));
+                    returnSet = (ISet<T>)(this.GetMetadataStructureObjects(maintainableReference, returnLatest, returnStub));
                     break;
                 case SdmxStructureEnumType.OrganisationUnitScheme:
-                    returnSet = (ISet<T>)(new HashSet<IMaintainableObject>(this.GetOrganisationUnitSchemeObjects(maintainableReference, returnLatest, returnStub)));
+                    returnSet = (ISet<T>)(this.GetOrganisationUnitSchemeObjects(maintainableReference, returnLatest, returnStub));
                     break;
                 case SdmxStructureEnumType.Process:
-                    returnSet = (ISet<T>)(new HashSet<IMaintainableObject>(this.GetProcessObjects(maintainableReference, returnLatest, returnStub)));
+                    returnSet = (ISet<T>)(this.GetProcessObjects(maintainableReference, returnLatest, returnStub));
                     break;
                 case SdmxStructureEnumType.ReportingTaxonomy:
-                    returnSet = (ISet<T>)(new HashSet<IMaintainableObject>(this.GetReportingTaxonomyObjects(maintainableReference, returnLatest, returnStub)));
+                    returnSet = (ISet<T>)(this.GetReportingTaxonomyObjects(maintainableReference, returnLatest, returnStub));
                     break;
                 case SdmxStructureEnumType.StructureSet:
-                    returnSet = (ISet<T>)(new HashSet<IMaintainableObject>(this.GetStructureSetObjects(maintainableReference, returnLatest, returnStub)));
+                    returnSet = (ISet<T>)(this.GetStructureSetObjects(maintainableReference, returnLatest, returnStub));
                     break;
                 case SdmxStructureEnumType.ProvisionAgreement:
-                    returnSet = (ISet<T>)(new HashSet<IMaintainableObject>(this.GetProvisionAgreementObjects(maintainableReference, returnLatest, returnStub)));
+                    returnSet = (ISet<T>)(this.GetProvisionAgreementObjects(maintainableReference, returnLatest, returnStub));
                     break;
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, sRef.TargetReference);
@@ -387,9 +387,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// The set of <see cref="IMaintainableObject"/> .
         /// </returns>
-        private ISet<IMaintainableObject> GetMaintainablesOfType(SdmxStructureEnumType xType, IMaintainableRefObject maintainableReference, bool returnStub, bool returnLatest)
+        private ISet<T> GetMaintainablesOfType<T>(SdmxStructureEnumType xType, IMaintainableRefObject maintainableReference, bool returnStub, bool returnLatest) where T : IMaintainableObject
         {
-            ISet<IMaintainableObject> returnSet;
+            ISet<T> returnSet;
 
             if (returnLatest)
                 maintainableReference = new MaintainableRefObjectImpl(maintainableReference.AgencyId, maintainableReference.MaintainableId, null);
@@ -397,61 +397,61 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             switch (xType)
             {
                 case SdmxStructureEnumType.AgencyScheme:
-                    returnSet = (ISet<IMaintainableObject>)GetMaintainableObject<IAgencyScheme>(maintainableReference, returnStub, returnLatest);
+                    returnSet = (ISet<T>)GetMaintainableObjects<IAgencyScheme>(maintainableReference, returnStub, returnLatest);
                     break;
                 case SdmxStructureEnumType.DataConsumerScheme:
-                    returnSet = (ISet<IMaintainableObject>)GetMaintainableObject<IDataConsumerScheme>(maintainableReference, returnStub, returnLatest);
+                    returnSet = (ISet<T>)GetMaintainableObject<IDataConsumerScheme>(maintainableReference, returnStub, returnLatest);
                     break;
                 case SdmxStructureEnumType.AttachmentConstraint:
-                    returnSet = (ISet<IMaintainableObject>)GetMaintainableObject<IAttachmentConstraintObject>(maintainableReference, returnStub, returnLatest);
+                    returnSet = (ISet<T>)GetMaintainableObject<IAttachmentConstraintObject>(maintainableReference, returnStub, returnLatest);
                     break;
                 case SdmxStructureEnumType.ContentConstraint:
-                    returnSet = (ISet<IMaintainableObject>)GetMaintainableObject<IContentConstraintObject>(maintainableReference, returnStub, returnLatest);
+                    returnSet = (ISet<T>)GetMaintainableObject<IContentConstraintObject>(maintainableReference, returnStub, returnLatest);
                     break;
                 case SdmxStructureEnumType.DataProviderScheme:
-                    returnSet = (ISet<IMaintainableObject>)GetMaintainableObject<IDataProviderScheme>(maintainableReference, returnStub, returnLatest);
+                    returnSet = (ISet<T>)GetMaintainableObject<IDataProviderScheme>(maintainableReference, returnStub, returnLatest);
                     break;
                 case SdmxStructureEnumType.Categorisation:
-                    returnSet = (ISet<IMaintainableObject>)GetMaintainableObject<ICategorisationObject>(maintainableReference, returnStub, returnLatest);
+                    returnSet = (ISet<T>)GetMaintainableObject<ICategorisationObject>(maintainableReference, returnStub, returnLatest);
                     break;
                 case SdmxStructureEnumType.CategoryScheme:
-                    returnSet = (ISet<IMaintainableObject>)GetMaintainableObject<ICategorySchemeObject>(maintainableReference, returnStub, returnLatest);
+                    returnSet = (ISet<T>)GetMaintainableObject<ICategorySchemeObject>(maintainableReference, returnStub, returnLatest);
                     break;
                 case SdmxStructureEnumType.CodeList:
-                    returnSet = (ISet<IMaintainableObject>)GetMaintainableObject<ICodelistObject>(maintainableReference, returnStub, returnLatest);
+                    returnSet = (ISet<T>)GetMaintainableObject<ICodelistObject>(maintainableReference, returnStub, returnLatest);
                     break;
                 case SdmxStructureEnumType.ConceptScheme:
-                    returnSet = (ISet<IMaintainableObject>)GetMaintainableObject<IConceptSchemeObject>(maintainableReference, returnStub, returnLatest);
+                    returnSet = (ISet<T>)GetMaintainableObject<IConceptSchemeObject>(maintainableReference, returnStub, returnLatest);
                     break;
                 case SdmxStructureEnumType.Dataflow:
-                    returnSet = (ISet<IMaintainableObject>)GetMaintainableObject<IDataflowObject>(maintainableReference, returnStub, returnLatest);
+                    returnSet = (ISet<T>)GetMaintainableObject<IDataflowObject>(maintainableReference, returnStub, returnLatest);
                     break;
                 case SdmxStructureEnumType.HierarchicalCodelist:
-                    returnSet = (ISet<IMaintainableObject>)GetMaintainableObject<IHierarchicalCodelistObject>(maintainableReference, returnStub, returnLatest);
+                    returnSet = (ISet<T>)GetMaintainableObject<IHierarchicalCodelistObject>(maintainableReference, returnStub, returnLatest);
                     break;
                 case SdmxStructureEnumType.Dsd:
-                    returnSet = (ISet<IMaintainableObject>)GetMaintainableObject<IDataStructureObject>(maintainableReference, returnStub, returnLatest);
+                    returnSet = (ISet<T>)GetMaintainableObject<IDataStructureObject>(maintainableReference, returnStub, returnLatest);
                     break;
                 case SdmxStructureEnumType.MetadataFlow:
-                    returnSet = (ISet<IMaintainableObject>)GetMaintainableObject<IMetadataFlow>(maintainableReference, returnStub, returnLatest);
+                    returnSet = (ISet<T>)GetMaintainableObject<IMetadataFlow>(maintainableReference, returnStub, returnLatest);
                     break;
                 case SdmxStructureEnumType.Msd:
-                    returnSet = (ISet<IMaintainableObject>)GetMaintainableObject<IMetadataStructureDefinitionObject>(maintainableReference, returnStub, returnLatest);
+                    returnSet = (ISet<T>)GetMaintainableObject<IMetadataStructureDefinitionObject>(maintainableReference, returnStub, returnLatest);
                     break;
                 case SdmxStructureEnumType.OrganisationUnitScheme:
-                    returnSet = (ISet<IMaintainableObject>)GetMaintainableObject<IOrganisationUnitSchemeObject>(maintainableReference, returnStub, returnLatest);
+                    returnSet = (ISet<T>)GetMaintainableObject<IOrganisationUnitSchemeObject>(maintainableReference, returnStub, returnLatest);
                     break;
                 case SdmxStructureEnumType.Process:
-                    returnSet = (ISet<IMaintainableObject>)GetMaintainableObject<IProcessObject>(maintainableReference, returnStub, returnLatest);
+                    returnSet = (ISet<T>)GetMaintainableObject<IProcessObject>(maintainableReference, returnStub, returnLatest);
                     break;
                 case SdmxStructureEnumType.ReportingTaxonomy:
-                    returnSet = (ISet<IMaintainableObject>)GetMaintainableObject<IReportingTaxonomyObject>(maintainableReference, returnStub, returnLatest);
+                    returnSet = (ISet<T>)GetMaintainableObject<IReportingTaxonomyObject>(maintainableReference, returnStub, returnLatest);
                     break;
                 case SdmxStructureEnumType.StructureSet:
-                    returnSet = (ISet<IMaintainableObject>)GetMaintainableObject<IStructureSetObject>(maintainableReference, returnStub, returnLatest);
+                    returnSet = (ISet<T>)GetMaintainableObject<IStructureSetObject>(maintainableReference, returnStub, returnLatest);
                     break;
                 case SdmxStructureEnumType.ProvisionAgreement:
-                    returnSet = (ISet<IMaintainableObject>)GetMaintainableObject<IProvisionAgreementObject>(maintainableReference, returnStub, returnLatest);
+                    returnSet = (ISet<T>)GetMaintainableObject<IProvisionAgreementObject>(maintainableReference, returnStub, returnLatest);
                     break;
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, xType);
@@ -459,13 +459,13 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 
             if (returnStub && _serviceRetrievalManager != null)
             {
-                ISet<IMaintainableObject> stubSet = new HashSet<IMaintainableObject>();
-                foreach (IMaintainableObject returnItm in returnSet)
+                ISet<T> stubSet = new HashSet<T>();
+                foreach (T returnItm in returnSet)
                 {
                     if (returnItm.IsExternalReference.IsTrue)
                         stubSet.Add(returnItm);
                     else
-                        stubSet.Add((IMaintainableObject)_serviceRetrievalManager.CreateStub(returnItm));
+                        stubSet.Add((T)_serviceRetrievalManager.CreateStub(returnItm));
                 }
                 returnSet = stubSet;
             }
@@ -489,7 +489,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 if (currentMaintainable != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Registration) &&
                     currentMaintainable != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Subscription))
                 {
-                    foreach (IMaintainableObject mr in GetMaintainablesOfType(currentMaintainable.EnumType, xref, returnStubs, returnLatest))
+                    foreach (IMaintainableObject mr in GetMaintainablesOfType<IMaintainableObject>(currentMaintainable.EnumType, xref, returnStubs, returnLatest))
                         q.Add(mr);
                 }
             }
@@ -536,7 +536,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             }
             else
             {
-                queryResultMaintainables = GetMaintainablesOfType(SdmxStructureType.ParseClass(type.MaintainableInterface), xref, retrieveStubs, isLatest);
+                queryResultMaintainables = GetMaintainablesOfType<IMaintainableObject>(SdmxStructureType.ParseClass(type.MaintainableInterface), xref, retrieveStubs, isLatest);
             }
 
             ISet<IMaintainableObject> resolvedStubs = new HashSet<IMaintainableObject>();

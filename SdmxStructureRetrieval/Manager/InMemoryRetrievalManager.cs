@@ -280,7 +280,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// Set of sdmxObjects that match the search criteria
         /// </returns>
-        public virtual ISet<IAgencyScheme> GetAgencySchemeObjects(IMaintainableRefObject xref, bool returnStub)
+        public override ISet<IAgencyScheme> GetAgencySchemeObjects(IMaintainableRefObject xref, bool returnStub)
         {
             return this._agencySchemeExtractor.FilterResults(this._sdmxObjects.GetAgenciesSchemes(xref), false, returnStub);
         }
@@ -360,7 +360,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// set of sdmxObjects that match the search criteria
         /// </returns>
-        public virtual ISet<IAttachmentConstraintObject> GetAttachmentConstraints(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        public override ISet<IAttachmentConstraintObject> GetAttachmentConstraints(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
             return this._attachmentConstraintExtractor.FilterResults(this._sdmxObjects.GetAttachmentConstraints(xref), returnLatest, returnStub);
         }
@@ -435,7 +435,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// Set of sdmxObjects that match the search criteria
         /// </returns>
-        public virtual ISet<ICategorisationObject> GetCategorisationObjects(IMaintainableRefObject xref, bool returnStub)
+        public override ISet<ICategorisationObject> GetCategorisationObjects(IMaintainableRefObject xref, bool returnStub)
         {
             return this._categorisationExtractor.FilterResults(this._sdmxObjects.GetCategorisations(xref), false, returnStub);
         }
@@ -514,7 +514,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// Set of sdmxObjects that match the search criteria
         /// </returns>
-        public virtual ISet<ICategorySchemeObject> GetCategorySchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        public override ISet<ICategorySchemeObject> GetCategorySchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
             return this._categorySchemeExtractor.FilterResults(this._sdmxObjects.GetCategorySchemes(xref), returnLatest, returnStub);
         }
@@ -593,7 +593,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// Set of sdmxObjects that match the search criteria
         /// </returns>
-        public virtual ISet<ICodelistObject> GetCodelistObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        public override ISet<ICodelistObject> GetCodelistObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
             return this._codelistExtractor.FilterResults(this._sdmxObjects.GetCodelists(xref), returnLatest, returnStub);
         }
@@ -672,7 +672,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// Set of sdmxObjects that match the search criteria
         /// </returns>
-        public virtual ISet<IConceptSchemeObject> GetConceptSchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        public override ISet<IConceptSchemeObject> GetConceptSchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
             return this._conceptSchemeExtractor.FilterResults(this._sdmxObjects.GetConceptSchemes(xref), returnLatest, returnStub);
         }
@@ -751,7 +751,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// Set of sdmxObjects that match the search criteria
         /// </returns>
-        public virtual ISet<IContentConstraintObject> GetContentConstraints(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        public override ISet<IContentConstraintObject> GetContentConstraints(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
             return this._contentConstraintExtractor.FilterResults(this._sdmxObjects.GetContentConstraintObjects(xref), returnLatest, returnStub);
         }
@@ -826,7 +826,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// Set of sdmxObjects that match the search criteria
         /// </returns>
-        public virtual ISet<IDataConsumerScheme> GetDataConsumerSchemeObjects(IMaintainableRefObject xref, bool returnStub)
+        public override ISet<IDataConsumerScheme> GetDataConsumerSchemeObjects(IMaintainableRefObject xref, bool returnStub)
         {
             return this._dataConsumerSchemeExtractor.FilterResults(this._sdmxObjects.GetDataConsumerSchemes(xref), false, returnStub);
         }
@@ -901,7 +901,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// Set of sdmxObjects that match the search criteria
         /// </returns>
-        public virtual ISet<IDataProviderScheme> GetDataProviderSchemeObjects(IMaintainableRefObject xref, bool returnStub)
+        public override ISet<IDataProviderScheme> GetDataProviderSchemeObjects(IMaintainableRefObject xref, bool returnStub)
         {
             return this._dataProviderSchemeExtractor.FilterResults(this._sdmxObjects.GetDataProviderSchemes(xref), false, returnStub);
         }
@@ -980,7 +980,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// Set of sdmxObjects that match the search criteria
         /// </returns>
-        public virtual ISet<IDataStructureObject> GetDataStructureObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        public override ISet<IDataStructureObject> GetDataStructureObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
             return this._dataStructureExtractor.FilterResults(this._sdmxObjects.GetDataStructures(xref), returnLatest, returnStub);
         }
@@ -1042,24 +1042,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             return this._sdmxObjects.GetDataflows(xref);
         }
 
-        /// <summary>
-        /// Returns DataflowObjects that match the parameters in the ref object.  If the ref object is null or
-        /// has no attributes set, then this will be interpreted as a search for all DataflowObjects
-        /// </summary>
-        /// <param name="xref">
-        /// The reference object defining the search parameters, can be empty or null
-        /// </param>
-        /// <param name="returnLatest">
-        /// If true then the latest versions of the structures that match the query will be returned.  If version information is supplied
-        /// then it will be ignored
-        /// </param>
-        /// <param name="returnStub">
-        /// If true then a stub object will be returned
-        /// </param>
-        /// <returns>
-        /// Set of sdmxObjects that match the search criteria
-        /// </returns>
-        public virtual ISet<IDataflowObject> GetDataflowObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        public override ISet<IDataflowObject> GetDataflowObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
             return this._dataflowExtractor.FilterResults(this._sdmxObjects.GetDataflows(xref), returnLatest, returnStub);
         }
@@ -1138,7 +1121,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// Set of sdmxObjects that match the search criteria
         /// </returns>
-        public virtual ISet<IHierarchicalCodelistObject> GetHierarchicCodeListObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        public override ISet<IHierarchicalCodelistObject> GetHierarchicCodeListObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
             return this._hierarchicalCodelistExtractor.FilterResults(this._sdmxObjects.GetHierarchicalCodelists(xref), returnLatest, returnStub);
         }
@@ -1298,7 +1281,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// Set of sdmxObjects that match the search criteria
         /// </returns>
-        public virtual ISet<IMetadataStructureDefinitionObject> GetMetadataStructureObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        public override ISet<IMetadataStructureDefinitionObject> GetMetadataStructureObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
             return this._metadataStructureDefinitionExtractor.FilterResults(this._sdmxObjects.GetMetadataStructures(xref), returnLatest, returnStub);
         }
@@ -1377,7 +1360,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// Set of sdmxObjects that match the search criteria
         /// </returns>
-        public virtual ISet<IMetadataFlow> GetMetadataflowObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        public override ISet<IMetadataFlow> GetMetadataflowObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
             return this._metadataFlowExtractor.FilterResults(this._sdmxObjects.GetMetadataflows(xref), returnLatest, returnStub);
         }
@@ -1467,7 +1450,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// Set of sdmxObjects that match the search criteria
         /// </returns>
-        public virtual ISet<IOrganisationUnitSchemeObject> GetOrganisationUnitSchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        public override ISet<IOrganisationUnitSchemeObject> GetOrganisationUnitSchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
             return this._organisationUnitSchemeExtractor.FilterResults(this._sdmxObjects.GetOrganisationUnitSchemes(xref), returnLatest, returnStub);
         }
@@ -1546,7 +1529,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// Set of sdmxObjects that match the search criteria
         /// </returns>
-        public virtual ISet<IProcessObject> GetProcessObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        public override ISet<IProcessObject> GetProcessObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
             return this._processBeanExtractor.FilterResults(this._sdmxObjects.GetProcesses(xref), returnLatest, returnStub);
         }
@@ -1617,7 +1600,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// The <see cref="ISet{T}<ISubscriptionObject>"/>.
         /// </returns>
-        public virtual ISet<ISubscriptionObject> GetSubscriptionObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        public override ISet<ISubscriptionObject> GetSubscriptionObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
             return _subscriptionExtractor.FilterResults(_sdmxObjects.GetSubscriptions(xref), returnLatest, returnStub);
         }
@@ -1639,7 +1622,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// Set of sdmxObjects that match the search criteria
         /// </returns>
-        public virtual ISet<IProvisionAgreementObject> GetProvisionAgreementObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        public override ISet<IProvisionAgreementObject> GetProvisionAgreementObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
             return this._provisionAgreementExtractor.FilterResults(this._sdmxObjects.GetProvisionAgreements(xref), returnLatest, returnStub);
         }
@@ -1718,7 +1701,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// Set of sdmxObjects that match the search criteria
         /// </returns>
-        public virtual ISet<IReportingTaxonomyObject> GetReportingTaxonomyObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        public override ISet<IReportingTaxonomyObject> GetReportingTaxonomyObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
             return this._reportingTaxonomyExtractor.FilterResults(this._sdmxObjects.GetReportingTaxonomys(xref), returnLatest, returnStub);
         }
@@ -1797,7 +1780,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// Set of sdmxObjects that match the search criteria
         /// </returns>
-        public virtual ISet<IStructureSetObject> GetStructureSetObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        public override ISet<IStructureSetObject> GetStructureSetObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
             return this._structureSetExtractor.FilterResults(this._sdmxObjects.GetStructureSets(xref), returnLatest, returnStub);
         }
