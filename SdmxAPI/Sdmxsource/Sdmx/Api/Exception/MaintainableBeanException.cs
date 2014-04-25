@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// The version 3.
         /// </param>
         public MaintainableBeanException(Exception exception, SdmxStructureType structureEnumType, string agencyId, string id, string version)
-            : base(exception, "Error with maintainable artefact of type '" + structureEnumType.GetType() + "' and identifiers '"
+            : base(exception, "Error with maintainable artefact of type '" + structureEnumType.Type + "' and identifiers '"
                    + GetAgencyId(agencyId) + ":" + GetId(id) + "(" + GetVersion(version) + ")'")
         {
             this._agencyId = agencyId;
