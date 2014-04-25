@@ -54,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 IDictionary<string, IStructureReference> measureDimensionCodelistMapping = crossSectionalDataStructure.MeasureDimensionCodelistMapping;
                 IStructureReference cocneptSchemeRef = new StructureReferenceImpl(
                     crossSectionalMeasureConceptRef.MaintainableReference, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme));
-                measureDimensionCodelistMapping.Add(measureDim.Id, measureDim.Representation.Representation);
+                measureDimensionCodelistMapping.Add(measureDim.Id ?? measureDim.ConceptRef.ChildReference.Id, measureDim.Representation.Representation);
                 measureDim.Representation.Representation = cocneptSchemeRef;
             }
         }
