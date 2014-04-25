@@ -21,6 +21,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     using Estat.Sri.SdmxXmlConstants;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
@@ -300,10 +301,11 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
 
             // XS
-            AddCrossSectionalAttach(conceptRef, parent.CrossSectionalAttachDataSet, AttributeNameTable.crossSectionalAttachDataSet, attributes);
-            AddCrossSectionalAttach(conceptRef, parent.CrossSectionalAttachGroup, AttributeNameTable.crossSectionalAttachGroup, attributes);
-            AddCrossSectionalAttach(conceptRef, parent.CrossSectionalAttachSection, AttributeNameTable.crossSectionalAttachSection, attributes);
-            AddCrossSectionalAttach(conceptRef, parent.CrossSectionalAttachObservation, AttributeNameTable.crossSectionalAttachObservation, attributes);
+            var id = component.Id ?? conceptRef;
+            AddCrossSectionalAttach(id, parent.CrossSectionalAttachDataSet, AttributeNameTable.crossSectionalAttachDataSet, attributes);
+            AddCrossSectionalAttach(id, parent.CrossSectionalAttachGroup, AttributeNameTable.crossSectionalAttachGroup, attributes);
+            AddCrossSectionalAttach(id, parent.CrossSectionalAttachSection, AttributeNameTable.crossSectionalAttachSection, attributes);
+            AddCrossSectionalAttach(id, parent.CrossSectionalAttachObservation, AttributeNameTable.crossSectionalAttachObservation, attributes);
         }
 
         /// <summary>
@@ -355,7 +357,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.TimeDimension))
             {
-                var timeDimension = new DimensionMutableCore { TimeDimension = true };
+                var timeDimension = new DimensionMutableCore { TimeDimension = true, Id = DimensionObject.TimeDimensionFixedId };
                 ParseAttributes(parent, timeDimension, this.Attributes);
                 parent.AddDimension(timeDimension);
                 actions = this.BuildElementActions(timeDimension, this.HandleChildElements, DoNothing);
