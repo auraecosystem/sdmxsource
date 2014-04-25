@@ -70,6 +70,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TestLoadSdmxMlPart.cs" />
     <Compile Include="TestNameTableCache.cs" />
+    <Compile Include="TestSdmxException.cs" />
     <Compile Include="TestSdmxObjectCore.cs" />
     <Compile Include="TestSdmxStructureMutableParser.cs" />
     <Compile Include="TestSdmxStructureBase.cs" />
