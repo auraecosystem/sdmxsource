@@ -193,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
 	    /// The arguments
 	    /// </param>
 	    public SdmxException(Exception nestedException, SdmxErrorCode errorCode, ExceptionCode code, params object[] args)
-            : base(nestedException != null ? nestedException.Message : null, nestedException)
+            : base(nestedException != null ? nestedException.Message : errorCode != null ? errorCode.ErrorString : null, nestedException)
         {
 		    this._exception = nestedException;
 		    this._errorCode = errorCode;
