@@ -59,6 +59,9 @@
     <Reference Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="GuideTests\Chapter1\Chapter1WritingStructures.cs" />
+    <Compile Include="GuideTests\Chapter1\SdmxFileWriter.cs" />
+    <Compile Include="GuideTests\Chapter1\StructuresCreator.cs" />
     <Compile Include="GuideTests\ReadingStructures.cs" />
     <Compile Include="GuideTests\ResolveStructures.cs" />
     <Compile Include="GuideTests\TestGuideSamples.cs" />
