@@ -121,15 +121,23 @@ namespace SdmxApiTests
         /// <param name="expectedResult">
         /// The expected result
         /// </param>
-        [TestCase("tests/v20/DataQuery/empty-query.xml", -1)]
-        [TestCase("tests/v20/DataQuery/defaultLimit.xml", 5)]
-        [TestCase("tests/v20/DataQuery/defaultLimit2.xml", 1002)]
-        [TestCase("tests/v20/DataQuery/TC-1.3.1.1_SSTSCONS_PROD_QT_TimeRange_Q.xml", -1)]
-        public void TestDataQueryParserManageDefaultLimit(string file, int expectedResult)
+        /// <param name="dataflowFile">
+        /// The dataflow file
+        /// </param>
+        /// <param name="dsdFile">
+        /// The dsd file
+        /// </param>
+        [TestCase("tests/v20/DataQuery/empty-query.xml", -1, "tests/v20/DUMMY_CPI_DATAFLOW1.xml", "tests/v20/ESTAT_CPI_v1.0.xml")]
+        [TestCase("tests/v20/DataQuery/defaultLimit.xml", 5, "tests/v20/DUMMY_CPI_DATAFLOW1.xml", "tests/v20/ESTAT_CPI_v1.0.xml")]
+        [TestCase("tests/v20/DataQuery/defaultLimit2.xml", 1002, "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.1.1_SSTSCONS_PROD_QT_TimeRange_Q.xml", -1, "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        public void TestDataQueryParserManageDefaultLimit(string file, int expectedResult, string dataflowFile, string dsdFile)
         {
+            var retrievalManager = this.GetSdmxObjectRetrievalManager(dataflowFile, dsdFile);
+
             using (var fileReadableDataLocation = new FileReadableDataLocation(file))
             {
-                IList<IDataQuery> dataQuery = this.dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, this.beanRetrivalManager.Object);
+                IList<IDataQuery> dataQuery = this.dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, retrievalManager);
                 Assert.IsNotEmpty(dataQuery);
                 Assert.AreEqual(1, dataQuery.Count);
                 IDataQuery query = dataQuery[0];
@@ -146,12 +154,20 @@ namespace SdmxApiTests
         /// <param name="file">
         /// The file.
         /// </param>
-        [TestCase("tests/v20/DataQuery/empty-query.xml")]
-        public void TestDataQueryParserManagerEmpty(string file)
+        /// <param name="dataflowFile">
+        /// The dataflow file.
+        /// </param>
+        /// <param name="dsdFile">
+        /// The dsd file.
+        /// </param>
+        [TestCase("tests/v20/DataQuery/empty-query.xml", "tests/v20/DUMMY_CPI_DATAFLOW1.xml", "tests/v20/ESTAT_CPI_v1.0.xml")]
+        public void TestDataQueryParserManagerEmpty(string file, string dataflowFile, string dsdFile)
         {
+            var retrievalManager = this.GetSdmxObjectRetrievalManager(dataflowFile, dsdFile);
+
             using (var fileReadableDataLocation = new FileReadableDataLocation(file))
             {
-                IList<IDataQuery> dataQuery = this.dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, this.beanRetrivalManager.Object);
+                IList<IDataQuery> dataQuery = this.dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, retrievalManager);
                 Assert.IsNotEmpty(dataQuery);
                 Assert.AreEqual(1, dataQuery.Count);
                 IDataQuery query = dataQuery[0];
@@ -227,33 +243,34 @@ namespace SdmxApiTests
                 Assert.IsNotEmpty(dataQuery);
             }
         }
-        [TestCase("tests/v20/DataQuery/TC-1.3.1.2_SSTSCONS_PROD_QT_StartTime_Q.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.2.1_SSTSCONS_PROD_MT_TimeRange_M.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.2.2_SSTSCONS_PROD_MT_StartTime_M.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.2.3_SSTSCONS_PROD_MT_Time_M.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.3.1_SSTSCONS_PROD_QT2_TimeRange_Q.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.3.2_SSTSCONS_PROD_QT2_StartTime_Q.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.3.3_SSTSCONS_PROD_QT2_Time_Q.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.4.1_SSTSCONS_PROD_MT2_TimeRange_M.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.4.2_SSTSCONS_PROD_MT2_StartTime_M.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.5.1_SSTSCONS_PROD_DT_Q_TimeRange_Q.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.6.1_SSTSCONS_PROD_DT_M_TimeRange_M.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.7.1_SSTSCONS_PROD_DT_A_TimeRange_A.xml")]
-        [TestCase("tests/v20/DataQuery/TC-2.1_DEMOGRAPHY_RQ_LargeTimeRange.xml")]
-        [TestCase("tests/v20/DataQuery/TC-2.2_DEMOGRAPHY_RQ_complexConstraints.xml")]
-        [TestCase("tests/v20/DataQuery/TC-2.3_DEMOGRAPHY_RQ_noData.xml")]
-        [TestCase("tests/v20/DataQuery/TC-4.1_CENSUSHUB_TEST_Q_Complex query.xml")]
-        [TestCase("tests/v20/DataQuery/TC-7.1.1_CPI_PCAXIS_AllCountryRows.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.1.1_SSTSCONS_PROD_A_DimsClauses.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.1.2_SSTSCONS_PROD_A_DimsAttsClauses.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.1.3_SSTSCONS_PROD_A_NoData.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.2.1_SSTSCONS_PROD_QT_TRANS.xml")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.1.1_SSTSCONS_PROD_QT_TimeRange_Q.xml")]
-        public void TestDataQueryWriterV20(string file)
+        [TestCase("tests/v20/DataQuery/TC-1.3.1.2_SSTSCONS_PROD_QT_StartTime_Q.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.2.1_SSTSCONS_PROD_MT_TimeRange_M.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.2.2_SSTSCONS_PROD_MT_StartTime_M.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.2.3_SSTSCONS_PROD_MT_Time_M.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.3.1_SSTSCONS_PROD_QT2_TimeRange_Q.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.3.2_SSTSCONS_PROD_QT2_StartTime_Q.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.3.3_SSTSCONS_PROD_QT2_Time_Q.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.4.1_SSTSCONS_PROD_MT2_TimeRange_M.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.4.2_SSTSCONS_PROD_MT2_StartTime_M.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.5.1_SSTSCONS_PROD_DT_Q_TimeRange_Q.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.6.1_SSTSCONS_PROD_DT_M_TimeRange_M.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.7.1_SSTSCONS_PROD_DT_A_TimeRange_A.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-2.1_DEMOGRAPHY_RQ_LargeTimeRange.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+DEMOGRAPHY+3.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-2.2_DEMOGRAPHY_RQ_complexConstraints.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+DEMOGRAPHY+3.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-2.3_DEMOGRAPHY_RQ_noData.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+DEMOGRAPHY+3.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-4.1_CENSUSHUB_TEST_Q_Complex query.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+CENSUSHUB+2.0_fixed.xml")]
+        [TestCase("tests/v20/DataQuery/TC-7.1.1_CPI_PCAXIS_AllCountryRows.xml", "tests/v20/DUMMY_CPI_DATAFLOW1.xml", "tests/v20/ESTAT_CPI_v1.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.1.1_SSTSCONS_PROD_A_DimsClauses.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.1.2_SSTSCONS_PROD_A_DimsAttsClauses.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.1.3_SSTSCONS_PROD_A_NoData.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.2.1_SSTSCONS_PROD_QT_TRANS.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.1.1_SSTSCONS_PROD_QT_TimeRange_Q.xml", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        public void TestDataQueryWriterV20(string file, string dataflowFile, string dsdFile)
         {
+            var retrievalManager = this.GetSdmxObjectRetrievalManager(dataflowFile, dsdFile);
             using (var fileReadableDataLocation = new FileReadableDataLocation(file))
             {
-                IList<IDataQuery> dataQuery = this.dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, this.beanRetrivalManager.Object);
+                IList<IDataQuery> dataQuery = this.dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, retrievalManager);
                 Assert.IsNotEmpty(dataQuery);
                 IDataQueryFactory factory = new DataQueryFactory();
                 IDataQueryBuilder<XDocument> builder = factory.GetDataQueryBuilder(new QueryMessageV2Format());
@@ -284,42 +301,50 @@ namespace SdmxApiTests
         /// <param name="endTime">
         /// The end time.
         /// </param>
-        [TestCase("tests/v20/DataQuery/TC-1.1.1_SSTSCONS_PROD_A_DimsClauses.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020 OR NS0030))", null, null)]
-        [TestCase("tests/v20/DataQuery/TC-1.1.2_SSTSCONS_PROD_A_DimsAttsClauses.xml", "(REF_AREA = (IT) AND OBS_CONF = (F) AND STS_ACTIVITY = (NS0020 OR NS0030))", null, null)]
-        [TestCase("tests/v20/DataQuery/TC-1.1.3_SSTSCONS_PROD_A_NoData.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (AAANS0020 OR BBBNS0030))", null, null)]
-        [TestCase("tests/v20/DataQuery/TC-1.2.1_SSTSCONS_PROD_QT_TRANS.xml", 
-            "(REF_AREA = (IT) AND FREQ = (Q) AND OBS_CONF = (F) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q1 AND  Date <= 2006-Q2)", "2005-Q1", "2006-Q2")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.1.1_SSTSCONS_PROD_QT_TimeRange_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q1 AND  Date <= 2006-Q2)", 
-            "2005-Q1", "2006-Q2")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.1.2_SSTSCONS_PROD_QT_StartTime_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q2)", "2005-Q2", null)]
-        [TestCase("tests/v20/DataQuery/TC-1.3.2.1_SSTSCONS_PROD_MT_TimeRange_M.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020) AND  Date >= 2005-01 AND  Date <= 2005-06)", "2005-01", "2005-06")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.2.2_SSTSCONS_PROD_MT_StartTime_M.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020) AND  Date >= 2005-05)", "2005-05", null)]
-        [TestCase("tests/v20/DataQuery/TC-1.3.2.3_SSTSCONS_PROD_MT_Time_M.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020) AND  Date >= 2005-01 AND Date <= 2005-01)", "2005-01", "2005-01")]
+        /// <param name="dataflowFile">
+        /// The dataflow file.
+        /// </param>
+        /// <param name="dsdFile">
+        /// The dsd file.
+        /// </param>
+        [TestCase("tests/v20/DataQuery/TC-1.1.1_SSTSCONS_PROD_A_DimsClauses.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020 OR NS0030))", null, null, "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.1.2_SSTSCONS_PROD_A_DimsAttsClauses.xml", "(REF_AREA = (IT) AND OBS_CONF = (F) AND STS_ACTIVITY = (NS0020 OR NS0030))", null, null, "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.1.3_SSTSCONS_PROD_A_NoData.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (AAANS0020 OR BBBNS0030))", null, null, "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.2.1_SSTSCONS_PROD_QT_TRANS.xml",
+            "(REF_AREA = (IT) AND FREQ = (Q) AND OBS_CONF = (F) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q1 AND  Date <= 2006-Q2)", "2005-Q1", "2006-Q2", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.1.1_SSTSCONS_PROD_QT_TimeRange_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q1 AND  Date <= 2006-Q2)",
+            "2005-Q1", "2006-Q2", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.1.2_SSTSCONS_PROD_QT_StartTime_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q2)", "2005-Q2", null, "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.2.1_SSTSCONS_PROD_MT_TimeRange_M.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020) AND  Date >= 2005-01 AND  Date <= 2005-06)", "2005-01", "2005-06", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.2.2_SSTSCONS_PROD_MT_StartTime_M.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020) AND  Date >= 2005-05)", "2005-05", null, "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.2.3_SSTSCONS_PROD_MT_Time_M.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020) AND  Date >= 2005-01 AND Date <= 2005-01)", "2005-01", "2005-01", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
         [TestCase("tests/v20/DataQuery/TC-1.3.3.1_SSTSCONS_PROD_QT2_TimeRange_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q1 AND  Date <= 2006-Q2)"
-            , "2005-Q1", "2006-Q2")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.3.2_SSTSCONS_PROD_QT2_StartTime_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q2)", "2005-Q2", null)]
-        [TestCase("tests/v20/DataQuery/TC-1.3.3.3_SSTSCONS_PROD_QT2_Time_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q2 AND Date <= 2005-Q2)", 
-            "2005-Q2", "2005-Q2")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.4.1_SSTSCONS_PROD_MT2_TimeRange_M.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020) AND  Date >= 2005-01 AND  Date <= 2005-06)", "2005-01", "2005-06")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.4.2_SSTSCONS_PROD_MT2_StartTime_M.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020) AND  Date >= 2005-05)", "2005-05", null)]
-        [TestCase("tests/v20/DataQuery/TC-1.3.5.1_SSTSCONS_PROD_DT_Q_TimeRange_Q.xml", 
-            "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q2 AND  Date <= 2005-Q4)", "2005-Q2", "2005-Q4")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.6.1_SSTSCONS_PROD_DT_M_TimeRange_M.xml", 
-            "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-02 AND  Date <= 2005-12)", "2005-02", "2005-12")]
-        [TestCase("tests/v20/DataQuery/TC-1.3.7.1_SSTSCONS_PROD_DT_A_TimeRange_A.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005 AND  Date <= 2006)", 
-            "2005", "2006")]
-        [TestCase("tests/v20/DataQuery/TC-2.1_DEMOGRAPHY_RQ_LargeTimeRange.xml", "( Date >= 1920-01 AND  Date <= 1940-01)", "1920-01", "1940-01")]
-        [TestCase("tests/v20/DataQuery/TC-2.2_DEMOGRAPHY_RQ_complexConstraints.xml", "(FREQ = (A) AND SEX = (F OR M) AND COUNTRY = (ES OR GR OR HU OR DE) AND Date >= 1920-01 AND  Date <= 1940-01)", 
-            "1920-01", "1940-01")]
-        [TestCase("tests/v20/DataQuery/TC-2.3_DEMOGRAPHY_RQ_noData.xml", "(FREQ = (A) AND SEX = (F OR M) AND COUNTRY = (KAKOSALESI) AND  Date >= 1920-01 AND Date <= 1940-01)", "1920-01", "1940-01")]
-        [TestCase("tests/v20/DataQuery/TC-4.1_CENSUSHUB_TEST_Q_Complex query.xml", 
-            "(SEX = (001 OR 002) AND AGE = (TOT OR 008 OR 010 OR 012) AND CAS = (TOT OR 003 OR 004 OR NST) AND GEO = (CZ OR CZ01 OR CZ02 OR CZ03 OR CZ032))", null, null)]
-        [TestCase("tests/v20/DataQuery/TC-7.1.1_CPI_PCAXIS_AllCountryRows.xml", "(REF_AREA = (ES))", null, null)]
-        public void TestDataQueryParserManagerV20Deep(string file, string expectedResult, string startTime, string endTime)
+            , "2005-Q1", "2006-Q2", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.3.2_SSTSCONS_PROD_QT2_StartTime_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q2)", "2005-Q2", null, "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.3.3_SSTSCONS_PROD_QT2_Time_Q.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q2 AND Date <= 2005-Q2)",
+            "2005-Q2", "2005-Q2", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.4.1_SSTSCONS_PROD_MT2_TimeRange_M.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020) AND  Date >= 2005-01 AND  Date <= 2005-06)", "2005-01", "2005-06", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.4.2_SSTSCONS_PROD_MT2_StartTime_M.xml", "(REF_AREA = (IT) AND STS_ACTIVITY = (NS0020) AND  Date >= 2005-05)", "2005-05", null, "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.5.1_SSTSCONS_PROD_DT_Q_TimeRange_Q.xml",
+            "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-Q2 AND  Date <= 2005-Q4)", "2005-Q2", "2005-Q4", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.6.1_SSTSCONS_PROD_DT_M_TimeRange_M.xml",
+            "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005-02 AND  Date <= 2005-12)", "2005-02", "2005-12", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-1.3.7.1_SSTSCONS_PROD_DT_A_TimeRange_A.xml", "(REF_AREA = (IT) AND FREQ = (Q) AND STS_ACTIVITY = (NS0020 OR NS0030) AND  Date >= 2005 AND  Date <= 2006)",
+            "2005", "2006", "tests/v20/dataflows.xml", "tests/v20/ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-2.1_DEMOGRAPHY_RQ_LargeTimeRange.xml", "( Date >= 1920-01 AND  Date <= 1940-01)", "1920-01", "1940-01", "tests/v20/dataflows.xml", "tests/v20/ESTAT+DEMOGRAPHY+3.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-2.2_DEMOGRAPHY_RQ_complexConstraints.xml", "(FREQ = (A) AND SEX = (F OR M) AND COUNTRY = (ES OR GR OR HU OR DE) AND Date >= 1920-01 AND  Date <= 1940-01)",
+            "1920-01", "1940-01", "tests/v20/dataflows.xml", "tests/v20/ESTAT+DEMOGRAPHY+3.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-2.3_DEMOGRAPHY_RQ_noData.xml", "(FREQ = (A) AND SEX = (F OR M) AND COUNTRY = (KAKOSALESI) AND  Date >= 1920-01 AND Date <= 1940-01)", "1920-01", "1940-01", "tests/v20/dataflows.xml", "tests/v20/ESTAT+DEMOGRAPHY+3.0.xml")]
+        [TestCase("tests/v20/DataQuery/TC-4.1_CENSUSHUB_TEST_Q_Complex query.xml",
+            "(SEX = (001 OR 002) AND AGE = (TOT OR 008 OR 010 OR 012) AND CAS = (TOT OR 003 OR 004 OR NST) AND GEO = (CZ OR CZ01 OR CZ02 OR CZ03 OR CZ032))", null, null, "tests/v20/dataflows.xml", "tests/v20/ESTAT+CENSUSHUB+2.0_fixed.xml")]
+        [TestCase("tests/v20/DataQuery/TC-7.1.1_CPI_PCAXIS_AllCountryRows.xml", "(REF_AREA = (ES))", null, null, "tests/v20/DUMMY_CPI_DATAFLOW1.xml", "tests/v20/ESTAT_CPI_v1.0.xml")]
+        public void TestDataQueryParserManagerV20Deep(string file, string expectedResult, string startTime, string endTime, string dataflowFile, string dsdFile)
         {
+            var retrievalManager = this.GetSdmxObjectRetrievalManager(dataflowFile, dsdFile);
+
             using (var fileReadableDataLocation = new FileReadableDataLocation(file))
             {
-                IList<IDataQuery> dataQuery = this.dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, this.beanRetrivalManager.Object);
+                IList<IDataQuery> dataQuery = this.dataQueryParseManager.BuildDataQuery(fileReadableDataLocation, retrievalManager);
                 Assert.IsNotEmpty(dataQuery);
                 Assert.AreEqual(1, dataQuery.Count);
                 IDataQuery query = dataQuery[0];
