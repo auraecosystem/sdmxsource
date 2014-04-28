@@ -15,12 +15,20 @@ namespace Chapter2ReadingStructures
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
 
+    using SdmxSourceGuideSupportingCode;
+
     /// <summary>
     /// Test unit for <see cref="ReadingStructures"/>
     /// </summary>
     [TestFixture]
     public class TestGuideSamples
     {
+        private StructuresCreator _creator;
+
+        public TestGuideSamples()
+        {
+            _creator = new StructuresCreator();
+        }
 
         /// <summary>
         /// Test unit for <see cref="ReadingStructures.readStructures"/> 
@@ -42,6 +50,39 @@ namespace Chapter2ReadingStructures
         {
             ResolveStructures resolv = new ResolveStructures();
             resolv.resolveStructures(dependencies, structure, SdmxSchemaEnumType.VersionTwoPointOne);
+        }
+
+        [Test]
+        public void TestBuildAgency()
+        {
+            var agencyScheme = this._creator.BuildAgencyScheme();
+            Assert.NotNull(agencyScheme);
+            Assert.IsNotEmpty(agencyScheme.Items);
+        }
+
+        [Test]
+        public void TestBuildConceptScheme()
+        {
+            var artefact = this._creator.BuildConceptScheme();
+            Assert.NotNull(artefact);
+            Assert.IsNotEmpty(artefact.Items);
+        }
+
+        [Test]
+        public void TestBuildCountryCodelist()
+        {
+            var artefact = this._creator.BuildCountryCodelist();
+            Assert.NotNull(artefact);
+            Assert.IsNotEmpty(artefact.Items);
+        }
+
+        [Test]
+        public void BuildDataStructure()
+        {
+            var artefact = this._creator.BuildDataStructure();
+            Assert.NotNull(artefact);
+            Assert.IsNotEmpty(artefact.Components);
+            Assert.IsNotEmpty(artefact.GetDimensions());
         }
     }
 }

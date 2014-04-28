@@ -18,6 +18,8 @@ namespace Org.Sdmxsource.Util.ResourceBundle
     using System.Linq;
     using System.Resources;
 
+    using log4net;
+
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
@@ -30,6 +32,11 @@ namespace Org.Sdmxsource.Util.ResourceBundle
     public class MessageDecoder : IMessageResolver
     {
         #region Static Fields
+
+        /// <summary>
+        /// The _log
+        /// </summary>
+        private static readonly ILog _log = LogManager.GetLogger(typeof(MessageDecoder));
 
         private static ResourceManager _messageSource;
 
@@ -164,10 +171,12 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         /// <returns>
         /// The message
         /// </returns>
-        public string ResolveMessage(string messageCode, CultureInfo locale, params object[] args) {
+        public string ResolveMessage(string messageCode, CultureInfo locale, params object[] args)
+        {
+            string format = null;
             try
             {
-                var format = GetString(messageCode, locale);
+                format = GetString(messageCode, locale);
                 if (args != null && args.Length > 0)
                 {
                     if (format != null)
@@ -185,9 +194,17 @@ namespace Org.Sdmxsource.Util.ResourceBundle
 
                 return messageCode;
             }
+            catch (FormatException th)
+            {
+                _log.ErrorFormat(CultureInfo.InvariantCulture, "{0} - {1} - {2} - {3}", messageCode, format, locale, args);
+                _log.Error("While ResolveMessage", th);
+                return string.Format("{0} - {1}", messageCode, format ?? string.Empty);
+            }
             catch (Exception th) 
             {
-                return messageCode + " - " + th.Message;
+                _log.ErrorFormat(CultureInfo.InvariantCulture, "{0} - {1} - {2} - {3}", messageCode, format, locale, args);
+                _log.Error("While ResolveMessage", th);
+                return messageCode;
             }
         }
 
