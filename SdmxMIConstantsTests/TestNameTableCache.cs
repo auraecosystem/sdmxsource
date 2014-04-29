@@ -6,7 +6,7 @@
 //   Test unit for <see cref="NameTableCache" />
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace SdmxApiTests
+namespace SdmxMlConstantsTests
 {
     using Estat.Sri.SdmxXmlConstants;
 

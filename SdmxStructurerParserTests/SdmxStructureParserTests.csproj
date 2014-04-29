@@ -50,6 +50,8 @@
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TestDataQueryParser.cs" />
+    <Compile Include="TestSdmxV20ToV21.cs" />
+    <Compile Include="TestsQueryParsingManager.cs" />
     <Compile Include="TestStructureWorkspace.cs" />
     <Compile Include="TestStructureWritingManager.cs" />
   </ItemGroup>

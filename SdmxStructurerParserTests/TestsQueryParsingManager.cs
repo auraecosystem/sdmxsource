@@ -6,7 +6,7 @@
 //   The tests query parsing manager.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace SdmxApiTests
+namespace SdmxStructureParserTests
 {
     using System.Collections.Generic;
 

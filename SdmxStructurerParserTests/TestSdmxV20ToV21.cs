@@ -6,7 +6,7 @@
 //   Test unit for <see cref="StructureWritingManager" />
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace SdmxApiTests
+namespace SdmxStructureParserTests
 {
     using System.Globalization;
     using System.IO;
