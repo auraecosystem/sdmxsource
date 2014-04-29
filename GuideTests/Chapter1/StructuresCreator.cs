@@ -9,7 +9,7 @@
 //   Description of Class1.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace SdmxSourceGuideSupportingCode
+namespace GuideTests.Chapter1
 {
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;

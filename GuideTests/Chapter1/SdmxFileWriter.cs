@@ -9,7 +9,7 @@
 //   Description of SdmxFileWriter.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace SdmxSourceGuideSupportingCode
+namespace GuideTests.Chapter1
 {
     using System.IO;
 

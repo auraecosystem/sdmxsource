@@ -71,6 +71,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxEdiDataWriterTests", "S
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxMlConstantsTests", "SdmxMIConstantsTests\SdmxMlConstantsTests.csproj", "{ECD5DBAB-9C77-43B1-BAAA-F649E030651F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GuideTests", "GuideTests\GuideTests.csproj", "{6F4A2092-E4D4-415C-8995-82992F562858}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -239,6 +241,12 @@ Global
 		{ECD5DBAB-9C77-43B1-BAAA-F649E030651F}.DebugTest|Any CPU.Build.0 = Debug|Any CPU
 		{ECD5DBAB-9C77-43B1-BAAA-F649E030651F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{ECD5DBAB-9C77-43B1-BAAA-F649E030651F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6F4A2092-E4D4-415C-8995-82992F562858}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6F4A2092-E4D4-415C-8995-82992F562858}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6F4A2092-E4D4-415C-8995-82992F562858}.DebugTest|Any CPU.ActiveCfg = Debug|Any CPU
+		{6F4A2092-E4D4-415C-8995-82992F562858}.DebugTest|Any CPU.Build.0 = Debug|Any CPU
+		{6F4A2092-E4D4-415C-8995-82992F562858}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6F4A2092-E4D4-415C-8995-82992F562858}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

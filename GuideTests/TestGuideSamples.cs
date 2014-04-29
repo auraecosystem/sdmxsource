@@ -8,14 +8,16 @@
 // </copyright>
 // -----------------------------------------------------------------------
 
-namespace Chapter2ReadingStructures
+
+
+namespace GuideTests
 {
 
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
 
-    using SdmxSourceGuideSupportingCode;
+    using GuideTests.Chapter1;
 
     /// <summary>
     /// Test unit for <see cref="ReadingStructures"/>
