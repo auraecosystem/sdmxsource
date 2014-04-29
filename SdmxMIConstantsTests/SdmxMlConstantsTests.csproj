@@ -8,8 +8,8 @@
     <ProjectGuid>{ECD5DBAB-9C77-43B1-BAAA-F649E030651F}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>SdmxMIConstantsTests</RootNamespace>
-    <AssemblyName>SdmxMIConstantsTests</AssemblyName>
+    <RootNamespace>SdmxMlConstantsTests</RootNamespace>
+    <AssemblyName>SdmxMlConstantsTests</AssemblyName>
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>

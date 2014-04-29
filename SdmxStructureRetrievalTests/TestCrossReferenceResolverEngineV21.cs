@@ -6,7 +6,7 @@
 //   The test cross reference resolver engine v 21.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace SdmxApiTests
+namespace SdmxStructureRetrievalTests
 {
     using System.Collections.Generic;
     using System.Linq;

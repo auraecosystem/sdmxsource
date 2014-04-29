@@ -8,8 +8,8 @@
     <ProjectGuid>{E9345310-F740-4A22-9354-DB09C35E7C46}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>SdmxStructurerParserTests</RootNamespace>
-    <AssemblyName>SdmxStructurerParserTests</AssemblyName>
+    <RootNamespace>SdmxStructureParserTests</RootNamespace>
+    <AssemblyName>SdmxStructureParserTests</AssemblyName>
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
