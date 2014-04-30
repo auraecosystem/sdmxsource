@@ -124,7 +124,9 @@ namespace SdmxStructureRetrievalTests
             }
 
             beanRetrivalManager.Setup(m => m.GetMaintainableObject<IDataflowObject>(It.IsAny<IMaintainableRefObject>())).Returns(dataflowObject);
+            beanRetrivalManager.Setup(m => m.GetIdentifiableObject<IDataflowObject>(It.IsAny<IStructureReference>())).Returns(dataflowObject);
             beanRetrivalManager.Setup(m => m.GetMaintainableObject<IDataStructureObject>(It.IsAny<IMaintainableRefObject>())).Returns(dataStructureObject);
+            beanRetrivalManager.Setup(m => m.GetIdentifiableObject<IDataStructureObject>(It.IsAny<IStructureReference>())).Returns(dataStructureObject);
         }
 
         /// <summary>
@@ -152,6 +154,7 @@ namespace SdmxStructureRetrievalTests
                 foreach (IMaintainableObject maintainableObject in maintainableObjectSet)
                 {
                     beanRetrivalManager.Setup(m => m.GetMaintainableObject(It.IsAny<IStructureReference>(), false, false)).Returns(maintainableObject);
+                    beanRetrivalManager.Setup(m => m.GetIdentifiableObject(It.IsAny<ICrossReference>())).Returns(maintainableObject);
 
                     IIdentifiableObject ret = crossReferenceResolverEngine.ResolveCrossReference(cross, beanRetrivalManager.Object);
                     Assert.IsNotNull(ret);
