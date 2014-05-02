@@ -21,7 +21,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model
     /// <summary>
     /// TODO
     /// </summary>
-    public class SdmxDataQueryFormat : IDataQueryFormat<SdmxDataQueryFormat>
+    /// <typeparam name="T">
+    /// The type of the output
+    /// </typeparam>
+    public class SdmxDataQueryFormat<T> : IDataQueryFormat<T>
     {
 
         #region Fields
@@ -55,7 +58,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model
         #region Public Properties
 
         /// <summary>
-        /// Get the version
+        /// Gets the version
         /// </summary>
         public SdmxSchema Version
         {
@@ -78,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model
         /// </returns>
         public override string ToString()
         {
-            return _version.ToString();
+            return this._version.ToString();
         }
 
         #endregion
