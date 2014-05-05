@@ -174,19 +174,109 @@ namespace SdmxQueryBuilderTests
                 AgencyId = agency,
                 Version =version,
             };
-            string request = GetStructureQueryFormat(dataflowRef, version);
+            string request = GetStructureQueryFormat(dataflowRef, version, StructureQueryDetailEnumType.Full, StructureReferenceDetailEnumType.None);
             Assert.IsNotNull(request);
             Assert.AreEqual(request, expectedResult);
-            
+
         }
 
-        private string  GetStructureQueryFormat(IStructureReference dataflowRef, string version)
+        /// <summary>
+        /// Test unit for <see cref="TestRestStructureQueryExpectedResultTest2"/>
+        /// </summary>
+        /// <param name="agency">
+        /// The agency.
+        /// </param>
+        /// <param name="id">
+        /// The id.
+        /// </param>
+        /// <param name="version">
+        /// The version.
+        /// </param>
+        /// <param name="expectedResult">
+        /// The expected result.
+        /// </param>
+        /// <param name="structureQueryDetail">
+        /// The structure query detail.
+        /// </param>
+        /// <param name="structureReferenceDetail">
+        /// The structure reference detail.
+        /// </param>
+        [TestCase(null, null, null, "dataflow/all/all/latest/?references=all&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.All)]
+        [TestCase(null, null, "1.0", "dataflow/all/all/1.0/?references=all&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.All)]
+        [TestCase(null, "TEST", null, "dataflow/all/TEST/latest/?references=all&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.All)]
+        [TestCase(null, "TEST", "1.0", "dataflow/all/TEST/1.0/?references=all&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.All)]
+        [TestCase("AGENCY", "TEST", null, "dataflow/AGENCY/TEST/latest/?references=all&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.All)]
+        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=all&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.All)]
+
+        [TestCase(null, null, null, "dataflow/all/all/latest/?references=children&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Children)]
+        [TestCase(null, null, "1.0", "dataflow/all/all/1.0/?references=children&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Children)]
+        [TestCase(null, "TEST", null, "dataflow/all/TEST/latest/?references=children&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Children)]
+        [TestCase(null, "TEST", "1.0", "dataflow/all/TEST/1.0/?references=children&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Children)]
+        [TestCase("AGENCY", "TEST", null, "dataflow/AGENCY/TEST/latest/?references=children&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Children)]
+        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=children&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Children)]
+
+        [TestCase(null, null, null, "dataflow/all/all/latest/?references=none&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Null)]
+        [TestCase(null, null, "1.0", "dataflow/all/all/1.0/?references=none&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Null)]
+        [TestCase(null, "TEST", null, "dataflow/all/TEST/latest/?references=none&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Null)]
+        [TestCase(null, "TEST", "1.0", "dataflow/all/TEST/1.0/?references=none&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Null)]
+        [TestCase("AGENCY", "TEST", null, "dataflow/AGENCY/TEST/latest/?references=none&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Null)]
+        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=none&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Null)]
+
+        [TestCase(null, null, null, "dataflow/all/all/latest/?references=parents&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Parents)]
+        [TestCase(null, null, "1.0", "dataflow/all/all/1.0/?references=parents&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Parents)]
+        [TestCase(null, "TEST", null, "dataflow/all/TEST/latest/?references=parents&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Parents)]
+        [TestCase(null, "TEST", "1.0", "dataflow/all/TEST/1.0/?references=parents&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Parents)]
+        [TestCase("AGENCY", "TEST", null, "dataflow/AGENCY/TEST/latest/?references=parents&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Parents)]
+        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=parents&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Parents)]
+
+        [TestCase("AGENCY", "TEST", null, "dataflow/AGENCY/TEST/latest/?references=parentsandsiblings&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.ParentsSiblings)]
+        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Specific)]
+       
+        [TestCase(null, null, null, "dataflow/all/all/latest/?references=all&detail=full", StructureQueryDetailEnumType.Full, StructureReferenceDetailEnumType.All)]
+        [TestCase(null, null, "1.0", "dataflow/all/all/1.0/?references=children&detail=full", StructureQueryDetailEnumType.Full, StructureReferenceDetailEnumType.Children)]
+        [TestCase(null, "TEST", null, "dataflow/all/TEST/latest/?references=none&detail=full",  StructureQueryDetailEnumType.Full, StructureReferenceDetailEnumType.Null)]
+        [TestCase(null, "TEST", "1.0", "dataflow/all/TEST/1.0/?references=parents&detail=full",  StructureQueryDetailEnumType.Full, StructureReferenceDetailEnumType.Parents)]
+        [TestCase("AGENCY", "TEST", null, "dataflow/AGENCY/TEST/latest/?references=parentsandsiblings&detail=full", StructureQueryDetailEnumType.Full, StructureReferenceDetailEnumType.ParentsSiblings)]
+        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=&detail=full",  StructureQueryDetailEnumType.Full, StructureReferenceDetailEnumType.Specific)]
+
+        [TestCase(null, null, null, "dataflow/all/all/latest/?references=all&detail=full", StructureQueryDetailEnumType.Null, StructureReferenceDetailEnumType.All)]
+        [TestCase(null, null, "1.0", "dataflow/all/all/1.0/?references=children&detail=full", StructureQueryDetailEnumType.Null, StructureReferenceDetailEnumType.Children)]
+        [TestCase(null, "TEST", null, "dataflow/all/TEST/latest/?references=none&detail=full",  StructureQueryDetailEnumType.Null, StructureReferenceDetailEnumType.Null)]
+        [TestCase(null, "TEST", "1.0", "dataflow/all/TEST/1.0/?references=parents&detail=full", StructureQueryDetailEnumType.Null, StructureReferenceDetailEnumType.Parents)]
+        [TestCase("AGENCY", "TEST", null, "dataflow/AGENCY/TEST/latest/?references=parentsandsiblings&detail=full", StructureQueryDetailEnumType.Null, StructureReferenceDetailEnumType.ParentsSiblings)]
+        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=&detail=full", StructureQueryDetailEnumType.Null, StructureReferenceDetailEnumType.Specific)]
+
+        [TestCase(null, null, null, "dataflow/all/all/latest/?references=all&detail=referencedstubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.All)]
+        [TestCase(null, null, "1.0", "dataflow/all/all/1.0/?references=children&detail=referencedstubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.Children)]
+        [TestCase(null, "TEST", null, "dataflow/all/TEST/latest/?references=none&detail=referencedstubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.Null)]
+        [TestCase(null, "TEST", "1.0", "dataflow/all/TEST/1.0/?references=parents&detail=referencedstubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.Parents)]
+        [TestCase("AGENCY", "TEST", null, "dataflow/AGENCY/TEST/latest/?references=parentsandsiblings&detail=referencedstubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.ParentsSiblings)]
+        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=&detail=referencedstubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.Specific)]
+       
+
+        public void TestRestStructureQueryExpectedResultTest2(string agency, string id, string version, string expectedResult, StructureQueryDetailEnumType structureQueryDetail, StructureReferenceDetailEnumType structureReferenceDetail)
+        {
+
+            var dataflowRef = new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow))
+            {
+                MaintainableId = id,
+                AgencyId = agency,
+                Version = version,
+            };
+
+            string request = GetStructureQueryFormat(dataflowRef, version, structureQueryDetail, structureReferenceDetail);
+            Assert.IsNotNull(request);
+            Assert.AreEqual(request, expectedResult);
+
+        }
+
+        private string  GetStructureQueryFormat(IStructureReference dataflowRef, string version,StructureQueryDetailEnumType structureQueryDetail, StructureReferenceDetailEnumType structureReference )
         {
             IStructureQueryFormat<string> structureQueryFormat = new RestQueryFormat();
             IStructureQueryFactory factory = new RestStructureQueryFactory();
             IStructureQueryBuilderManager structureQueryBuilderManager = new StructureQueryBuilderManager(factory);
             bool returnLatest = version == null;
-            IRestStructureQuery structureQuery = new RESTStructureQueryCore(StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full), StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None), null, dataflowRef, returnLatest);
+            IRestStructureQuery structureQuery = new RESTStructureQueryCore(StructureQueryDetail.GetFromEnum(structureQueryDetail), StructureReferenceDetail.GetFromEnum(structureReference), null, dataflowRef, returnLatest);
             string request = structureQueryBuilderManager.BuildStructureQuery(structureQuery, structureQueryFormat);
             return request;
         }
