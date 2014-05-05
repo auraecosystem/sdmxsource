@@ -142,16 +142,16 @@ namespace SdmxQueryBuilderTests
 
         }
 
-        [TestCase(null, null, null)]
-        [TestCase(null, null, "1.0")]
-        [TestCase(null, "TEST", null)]
-        [TestCase(null, "TEST", "1.0")]
-        [TestCase("AGENCY", "TEST", null)]
-        [TestCase("AGENCY", "TEST", "1.0")]
-        [TestCase("AGENCY", "TST", "2.0")]
-        [TestCase("AGNCY", "TEST", "2.0")]
-        [TestCase("AGENCY", "TEST", "2.0")]
-        public void TestRestStructureQuery(string agency, string id, string version)
+        [TestCase(null, null, null, "dataflow/all/all/latest/?references=none&detail=full")]
+        [TestCase(null, null, "1.0", "dataflow/all/all/latest/?references=none&detail=full")]
+        [TestCase(null, "TEST", null, "dataflow/all/TEST/latest/?references=none&detail=full")]
+        [TestCase(null, "TEST", "1.0", "dataflow/all/TEST/latest/?references=none&detail=full")]
+        [TestCase("AGENCY", "TEST", null, "dataflow/AGENCY/TEST/latest/?references=none&detail=full")]
+        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/latest/?references=none&detail=full")]
+        [TestCase("AGENCY", "TST", "2.0", "dataflow/AGENCY/TST/latest/?references=none&detail=full")]
+        [TestCase("AGNCY", "TEST", "2.0", "dataflow/AGNCY/TEST/latest/?references=none&detail=full")]
+        [TestCase("AGENCY", "TEST", "2.0", "dataflow/AGENCY/TEST/latest/?references=none&detail=full")]
+        public void TestRestStructureQuery(string agency, string id, string version, string expectedResult)
         {
 
             var dataflowRef = new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow))
@@ -162,6 +162,7 @@ namespace SdmxQueryBuilderTests
             };
             string request = GetStructureQueryFormat(dataflowRef);
             Assert.IsNotNull(request);
+            Assert.AreEqual(request, expectedResult);
             
         }
 
