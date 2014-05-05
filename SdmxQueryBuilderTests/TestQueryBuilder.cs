@@ -96,7 +96,7 @@ namespace SdmxQueryBuilderTests
         }
 
         /// <summary>
-        /// Test unit for <see cref="TestQueryBuilder"/>
+        /// Test unit for <see cref="TestRestQueryFormat"/>
         /// </summary>
         /// <param name="dsd">
         /// The dsd.
@@ -142,72 +142,28 @@ namespace SdmxQueryBuilderTests
 
         }
 
-
-        [Test]
-        public void TestRestStructureQuery()
+        [TestCase(null, null, null, "dataflow/all/all/latest/?references=none&detail=full")]
+        [TestCase(null, null, "1.0", "dataflow/all/all/latest/?references=none&detail=full")]
+        [TestCase(null, "TEST", null, "dataflow/all/TEST/latest/?references=none&detail=full")]
+        [TestCase(null, "TEST", "1.0", "dataflow/all/TEST/latest/?references=none&detail=full")]
+        [TestCase("AGENCY", "TEST", null, "dataflow/AGENCY/TEST/latest/?references=none&detail=full")]
+        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/latest/?references=none&detail=full")]
+        [TestCase("AGENCY", "TST", "2.0", "dataflow/AGENCY/TST/latest/?references=none&detail=full")]
+        [TestCase("AGNCY", "TEST", "2.0", "dataflow/AGNCY/TEST/latest/?references=none&detail=full")]
+        [TestCase("AGENCY", "TEST", "2.0", "dataflow/AGENCY/TEST/latest/?references=none&detail=full")]
+        public void TestRestStructureQuery(string agency, string id, string version, string expectedResult)
         {
-            //agency, id and version are not null
+
             var dataflowRef = new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow))
             {
-                MaintainableId = "HC01_TYPE_A",
-                AgencyId = "ESTAT",
-                Version = "2.0",
+                MaintainableId = id,
+                AgencyId = agency,
+                Version =version,
             };
             string request = GetStructureQueryFormat(dataflowRef);
             Assert.IsNotNull(request);
-
-            //version null
-            var dataflowRefVersionNull = new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow))
-            {
-                MaintainableId = "HC01_TYPE_A",
-                AgencyId = "ESTAT",
-                Version = null,
-            };
-            string requestVersionNull = GetStructureQueryFormat(dataflowRefVersionNull);
-            Assert.IsNotNull(requestVersionNull);
-
-            //agency null
-            var dataflowRefAgencyNull = new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow))
-            {
-                MaintainableId = "HC01_TYPE_A",
-                AgencyId = null,
-                Version = "2.0",
-            };
-            string requestAgencyNull = GetStructureQueryFormat(dataflowRefAgencyNull);
-            Assert.IsNotNull(requestAgencyNull);
-
-            //agency, id  null
-            var dataflowRefAgencyAndId = new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow))
-            {
-                MaintainableId = null,
-                AgencyId = null,
-                Version = "2.0",
-            };
-            string requestAgencyAndIdNull = GetStructureQueryFormat(dataflowRefAgencyAndId);
-            Assert.IsNotNull(requestAgencyAndIdNull);
-
-            //agency, id and version null
-            var dataflowRefAgencyIdVersionNull = new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow))
-            {
-                MaintainableId = null,
-                AgencyId = null,
-                Version = null,
-            };
-            string requestAgencyIdVersionNull = GetStructureQueryFormat(dataflowRefAgencyIdVersionNull);
-            Assert.IsNotNull(requestAgencyIdVersionNull);
-
-            // id and version null
-            var dataflowRefIdVersionNull = new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow))
-            {
-                MaintainableId = null,
-                AgencyId = "ESTAT",
-                Version = null,
-            };
-            string requestIdVersionNull = GetStructureQueryFormat(dataflowRefIdVersionNull);
-            Assert.IsNotNull(requestIdVersionNull);
-
-       
-   
+            Assert.AreEqual(request, expectedResult);
+            
         }
 
         private string  GetStructureQueryFormat(IStructureReference dataflowRef)
