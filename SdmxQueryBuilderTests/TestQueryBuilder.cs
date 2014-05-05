@@ -7,9 +7,6 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-
 namespace SdmxQueryBuilderTests
 {
     using NUnit.Framework;
@@ -34,6 +31,7 @@ namespace SdmxQueryBuilderTests
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util.Io;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     /// <summary> Test unit class for <see cref="TestQueryBuilder"/> </summary>
     [TestFixture]
@@ -41,7 +39,7 @@ namespace SdmxQueryBuilderTests
     {
 
         /// <summary>
-        /// Test unit for <see cref="TestQueryBuilder"/>
+        /// Test unit for <see cref="TestDownload"/>
         /// </summary>
         /// <param name="dsd">
         /// The dsd.
@@ -142,15 +140,31 @@ namespace SdmxQueryBuilderTests
 
         }
 
+
+        /// <summary>
+        /// Test unit for <see cref="TestRestStructureQuery"/>
+        /// </summary>
+        /// <param name="agency">
+        /// The agency.
+        /// </param>
+        /// <param name="id">
+        /// The id.
+        /// </param>
+        /// <param name="version">
+        /// The version.
+        /// </param>
+        /// <param name="expectedResult">
+        /// The expected result.
+        /// </param>
         [TestCase(null, null, null, "dataflow/all/all/latest/?references=none&detail=full")]
-        [TestCase(null, null, "1.0", "dataflow/all/all/latest/?references=none&detail=full")]
+        [TestCase(null, null, "1.0", "dataflow/all/all/1.0/?references=none&detail=full")]
         [TestCase(null, "TEST", null, "dataflow/all/TEST/latest/?references=none&detail=full")]
-        [TestCase(null, "TEST", "1.0", "dataflow/all/TEST/latest/?references=none&detail=full")]
+        [TestCase(null, "TEST", "1.0", "dataflow/all/TEST/1.0/?references=none&detail=full")]
         [TestCase("AGENCY", "TEST", null, "dataflow/AGENCY/TEST/latest/?references=none&detail=full")]
-        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/latest/?references=none&detail=full")]
-        [TestCase("AGENCY", "TST", "2.0", "dataflow/AGENCY/TST/latest/?references=none&detail=full")]
-        [TestCase("AGNCY", "TEST", "2.0", "dataflow/AGNCY/TEST/latest/?references=none&detail=full")]
-        [TestCase("AGENCY", "TEST", "2.0", "dataflow/AGENCY/TEST/latest/?references=none&detail=full")]
+        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=none&detail=full")]
+        [TestCase("AGENCY", "TST", "2.0", "dataflow/AGENCY/TST/2.0/?references=none&detail=full")]
+        [TestCase("AGNCY", "TEST", "2.0", "dataflow/AGNCY/TEST/2.0/?references=none&detail=full")]
+        [TestCase("AGENCY", "TEST", "2.0", "dataflow/AGENCY/TEST/2.0/?references=none&detail=full")]
         public void TestRestStructureQuery(string agency, string id, string version, string expectedResult)
         {
 
@@ -160,18 +174,19 @@ namespace SdmxQueryBuilderTests
                 AgencyId = agency,
                 Version =version,
             };
-            string request = GetStructureQueryFormat(dataflowRef);
+            string request = GetStructureQueryFormat(dataflowRef, version);
             Assert.IsNotNull(request);
             Assert.AreEqual(request, expectedResult);
             
         }
 
-        private string  GetStructureQueryFormat(IStructureReference dataflowRef)
+        private string  GetStructureQueryFormat(IStructureReference dataflowRef, string version)
         {
             IStructureQueryFormat<string> structureQueryFormat = new RestQueryFormat();
             IStructureQueryFactory factory = new RestStructureQueryFactory();
             IStructureQueryBuilderManager structureQueryBuilderManager = new StructureQueryBuilderManager(factory);
-            IRestStructureQuery structureQuery = new RESTStructureQueryCore(StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full), StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None), null, dataflowRef, true);
+            bool returnLatest = version == null;
+            IRestStructureQuery structureQuery = new RESTStructureQueryCore(StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full), StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None), null, dataflowRef, returnLatest);
             string request = structureQueryBuilderManager.BuildStructureQuery(structureQuery, structureQueryFormat);
             return request;
         }
