@@ -32,6 +32,7 @@ namespace SdmxQueryBuilderTests
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
 
     /// <summary> Test unit class for <see cref="TestQueryBuilder"/> </summary>
     [TestFixture]
@@ -230,28 +231,28 @@ namespace SdmxQueryBuilderTests
         [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=parents&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Parents)]
 
         [TestCase("AGENCY", "TEST", null, "dataflow/AGENCY/TEST/latest/?references=parentsandsiblings&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.ParentsSiblings)]
-        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Specific)]
+        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=codelist&detail=allstubs", StructureQueryDetailEnumType.AllStubs, StructureReferenceDetailEnumType.Specific)]
        
         [TestCase(null, null, null, "dataflow/all/all/latest/?references=all&detail=full", StructureQueryDetailEnumType.Full, StructureReferenceDetailEnumType.All)]
         [TestCase(null, null, "1.0", "dataflow/all/all/1.0/?references=children&detail=full", StructureQueryDetailEnumType.Full, StructureReferenceDetailEnumType.Children)]
         [TestCase(null, "TEST", null, "dataflow/all/TEST/latest/?references=none&detail=full",  StructureQueryDetailEnumType.Full, StructureReferenceDetailEnumType.Null)]
         [TestCase(null, "TEST", "1.0", "dataflow/all/TEST/1.0/?references=parents&detail=full",  StructureQueryDetailEnumType.Full, StructureReferenceDetailEnumType.Parents)]
         [TestCase("AGENCY", "TEST", null, "dataflow/AGENCY/TEST/latest/?references=parentsandsiblings&detail=full", StructureQueryDetailEnumType.Full, StructureReferenceDetailEnumType.ParentsSiblings)]
-        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=&detail=full",  StructureQueryDetailEnumType.Full, StructureReferenceDetailEnumType.Specific)]
+        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=codelist&detail=full",  StructureQueryDetailEnumType.Full, StructureReferenceDetailEnumType.Specific)]
 
         [TestCase(null, null, null, "dataflow/all/all/latest/?references=all&detail=full", StructureQueryDetailEnumType.Null, StructureReferenceDetailEnumType.All)]
         [TestCase(null, null, "1.0", "dataflow/all/all/1.0/?references=children&detail=full", StructureQueryDetailEnumType.Null, StructureReferenceDetailEnumType.Children)]
         [TestCase(null, "TEST", null, "dataflow/all/TEST/latest/?references=none&detail=full",  StructureQueryDetailEnumType.Null, StructureReferenceDetailEnumType.Null)]
         [TestCase(null, "TEST", "1.0", "dataflow/all/TEST/1.0/?references=parents&detail=full", StructureQueryDetailEnumType.Null, StructureReferenceDetailEnumType.Parents)]
         [TestCase("AGENCY", "TEST", null, "dataflow/AGENCY/TEST/latest/?references=parentsandsiblings&detail=full", StructureQueryDetailEnumType.Null, StructureReferenceDetailEnumType.ParentsSiblings)]
-        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=&detail=full", StructureQueryDetailEnumType.Null, StructureReferenceDetailEnumType.Specific)]
+        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=codelist&detail=full", StructureQueryDetailEnumType.Null, StructureReferenceDetailEnumType.Specific)]
 
         [TestCase(null, null, null, "dataflow/all/all/latest/?references=all&detail=referencedstubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.All)]
         [TestCase(null, null, "1.0", "dataflow/all/all/1.0/?references=children&detail=referencedstubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.Children)]
         [TestCase(null, "TEST", null, "dataflow/all/TEST/latest/?references=none&detail=referencedstubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.Null)]
         [TestCase(null, "TEST", "1.0", "dataflow/all/TEST/1.0/?references=parents&detail=referencedstubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.Parents)]
         [TestCase("AGENCY", "TEST", null, "dataflow/AGENCY/TEST/latest/?references=parentsandsiblings&detail=referencedstubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.ParentsSiblings)]
-        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=&detail=referencedstubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.Specific)]
+        [TestCase("AGENCY", "TEST", "1.0", "dataflow/AGENCY/TEST/1.0/?references=codelist&detail=referencedstubs", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.Specific)]
        
 
         public void TestRestStructureQueryExpectedResultTest2(string agency, string id, string version, string expectedResult, StructureQueryDetailEnumType structureQueryDetail, StructureReferenceDetailEnumType structureReferenceDetail)
@@ -270,13 +271,51 @@ namespace SdmxQueryBuilderTests
 
         }
 
+        [TestCase("AGENCY", "TEST", "1.0", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.Specific)]
+        public void TestRestStructureQueryStructureReferenceSpecific(string agency, string id, string version,  StructureQueryDetailEnumType structureQueryDetail, StructureReferenceDetailEnumType structureReferenceDetail)
+        {
+
+            var dataflowRef = new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow))
+            {
+                MaintainableId = id,
+                AgencyId = agency,
+                Version = version,
+            };
+
+            bool returnLatest = version == null;
+            IRestStructureQuery structureQuery;
+            Assert.Throws<SdmxSemmanticException>(() =>  structureQuery = new RESTStructureQueryCore(StructureQueryDetail.GetFromEnum(structureQueryDetail), StructureReferenceDetail.GetFromEnum(structureReferenceDetail), null, dataflowRef, returnLatest));
+
+        }
+
+        [TestCase(null, null, "1.0", StructureQueryDetailEnumType.ReferencedStubs, StructureReferenceDetailEnumType.Specific)]
+        public void TestRestStructureQueryIsMaintainable(string agency, string id, string version, StructureQueryDetailEnumType structureQueryDetail, StructureReferenceDetailEnumType structureReferenceDetail)
+        {
+
+            var dataflowRef = new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow))
+            {
+                MaintainableId = id,
+                AgencyId = agency,
+                Version = version,
+            };
+
+            bool returnLatest = version == null;
+            IRestStructureQuery structureQuery;
+            
+            Assert.Throws<SdmxSemmanticException>(() => structureQuery = new RESTStructureQueryCore(StructureQueryDetail.GetFromEnum(structureQueryDetail), StructureReferenceDetail.GetFromEnum(structureReferenceDetail), SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Code), dataflowRef, returnLatest));
+            Assert.Throws<SdmxSemmanticException>(() => structureQuery = new RESTStructureQueryCore(StructureQueryDetail.GetFromEnum(structureQueryDetail), StructureReferenceDetail.GetFromEnum(structureReferenceDetail), SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Category), dataflowRef, returnLatest));
+            Assert.Throws<SdmxSemmanticException>(() => structureQuery = new RESTStructureQueryCore(StructureQueryDetail.GetFromEnum(structureQueryDetail), StructureReferenceDetail.GetFromEnum(structureReferenceDetail), SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension), dataflowRef, returnLatest));
+
+        }
+
         private string  GetStructureQueryFormat(IStructureReference dataflowRef, string version,StructureQueryDetailEnumType structureQueryDetail, StructureReferenceDetailEnumType structureReference )
         {
             IStructureQueryFormat<string> structureQueryFormat = new RestQueryFormat();
             IStructureQueryFactory factory = new RestStructureQueryFactory();
             IStructureQueryBuilderManager structureQueryBuilderManager = new StructureQueryBuilderManager(factory);
             bool returnLatest = version == null;
-            IRestStructureQuery structureQuery = new RESTStructureQueryCore(StructureQueryDetail.GetFromEnum(structureQueryDetail), StructureReferenceDetail.GetFromEnum(structureReference), null, dataflowRef, returnLatest);
+            SdmxStructureType specificStructureReference = structureReference == StructureReferenceDetailEnumType.Specific? SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList) : null;
+            IRestStructureQuery structureQuery = new RESTStructureQueryCore(StructureQueryDetail.GetFromEnum(structureQueryDetail), StructureReferenceDetail.GetFromEnum(structureReference), specificStructureReference, dataflowRef, returnLatest);
             string request = structureQueryBuilderManager.BuildStructureQuery(structureQuery, structureQueryFormat);
             return request;
         }

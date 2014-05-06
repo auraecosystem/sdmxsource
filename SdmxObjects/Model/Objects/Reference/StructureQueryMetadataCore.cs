@@ -72,6 +72,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             SdmxStructureType specificStructureReference,
             bool isReturnLatest)
         {
+            if (structureReferenceDetail == StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.Specific)
+                && specificStructureReference == null)
+            {
+                throw new SdmxSemmanticException("SpecificStructureReference is null and specific reference detail was requested");
+            }
+
+            if (specificStructureReference != null && !specificStructureReference.IsMaintainable)
+            {
+               throw new SdmxSemmanticException("SpecificStructureReference is not maintainable");
+            }
+
             if (structureQueryDetail != StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Null))
             {
                 this.structureQueryDetail = structureQueryDetail;
