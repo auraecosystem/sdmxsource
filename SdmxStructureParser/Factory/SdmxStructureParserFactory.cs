@@ -162,11 +162,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
             }
             catch (XmlException e)
             {
-                throw new SdmxException(e, "Error while attempting to process SDMX-ML Structure file");
+                throw new SdmxException("Error while attempting to process SDMX-ML Structure file", e);
             }
             catch (IOException e)
             {
-                throw new SdmxException(e, "Error while attempting to process SDMX-ML Structure file");
+                throw new SdmxException("Error while attempting to process SDMX-ML Structure file", e);
             }
         }
 

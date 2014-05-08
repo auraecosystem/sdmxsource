@@ -126,7 +126,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             }
             catch (WebException e)
             {
-                throw new SdmxException(e, "Could not open a conneciton to URL: " + restQuery);
+                throw new SdmxException("Could not open a conneciton to URL: " + restQuery, e);
             }
             IReadableDataLocation rdl = rdlFactory.GetReadableDataLocation(_restURL);
             return spm.ParseStructures(rdl).GetStructureObjects(false);

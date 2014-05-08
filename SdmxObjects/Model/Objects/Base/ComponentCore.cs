@@ -83,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 			}
 			catch (Exception th)
 			{
-                throw new SdmxException(th, "IsError creating component: " + this);
+                throw new SdmxException("IsError creating component: " + this, th);
 			}
 
 			this.ValidateComponentAttributes();

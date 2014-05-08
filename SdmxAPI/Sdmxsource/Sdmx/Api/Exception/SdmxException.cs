@@ -29,7 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     #endregion
 
     /// <summary>
-    /// TODO: Update summary.
+    ///  Abstract class to be sub-classed by all custom Exceptions in the system.
     /// </summary>
     [Serializable]
     public class SdmxException : Exception
@@ -64,15 +64,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         #region Constructors and Destructors
 
         /// <summary>
-        /// Creates Exception from an error String and an Error code
+        /// Initializes a new instance of the <see cref="SdmxException"/> class. 
         /// </summary>
-        /// <param name="errorMessage">
-        /// The error message
-        /// </param>
-        public SdmxException(string errorMessage)
-            : this(null, null, errorMessage)
+        public SdmxException()
         {
-
         }
 
         /// <summary>
@@ -101,18 +96,26 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Creates an exception from a Throwable, if the Throwable is a SdmxException - then the
-        /// error code wil be used, if it is not, then InternalServerError will be used
+        /// Initializes a new instance of the <see cref="SdmxException"/> class. 
+        /// If the <paramref name="innerException"/> is a SdmxException - then the
+        /// error code will be used, if it is not, then InternalServerError will be used
         /// </summary>
-        /// <param name="exception">
-        /// The exception
-        /// </param>
         /// <param name="errorMessage">
-        /// the error message
+        /// The error message that explains the reason for the exception.
         /// </param>
-        public SdmxException(Exception exception, string errorMessage)
-            : this(exception, null, errorMessage)
+        /// <param name="innerException">
+        /// The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner exception is specified.
+        /// </param>
+        public SdmxException(string errorMessage, Exception innerException)
+            : base(errorMessage, innerException)
         {
+            var exception = innerException as SdmxException;
+            if (exception != null)
+            {
+                this._errorCode = exception.SdmxErrorCode;
+            }
+
+            _log.Error(errorMessage, this);
         }
 
         /// <summary>
@@ -244,6 +247,34 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
 
 
         #region Public Properties
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="T:System.Exception"/> class with a specified error message.
+        /// </summary>
+        /// <param name="message">The message that describes the error. </param>
+        public SdmxException(string message)
+            : base(message)
+        {
+            _log.Error(message, this);
+        }
+        /*
+        /// <summary>
+        /// Initializes a new instance of the <see cref="T:System.Exception"/> class with a specified error message and a reference to the inner exception that is the cause of this exception.
+        /// </summary>
+        /// <param name="message">The error message that explains the reason for the exception. </param><param name="innerException">The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner exception is specified. </param>
+        public SdmxException(string message, Exception innerException)
+            : base(message, innerException)
+        {
+        }
+        */
+        /// <summary>
+        /// Initializes a new instance of the <see cref="T:System.Exception"/> class with serialized data.
+        /// </summary>
+        /// <param name="info">The <see cref="T:System.Runtime.Serialization.SerializationInfo"/> that holds the serialized object data about the exception being thrown. </param><param name="context">The <see cref="T:System.Runtime.Serialization.StreamingContext"/> that contains contextual information about the source or destination. </param><exception cref="T:System.ArgumentNullException">The <paramref name="info"/> parameter is null. </exception><exception cref="T:System.Runtime.Serialization.SerializationException">The class name is null or <see cref="P:System.Exception.HResult"/> is zero (0). </exception>
+        protected SdmxException(SerializationInfo info, StreamingContext context)
+            : base(info, context)
+        {
+        }
 
         /// <summary>
         /// Get the error code

@@ -122,7 +122,7 @@ namespace Org.Sdmxsource.Util.Io
                 }
                 catch (IOException e)
                 {
-                    throw new SdmxException(e, "I/O Ecception while trying to unzip stream retrieved from service:" + wResp.ResponseUri);
+                    throw new SdmxException("I/O Ecception while trying to unzip stream retrieved from service:" + wResp.ResponseUri, e);
                 }
             }
             return stream;

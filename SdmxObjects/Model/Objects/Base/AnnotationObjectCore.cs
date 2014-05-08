@@ -109,11 +109,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
             catch (SdmxException ex)
             {
-                throw new SdmxException(ex, "Annotation is not valid");
+                throw new SdmxException("Annotation is not valid", ex);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, "Annotation is not valid");
+                throw new SdmxException("Annotation is not valid", th);
             }
         }
 
@@ -184,11 +184,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
             catch (SdmxException ex)
             {
-                throw new SdmxException(ex, "Annotation is not valid");
+                throw new SdmxException("Annotation is not valid", ex);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, "Annotation is not valid");
+                throw new SdmxException("Annotation is not valid", th);
             }
         }
 
@@ -223,11 +223,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
             catch (SdmxException ex)
             {
-                throw new SdmxException(ex, "Annotation is not valid");
+                throw new SdmxException("Annotation is not valid", ex);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, "Annotation is not valid");
+                throw new SdmxException("Annotation is not valid", th);
             }
 
         }
@@ -263,11 +263,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
             catch (SdmxException ex)
             {
-                throw new SdmxException(ex, "Annotation is not valid");
+                throw new SdmxException("Annotation is not valid", ex);
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, "Could not create Annotation as it did not validate");
+                throw new SdmxException("Could not create Annotation as it did not validate", th);
             }
         }
 
@@ -344,11 +344,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
                 catch (SdmxException ex)
                 {
-                    throw new SdmxException(ex, "Could not create attribute 'annotationURL' with value '" + value + "'");
+                    throw new SdmxException("Could not create attribute 'annotationURL' with value '" + value + "'", ex);
                 }
                 catch (Exception th)
                 {
-                    throw new SdmxException(th, "Could not create attribute 'annotationURL' with value '" + value + "'");
+                    throw new SdmxException("Could not create attribute 'annotationURL' with value '" + value + "'", th);
                 }
             }
         }
