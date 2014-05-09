@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
         /// <summary>
         /// Gets the key values restrictions for the metadata target region
         /// </summary>
-        IList<IMetadataTargetKeyValuesMutable> Key { get; set; }
+        IList<IMetadataTargetKeyValuesMutable> Key { get; }
 
         /// <summary>
         /// 
@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
         /// <summary>
         /// Gets the attributes restrictions for the metadata target region
         /// </summary>
-        IList<IKeyValuesMutable> Attributes { get; set; }
+        IList<IKeyValuesMutable> Attributes { get; }
 
         void AddAttribute(IKeyValuesMutable attribute);
     }

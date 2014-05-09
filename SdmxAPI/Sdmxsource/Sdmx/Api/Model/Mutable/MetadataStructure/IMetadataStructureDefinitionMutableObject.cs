@@ -36,12 +36,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure
         /// <summary>
         ///     Gets the metadata targets.
         /// </summary>
-        IList<IMetadataTargetMutableObject> MetadataTargets { get; set; }
+        IList<IMetadataTargetMutableObject> MetadataTargets { get; }
 
         /// <summary>
         ///     Gets the report structures.
         /// </summary>
-        IList<IReportStructureMutableObject> ReportStructures { get; set; }
+        IList<IReportStructureMutableObject> ReportStructures { get; }
 
         #endregion
     }

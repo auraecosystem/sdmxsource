@@ -25,8 +25,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 		private readonly bool include;
 		private readonly string report;
 		private readonly string metadataTarget;
-		private IList<IKeyValuesMutable> attributes = new List<IKeyValuesMutable>();
-		private IList<IMetadataTargetKeyValuesMutable> key = new List<IMetadataTargetKeyValuesMutable>();
+		private readonly IList<IKeyValuesMutable> attributes = new List<IKeyValuesMutable>();
+		private readonly IList<IMetadataTargetKeyValuesMutable> key = new List<IMetadataTargetKeyValuesMutable>();
 
 		public MetadataTargetRegionMutableObjectCore()
 			: base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataTargetRegion))
@@ -80,18 +80,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 			{
 				return key;
 			}
-			set
-			{
-				key = value;
-			}
 		}
 
 		public void AddKey(IMetadataTargetKeyValuesMutable key)
 		{
-			if (this.key == null)
-			{
-				this.key = new List<IMetadataTargetKeyValuesMutable>();
-			}
 			this.key.Add(key);
 		}
 
@@ -101,18 +93,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
 			{
 				return attributes;
 			}
-			set
-			{
-				attributes = value;
-			}
 		}
 
 		public void AddAttribute(IKeyValuesMutable attribute)
 		{
-			if (this.attributes == null)
-			{
-				this.attributes = new List<IKeyValuesMutable>();
-			}
 			this.attributes.Add(attribute);
 		}
 

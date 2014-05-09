@@ -28,12 +28,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///   The _description.
         /// </summary>
-        private IList<ITextTypeWrapperMutableObject> _descriptions = new List<ITextTypeWrapperMutableObject>();
+        private readonly IList<ITextTypeWrapperMutableObject> _descriptions = new List<ITextTypeWrapperMutableObject>();
 
         /// <summary>
         ///   The _name.
         /// </summary>
-        private IList<ITextTypeWrapperMutableObject> _names = new List<ITextTypeWrapperMutableObject>();
+        private readonly IList<ITextTypeWrapperMutableObject> _names = new List<ITextTypeWrapperMutableObject>();
 
         #endregion
 
@@ -89,10 +89,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             {
                 return this._descriptions;
             }
-            set
-            {
-                this._descriptions = value;
-            }
         }
 
         /// <summary>
@@ -103,10 +99,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             get
             {
                 return this._names;
-            }
-            set
-            {
-                this._names = value;
             }
         }
 

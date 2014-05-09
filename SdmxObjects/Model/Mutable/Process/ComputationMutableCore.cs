@@ -30,7 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         /// <summary>
         ///   The description.
         /// </summary>
-        private IList<ITextTypeWrapperMutableObject> _descriptions;
+        private readonly IList<ITextTypeWrapperMutableObject> _descriptions;
 
         /// <summary>
         ///   The local id.
@@ -102,10 +102,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
             get
             {
                 return this._descriptions;
-            }
-            set
-            {
-                this._descriptions = value;
             }
         }
 

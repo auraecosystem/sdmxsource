@@ -23,9 +23,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
     /// </summary>
     public class MetadataTargetKeyValuesMutableObjectCore : KeyValuesMutableImpl, IMetadataTargetKeyValuesMutable
     {
-        private IList<IStructureReference> objectReferences = new List<IStructureReference>();
+        private readonly IList<IStructureReference> objectReferences = new List<IStructureReference>();
 
-        private IList<IDataSetReferenceMutableObject> datasetReferences = new List<IDataSetReferenceMutableObject>();
+        private readonly IList<IDataSetReferenceMutableObject> datasetReferences = new List<IDataSetReferenceMutableObject>();
 
         public MetadataTargetKeyValuesMutableObjectCore()
         {
@@ -52,18 +52,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             {
                 return this.objectReferences;
             }
-            set
-            {
-                this.objectReferences = value;
-            }
         }
 
         public void AddObjectReference(IStructureReference sRef)
         {
-            if (this.objectReferences == null)
-            {
-                this.objectReferences = new List<IStructureReference>();
-            }
             this.objectReferences.Add(sRef);
         }
 
@@ -73,18 +65,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             {
                 return datasetReferences;
             }
-            set
-            {
-                datasetReferences = value;
-            }
         }
 
         public void AddDatasetReference(IDataSetReferenceMutableObject reference)
         {
-            if (this.datasetReferences == null)
-            {
-                this.datasetReferences = new List<IDataSetReferenceMutableObject>();
-            }
             this.datasetReferences.Add(reference);
         }
 

@@ -23,25 +23,31 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry
     public interface IMetadataTargetKeyValuesMutable : IKeyValuesMutable
     {
         /// <summary>
-        /// 
+        /// Gets the object references.
         /// </summary>
-        IList<IStructureReference> ObjectReferences { get; set; }
+        /// <value>
+        /// The object references.
+        /// </value>
+        IList<IStructureReference> ObjectReferences { get; }
 
         /// <summary>
-        /// 
+        /// Adds the object reference.
         /// </summary>
-        /// <param name="sRef"></param>
+        /// <param name="sRef">The arguments preference.</param>
         void AddObjectReference(IStructureReference sRef);
 
         /// <summary>
-        /// 
+        /// Gets the dataset references.
         /// </summary>
-        IList<IDataSetReferenceMutableObject> DatasetReferences { get; set; }
-        
+        /// <value>
+        /// The dataset references.
+        /// </value>
+        IList<IDataSetReferenceMutableObject> DatasetReferences { get; }
+
         /// <summary>
-        /// 
+        /// Adds the dataset reference.
         /// </summary>
-        /// <param name="reference"></param>
+        /// <param name="reference">The reference.</param>
         void AddDatasetReference(IDataSetReferenceMutableObject reference);
     }
 }

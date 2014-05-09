@@ -22,12 +22,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     /// </summary>
     public abstract class OrganisationMutableObjectCore : ItemMutableCore, IOrganisationMutableObject
     {
-        private IList<IContactMutableObject> contacts = new List<IContactMutableObject>();
+        private readonly IList<IContactMutableObject> _contacts = new List<IContactMutableObject>();
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="OrganisationMutableObjectCore"/> class.
+        /// </summary>
+        /// <param name="organisation">The organisation.</param>
         protected OrganisationMutableObjectCore(IOrganisation organisation)
             : base(organisation)
         {
-            foreach(IContact contact in organisation.Contacts) 
+            foreach (IContact contact in organisation.Contacts) 
             {
 			    AddContact(new ContactMutableObjectCore(contact));
 		    }
@@ -42,22 +46,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this.contacts;
-            }
-
-            set
-            {
-                this.contacts = value;
+                return this._contacts;
             }
         }
 
         public void AddContact(IContactMutableObject contact)
         {
-            if (contacts == null)
-            {
-                contacts = new List<IContactMutableObject>();
-            }
-            contacts.Add(contact);
+            this._contacts.Add(contact);
         }
     }
 }

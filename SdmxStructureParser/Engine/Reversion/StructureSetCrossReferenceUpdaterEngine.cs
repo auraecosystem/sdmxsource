@@ -13,6 +13,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///   TODO: Update summary.
@@ -61,8 +62,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             {
                 foreach (IStructureReference currentSRef in sRefList)
                 {
-                    IStructureReference updatedRef = updateReferences[currentSRef];
-                    if (updatedRef != null)
+                    IStructureReference updatedRef;
+                    if (updateReferences.TryGetValue(currentSRef, out updatedRef))
                     {
                         newReferences.Add(updatedRef);
                     }
@@ -83,13 +84,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
             {
                 foreach (T currentMap in schemeMaps)
                 {
-                    IStructureReference newTarget = updateReferences[currentMap.SourceRef];
-                    if (newTarget != null)
+                    IStructureReference newTarget; 
+                    if (updateReferences.TryGetValue(currentMap.SourceRef, out newTarget))
                     {
                         currentMap.SourceRef = newTarget;
                     }
-                    newTarget = updateReferences[currentMap.TargetRef];
-                    if (newTarget != null)
+
+                    if (updateReferences.TryGetValue(currentMap.TargetRef, out newTarget))
                     {
                         currentMap.TargetRef = newTarget;
                     }

@@ -28,12 +28,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         string Id { get; set; }
 
         /// <summary>
-        /// Gets or sets the names of the contact.
+        /// Gets the names of the contact.
         /// </summary>
         /// <value>
         /// list of names, or an empty list if none exist
         /// </value>
-        IList<ITextTypeWrapperMutableObject> Names { get; set; }
+        IList<ITextTypeWrapperMutableObject> Names { get; }
 
         /// <summary>
         /// Adds a new name to the list, creates a new list if it is null
@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// <value>
         /// The roles.
         /// </value>
-        IList<ITextTypeWrapperMutableObject> Roles { get; set; }
+        IList<ITextTypeWrapperMutableObject> Roles { get; }
 
         /// <summary>
         /// Adds a new role to the list, creates a new list if it is null
@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// <summary>
         /// Gets or sets the departments of the contact
         /// </summary>
-        IList<ITextTypeWrapperMutableObject> Departments { get; set; }
+        IList<ITextTypeWrapperMutableObject> Departments { get; }
 
         /// <summary>
         /// Adds a new department to the list, creates a new list if it is null
@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// <summary>
         /// Gets the email of the contact
         /// </summary>
-        IList<string> Email { get; set; } 
+        IList<string> Email { get; } 
 
         /// <summary>
         /// Adds a new email to the list, creates a new list if it is null
@@ -81,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// <summary>
         /// Gets the fax of the contact
         /// </summary>
-        IList<string> Fax { get; set; }
+        IList<string> Fax { get; }
 
         /// <summary>
         /// Adds a new fax to the list, creates a new list if it is null
@@ -92,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// <summary>
         /// Gets the telephone of the contact
         /// </summary>
-        IList<string> Telephone { get; set; }
+        IList<string> Telephone { get; }
 
         /// <summary>
         /// Adds a new telephone to the list, creates a new list if it is null
@@ -106,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// <summary>
         /// 
         /// </summary>
-        IList<string> Uri { get; set; }
+        IList<string> Uri { get; }
 
         /// <summary>
         /// Adds a new uri to the list, creates a new list if it is null
@@ -117,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// <summary>
         /// Returns the x400 of the contact
         /// </summary>
-        IList<string> X400 { get; set; }
+        IList<string> X400 { get; }
 
         /// <summary>
         /// Adds a new X400 to the list, creates a new list if it is null

@@ -30,7 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         /// <summary>
         ///   The metadata targets.
         /// </summary>
-        private IList<IMetadataTargetMutableObject> metadataTargets;
+        private readonly IList<IMetadataTargetMutableObject> _metadataTargets;
 
         /// <summary>
         ///   The report structures.
@@ -50,13 +50,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         public MetadataStructureDefinitionMutableCore(IMetadataStructureDefinitionObject objTarget)
             : base(objTarget)
         {
-            this.metadataTargets = new List<IMetadataTargetMutableObject>();
+            this._metadataTargets = new List<IMetadataTargetMutableObject>();
             this.reportStructures = new List<IReportStructureMutableObject>();
             if (objTarget.MetadataTargets != null)
             {
                 foreach (IMetadataTarget currentMt in objTarget.MetadataTargets)
                 {
-                    this.metadataTargets.Add(new MetadataTargetMutableCore(currentMt));
+                    this._metadataTargets.Add(new MetadataTargetMutableCore(currentMt));
                 }
             }
 
@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         public MetadataStructureDefinitionMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd))
         {
-            this.metadataTargets = new List<IMetadataTargetMutableObject>();
+            this._metadataTargets = new List<IMetadataTargetMutableObject>();
             this.reportStructures = new List<IReportStructureMutableObject>();
         }
 
@@ -101,11 +101,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
             get
             {
-                return this.metadataTargets;
-            }
-            set
-            {
-                this.MetadataTargets = value;
+                return this._metadataTargets;
             }
         }
 
@@ -117,10 +113,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
             get
             {
                 return this.reportStructures;
-            }
-            set
-            {
-                this.reportStructures = value;
             }
         }
 

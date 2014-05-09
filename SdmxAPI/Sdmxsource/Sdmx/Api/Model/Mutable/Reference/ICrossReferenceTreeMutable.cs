@@ -30,6 +30,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference
         /// <summary>
         /// 
         /// </summary>
-        IList<ICrossReferenceTreeMutable> ReferencingObjects { get; set; }
+        IList<ICrossReferenceTreeMutable> ReferencingObjects { get; }
     }
 }

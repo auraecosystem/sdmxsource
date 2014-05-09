@@ -26,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         /// <summary>
         ///   The _referencing objectList.
         /// </summary>
-        private IList<ICrossReferenceTreeMutable> _referencingObjects;
+        private readonly IList<ICrossReferenceTreeMutable> _referencingObjects;
 
         private IMaintainableMutableObject _maintainableMutableObject;
 
@@ -111,11 +111,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
             get
             {
                 return this._referencingObjects;
-            }
-
-            set
-            {
-                this._referencingObjects = value;
             }
         }
 
