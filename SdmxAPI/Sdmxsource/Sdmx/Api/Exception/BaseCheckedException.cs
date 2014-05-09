@@ -14,6 +14,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
 
     using System;
     using System.Globalization;
+    using System.Runtime.Serialization;
     using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -88,13 +89,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <summary>
         /// Initializes a new instance of the <see cref="BaseCheckedException"/> class.
         /// </summary>
-        /// <param name="exception">
-        /// The exception.
-        /// </param>
         /// <param name="message">
-        /// The message.
+        ///     The message.
         /// </param>
-        protected BaseCheckedException(Exception exception, string message)
+        /// <param name="exception">
+        ///     The exception.
+        /// </param>
+        protected BaseCheckedException(string message, Exception exception)
             : base(message, exception)
         {
             if (exception != null)
@@ -106,17 +107,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="BaseCheckedException"/> class.
+        /// Initializes a new instance of the <see cref="BaseCheckedException" /> class.
         /// </summary>
-        /// <param name="exception">
-        /// The exception.
-        /// </param>
-        /// <param name="code">
-        /// The code.
-        /// </param>
-        /// <param name="args">
-        /// The args.
-        /// </param>
+        /// <param name="exception">The exception.</param>
+        /// <param name="code">The code.</param>
+        /// <param name="args">The arguments.</param>
         protected BaseCheckedException(Exception exception, ExceptionCode code, object[] args)
             : base(exception != null ? exception.Message : null, exception)
         {
@@ -137,9 +132,37 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             Console.Out.WriteLine();
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="BaseCheckedException"/> class. 
+        /// Initializes a new instance of the <see cref="T:System.Exception"/> class with serialized data.
+        /// </summary>
+        /// <param name="info">
+        /// The <see cref="T:System.Runtime.Serialization.SerializationInfo"/> that holds the serialized object data about the exception being thrown. 
+        /// </param>
+        /// <param name="context">
+        /// The <see cref="T:System.Runtime.Serialization.StreamingContext"/> that contains contextual information about the source or destination. 
+        /// </param>
+        /// <exception cref="T:System.ArgumentNullException">
+        /// The <paramref name="info"/> parameter is null. 
+        /// </exception>
+        /// <exception cref="T:System.Runtime.Serialization.SerializationException">
+        /// The class name is null or <see cref="P:System.Exception.HResult"/> is zero (0). 
+        /// </exception>
+        protected BaseCheckedException(SerializationInfo info, StreamingContext context)
+            : base(info, context)
+        {
+        }
+
         #endregion
 
         #region Public Properties
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="BaseCheckedException"/> class. 
+        /// </summary>
+        protected BaseCheckedException()
+        {
+        }
 
         /// <summary>
         ///     Gets or sets the message resolver.

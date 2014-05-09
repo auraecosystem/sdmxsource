@@ -147,7 +147,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             }
             else
             {
-                Console.Error.WriteLine(base.StackTrace);
+                Console.Error.WriteLine(this);
             }
 
             _log.Error(message, this);
@@ -217,7 +217,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                 Console.Error.WriteLine(nestedException.StackTrace);
                 if (errorCode == null)
                 {
-
                     var exception = nestedException as SdmxException;
                     if (exception != null)
                     {
@@ -228,7 +227,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             }
             else
             {
-                Console.Error.WriteLine(base.StackTrace);
+                Console.Error.WriteLine(this);
             }
             if (code != null)
             {
@@ -236,7 +235,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                 this._codeStr = code.Code;
             }
 
-            _log.Error(this.Message, this);
+            _log.Error("Error ", this);
         }
 
         #endregion
@@ -275,6 +274,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         protected SdmxException(SerializationInfo info, StreamingContext context)
             : base(info, context)
         {
+            this._errorCode = (SdmxErrorCode)info.GetValue("_errorCode", typeof(SdmxErrorCode));
+            this._args = (object[])info.GetValue("_args", typeof(object[]));
+            this._codeStr = info.GetString("_codeStr");
+            this._code = (ExceptionCode)info.GetValue("_code", typeof(ExceptionCode));
         }
 
         /// <summary>
@@ -590,6 +593,19 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         public static void SetMessageResolver(IMessageResolver messageResolver)
         {
             SdmxException._messageResolver = messageResolver;
+        }
+
+        /// <summary>
+        /// When overridden in a derived class, sets the <see cref="T:System.Runtime.Serialization.SerializationInfo"/> with information about the exception.
+        /// </summary>
+        /// <param name="info">The <see cref="T:System.Runtime.Serialization.SerializationInfo"/> that holds the serialized object data about the exception being thrown. </param><param name="context">The <see cref="T:System.Runtime.Serialization.StreamingContext"/> that contains contextual information about the source or destination. </param><exception cref="T:System.ArgumentNullException">The <paramref name="info"/> parameter is a null reference (Nothing in Visual Basic). </exception><PermissionSet><IPermission class="System.Security.Permissions.FileIOPermission, mscorlib, Version=2.0.3600.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" version="1" Read="*AllFiles*" PathDiscovery="*AllFiles*"/><IPermission class="System.Security.Permissions.SecurityPermission, mscorlib, Version=2.0.3600.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" version="1" Flags="SerializationFormatter"/></PermissionSet>
+        public override void GetObjectData(SerializationInfo info, StreamingContext context)
+        {
+            base.GetObjectData(info, context);
+            info.AddValue("_errorCode", this._errorCode);
+            info.AddValue("_code", this._code);
+            info.AddValue("_codeStr", this._codeStr);
+            info.AddValue("_args", this._args);
         }
 
         #endregion
