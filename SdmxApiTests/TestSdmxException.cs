@@ -41,7 +41,7 @@ namespace SdmxApiTests
         public void TestMessageNoArgs()
         {
             var exception = new SdmxNotImplementedException();
-            Assert.AreEqual("Not Implemented - 405", exception.Message);
+            Assert.AreEqual("Not Implemented", exception.Message);
         }
 
         /// <summary>
@@ -74,7 +74,7 @@ namespace SdmxApiTests
         {
             var exception = new SdmxNotImplementedException();
             SdmxException.SetMessageResolver(new MessageDecoder());
-            Assert.AreEqual("Not Implemented - Unsupported {0}", exception.Message);
+            Assert.AreEqual("Not Implemented", exception.Message);
         }
         /// <summary>
         /// Test unit for <see cref="SdmxException.Message"/> 

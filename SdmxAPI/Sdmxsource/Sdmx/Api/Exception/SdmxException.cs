@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         private readonly string _codeStr;
         private readonly object[] _args;
         private readonly Exception _exception;
-        private readonly SdmxErrorCode _errorCode;
+        private readonly SdmxErrorCode _errorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.InternalServerError);
 
         #endregion
 
@@ -105,12 +105,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner exception is specified.
         /// </param>
         public SdmxException(string errorMessage, Exception innerException)
-            : base(errorMessage, innerException)
+            : this(innerException, null, errorMessage)
         {
-            var exception = innerException as SdmxException;
-            this._errorCode = exception != null ? exception.SdmxErrorCode : SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.InternalServerError);
-
-            _log.Error(errorMessage, this);
         }
 
         /// <summary>
@@ -133,10 +129,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             if (errorCode != null)
             {
                 this._errorCode = errorCode;
-            }
-            else
-            {
-                this._errorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.InternalServerError);
             }
 
             if (nestedException != null)
@@ -260,10 +252,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// The message that describes the error. 
         /// </param>
         public SdmxException(string message)
-            : base(message)
+            : this(null, null, message)
         {
-            _log.Error(message, this);
-            this._errorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.InternalServerError);
         }
      
         /// <summary>
@@ -288,7 +278,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Get the error code
+        /// Gets the error code
         /// </summary>
         public virtual SdmxErrorCode SdmxErrorCode
         {
@@ -299,7 +289,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Get the http REST error code
+        /// Gets the HTTP REST error code
         /// </summary>
         public int HttpRestErrorCode
         {
