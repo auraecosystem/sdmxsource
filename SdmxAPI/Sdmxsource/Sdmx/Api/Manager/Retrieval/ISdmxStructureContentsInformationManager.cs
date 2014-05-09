@@ -34,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <summary>
         /// Gets a list of all available languages available at this structure source
         /// </summary>
-        IList<string> Alllanguages { get; }
+        IList<string> AllLanguages { get; }
         
         /// <summary>
         /// Gets a List of AgencyMetadata objects containing information about the Agencies in the system

@@ -338,7 +338,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         protected internal void BuildMaintainableAttributes(ISdmxReader reader)
         {
             this.BuildIdentifiableAttributes(reader);
-            IDictionary<string, string> attributes = reader.Attribtues;
+            IDictionary<string, string> attributes = reader.Attributes;
             this._version = attributes["version"];
             this._agencyId = attributes["agencyID"];
 

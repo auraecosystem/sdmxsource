@@ -6,7 +6,10 @@
 
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
 {
+    using System.Collections.Generic;
     using System.IO;
+    using System.Linq;
+
     using log4net;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -17,6 +20,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Structureparser.Factory;
+    using Org.Sdmxsource.Util;
 
     public class StructureWriterManager : IStructureWriterManager
     {
@@ -30,7 +34,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <summary>
         ///     The structure writer factory.
         /// </summary>
-        private readonly IStructureWriterFactory _structureWriterFactory;
+        private readonly List<IStructureWriterFactory> _structureWriterFactory;
 
         #endregion
 
@@ -50,9 +54,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <param name="structureWriterFactory">
         /// The structure writer factory. If set to null the default factory will be used: <see cref="SdmxStructureWriterFactory"/>
         /// </param>
-        public StructureWriterManager(IStructureWriterFactory structureWriterFactory)
+        public StructureWriterManager(params IStructureWriterFactory[] structureWriterFactory)
         {
-            this._structureWriterFactory = structureWriterFactory ?? new SdmxStructureWriterFactory();
+            if (!ObjectUtil.ValidCollection<IStructureWriterFactory>(structureWriterFactory))
+            {
+                this._structureWriterFactory = new List<IStructureWriterFactory> { new SdmxStructureWriterFactory() };
+            }
+            else
+            {
+                this._structureWriterFactory = new List<IStructureWriterFactory>(structureWriterFactory);
+            }
         }
 
         #endregion
@@ -65,7 +76,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// is not present a default header will be created
         /// </summary>
         /// <param name="sdmxObjects">
-        /// The sdmx objects to write to the output stream.
+        /// The SDMX objects to write to the output stream.
         /// </param>
         /// <param name="outputFormat">
         /// The output format of the message (required)
@@ -73,10 +84,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <param name="outputStream">
         /// the stream to write to, the stream is closed on completion, this can be null if not required (i.e the outputFormat may contain a writer)
         /// </param>
-        public void WriteStructures(ISdmxObjects beans, IStructureFormat outputFormat, Stream outStream)
+        public void WriteStructures(ISdmxObjects sdmxObjects, IStructureFormat outputFormat, Stream outputStream)
         {
             _log.Debug("Write Structures as " + outputFormat);
-            GetStructureWritingEngine(outputFormat, outStream).WriteStructures(beans);
+            GetStructureWritingEngine(outputFormat, outputStream).WriteStructures(sdmxObjects);
         }
 
         /// <summary>
@@ -94,10 +105,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <param name="outputStream">
         /// the stream to write to, the stream is NOT closed on completion, this can be null if not required (i.e the outputFormat may contain a writer)
         /// </param>
-        public void WriteStructure(IMaintainableObject bean, IHeader header, IStructureFormat outputFormat, Stream outStream)
+        public void WriteStructure(IMaintainableObject sdmxObject, IHeader header, IStructureFormat outputFormat, Stream outputStream)
         {
-            _log.Debug("Write Structure '" + bean + "' as " + outputFormat);
-            GetStructureWritingEngine(outputFormat, outStream).WriteStructure(bean);
+            _log.Debug("Write Structure '" + sdmxObject + "' as " + outputFormat);
+            GetStructureWritingEngine(outputFormat, outputStream).WriteStructure(sdmxObject);
         }
 
         /// <summary>
@@ -112,11 +123,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         /// <returns>
         /// The <see cref="IStructureWriterEngine"/>.
         /// </returns>
-        private IStructureWriterEngine GetStructureWritingEngine(IStructureFormat outputFormat, Stream outStream)
+        private IStructureWriterEngine GetStructureWritingEngine(IStructureFormat outputFormat, Stream outputStream)
         {
-            IStructureWriterEngine engine = this._structureWriterFactory.GetStructureWriterEngine(outputFormat, outStream);
-            if (engine != null)
-                return engine;
+            foreach (var structureWriterFactory in this._structureWriterFactory)
+            {
+                IStructureWriterEngine engine = structureWriterFactory.GetStructureWriterEngine(outputFormat, outputStream);
+                if (engine != null)
+                {
+                    return engine;
+                }
+            }
+
             throw new SdmxNotImplementedException("Could not write structures out in format: " + outputFormat);
         }
 

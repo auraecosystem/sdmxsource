@@ -309,9 +309,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         public const string UtilityNs20Registry = "http://metadatatechnology.com/sdmx/registry/schemas/v2_0/utility";
 
         /// <summary>
-        ///     The xml ns.
+        ///     The XML NS.
         /// </summary>
-        public const string XmlNs = "http://www.w3.org/XML/1998/namespace";
+        public const string Xmlns = "http://www.w3.org/XML/1998/namespace";
 
         /// <summary>
         /// The rest wild card
@@ -487,7 +487,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public static string GetSchemaName(string schemaUri)
         {
-            return NamespaceToSchema[schemaUri];
+            string ns;
+            return NamespaceToSchema.TryGetValue(schemaUri, out ns) ? ns : null;
         }
 
         /// <summary>
@@ -514,16 +515,38 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public static bool IsKnownNamespace(Uri uri)
         {
+            if (uri == null)
+            {
+                throw new ArgumentNullException("uri");
+            }
+
             return IsKnownNamespace(uri.OriginalString);
+        }
+
+        /// <summary>
+        /// Gets the schema version.
+        /// </summary>
+        /// <param name="uri">The URI.</param>
+        /// <returns>
+        /// The SDMX schema
+        /// </returns>
+        public static SdmxSchema GetSchemaVersion(Uri uri)
+        {
+            if (uri == null)
+            {
+                throw new ArgumentNullException("uri");
+            }
+
+            return GetSchemaVersion(uri.ToString());
         }
 
         /// <summary>
         /// Returns the version of the Schema for the given URI
         /// </summary>
-        /// <param name="uri">The uri string
+        /// <param name="uri">The URI string
         /// </param>
         /// <returns>
-        /// The Sdmx schema
+        /// The SDMX schema
         /// </returns>
         public static SdmxSchema GetSchemaVersion(string uri)
         {

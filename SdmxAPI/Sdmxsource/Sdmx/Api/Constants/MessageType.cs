@@ -266,107 +266,105 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 throw new ArgumentException("MESSAGE_TYPE.parseString can not parse null");
             }
 
-            // Dataset messages
-            if (messageType.Equals("StructureSpecificTimeSeriesData") || messageType.Equals("StructureSpecificData"))
+            switch (messageType)
             {
-                return GetFromEnum(MessageEnumType.CompactData);
-            }
+                    // Dataset messages
+                case "StructureSpecificTimeSeriesData":
+                    return GetFromEnum(MessageEnumType.CompactData);
 
-            if (messageType.Equals("GenericTimeSeriesData"))
-            {
-                return GetFromEnum(MessageEnumType.GenericData);
-            }
+                case "StructureSpecificData":
 
-            // Data and metadata query v2.1 messages
-            if (messageType.Equals("GenericDataQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
-            if (messageType.Equals("StructureSpecificDataQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
-            if (messageType.Equals("GenericTimeSeriesDataQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
-            if (messageType.Equals("StructureSpecificTimeSeriesDataQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
-            if (messageType.Equals("GenericMetadataQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
-            if (messageType.Equals("StructureSpecificMetadataQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
+                    return GetFromEnum(MessageEnumType.CompactData);
 
-            // Structure query v2.1 messages
-            if (messageType.Equals("StructuresQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
-            if (messageType.Equals("DataflowQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
-            if (messageType.Equals("MetadataflowQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
-            if (messageType.Equals("DataStructureQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
-            if (messageType.Equals("MetadataStructureQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
-            if (messageType.Equals("CategorySchemeQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
-            if (messageType.Equals("ConceptSchemeQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
-            if (messageType.Equals("CodelistQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
-            if (messageType.Equals("HierarchicalCodelistQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
-            if (messageType.Equals("OrganisationSchemeQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
-            if (messageType.Equals("ReportingTaxonomyQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
-            if (messageType.Equals("StructureSetQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
-            if (messageType.Equals("ProcessQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
-            if (messageType.Equals("CategorisationQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
-            if (messageType.Equals("ProvisionAgreementQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
-            }
-            if (messageType.Equals("ConstraintQuery"))
-            {
-                return GetFromEnum(MessageEnumType.Query);
+
+                case "GenericTimeSeriesData":
+
+                    return GetFromEnum(MessageEnumType.GenericData);
+
+
+                    // Data and metadata query v2.1 messages
+                case "GenericDataQuery":
+
+                    return GetFromEnum(MessageEnumType.Query);
+
+                case "StructureSpecificDataQuery":
+
+                    return GetFromEnum(MessageEnumType.Query);
+
+                case "GenericTimeSeriesDataQuery":
+
+                    return GetFromEnum(MessageEnumType.Query);
+
+                case "StructureSpecificTimeSeriesDataQuery":
+
+                    return GetFromEnum(MessageEnumType.Query);
+
+                case "GenericMetadataQuery":
+
+                    return GetFromEnum(MessageEnumType.Query);
+
+                case "StructureSpecificMetadataQuery":
+
+                    return GetFromEnum(MessageEnumType.Query);
+
+
+                    // Structure query v2.1 messages
+                case "StructuresQuery":
+
+                    return GetFromEnum(MessageEnumType.Query);
+
+                case "DataflowQuery":
+
+                    return GetFromEnum(MessageEnumType.Query);
+
+                case "MetadataflowQuery":
+
+                    return GetFromEnum(MessageEnumType.Query);
+
+                case "DataStructureQuery":
+
+                    return GetFromEnum(MessageEnumType.Query);
+
+                case "MetadataStructureQuery":
+
+                    return GetFromEnum(MessageEnumType.Query);
+
+                case "CategorySchemeQuery":
+
+                    return GetFromEnum(MessageEnumType.Query);
+
+                case "ConceptSchemeQuery":
+
+                    return GetFromEnum(MessageEnumType.Query);
+
+                case "CodelistQuery":
+
+                    return GetFromEnum(MessageEnumType.Query);
+
+                case "HierarchicalCodelistQuery":
+
+                    return GetFromEnum(MessageEnumType.Query);
+
+                case "OrganisationSchemeQuery":
+
+                    return GetFromEnum(MessageEnumType.Query);
+
+                case "ReportingTaxonomyQuery":
+
+                    return GetFromEnum(MessageEnumType.Query);
+
+                case "StructureSetQuery":
+
+                    return GetFromEnum(MessageEnumType.Query);
+
+                case "ProcessQuery":
+                    return GetFromEnum(MessageEnumType.Query);
+                case "CategorisationQuery":
+                    return GetFromEnum(MessageEnumType.Query);
+                case "ProvisionAgreementQuery":
+                    return GetFromEnum(MessageEnumType.Query);
+                case "ConstraintQuery":
+                    return GetFromEnum(MessageEnumType.Query);
             }
 
             // check messages that the enumeration value correspont to message root element name

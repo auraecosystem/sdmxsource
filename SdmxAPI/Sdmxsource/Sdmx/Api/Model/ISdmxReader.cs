@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
         ///     Gets a map of all the attributes present on the current node
         /// </summary>
         /// <value> </value>
-        IDictionary<string, string> Attribtues { get; }
+        IDictionary<string, string> Attributes { get; }
 
         /// <summary>
         ///     Gets the name of the currentElement

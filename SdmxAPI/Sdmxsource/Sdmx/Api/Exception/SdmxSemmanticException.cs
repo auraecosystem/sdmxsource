@@ -27,17 +27,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     [Serializable]
     public class SdmxSemmanticException : SdmxException
     {
-        private static readonly SdmxErrorCode _sdmxErrorCode;
+        /// <summary>
+        /// The SDMX error code
+        /// </summary>
+        private static readonly SdmxErrorCode _sdmxErrorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SemanticError);
 
         #region Constructors and Destructors
-
-        /// <summary>
-        /// Initializes static members of the <see cref="SdmxSemmanticException"/> class.
-        /// </summary>
-        static SdmxSemmanticException()
-        {
-            _sdmxErrorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SemanticError);
-        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SdmxSemmanticException"/> class. 

@@ -140,8 +140,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                     var exception = nestedException as SdmxException;
                     if (exception != null)
                     {
-                        SdmxException ex = exception;
-                        this._errorCode = ((SdmxException)nestedException).SdmxErrorCode;
+                        this._errorCode = exception.SdmxErrorCode;
                     }
                 }
             }
@@ -220,8 +219,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                     var exception = nestedException as SdmxException;
                     if (exception != null)
                     {
-                        SdmxException ex = exception;
-                        this._errorCode = ((SdmxException)nestedException).SdmxErrorCode;
+                        this._errorCode = exception.SdmxErrorCode;
                     }
                 }
             }
@@ -315,7 +313,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                     return base.Message;
                 }
 
-                return string.Format("{0} - {1}", base.Message, this.GetMessage(this._exception, this._codeStr, this._args));
+                return string.Format(CultureInfo.InvariantCulture, "{0} - {1}", base.Message, this.GetMessage(this._exception, this._codeStr, this._args));
             }
         }
 
@@ -429,15 +427,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <summary>
         /// Returns the message.
         /// </summary>
-        /// <param name="loc">
+        /// <param name="locale">
         /// The locale.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/> .
+        /// The message.
         /// </returns>
-        public virtual string GetMessage(CultureInfo loc)
+        public virtual string GetMessage(CultureInfo locale)
         {
-            return this.GetMessage(this._exception, this._codeStr, this._args, loc);
+            return this.GetMessage(this._exception, this._codeStr, this._args, locale);
         }
 
 
@@ -478,28 +476,20 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <summary>
         /// Returns the message.
         /// </summary>
-        /// <param name="nestedException">
-        /// The nestedException.
-        /// </param>
-        /// <param name="code">
-        /// The code.
-        /// </param>
-        /// <param name="args">
-        /// The args.
-        /// </param>
-        /// <param name="loc">
-        /// The locale.
-        /// </param>
+        /// <param name="nestedException">The nestedException.</param>
+        /// <param name="code">The code.</param>
+        /// <param name="args">The arguments.</param>
+        /// <param name="locale">The locale.</param>
         /// <returns>
-        /// The <see cref="string"/> .
+        /// The message.
         /// </returns>
-        public virtual string GetMessage(Exception nestedException, string code, object[] args, CultureInfo loc)
+        public virtual string GetMessage(Exception nestedException, string code, object[] args, CultureInfo locale)
         {
             string nestedMessage = string.Empty;
             if (nestedException != null)
             {
                 var exception = nestedException as SdmxException;
-                nestedMessage = exception != null ? exception.GetMessage(loc) : nestedException.Message;
+                nestedMessage = exception != null ? exception.GetMessage(locale) : nestedException.Message;
             }
 
             if (code == null)
@@ -509,30 +499,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
 
             if (nestedMessage.Length > 0)
             {
-                return this.ResolveMessage(code, args, loc) + "\n\n" + nestedMessage;
+                return this.ResolveMessage(code, args, locale) + "\n\n" + nestedMessage;
             }
 
-            return this.ResolveMessage(code, args, loc);
+            return this.ResolveMessage(code, args, locale);
         }
 
 
         /// <summary>
-        /// The resolve message.
+        /// Resolves the message.
         /// </summary>
-        /// <param name="code0">
-        /// The code 0.
-        /// </param>
-        /// <param name="args1">
-        /// The args 1.
-        /// </param>
-        /// <returns>
-        /// The <see cref="string"/> .
-        /// </returns>
-        public virtual string ResolveMessage(string code0, object[] args1)
+        /// <param name="code">The code.</param>
+        /// <param name="args">The arguments.</param>
+        /// <returns>The message.</returns>
+        public virtual string ResolveMessage(string code, object[] args)
         {
             if (_messageResolver == null)
             {
-                return code0;
+                return code;
             }
 
             var sb = new StringBuilder();
@@ -542,45 +526,38 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
 
             sb.Append(myLoc);
             sb.Append("\n\n");
-            string message = _messageResolver.ResolveMessage(code0, myLoc, args1);
+            string message = _messageResolver.ResolveMessage(code, myLoc, args);
             if (!string.IsNullOrEmpty(message))
             {
                 return message;
             }
 
-            return "Exception message could not be resolved for code : " + code0
+            return "Exception message could not be resolved for code : " + code
                     + " the following locales were checked: " + sb;
         }
 
+
         /// <summary>
-        /// The resolve message.
+        /// Resolves the message.
         /// </summary>
-        /// <param name="code0">
-        /// The code 0.
-        /// </param>
-        /// <param name="args1">
-        /// The args 1.
-        /// </param>
-        /// <param name="loc">
-        /// The locale.
-        /// </param>
-        /// <returns>
-        /// The <see cref="string"/> .
-        /// </returns>
-        public virtual string ResolveMessage(string code0, object[] args1, CultureInfo loc)
+        /// <param name="code">The code.</param>
+        /// <param name="args">The arguments.</param>
+        /// <param name="locale">The locale.</param>
+        /// <returns>The message.</returns>
+        public virtual string ResolveMessage(string code, object[] args, CultureInfo locale)
         {
             if (_messageResolver == null)
             {
-                return code0;
+                return code;
             }
 
-            string message = _messageResolver.ResolveMessage(code0, loc, args1);
+            string message = _messageResolver.ResolveMessage(code, locale, args);
             if (!string.IsNullOrEmpty(message))
             {
                 return message;
             }
 
-            return "Exception message could not be resolved for code : " + code0 + " for the following locale " + loc;
+            return "Exception message could not be resolved for code : " + code + " for the following locale " + locale;
         }
 
 

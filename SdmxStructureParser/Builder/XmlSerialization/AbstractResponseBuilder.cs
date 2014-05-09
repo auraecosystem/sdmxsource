@@ -74,8 +74,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
             RegistryMessageEnumType message = SdmxMessageUtil.GetRegistryMessageType(buildFrom);
             if (message != this.ExpectedMessageType.EnumType)
             {
-                string type = RegistryMessageType.GetFromEnum(message).Type;
-                throw new SdmxSemmanticException("Expected '" + this.ExpectedMessageType.Type + "' message, got " + type);
+                string type = RegistryMessageType.GetFromEnum(message).RegistryType;
+                throw new SdmxSemmanticException("Expected '" + this.ExpectedMessageType.RegistryType + "' message, got " + type);
             }
 
             switch (schemaVersion)

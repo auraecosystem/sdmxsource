@@ -647,15 +647,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <summary>
         /// The get match.
         /// </summary>
-        /// <param name="maintainbleBean">
+        /// <param name="maintainableObject">
         /// The maintainable bean. 
         /// </param>
         /// <returns>
         /// The <see cref="IIdentifiableObject"/> . 
         /// </returns>
-        public virtual IIdentifiableObject GetMatch(IMaintainableObject maintainbleBean)
+        public virtual IIdentifiableObject GetMatch(IMaintainableObject maintainableObject)
         {
-            if (this.MaintainableStructureEnumType == maintainbleBean.StructureType)
+            if (this.MaintainableStructureEnumType == maintainableObject.StructureType)
             {
                 if (ObjectUtil.ValidString(this.AgencyId))
                 {
@@ -665,12 +665,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                     if (AgencyId.Contains("*"))
                     {
                         string y = Regex.Replace(AgencyId, "\\*", ".*");
-                        if (!Regex.IsMatch(maintainbleBean.AgencyId, y))
+                        if (!Regex.IsMatch(maintainableObject.AgencyId, y))
                             return null;
                     }
                     else
                     {
-                        if (!this.AgencyId.Equals(maintainbleBean.AgencyId))
+                        if (!this.AgencyId.Equals(maintainableObject.AgencyId))
                         {
                             return null;
                         }
@@ -682,12 +682,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                     if (MaintainableId.Contains("*"))
                     {
                         string y = Regex.Replace(MaintainableId, "\\*", ".*");
-                        if (!Regex.IsMatch(maintainbleBean.Id, y))
+                        if (!Regex.IsMatch(maintainableObject.Id, y))
                             return null;
                     }
                     else
                     {
-                        if (!this.MaintainableId.Equals(maintainbleBean.Id))
+                        if (!this.MaintainableId.Equals(maintainableObject.Id))
                             return null;
                     }
                 }
@@ -696,7 +696,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                 {
                     if (!Version.Equals("*"))
                     {
-                        if (!Version.Equals(maintainbleBean.Version))
+                        if (!Version.Equals(maintainableObject.Version))
                         {
                             return null;
                         }
@@ -705,7 +705,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 
                 if (this.ChildReference != null)
                 {
-                    foreach (IIdentifiableObject currentComposite in maintainbleBean.IdentifiableComposites)
+                    foreach (IIdentifiableObject currentComposite in maintainableObject.IdentifiableComposites)
                     {
                         IIdentifiableObject matchedIdentifiable = this.ChildReference.GetMatch(currentComposite);
                         if (matchedIdentifiable != null)
@@ -716,7 +716,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                 }
                 else
                 {
-                    return maintainbleBean;
+                    return maintainableObject;
                 }
             }
 

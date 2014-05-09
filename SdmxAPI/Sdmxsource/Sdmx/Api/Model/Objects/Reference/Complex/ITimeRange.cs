@@ -66,6 +66,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
         /// <summary>
         /// 
         /// </summary>
-        bool isEndInclusive{ get; }
+        bool IsEndInclusive{ get; }
     }
 }

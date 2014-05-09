@@ -381,7 +381,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                 if (this.ChildReference == null)
                 {
                     throw new SdmxSemmanticException(
-                        "Reference to " + this.TargetReference.Type + " missing identifiable parameters");
+                        "Reference to " + this.TargetReference.StructureType + " missing identifiable parameters");
                 }
             }
         }

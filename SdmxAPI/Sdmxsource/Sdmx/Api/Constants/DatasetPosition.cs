@@ -76,6 +76,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Position is at the series level, when the series also contains the observation information (SDMX 2.1 only)
         /// </summary>
-        ObseravtionAsSeries
+        ObservationAsSeries
     }
 }

@@ -283,7 +283,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             {
                 throw new SdmxNotImplementedException(
                     ExceptionCode.Unsupported,
-                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme).Type);
+                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme).StructureType);
             }
 
             OrganisationSchemesType orgSchemesType = null;

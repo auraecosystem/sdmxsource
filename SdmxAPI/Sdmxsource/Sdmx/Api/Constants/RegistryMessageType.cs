@@ -375,7 +375,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Gets the type.
         /// </summary>
-        public string Type
+        /// <remarks>This corresponds to the Java method <c>getType()</c>. Renamed to RegistryType to conform to <c>FxCop</c> rule <c>CA1721</c></remarks>
+        public string RegistryType
         {
             get
             {
@@ -420,7 +421,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             foreach (RegistryMessageType currentType in Values)
             {
-                if (currentType.Type.Equals(xmlNode) || currentType.TwoPointOneType.Equals(xmlNode))
+                if (currentType.RegistryType.Equals(xmlNode) || currentType.TwoPointOneType.Equals(xmlNode))
                 {
                     return currentType;
                 }

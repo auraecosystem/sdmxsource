@@ -26,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     [Serializable]
     public class SdmxServiceUnavailableException : SdmxException
     {
-        private static readonly SdmxErrorCode _sdmxErrorCode;
+        private static readonly SdmxErrorCode _sdmxErrorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.ServiceUnavailable);
 
         #region Constructors and Destructors
 
@@ -79,11 +79,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             : base(exception, _sdmxErrorCode, code, args)
         {
 	    }
-
-        static SdmxServiceUnavailableException()
-        {
-            _sdmxErrorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.ServiceUnavailable);
-        }
 
         #endregion
 

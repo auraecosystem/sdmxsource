@@ -42,11 +42,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Output
         /// <param name="outputFormat">
         /// The output format of the message (required)
         /// </param>
-        /// <param name="outPutStream">
+        /// <param name="outputStream">
         /// The stream to write to, the stream is closed on completion, this can be null if not required (i.e the outputFormat
         /// may contain a writer)
         /// </param>
-        void WriteStructures(ISdmxObjects sdmxObjects, IStructureFormat outputFormat, Stream outPutStream);
+        void WriteStructures(ISdmxObjects sdmxObjects, IStructureFormat outputFormat, Stream outputStream);
 
         /// <summary>
         /// Writes the contents of the bean out to the output stream in the version specified.
@@ -60,11 +60,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Output
         /// <param name="outputFormat">
         /// The output format of the message (required)
         /// </param>
-        /// <param name="outPutStream">
+        /// <param name="outputStream">
         /// The stream to write to, the stream is NOT closed on completion, this can be null if not required (i.e the outputFormat
         /// may contain a writer)
         /// </param>
-        void WriteStructure(IMaintainableObject maintainableObject, IHeader header, IStructureFormat outputFormat, Stream outPutStream);
+        void WriteStructure(IMaintainableObject maintainableObject, IHeader header, IStructureFormat outputFormat, Stream outputStream);
         
         #endregion
     }

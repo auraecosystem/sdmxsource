@@ -1427,7 +1427,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The _type.
         /// </summary>
-        private readonly string _type;
+        private readonly string _structureType;
 
         /// <summary>
         ///     The _urn class.
@@ -1485,13 +1485,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <param name="enumType">
         /// The <see cref="SdmxStructureEnumType"/> type.
         /// </param>
-        /// <param name="type">
+        /// <param name="structureType">
         /// The type.
         /// </param>
-        private SdmxStructureType(SdmxStructureEnumType enumType, string type)
+        private SdmxStructureType(SdmxStructureEnumType enumType, string structureType)
             : base(enumType)
         {
-            this._type = type;
+            this._structureType = structureType;
         }
 
         /// <summary>
@@ -1547,7 +1547,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <param name="urnClass">
         /// The urn class.
         /// </param>
-        /// <param name="type">
+        /// <param name="structureType">
         /// The type.
         /// </param>
         /// <param name="parentStructureType">
@@ -1557,9 +1557,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             SdmxStructureEnumType enumType,
             string urnPackage,
             string urnClass,
-            string type,
+            string structureType,
             SdmxStructureEnumType parentStructureType)
-            : this(enumType, urnPackage, urnClass, type, parentStructureType, null)
+            : this(enumType, urnPackage, urnClass, structureType, parentStructureType, null)
         {
         }
 
@@ -1575,7 +1575,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <param name="urnClass">
         /// The urn class.
         /// </param>
-        /// <param name="type">
+        /// <param name="structureType">
         /// The type.
         /// </param>
         /// <param name="parentStructureType">
@@ -1588,14 +1588,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             SdmxStructureEnumType enumType, 
             string urnPackage, 
             string urnClass, 
-            string type,
+            string structureType,
             SdmxStructureEnumType parentStructureType,
             string fixedId)
             : base(enumType)
         {
             this._urnPackage = urnPackage;
             this._urnClass = urnClass;
-            this._type = type;
+            this._structureType = structureType;
             this._isMaintainable = parentStructureType == SdmxStructureEnumType.Null;
             this._parentStructureEnumType = parentStructureType;
             this._isIdentifiable = true;
@@ -1615,7 +1615,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <param name="urnClass">
         /// The urn class.
         /// </param>
-        /// <param name="type">
+        /// <param name="structureType">
         /// The type.
         /// </param>
         /// <param name="parentStructureType">
@@ -1628,10 +1628,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             SdmxStructureEnumType enumType, 
             string urnPackage, 
             string urnClass, 
-            string type, 
+            string structureType, 
             SdmxStructureEnumType parentStructureType, 
             bool isIdentifiable)
-            : this(enumType, urnPackage, urnClass, type, parentStructureType)
+            : this(enumType, urnPackage, urnClass, structureType, parentStructureType)
         {
             this._isIdentifiable = isIdentifiable;
         }
@@ -1749,11 +1749,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Gets the type.
         /// </summary>
-        public string Type
+        /// <remarks>This corresponds to the Java "getType()". Renamed to <c>StructureType</c> because of <c>FxCop</c> rule <c>CA1721</c></remarks>
+        public string StructureType
         {
             get
             {
-                return this._type;
+                return this._structureType;
             }
         }
 
@@ -1870,7 +1871,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         /// Parses the specified <paramref name="structureType"/> and returns the corresponding SdmxStructureType.
         /// </summary>
-        /// <param name="structureType"><see cref="Type"/> of the structure.</param>
+        /// <param name="structureType"><see cref="StructureType"/> of the structure.</param>
         /// <returns>The corresponding <see cref="SdmxStructureType"/></returns>
         /// <exception cref="SdmxSyntaxException">Unknown Maintainable Type</exception>
         public static SdmxStructureType ParseClass(Type structureType)
@@ -1883,7 +1884,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 }
             }
 
-            throw new SdmxSyntaxException(string.Format("Unknown Maintainable Type:{0}", structureType));
+            throw new SdmxSyntaxException(string.Format(CultureInfo.InvariantCulture, "Unknown Maintainable Type:{0}", structureType));
         }
 
         /// <summary>
@@ -2007,6 +2008,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public static SdmxStructureType ParsePrefix(string prefix)
         {
+            if (prefix == null)
+            {
+                throw new ArgumentNullException("prefix");
+            }
+
             if (!prefix.EndsWith("=", StringComparison.Ordinal))
             {
                 prefix += "=";
@@ -2043,7 +2049,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <param name="agencyId">
         /// the agency Id required
         /// </param>
-        /// <param name="maintId">
+        /// <param name="maintainableId">
         /// The maintainable Id required
         /// </param>
         /// <param name="version">
@@ -2055,16 +2061,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <returns>
         /// SDMX urn
         /// </returns>
-        public Uri GenerateUrn(string agencyId, string maintId, string version, params string[] identifiableIds)
+        public Uri GenerateUrn(string agencyId, string maintainableId, string version, params string[] identifiableIds)
         {
             if (string.IsNullOrEmpty(agencyId))
             {
                 throw new ArgumentNullException("agencyId");
             }
 
-            if (string.IsNullOrEmpty(maintId))
+            if (string.IsNullOrEmpty(maintainableId))
             {
-                throw new ArgumentNullException("maintId");
+                throw new ArgumentNullException("maintainableId");
             }
 
             if (string.IsNullOrEmpty(version))
@@ -2102,7 +2108,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
 
             string returnString = string.Format(
-                CultureInfo.InvariantCulture, "{0}{1}:{2}({3})", this._urnPrefix, agencyId, maintId, version);
+                CultureInfo.InvariantCulture, "{0}{1}:{2}({3})", this._urnPrefix, agencyId, maintainableId, version);
             if (identifiableIds != null)
             {
                 returnString = identifiableIds.Aggregate(
@@ -2123,7 +2129,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <filterpriority>2</filterpriority>
         public override string ToString()
         {
-            return this._type;
+            return this._structureType;
         }
 
         #endregion

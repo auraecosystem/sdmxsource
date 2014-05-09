@@ -98,11 +98,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference
         /// Gets the matched Identifiable Object from this reference, returns the original Maintainable if this is a Maintainable reference that matches the maintainable.  Gets null if no match
         ///     is found
         /// </summary>
-        /// <param name="maintainbleObject"> The mainainable object. </param>
+        /// <param name="maintainableObject"> The maintainable object. </param>
         /// <returns>
         /// The <see cref="IIdentifiableObject"/> .
         /// </returns>
-        IIdentifiableObject GetMatch(IMaintainableObject maintainbleObject);
+        IIdentifiableObject GetMatch(IMaintainableObject maintainableObject);
 
         /// <summary>
         ///     Gets a value indicating whether the getChildReference returns a value

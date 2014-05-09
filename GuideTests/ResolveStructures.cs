@@ -53,7 +53,7 @@ namespace GuideTests
 			ISet<IMaintainableObject> maintainables =  sdmxObjects.GetAllMaintainables();
 			foreach (IMaintainableObject m in maintainables) {
 				Console.WriteLine(m.Urn);
-				Console.WriteLine(m.StructureType.Type + " - " + m.Name);
+				Console.WriteLine(m.StructureType.StructureType + " - " + m.Name);
 				Console.WriteLine(" --- ");
 			}
 		}

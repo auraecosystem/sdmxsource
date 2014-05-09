@@ -685,7 +685,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 {
                     if (value.TargetReference.EnumType != SdmxStructureEnumType.DataProvider)
                     {
-                        throw new SdmxSemmanticException("Header.setDataProviderReference - structure type does not reference a data provider, it references a " + value.TargetReference.Type);
+                        throw new SdmxSemmanticException("Header.setDataProviderReference - structure type does not reference a data provider, it references a " + value.TargetReference.StructureType);
                     }
                     if (value.TargetUrn == null)
                     {

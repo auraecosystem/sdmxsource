@@ -29,15 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <summary>
         /// The SDMX error code.
         /// </summary>
-        private static readonly SdmxErrorCode _sdmxErrorCode;
-
-        /// <summary>
-        /// Initializes static members of the <see cref="SdmxSyntaxException"/> class.
-        /// </summary>
-        static SdmxSyntaxException()
-        {
-            _sdmxErrorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SyntaxError);
-        }
+        private static readonly SdmxErrorCode _sdmxErrorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SyntaxError);
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SdmxSyntaxException"/> class. 

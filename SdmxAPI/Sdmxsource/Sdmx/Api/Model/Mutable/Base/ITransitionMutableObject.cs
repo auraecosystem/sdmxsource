@@ -26,7 +26,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
         /// <summary>
         ///     Gets the condition.
         /// </summary>
-        IList<ITextTypeWrapperMutableObject> Conditions { get; set; }
+        /// <remarks>No setter in .NET </remarks>
+        IList<ITextTypeWrapperMutableObject> Conditions { get; }
 
         /// <summary>
         ///     Gets or sets the local id.

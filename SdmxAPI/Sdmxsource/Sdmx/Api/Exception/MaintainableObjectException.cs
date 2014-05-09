@@ -81,8 +81,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// The version .
         /// </param>
         public MaintainableObjectException(Exception exception, SdmxStructureType structureEnumType, string agencyId, string id, string version)
-            : base(string.Format(CultureInfo.InvariantCulture, structureEnumType.Type, GetAgencyId(agencyId), GetId(id), GetVersion(version)), exception)
+            : base(string.Format(CultureInfo.InvariantCulture, "Error with maintainable artefact of type {0} and identifiers {1}:{2}({3})", structureEnumType != null ? structureEnumType.StructureType : null, GetAgencyId(agencyId), GetId(id), GetVersion(version)), exception)
         {
+            if (structureEnumType == null)
+            {
+                throw new ArgumentNullException("structureEnumType");
+            }
+
             this._agencyId = agencyId;
             this._id = id;
             this._version = version;
@@ -100,12 +105,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// </param>
         public MaintainableObjectException(Exception exception, IMaintainableObject maintainableObject)
             : this(
-                exception, 
-                maintainableObject.StructureType, 
-                maintainableObject.AgencyId, 
-                maintainableObject.Id, 
-                maintainableObject.Version)
+                exception,
+                maintainableObject != null ? maintainableObject.StructureType : null, 
+                maintainableObject != null ? maintainableObject.AgencyId : null, 
+                maintainableObject != null ? maintainableObject.Id : null, 
+                maintainableObject != null ? maintainableObject.Version : null
+                )
         {
+            if (maintainableObject == null)
+            {
+                throw new ArgumentNullException("maintainableObject");
+            }
         }
 
         #endregion

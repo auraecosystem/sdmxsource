@@ -730,7 +730,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 throw new SdmxSemmanticException(
                     "Subscription must have an owner which must be an agency, data provider, or data consumer - "
-                    + this._owner.TargetReference.Type + " was provided");
+                    + this._owner.TargetReference.StructureType + " was provided");
             }
 
             if (this._mailTo.Count == 0 && this.HTTPPostTo.Count == 0)

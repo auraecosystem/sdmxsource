@@ -721,7 +721,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 else
                 {
                     throw new SdmxSemmanticException(
-                        "Cross Sectional Measure attributeObject reference id '" + attributeId + "' " + "is referencing structure of type '" + component.StructureType.Type + "'");
+                        "Cross Sectional Measure attributeObject reference id '" + attributeId + "' " + "is referencing structure of type '" + component.StructureType.StructureType + "'");
                 }
 
                 IList<ICrossSectionalMeasure> measureList = new List<ICrossSectionalMeasure>();

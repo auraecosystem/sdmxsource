@@ -189,37 +189,33 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// The parse string.
+        /// Parses the string.
         /// </summary>
-        /// <param name="str">
-        /// The str.
-        /// </param>
+        /// <param name="stringValue">The string Value.</param>
         /// <returns>
-        /// The <see cref="ComplexStructureQueryDetail"/> .
+        /// The <see cref="ComplexStructureQueryDetail" /> .
         /// </returns>
-        /// <exception cref="SdmxSemmanticException">
-        /// Throws Validation Exception
-        /// </exception>
-        public static ComplexStructureQueryDetail ParseString(string str)
+        /// <exception cref="SdmxSemmanticException">Throws Validation Exception</exception>
+        public static ComplexStructureQueryDetail ParseString(string stringValue)
         {
             foreach (ComplexStructureQueryDetail currentQueryDetail in Values) 
             {
-                if (currentQueryDetail.Value.Equals(str, StringComparison.OrdinalIgnoreCase))
+                if (currentQueryDetail.Value.Equals(stringValue, StringComparison.OrdinalIgnoreCase))
                 {
-				    return currentQueryDetail;
-			    }
-		    }
+                    return currentQueryDetail;
+                }
+            }
 
             var sb = new StringBuilder();
             string concat = string.Empty;
 
-            foreach (ComplexStructureQueryDetail currentQueryDetail in Values) 
+            foreach (ComplexStructureQueryDetail currentQueryDetail in Values)
             {
-			    sb.Append(concat + currentQueryDetail.Value);
-			    concat = ", ";
-		    }
+                sb.Append(concat + currentQueryDetail.Value);
+                concat = ", ";
+            }
 
-		    throw new SdmxSemmanticException("Unknown Parameter "+ str + " allowed parameters: " + sb.ToString());
+            throw new SdmxSemmanticException("Unknown Parameter " + stringValue + " allowed parameters: " + sb.ToString());
 
         }
 

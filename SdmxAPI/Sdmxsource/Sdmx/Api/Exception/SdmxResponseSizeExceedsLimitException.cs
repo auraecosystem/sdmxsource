@@ -29,17 +29,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <summary>
         /// The SDMX error code
         /// </summary>
-        private static readonly SdmxErrorCode _sdmxErrorCode;
+        private static readonly SdmxErrorCode _sdmxErrorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.ResponseSizeExceedsServiceLimit);
 
         #region Constructors and Destructors
-
-        /// <summary>
-        /// Initializes static members of the <see cref="SdmxResponseSizeExceedsLimitException"/> class.
-        /// </summary>
-        static SdmxResponseSizeExceedsLimitException()
-        {
-            _sdmxErrorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.ResponseSizeExceedsServiceLimit);
-        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SdmxResponseSizeExceedsLimitException"/> class. 

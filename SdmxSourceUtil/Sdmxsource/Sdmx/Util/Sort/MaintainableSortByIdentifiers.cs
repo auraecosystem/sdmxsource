@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sort
                 return 1;
             }
 
-            int comp = string.CompareOrdinal(x.StructureType.Type, y.StructureType.Type);
+            int comp = string.CompareOrdinal(x.StructureType.StructureType, y.StructureType.StructureType);
             if (comp != 0)
             {
                 return comp;

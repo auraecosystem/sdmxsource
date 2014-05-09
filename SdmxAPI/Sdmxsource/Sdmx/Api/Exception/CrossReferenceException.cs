@@ -52,8 +52,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// </summary>
         /// <param name="crossReference">The cross reference</param>
         public CrossReferenceException(ICrossReference crossReference)
-            : base(ExceptionCode.ReferenceErrorUnresolvable, GetReferenceFromIdentifier(crossReference), crossReference.TargetUrn)
+            : base(ExceptionCode.ReferenceErrorUnresolvable, GetReferenceFromIdentifier(crossReference), crossReference != null ? crossReference.TargetUrn : null)
         {
+            if (crossReference == null)
+            {
+                throw new ArgumentNullException("crossReference");
+            }
+
             this._crossReference = crossReference;
         }
 
@@ -152,6 +157,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <returns>A string containing the URN or the <see cref="ISdmxObject"/> it referenced</returns>
         private static string GetReferenceFromIdentifier(ICrossReference crossReference)
         {
+            if (crossReference == null)
+            {
+                throw new ArgumentNullException("crossReference");
+            }
+
             var parentIdentifiable = crossReference.ReferencedFrom.GetParent<IIdentifiableObject>(true);
             if (parentIdentifiable != null)
             {

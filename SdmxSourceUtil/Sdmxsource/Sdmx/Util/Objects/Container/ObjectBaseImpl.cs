@@ -433,7 +433,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 		            break;
 
 		        default: 
-                    throw new SdmxNotImplementedException("SuperBeansImpl.addMaintainable of type : " + maintainableObject.BuiltFrom.StructureType.Type);
+                    throw new SdmxNotImplementedException("SuperBeansImpl.addMaintainable of type : " + maintainableObject.BuiltFrom.StructureType.StructureType);
 		    }
 	    }
 

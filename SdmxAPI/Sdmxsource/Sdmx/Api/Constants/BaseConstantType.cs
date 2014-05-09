@@ -68,6 +68,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
         #endregion
 
+        public T ToEnumType()
+        {
+            return this.EnumType;
+        }
+
         /// <summary>
         /// Attributes the specified constant type.
         /// </summary>

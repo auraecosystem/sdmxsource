@@ -431,7 +431,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             {
                 if (!this._id.Equals(this._structureEnumType.FixedId))
                 {
-                    throw new SdmxSemmanticException(this._structureEnumType.Type + " has a fixed id of '" + this._structureEnumType.FixedId + "'.  Identifiable reference can not set this to '" + this._id + "'");
+                    throw new SdmxSemmanticException(this._structureEnumType.StructureType + " has a fixed id of '" + this._structureEnumType.FixedId + "'.  Identifiable reference can not set this to '" + this._id + "'");
                 }
             }
         }

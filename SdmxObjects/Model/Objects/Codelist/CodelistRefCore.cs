@@ -223,7 +223,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             {
                 throw new SdmxSemmanticException(
                     "Referenced structure should be "
-                    + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList).Type + " but is declared as "
+                    + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList).StructureType + " but is declared as "
                     + this.codelistReference.TargetReference.GetType());
             }
         }

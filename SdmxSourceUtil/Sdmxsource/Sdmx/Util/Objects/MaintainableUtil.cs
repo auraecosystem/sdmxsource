@@ -295,7 +295,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             bool filteredResponse = false;
             foreach (IMaintainableObject currentMaint in maintianables)
             {
-                string key = currentMaint.StructureType.Type + "_" + currentMaint.AgencyId + "_" + currentMaint.Id;
+                string key = currentMaint.StructureType.StructureType + "_" + currentMaint.AgencyId + "_" + currentMaint.Id;
                 if (resultMap.ContainsKey(key))
                 {
                     filteredResponse = true;

@@ -29,17 +29,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <summary>
         /// The _SDMX error code
         /// </summary>
-        private static readonly SdmxErrorCode _sdmxErrorCode;
+        private static readonly SdmxErrorCode _sdmxErrorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.NoResultsFound);
 
         #region Constructors and Destructors
-
-        /// <summary>
-        /// Initializes static members of the <see cref="SdmxNoResultsException"/> class.
-        /// </summary>
-        static SdmxNoResultsException()
-        {
-            _sdmxErrorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.NoResultsFound);
-        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SdmxNoResultsException"/> class. 

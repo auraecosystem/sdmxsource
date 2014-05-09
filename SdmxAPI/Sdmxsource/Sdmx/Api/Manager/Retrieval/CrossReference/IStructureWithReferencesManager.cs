@@ -27,13 +27,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.CrossReference
         /// <summary>
         /// Returns the given structure, along with all the structures that it references
         /// </summary>
-        /// <param name="sRef">
+        /// <param name="structureReference">
         /// The structure reference
         /// </param>
         /// <returns>
         /// The structure
         /// </returns>
-        ISdmxObjects GetStructureWithReferences(IStructureReference sRef);
+        ISdmxObjects GetStructureWithReferences(IStructureReference structureReference);
 
         #endregion
     }

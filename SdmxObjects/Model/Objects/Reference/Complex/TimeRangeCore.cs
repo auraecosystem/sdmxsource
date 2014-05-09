@@ -156,7 +156,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
       /// <summary>
       ///   Gets the is end inclusive.
       /// </summary>
-       public virtual bool isEndInclusive
+       public virtual bool IsEndInclusive
        {
 		  get
 		  {

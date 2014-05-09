@@ -4,6 +4,10 @@
     <Recognized>
       <Word>sdmx</Word>
       <Word>Sdmx</Word>
+      <Word>Util</Word>
+      <Word>Inc</Word>
+      <Word>Param</Word>
+      <Word>Api</Word>
 	  <Word>Sdmxsource</Word>
       <Word>sqlite</Word>
       <Word>nsi</Word>
@@ -71,6 +75,11 @@
 	  <Word>Identifiables</Word>
 	  <Word>Asc</Word>
 	  <Word>Categorisations</Word>
+	  <Word>Dataset</Word>
+	  <Word>Xlsx</Word>
+	  <Word>Msd</Word>
+	  <Word>Ecv</Word>
+	  <Word>Unauthorised</Word>
     </Recognized>
     <DiscreteExceptions>
       <Term>timespan</Term>
@@ -84,6 +93,8 @@
       <Term>datasource</Term>
       <Term>mailto</Term>
       <Term>dataset</Term>
+      <Term>Dataset</Term>
+      <Term>Keyset</Term>
       <Term>metadata</Term>
       <Term>metadataflow</Term>
       <Term>metadataflows</Term>

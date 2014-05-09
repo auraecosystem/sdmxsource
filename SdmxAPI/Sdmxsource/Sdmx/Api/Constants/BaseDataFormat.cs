@@ -208,6 +208,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </exception>
         public static BaseDataFormat GetDataFormat(MessageType messageType)
         {
+            if (messageType == null)
+            {
+                throw new ArgumentNullException("messageType");
+            }
+
             BaseDataFormatEnumType format;
             switch (messageType.EnumType)
             {

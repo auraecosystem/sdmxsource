@@ -174,7 +174,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1
                 {
                     throw new SdmxNotImplementedException(
                         ExceptionCode.Unsupported,
-                        maintainableBean.StructureType.Type + " at SMDX v1.0 - please use SDMX v2.0 or v2.1");
+                        maintainableBean.StructureType.StructureType + " at SMDX v1.0 - please use SDMX v2.0 or v2.1");
                 }
             }
         }

@@ -200,15 +200,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         ///     <li>(empty string) - STRUCTURE_REFERENCE_DETAIL.SPECIFIC</li>
         ///   </ul>
         /// </summary>
-        /// <param name="str">String value. </param>
+        /// <param name="value">String value. </param>
         /// <returns>
         /// The <see cref="StructureReferenceDetail"/> . 
         /// </returns>
-        public static StructureReferenceDetail ParseString(string str)
+        public static StructureReferenceDetail ParseString(string value)
         {
             foreach (StructureReferenceDetail currentQueryDetail in Values)
             {
-                if (currentQueryDetail.Value.Equals(str, StringComparison.OrdinalIgnoreCase))
+                if (currentQueryDetail.Value.Equals(value, StringComparison.OrdinalIgnoreCase))
                 {
                     return currentQueryDetail;
                 }
@@ -218,7 +218,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             string concat = string.Empty;
             try
             {
-                SdmxStructureType structEnumType = SdmxStructureType.ParseClass(str);
+                SdmxStructureType structEnumType = SdmxStructureType.ParseClass(value);
                 if (!structEnumType.IsMaintainable)
                 {
                     foreach (SdmxStructureType currentStructType in SdmxStructureType.Values)
@@ -243,7 +243,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 }
 
                 throw new SdmxSemmanticException(
-                    "Unknown Parameter " + str + " allowed parameters: " + sb.ToString()
+                    "Unknown Parameter " + value + " allowed parameters: " + sb.ToString()
                     + " or a specific structure reference such as 'codelist'");
             }
 

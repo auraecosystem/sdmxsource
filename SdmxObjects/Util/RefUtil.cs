@@ -946,7 +946,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             SdmxStructureType referencedStructure = SdmxStructureType.ParseClass(xref.@class);
             if (!referencedStructure.UrnPackage.Equals(xref.package))
             {
-                throw new SdmxSemmanticException(referencedStructure.Type + " is not in package " + xref.package);
+                throw new SdmxSemmanticException(referencedStructure.StructureType + " is not in package " + xref.package);
             }
 
             RefBaseType refBase = xref;

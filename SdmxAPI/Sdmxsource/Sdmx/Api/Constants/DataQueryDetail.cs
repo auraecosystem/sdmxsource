@@ -175,32 +175,32 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// The parse string.
+        /// Parses the string.
         /// </summary>
-        /// <param name="str">
-        /// The str.
-        /// </param>
+        /// <param name="stringValue">The string value.</param>
         /// <returns>
-        /// The <see cref="DataQueryDetail"/> .
+        /// The <see cref="DataQueryDetail" /> .
         /// </returns>
-        /// <exception cref="SdmxSemmanticException">
-        /// Throws Validation Exception
-        /// </exception>
-        public static DataQueryDetail ParseString(string str)
+        /// <exception cref="SdmxSemmanticException">Throws Validation Exception</exception>
+        public static DataQueryDetail ParseString(string stringValue)
         {
+            if (stringValue == null)
+            {
+                throw new ArgumentNullException("stringValue");
+            }
 
             /**
              * In SDMXQueryData.xsd the value for the detail is SeriesKeyOnly and not serieskeysonly(as in the REST Guidelines)
              * a temporary hack for this value
              */
-            if (str.Equals("SeriesKeyOnly"))
+            if (stringValue.Equals("SeriesKeyOnly"))
             {
-                str = "serieskeysonly";
+                stringValue = "serieskeysonly";
             }
 
             foreach (DataQueryDetail currentQueryDetail in Values)
             {
-                if (currentQueryDetail.RestParam.Equals(str, StringComparison.OrdinalIgnoreCase))
+                if (currentQueryDetail.RestParam.Equals(stringValue, StringComparison.OrdinalIgnoreCase))
                 {
                     return currentQueryDetail;
                 }
@@ -215,7 +215,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 concat = ", ";
             }
 
-            throw new SdmxSemmanticException("Unknown Parameter " + str + " allowed parameters: " + sb.ToString());
+            throw new SdmxSemmanticException("Unknown Parameter " + stringValue + " allowed parameters: " + sb.ToString());
         }
 
         #endregion

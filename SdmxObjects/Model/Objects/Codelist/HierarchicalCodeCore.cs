@@ -676,7 +676,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 {
                     throw new SdmxSemmanticException(
                         ExceptionCode.ReferenceErrorUnexpectedStructure, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Code).Type, 
+                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Code).StructureType, 
                         localXsRef.TargetReference.GetType());
                 }
 
@@ -746,7 +746,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 {
                     throw new SdmxSemmanticException(
                         ExceptionCode.ReferenceErrorUnexpectedStructure,
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Code).Type,
+                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Code).StructureType,
                         localXsRef.TargetReference.GetType());
                 }
 
@@ -920,7 +920,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 {
                     throw new SdmxSemmanticException(
                         ExceptionCode.ReferenceErrorUnexpectedStructure, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Code).Type, 
+                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Code).StructureType, 
                         this._codeReference.TargetReference.GetType());
                 }
 

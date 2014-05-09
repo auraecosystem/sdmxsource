@@ -29,7 +29,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         /// <summary>
         ///   The condition.
         /// </summary>
-        private IList<ITextTypeWrapperMutableObject> _conditions;
+        private readonly IList<ITextTypeWrapperMutableObject> _conditions;
 
         /// <summary>
         ///   The local id.
@@ -88,10 +88,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
             get
             {
                 return this._conditions;
-            }
-            set
-            {
-                this._conditions = value;
             }
         }
 

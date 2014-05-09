@@ -95,7 +95,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The _type.
         /// </summary>
-        private readonly string _type;
+        private readonly string _queryType;
 
         #endregion
 
@@ -107,13 +107,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <param name="enumType">
         /// The enum type.
         /// </param>
-        /// <param name="type">
+        /// <param name="queryType">
         /// The type.
         /// </param>
-        private BaseQueryMessageType(BaseQueryMessageEnumType enumType, string type)
+        private BaseQueryMessageType(BaseQueryMessageEnumType enumType, string queryType)
             : base(enumType)
         {
-            this._type = type;
+            this._queryType = queryType;
         }
 
         #endregion
@@ -134,11 +134,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Gets the type.
         /// </summary>
-        public string Type
+        /// <remarks>This is the corresponds to <c>getType()</c> in Java. Renamed to <c>QueryType</c> to conform to <c>FxCop</c> rule CA1721</remarks>
+        public string QueryType
         {
             get
             {
-                return this._type;
+                return this._queryType;
             }
         }
 

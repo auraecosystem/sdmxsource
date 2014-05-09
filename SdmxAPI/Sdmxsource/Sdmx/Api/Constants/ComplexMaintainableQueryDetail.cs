@@ -167,22 +167,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// The parse string.
+        /// Parses the string.
         /// </summary>
-        /// <param name="str">
-        /// The str.
-        /// </param>
+        /// <param name="stringValue">The string value.</param>
         /// <returns>
-        /// The <see cref="ComplexMaintainableQueryDetail"/> .
+        /// The <see cref="ComplexMaintainableQueryDetail" /> .
         /// </returns>
-        /// <exception cref="SdmxSemmanticException">
-        /// Throws Validation Exception
-        /// </exception>
-        public static ComplexMaintainableQueryDetail ParseString(string str)
+        /// <exception cref="SdmxSemmanticException">Throws Validation Exception</exception>
+        public static ComplexMaintainableQueryDetail ParseString(string stringValue)
         {
             foreach (ComplexMaintainableQueryDetail currentQueryDetail in Values) 
             {
-                if (currentQueryDetail.Value.Equals(str, StringComparison.OrdinalIgnoreCase))
+                if (currentQueryDetail.Value.Equals(stringValue, StringComparison.OrdinalIgnoreCase))
                 {
 				    return currentQueryDetail;
 			    }
@@ -197,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 			    concat = ", ";
 		    }
 
-		    throw new SdmxSemmanticException("Unknown Parameter "+ str + " allowed parameters: " + sb.ToString());
+		    throw new SdmxSemmanticException("Unknown Parameter "+ stringValue + " allowed parameters: " + sb.ToString());
 
         }
 

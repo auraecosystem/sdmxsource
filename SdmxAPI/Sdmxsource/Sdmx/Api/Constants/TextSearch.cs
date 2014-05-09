@@ -202,6 +202,21 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             return GetFromEnum(enumType);
         }
 
+
+        /// <summary>
+        /// Gets the instance of <see cref="TextSearch"/> mapped to <paramref name="enumType"/>
+        /// </summary>
+        /// <param name="enumType">
+        /// The <c>enum</c> type
+        /// </param>
+        /// <returns>
+        /// the instance of <see cref="TextSearch"/> mapped to <paramref name="enumType"/>
+        /// </returns>
+        public static TextSearch FromTextSearchEnumType(TextSearchEnumType enumType)
+        {
+            return GetFromEnum(enumType);
+        }
+
         /// <summary>
         /// Gets the instance of <see cref="TextSearch"/> mapped to <paramref name="enumType"/>
         /// </summary>
@@ -223,28 +238,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// The parse string.
+        /// Parses the string.
         /// </summary>
-        /// <param name="str">
-        /// The str.
-        /// </param>
+        /// <param name="value">The string value.</param>
         /// <returns>
-        /// The <see cref="TextSearch"/> .
+        /// The <see cref="TextSearch" /> .
         /// </returns>
-        /// <exception cref="SdmxSemmanticException">
-        /// Throws Validation Exception
-        /// </exception>
-        public static TextSearch ParseString(string str)
+        /// <exception cref="SdmxSemmanticException">Throws Validation Exception</exception>
+        public static TextSearch ParseString(string value)
         {
             foreach (TextSearch ts in Values)
             {
-                if (ts.Operator.Equals(str, StringComparison.OrdinalIgnoreCase))
+                if (ts.Operator.Equals(value, StringComparison.OrdinalIgnoreCase))
                 {
                     return ts;
                 }
             }
 
-            throw new SdmxSemmanticException("TextSearch parseString unknown operator: " + str);
+            throw new SdmxSemmanticException("TextSearch parseString unknown operator: " + value);
 
         }
 
