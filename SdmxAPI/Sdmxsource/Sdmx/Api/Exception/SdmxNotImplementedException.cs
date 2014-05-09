@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// </summary>
         static SdmxNotImplementedException()
         {
-            _sdmxErrorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SemanticError);
+            _sdmxErrorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.NotImplemented);
         }
 
         /// <summary>
