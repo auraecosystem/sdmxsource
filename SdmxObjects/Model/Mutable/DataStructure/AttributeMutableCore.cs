@@ -29,12 +29,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <summary>
         ///   The concept roles.
         /// </summary>
-        private IList<IStructureReference> _conceptRoles;
+        private readonly IList<IStructureReference> _conceptRoles;
 
         /// <summary>
         ///   The dimension reference.
         /// </summary>
-        private IList<string> _dimensionReferences;
+        private readonly IList<string> _dimensionReferences;
 
         /// <summary>
         ///   The assignment status.
@@ -167,10 +167,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             {
                 return this._dimensionReferences;
             }
-            set
-            {
-                this._dimensionReferences = value;
-            }
         }
 
         /// <summary>
@@ -191,10 +187,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
 
         public void AddConceptRole(IStructureReference structureReference)
         {
-            if (_conceptRoles == null)
-            {
-                _conceptRoles = new List<IStructureReference>();
-            }
             _conceptRoles.Add(structureReference);
         }
 

@@ -259,7 +259,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                     string rootNode = reader.LocalName;
 
                     if (rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.GenericDataQuery).NodeName) || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.StructureSpecificDataQuery).NodeName) ||
-                            rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.GenericTimeSeriesDataQuery).NodeName) || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.StructureSpecificTimeSeriesDataQuery).NodeName)
+                            rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.GenericTimeseriesDataQuery).NodeName) || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.StructureSpecificTimeseriesDataQuery).NodeName)
                             || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.GenericMetadataQuery).NodeName) || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.StructureSpecificMetadataQuery).NodeName))
                     { // don't like but checking with parsingString exception is worse. May be boolean isQueryMessageType() in enum
 

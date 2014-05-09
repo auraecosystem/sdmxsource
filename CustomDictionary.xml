@@ -3,6 +3,8 @@
   <Words>
     <Recognized>
       <Word>sdmx</Word>
+      <Word>Obs</Word>
+      <Word>keyfamily</Word>
       <Word>Sdmx</Word>
       <Word>Util</Word>
       <Word>Inc</Word>
@@ -79,6 +81,7 @@
 	  <Word>Xlsx</Word>
 	  <Word>Msd</Word>
 	  <Word>Ecv</Word>
+	  <Word>Hcl</Word>
 	  <Word>Unauthorised</Word>
     </Recognized>
     <DiscreteExceptions>

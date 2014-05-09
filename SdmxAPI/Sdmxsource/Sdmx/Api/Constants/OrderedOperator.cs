@@ -215,8 +215,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         /// The parse string.
         /// </summary>
-        /// <param name="str">
-        /// The str.
+        /// <param name="value">
+        /// The sring value.
         /// </param>
         /// <returns>
         /// The <see cref="OrderedOperator"/> .
@@ -224,11 +224,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <exception cref="SdmxSemmanticException">
         /// Throws Validation Exception
         /// </exception>
-        public static OrderedOperator ParseString(string str)
+        public static OrderedOperator ParseString(string value)
         {
             foreach (OrderedOperator currentQueryDetail in Values)
             {
-                if (currentQueryDetail.OrdOperator.Equals(str, StringComparison.OrdinalIgnoreCase))
+                if (currentQueryDetail.OrdOperator.Equals(value, StringComparison.OrdinalIgnoreCase))
                 {
                     return currentQueryDetail;
                 }
@@ -243,7 +243,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 concat = ", ";
             }
 
-            throw new SdmxSemmanticException("Unknown Parameter " + str + " allowed parameters: " + sb.ToString());
+            throw new SdmxSemmanticException("Unknown Parameter " + value + " allowed parameters: " + sb.ToString());
         }
 
         /// <summary>

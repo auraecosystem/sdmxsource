@@ -557,7 +557,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                 }
             }
 
-            throw new SdmxSemmanticException(ExceptionCode.CanNotResolveParent, id);
+            throw new SdmxSemmanticException(ExceptionCode.CannotResolveParent, id);
         }
 
         /// <summary>

@@ -22,14 +22,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
     /// <summary>
     /// Base interface for specific base object builder classes, to be built from corresponding plain objects.
     /// </summary>
-    /// <typeparam name="TK">
+    /// <typeparam name="TOutput">
     /// structure base object (to)
     /// </typeparam>
-    /// <typeparam name="TV">
+    /// <typeparam name="TInput">
     /// corresponding object (from)
     /// </typeparam>
-    public interface IBaseObjectBuilder<out TK, in TV>
-        where TK : IObjectBase where TV : ISdmxObject
+    public interface IBaseObjectBuilder<out TOutput, in TInput>
+        where TOutput : IObjectBase where TInput : ISdmxObject
     {
         #region Public Methods and Operators
 
@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
         /// <returns>
         /// K - the Sdmx base object representation of the SdmxObject argument
         /// </returns>
-        TK Build(TV buildFrom, ISdmxObjectRetrievalManager objectRetrievalManager, IObjectsBase exitingObjects);
+        TOutput Build(TInput buildFrom, ISdmxObjectRetrievalManager objectRetrievalManager, IObjectsBase exitingObjects);
 
         #endregion
     }

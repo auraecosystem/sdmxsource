@@ -199,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                             GenericDataQuery queryV21 = GenericDataQuery.Load(textReader);
                             return this._dataQueryBuilder.BuildComplexDataQuery(queryV21.Content.BaseDataQueryType, beanRetrievalManager);
                         }
-                        else if (queryMessageType.Equals(QueryMessageEnumType.GenericTimeSeriesDataQuery))
+                        else if (queryMessageType.Equals(QueryMessageEnumType.GenericTimeseriesDataQuery))
                         {
                             GenericTimeSeriesDataQuery queryV21 = GenericTimeSeriesDataQuery.Load(textReader);
                             return this._dataQueryBuilder.BuildComplexDataQuery(queryV21.Content.BaseDataQueryType, beanRetrievalManager);

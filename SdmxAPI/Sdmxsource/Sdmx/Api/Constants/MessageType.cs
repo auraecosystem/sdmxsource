@@ -270,12 +270,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             {
                     // Dataset messages
                 case "StructureSpecificTimeSeriesData":
-                    return GetFromEnum(MessageEnumType.CompactData);
-
                 case "StructureSpecificData":
-
                     return GetFromEnum(MessageEnumType.CompactData);
-
 
                 case "GenericTimeSeriesData":
 
@@ -284,85 +280,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
                     // Data and metadata query v2.1 messages
                 case "GenericDataQuery":
-
-                    return GetFromEnum(MessageEnumType.Query);
-
                 case "StructureSpecificDataQuery":
-
-                    return GetFromEnum(MessageEnumType.Query);
-
                 case "GenericTimeSeriesDataQuery":
-
-                    return GetFromEnum(MessageEnumType.Query);
-
                 case "StructureSpecificTimeSeriesDataQuery":
-
-                    return GetFromEnum(MessageEnumType.Query);
-
                 case "GenericMetadataQuery":
-
-                    return GetFromEnum(MessageEnumType.Query);
-
                 case "StructureSpecificMetadataQuery":
-
-                    return GetFromEnum(MessageEnumType.Query);
-
-
-                    // Structure query v2.1 messages
                 case "StructuresQuery":
-
-                    return GetFromEnum(MessageEnumType.Query);
-
                 case "DataflowQuery":
-
-                    return GetFromEnum(MessageEnumType.Query);
-
                 case "MetadataflowQuery":
-
-                    return GetFromEnum(MessageEnumType.Query);
-
-                case "DataStructureQuery":
-
-                    return GetFromEnum(MessageEnumType.Query);
-
                 case "MetadataStructureQuery":
-
-                    return GetFromEnum(MessageEnumType.Query);
-
                 case "CategorySchemeQuery":
-
-                    return GetFromEnum(MessageEnumType.Query);
-
                 case "ConceptSchemeQuery":
-
-                    return GetFromEnum(MessageEnumType.Query);
-
                 case "CodelistQuery":
-
-                    return GetFromEnum(MessageEnumType.Query);
-
                 case "HierarchicalCodelistQuery":
-
-                    return GetFromEnum(MessageEnumType.Query);
-
                 case "OrganisationSchemeQuery":
-
-                    return GetFromEnum(MessageEnumType.Query);
-
                 case "ReportingTaxonomyQuery":
-
-                    return GetFromEnum(MessageEnumType.Query);
-
                 case "StructureSetQuery":
-
-                    return GetFromEnum(MessageEnumType.Query);
-
                 case "ProcessQuery":
-                    return GetFromEnum(MessageEnumType.Query);
                 case "CategorisationQuery":
-                    return GetFromEnum(MessageEnumType.Query);
                 case "ProvisionAgreementQuery":
-                    return GetFromEnum(MessageEnumType.Query);
                 case "ConstraintQuery":
                     return GetFromEnum(MessageEnumType.Query);
             }

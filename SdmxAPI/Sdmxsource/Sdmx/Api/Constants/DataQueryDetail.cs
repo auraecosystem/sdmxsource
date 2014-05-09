@@ -177,30 +177,30 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         /// Parses the string.
         /// </summary>
-        /// <param name="stringValue">The string value.</param>
+        /// <param name="value">The string value.</param>
         /// <returns>
         /// The <see cref="DataQueryDetail" /> .
         /// </returns>
         /// <exception cref="SdmxSemmanticException">Throws Validation Exception</exception>
-        public static DataQueryDetail ParseString(string stringValue)
+        public static DataQueryDetail ParseString(string value)
         {
-            if (stringValue == null)
+            if (value == null)
             {
-                throw new ArgumentNullException("stringValue");
+                throw new ArgumentNullException("value");
             }
 
             /**
              * In SDMXQueryData.xsd the value for the detail is SeriesKeyOnly and not serieskeysonly(as in the REST Guidelines)
              * a temporary hack for this value
              */
-            if (stringValue.Equals("SeriesKeyOnly"))
+            if (value.Equals("SeriesKeyOnly"))
             {
-                stringValue = "serieskeysonly";
+                value = "serieskeysonly";
             }
 
             foreach (DataQueryDetail currentQueryDetail in Values)
             {
-                if (currentQueryDetail.RestParam.Equals(stringValue, StringComparison.OrdinalIgnoreCase))
+                if (currentQueryDetail.RestParam.Equals(value, StringComparison.OrdinalIgnoreCase))
                 {
                     return currentQueryDetail;
                 }
@@ -215,7 +215,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 concat = ", ";
             }
 
-            throw new SdmxSemmanticException("Unknown Parameter " + stringValue + " allowed parameters: " + sb.ToString());
+            throw new SdmxSemmanticException("Unknown Parameter " + value + " allowed parameters: " + sb);
         }
 
         #endregion

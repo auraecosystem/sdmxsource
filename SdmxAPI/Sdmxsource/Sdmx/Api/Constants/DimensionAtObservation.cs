@@ -39,7 +39,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
      {
          private readonly string _value;
 
-         public static readonly IDictionary<DimensionAtObservationEnumType, DimensionAtObservation> Instances =
+         /// <summary>
+         /// The instances.
+         /// </summary>
+         private static readonly IDictionary<DimensionAtObservationEnumType, DimensionAtObservation> Instances =
              new Dictionary<DimensionAtObservationEnumType, DimensionAtObservation>
                  {
                      {

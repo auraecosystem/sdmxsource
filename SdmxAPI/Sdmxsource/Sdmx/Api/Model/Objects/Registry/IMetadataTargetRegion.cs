@@ -40,11 +40,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         /// <summary>
         /// Gets the key values restrictions for the metadata target region
         /// </summary>
-        List<IMetadataTargetKeyValues> Key { get; }
+        IList<IMetadataTargetKeyValues> Key { get; }
 
         /// <summary>
         /// Gets the attributes restrictions for the metadata target region
         /// </summary>
-        List<IKeyValues> Attributes { get; }
+        IList<IKeyValues> Attributes { get; }
     }
 }

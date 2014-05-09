@@ -119,28 +119,28 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The generic time series data root node.
         /// </summary>
-        public const string GenericTimeSeriesDataRootNode = "GenericTimeSeriesData";
+        public const string GenericTimeseriesDataRootNode = "GenericTimeSeriesData";
 
         /// <summary>
         ///     The generic metadata ns 10.
         /// </summary>
-        public const string GenericmetadataNs10 = "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/genericmetadata";
+        public const string GenericMetadataNs10 = "http://www.SDMX.org/resources/SDMXML/schemas/v1_0/genericmetadata";
 
         /// <summary>
         ///     The generic metadata ns 20.
         /// </summary>
-        public const string GenericmetadataNs20 = "http://www.SDMX.org/resources/SDMXML/schemas/v2_0/genericmetadata";
+        public const string GenericMetadataNs20 = "http://www.SDMX.org/resources/SDMXML/schemas/v2_0/genericmetadata";
 
         /// <summary>
         ///     The generic metadata ns 20 registry.
         /// </summary>
-        public const string GenericmetadataNs20Registry =
+        public const string GenericMetadataNs20Registry =
             "http://metadatatechnology.com/sdmx/registry/schemas/v2_0/genericmetadata";
 
         /// <summary>
         ///     The generic metadata ns 21.
         /// </summary>
-        public const string GenericmetadataNs21 = "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/genericmetadata";
+        public const string GenericMetadataNs21 = "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/genericmetadata";
 
         /// <summary>
         ///     The message group root node.
@@ -358,7 +358,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 allNamespaces.Add(QueryNs10);
                 allNamespaces.Add(RegistryNs10);
                 allNamespaces.Add(StructureNs10);
-                allNamespaces.Add(GenericmetadataNs10);
+                allNamespaces.Add(GenericMetadataNs10);
                 allNamespaces.Add(MetadatareportNs10);
                 return allNamespaces;
             }
@@ -381,7 +381,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 allNamespaces.Add(QueryNs20);
                 allNamespaces.Add(RegistryNs20);
                 allNamespaces.Add(StructureNs20);
-                allNamespaces.Add(GenericmetadataNs20);
+                allNamespaces.Add(GenericMetadataNs20);
                 allNamespaces.Add(MetadatareportNs20);
                 return allNamespaces;
             }
@@ -404,7 +404,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 allNamespaces.Add(QueryNs20);
                 allNamespaces.Add(RegistryNs20);
                 allNamespaces.Add(StructureNs20);
-                allNamespaces.Add(GenericmetadataNs20);
+                allNamespaces.Add(GenericMetadataNs20);
                 allNamespaces.Add(MetadatareportNs20);
                 return allNamespaces;
             }
@@ -431,7 +431,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 allNamespaces.Add(QueryNs20Registry);
                 allNamespaces.Add(RegistryNs20Registry);
                 allNamespaces.Add(StructureNs20Registry);
-                allNamespaces.Add(GenericmetadataNs20Registry);
+                allNamespaces.Add(GenericMetadataNs20Registry);
                 allNamespaces.Add(MetadatareportNs20Registry);
                 return allNamespaces;
             }
@@ -616,7 +616,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             retVal.Add(QueryNs10, QueryNs20);
             retVal.Add(RegistryNs10, RegistryNs20);
             retVal.Add(StructureNs10, StructureNs20);
-            retVal.Add(GenericmetadataNs10, GenericmetadataNs20);
+            retVal.Add(GenericMetadataNs10, GenericMetadataNs20);
             retVal.Add(MetadatareportNs10, MetadatareportNs20);
 
             return retVal;
@@ -640,7 +640,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             retVal.Add(QueryNs20, QueryNs10);
             retVal.Add(RegistryNs20, RegistryNs10);
             retVal.Add(StructureNs20, StructureNs10);
-            retVal.Add(GenericmetadataNs20, GenericmetadataNs10);
+            retVal.Add(GenericMetadataNs20, GenericMetadataNs10);
             retVal.Add(MetadatareportNs20, MetadatareportNs10);
             return retVal;
         }
@@ -679,9 +679,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             retVal.Add(StructureNs10, "SDMXStructure.xsd");
             retVal.Add(StructureNs20, "SDMXStructure.xsd");
             retVal.Add(StructureNs21, "SDMXStructure.xsd");
-            retVal.Add(GenericmetadataNs10, "SDMXStructure.xsd");
-            retVal.Add(GenericmetadataNs20, "SDMXGenericMetadata.xsd");
-            retVal.Add(GenericmetadataNs21, "SDMXMetadataGeneric.xsd");
+            retVal.Add(GenericMetadataNs10, "SDMXStructure.xsd");
+            retVal.Add(GenericMetadataNs20, "SDMXGenericMetadata.xsd");
+            retVal.Add(GenericMetadataNs21, "SDMXMetadataGeneric.xsd");
             retVal.Add(MetadatareportNs10, "SDMXMetadataReport.xsd");
             retVal.Add(MetadatareportNs20, "SDMXMetadataReport.xsd");
             return retVal;

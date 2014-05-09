@@ -2040,7 +2040,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 }
             }
 
-            throw new SdmxSyntaxException(ExceptionCode.StructureUrnMalformedUnkownPrefix, prefix);
+            throw new SdmxSyntaxException(ExceptionCode.StructureUrnMalformedUnknownPrefix, prefix);
         }
 
         /// <summary>

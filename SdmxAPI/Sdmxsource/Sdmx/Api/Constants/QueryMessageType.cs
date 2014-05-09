@@ -48,12 +48,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The generic time series data query.
         /// </summary>
-        GenericTimeSeriesDataQuery,
+        GenericTimeseriesDataQuery,
 
         /// <summary>
         ///     The structure specific time series data query.
         /// </summary>
-        StructureSpecificTimeSeriesDataQuery,
+        StructureSpecificTimeseriesDataQuery,
 
         /// <summary>
         ///     The metadata where.
@@ -201,16 +201,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                         BaseQueryMessageEnumType.Data)
                     },
                     {
-                        QueryMessageEnumType.GenericTimeSeriesDataQuery, 
+                        QueryMessageEnumType.GenericTimeseriesDataQuery, 
                         new QueryMessageType(
-                        QueryMessageEnumType.GenericTimeSeriesDataQuery, 
+                        QueryMessageEnumType.GenericTimeseriesDataQuery, 
                         "GenericTimeSeriesDataQuery", 
                         BaseQueryMessageEnumType.Data)
                     },
                     {
-                        QueryMessageEnumType.StructureSpecificTimeSeriesDataQuery, 
+                        QueryMessageEnumType.StructureSpecificTimeseriesDataQuery, 
                         new QueryMessageType(
-                        QueryMessageEnumType.StructureSpecificTimeSeriesDataQuery, 
+                        QueryMessageEnumType.StructureSpecificTimeseriesDataQuery, 
                         "StructureSpecificTimeSeriesDataQuery", 
                         BaseQueryMessageEnumType.Data)
                     },

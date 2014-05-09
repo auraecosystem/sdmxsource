@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The _ registry data source can not be reached.
         /// </summary>
-        private static ExceptionCode _registryDatasourceCanNotBeReached = new ExceptionCode("1106");
+        private static ExceptionCode _registryDatasourceCannotBeReached = new ExceptionCode("1106");
 
         /// <summary>
         ///     The _ registry insertion deletes cross referenced structure.
@@ -252,7 +252,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The _ structure urn malformed unkown prefix.
         /// </summary>
-        private static ExceptionCode _structureUrnMalformedUnkownPrefix = new ExceptionCode("003");
+        private static ExceptionCode _structureUrnMalformedUnknownPrefix = new ExceptionCode("003");
 
         /// <summary>
         ///     The _ structure urn unexpected prefix.
@@ -267,7 +267,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The _ unsupported datatype.
         /// </summary>
-        private static ExceptionCode _unsupportedDatatype = new ExceptionCode("917");
+        private static ExceptionCode _unsupportedDataType = new ExceptionCode("917");
 
         /// <summary>
         ///     The _ unsupported transform.
@@ -372,7 +372,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The _ can not resolve parent.
         /// </summary>
-        private static ExceptionCode _canNotResolveParent = new ExceptionCode("705");
+        private static ExceptionCode _cannotResolveParent = new ExceptionCode("705");
 
         /// <summary>
         ///     The _ code ref constains urn and codelist alias.
@@ -592,7 +592,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The _ java io exception.
         /// </summary>
-        private static ExceptionCode _javaIoException = new ExceptionCode("305");
+        private static ExceptionCode _dotNetIOException = new ExceptionCode("305");
 
         /// <summary>
         ///     The _ java property not found.
@@ -831,16 +831,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Gets or sets the can not resolve parent.
         /// </summary>
-        public static ExceptionCode CanNotResolveParent
+        public static ExceptionCode CannotResolveParent
         {
             get
             {
-                return _canNotResolveParent;
+                return _cannotResolveParent;
             }
 
             set
             {
-                _canNotResolveParent = value;
+                _cannotResolveParent = value;
             }
         }
 
@@ -1533,18 +1533,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the java io exception.
+        ///     Gets or sets the .NET IO exception.
         /// </summary>
-        public static ExceptionCode JavaIoException
+        public static ExceptionCode DotNetIOException
         {
             get
             {
-                return _javaIoException;
+                return _dotNetIOException;
             }
 
             set
             {
-                _javaIoException = value;
+                _dotNetIOException = value;
             }
         }
 
@@ -2127,16 +2127,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Gets or sets the registry datasource can not be reached.
         /// </summary>
-        public static ExceptionCode RegistryDatasourceCanNotBeReached
+        public static ExceptionCode RegistryDatasourceCannotBeReached
         {
             get
             {
-                return _registryDatasourceCanNotBeReached;
+                return _registryDatasourceCannotBeReached;
             }
 
             set
             {
-                _registryDatasourceCanNotBeReached = value;
+                _registryDatasourceCannotBeReached = value;
             }
         }
 
@@ -2623,16 +2623,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Gets or sets the structure urn malformed unkown prefix.
         /// </summary>
-        public static ExceptionCode StructureUrnMalformedUnkownPrefix
+        public static ExceptionCode StructureUrnMalformedUnknownPrefix
         {
             get
             {
-                return _structureUrnMalformedUnkownPrefix;
+                return _structureUrnMalformedUnknownPrefix;
             }
 
             set
             {
-                _structureUrnMalformedUnkownPrefix = value;
+                _structureUrnMalformedUnknownPrefix = value;
             }
         }
 
@@ -2671,16 +2671,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Gets or sets the unsupported datatype.
         /// </summary>
-        public static ExceptionCode UnsupportedDatatype
+        public static ExceptionCode UnsupportedDataType
         {
             get
             {
-                return _unsupportedDatatype;
+                return _unsupportedDataType;
             }
 
             set
             {
-                _unsupportedDatatype = value;
+                _unsupportedDataType = value;
             }
         }
 

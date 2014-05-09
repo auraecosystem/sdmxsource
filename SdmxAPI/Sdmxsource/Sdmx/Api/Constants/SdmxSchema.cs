@@ -77,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The _instances.
         /// </summary>
-        public static readonly IDictionary<SdmxSchemaEnumType, SdmxSchema> Instances =
+        private static readonly IDictionary<SdmxSchemaEnumType, SdmxSchema> Instances =
             new Dictionary<SdmxSchemaEnumType, SdmxSchema>
                 {
                     {

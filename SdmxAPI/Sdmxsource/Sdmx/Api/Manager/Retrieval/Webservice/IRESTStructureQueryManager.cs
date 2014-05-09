@@ -8,7 +8,7 @@
 // </copyright>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Webservive
+namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Webservice
 {
     #region Using directives
 

@@ -82,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The _instances.
         /// </summary>
-        public static readonly Dictionary<SdmxErrorCodeEnumType, SdmxErrorCode> Instances =
+        private static readonly Dictionary<SdmxErrorCodeEnumType, SdmxErrorCode> Instances =
             new Dictionary<SdmxErrorCodeEnumType, SdmxErrorCode>
                 {
                     {

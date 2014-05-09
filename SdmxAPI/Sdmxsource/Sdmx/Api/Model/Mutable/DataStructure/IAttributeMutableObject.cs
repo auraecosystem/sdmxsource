@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure
         /// <summary>
         ///     Gets the dimension reference.
         /// </summary>
-        IList<string> DimensionReferences { get; set; }
+        IList<string> DimensionReferences { get; }
 
         /// <summary>
         ///     Gets or sets the primary measure reference.

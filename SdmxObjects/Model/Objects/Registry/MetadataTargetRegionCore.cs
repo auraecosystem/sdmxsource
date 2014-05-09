@@ -175,7 +175,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
-        public List<IMetadataTargetKeyValues> Key
+        public IList<IMetadataTargetKeyValues> Key
         {
             get
             {
@@ -183,7 +183,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
-        public List<IKeyValues> Attributes
+        public IList<IKeyValues> Attributes
         {
             get
             {

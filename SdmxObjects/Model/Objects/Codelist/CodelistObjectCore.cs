@@ -432,7 +432,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 }
             }
 
-            throw new SdmxSemmanticException(ExceptionCode.CanNotResolveParent, id);
+            throw new SdmxSemmanticException(ExceptionCode.CannotResolveParent, id);
         }
 
         /// <summary>

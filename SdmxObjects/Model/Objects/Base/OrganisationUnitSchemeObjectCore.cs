@@ -235,7 +235,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 				return organisationUnitBean;
 			}
 		}
-        throw new SdmxSemmanticException(ExceptionCode.CanNotResolveParent, id);
+        throw new SdmxSemmanticException(ExceptionCode.CannotResolveParent, id);
 	}
 
         private void RecurseParentMap(ISet<IOrganisationUnit> children, IOrganisationUnit parentBean, IDictionary<IOrganisationUnit, ISet<IOrganisationUnit>> parentChildMap) {

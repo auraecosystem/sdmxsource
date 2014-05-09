@@ -149,6 +149,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </returns>
         public static DatasetAction GetAction(string action)
         {
+            if (action == null)
+            {
+                throw new ArgumentNullException("action");
+            }
+
             if (action.Equals("update", StringComparison.OrdinalIgnoreCase))
             {
                 return GetFromEnum(DatasetActionEnumType.Append);

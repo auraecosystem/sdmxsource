@@ -179,22 +179,19 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// The parse string.
+        /// Parses the string.
         /// </summary>
-        /// <param name="str">
-        /// The str.
-        /// </param>
+        /// <param name="value">The value.</param>
         /// <returns>
-        /// The <see cref="ObservationAction"/> .
+        /// The <see cref="ObservationAction" /> .
         /// </returns>
-        /// <exception cref="SdmxSemmanticException">
-        /// Throws Validation Exception
-        /// </exception>
-        public static ObservationAction ParseString(string str)
+        /// <exception cref="Org.Sdmxsource.Sdmx.Api.Exception.SdmxSemmanticException">Unknown Parameter  + value +  allowed parameters:  + sb.ToString()</exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validation Exception</exception>
+        public static ObservationAction ParseString(string value)
         {
             foreach (ObservationAction currentQueryDetail in Values)
             {
-                if (currentQueryDetail.ObsAction.Equals(str, StringComparison.OrdinalIgnoreCase))
+                if (currentQueryDetail.ObsAction.Equals(value, StringComparison.OrdinalIgnoreCase))
                 {
                     return currentQueryDetail;
                 }
@@ -209,7 +206,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 concat = ", ";
             }
 
-            throw new SdmxSemmanticException("Unknown Parameter " + str + " allowed parameters: " + sb.ToString());
+            throw new SdmxSemmanticException("Unknown Parameter " + value + " allowed parameters: " + sb.ToString());
 
         }
 
