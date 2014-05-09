@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         /// <param name="restquery">The REST structure query.</param>
         /// <returns>the maintainable that match the <paramref name="restquery"/></returns>
-        public ISdmxObjects GetMaintainables(IRestStructureQuery _sQuery)
+        public override ISdmxObjects GetMaintainables(IRestStructureQuery _sQuery)
         {
             string restQuery = _restURL + "/" + _restQueryBuilder.BuildStructureQuery(_sQuery);
             WebRequest restURL;
@@ -138,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <param name="structureReference">The <see cref="IStructureReference"/> which must not be null.</param>
         /// <param name="resolveCrossReferences">either 'do not resolve', 'resolve all' or 'resolve all excluding agencies'. If not set to 'do not resolve' then all the structures that are referenced by the resulting structures are also returned (and also their children).  This will be equivalent to descendants for a <c>RESTful</c> query..</param>
         /// <returns>Returns a <see cref="ISdmxObjects"/> container containing all the Maintainable Objects that match the query parameters as defined by the <paramref name="structureReference"/>.</returns>
-        public ISdmxObjects GetSdmxObjects(IStructureReference sRef, ResolveCrossReferences resolveCrossReferences)
+        public override ISdmxObjects GetSdmxObjects(IStructureReference sRef, ResolveCrossReferences resolveCrossReferences)
         {
             StructureReferenceDetail refDetail;
             switch (resolveCrossReferences)
@@ -173,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// The set of <see cref="IMaintainableObject"/> .
         /// </returns>
-        public ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference, bool returnStub, bool returnLatest) where T : IMaintainableObject
+        public override ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference, bool returnStub, bool returnLatest)
         {
             SdmxStructureType type = SdmxStructureType.ParseClass(typeof(T));
 
@@ -195,7 +195,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// The set of <see cref="IMaintainableObject" /> .
         /// </returns>
         /// <remarks>This method exists only for compatibility reasons with Java implementation of this interface which uses raw types and unchecked generics.</remarks>
-        public ISet<T> GetMaintainableObjects<T>(Type maintainableInterface, IMaintainableRefObject maintainableReference) where T : ISdmxObject
+        public override ISet<T> GetMaintainableObjects<T>(Type maintainableInterface, IMaintainableRefObject maintainableReference)
         {
             // TODO implement.
             SdmxStructureType type = SdmxStructureType.ParseClass(maintainableInterface);

@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// The <see cref="IMaintainableObject"/> .
         /// </returns>
-        public T GetMaintainableObject<T>(IMaintainableRefObject maintainableReference) where T : IMaintainableObject
+        public virtual T GetMaintainableObject<T>(IMaintainableRefObject maintainableReference) where T : IMaintainableObject
         {
             return GetMaintainableObject<T>(maintainableReference, false, false);
         }
@@ -132,7 +132,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// The set of <see cref="IMaintainableObject" /> .
         /// </returns>
         /// <remarks>This method exists only for compatibility reasons with Java implementation of this interface which uses raw types and unchecked generics.</remarks>
-        public ISet<T> GetMaintainableObjects<T>(Type maintainableInterface, IMaintainableRefObject maintainableReference) where T : ISdmxObject
+        public virtual ISet<T> GetMaintainableObjects<T>(Type maintainableInterface, IMaintainableRefObject maintainableReference) where T : ISdmxObject
         {
             SdmxStructureType type = SdmxStructureType.ParseClass(maintainableInterface);
             return (ISet<T>)GetMaintainablesOfType<IMaintainableObject>(type, maintainableReference, false, false);
@@ -149,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// The <see cref="IMaintainableObject"/> .
         /// </returns>
-        public IMaintainableObject GetMaintainableObject(IStructureReference structureReference)
+        public virtual IMaintainableObject GetMaintainableObject(IStructureReference structureReference)
         {
             return GetMaintainableObject(structureReference, false, false);
         }
@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <param name="structureReference">The <see cref="IStructureReference"/> which must not be null.</param>
         /// <param name="resolveCrossReferences">either 'do not resolve', 'resolve all' or 'resolve all excluding agencies'. If not set to 'do not resolve' then all the structures that are referenced by the resulting structures are also returned (and also their children).  This will be equivalent to descendants for a <c>RESTful</c> query..</param>
         /// <returns>Returns a <see cref="ISdmxObjects"/> container containing all the Maintainable Objects that match the query parameters as defined by the <paramref name="structureReference"/>.</returns>
-        public ISdmxObjects GetSdmxObjects(IStructureReference structureReference, ResolveCrossReferences resolveCrossReferences)
+        public virtual ISdmxObjects GetSdmxObjects(IStructureReference structureReference, ResolveCrossReferences resolveCrossReferences)
         {
             ISet<IMaintainableObject> maintainables = this.GetMaintainablesOfType<IMaintainableObject>(SdmxStructureType.ParseClass(structureReference.MaintainableStructureEnumType.MaintainableInterface),
                                                                 structureReference.MaintainableReference, false, false);
@@ -193,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// The set of <see cref="IMaintainableObject"/> .
         /// </returns>
-        public ISet<T> GetMaintainableObjects<T>() where T : IMaintainableObject
+        public virtual ISet<T> GetMaintainableObjects<T>() where T : IMaintainableObject
         {
             return GetMaintainableObjects<T>(null);
         }
@@ -212,7 +212,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// The <see cref="IMaintainableObject"/> .
         /// </returns>
-        public IMaintainableObject GetMaintainableObject(IStructureReference structureReference, bool returnStub, bool returnLatest)
+        public virtual IMaintainableObject GetMaintainableObject(IStructureReference structureReference, bool returnStub, bool returnLatest)
         {
             if (structureReference == null)
                 throw new ArgumentException("GetMaintainableObject was passed a null StructureReferenceBean this is not allowed");
@@ -237,7 +237,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// The <see cref="IMaintainableObject"/> .
         /// </returns>
-        public T GetMaintainableObject<T>(IMaintainableRefObject maintainableReference, bool returnStub, bool returnLatest) where T : IMaintainableObject
+        public virtual T GetMaintainableObject<T>(IMaintainableRefObject maintainableReference, bool returnStub, bool returnLatest) where T : IMaintainableObject
         {
             if (!returnLatest)
                 returnLatest = !ObjectUtil.ValidObject(maintainableReference.Version);
@@ -257,7 +257,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// The set of <see cref="IMaintainableObject"/> .
         /// </returns>
-        public ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference) where T : IMaintainableObject
+        public virtual ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference) where T : IMaintainableObject
         {
             return GetMaintainableObjects<T>(maintainableReference, false, false);
         }
@@ -280,7 +280,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <returns>
         /// The set of <see cref="IMaintainableObject"/> .
         /// </returns>
-        public ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference, bool returnStub, bool returnLatest) where T : IMaintainableObject
+        public virtual ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference, bool returnStub, bool returnLatest) where T : IMaintainableObject
         {
             ISet<T> returnSet;
 
@@ -481,7 +481,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <param name="exclude">
         /// do not return the maintainable objects which match the optional exclude parameters
         /// </param>
-        protected ISet<IMaintainableObject> GetAllMaintainables(IMaintainableRefObject xref, bool returnLatest, bool returnStubs)
+        protected virtual ISet<IMaintainableObject> GetAllMaintainables(IMaintainableRefObject xref, bool returnLatest, bool returnStubs)
         {
             ISet<IMaintainableObject> q = new HashSet<IMaintainableObject>();
             foreach (SdmxStructureType currentMaintainable in SdmxStructureType.MaintainableStructureTypes)
@@ -501,7 +501,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </summary>
         /// <param name="restquery">The REST structure query.</param>
         /// <returns>the maintainable that match the <paramref name="restquery"/></returns>
-        public ISdmxObjects GetMaintainables(IRestStructureQuery restquery)
+        public virtual ISdmxObjects GetMaintainables(IRestStructureQuery restquery)
         {
             _log.Info("Query for maintainables: " + restquery);
 
