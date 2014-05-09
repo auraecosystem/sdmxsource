@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (Exception th)
             {
-                throw new SdmxSemmanticException(th, "IsError creating structure: " + this.ToString());
+                throw new SdmxSemmanticException("IsError creating structure: " + this.ToString(), th);
             }
         }
 
@@ -206,7 +206,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (Exception th)
             {
-                throw new SdmxSemmanticException(th, "IsError creating structure: " + this.ToString());
+                throw new SdmxSemmanticException("IsError creating structure: " + this.ToString(), th);
             }
         }
 
@@ -305,7 +305,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (Exception th)
             {
-                throw new SdmxSemmanticException(th, "IsError creating structure: " + this.ToString());
+                throw new SdmxSemmanticException("IsError creating structure: " + this.ToString(), th);
             }
         }
 
@@ -397,7 +397,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (Exception th)
             {
-                throw new SdmxSemmanticException(th, "IsError creating structure: " + this.ToString());
+                throw new SdmxSemmanticException("IsError creating structure: " + this.ToString(), th);
             }
         }
 

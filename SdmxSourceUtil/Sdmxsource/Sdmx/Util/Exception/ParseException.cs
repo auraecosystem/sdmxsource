@@ -13,6 +13,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
     #region Using directives
 
     using System;
+    using System.Runtime.Serialization;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -31,52 +32,97 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         /// <summary>
         /// The action.
         /// </summary>
-        private readonly DatasetActionEnumType action;
+        private readonly DatasetActionEnumType _action;
 
         /// <summary>
         /// The artifact.
         /// </summary>
-        private readonly ArtifactType artifact;
+        private readonly ArtifactType _artifact;
 
         /// <summary>
         /// The is query.
         /// </summary>
-        private readonly bool isQuery;
+        private readonly bool _isQuery;
 
         #endregion
 
         #region Constructors and Destructors
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="ParseException"/> class. 
+        /// </summary>
+        public ParseException()
+        {
+        }
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ParseException"/> class.
         /// </summary>
-        /// <param name="innerException">
-        /// The innerException.
-        /// </param>
-        /// <param name="action_0">
-        /// The action_0.
-        /// </param>
-        /// <param name="isQuery_1">
-        /// The is query_1.
-        /// </param>
-        /// <param name="artifact_2">
-        /// The artifact_2.
-        /// </param>
-        /// <param name="args">
-        /// The args.
-        /// </param>
+        /// <param name="innerException">The inner exception.</param>
+        /// <param name="action">The action.</param>
+        /// <param name="isQuery">if set to <c>true</c> [is query].</param>
+        /// <param name="artifact">The artifact.</param>
+        /// <param name="args">The arguments.</param>
         public ParseException(
-            Exception innerException, DatasetActionEnumType action_0, bool isQuery_1, ArtifactType artifact_2, params object[] args)
+            Exception innerException, DatasetActionEnumType action, bool isQuery, ArtifactType artifact, params object[] args)
             : base(innerException, null, null, args)
         {
-            this.action = action_0;
-            this.isQuery = isQuery_1;
-            this.artifact = artifact_2;
+            this._action = action;
+            this._isQuery = isQuery;
+            this._artifact = artifact;
         }
 
         #endregion
 
         #region Public Properties
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ParseException"/> class. 
+        /// If the <paramref name="innerException"/> is a SdmxException - then the
+        /// error code will be used, if it is not, then InternalServerError will be used
+        /// </summary>
+        /// <param name="errorMessage">
+        /// The error message that explains the reason for the exception.
+        /// </param>
+        /// <param name="innerException">
+        /// The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner exception is specified.
+        /// </param>
+        public ParseException(string errorMessage, Exception innerException)
+            : base(errorMessage, innerException)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ParseException"/> class. 
+        /// </summary>
+        /// <param name="message">
+        /// The message that describes the error. 
+        /// </param>
+        public ParseException(string message)
+            : base(message)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ParseException"/> class. 
+        /// Initializes a new instance of the <see cref="T:System.Exception"/> class with serialized data.
+        /// </summary>
+        /// <param name="info">
+        /// The <see cref="T:System.Runtime.Serialization.SerializationInfo"/> that holds the serialized object data about the exception being thrown. 
+        /// </param>
+        /// <param name="context">
+        /// The <see cref="T:System.Runtime.Serialization.StreamingContext"/> that contains contextual information about the source or destination. 
+        /// </param>
+        /// <exception cref="T:System.ArgumentNullException">
+        /// The <paramref name="info"/> parameter is null. 
+        /// </exception>
+        /// <exception cref="T:System.Runtime.Serialization.SerializationException">
+        /// The class name is null or <see cref="P:System.Exception.HResult"/> is zero (0). 
+        /// </exception>
+        protected ParseException(SerializationInfo info, StreamingContext context)
+            : base(info, context)
+        {
+        }
 
         /// <summary>
         /// Gets the action.
@@ -85,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         {
             get
             {
-                return this.action;
+                return this._action;
             }
         }
 
@@ -96,7 +142,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         {
             get
             {
-                return this.artifact;
+                return this._artifact;
             }
         }
 
@@ -118,7 +164,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         {
             get
             {
-                return this.isQuery;
+                return this._isQuery;
             }
         }
 

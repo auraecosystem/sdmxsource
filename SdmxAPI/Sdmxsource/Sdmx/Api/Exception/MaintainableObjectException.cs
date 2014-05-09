@@ -13,7 +13,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     #region Using directives
 
     using System;
-    using System.Text;
+    using System.Globalization;
+    using System.Runtime.Serialization;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
@@ -25,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     ///     The maintainable Object exception.
     /// </summary>
     [Serializable]
-    public class MaintainableBeanException : SdmxException
+    public class MaintainableObjectException : SdmxException
     {
         #region Fields
 
@@ -40,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         private readonly string _id;
 
         /// <summary>
-        ///     The _structure enum type.
+        ///     The _structure type.
         /// </summary>
         private readonly SdmxStructureType _structureEnumType;
 
@@ -54,26 +55,33 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         #region Constructors and Destructors
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="MaintainableObjectException"/> class. 
+        /// </summary>
+        public MaintainableObjectException()
+        {
+            this._structureEnumType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Null);
+        }
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="MaintainableObjectException"/> class.
         /// </summary>
         /// <param name="exception">
         /// The exception.
         /// </param>
         /// <param name="structureEnumType">
-        /// The structure enum type 0.
+        /// The structure ENUM type .
         /// </param>
         /// <param name="agencyId">
-        /// The agency id 1.
+        /// The agency id .
         /// </param>
         /// <param name="id">
-        /// The id 2.
+        /// The id .
         /// </param>
         /// <param name="version">
-        /// The version 3.
+        /// The version .
         /// </param>
-        public MaintainableBeanException(Exception exception, SdmxStructureType structureEnumType, string agencyId, string id, string version)
-            : base("Error with maintainable artefact of type '" + structureEnumType.Type + "' and identifiers '"
-                   + GetAgencyId(agencyId) + ":" + GetId(id) + "(" + GetVersion(version) + ")'", exception)
+        public MaintainableObjectException(Exception exception, SdmxStructureType structureEnumType, string agencyId, string id, string version)
+            : base(string.Format(CultureInfo.InvariantCulture, structureEnumType.Type, GetAgencyId(agencyId), GetId(id), GetVersion(version)), exception)
         {
             this._agencyId = agencyId;
             this._id = id;
@@ -90,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// <param name="maintainableObject">
         /// The maintainable object.
         /// </param>
-        public MaintainableBeanException(Exception exception, IMaintainableObject maintainableObject)
+        public MaintainableObjectException(Exception exception, IMaintainableObject maintainableObject)
             : this(
                 exception, 
                 maintainableObject.StructureType, 
@@ -103,6 +111,55 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         #endregion
 
         #region Public Properties
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MaintainableObjectException"/> class. 
+        /// </summary>
+        /// <param name="message">
+        /// The message that describes the error. 
+        /// </param>
+        public MaintainableObjectException(string message)
+            : base(message)
+        {
+            this._structureEnumType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Null);
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MaintainableObjectException"/> class. 
+        /// If the <paramref name="innerException"/> is a SdmxException - then the
+        /// error code will be used, if it is not, then InternalServerError will be used
+        /// </summary>
+        /// <param name="errorMessage">
+        /// The error message that explains the reason for the exception.
+        /// </param>
+        /// <param name="innerException">
+        /// The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner exception is specified.
+        /// </param>
+        public MaintainableObjectException(string errorMessage, Exception innerException)
+            : base(errorMessage, innerException)
+        {
+            this._structureEnumType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Null);
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MaintainableObjectException"/> class. 
+        /// </summary>
+        /// <param name="info">
+        /// The <see cref="T:System.Runtime.Serialization.SerializationInfo"/> that holds the serialized object data about the exception being thrown. 
+        /// </param>
+        /// <param name="context">
+        /// The <see cref="T:System.Runtime.Serialization.StreamingContext"/> that contains contextual information about the source or destination. 
+        /// </param>
+        /// <exception cref="T:System.ArgumentNullException">
+        /// The <paramref name="info"/> parameter is null. 
+        /// </exception>
+        /// <exception cref="T:System.Runtime.Serialization.SerializationException">
+        /// The class name is null or <see cref="P:System.Exception.HResult"/> is zero (0). 
+        /// </exception>
+        protected MaintainableObjectException(SerializationInfo info, StreamingContext context)
+            : base(info, context)
+        {
+        }
 
         /// <summary>
         ///     Gets the agency id.
@@ -138,9 +195,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        ///     Gets the structure enum type.
+        ///     Gets the structure  type.
         /// </summary>
-        public SdmxStructureType StructureEnumType
+        public SdmxStructureType StructureType
         {
             get
             {
@@ -159,6 +216,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             }
         }
 
+        /// <summary>
+        /// Get the error code
+        /// </summary>
         public override SdmxErrorCode SdmxErrorCode
         {
             get

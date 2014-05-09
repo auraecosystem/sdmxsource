@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         {
             if (errorBean == null)
             {
-                throw new SdmxSemmanticException(exception, "Registry could not determine Maintainable Artefact in error");
+                throw new SdmxSemmanticException("Registry could not determine Maintainable Artefact in error", exception);
             }
 
             var responseType = new RegistryInterface();

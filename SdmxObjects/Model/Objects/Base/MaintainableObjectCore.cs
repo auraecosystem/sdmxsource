@@ -528,8 +528,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
                 catch (Exception th)
                 {
-                    throw new SdmxSemmanticException(
-                        th, "Could not create attribute 'serviceURL' with value '" + value + "'");
+                    throw new SdmxSemmanticException("Could not create attribute 'serviceURL' with value '" + value + "'", th);
                 }
             }
         }
@@ -575,8 +574,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
                 catch (Exception th)
                 {
-                    throw new SdmxSemmanticException(
-                        th, "Could not create attribute 'structureURL' with value '" + value + "'");
+                    throw new SdmxSemmanticException("Could not create attribute 'structureURL' with value '" + value + "'", th);
                 }
             }
         }

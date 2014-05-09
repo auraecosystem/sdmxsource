@@ -13,6 +13,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     #region Using Directives
 
     using System;
+    using System.Runtime.Serialization;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -35,6 +36,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         #region Constructors and Destructors
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="CrossReferenceException"/> class. 
+        /// </summary>
+        public CrossReferenceException()
+            : base(ExceptionCode.ReferenceErrorUnresolvable)
+        {
+        }
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="CrossReferenceException"/> class.
         /// </summary>
         /// <param name="crossReference">The cross reference</param>
@@ -44,6 +53,52 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             this._crossReference = crossReference;
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CrossReferenceException"/> class. 
+        /// Creates Exception from an exception and an error Message
+        /// </summary>
+        /// <param name="errorMessage">
+        /// The error message
+        /// </param>
+        /// <param name="exception">
+        /// The exception
+        /// </param>
+        public CrossReferenceException(string errorMessage, Exception exception)
+            : base(exception, ExceptionCode.ReferenceErrorUnresolvable, errorMessage)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CrossReferenceException"/> class. 
+        /// Creates Exception from an error Message
+        /// </summary>
+        /// <param name="errorMessage">
+        /// The error message
+        /// </param>
+        public CrossReferenceException(string errorMessage)
+            : base(ExceptionCode.ReferenceErrorUnresolvable, errorMessage)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CrossReferenceException"/> class. 
+        /// </summary>
+        /// <param name="info">
+        /// The <see cref="T:System.Runtime.Serialization.SerializationInfo"/> that holds the serialized object data about the exception being thrown. 
+        /// </param>
+        /// <param name="context">
+        /// The <see cref="T:System.Runtime.Serialization.StreamingContext"/> that contains contextual information about the source or destination. 
+        /// </param>
+        /// <exception cref="T:System.ArgumentNullException">
+        /// The <paramref name="info"/> parameter is null. 
+        /// </exception>
+        /// <exception cref="T:System.Runtime.Serialization.SerializationException">
+        /// The class name is null or <see cref="P:System.Exception.HResult"/> is zero (0). 
+        /// </exception>
+        protected CrossReferenceException(SerializationInfo info, StreamingContext context)
+            : base(info, context)
+        {
+        }
         #endregion
 
 
@@ -83,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         /// </summary>
         /// <param name="crossReference">The cross reference.</param>
         /// <returns>A string containing the URN or the <see cref="ISdmxObject"/> it referenced</returns>
-        public static string GetReferenceFromIdentifier(ICrossReference crossReference)
+        private static string GetReferenceFromIdentifier(ICrossReference crossReference)
         {
             var parentIdentifiable = crossReference.ReferencedFrom.GetParent<IIdentifiableObject>(true);
             if (parentIdentifiable != null)

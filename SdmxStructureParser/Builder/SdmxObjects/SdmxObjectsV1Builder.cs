@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
                     catch (Exception th)
                     {
-                        throw new MaintainableBeanException(
+                        throw new MaintainableObjectException(
                             th,
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList),
                             currentType.agency,
@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                 }
                 catch (Exception th1)
                 {
-                    throw new MaintainableBeanException(
+                    throw new MaintainableObjectException(
                         th1,
                         SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme),
                         currentConceptAgency.Key,
@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
                     catch (Exception th3)
                     {
-                        throw new MaintainableBeanException(
+                        throw new MaintainableObjectException(
                             th3,
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd),
                             currentType2.agency,

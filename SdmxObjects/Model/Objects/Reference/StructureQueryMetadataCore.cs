@@ -153,7 +153,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                         }
                         catch (SdmxSemmanticException e)
                         {
-                            throw new SdmxSemmanticException(e, "unable to parse value for key " + key);
+                            throw new SdmxSemmanticException("unable to parse value for key " + key, e);
                         }
                     }
                     else

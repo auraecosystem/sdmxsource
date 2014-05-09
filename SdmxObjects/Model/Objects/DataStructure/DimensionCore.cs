@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (Exception e)
             {
-                throw new SdmxSemmanticException(e, "IsError creating structure: " + this.ToString());
+                throw new SdmxSemmanticException("IsError creating structure: " + this.ToString(), e);
             }
         }
 

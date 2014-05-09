@@ -99,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
             catch (Exception th)
             {
-                throw new SdmxSemmanticException(th, "IsError creating structure: " + this);
+                throw new SdmxSemmanticException("IsError creating structure: " + this, th);
             }
 
             try

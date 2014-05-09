@@ -14,6 +14,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     #region Using directives
 
     using System;
+    using System.Runtime.Serialization;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -29,7 +30,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
 
         #region Fields
 
+        /// <summary>
+        /// The _referenced from.
+        /// </summary>
         private readonly IIdentifiableObject _referencedFrom;
+
+        /// <summary>
+        /// The _reference to.
+        /// </summary>
         private readonly IStructureReference _referenceTo;
 
         #endregion
@@ -38,6 +46,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         #region Constructors and Destructors
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="SdmxReferenceException"/> class. 
+        /// </summary>
+        public SdmxReferenceException()
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SdmxReferenceException"/> class. 
         /// Creates Exception from a reference to
         /// </summary>
         /// <param name="referenceTo">
@@ -50,6 +66,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="SdmxReferenceException"/> class. 
         /// Creates Exception from a reference from and a reference to
         /// </summary>
         /// <param name="referencedFrom">
@@ -65,10 +82,58 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
             this._referenceTo = referenceTo;
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SdmxReferenceException"/> class. 
+        /// Creates Exception from an exception and an error Message
+        /// </summary>
+        /// <param name="errorMessage">
+        /// The error message
+        /// </param>
+        /// <param name="exception">
+        /// The exception
+        /// </param>
+        public SdmxReferenceException(string errorMessage, Exception exception)
+            : base(errorMessage, exception)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SdmxReferenceException"/> class. 
+        /// </summary>
+        /// <param name="info">
+        /// The <see cref="T:System.Runtime.Serialization.SerializationInfo"/> that holds the serialized object data about the exception being thrown. 
+        /// </param>
+        /// <param name="context">
+        /// The <see cref="T:System.Runtime.Serialization.StreamingContext"/> that contains contextual information about the source or destination. 
+        /// </param>
+        /// <exception cref="T:System.ArgumentNullException">
+        /// The <paramref name="info"/> parameter is null. 
+        /// </exception>
+        /// <exception cref="T:System.Runtime.Serialization.SerializationException">
+        /// The class name is null or <see cref="P:System.Exception.HResult"/> is zero (0). 
+        /// </exception>
+        protected SdmxReferenceException(SerializationInfo info, StreamingContext context)
+            : base(info, context)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SdmxReferenceException"/> class. 
+        /// Creates Exception from an error Message
+        /// </summary>
+        /// <param name="errorMessage">
+        /// The error message
+        /// </param>
+        public SdmxReferenceException(string errorMessage)
+            : base(errorMessage)
+        {
+        }
+
         #endregion
 
 
         #region Public Properties
+
 
         /// <summary>
         /// Get the referenced from

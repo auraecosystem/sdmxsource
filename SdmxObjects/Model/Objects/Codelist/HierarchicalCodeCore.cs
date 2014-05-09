@@ -117,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (Exception th)
             {
-                throw new SdmxSemmanticException(th, "IsError creating structure: " + this.ToString());
+                throw new SdmxSemmanticException("IsError creating structure: " + this.ToString(), th);
             }
 
             try
@@ -162,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
             catch (Exception th)
             {
-                throw new SdmxSemmanticException(th, "IsError creating structure: " + this.ToString());
+                throw new SdmxSemmanticException("IsError creating structure: " + this.ToString(), th);
             }
 
             try

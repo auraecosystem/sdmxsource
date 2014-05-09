@@ -421,7 +421,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
             catch (Exception th)
             {
-                throw new SdmxSemmanticException(th, string.Format(CultureInfo.InvariantCulture, "Could not create attribute 'uri' with value '{0}'", value));
+                throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Could not create attribute 'uri' with value '{0}'", value), th);
             }
         }
 

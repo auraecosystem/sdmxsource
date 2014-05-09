@@ -226,7 +226,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
             catch (FormatException e)
             {
-                throw new SdmxSemmanticException(e, "Could not format 'updatedAfter' value " + updatedAfter + " as a date");
+                throw new SdmxSemmanticException("Could not format 'updatedAfter' value " + updatedAfter + " as a date", e);
             }
         }
 

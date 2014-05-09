@@ -241,9 +241,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                             }
                             catch (Exception th)
                             {
-                                throw new SdmxSemmanticException(
-                                    th, 
-                                    "IsError while trying to parse CodelistRef for " + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist));
+                                throw new SdmxSemmanticException("IsError while trying to parse CodelistRef for " + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist), th);
                             }
                         }
                         else
@@ -260,9 +258,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                             }
                             catch (Exception th0)
                             {
-                                throw new SdmxSemmanticException(
-                                    th0, 
-                                    "IsError while trying to parse CodelistRef for " + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist));
+                                throw new SdmxSemmanticException("IsError while trying to parse CodelistRef for " + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist), th0);
                             }
                         }
                     }

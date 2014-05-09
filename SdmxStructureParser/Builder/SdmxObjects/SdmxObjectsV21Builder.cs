@@ -188,7 +188,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
                     catch (Exception th)
                     {
-                        throw new MaintainableBeanException(
+                        throw new MaintainableObjectException(
                             th, 
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Categorisation), 
                             currentCategorisation.agencyID, 
@@ -223,7 +223,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
                     catch (Exception th)
                     {
-                        throw new MaintainableBeanException(
+                        throw new MaintainableObjectException(
                             th, 
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme), 
                             currentCatScheme.agencyID, 
@@ -257,7 +257,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
                     catch (Exception th)
                     {
-                        throw new MaintainableBeanException(
+                        throw new MaintainableObjectException(
                             th, 
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList), 
                             currentType.agencyID, 
@@ -291,7 +291,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
                     catch (Exception th)
                     {
-                        throw new MaintainableBeanException(
+                        throw new MaintainableObjectException(
                             th, 
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme), 
                             currentType.agencyID, 
@@ -325,7 +325,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
                     catch (Exception th)
                     {
-                        throw new MaintainableBeanException(
+                        throw new MaintainableObjectException(
                             th, 
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AttachmentConstraint), 
                             currentType.agencyID, 
@@ -343,7 +343,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
                     catch (Exception th1)
                     {
-                        throw new MaintainableBeanException(
+                        throw new MaintainableObjectException(
                             th1, 
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ContentConstraint), 
                             currentType0.agencyID, 
@@ -377,7 +377,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
                     catch (Exception th)
                     {
-                        throw new MaintainableBeanException(
+                        throw new MaintainableObjectException(
                             th, 
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), 
                             currentType.agencyID, 
@@ -412,7 +412,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
                     catch (Exception th)
                     {
-                        throw new MaintainableBeanException(
+                        throw new MaintainableObjectException(
                             th, 
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow), 
                             currentType.agencyID, 
@@ -446,7 +446,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
                     catch (Exception th)
                     {
-                        throw new MaintainableBeanException(
+                        throw new MaintainableObjectException(
                             th, 
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist), 
                             currentType.agencyID, 
@@ -481,7 +481,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
                     catch (Exception th)
                     {
-                        throw new MaintainableBeanException(
+                        throw new MaintainableObjectException(
                             th, 
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow), 
                             currentType.agencyID, 
@@ -515,7 +515,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
                     catch (Exception th)
                     {
-                        throw new MaintainableBeanException(
+                        throw new MaintainableObjectException(
                             th, 
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd), 
                             currentType.agencyID, 
@@ -551,7 +551,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         }
                         catch (Exception th)
                         {
-                            throw new MaintainableBeanException(
+                            throw new MaintainableObjectException(
                                 th, 
                                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AgencyScheme), 
                                 currentType.agencyID, 
@@ -572,7 +572,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         }
                         catch (Exception th1)
                         {
-                            throw new MaintainableBeanException(
+                            throw new MaintainableObjectException(
                                 th1, 
                                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProviderScheme), 
                                 currentType0.agencyID, 
@@ -593,7 +593,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         }
                         catch (Exception th3)
                         {
-                            throw new MaintainableBeanException(
+                            throw new MaintainableObjectException(
                                 th3, 
                                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataConsumerScheme), 
                                 currentType2.agencyID, 
@@ -614,7 +614,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                         }
                         catch (Exception th5)
                         {
-                            throw new MaintainableBeanException(
+                            throw new MaintainableObjectException(
                                 th5, 
                                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme), 
                                 currentType4.agencyID, 
@@ -649,7 +649,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
                     catch (Exception th)
                     {
-                        throw new MaintainableBeanException(
+                        throw new MaintainableObjectException(
                             th, 
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process), 
                             currentType.agencyID, 
@@ -669,7 +669,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         /// <param name="beans">
         /// The beans.
         /// </param>
-        /// <exception cref="MaintainableBeanException">
+        /// <exception cref="MaintainableObjectException">
         /// Duplicate URN
         /// </exception>
         private void ProcessProvisions(ProvisionAgreementsType provisions, ISdmxObjects beans)
@@ -686,7 +686,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
                     catch (Exception th)
                     {
-                        throw new MaintainableBeanException(
+                        throw new MaintainableObjectException(
                             th, 
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement), 
                             currentType.agencyID, 
@@ -720,7 +720,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
                     catch (Exception th)
                     {
-                        throw new MaintainableBeanException(
+                        throw new MaintainableObjectException(
                             th, 
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingTaxonomy), 
                             currentType.agencyID, 
@@ -754,7 +754,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                     }
                     catch (Exception th)
                     {
-                        throw new MaintainableBeanException(
+                        throw new MaintainableObjectException(
                             th, 
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureSet), 
                             currentType.agencyID, 
