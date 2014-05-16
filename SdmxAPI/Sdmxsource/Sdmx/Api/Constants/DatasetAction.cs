@@ -181,6 +181,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
+        /// Implicit conversion from <see cref="DatasetActionEnumType"/> to <see cref="DatasetAction"/>
+        /// </summary>
+        /// <param name="enumType">The <see cref="DatasetActionEnumType"/>.</param>
+        /// <returns>
+        /// the instance of <see cref="DatasetAction"/> mapped to <paramref name="enumType"/>
+        /// </returns>
+        public static implicit operator DatasetAction(DatasetActionEnumType enumType)
+        {
+            return GetFromEnum(enumType);
+        }
+
+        /// <summary>
         /// Gets the instance of <see cref="DatasetAction"/> mapped to <paramref name="enumType"/>
         /// </summary>
         /// <param name="enumType">

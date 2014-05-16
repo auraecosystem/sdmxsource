@@ -1,6 +1,6 @@
 ﻿
-Microsoft Visual Studio Solution File, Format Version 11.00
-# Visual Studio 2010
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxAPI", "SdmxAPI\SdmxAPI.csproj", "{C13FCF38-348B-4848-BCFF-A7BD4D75911C}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxSourceUtil", "SdmxSourceUtil\SdmxSourceUtil.csproj", "{206D467D-2C89-4FA4-826E-CEFDE000A334}"
@@ -34,7 +34,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxDataParser", "SdmxDataP
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxStructureMutableParser", "SdmxStructureMutableParser\SdmxStructureMutableParser.csproj", "{F55EF421-DAB3-4432-9E01-9087453CDC97}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxEdiDataWriter", "SdmxEdiDataWriter\SdmxEdiDataWriter.csproj", "{1C1B950E-B956-4644-8BED-ECCAF2568A91}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxEdiParser", "SdmxEdiDataWriter\SdmxEdiParser.csproj", "{1C1B950E-B956-4644-8BED-ECCAF2568A91}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxMlConstants", "SdmxMlConstants\SdmxMlConstants.csproj", "{F678D2FF-02C1-4D42-902E-A7B995A6731B}"
 EndProject

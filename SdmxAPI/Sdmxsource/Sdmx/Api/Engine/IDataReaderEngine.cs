@@ -52,14 +52,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         IDataflowObject Dataflow { get; }
 
         /// <summary>
-        ///     Gets the current Observation for the current Keyable.
+        ///     Gets the current Observation for the current Key-able.
         ///     <p />
         ///     Gets null if any of the following conditions are met:
         ///     <ul>
-        ///         <li>getCurrentKey() returns null</li>
-        ///         <li>getCurrentKey() returns a Keyable which defines a GroupKey</li>
-        ///         <li>moveNextKeyable() has been called with no subsequent call to moveNextObservation()</li>
-        ///         <li>moveNextObservation() was called and returned false</li>
+        ///         <li><see cref="CurrentKey"/> returns null</li>
+        ///         <li><see cref="CurrentKey"/> returns a Key-able which defines a GroupKey</li>
+        ///         <li><see cref="MoveNextKeyable"/> has been called with no subsequent call to <see cref="MoveNextObservation"/></li>
+        ///         <li><see cref="MoveNextObservation"/> was called and returned false</li>
         ///     </ul>
         /// </summary>
         /// <value> the next observation value </value>

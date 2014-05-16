@@ -8,8 +8,8 @@
     <ProjectGuid>{1C1B950E-B956-4644-8BED-ECCAF2568A91}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>Estat.Sri.SdmxEdiDataWriter</RootNamespace>
-    <AssemblyName>SdmxEdiDataWriter</AssemblyName>
+    <RootNamespace>Org.Sdmxsource.Sdmx.EdiParser</RootNamespace>
+    <AssemblyName>SdmxEdiParser</AssemblyName>
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
@@ -23,7 +23,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-    <DocumentationFile>bin\Debug\SdmxEdiDataWriter.XML</DocumentationFile>
+    <DocumentationFile>bin\Debug\SdmxEdiParser.xml</DocumentationFile>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -61,11 +61,13 @@
     <Compile Include="Engine\GesmesHeaderWriter.cs" />
     <Compile Include="Engine\GesmesTimeSeriesWriter.cs" />
     <Compile Include="Helper\GesmesHelper.cs" />
+    <Compile Include="Manager\IEdiParseManager.cs" />
     <Compile Include="Model\AttributeTempFile.cs" />
     <Compile Include="Model\GesmesArrayCell.cs" />
     <Compile Include="Model\GesmesAttributeGroup.cs" />
     <Compile Include="Model\GesmesKeyMap.cs" />
     <Compile Include="Model\GesmesObservation.cs" />
+    <Compile Include="Model\IEdiWorkspace.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
       <DependentUpon>Resources.resx</DependentUpon>

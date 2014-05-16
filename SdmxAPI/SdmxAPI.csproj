@@ -145,6 +145,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxSyntaxException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\SdmxUnauthorisedException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Factory\IDataQueryFactory.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Factory\IDataReaderFactory.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Factory\IDataWriterFactory.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Factory\IErrorWriterFactory.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Factory\IMetadataWriterFactory.cs" />

@@ -93,9 +93,9 @@
       <Project>{D0203D8A-63F9-4914-B9DF-F4D7EF512276}</Project>
       <Name>SdmxDataParser</Name>
     </ProjectReference>
-    <ProjectReference Include="..\SdmxEdiDataWriter\SdmxEdiDataWriter.csproj">
+    <ProjectReference Include="..\SdmxEdiDataWriter\SdmxEdiParser.csproj">
       <Project>{1C1B950E-B956-4644-8BED-ECCAF2568A91}</Project>
-      <Name>SdmxEdiDataWriter</Name>
+      <Name>SdmxEdiParser</Name>
     </ProjectReference>
     <ProjectReference Include="..\SdmxIo\SdmxParseBase.csproj">
       <Project>{CAC33584-A10B-4071-8E9C-1FB6BF488464}</Project>

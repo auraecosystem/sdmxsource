@@ -149,4 +149,7 @@
   <data name="ErrorCrossWith21" xml:space="preserve">
     <value>SDMX v2.1 doesn't support CrossSectional messages</value>
   </data>
+    <data name="ExceptionCannotProccessMessage" xml:space="preserve">
+    <value>Can not process message of type:</value>
+  </data>
 </root>
