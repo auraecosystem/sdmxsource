@@ -381,6 +381,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
         }
 
+        /// <summary>
+        /// The default DSD.
+        /// </summary>
+        protected IDataStructureObject DefaultDsd
+        {
+            get
+            {
+                return this._defaultDsd;
+            }
+        }
+
         #endregion
 
         #region Public Methods and Operators
@@ -604,9 +615,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 switch (structureReference.TargetReference.EnumType)
                 {
                     case SdmxStructureEnumType.Dsd:
-                        if (this._defaultDsd != null && structureReference.IsMatch(this._defaultDsd))
+                        if (this.DefaultDsd != null && structureReference.IsMatch(this.DefaultDsd))
                         {
-                            this.SetCurrentDsd(this._defaultDsd);
+                            this.SetCurrentDsd(this.DefaultDsd);
                         }
                         else if (this._objectRetrieval != null)
                         {
@@ -628,7 +639,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         else
                         {
                             // Use the "header" values 
-                            this.SetCurrentDsd(this._defaultDsd);
+                            this.SetCurrentDsd(this.DefaultDsd);
                             this._currentDataflow = this._defaultDataflow;
                         }
 
@@ -661,7 +672,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     throw new SdmxNoResultsException("Can not read dataset, the data set references the DSD '" + errorString + "' which could not be resolved");
                 }
             }
-            else if (this._defaultDsd == null)
+            else if (this.DefaultDsd == null)
             {
                 throw new SdmxNoResultsException("Can not read dataset, the data set does no reference any data structures, and there was no default data structure definition provided");
             }
@@ -673,7 +684,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 }
                 else
                 {
-                    this.SetCurrentDsd(this._defaultDsd);
+                    this.SetCurrentDsd(this.DefaultDsd);
                 }
             }
         }
@@ -699,9 +710,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 this._datasetHeader = this._datasetHeader.ModifyDataStructureReference(datasetStructureReference);
             }
 
-            if (this._defaultDsd != null && this._defaultDsd.Urn.Equals(currentDataflow.DataStructureRef.TargetUrn))
+            if (this.DefaultDsd != null && this.DefaultDsd.Urn.Equals(currentDataflow.DataStructureRef.TargetUrn))
             {
-                this.SetCurrentDsd(this._defaultDsd);
+                this.SetCurrentDsd(this.DefaultDsd);
             }
             else if (this._objectRetrieval != null)
             {

@@ -11,6 +11,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
     using System;
     using System.Collections.Generic;
     using System.IO;
+    using System.Linq;
     using System.Xml;
 
     using Estat.Sri.SdmxParseBase.Helper;
@@ -22,6 +23,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
@@ -69,10 +71,6 @@ namespace Estat.Sri.SdmxParseBase.Engine
         public HeaderReader(SdmxNamespaces namespaces, SdmxSchema schema)
             : base(namespaces, schema)
         {
-            if (schema.EnumType == SdmxSchemaEnumType.VersionTwoPointOne)
-            {
-                throw new NotImplementedException("SDMX 2.1 support not implemented yet");
-            }
         }
 
         #endregion
@@ -190,7 +188,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 completed = this._elements.Count == 0;
             }
 
-            return this._headerObject;
+            return this._headerObject.ImmutableInstance;
         }
 
         #endregion
@@ -611,6 +609,22 @@ namespace Estat.Sri.SdmxParseBase.Engine
             /// </summary>
             public bool Test { get; set; }
 
+            /// <summary>
+            /// Gets the immutable instance.
+            /// </summary>
+            /// <value>
+            /// The immutable instance.
+            /// </value>
+            public IHeader ImmutableInstance
+            {
+                get
+                {
+                    var receivers = (from party in this._receiver let mutable = party as PartyMutable select mutable != null ? mutable.ImmutableInstance : party).ToArray();
+                    var sender = this.Sender is PartyMutable ? ((PartyMutable)this.Sender).ImmutableInstance : this.Sender;
+                    return new HeaderImpl(this._additionalAttributes, this._structureReferences, this.DataProviderReference, this.Action, this.Id, this.DatasetId, this.EmbargoDate, this.Extracted, this.Prepared, this.ReportingBegin, this.ReportingEnd, this._name, this._source, receivers, sender, this.Test);
+                }
+            }
+
             #endregion
 
             #region Public Methods and Operators
@@ -798,6 +812,20 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 set
                 {
                     this._timeZone = value;
+                }
+            }
+
+            /// <summary>
+            /// Gets the immutable instance.
+            /// </summary>
+            /// <value>
+            /// The immutable instance.
+            /// </value>
+            public IParty ImmutableInstance
+            {
+                get
+                {
+                    return new PartyCore(this._name, this._id, this._contacts, this._timeZone);
                 }
             }
 

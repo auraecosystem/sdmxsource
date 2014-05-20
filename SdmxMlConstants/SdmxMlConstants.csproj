@@ -48,6 +48,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ConcurrentNameTable.cs" />
+    <Compile Include="ElementNameExtension.cs" />
     <Compile Include="NameTableCache.cs" />
     <Compile Include="PrefixConstants.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
