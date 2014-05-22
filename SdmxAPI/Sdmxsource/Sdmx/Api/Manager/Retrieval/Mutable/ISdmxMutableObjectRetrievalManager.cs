@@ -381,15 +381,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         ///     Expects only ONE maintainable to be returned from this query
         /// </summary>
         /// <param name="query">
-        /// The query.
+        ///     The query.
         /// </param>
+        /// <param name="returnLatest"></param>
         /// <param name="returnStub">
-        /// The return Stub.
+        ///     The return Stub.
         /// </param>
         /// <returns>
         /// The <see cref="IMaintainableMutableObject"/> .
         /// </returns>
-        IMaintainableMutableObject GetMutableMaintainable(IStructureReference query, bool returnStub);
+        IMaintainableMutableObject GetMutableMaintainable(IStructureReference query, bool returnLatest, bool returnStub);
 
         /// <summary>
         /// Gets a set of maintainable objects which includes the maintainable being queried for, defined by the StructureQueryObject parameter.
