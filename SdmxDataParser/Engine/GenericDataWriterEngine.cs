@@ -14,7 +14,6 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using System.Collections.Generic;
     using System.Xml;
 
-    using Estat.Sri.SdmxDataParser.Properties;
     using Estat.Sri.SdmxParseBase.Engine;
     using Estat.Sri.SdmxParseBase.Model;
     using Estat.Sri.SdmxXmlConstants;
@@ -24,6 +23,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.DataParser.Properties;
     using Org.Sdmxsource.Sdmx.Util.Objects;
 
     /// <summary>

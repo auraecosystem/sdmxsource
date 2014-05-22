@@ -12,7 +12,6 @@ namespace Estat.Sri.SdmxDataParser.Factory
     using System;
 
     using Estat.Sri.SdmxDataParser.Manager;
-    using Estat.Sri.SdmxDataParser.Properties;
 
     using log4net;
 
@@ -23,6 +22,7 @@ namespace Estat.Sri.SdmxDataParser.Factory
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.DataParser.Properties;
     using Org.Sdmxsource.Sdmx.EdiParser.Manager;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
 

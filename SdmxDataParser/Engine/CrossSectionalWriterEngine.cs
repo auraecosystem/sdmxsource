@@ -14,13 +14,13 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using System.Globalization;
     using System.Xml;
 
-    using Estat.Sri.SdmxDataParser.Properties;
     using Estat.Sri.SdmxParseBase.Model;
     using Estat.Sri.SdmxXmlConstants;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.DataParser.Properties;
 
     /// <summary>
     ///     The cross sectional writer.

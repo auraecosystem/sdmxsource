@@ -12,7 +12,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
     using System.Collections.Generic;
 
     using Estat.Sri.SdmxEdiDataWriter.Constants;
-    using Estat.Sri.SdmxEdiDataWriter.Properties;
+
+    using Org.Sdmxsource.Sdmx.EdiParser.Properties;
 
     /// <summary>
     ///     Represents a GESMES attribute group ARR+... and it's IDE - FTX/CDV
