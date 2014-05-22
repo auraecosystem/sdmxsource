@@ -172,12 +172,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this._datasetHeader;
+                return this.DatasetHeader;
             }
 
             protected set
             {
-                this._datasetHeader = value;
+                this.DatasetHeader = value;
             }
         }
 
@@ -221,9 +221,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                if (this._currentObs != null)
+                if (this.CurrentObs != null)
                 {
-                    return this._currentObs;
+                    return this.CurrentObs;
                 }
 
                 if (this._obsIndex < 0)
@@ -231,8 +231,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     return null;
                 }
 
-                this._currentObs = this.LazyLoadObservation();
-                return this._currentObs;
+                this.CurrentObs = this.LazyLoadObservation();
+                return this.CurrentObs;
             }
         }
 
@@ -392,6 +392,51 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
         }
 
+        /// <summary>
+        /// The current OBS.
+        /// </summary>
+        protected IObservation CurrentObs
+        {
+            get
+            {
+                return this._currentObs;
+            }
+            set
+            {
+                this._currentObs = value;
+            }
+        }
+
+        /// <summary>
+        /// The has next.
+        /// </summary>
+        protected bool HasNext
+        {
+            get
+            {
+                return this._hasNext;
+            }
+            set
+            {
+                this._hasNext = value;
+            }
+        }
+
+        /// <summary>
+        /// The _dataset header.
+        /// </summary>
+        protected IDatasetHeader DatasetHeader
+        {
+            get
+            {
+                return this._datasetHeader;
+            }
+            set
+            {
+                this._datasetHeader = value;
+            }
+        }
+
         #endregion
 
         #region Public Methods and Operators
@@ -460,7 +505,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             this._currentKey = null; // Set the current key to null, this is so when the user reads the observation it can generate it on demand 
 
             // If there is no more information left at all, then we return false
-            if (!this._hasNext)
+            if (!this.HasNext)
             {
                 return false;
             }
@@ -477,10 +522,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <returns> true if series has more observation values </returns>
         public bool MoveNextObservation()
         {
-            this._currentObs = null; // Set the current observation to null, this is so when the user reads the observation it can generate it on demand 
+            this.CurrentObs = null; // Set the current observation to null, this is so when the user reads the observation it can generate it on demand 
 
             // If we are at the end of the file, or the observations for the key, then return false, there is no point in processing anything
-            if (!this._hasNext && !this._hasNextObs)
+            if (!this.HasNext && !this._hasNextObs)
             {
                 return false;
             }
@@ -502,11 +547,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </summary>
         public virtual void Reset()
         {
-            this._hasNext = true;
+            this.HasNext = true;
             this._keyableIndex = -1;
             this._datasetIndex = -1;
             this._obsIndex = -1;
-            this._currentObs = null;
+            this.CurrentObs = null;
             this._currentKey = null;
         }
 
@@ -565,10 +610,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             this._currentDsd = currentDsd;
 
             // If the current dataset header does not reference a DSD then amend it
-            if (this._datasetHeader.DataStructureReference == null)
+            if (this.DatasetHeader.DataStructureReference == null)
             {
                 IDatasetStructureReference datasetStructureReference = new DatasetStructureReferenceCore(currentDsd.AsReference);
-                this._datasetHeader = this._datasetHeader.ModifyDataStructureReference(datasetStructureReference);
+                this.DatasetHeader = this.DatasetHeader.ModifyDataStructureReference(datasetStructureReference);
             }
         }
 
@@ -596,9 +641,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             this._currentProvisionAgreement = null;
 
             IDatasetStructureReference datasetStructureReference = null;
-            if (this._datasetHeader != null)
+            if (this.DatasetHeader != null)
             {
-                datasetStructureReference = this._datasetHeader.DataStructureReference;
+                datasetStructureReference = this.DatasetHeader.DataStructureReference;
                 if (datasetStructureReference == null && this._headerObject != null && this._headerObject.Structures.Count == 1)
                 {
                     datasetStructureReference = this._headerObject.Structures[0];
@@ -700,14 +745,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             this._currentDataflow = currentDataflow;
 
             // If the current dataset header does not reference a Dataflow then amend it
-            if (this._datasetHeader == null)
+            if (this.DatasetHeader == null)
             {
-                this._datasetHeader = new DatasetHeaderCore(Guid.NewGuid().ToString(), DatasetActionEnumType.Information, new DatasetStructureReferenceCore(currentDataflow.AsReference));
+                this.DatasetHeader = new DatasetHeaderCore(Guid.NewGuid().ToString(), DatasetActionEnumType.Information, new DatasetStructureReferenceCore(currentDataflow.AsReference));
             }
-            else if (this._datasetHeader.DataProviderReference == null)
+            else if (this.DatasetHeader.DataProviderReference == null)
             {
                 IDatasetStructureReference datasetStructureReference = new DatasetStructureReferenceCore(currentDataflow.AsReference);
-                this._datasetHeader = this._datasetHeader.ModifyDataStructureReference(datasetStructureReference);
+                this.DatasetHeader = this.DatasetHeader.ModifyDataStructureReference(datasetStructureReference);
             }
 
             if (this.DefaultDsd != null && this.DefaultDsd.Urn.Equals(currentDataflow.DataStructureRef.TargetUrn))

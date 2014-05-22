@@ -1,20 +1,20 @@
-﻿// -----------------------------------------------------------------------
+﻿// --------------------------------------------------------------------------------------------------------------------
 // <copyright file="AbstractSdmxDataReaderEngine.cs" company="Eurostat">
 //   Date Created : 2014-05-16
-//   Copyright (c) 2014 by the European   Commission, represented by Eurostat.   All rights reserved.
-// 
-//   Licensed under the European Union Public License (EUPL) version 1.1. 
-//   If you do not accept this license, you are not allowed to make any use of this file.
+//   //   Copyright (c) 2014 by the European   Commission, represented by Eurostat.   All rights reserved.
+//   //   Licensed under the European Union Public License (EUPL) version 1.1. 
+//   //   If you do not accept this license, you are not allowed to make any use of this file.
 // </copyright>
-// -----------------------------------------------------------------------
+// <summary>
+//   The abstract sdmx data reader engine.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 {
     using System;
-    using System.Collections;
     using System.Collections.Generic;
     using System.Globalization;
     using System.IO;
-    using System.Runtime.Remoting.Channels;
     using System.Xml;
 
     using Estat.Sri.SdmxXmlConstants;
@@ -23,6 +23,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+    using Org.Sdmxsource.Sdmx.Api.Engine;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
@@ -32,46 +34,82 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
+    using Org.Sdmxsource.Util.Url;
 
+    /// <summary>
+    /// The abstract sdmx data reader engine.
+    /// </summary>
     public abstract class AbstractSdmxDataReaderEngine : AbstractDataReaderEngine
     {
+        #region Static Fields
+
+        /// <summary>
+        ///     The _log
+        /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(AbstractSdmxDataReaderEngine));
 
-        private XmlReader _parser;
+        #endregion
 
-        private Stream _parseInputStream;
+        #region Fields
 
-        private XmlReader _runAheadParser;
+        /// <summary>
+        ///     The concept automatic component unique identifier
+        /// </summary>
+        private readonly IDictionary<string, string> _conceptToComponentId = new Dictionary<string, string>(StringComparer.Ordinal);
 
-        private Stream _runAheadParserInputStream;
+        /// <summary>
+        ///     The _is two point one
+        /// </summary>
+        private readonly bool _isTwoPointOne;
 
-        private bool _isTwoPointOne;
-
-        private string _groupId;
-
-        private bool _noSeries;
-
+        /// <summary>
+        ///     The _flat obs
+        /// </summary>
         private IObservation _flatObs;
 
-        private IDictionary<string, string> conceptToComponentId = new Dictionary<string, string>(StringComparer.Ordinal);
+        /// <summary>
+        ///     The _group unique identifier
+        /// </summary>
+        private string _groupId;
 
-        private enum LastCall
-        {
-            Null,
-            HasNextDataSet,
-            HasNextObs,
-            HasNextSeries,
-            NextObs,
-            NextSeries
-        }
-
+        /// <summary>
+        /// The _last call.
+        /// </summary>
         private LastCall _lastCall;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="AbstractSdmxDataReaderEngine"/> class. 
+        ///     The _no series
+        /// </summary>
+        private bool _noSeries;
+
+        /// <summary>
+        ///     The _parse input stream
+        /// </summary>
+        private Stream _parseInputStream;
+
+        /// <summary>
+        ///     The _parser
+        /// </summary>
+        private XmlReader _parser;
+
+        /// <summary>
+        ///     The _run ahead parser
+        /// </summary>
+        private XmlReader _runAheadParser;
+
+        /// <summary>
+        ///     The _run ahead parser input stream
+        /// </summary>
+        private Stream _runAheadParserInputStream;
+
+        #endregion
+
+        #region Constructors and Destructors
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AbstractSdmxDataReaderEngine"/> class.
         /// </summary>
         /// <param name="dataLocation">
         /// The data Location.
@@ -98,46 +136,72 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             this._isTwoPointOne = SdmxMessageUtil.GetSchemaVersion(dataLocation) == SdmxSchemaEnumType.VersionTwoPointOne;
         }
 
-        protected override void SetCurrentDsd(IDataStructureObject currentDsd)
+        #endregion
+
+        #region Enums
+
+        /// <summary>
+        ///     The last call.
+        /// </summary>
+        private enum LastCall
         {
-            base.SetCurrentDsd(currentDsd);
-            foreach (var component in currentDsd.Components)
-            {
-                conceptToComponentId [component.ConceptRef.FullId] = component.Id;
-            }
+            /// <summary>
+            /// The null.
+            /// </summary>
+            Null, 
+
+            /// <summary>
+            /// The has next data set.
+            /// </summary>
+            HasNextDataSet, 
+
+            /// <summary>
+            /// The has next obs.
+            /// </summary>
+            HasNextObs, 
+
+            /// <summary>
+            /// The has next series.
+            /// </summary>
+            HasNextSeries, 
+
+            /// <summary>
+            /// The next obs.
+            /// </summary>
+            NextObs, 
+
+            /// <summary>
+            /// The next series.
+            /// </summary>
+            NextSeries
         }
 
-        protected string GetComponentId(string componentId)
-        {
-            if (this._isTwoPointOne)
-            {
-                return componentId;
-            }
+        #endregion
 
-            string actualComponentId;
-            if (this.conceptToComponentId.TryGetValue(componentId, out actualComponentId))
-            {
-                return actualComponentId;
-            }
+        #region Public Methods and Operators
 
-            return componentId;
-        }
-
-
+        /// <summary>
+        ///     Moves the read position back to the start of the Data Set (<see cref="IDataReaderEngine.KeyablePosition" /> moved
+        ///     back to -1)
+        /// </summary>
         public override void Reset()
         {
             base.Reset();
-            CloseStreams();
+            this.CloseStreams();
             this._lastCall = LastCall.Null;
             this._groupId = null;
             this._flatObs = null;
             try
             {
                 this._parseInputStream = this.DataLocation.InputStream;
-                this._parser = XmlReader.Create(this._parseInputStream, new XmlReaderSettings { IgnoreComments = true, IgnoreProcessingInstructions = true, IgnoreWhitespace = true, NameTable = NameTableCache.Instance.NameTable });
+                this._parser = XmlReader.Create(
+                    this._parseInputStream, 
+                    new XmlReaderSettings { IgnoreComments = true, IgnoreProcessingInstructions = true, IgnoreWhitespace = true, NameTable = NameTableCache.Instance.NameTable });
                 this._runAheadParserInputStream = this.DataLocation.InputStream;
-                this._runAheadParser = XmlReader.Create(this._runAheadParserInputStream, new XmlReaderSettings { IgnoreComments = true, IgnoreProcessingInstructions = true, IgnoreWhitespace = true, NameTable = NameTableCache.Instance.NameTable });
-                this.Header = ProcessHeader();
+                this._runAheadParser = XmlReader.Create(
+                    this._runAheadParserInputStream, 
+                    new XmlReaderSettings { IgnoreComments = true, IgnoreProcessingInstructions = true, IgnoreWhitespace = true, NameTable = NameTableCache.Instance.NameTable });
+                this.Header = this.ProcessHeader();
             }
             catch (XmlException e)
             {
@@ -146,6 +210,547 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
         }
 
+        #endregion
+
+        #region Methods
+
+        /// <summary>
+        /// The get component id.
+        /// </summary>
+        /// <param name="componentId">
+        /// The component id.
+        /// </param>
+        /// <returns>
+        /// The <see cref="string"/>.
+        /// </returns>
+        protected string GetComponentId(string componentId)
+        {
+            if (this._isTwoPointOne)
+            {
+                return componentId;
+            }
+
+            string actualComponentId;
+            if (this._conceptToComponentId.TryGetValue(componentId, out actualComponentId))
+            {
+                return actualComponentId;
+            }
+
+            return componentId;
+        }
+
+        /// <summary>
+        ///     The lazy load key.
+        /// </summary>
+        /// <returns>
+        ///     The <see cref="IKeyable" />.
+        /// </returns>
+        protected override IKeyable LazyLoadKey()
+        {
+            try
+            {
+                // If the last call was to read the next series, then we are reading the one after that, so move on,
+                // Otherwise, if we're not on a series, group, or obs as series, move on
+                if (this._lastCall == LastCall.NextSeries
+                    || (this.DatasetPositionInternal != Api.Constants.DatasetPosition.Series && this.DatasetPositionInternal != Api.Constants.DatasetPosition.Group
+                        && this.DatasetPositionInternal != Api.Constants.DatasetPosition.ObservationAsSeries))
+                {
+                    if (!this.MoveNextKeyable())
+                    {
+                        return null;
+                    }
+                }
+
+                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Group)
+                {
+                    IKeyable key = this.ProcessGroupNode();
+                    if (_log.IsDebugEnabled)
+                    {
+                        _log.DebugFormat("Read Key {0}", key);
+                    }
+
+                    return key;
+                }
+                else if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series || this.DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
+                {
+                    var key = this.ProcessSeriesNode();
+                    this._flatObs = this.CurrentObs; // STORE THE OBSERVATION LOCALLY IN THIS CLASS THAT WAS CREATED AS PART OF GENERATING THE SERIES
+                    if (_log.IsDebugEnabled)
+                    {
+                        _log.Debug(key);
+                    }
+
+                    return key;
+                }
+
+                return null;
+            }
+            catch (XmlException e)
+            {
+                throw new SdmxException("Unrecoverable error while reading SDMX data", e);
+            }
+            finally
+            {
+                this._lastCall = LastCall.NextSeries;
+            }
+        }
+
+        /// <summary>
+        ///     The lazy load observation.
+        /// </summary>
+        /// <returns>
+        ///     The <see cref="IObservation" />.
+        /// </returns>
+        protected override IObservation LazyLoadObservation()
+        {
+            try
+            {
+                // There are no more observations, or even series return null
+                if (!this.HasNext)
+                {
+                    return null;
+                }
+
+                // Series and Observation are on the same node (2.1
+                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
+                {
+                    // The current node is a series and obs node as one, the last call was to get the next observation, there is only one so this time we return null
+                    if (this._lastCall == LastCall.NextObs)
+                    {
+                        return null;
+                    }
+
+                    // The current node is a series and obs node as one, the last call was not to process the next series but to move onto it, so we will process it now, to get the next observation
+                    if (this._lastCall == LastCall.HasNextSeries)
+                    {
+                        this.ProcessSeriesNode();
+                    }
+
+                    // The series has now been processed, return the observation that resulted from that reading
+                    return this._flatObs;
+                }
+
+                // If the user has not yet called has next observation, then make a call now to check and return the next obs, if there is one
+                if (this._lastCall != LastCall.HasNextObs)
+                {
+                    if (this.MoveNextObservation())
+                    {
+                        return this.ProcessObsNode(this._parser);
+                    }
+
+                    return null;
+                }
+
+                // The last call was has next observation, so make sure, the dataset position is on the observation node (i.e - there was a next one), and process it
+                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Observation)
+                {
+                    return this.ProcessObsNode(this._parser);
+                }
+
+                // The last call was has next obs, and it returned false, so this call returns null
+                return null;
+            }
+            catch (XmlException e)
+            {
+                throw new SdmxException("Unrecoverable error while reading SDMX data", e);
+            }
+            finally
+            {
+                this._lastCall = LastCall.NextObs;
+            }
+        }
+
+        /// <summary>
+        ///     Moves the next dataset internal.
+        /// </summary>
+        /// <returns>
+        ///     True if there is another <c>Dataset</c>; otherwise false.
+        /// </returns>
+        protected override bool MoveNextDatasetInternal()
+        {
+            try
+            {
+                // If a check was made to hasNextSeries, the parser may have moved forward to the next dataset,
+                if (this._lastCall != LastCall.HasNextDataSet && this.DatasetPositionInternal == Api.Constants.DatasetPosition.Dataset)
+                {
+                    return true;
+                }
+
+                // Set the dataset to null at this point, as it may be recreated
+                this.DatasetHeader = null;
+                while (this.Next(false))
+                {
+                    if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Dataset)
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+            catch (XmlException e)
+            {
+                throw new SdmxException("Unrecoverable error while reading SDMX data", e);
+            }
+            finally
+            {
+                this._lastCall = LastCall.HasNextDataSet;
+            }
+        }
+
+        /// <summary>
+        ///     Moves the next key-able (internal).
+        /// </summary>
+        /// <returns>
+        ///     True if there is another <c>Key-able</c>; otherwise false.
+        /// </returns>
+        protected override bool MoveNextKeyableInternal()
+        {
+            try
+            {
+                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Dataset && this._lastCall != LastCall.HasNextDataSet)
+                {
+                    return false;
+                }
+
+                // If a check was made to hasNextObservation, the parser may have moved forward to the next series as obs,
+                // and this may not yet have been processed, in which case check to see if a call has been made to hasNextKeyable since the last 
+                // call to hasNextObservation
+                if (this._lastCall == LastCall.HasNextObs
+                    && (this.DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series
+                        || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Group))
+                {
+                    return true;
+                }
+
+                while (this.Next(false))
+                {
+                    if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Group
+                        || this.DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
+                    {
+                        return true;
+                    }
+
+                    if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Dataset)
+                    {
+                        return false;
+                    }
+                }
+
+                return false;
+            }
+            catch (XmlException e)
+            {
+                throw new SdmxException(innerException: e, errorMessage: "Unrecoverable error while reading SDMX data");
+            }
+            catch (SdmxException e)
+            {
+                throw new SdmxException(innerException: e, errorMessage: "Error while attempting to read key");
+            }
+            finally
+            {
+                this._lastCall = LastCall.HasNextSeries;
+            }
+        }
+
+        /// <summary>
+        ///     Moves the next observation internal.
+        /// </summary>
+        /// <returns>
+        ///     True if there is another <c>observation</c>; otherwise false.
+        /// </returns>
+        protected override bool MoveNextObservationInternal()
+        {
+            try
+            {
+                this.CurrentObs = null; // Set the current observation to null, this is so when the user reads the observation it can generate it on demand 
+
+                // If we are at the end of the file, then return false, there is no point in processing anything
+                if (!this.HasNext)
+                {
+                    return false;
+                }
+
+                // If the dataset position is an observation that is also acting as a series, then the following rules apply;
+                // 1. The user has made a call on hasNextSeries, this has returned true, but they have not processed the series, in this case, we need to process the series to extract the observation
+                // 2. The user's last call was readNextSeries, in which case there will be an observation, as the series IS also the observation
+                // 3. The user's last call was hasNextObservation, or readNextObs in both cases we return false, as there is only one observation here 
+                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.ObservationAsSeries)
+                {
+                    if (this._lastCall == LastCall.HasNextSeries)
+                    {
+                        this.ProcessSeriesNode();
+                        return true;
+                    }
+
+                    if (this._lastCall == LastCall.NextSeries)
+                    {
+                        return true;
+                    }
+
+                    // We have read the next obs, or already made this call, set the position to null and return false
+                    this.DatasetPositionInternal = Api.Constants.DatasetPosition.Null;
+                    return false;
+                }
+
+                if (this.Next(true))
+                {
+                    return this.DatasetPositionInternal == Api.Constants.DatasetPosition.Observation;
+                }
+
+                return false;
+            }
+            catch (XmlException e)
+            {
+                throw new SdmxException("Unrecoverable error while reading SDMX data", e);
+            }
+            catch (SdmxException e)
+            {
+                throw new SdmxException("Error while attempting to read observation", e);
+            }
+            finally
+            {
+                this._lastCall = LastCall.HasNextObs;
+            }
+        }
+
+        /// <summary>
+        /// Nexts the specified include obs.
+        /// </summary>
+        /// <param name="includeObs">
+        /// if set to <c>true</c> [include obs].
+        /// </param>
+        /// <returns>
+        /// The <see cref="bool"/>.
+        /// </returns>
+        protected abstract bool Next(bool includeObs);
+
+        /// <summary>
+        ///     Processes the group node.
+        /// </summary>
+        /// <returns>
+        ///     The <see cref="IKeyable" />.
+        /// </returns>
+        protected abstract IKeyable ProcessGroupNode();
+
+        /// <summary>
+        /// Processes the obs node.
+        /// </summary>
+        /// <param name="parser">
+        /// The parser.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IObservation"/>.
+        /// </returns>
+        protected abstract IObservation ProcessObsNode(XmlReader parser);
+
+        /// <summary>
+        ///     Processes the series node.
+        /// </summary>
+        /// <returns>
+        ///     The <see cref="IKeyable" />.
+        /// </returns>
+        protected abstract IKeyable ProcessSeriesNode();
+
+        /// <summary>
+        /// The set current dsd.
+        /// </summary>
+        /// <param name="currentDsd">
+        /// The current dsd.
+        /// </param>
+        protected override void SetCurrentDsd(IDataStructureObject currentDsd)
+        {
+            base.SetCurrentDsd(currentDsd);
+            foreach (var component in currentDsd.Components)
+            {
+                this._conceptToComponentId[component.ConceptRef.FullId] = component.Id;
+            }
+        }
+
+        /// <summary>
+        /// Adds the text type at current position to <paramref name="texts"/>
+        /// </summary>
+        /// <param name="texts">
+        /// The localized text collection.
+        /// </param>
+        private void AddItemToLang(ICollection<ITextTypeWrapper> texts)
+        {
+            string lang = this._parser.XmlLang;
+            string value = this._parser.ReadElementContentAsString();
+            texts.Add(new TextTypeWrapperImpl(lang, value, null));
+        }
+
+        /// <summary>
+        ///     Closes the streams.
+        /// </summary>
+        private void CloseStreams()
+        {
+            if (this._parser != null)
+            {
+                this._parser.Close();
+            }
+
+            if (this._parseInputStream != null)
+            {
+                this._parseInputStream.Close();
+            }
+
+            if (this._runAheadParser != null)
+            {
+                this._runAheadParser.Close();
+            }
+
+            if (this._runAheadParserInputStream != null)
+            {
+                this._runAheadParserInputStream.Close();
+            }
+        }
+
+        /// <summary>
+        /// Parses the structure reference.
+        /// </summary>
+        /// <param name="rootElementName">
+        /// Name of the root element.
+        /// </param>
+        /// <param name="sdmxStructureEnumType">
+        /// Type of the SDMX structure.
+        /// </param>
+        /// <exception cref="SdmxSemmanticException">
+        /// DataSet structure reference incomplete, missing agencyId
+        ///     or
+        ///     Dataset structure reference incomplete, missing maintainableParentId
+        ///     or
+        ///     Dataset Structure reference invalid, reference does not match <paramref name="sdmxStructureEnumType"/>
+        ///     or
+        ///     Dataset structure reference invalid, could not process reference, no Ref node or URN node found
+        /// </exception>
+        /// <returns>
+        /// The <see cref="IStructureReference"/>.
+        /// </returns>
+        private IStructureReference ParseStructureReference(ElementNameTable rootElementName, SdmxStructureEnumType sdmxStructureEnumType)
+        {
+            IStructureReference structureReference = null;
+            while (this._parser.Read())
+            {
+                switch (this._parser.NodeType)
+                {
+                    case XmlNodeType.Element:
+                        {
+                            ElementNameTable elementName;
+                            if (Enum.TryParse(this._parser.LocalName, out elementName))
+                            {
+                                switch (elementName)
+                                {
+                                    case ElementNameTable.Ref:
+                                        {
+                                            structureReference = this.ProcessStructureReferenceRef(sdmxStructureEnumType);
+                                        }
+
+                                        break;
+                                    case ElementNameTable.URN:
+                                        {
+                                            structureReference = this.ProcessStructureReferenceUrn(sdmxStructureEnumType);
+                                        }
+
+                                        break;
+                                }
+                            }
+                        }
+
+                        break;
+                    case XmlNodeType.EndElement:
+                        if (rootElementName.Is(this._parser.LocalName))
+                        {
+                            return structureReference;
+                        }
+
+                        break;
+                }
+            }
+
+            throw new SdmxSemmanticException("Dataset structure reference invalid, could not process reference, no Ref node or URN node found");
+        }
+
+        /// <summary>
+        ///     Processes the contact.
+        /// </summary>
+        /// <exception cref="SdmxSyntaxException">
+        ///     End element Contact not found.
+        /// </exception>
+        /// <returns>
+        ///     The <see cref="IContact" />.
+        /// </returns>
+        private IContact ProcessContact()
+        {
+            var name = new List<ITextTypeWrapper>();
+            var role = new List<ITextTypeWrapper>();
+            var departments = new List<ITextTypeWrapper>();
+            var email = new List<string>();
+            var fax = new List<string>();
+            var telephone = new List<string>();
+            var uri = new List<string>();
+            var x400 = new List<string>();
+
+            while (this._parser.Read())
+            {
+                var nodeType = this._parser.NodeType;
+                if (nodeType == XmlNodeType.Element)
+                {
+                    string nodeName = this._parser.LocalName;
+                    ElementNameTable elementName;
+                    if (Enum.TryParse(nodeName, out elementName))
+                    {
+                        switch (elementName)
+                        {
+                            case ElementNameTable.Name:
+                                this.AddItemToLang(name);
+                                break;
+
+                            case ElementNameTable.Role:
+                                this.AddItemToLang(role);
+                                break;
+                            case ElementNameTable.Department:
+                                this.AddItemToLang(departments);
+                                break;
+                            case ElementNameTable.Telephone:
+                                telephone.Add(this._parser.ReadElementContentAsString());
+                                break;
+                            case ElementNameTable.Fax:
+                                fax.Add(this._parser.ReadElementContentAsString());
+                                break;
+                            case ElementNameTable.X400:
+                                x400.Add(this._parser.ReadElementContentAsString());
+                                break;
+                            case ElementNameTable.URI:
+                                uri.Add(this._parser.ReadElementContentAsString());
+                                break;
+                            case ElementNameTable.Email:
+                                email.Add(this._parser.ReadElementContentAsString());
+                                break;
+                        }
+                    }
+                }
+                else if (nodeType == XmlNodeType.EndElement)
+                {
+                    if (ElementNameTable.Contact.Is(this._parser.LocalName))
+                    {
+                        return new ContactCore(name, role, departments, email, fax, telephone, uri, x400);
+                    }
+                }
+            }
+
+            throw new SdmxSyntaxException("End element </Contact> not found.");
+        }
+
+        /// <summary>
+        ///     Processes the header.
+        /// </summary>
+        /// <exception cref="System.ArgumentException">
+        ///     DataSet does not contain a Header
+        /// </exception>
+        /// <returns>
+        ///     The <see cref="IHeader" />.
+        /// </returns>
         private IHeader ProcessHeader()
         {
             var additionalAttributes = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -190,19 +795,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                                         prepared = this._parser.ReadContentAsDateTime();
                                         break;
                                     case ElementNameTable.Sender:
-                                        sender = ProcessParty(elementName);
+                                        sender = this.ProcessParty(elementName);
                                         break;
                                     case ElementNameTable.Receiver:
-                                        receiver.Add(ProcessParty(elementName));
+                                        receiver.Add(this.ProcessParty(elementName));
                                         break;
                                     case ElementNameTable.Name:
-                                        AddItemToLang(name);
+                                        this.AddItemToLang(name);
                                         break;
                                     case ElementNameTable.Structure:
-                                        structure.Add(ProcessStructure());
+                                        structure.Add(this.ProcessStructure());
                                         break;
                                     case ElementNameTable.DataProvider:
-                                        dataProviderReference = ParseStructureReference(elementName, SdmxStructureEnumType.DataProvider);
+                                        dataProviderReference = this.ParseStructureReference(elementName, SdmxStructureEnumType.DataProvider);
                                         break;
                                     case ElementNameTable.DataSetAction:
                                         datasetAction = DatasetAction.GetAction(this._parser.ReadElementContentAsString());
@@ -223,7 +828,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                                         embargoDate = this._parser.ReadContentAsDateTime();
                                         break;
                                     case ElementNameTable.Source:
-                                        AddItemToLang(source);
+                                        this.AddItemToLang(source);
                                         break;
                                     case ElementNameTable.KeyFamilyAgency:
                                         dsdAgency = this._parser.ReadElementContentAsString();
@@ -233,10 +838,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                                         break;
                                 }
                             }
-                            
                         }
+
                         break;
-                        case XmlNodeType.EndElement:
+                    case XmlNodeType.EndElement:
                         {
                             string nodeName = this._parser.LocalName;
                             if (ElementNameTable.Header.Is(nodeName))
@@ -255,71 +860,27 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                             }
 
                             return new HeaderImpl(
-                                additionalAttributes,
-                        structure,
-                        dataProviderReference,
-                        datasetAction,
-                        id,
-                        datasetId,
-                        embargoDate,
-                        extracted,
-                        prepared,
-                        reportingBegin,
-                        reportingEnd,
-                        name,
-                        source,
-                        receiver,
-                        sender,
-                        test);
+                                additionalAttributes, 
+                                structure, 
+                                dataProviderReference, 
+                                datasetAction, 
+                                id, 
+                                datasetId, 
+                                embargoDate, 
+                                extracted, 
+                                prepared, 
+                                reportingBegin, 
+                                reportingEnd, 
+                                name, 
+                                source, 
+                                receiver, 
+                                sender, 
+                                test);
                         }
                 }
             }
 
             throw new ArgumentException("DataSet does not contain a Header");
-        }
-
-        /// <summary>
-        /// Processes the structure at current position.
-        /// </summary>
-        /// <returns>
-        /// The <see cref="IDatasetStructureReference"/>.
-        /// </returns>
-        private IDatasetStructureReference ProcessStructure()
-        {
-            string id = this._parser.GetAttribute(AttributeNameTable.structureID);
-            string serviceUrl = this._parser.GetAttribute(AttributeNameTable.serviceURL);
-            string structureUrl = this._parser.GetAttribute(AttributeNameTable.structureURL);
-            string dimensionAtObservation = this._parser.GetAttribute(AttributeNameTable.dimensionAtObservation);
-
-            IStructureReference structureReference = null;
-
-            while (this._parser.Read())
-            {
-                switch (this._parser.NodeType)
-                {
-                    case XmlNodeType.Element:
-                        ElementNameTable elementName;
-                        if (Enum.TryParse(this._parser.LocalName, out elementName))
-                        {
-                            
-                        }
-                        break;
-                    case XmlNodeType.EndElement:
-                        break;
-                        
-                }
-            }
-        }
-
-        /// <summary>
-        /// Adds the text type at current position to <paramref name="texts"/>
-        /// </summary>
-        /// <param name="texts">The localized text collection.</param>
-        private void AddItemToLang(ICollection<ITextTypeWrapper> texts)
-        {
-            string lang = this._parser.XmlLang;
-            string value = this._parser.ReadElementContentAsString();
-            texts.Add(new TextTypeWrapperImpl(lang, value, null));
         }
 
         /// <summary>
@@ -361,11 +922,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                                         timeZone = this._parser.ReadElementContentAsString();
                                         break;
                                     case ElementNameTable.Contact:
-                                        contacts.Add(ProcessContact());
+                                        contacts.Add(this.ProcessContact());
                                         break;
                                 }
                             }
                         }
+
                         break;
                     case XmlNodeType.EndElement:
                         if (rootElementName.Is(this._parser.LocalName))
@@ -383,29 +945,137 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Closes the streams.
+        ///     Processes the structure at current position.
         /// </summary>
-        private void CloseStreams()
+        /// <returns>
+        ///     The <see cref="IDatasetStructureReference" />.
+        /// </returns>
+        private IDatasetStructureReference ProcessStructure()
         {
-            if (this._parser != null)
+            string id = this._parser.GetAttribute(AttributeNameTable.structureID);
+            string serviceUrl = this._parser.GetAttribute(AttributeNameTable.serviceURL);
+            string structureUrl = this._parser.GetAttribute(AttributeNameTable.structureURL);
+            string dimensionAtObservation = this._parser.GetAttribute(AttributeNameTable.dimensionAtObservation);
+
+            IStructureReference structureReference = null;
+
+            while (this._parser.Read())
             {
-                _parser.Close();
+                if (this._parser.NodeType == XmlNodeType.Element)
+                {
+                    ElementNameTable elementName;
+                    if (Enum.TryParse(this._parser.LocalName, out elementName))
+                    {
+                        switch (elementName)
+                        {
+                            case ElementNameTable.ProvisionAgreement:
+                                structureReference = this.ParseStructureReference(elementName, SdmxStructureEnumType.ProvisionAgreement);
+                                break;
+                            case ElementNameTable.StructureUsage:
+                                structureReference = this.ParseStructureReference(elementName, SdmxStructureEnumType.Dataflow);
+                                break;
+                            case ElementNameTable.Structure:
+                                structureReference = this.ParseStructureReference(elementName, SdmxStructureEnumType.Dsd);
+                                break;
+                        }
+                    }
+                }
+                else if (this._parser.NodeType == XmlNodeType.EndElement)
+                {
+                    if (ElementNameTable.Structure.Is(this._parser.LocalName))
+                    {
+                        break;
+                    }
+                }
             }
 
-            if (this._parseInputStream != null)
+            if (structureReference == null)
             {
-                _parseInputStream.Close();
+                throw new SdmxSyntaxException(
+                    "Dataset Header.Structure expected to have one of the following nodes present (ProvisionAgreement|StructureUsage|Structure) to reference either a provision agreement, dataflow, or data structure definition");
             }
 
-            if (this._runAheadParser != null)
+            if (string.Equals(dimensionAtObservation, DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value))
             {
-                _runAheadParser.Close();
+                this._noSeries = true;
             }
 
-            if (this._runAheadParserInputStream != null)
-            {
-                this._runAheadParserInputStream.Close();
-            }
+            return new DatasetStructureReferenceCore(id, structureReference, serviceUrl.ToUri(), structureUrl.ToUri(), dimensionAtObservation);
         }
+
+        /// <summary>
+        /// Processes the structure reference preference.
+        /// </summary>
+        /// <param name="sdmxStructureEnumType">
+        /// Type of the SDMX structure.
+        /// </param>
+        /// <exception cref="SdmxSemmanticException">
+        /// DataSet structure reference incomplete, missing agencyId
+        ///     or
+        ///     Dataset structure reference incomplete, missing maintainableParentId
+        /// </exception>
+        /// <returns>
+        /// The <see cref="IStructureReference"/>.
+        /// </returns>
+        private IStructureReference ProcessStructureReferenceRef(SdmxStructureEnumType sdmxStructureEnumType)
+        {
+            IStructureReference structureReference = null;
+            string agencyId = this._parser.GetAttribute(AttributeNameTable.agencyID);
+            string id = this._parser.GetAttribute(AttributeNameTable.id);
+            string maintainableId = this._parser.GetAttribute(AttributeNameTable.maintainableParentID);
+            string version = this._parser.GetAttribute(AttributeNameTable.version);
+            if (string.IsNullOrWhiteSpace(agencyId))
+            {
+                throw new SdmxSemmanticException("DataSet structure reference incomplete, missing agencyId");
+            }
+
+            if (!SdmxStructureType.GetFromEnum(sdmxStructureEnumType).IsMaintainable)
+            {
+                if (!string.IsNullOrWhiteSpace(maintainableId))
+                {
+                    throw new SdmxSemmanticException("Dataset structure reference incomplete, missing maintainableParentId");
+                }
+
+                structureReference = new StructureReferenceImpl(agencyId, maintainableId, version, sdmxStructureEnumType, id);
+            }
+
+            return structureReference;
+        }
+
+        /// <summary>
+        /// Processes the structure reference urn.
+        /// </summary>
+        /// <param name="sdmxStructureEnumType">
+        /// Type of the SDMX structure.
+        /// </param>
+        /// <exception cref="SdmxSemmanticException">
+        /// Dataset Structure reference invalid, reference does not match <paramref name="sdmxStructureEnumType"/>
+        /// </exception>
+        /// <returns>
+        /// The <see cref="IStructureReference"/>.
+        /// </returns>
+        private IStructureReference ProcessStructureReferenceUrn(SdmxStructureEnumType sdmxStructureEnumType)
+        {
+            IStructureReference structureReference = null;
+            string urn = this._parser.ReadElementContentAsString();
+            if (!string.IsNullOrWhiteSpace(urn))
+            {
+                structureReference = new StructureReferenceImpl(urn);
+                if (structureReference.TargetReference != sdmxStructureEnumType)
+                {
+                    throw new SdmxSemmanticException(
+                        string.Format(
+                            CultureInfo.InvariantCulture, 
+                            "Dataset Structure reference invalid '{0}' , expecting a reference to '{1}' but got '{2}'", 
+                            urn, 
+                            SdmxStructureType.GetFromEnum(sdmxStructureEnumType), 
+                            structureReference.TargetReference.StructureType));
+                }
+            }
+
+            return structureReference;
+        }
+
+        #endregion
     }
 }
