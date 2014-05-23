@@ -558,7 +558,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of objects that match the search criteria
         /// </returns>
-        ISet<IProvisionAgreementMutableObject> GetMutableProvisionAgreementBeans(IMaintainableRefObject maintainableReference, bool returnLatest, bool returnStub);
+        ISet<IProvisionAgreementMutableObject> GetMutableProvisionAgreementObjects(IMaintainableRefObject maintainableReference, bool returnLatest, bool returnStub);
 
         /// <summary>
         /// Gets a reporting taxonomy @object, this expects the ref object either to contain
