@@ -11,12 +11,46 @@
 namespace Org.Sdmxsource.Sdmx.Util.Extension
 {
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Query;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>
     /// The structure extensions methods.
     /// </summary>
     public static class StructureExtension
     {
+        /// <summary>
+        /// Changes the stars <c>*</c>  to null.
+        /// </summary>
+        /// <param name="reference">The reference.</param>
+        public static IStructureReference ChangeStarsToNull(this IStructureReference reference)
+        {
+            if (reference == null)
+            {
+                return null;
+            }
+
+            if (!reference.HasAgencyId() && !reference.HasMaintainableId() && !reference.HasVersion())
+            {
+                return reference;
+            }
+
+            if ("*".Equals(reference.AgencyId) || "*".Equals(reference.MaintainableId) || "*".Equals(reference.Version))
+            {
+                string agencyId = "*".Equals(reference.AgencyId) ? null : reference.AgencyId;
+                string version = "*".Equals(reference.Version) ? null : reference.Version;
+                string id = "*".Equals(reference.MaintainableId) ? null : reference.MaintainableId;
+                if (reference.HasChildReference())
+                {
+                    return new StructureReferenceImpl(agencyId, id, version, reference.TargetReference, reference.IdentifiableIds);
+                }
+
+                return new StructureReferenceImpl(agencyId, id, version, reference.TargetReference);
+            }
+
+            return reference;
+        }
+
         /// <summary>
         /// Returns the id from the leaf <see cref="IIdentifiableRefObject"/>
         /// </summary>

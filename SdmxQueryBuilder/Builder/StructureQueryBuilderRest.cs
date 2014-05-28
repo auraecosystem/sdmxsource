@@ -15,6 +15,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
+    using Org.Sdmxsource.Sdmx.Util.Extension;
 
     #endregion
 
@@ -44,7 +45,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 
             string returnUrl = "";
 
-            IStructureReference structureReference = structureQuery.StructureReference;
+            // the ChangeStarsToNull is needed because of a bug in SdmxSource 1.1.4 Java (and possibly in 1.2.3). 
+            // Test TestQueryBuilder.TestRestStructureQueryRoundTrip
+            IStructureReference structureReference = structureQuery.StructureReference.ChangeStarsToNull();
 
             if (structureReference.MaintainableStructureEnumType == SdmxStructureEnumType.Any)
             {
