@@ -33,6 +33,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
+    using Org.Sdmxsource.Sdmx.Util.Extension;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
@@ -516,7 +517,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (type == null)
                 type = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any);
 
-            IMaintainableRefObject xref = restquery.StructureReference.MaintainableReference;
+            IMaintainableRefObject xref = restquery.StructureReference.ChangeStarsToNull().MaintainableReference;
 
             ISet<IMaintainableObject> queryResultMaintainables;
 
