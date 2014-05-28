@@ -308,6 +308,17 @@ namespace SdmxQueryBuilderTests
 
         }
 
+        [TestCase("datastructure/all/all/all")]
+        public void TestRestStructureQueryRoundTrip(string restQuery)
+        {
+            var restStructureQueryCore = new RESTStructureQueryCore(restQuery);
+            Assert.NotNull(restStructureQueryCore.StructureReference);
+            var manager = new StructureQueryBuilderManager(new RestStructureQueryFactory());
+            var buildStructureQuery = manager.BuildStructureQuery(restStructureQueryCore, new RestQueryFormat());
+            Assert.NotNull(buildStructureQuery);
+            Assert.IsTrue(buildStructureQuery.StartsWith(restQuery));
+        }
+
         private string  GetStructureQueryFormat(IStructureReference dataflowRef, string version,StructureQueryDetailEnumType structureQueryDetail, StructureReferenceDetailEnumType structureReference )
         {
             IStructureQueryFormat<string> structureQueryFormat = new RestQueryFormat();
