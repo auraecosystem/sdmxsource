@@ -152,7 +152,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
         public void SetFlowRef(string flowRef)
         {
-            if (!flowRef.Equals(ALL))
+            if (!flowRef.ToUpperInvariant().Equals(ALL))
             {
                 this.flowRef = ParseFlowRef(flowRef);
             }
@@ -278,7 +278,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             set
             {
-                if (!value.Equals(ALL))
+                if (!value.ToUpperInvariant().Equals(ALL))
                 {
                     this.providerRef = ParseProviderRef(value);
                 }
@@ -332,7 +332,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             set
             {
-                if (!value.Equals(ALL))
+                if (!value.ToUpperInvariant().Equals(ALL))
                 {
                     // NOTE in .NET Split does not accept regex like in Java.
                     string[] split = value.Split('.');
