@@ -16,6 +16,8 @@ using ITimeRange = Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex.ITime
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 {
+    using Org.Sdmxsource.Sdmx.Api.Exception;
+
     public class ComplexDataQueryImpl : BaseDataQuery, IComplexDataQuery
     {
         #region Fields
@@ -539,11 +541,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 	    private void CheckDimensionExistence(string dimensionAtObs, IDataStructureObject dataStructure) 
         {
 		    IDimension dimension = dataStructure.GetDimension(dimensionAtObs);
-		    if (dimension == null)
-			    throw new ArgumentException("Can not create DataQuery, The dimension at observation is not included in the Dimension list of the DSD ");					
-	    }
+	        if (dimension == null)
+	        {
+                // Changed from ArgumentException in order for Web Service to produce the correct error (semantic).
+                // This is different than in SdmxSource Java where it throws the equivalent of ArgumentException. 
+	            throw new SdmxSemmanticException("Can not create DataQuery, The dimension at observation is not included in the Dimension list of the DSD ");
+	        }
+        }
 
-	    /**
+        /**
 	     * It returns the default value for the dimension at observation in accordance with the DSD. <br>
 	     * For a time series DSD, the return value Equals to the Time Dimension. For a crossX DSD it returns the <br>
 	     * measure dimension value
