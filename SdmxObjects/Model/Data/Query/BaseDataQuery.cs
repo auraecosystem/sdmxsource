@@ -99,7 +99,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                     {
                         sb.Append(dim.Id + "\r\n");
 				    }
-				    throw new ArgumentException("Can not create DataQuery, The dimension at observation '" + _dimensionAtObservation + "' is not included in the Dimension list of the DSD.  Allowed values are "+ sb.ToString());		
+
+                    // Changed from ArgumentException in order for Web Service to produce the correct error (semantic).
+                    // This is different than in SdmxSource Java where it throws the equivalent of ArgumentException. 
+                    throw new SdmxSemmanticException("Can not create DataQuery, The dimension at observation '" + _dimensionAtObservation + "' is not included in the Dimension list of the DSD.  Allowed values are " + sb.ToString());		
 			    }
 		    }
 	    }
