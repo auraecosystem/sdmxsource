@@ -21,7 +21,7 @@ namespace SdmxObjectsTests
     [TestFixture]
     public class TestCodelistPerformance
     {
-        [TestCase(1000000)]
+        [TestCase(10000)]
         public void TestMutableToImmutable(int size)
         {
             ICodelistMutableObject mutable = BuildMutable(size);
