@@ -49,6 +49,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TestCodelistPerformance.cs" />
     <Compile Include="TestSdmxObjectCore.cs" />
   </ItemGroup>
   <ItemGroup>
