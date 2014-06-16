@@ -141,6 +141,27 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         }
 
         /// <summary>
+        /// Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject argument.
+        /// An empty Set will be returned if there are no matches to the query
+        /// </summary>
+        /// <typeparam name="T">The type of the maintainable. It is constraint</typeparam>
+        /// <param name="maintainableInterface">The maintainable interface.</param>
+        /// <param name="maintainableReference">Contains the identifiers of the structures to returns, can include wild-carded values (null indicates a wild-card).</param>
+        /// <param name="returnStub">if set to <c>true</c> [return stub].</param>
+        /// <param name="returnLatest">if set to <c>true</c> [return latest].</param>
+        /// <returns>
+        /// The set of <see cref="IMaintainableObject" /> .
+        /// </returns>
+        /// <remarks>
+        /// This method exists only for compatibility reasons with Java implementation of this interface which uses raw types and unchecked generics.
+        /// </remarks>
+        public virtual ISet<T> GetMaintainableObjects<T>(Type maintainableInterface, IMaintainableRefObject maintainableReference, bool returnStub, bool returnLatest) where T : IMaintainableObject
+        {
+            SdmxStructureType type = SdmxStructureType.ParseClass(maintainableInterface);
+            return this.GetMaintainablesOfType<T>(type, maintainableReference, returnStub, returnLatest);
+        }
+
+        /// <summary>
         /// Gets a maintainable defined by the StructureQueryObject parameter.
         ///     <p/>
         ///     Expects only ONE maintainable to be returned from this query
@@ -219,7 +240,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             if (structureReference == null)
                 throw new ArgumentException("GetMaintainableObject was passed a null StructureReferenceBean this is not allowed");
 
-            return ExtractFromSet(GetMaintainableObjects<IMaintainableObject>(structureReference.MaintainableReference, returnStub, returnLatest));
+            return ExtractFromSet(GetMaintainableObjects<IMaintainableObject>(structureReference.MaintainableStructureEnumType.MaintainableInterface, structureReference.MaintainableReference, returnStub, returnLatest));
         }
 
         /// <summary>
