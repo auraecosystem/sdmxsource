@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// </exception>
         public static string CleanAndValidateId(string id, bool startWithIntAllowed)
         {
-            if (!ObjectUtil.ValidString(id))
+            if (string.IsNullOrWhiteSpace(id))
             {
                 return null;
             }
