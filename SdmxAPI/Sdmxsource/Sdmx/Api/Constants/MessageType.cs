@@ -186,7 +186,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// Initializes a new instance of the <see cref="MessageType"/> class.
         /// </summary>
         /// <param name="enumType">
-        /// The enum type.
+        /// The message type.
         /// </param>
         /// <param name="nodeName">
         /// The node name.
@@ -274,9 +274,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     return GetFromEnum(MessageEnumType.CompactData);
 
                 case "GenericTimeSeriesData":
-
                     return GetFromEnum(MessageEnumType.GenericData);
-
 
                     // Data and metadata query v2.1 messages
                 case "GenericDataQuery":
