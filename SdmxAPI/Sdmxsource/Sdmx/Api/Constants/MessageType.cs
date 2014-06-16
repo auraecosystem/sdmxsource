@@ -288,6 +288,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 case "StructuresQuery":
                 case "DataflowQuery":
                 case "MetadataflowQuery":
+                case "DataStructureQuery":
                 case "MetadataStructureQuery":
                 case "CategorySchemeQuery":
                 case "ConceptSchemeQuery":
