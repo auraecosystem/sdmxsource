@@ -8,13 +8,14 @@
 // --------------------------------------------------------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
 {
-
     #region Using Directives
 
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Query;
     using Org.Sdmxsource.Sdmx.Api.Model.Format;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
+    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory;
+    using Org.Sdmxsource.Util;
 
     #endregion
 
@@ -24,29 +25,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
     /// </summary>
     public class StructureQueryBuilderManager : IStructureQueryBuilderManager
     {
-
         #region Fields
 
-        private readonly IStructureQueryFactory _structureQueryFactory;
+        /// <summary>
+        /// The _structure query factories
+        /// </summary>
+        private readonly IStructureQueryFactory[] _structureQueryFactories;
 
         #endregion
-
 
         #region Constructors and Destructors
 
         /// <summary>
-        /// Set the structure query factory
+        /// Initializes a new instance of the <see cref="StructureQueryBuilderManager"/> class.
         /// </summary>
-        /// <param name="structureQueryFactory">
-        /// The structure query factory
-        /// </param>
-        public StructureQueryBuilderManager(IStructureQueryFactory structureQueryFactory)
+        /// <param name="structureQueryFactories">The structure query factory.</param>
+        public StructureQueryBuilderManager(params IStructureQueryFactory[] structureQueryFactories)
         {
-            this._structureQueryFactory = structureQueryFactory;
+            this._structureQueryFactories = ObjectUtil.ValidArray(structureQueryFactories) ? structureQueryFactories : new IStructureQueryFactory[] { new RestStructureQueryFactory() };
         }
 
         #endregion
-
 
         #region Public Methods and Operators
 
@@ -67,16 +66,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
         /// </returns>
         public T BuildStructureQuery<T>(IRestStructureQuery structureQuery, IStructureQueryFormat<T> structureQueryFormat)
         {
-            var builder = this._structureQueryFactory.GetStructureQueryBuilder(structureQueryFormat);
-            if (builder != null)
+            foreach (var structureQueryFactory in this._structureQueryFactories)
             {
-                return builder.BuildStructureQuery(structureQuery);
+                var builder = structureQueryFactory.GetStructureQueryBuilder(structureQueryFormat);
+                if (builder != null)
+                {
+                    return builder.BuildStructureQuery(structureQuery);
+                }
             }
-
+            
             return default(T);
         }
 
         #endregion
-
     }
 }
