@@ -89,8 +89,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// Initializes a new instance of the <see cref="BaseSdmxObjectRetrievalManager"/> class.
         ///     Default constructor
         /// </summary>
-        public BaseSdmxObjectRetrievalManager()
+        protected BaseSdmxObjectRetrievalManager()
         {
+            this.RetrievalManager = this;
         }
 
         /// <summary>
@@ -99,7 +100,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <param name="retrievalManager">
         /// The <see cref="ISdmxObjectRetrievalManager"/> retrieval manager.
         /// </param>
-        public BaseSdmxObjectRetrievalManager(ISdmxObjectRetrievalManager retrievalManager)
+        protected BaseSdmxObjectRetrievalManager(ISdmxObjectRetrievalManager retrievalManager)
             : base(null, retrievalManager)
         {
         }
