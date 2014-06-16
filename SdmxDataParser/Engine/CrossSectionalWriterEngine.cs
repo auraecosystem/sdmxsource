@@ -12,6 +12,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
 {
     using System;
     using System.Globalization;
+    using System.IO;
     using System.Xml;
 
     using Estat.Sri.SdmxDataParser.Properties;
@@ -32,6 +33,10 @@ namespace Estat.Sri.SdmxDataParser.Engine
     public class CrossSectionalWriterEngine : DataStreamWriterBase, ICrossSectionalWriterEngine
     {
         #region Fields
+        /// <summary>
+        /// A flag indicating whether the writer should be closed.
+        /// </summary>
+        private readonly bool _closeXmlWriter;
 
         /// <summary>
         ///     This field holds a value that indicates whether the dataset element is open.
@@ -76,6 +81,24 @@ namespace Estat.Sri.SdmxDataParser.Engine
         #endregion
 
         #region Constructors and Destructors
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CrossSectionalWriterEngine"/> class.
+        /// </summary>
+        /// <param name="writer">
+        /// The output <see cref="XmlWriter"/>
+        /// </param>
+        /// <param name="sdmxVersion">
+        /// The SDMX Version.
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// keyFamily is null
+        /// </exception>
+        public CrossSectionalWriterEngine(Stream writer, SdmxSchema sdmxVersion)
+            : this(XmlWriter.Create(writer), sdmxVersion)
+        {
+            this._closeXmlWriter = true;
+        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CrossSectionalWriterEngine"/> class.
@@ -244,6 +267,10 @@ namespace Estat.Sri.SdmxDataParser.Engine
             this.EndGroup();
             this.EndDataSet();
             this.CloseMessageTag();
+            if (this._closeXmlWriter)
+            {
+                this.SdmxMLWriter.Close();
+            }
         }
 
         /// <summary>

@@ -13,6 +13,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using System;
     using System.Collections.Generic;
     using System.Globalization;
+    using System.IO;
     using System.Xml;
 
     using Estat.Sri.SdmxDataParser.Properties;
@@ -37,6 +38,11 @@ namespace Estat.Sri.SdmxDataParser.Engine
     public class CompactDataWriterEngine : DataWriterEngineBase
     {
         #region Fields
+
+        /// <summary>
+        /// A flag indicating whether the writer should be closed.
+        /// </summary>
+        private readonly bool _closeXmlWriter;
 
         /// <summary>
         ///     The namespace used in <c>DataSet</c>, <c>Series</c> and <c>Obs</c> elements. It depends on
@@ -150,6 +156,12 @@ namespace Estat.Sri.SdmxDataParser.Engine
         {
         }
 
+        public CompactDataWriterEngine(Stream outStream, SdmxSchema schemaVersion)
+            : this(XmlWriter.Create(outStream), schemaVersion)
+        {
+            this._closeXmlWriter = true;
+        }
+
         #endregion
 
         #region Public Properties
@@ -242,6 +254,11 @@ namespace Estat.Sri.SdmxDataParser.Engine
                 this.WriteFooter(messages);
             }
             this.CloseMessageTag();
+
+            if (this._closeXmlWriter)
+            {
+                this.SdmxMLWriter.Close();
+            }
         }
 
         /// <summary>
