@@ -38,6 +38,11 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         #region Fields
 
         /// <summary>
+        /// The close text writer
+        /// </summary>
+        private readonly bool _closeTextWriter;
+
+        /// <summary>
         ///     The set of coded attributes
         /// </summary>
         private readonly Dictionary<string, object> _codedAttributes =
@@ -46,32 +51,32 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <summary>
         ///     The dataset attribute stream
         /// </summary>
-        private readonly AttributeTempFile _dataSetStream;
+        private AttributeTempFile _dataSetStream;
 
         /// <summary>
         ///     The current GESMES array
         /// </summary>
-        private readonly GesmesArrayCell _gesmesArrayCell;
+        private GesmesArrayCell _gesmesArrayCell;
 
         /// <summary>
         ///     The sibling attribute stream
         /// </summary>
-        private readonly AttributeTempFile _groupStream;
+        private AttributeTempFile _groupStream;
 
         /// <summary>
         ///     The dimension position in ARR map
         /// </summary>
-        private readonly GesmesKeyMap _map;
+        private GesmesKeyMap _map;
 
         /// <summary>
         ///     The observation attribute stream
         /// </summary>
-        private readonly AttributeTempFile _observationStream;
+        private AttributeTempFile _observationStream;
 
         /// <summary>
         ///     The series attribute stream
         /// </summary>
-        private readonly AttributeTempFile _seriesStream;
+        private AttributeTempFile _seriesStream;
 
         /// <summary>
         ///     GESMES compatible TS groups.
@@ -82,12 +87,12 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <summary>
         ///     The collection of temporary files
         /// </summary>
-        private readonly AttributeTempFile[] _tempFiles;
+        private AttributeTempFile[] _tempFiles;
 
         /// <summary>
         ///     The temporary path
         /// </summary>
-        private readonly string _tempPath;
+        private string _tempPath;
 
         /// <summary>
         ///     A value indicating whether time range method should be used.
@@ -179,61 +184,47 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <param name="writer">
         /// The writer.
         /// </param>
-        /// <param name="keyFamily">
-        /// The key Family.
-        /// </param>
         /// <param name="useTimeRange">
         /// A value indicating whether time range method should be used.
         /// </param>
         /// <exception cref="ArgumentNullException">
-        /// <paramref name="writer"/>
-        ///     is null
-        ///     -or-
-        ///     <paramref name="keyFamily"/>
-        ///     is null
+        /// <paramref name="writer"/> is null
         /// </exception>
-        public GesmesTimeSeriesWriter(TextWriter writer, IDataStructureObject keyFamily, bool useTimeRange)
+        public GesmesTimeSeriesWriter(Stream writer, bool useTimeRange)
         {
             if (writer == null)
             {
                 throw new ArgumentNullException("writer");
             }
 
-            if (keyFamily == null)
-            {
-                throw new ArgumentNullException("keyFamily");
-            }
+            this._writer = new StreamWriter(writer);
+            this._closeTextWriter = true;
+            this._useTimeRange = useTimeRange;
+        }
 
-            WriterHelper.ValidateErrors(Validator.ValidateForCompact(keyFamily));
+        /// <summary>
+        /// Initializes a new instance of the <see cref="GesmesTimeSeriesWriter"/> class.
+        /// </summary>
+        /// <param name="writer">
+        /// The writer.
+        /// </param>
+        /// <param name="useTimeRange">
+        /// A value indicating whether time range method should be used.
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="writer"/> is null
+        /// </exception>
+        public GesmesTimeSeriesWriter(TextWriter writer, bool useTimeRange)
+        {
+            if (writer == null)
+            {
+                throw new ArgumentNullException("writer");
+            }
 
             this._writer = writer;
             this._useTimeRange = useTimeRange;
-            this._map = new GesmesKeyMap(keyFamily);
-            this._gesmesArrayCell = new GesmesArrayCell(this._map);
-            IDimension frequencyDimension = keyFamily.FrequencyDimension;
-
-            this.FindSiblingGroup(keyFamily, frequencyDimension);
-            RelStatus levels = this.GetLevels(keyFamily);
-
-            if (levels != RelStatus.None)
-            {
-                this._tempPath = GesmesHelper.TempPath;
-                Directory.CreateDirectory(this._tempPath);
-                this._seriesStream = this.CreateTempStream(levels, RelStatus.Series);
-
-                this._groupStream = this.CreateTempStream(levels, RelStatus.Sibling);
-
-                this._observationStream = this.CreateTempStream(levels, RelStatus.Observation);
-
-                this._dataSetStream = this.CreateTempStream(levels, RelStatus.DataSet);
-            }
-
-            this._tempFiles = new[]
-                                  {
-                                      this._dataSetStream, this._groupStream, this._seriesStream, this._observationStream
-                                  };
         }
-
+     
         #endregion
 
         #region Public Properties
@@ -276,8 +267,9 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         #region Public Methods and Operators
 
         /// <summary>
-        ///     Close writer
+        /// Close writer
         /// </summary>
+        /// <param name="messages">The messages.</param>
         public void Close(params IFooterMessage[] messages)
         {
             this.EndObservation();
@@ -295,6 +287,11 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             }
 
             this._writer.Flush();
+
+            if (this._closeTextWriter)
+            {
+                this._writer.Close();
+            }
 
             this.RemoveTempDir();
 
@@ -332,6 +329,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
                 throw new ArgumentNullException("dsd");
             }
 
+            this.SetupKeyFamily(dsd);
             this.ParseAction(this._header.Action ?? header.Action);
             this._headerWriter = new GesmesHeaderWriter(this._writer, dsd, this._header);
             this._headerWriter.WriteHeader(this._isDeleteMessage);
@@ -340,12 +338,10 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Start a group with <paramref name="groupId"/>
+        /// Start a group with <paramref name="groupId" />
         /// </summary>
-        /// <param name="groupId">
-        /// The group id and the element name
-        /// </param>
-        /// <param name="annotations"> </param>
+        /// <param name="groupId">The group id and the element name</param>
+        /// <param name="annotations">Annotations any additional annotations that are attached to the group, can be null if no annotations exist</param>
         public void StartGroup(string groupId, params IAnnotation[] annotations)
         {
             this.EndGroup();
@@ -356,9 +352,9 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        ///     Start a series
+        /// Start a series
         /// </summary>
-        /// <param name="annotations"> </param>
+        /// <param name="annotations">Any additional annotations that are attached to the series, can be null if no annotations exist</param>
         public void StartSeries(params IAnnotation[] annotations)
         {
             this.StartDataSet();
@@ -568,6 +564,37 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             this.RemoveTempDir();
 
             this._disposed = true;
+        }
+
+        /// <summary>
+        /// Setups the key family.
+        /// </summary>
+        /// <param name="keyFamily">The key family.</param>
+        private void SetupKeyFamily(IDataStructureObject keyFamily)
+        {
+            WriterHelper.ValidateErrors(Validator.ValidateForCompact(keyFamily));
+
+            this._map = new GesmesKeyMap(keyFamily);
+            this._gesmesArrayCell = new GesmesArrayCell(this._map);
+            IDimension frequencyDimension = keyFamily.FrequencyDimension;
+
+            this.FindSiblingGroup(keyFamily, frequencyDimension);
+            RelStatus levels = this.GetLevels(keyFamily);
+
+            if (levels != RelStatus.None)
+            {
+                this._tempPath = GesmesHelper.TempPath;
+                Directory.CreateDirectory(this._tempPath);
+                this._seriesStream = this.CreateTempStream(levels, RelStatus.Series);
+
+                this._groupStream = this.CreateTempStream(levels, RelStatus.Sibling);
+
+                this._observationStream = this.CreateTempStream(levels, RelStatus.Observation);
+
+                this._dataSetStream = this.CreateTempStream(levels, RelStatus.DataSet);
+            }
+
+            this._tempFiles = new[] { this._dataSetStream, this._groupStream, this._seriesStream, this._observationStream };
         }
 
         /// <summary>

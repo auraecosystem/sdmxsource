@@ -80,6 +80,10 @@
       <Project>{C13FCF38-348B-4848-BCFF-A7BD4D75911C}</Project>
       <Name>SdmxAPI</Name>
     </ProjectReference>
+    <ProjectReference Include="..\SdmxEdiDataWriter\SdmxEdiDataWriter.csproj">
+      <Project>{1C1B950E-B956-4644-8BED-ECCAF2568A91}</Project>
+      <Name>SdmxEdiDataWriter</Name>
+    </ProjectReference>
     <ProjectReference Include="..\SdmxIo\SdmxParseBase.csproj">
       <Project>{CAC33584-A10B-4071-8E9C-1FB6BF488464}</Project>
       <Name>SdmxParseBase</Name>

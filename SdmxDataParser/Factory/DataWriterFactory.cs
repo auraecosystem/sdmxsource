@@ -15,6 +15,7 @@ namespace Estat.Sri.SdmxDataParser.Factory
     using System.Xml;
 
     using Estat.Sri.SdmxDataParser.Engine;
+    using Estat.Sri.SdmxEdiDataWriter.Engine;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
@@ -57,9 +58,7 @@ namespace Estat.Sri.SdmxDataParser.Factory
                         }
 
                     case BaseDataFormatEnumType.Edi:
-
-                        // TODO
-                        throw new NotImplementedException("Not implemented yet");
+                        return new GesmesTimeSeriesWriter(outStream, true);
                 }
             }
 

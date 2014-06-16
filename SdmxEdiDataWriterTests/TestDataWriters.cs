@@ -467,7 +467,7 @@ namespace SdmxEdiDataWriterTests
             sw.Start();
             using (StreamWriter stream = File.CreateText("gesmes-ts-data-writer-tr-" + useTimeRangeTechnique + ".ges"))
             {
-                IDataWriterEngine dataWriter = new GesmesTimeSeriesWriter(stream, dataStructureObject, useTimeRangeTechnique);
+                IDataWriterEngine dataWriter = new GesmesTimeSeriesWriter(stream, useTimeRangeTechnique);
                 dataWriter.WriteHeader(header);
 
                 dataWriter.StartDataset(null, dataStructureObject, null);

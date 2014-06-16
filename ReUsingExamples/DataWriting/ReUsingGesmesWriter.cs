@@ -65,7 +65,7 @@ namespace ReUsingExamples.DataWriting
 
             using (var writer = File.CreateText("re-using-gesmes-writer.ges"))
             {
-                IDataWriterEngine dataWriterEngine = new GesmesTimeSeriesWriter(writer, dataStructure, true);
+                IDataWriterEngine dataWriterEngine = new GesmesTimeSeriesWriter(writer, true);
 
                 // write header
                 dataWriterEngine.WriteHeader(new HeaderImpl("ZZ9", "ZZ9"));
