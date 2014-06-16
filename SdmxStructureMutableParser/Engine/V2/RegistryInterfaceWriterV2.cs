@@ -32,6 +32,11 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         #region Fields
 
         /// <summary>
+        /// The _close XML writer
+        /// </summary>
+        private readonly bool _closeXmlWriter;
+
+        /// <summary>
         ///     The internal filed containing the SDMX Model structure object
         /// </summary>
         private IRegistryInfo _registryInterface;
@@ -56,6 +61,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             {
                 throw new ArgumentException(Resources.ExcepteptionCannotWriteToStream, "writer");
             }
+
+            this._closeXmlWriter = true;
         }
 
         /// <summary>
@@ -125,6 +132,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             // close document
             this.WriteEndElement();
             this.WriteEndDocument();
+            if (this._closeXmlWriter)
+            {
+                this.SdmxMLWriter.Close();
+            }
         }
 
         /// <summary>
@@ -151,7 +162,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         public void WriteStructures(ISdmxObjects sdmxObjects)
         {
             IRegistryInfo registry = new RegistryInfo();
-            registry.QueryStructureResponse = new QueryStructureResponseInfo { Structure = sdmxObjects.MutableObjects, StatusMessage = new StatusMessageInfo{ Status = Status.Success} };
+            registry.QueryStructureResponse = new QueryStructureResponseInfo { Structure = sdmxObjects.MutableObjects, StatusMessage = new StatusMessageInfo { Status = Status.Success } };
             this.WriteRegistryInterface(registry);
         }
 
