@@ -116,7 +116,15 @@ namespace Org.Sdmxsource.Util
         /// </returns>
         public static bool EquivalentCollection<T>(ICollection<T> c1, ICollection<T> c2)
         {
-            ContainsAll(c1, c2);
+            if (ReferenceEquals(c1, c2))
+            {
+                return true;
+            }
+
+            if (!ContainsAll(c1, c2))
+            {
+                return false;
+            }
 
             IEnumerator<T> it1 = c1.GetEnumerator();
             IEnumerator<T> it2 = c2.GetEnumerator();
