@@ -276,7 +276,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             }
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SdmxObjectsImpl"/> class.
+        /// </summary>
+        /// <param name="maintainableObjects">The maintainable objects.</param>
         public SdmxObjectsImpl(params IMaintainableObject[] maintainableObjects)
+            : this()
         {
             if (maintainableObjects != null)
             {
