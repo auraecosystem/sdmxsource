@@ -17,6 +17,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
     using Estat.Sri.SdmxXmlConstants;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -44,6 +45,11 @@ namespace Estat.Sri.SdmxParseBase.Engine
         ///     by this class and classed based on Writer to perform the xml writing
         /// </summary>
         private readonly XmlWriter _writer;
+
+        /// <summary>
+        /// The _header retrieval manager
+        /// </summary>
+        private IHeaderRetrievalManager _headerRetrievalManager;
 
         #endregion
 
@@ -104,6 +110,25 @@ namespace Estat.Sri.SdmxParseBase.Engine
         #endregion
 
         #region Properties
+
+        /// <summary>
+        /// Gets or sets the header retrieval manager.
+        /// </summary>
+        /// <value>
+        /// The header retrieval manager.
+        /// </value>
+        public IHeaderRetrievalManager HeaderRetrievalManager
+        {
+            get
+            {
+                return this._headerRetrievalManager;
+            }
+
+            set
+            {
+                this._headerRetrievalManager = value;
+            }
+        }
 
         /// <summary>
         ///     Gets the default prefix that will be used by this message.
@@ -1163,7 +1188,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </param>
         protected void WriteMessageHeader(IHeader header)
         {
-            new HeaderWriter(this._writer, this.Namespaces, this.TargetSchema).WriteHeader(header);
+            new HeaderWriter(this._writer, this.Namespaces, this.TargetSchema, this.HeaderRetrievalManager).WriteHeader(header);
         }
 
         /// <summary>

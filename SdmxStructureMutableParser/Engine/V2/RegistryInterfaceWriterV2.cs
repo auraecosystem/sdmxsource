@@ -21,6 +21,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
     /// <summary>
@@ -80,6 +81,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         public RegistryInterfaceWriterV2(XmlWriter writer, SdmxNamespaces namespaces)
             : base(writer, namespaces)
         {
+            this.HeaderRetrievalManager = new HeaderRetrievalManager();
         }
 
         #endregion

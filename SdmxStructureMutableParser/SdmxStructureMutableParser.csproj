@@ -133,6 +133,10 @@
       <Project>{E5923FA6-6095-4560-8B2C-8CA64E744DB4}</Project>
       <Name>SdmxStructureParser</Name>
     </ProjectReference>
+    <ProjectReference Include="..\SdmxStructureRetrieval\SdmxStructureRetrieval.csproj">
+      <Project>{61f796e4-e355-4b6b-ad00-89791bab3900}</Project>
+      <Name>SdmxStructureRetrieval</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Properties\Resources.resx">
