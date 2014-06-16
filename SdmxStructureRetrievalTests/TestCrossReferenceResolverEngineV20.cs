@@ -29,6 +29,8 @@ namespace SdmxStructureRetrievalTests
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
+    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util.Io;
 
@@ -135,42 +137,79 @@ namespace SdmxStructureRetrievalTests
         /// <param name="file">
         /// The file.
         /// </param>
-        [Test]
         [TestCase("tests/v20/ESTAT+STS+2.0.xml")]
         public void TestCrossReferenceResolverEngine(string file)
         {
+            ICrossReferenceResolverEngine crossReferenceResolverEngine = new CrossReferenceResolverEngineCore();
+            ISdmxObjects structureBeans;
             using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(file))
             {
-                ICrossReferenceResolverEngine crossReferenceResolverEngine = new CrossReferenceResolverEngineCore();
-                IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
+                IStructureWorkspace structureWorkspace = this.parsingManager.ParseStructures(fileReadableDataLocation);
                 Assert.NotNull(structureWorkspace);
-                ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(true);
-
-                ICodelistObject immutableInstance = CreateSampleCodelist();
-                var cross = new CrossReferenceImpl(immutableInstance, "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)");
-
-                int i = 0;
-
-                foreach (IMaintainableObject maintainableObject in maintainableObjectSet)
-                {
-                    beanRetrivalManager.Setup(m => m.GetMaintainableObject(It.IsAny<IStructureReference>(), false, false)).Returns(maintainableObject);
-                    beanRetrivalManager.Setup(m => m.GetIdentifiableObject(It.IsAny<ICrossReference>())).Returns(maintainableObject);
-
-                    IIdentifiableObject ret = crossReferenceResolverEngine.ResolveCrossReference(cross, beanRetrivalManager.Object);
-                    Assert.IsNotNull(ret);
-                    Assert.AreEqual(maintainableObject.Urn, ret.Urn);
-
-                    IDictionary<IIdentifiableObject, ISet<ICrossReference>> missingCrossRef = crossReferenceResolverEngine.GetMissingCrossReferences(structureBeans, 10, beanRetrivalManager.Object);
-                    Assert.IsNotEmpty(missingCrossRef);
-                    Assert.AreEqual(dataStructureObject.DimensionList.Dimensions[0].Urn, missingCrossRef.First().Key.Urn);
-                    Assert.AreEqual(dataStructureObject.PrimaryMeasure.Urn, missingCrossRef.Skip(1).First().Key.Urn);
-                    Assert.AreEqual(dataStructureObject.TimeDimension.Urn, missingCrossRef.Skip(2).First().Key.Urn);
-                    i++;
-                }
-
-                IDictionary<string, ISet<IMaintainableObject>> missingAgencies = crossReferenceResolverEngine.GetMissingAgencies(structureBeans, beanRetrivalManager.Object);
-                Assert.IsNotEmpty(missingAgencies);
+                structureBeans = structureWorkspace.GetStructureObjects(false);
             }
+
+            var retrievalManager = new InMemoryRetrievalManager(structureBeans);
+            foreach (var maintainableObject in structureBeans.DataStructures)
+            {
+                ISet<IIdentifiableObject> identifiableObjects = crossReferenceResolverEngine.ResolveReferences(maintainableObject, false, 10, retrievalManager);
+                Assert.IsNotEmpty(identifiableObjects);
+            }
+        }
+
+        [TestCase("tests/v20/ESTAT+STS+2.0.xml")]
+        public void TestResolveCrossReference(string file)
+        {
+
+            ICrossReferenceResolverEngine crossReferenceResolverEngine = new CrossReferenceResolverEngineCore();
+            ISdmxObjects structureBeans;
+            using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                IStructureWorkspace structureWorkspace = this.parsingManager.ParseStructures(fileReadableDataLocation);
+                Assert.NotNull(structureWorkspace);
+                structureBeans = structureWorkspace.GetStructureObjects(false);
+            }
+
+            var retrievalManager = new InMemoryRetrievalManager(structureBeans);
+            ICodelistObject immutableInstance = CreateSampleCodelist();
+            var cross = new CrossReferenceImpl(immutableInstance, "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)");
+
+            int i = 0;
+
+            foreach (IMaintainableObject maintainableObject in this.maintainableObjectSet)
+            {
+                beanRetrivalManager.Setup(m => m.GetMaintainableObject(It.IsAny<IStructureReference>(), false, false)).Returns(maintainableObject);
+                beanRetrivalManager.Setup(m => m.GetIdentifiableObject(It.IsAny<ICrossReference>())).Returns(maintainableObject);
+                IIdentifiableObject ret = crossReferenceResolverEngine.ResolveCrossReference(cross, beanRetrivalManager.Object);
+                Assert.IsNotNull(ret);
+                Assert.AreEqual(maintainableObject.Urn, ret.Urn);
+                i++;
+            } 
+        }
+
+        [Test]
+        public void TestGetMissingCrossReferences()
+        {
+            ICrossReferenceResolverEngine crossReferenceResolverEngine = new CrossReferenceResolverEngineCore();
+            InMemoryRetrievalManager retrievalManager = new InMemoryRetrievalManager();
+            ISdmxObjects objects = new SdmxObjectsImpl(dataStructureObject);
+            IDictionary<IIdentifiableObject, ISet<ICrossReference>> missingCrossRef = crossReferenceResolverEngine.GetMissingCrossReferences(objects, 10, retrievalManager);
+            Assert.IsNotEmpty(missingCrossRef);
+            Assert.AreEqual(dataStructureObject.DimensionList.Dimensions[0].Urn, missingCrossRef.First().Key.Urn);
+            Assert.AreEqual(dataStructureObject.PrimaryMeasure.Urn, missingCrossRef.Skip(1).First().Key.Urn);
+            Assert.AreEqual(dataStructureObject.TimeDimension.Urn, missingCrossRef.Skip(2).First().Key.Urn);
+        }
+
+        /// <summary>
+        /// Tests the get missing agencies.
+        /// </summary>
+        [Test]
+        public void TestGetMissingAgencies()
+        {
+            ICodelistObject immutableInstance = CreateSampleCodelist();
+            ICrossReferenceResolverEngine crossReferenceResolverEngine = new CrossReferenceResolverEngineCore();
+            IDictionary<string, ISet<IMaintainableObject>> missingAgencies = crossReferenceResolverEngine.GetMissingAgencies(new SdmxObjectsImpl(immutableInstance), beanRetrivalManager.Object);
+            Assert.IsNotEmpty(missingAgencies);
         }
 
         #endregion

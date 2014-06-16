@@ -5,6 +5,7 @@ namespace SdmxSourceUtilTests
 
     using NUnit.Framework;
 
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects;
@@ -24,7 +25,7 @@ namespace SdmxSourceUtilTests
         /// </param>
         [TestCase("en","This is a test")]
         [TestCase("el", "Μια δοκιμή")]
-        [TestCase("INVALID_LOCALE", "SHOULD FAIL", ExpectedException = typeof(CultureNotFoundException))]
+        [TestCase("INVALID_LOCALE", "SHOULD FAIL", ExpectedException = typeof(SdmxSemmanticException))]
         public void Test(string locale, string text)
         {
             LocaleUtil.BuildLocalMap(new List<ITextTypeWrapper> { new TextTypeWrapperImpl(locale, text, null) });

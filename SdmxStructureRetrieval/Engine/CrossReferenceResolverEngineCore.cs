@@ -569,7 +569,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                     catch (CrossReferenceException e)
                     {
                         HandleMissingReference(e, populateMissingMap);
-                        throw e;
+                        throw;
                         //throw new ReferenceException(e, "Reference from structure '" + currentMaintainable.Urn + "' can not be resolved");
                     }
                 }

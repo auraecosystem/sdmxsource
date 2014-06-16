@@ -30,7 +30,7 @@ namespace SdmxObjectsTests
             ICodelistObject immutableInstance = mutable.ImmutableInstance;
             stopwatch.Stop();
             Assert.NotNull(immutableInstance);
-            Assert.LessOrEqual(stopwatch.ElapsedMilliseconds, size >> 7);
+            Assert.LessOrEqual(stopwatch.ElapsedMilliseconds, size >> 5);
         }
 
         private static ICodelistMutableObject BuildMutable(int size)
