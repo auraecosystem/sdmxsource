@@ -97,12 +97,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
 	
      	}
-	
-         /// <summary>
-         /// Initializes a new instance of the <see cref="RESTStructureQueryCore"/> class. 
-         ///  Constructs a REST query from the rest query string, example:
-         /// /dataflow/ALL/ALL/ALL
-         /// </summary>
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RESTStructureQueryCore"/> class. 
+        ///  Constructs a REST query from the rest query string, example:
+        /// /dataflow/ALL/ALL/ALL
+        /// </summary>
         /// <param name="queryString">
         /// The rest query string. 
         /// </param>
@@ -110,35 +110,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// The parameters. 
         /// </param>
         public RESTStructureQueryCore(string queryString, IDictionary<string, string> queryParameters)
-         {
-             if (queryString.StartsWith("/"))
-             {
-                 queryString = queryString.Substring(1);
-             }
+        {
+            if (queryString.StartsWith("/"))
+            {
+                queryString = queryString.Substring(1);
+            }
 
-             if (queryParameters == null)
-             {
-                 queryParameters = new Dictionary<string, string>();
-             }
+            if (queryParameters == null)
+            {
+                queryParameters = new Dictionary<string, string>();
+            }
 
-             //Parse any additional parameters
-             if (queryString.IndexOf("?", StringComparison.Ordinal) > 0)
-             {
-                 string paramters = queryString.Substring(queryString.IndexOf("?", StringComparison.Ordinal) + 1);
-                 queryString = queryString.Substring(0, queryString.IndexOf("?", StringComparison.Ordinal));
+            //Parse any additional parameters
+            if (queryString.IndexOf("?", StringComparison.Ordinal) > 0)
+            {
+                string paramters = queryString.Substring(queryString.IndexOf("?", StringComparison.Ordinal) + 1);
+                queryString = queryString.Substring(0, queryString.IndexOf("?", StringComparison.Ordinal));
 
-                 foreach (string currentParam in paramters.Split('&'))
-                 {
-                     string[] param = currentParam.Split('=');
-                     queryParameters.Add(param[0], param[1]);
-                 }
+                foreach (string currentParam in paramters.Split('&'))
+                {
+                    string[] param = currentParam.Split('=');
+                    queryParameters.Add(param[0], param[1]);
+                }
+            }
 
-                 string[] args = queryString.Split('/');
+            string[] args = queryString.Split('/');
 
-                 ParserQueryString(args);
-                 _structureQueryMetadata = new StructureQueryMetadataCore(args, queryParameters);
-             }
-         }
+            ParserQueryString(args);
+            _structureQueryMetadata = new StructureQueryMetadataCore(args, queryParameters);
+        }
 
         /// <summary>
          /// Initializes a new instance of the <see cref="RESTStructureQueryCore"/> class. 

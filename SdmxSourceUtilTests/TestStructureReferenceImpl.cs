@@ -105,13 +105,14 @@ namespace SdmxSourceUtilTests
             {
                 if (sdmxStructureType.IsMaintainable)
                 {
-                    var cross = new CrossReferenceImpl(immutableInstance, agency, id, version, sdmxStructureType);
+                    string maintainableId = GetID(sdmxStructureType, id);
+                    var cross = new CrossReferenceImpl(immutableInstance, agency, maintainableId, version, sdmxStructureType);
                     Assert.AreEqual(agency, cross.AgencyId);
-                    Assert.AreEqual(id, cross.MaintainableId);
+                    Assert.AreEqual(maintainableId, cross.MaintainableId);
                     string versionToTest = string.IsNullOrWhiteSpace(version) ? "1.0" : version;
                     Assert.AreEqual(versionToTest, cross.Version);
                 }
-                else if (sdmxStructureType.IsIdentifiable)
+                else if (sdmxStructureType.IsIdentifiable && !sdmxStructureType.HasFixedId)
                 {
                     var cross = new CrossReferenceImpl(
                         immutableInstance, agency, id, version, sdmxStructureType.EnumType, "ENA", "DYO", "TRIA");
@@ -192,7 +193,7 @@ namespace SdmxSourceUtilTests
                     string versionToTest = string.IsNullOrWhiteSpace(version) ? null : version;
                     Assert.AreEqual(versionToTest, cross.Version);
                 }
-                else if (sdmxStructureType.IsIdentifiable)
+                else if (sdmxStructureType.IsIdentifiable && !sdmxStructureType.HasFixedId)
                 {
                     var cross = new StructureReferenceImpl(
                         agency, id, version, sdmxStructureType.EnumType, "ENA", "DYO", "TRIA");
@@ -266,7 +267,7 @@ namespace SdmxSourceUtilTests
         {
             var df = new DataflowMutableCore { AgencyId = "TFFS.ABC", Id = "EXTERNAL_DEBT", Version = "1.0" };
             df.AddName("en", "Test");
-
+            df.DataStructureRef = new StructureReferenceImpl("TEST_AG","TST", "1.0", SdmxStructureEnumType.Dsd);
             var impl = new StructureReferenceImpl(urn);
             IDataflowObject immutableInstance = df.ImmutableInstance;
             Assert.AreEqual(expectedResult, impl.IsMatch(immutableInstance));
@@ -287,6 +288,18 @@ namespace SdmxSourceUtilTests
         #endregion
 
         #region Methods
+        /// <summary>
+        /// Gets the unique identifier.
+        /// </summary>
+        /// <param name="targetObj">The target object.</param>
+        /// <param name="id">The unique identifier.</param>
+        /// <returns>
+        /// The ID.
+        /// </returns>
+        private static string GetID(SdmxStructureType targetObj, string id)
+        {
+            return targetObj.HasFixedId ? targetObj.FixedId : id;
+        }
 
         /// <summary>
         ///     The create sample codelist.

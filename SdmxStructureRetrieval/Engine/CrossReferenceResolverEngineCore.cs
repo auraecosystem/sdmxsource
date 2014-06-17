@@ -370,19 +370,23 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
             if (populateMissingMap != null && e.CrossReference != null)
             {
                 ICrossReference crossReference = e.CrossReference;
-                ISet<ICrossReference> missingRefences;
-                var identifiableObject = (IIdentifiableObject)crossReference.ReferencedFrom;
-                if (!populateMissingMap.TryGetValue(identifiableObject, out missingRefences) || missingRefences == null)
+
+                // NOTE Made changes from Java port to make it work.
+                var identifiableObject = crossReference.ReferencedFrom as IIdentifiableObject;
+                if (identifiableObject != null)
                 {
-                    missingRefences = new HashSet<ICrossReference>();
-                    populateMissingMap.Add(
-                        crossReference.ReferencedFrom.StructureType.IsIdentifiable
-                            ? identifiableObject
-                            : crossReference.ReferencedFrom.GetParent<IIdentifiableObject>(true),
-                        missingRefences);
+                    ISet<ICrossReference> missingRefences;
+                    if (!populateMissingMap.TryGetValue(identifiableObject, out missingRefences) || missingRefences == null)
+                    {
+                        missingRefences = new HashSet<ICrossReference>();
+                        populateMissingMap.Add(
+                            crossReference.ReferencedFrom.StructureType.IsIdentifiable ? identifiableObject : crossReference.ReferencedFrom.GetParent<IIdentifiableObject>(true),
+                            missingRefences);
+                    }
+
+                    missingRefences.Add(crossReference);
                 }
 
-                missingRefences.Add(crossReference);
             }
         }
 
@@ -524,7 +528,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                     }
                     catch (CrossReferenceException e)
                     {
-                        throw new SdmxReferenceException(
+                        throw new SdmxReferenceException(e,
                             AgencyRef(currentBean.AgencyId));
                     }
                 }
@@ -568,8 +572,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                     }
                     catch (CrossReferenceException e)
                     {
+                        if (populateMissingMap == null)
+                        {
+                            throw;
+                        }
+                        
                         HandleMissingReference(e, populateMissingMap);
-                        throw e;
                         //throw new ReferenceException(e, "Reference from structure '" + currentMaintainable.Urn + "' can not be resolved");
                     }
                 }
@@ -733,6 +741,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Engine
                 parentAgency = agencyId.Substring(0, agencyId.IndexOf('.'));
                 agencyId = agencyId.Substring(agencyId.IndexOf('.') + 1);
             }
+
             return new StructureReferenceImpl(parentAgency, AgencyScheme.DefaultScheme, MaintainableObject.DefaultVersion, SdmxStructureEnumType.Agency, agencyId);
         }
 

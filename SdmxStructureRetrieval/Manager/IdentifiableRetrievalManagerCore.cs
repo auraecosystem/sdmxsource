@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <summary>
         ///     The _retrieval manager
         /// </summary>
-        private readonly ISdmxObjectRetrievalManager _retrievalManager;
+        private ISdmxObjectRetrievalManager _retrievalManager;
 
         #endregion
 
@@ -68,7 +68,22 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             }
 
             this._externalReferenceRetrievalManager = externalReferenceRetrievalManager;
-            this._retrievalManager = retrievalManager;
+            this.RetrievalManager = retrievalManager;
+        }
+
+        /// <summary>
+        ///     The _retrieval manager
+        /// </summary>
+        protected ISdmxObjectRetrievalManager RetrievalManager
+        {
+            get
+            {
+                return this._retrievalManager;
+            }
+            set
+            {
+                this._retrievalManager = value;
+            }
         }
 
         #endregion
@@ -199,7 +214,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public IIdentifiableObject GetIdentifiableObject(IStructureReference crossReference)
         {
-            IMaintainableObject maintainable = this._retrievalManager.GetMaintainableObject(crossReference);
+            IMaintainableObject maintainable = this.RetrievalManager.GetMaintainableObject(crossReference);
             if (maintainable == null)
             {
                 return null;
@@ -246,7 +261,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public ISet<T> GetIdentifiableObjects<T>(IStructureReference structureReference) where T : IIdentifiableObject
         {
-            var maintainableObjects = this._retrievalManager.GetMaintainableObjects<T>(structureReference.MaintainableStructureEnumType.MaintainableInterface, structureReference.MaintainableReference);
+            var maintainableObjects = this.RetrievalManager.GetMaintainableObjects<T>(structureReference.MaintainableStructureEnumType.MaintainableInterface, structureReference.MaintainableReference);
             if (structureReference.TargetReference.IsMaintainable)
             {
                 return maintainableObjects;

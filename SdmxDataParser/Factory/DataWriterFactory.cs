@@ -15,6 +15,7 @@ namespace Estat.Sri.SdmxDataParser.Factory
     using System.Xml;
 
     using Estat.Sri.SdmxDataParser.Engine;
+    using Estat.Sri.SdmxEdiDataWriter.Engine;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
@@ -48,20 +49,16 @@ namespace Estat.Sri.SdmxDataParser.Factory
                 {
                     case BaseDataFormatEnumType.Generic:
                         {
-                            XmlWriter writer = XmlWriter.Create(outStream, new XmlWriterSettings { Indent = true });
-                            return new GenericDataWriterEngine(writer, dataFormat.SdmxDataFormat.SchemaVersion);
+                            return new GenericDataWriterEngine(outStream, dataFormat.SdmxDataFormat.SchemaVersion);
                         }
 
                     case BaseDataFormatEnumType.Compact:
                         {
-                            XmlWriter writer = XmlWriter.Create(outStream, new XmlWriterSettings { Indent = true });
-                            return new CompactDataWriterEngine(writer, dataFormat.SdmxDataFormat.SchemaVersion);
+                            return new CompactDataWriterEngine(outStream, dataFormat.SdmxDataFormat.SchemaVersion);
                         }
 
                     case BaseDataFormatEnumType.Edi:
-
-                        // TODO
-                        throw new NotImplementedException("Not implemented yet");
+                        return new GesmesTimeSeriesWriter(outStream, true);
                 }
             }
 

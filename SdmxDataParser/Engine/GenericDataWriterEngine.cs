@@ -12,6 +12,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
 {
     using System;
     using System.Collections.Generic;
+    using System.IO;
     using System.Xml;
 
     using Estat.Sri.SdmxParseBase.Engine;
@@ -42,6 +43,14 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// </summary>
         private readonly AttributeNameTable _conceptAttribute;
 
+        /// <summary>
+        /// A flag indicating whether the writer should be closed.
+        /// </summary>
+        private readonly bool _closeXmlWriter;
+
+        /// <summary>
+        /// The _dimension at observation
+        /// </summary>
         private string _dimensionAtObservation;
 
         /// <summary>
@@ -119,9 +128,25 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// </summary>
         private readonly List<KeyValuePair<string, string>> _componentVals = new List<KeyValuePair<string, string>>();
 
+
         #endregion
 
         #region Constructors and Destructors
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="GenericDataWriterEngine"/> class.
+        /// </summary>
+        /// <param name="writer">
+        /// The writer.
+        /// </param>
+        /// <param name="schema">
+        /// The schema.
+        /// </param>
+        public GenericDataWriterEngine(Stream writer, SdmxSchema schema)
+            : this(XmlWriter.Create(writer), schema)
+        {
+            this._closeXmlWriter = true;
+        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="GenericDataWriterEngine"/> class.
@@ -267,7 +292,13 @@ namespace Estat.Sri.SdmxDataParser.Engine
             {
                 this.WriteFooter(footerMessages);
             }
+
             this.CloseMessageTag();
+
+            if (this._closeXmlWriter)
+            {
+                this.SdmxMLWriter.Close();
+            }
         }
 
 

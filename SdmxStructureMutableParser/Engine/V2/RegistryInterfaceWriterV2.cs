@@ -21,6 +21,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
     /// <summary>
@@ -29,6 +30,11 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     public class RegistryInterfaceWriterV2 : RegistryInterfaceWriterBaseV2, IStructureWriterEngine
     {
         #region Fields
+
+        /// <summary>
+        /// The _close XML writer
+        /// </summary>
+        private readonly bool _closeXmlWriter;
 
         /// <summary>
         ///     The internal filed containing the SDMX Model structure object
@@ -55,6 +61,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             {
                 throw new ArgumentException(Resources.ExcepteptionCannotWriteToStream, "writer");
             }
+
+            this._closeXmlWriter = true;
         }
 
         /// <summary>
@@ -80,6 +88,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         public RegistryInterfaceWriterV2(XmlWriter writer, SdmxNamespaces namespaces)
             : base(writer, namespaces)
         {
+            this.HeaderRetrievalManager = new HeaderRetrievalManager();
         }
 
         #endregion
@@ -123,6 +132,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             // close document
             this.WriteEndElement();
             this.WriteEndDocument();
+            if (this._closeXmlWriter)
+            {
+                this.SdmxMLWriter.Close();
+            }
         }
 
         /// <summary>
@@ -149,7 +162,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         public void WriteStructures(ISdmxObjects sdmxObjects)
         {
             IRegistryInfo registry = new RegistryInfo();
-            registry.QueryStructureResponse = new QueryStructureResponseInfo { Structure = sdmxObjects.MutableObjects, StatusMessage = new StatusMessageInfo{ Status = Status.Success} };
+            registry.QueryStructureResponse = new QueryStructureResponseInfo { Structure = sdmxObjects.MutableObjects, StatusMessage = new StatusMessageInfo { Status = Status.Success } };
             this.WriteRegistryInterface(registry);
         }
 

@@ -87,10 +87,10 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/StructureRequest/get all concept schemes.xml", new[] { SdmxStructureEnumType.ConceptScheme }, false)]
         [TestCase("tests/v20/StructureRequest/get all concept schemes resolve ref.xml", new[] { SdmxStructureEnumType.ConceptScheme }, true)]
         [TestCase("tests/v20/StructureRequest/get available data ADJUSTMENT  with REF AREA FREQ constrains.xml", 
-            new[] { SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.CodeList }, false)]
+            new[] { SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.CodeList }, false)]
         [TestCase("tests/v20/StructureRequest/get available data STS ACTIVITY with ADJUSTMENT   REF AREA FREQ constrains.xml", 
-            new[] { SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.CodeList }, false)]
-        [TestCase("tests/v20/StructureRequest/get available data with TIME constrain.xml", new[] { SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.CodeList }, 
+            new[] {  SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.CodeList }, false)]
+        [TestCase("tests/v20/StructureRequest/get available data with TIME constrain.xml", new[] { SdmxStructureEnumType.Dataflow, SdmxStructureEnumType.CodeList }, 
             false)]
         public void TestQueryParserManagerV20Deep(string file, SdmxStructureEnumType[] requests, bool resolveRefs)
         {

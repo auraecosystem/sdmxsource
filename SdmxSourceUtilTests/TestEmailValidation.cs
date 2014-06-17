@@ -42,7 +42,7 @@ namespace SdmxSourceUtilTests
         [TestCase("NAME.S1232OEMONE@DO3MAIn.org", true)]
         [TestCase("name.soemone-nodomain", false)]
         [TestCase("namesoemonenodomain", false)]
-        [TestCase("name@192.168.1.1", false)]
+        [TestCase("name@192.168.1.1", true)]
         public void Test(string email, bool expectedResult)
         {
             Assert.AreEqual(expectedResult, EmailValidation.ValidateEmail(email));

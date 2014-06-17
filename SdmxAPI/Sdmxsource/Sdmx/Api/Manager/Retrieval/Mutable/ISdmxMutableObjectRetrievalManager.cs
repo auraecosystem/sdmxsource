@@ -377,19 +377,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
 
         /// <summary>
         /// Gets a set of maintainable objects which includes the maintainable being queried for, defined by the StructureQueryObject parameter.
-        ///     <p/>
-        ///     Expects only ONE maintainable to be returned from this query
+        /// <p />
+        /// Expects only ONE maintainable to be returned from this query
         /// </summary>
-        /// <param name="query">
-        /// The query.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return Stub.
-        /// </param>
+        /// <param name="query">The query.</param>
+        /// <param name="returnLatest">if set to <c>true</c> [return latest].</param>
+        /// <param name="returnStub">The return Stub.</param>
         /// <returns>
-        /// The <see cref="IMaintainableMutableObject"/> .
+        /// The <see cref="IMaintainableMutableObject" /> .
         /// </returns>
-        IMaintainableMutableObject GetMutableMaintainable(IStructureReference query, bool returnStub);
+        IMaintainableMutableObject GetMutableMaintainable(IStructureReference query, bool returnLatest, bool returnStub);
 
         /// <summary>
         /// Gets a set of maintainable objects which includes the maintainable being queried for, defined by the StructureQueryObject parameter.
@@ -561,7 +558,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// <returns>
         /// list of objects that match the search criteria
         /// </returns>
-        ISet<IProvisionAgreementMutableObject> GetMutableProvisionAgreementBeans(IMaintainableRefObject maintainableReference, bool returnLatest, bool returnStub);
+        ISet<IProvisionAgreementMutableObject> GetMutableProvisionAgreementObjects(IMaintainableRefObject maintainableReference, bool returnLatest, bool returnStub);
 
         /// <summary>
         /// Gets a reporting taxonomy @object, this expects the ref object either to contain

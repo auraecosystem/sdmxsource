@@ -14,6 +14,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
     using Org.Sdmxsource.Sdmx.Api.Manager.Query;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.Api.Model.Format;
+    using Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory;
+    using Org.Sdmxsource.Util;
 
     #endregion
 
@@ -24,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
     {
         #region Fields
 
-        private readonly IDataQueryFactory _dataDataQueryFactory;
+        private readonly IDataQueryFactory[] _dataDataQueryFactory;
 
         #endregion
 
@@ -37,9 +39,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
         /// <param name="dataQueryFactory">
         /// The data query factory
         /// </param>
-        public DataQueryBuilderManager(IDataQueryFactory dataQueryFactory)
+        public DataQueryBuilderManager(params IDataQueryFactory[] dataQueryFactory)
         {
-            this._dataDataQueryFactory = dataQueryFactory;
+            this._dataDataQueryFactory = ObjectUtil.ValidArray(dataQueryFactory) ? dataQueryFactory : new IDataQueryFactory[] { new DataQueryFactory(), };
         }
 
         #endregion
@@ -64,10 +66,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
         /// </returns>
         public T BuildDataQuery<T>(IDataQuery dataQuery, IDataQueryFormat<T> dataQueryFormat)
         {
-            var builder = this._dataDataQueryFactory.GetDataQueryBuilder(dataQueryFormat);
-            if (builder != null)
+            foreach (var dataQueryFactory in this._dataDataQueryFactory)
             {
-                return builder.BuildDataQuery(dataQuery);
+                var builder = dataQueryFactory.GetDataQueryBuilder(dataQueryFormat);
+                if (builder != null)
+                {
+                    return builder.BuildDataQuery(dataQuery);
+                }
             }
 
             return default(T);

@@ -10,7 +10,9 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 {
     using System;
+    using System.Collections;
     using System.Collections.Generic;
+    using System.Linq;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
@@ -422,14 +424,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         /// <exception cref="SdmxSemmanticException">
         /// Throws Validate exception.
         /// </exception>
-        private static ICode GetCode(IList<ICode> codes, string id)
+        private static ICode GetCode(IDictionary<string, ICode> codes, string id)
         {
-            foreach (ICode currentCode in codes)
+            // NOT in Java. Added for performance reasons in .NET do not replace blindly in the next sync
+            ICode code;
+            if (codes.TryGetValue(id, out code))
             {
-                if (currentCode.Id.Equals(id))
-                {
-                    return currentCode;
-                }
+                return code;
             }
 
             throw new SdmxSemmanticException(ExceptionCode.CannotResolveParent, id);
@@ -490,6 +491,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 // CHECK FOR DUPLICATION OF URN & ILLEGAL PARENTING
                 IDictionary<ICode, HashSet<ICode>> parentChildMap = new Dictionary<ICode, HashSet<ICode>>();
 
+                // NOT in Java. Added for performance reasons in .NET do not replace blindly in the next sync
+                IDictionary<string, ICode> codeSet = this.Items.ToDictionary(code => code.Id, StringComparer.Ordinal);
                 foreach (ICode code in this.Items)
                 {
                     if (urns.Contains(code.Urn))
@@ -501,13 +504,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 
                     if (!string.IsNullOrWhiteSpace(code.ParentCode))
                     {
-                        ICode parentCode = GetCode(this.Items, code.ParentCode);
+                        ICode parentCode = GetCode(codeSet, code.ParentCode);
                         HashSet<ICode> children;
-                        if (parentChildMap.ContainsKey(parentCode))
-                        {
-                            children = parentChildMap[parentCode];
-                        }
-                        else
+                        
+                        if (!parentChildMap.TryGetValue(parentCode, out children))
                         {
                             children = new HashSet<ICode>();
                             parentChildMap.Add(parentCode, children);

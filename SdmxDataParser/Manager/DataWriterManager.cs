@@ -10,10 +10,8 @@
 
 namespace Estat.Sri.SdmxDataParser.Manager
 {
-
     #region Using directives
 
-    using System.Collections.Generic;
     using System.IO;
 
     using Estat.Sri.SdmxDataParser.Factory;
@@ -22,6 +20,7 @@ namespace Estat.Sri.SdmxDataParser.Manager
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
+    using Org.Sdmxsource.Util;
 
     #endregion
 
@@ -35,7 +34,7 @@ namespace Estat.Sri.SdmxDataParser.Manager
          /// <summary>
          ///     The factory
          /// </summary>
-         private readonly IDataWriterFactory _factory;
+         private readonly IDataWriterFactory[] _factory;
 
          #endregion
 
@@ -47,9 +46,9 @@ namespace Estat.Sri.SdmxDataParser.Manager
          /// <param name="factory">
          /// The factory.
          /// </param>
-         public DataWriterManager(IDataWriterFactory factory)
+         public DataWriterManager(params IDataWriterFactory[] factory)
          {
-            this._factory = factory;
+             this._factory = ObjectUtil.ValidArray(factory) ? factory : new IDataWriterFactory[] { new DataWriterFactory() };
          }
 
          #endregion
@@ -65,33 +64,23 @@ namespace Estat.Sri.SdmxDataParser.Manager
         /// <param name="outPutStream">
         /// The output stream. 
         /// </param>
+        /// <returns>
+        /// The <see cref="IDataWriterEngine"/>.
+        /// </returns>
         public virtual IDataWriterEngine GetDataWriterEngine(IDataFormat dataFormat, Stream outPutStream) 
         {
-		    foreach(IDataWriterFactory dwf in GetDataWriterFactories()) 
+            foreach (IDataWriterFactory dwf in this._factory)
             {
-			   IDataWriterEngine dwe = dwf.GetDataWriterEngine(dataFormat, outPutStream);
-			   if(dwe != null)
-               {
-				   return dwe;
-			   }
-		    }
-		    throw new SdmxNotImplementedException("Could not write data out in type: " +dataFormat);
-	    }
+                IDataWriterEngine dwe = dwf.GetDataWriterEngine(dataFormat, outPutStream);
+                if (dwe != null)
+                {
+                    return dwe;
+                }
+            }
 
-        #endregion
-
-        #region Methods
-
-        /// <summary>
-        /// The get data writer factories.
-        /// </summary>
-        private IEnumerable<IDataWriterFactory> GetDataWriterFactories() 
-        {
-           //BAD DESIGN !!!!!!!!!!!!!!!!!!!!!!!!!!!!! TODO: refactor this!!!!!!!!!!!!!!!!!!!
-            return new[] { this._factory };
+            throw new SdmxNotImplementedException("Could not write data out in type: " + dataFormat);
         }
 
         #endregion
-
     }
 }

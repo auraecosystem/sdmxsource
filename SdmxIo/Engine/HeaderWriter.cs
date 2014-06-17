@@ -18,6 +18,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -33,6 +34,11 @@ namespace Estat.Sri.SdmxParseBase.Engine
     /// </remarks>
     public class HeaderWriter : Writer
     {
+        /// <summary>
+        /// The _retrieval manager
+        /// </summary>
+        private readonly IHeaderRetrievalManager _retrievalManager;
+
         #region Constants
 
         /// <summary>
@@ -59,6 +65,19 @@ namespace Estat.Sri.SdmxParseBase.Engine
         public HeaderWriter(XmlWriter writer, SdmxNamespaces namespaces, SdmxSchema schema)
             : base(writer, namespaces, schema)
         {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="HeaderWriter" /> class.
+        /// </summary>
+        /// <param name="writer">The writer.</param>
+        /// <param name="namespaces">The namespaces.</param>
+        /// <param name="schema">The schema.</param>
+        /// <param name="retrievalManager">The header retrieval manager.</param>
+        public HeaderWriter(XmlWriter writer, SdmxNamespaces namespaces, SdmxSchema schema, IHeaderRetrievalManager retrievalManager)
+            : base(writer, namespaces, schema)
+        {
+            this._retrievalManager = retrievalManager;
         }
 
         #endregion
@@ -114,10 +133,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             // TODO split to v2 and v2.1 to reduce complexity and more readable
             if (header == null)
             {
-                // TODO set test to true
-                header = new HeaderImpl(DateTime.Now.Ticks.ToString(CultureInfo.InvariantCulture), DefaultSenderId);
-
-                //// TODO Failsafe sender id. In java is "Metadata..."
+                header = this._retrievalManager != null ? this._retrievalManager.Header : new HeaderImpl(string.Format("IDREF{0}", DateTime.Now.Ticks.ToString(CultureInfo.InvariantCulture)), DefaultSenderId);
             }
 
             // start header

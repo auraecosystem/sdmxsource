@@ -39,16 +39,16 @@ namespace SdmxSourceUtilTests
         [TestCase("paok$4", false)]
         [TestCase("paok@4", false)]
         [TestCase("paok@4_ole", false)]
-        [TestCase("paok@4-*ole*", false)]
-        [TestCase("paok_$4-@*ole*_1234_", false)]
-        [TestCase("1233k_$4-@*ole*_1234_", true)]
+        [TestCase("paok@4-*ole*", false, ExpectedException = typeof(SdmxSemmanticException))]
+        [TestCase("paok_$4-@*ole*_1234_", false, ExpectedException = typeof(SdmxSemmanticException))]
+        [TestCase("1233k_$4-@*ole*_1234_", true, ExpectedException = typeof(SdmxSemmanticException))]
         [TestCase("1233", true)]
         [TestCase("123$3@", true)]
         [TestCase("123A-Z", false, ExpectedException = typeof(SdmxSemmanticException))]
         [TestCase(null, true)]
         [TestCase(null, false)]
-        [TestCase("", true, ExpectedException = typeof(SdmxSemmanticException), Ignored = true, IgnoreReason = "http://www.metadatatechnology.com/mantis/view.php?id=1375")]
-        [TestCase("", false, ExpectedException = typeof(SdmxSemmanticException))]
+        [TestCase("", true)]
+        [TestCase("", false)]
         [TestCase("(1.0)", false, ExpectedException = typeof(SdmxSemmanticException))]
         [TestCase("(1.0)", true, ExpectedException = typeof(SdmxSemmanticException))]
         [TestCase("STS)", true, ExpectedException = typeof(SdmxSemmanticException))]
@@ -58,7 +58,14 @@ namespace SdmxSourceUtilTests
         public void TestCleanAndValidateId(string id, bool startWithInteger)
         {
             string validateId = ValidationUtil.CleanAndValidateId(id, startWithInteger);
-            Assert.AreEqual(id, validateId);
+            if (!string.IsNullOrWhiteSpace(id))
+            {
+                Assert.AreEqual(id, validateId);
+            }
+            else
+            {
+                Assert.IsNull(validateId);
+            }
         }
 
         /// <summary>
