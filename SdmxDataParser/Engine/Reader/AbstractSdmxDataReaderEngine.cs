@@ -176,6 +176,62 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             NextSeries
         }
 
+        /// <summary>
+        ///     The _is two point one
+        /// </summary>
+        protected bool IsTwoPointOne
+        {
+            get
+            {
+                return this._isTwoPointOne;
+            }
+        }
+
+        /// <summary>
+        ///     The _parser
+        /// </summary>
+        protected XmlReader Parser
+        {
+            get
+            {
+                return this._parser;
+            }
+            set
+            {
+                this._parser = value;
+            }
+        }
+
+        /// <summary>
+        ///     The _run ahead parser
+        /// </summary>
+        protected XmlReader RunAheadParser
+        {
+            get
+            {
+                return this._runAheadParser;
+            }
+            set
+            {
+                this._runAheadParser = value;
+            }
+        }
+
+        /// <summary>
+        ///     The _group unique identifier
+        /// </summary>
+        protected string GroupId
+        {
+            get
+            {
+                return this._groupId;
+            }
+            set
+            {
+                this._groupId = value;
+            }
+        }
+
         #endregion
 
         #region Public Methods and Operators
@@ -189,16 +245,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             base.Reset();
             this.CloseStreams();
             this._lastCall = LastCall.Null;
-            this._groupId = null;
+            this.GroupId = null;
             this._flatObs = null;
             try
             {
                 this._parseInputStream = this.DataLocation.InputStream;
-                this._parser = XmlReader.Create(
+                this.Parser = XmlReader.Create(
                     this._parseInputStream, 
                     new XmlReaderSettings { IgnoreComments = true, IgnoreProcessingInstructions = true, IgnoreWhitespace = true, NameTable = NameTableCache.Instance.NameTable });
                 this._runAheadParserInputStream = this.DataLocation.InputStream;
-                this._runAheadParser = XmlReader.Create(
+                this.RunAheadParser = XmlReader.Create(
                     this._runAheadParserInputStream, 
                     new XmlReaderSettings { IgnoreComments = true, IgnoreProcessingInstructions = true, IgnoreWhitespace = true, NameTable = NameTableCache.Instance.NameTable });
                 this.Header = this.ProcessHeader();
@@ -225,7 +281,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         protected string GetComponentId(string componentId)
         {
-            if (this._isTwoPointOne)
+            if (this.IsTwoPointOne)
             {
                 return componentId;
             }
@@ -335,7 +391,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 {
                     if (this.MoveNextObservation())
                     {
-                        return this.ProcessObsNode(this._parser);
+                        return this.ProcessObsNode(this.Parser);
                     }
 
                     return null;
@@ -344,7 +400,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 // The last call was has next observation, so make sure, the dataset position is on the observation node (i.e - there was a next one), and process it
                 if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Observation)
                 {
-                    return this.ProcessObsNode(this._parser);
+                    return this.ProcessObsNode(this.Parser);
                 }
 
                 // The last call was has next obs, and it returned false, so this call returns null
@@ -515,7 +571,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Nexts the specified include obs.
+        /// Next the specified include obs.
         /// </summary>
         /// <param name="includeObs">
         /// if set to <c>true</c> [include obs].
@@ -575,8 +631,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </param>
         private void AddItemToLang(ICollection<ITextTypeWrapper> texts)
         {
-            string lang = this._parser.XmlLang;
-            string value = this._parser.ReadElementContentAsString();
+            string lang = this.Parser.XmlLang;
+            string value = this.Parser.ReadElementContentAsString();
             texts.Add(new TextTypeWrapperImpl(lang, value, null));
         }
 
@@ -585,9 +641,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </summary>
         private void CloseStreams()
         {
-            if (this._parser != null)
+            if (this.Parser != null)
             {
-                this._parser.Close();
+                this.Parser.Close();
             }
 
             if (this._parseInputStream != null)
@@ -595,9 +651,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 this._parseInputStream.Close();
             }
 
-            if (this._runAheadParser != null)
+            if (this.RunAheadParser != null)
             {
-                this._runAheadParser.Close();
+                this.RunAheadParser.Close();
             }
 
             if (this._runAheadParserInputStream != null)
@@ -630,14 +686,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         private IStructureReference ParseStructureReference(ElementNameTable rootElementName, SdmxStructureEnumType sdmxStructureEnumType)
         {
             IStructureReference structureReference = null;
-            while (this._parser.Read())
+            while (this.Parser.Read())
             {
-                switch (this._parser.NodeType)
+                switch (this.Parser.NodeType)
                 {
                     case XmlNodeType.Element:
                         {
                             ElementNameTable elementName;
-                            if (Enum.TryParse(this._parser.LocalName, out elementName))
+                            if (Enum.TryParse(this.Parser.LocalName, out elementName))
                             {
                                 switch (elementName)
                                 {
@@ -659,7 +715,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
                         break;
                     case XmlNodeType.EndElement:
-                        if (rootElementName.Is(this._parser.LocalName))
+                        if (rootElementName.Is(this.Parser.LocalName))
                         {
                             return structureReference;
                         }
@@ -691,12 +747,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             var uri = new List<string>();
             var x400 = new List<string>();
 
-            while (this._parser.Read())
+            while (this.Parser.Read())
             {
-                var nodeType = this._parser.NodeType;
+                var nodeType = this.Parser.NodeType;
                 if (nodeType == XmlNodeType.Element)
                 {
-                    string nodeName = this._parser.LocalName;
+                    string nodeName = this.Parser.LocalName;
                     ElementNameTable elementName;
                     if (Enum.TryParse(nodeName, out elementName))
                     {
@@ -713,26 +769,26 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                                 this.AddItemToLang(departments);
                                 break;
                             case ElementNameTable.Telephone:
-                                telephone.Add(this._parser.ReadElementContentAsString());
+                                telephone.Add(this.Parser.ReadElementContentAsString());
                                 break;
                             case ElementNameTable.Fax:
-                                fax.Add(this._parser.ReadElementContentAsString());
+                                fax.Add(this.Parser.ReadElementContentAsString());
                                 break;
                             case ElementNameTable.X400:
-                                x400.Add(this._parser.ReadElementContentAsString());
+                                x400.Add(this.Parser.ReadElementContentAsString());
                                 break;
                             case ElementNameTable.URI:
-                                uri.Add(this._parser.ReadElementContentAsString());
+                                uri.Add(this.Parser.ReadElementContentAsString());
                                 break;
                             case ElementNameTable.Email:
-                                email.Add(this._parser.ReadElementContentAsString());
+                                email.Add(this.Parser.ReadElementContentAsString());
                                 break;
                         }
                     }
                 }
                 else if (nodeType == XmlNodeType.EndElement)
                 {
-                    if (ElementNameTable.Contact.Is(this._parser.LocalName))
+                    if (ElementNameTable.Contact.Is(this.Parser.LocalName))
                     {
                         return new ContactCore(name, role, departments, email, fax, telephone, uri, x400);
                     }
@@ -773,26 +829,26 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             string dsdId = null;
             string dsdAgency = null;
 
-            while (this._parser.Read())
+            while (this.Parser.Read())
             {
-                switch (this._parser.NodeType)
+                switch (this.Parser.NodeType)
                 {
                     case XmlNodeType.Element:
                         {
-                            string nodeName = this._parser.LocalName;
+                            string nodeName = this.Parser.LocalName;
                             ElementNameTable elementName;
                             if (Enum.TryParse(nodeName, out elementName))
                             {
                                 switch (elementName)
                                 {
                                     case ElementNameTable.ID:
-                                        id = this._parser.ReadElementContentAsString();
+                                        id = this.Parser.ReadElementContentAsString();
                                         break;
                                     case ElementNameTable.Test:
-                                        test = this._parser.ReadContentAsBoolean();
+                                        test = this.Parser.ReadContentAsBoolean();
                                         break;
                                     case ElementNameTable.Prepared:
-                                        prepared = this._parser.ReadContentAsDateTime();
+                                        prepared = this.Parser.ReadContentAsDateTime();
                                         break;
                                     case ElementNameTable.Sender:
                                         sender = this.ProcessParty(elementName);
@@ -810,31 +866,31 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                                         dataProviderReference = this.ParseStructureReference(elementName, SdmxStructureEnumType.DataProvider);
                                         break;
                                     case ElementNameTable.DataSetAction:
-                                        datasetAction = DatasetAction.GetAction(this._parser.ReadElementContentAsString());
+                                        datasetAction = DatasetAction.GetAction(this.Parser.ReadElementContentAsString());
                                         break;
                                     case ElementNameTable.DataSetID:
-                                        datasetId = this._parser.ReadElementContentAsString();
+                                        datasetId = this.Parser.ReadElementContentAsString();
                                         break;
                                     case ElementNameTable.Extracted:
-                                        extracted = this._parser.ReadContentAsDateTime();
+                                        extracted = this.Parser.ReadContentAsDateTime();
                                         break;
                                     case ElementNameTable.ReportingBegin:
-                                        reportingBegin = this._parser.ReadContentAsDateTime();
+                                        reportingBegin = this.Parser.ReadContentAsDateTime();
                                         break;
                                     case ElementNameTable.ReportingEnd:
-                                        reportingEnd = this._parser.ReadContentAsDateTime();
+                                        reportingEnd = this.Parser.ReadContentAsDateTime();
                                         break;
                                     case ElementNameTable.EmbargoDate:
-                                        embargoDate = this._parser.ReadContentAsDateTime();
+                                        embargoDate = this.Parser.ReadContentAsDateTime();
                                         break;
                                     case ElementNameTable.Source:
                                         this.AddItemToLang(source);
                                         break;
                                     case ElementNameTable.KeyFamilyAgency:
-                                        dsdAgency = this._parser.ReadElementContentAsString();
+                                        dsdAgency = this.Parser.ReadElementContentAsString();
                                         break;
                                     case ElementNameTable.KeyFamilyRef:
-                                        dsdId = this._parser.ReadElementContentAsString();
+                                        dsdId = this.Parser.ReadElementContentAsString();
                                         break;
                                 }
                             }
@@ -843,7 +899,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         break;
                     case XmlNodeType.EndElement:
                         {
-                            string nodeName = this._parser.LocalName;
+                            string nodeName = this.Parser.LocalName;
                             if (ElementNameTable.Header.Is(nodeName))
                             {
                                 if (!string.IsNullOrWhiteSpace(dsdId))
@@ -897,19 +953,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         private IParty ProcessParty(ElementNameTable rootElementName)
         {
-            string id = this._parser.GetAttribute(AttributeNameTable.id);
+            string id = this.Parser.GetAttribute(AttributeNameTable.id);
             string timeZone = null;
             var nameMap = new List<ITextTypeWrapper>();
             var contacts = new List<IContact>();
 
-            while (this._parser.Read())
+            while (this.Parser.Read())
             {
-                switch (this._parser.NodeType)
+                switch (this.Parser.NodeType)
                 {
                     case XmlNodeType.Element:
                         {
                             ElementNameTable elementName;
-                            if (Enum.TryParse(this._parser.LocalName, out elementName))
+                            if (Enum.TryParse(this.Parser.LocalName, out elementName))
                             {
                                 switch (elementName)
                                 {
@@ -919,7 +975,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
                                         // NOTE .NET uses the correct "Timezone" name. In Java it uses the incorrect "TimeZone" which does not exist! PLEASE double check with SDMX v2.1 SDMXMessage.xsd before changing.
                                     case ElementNameTable.Timezone:
-                                        timeZone = this._parser.ReadElementContentAsString();
+                                        timeZone = this.Parser.ReadElementContentAsString();
                                         break;
                                     case ElementNameTable.Contact:
                                         contacts.Add(this.ProcessContact());
@@ -930,7 +986,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
                         break;
                     case XmlNodeType.EndElement:
-                        if (rootElementName.Is(this._parser.LocalName))
+                        if (rootElementName.Is(this.Parser.LocalName))
                         {
                             return new PartyCore(nameMap, id, contacts, timeZone);
                         }
@@ -952,19 +1008,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         private IDatasetStructureReference ProcessStructure()
         {
-            string id = this._parser.GetAttribute(AttributeNameTable.structureID);
-            string serviceUrl = this._parser.GetAttribute(AttributeNameTable.serviceURL);
-            string structureUrl = this._parser.GetAttribute(AttributeNameTable.structureURL);
-            string dimensionAtObservation = this._parser.GetAttribute(AttributeNameTable.dimensionAtObservation);
+            string id = this.Parser.GetAttribute(AttributeNameTable.structureID);
+            string serviceUrl = this.Parser.GetAttribute(AttributeNameTable.serviceURL);
+            string structureUrl = this.Parser.GetAttribute(AttributeNameTable.structureURL);
+            string dimensionAtObservation = this.Parser.GetAttribute(AttributeNameTable.dimensionAtObservation);
 
             IStructureReference structureReference = null;
 
-            while (this._parser.Read())
+            while (this.Parser.Read())
             {
-                if (this._parser.NodeType == XmlNodeType.Element)
+                if (this.Parser.NodeType == XmlNodeType.Element)
                 {
                     ElementNameTable elementName;
-                    if (Enum.TryParse(this._parser.LocalName, out elementName))
+                    if (Enum.TryParse(this.Parser.LocalName, out elementName))
                     {
                         switch (elementName)
                         {
@@ -980,9 +1036,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         }
                     }
                 }
-                else if (this._parser.NodeType == XmlNodeType.EndElement)
+                else if (this.Parser.NodeType == XmlNodeType.EndElement)
                 {
-                    if (ElementNameTable.Structure.Is(this._parser.LocalName))
+                    if (ElementNameTable.Structure.Is(this.Parser.LocalName))
                     {
                         break;
                     }
@@ -1020,10 +1076,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         private IStructureReference ProcessStructureReferenceRef(SdmxStructureEnumType sdmxStructureEnumType)
         {
             IStructureReference structureReference = null;
-            string agencyId = this._parser.GetAttribute(AttributeNameTable.agencyID);
-            string id = this._parser.GetAttribute(AttributeNameTable.id);
-            string maintainableId = this._parser.GetAttribute(AttributeNameTable.maintainableParentID);
-            string version = this._parser.GetAttribute(AttributeNameTable.version);
+            string agencyId = this.Parser.GetAttribute(AttributeNameTable.agencyID);
+            string id = this.Parser.GetAttribute(AttributeNameTable.id);
+            string maintainableId = this.Parser.GetAttribute(AttributeNameTable.maintainableParentID);
+            string version = this.Parser.GetAttribute(AttributeNameTable.version);
             if (string.IsNullOrWhiteSpace(agencyId))
             {
                 throw new SdmxSemmanticException("DataSet structure reference incomplete, missing agencyId");
@@ -1057,7 +1113,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         private IStructureReference ProcessStructureReferenceUrn(SdmxStructureEnumType sdmxStructureEnumType)
         {
             IStructureReference structureReference = null;
-            string urn = this._parser.ReadElementContentAsString();
+            string urn = this.Parser.ReadElementContentAsString();
             if (!string.IsNullOrWhiteSpace(urn))
             {
                 structureReference = new StructureReferenceImpl(urn);
