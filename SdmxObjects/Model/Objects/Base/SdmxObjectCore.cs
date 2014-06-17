@@ -483,11 +483,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         protected void AddToCompositeSet<T>(ICollection<T> comp, ISet<ISdmxObject> compositesSet) where T : ISdmxObject
         {
-		    foreach(ISdmxObject composite in comp)
+            foreach (T composite in comp)
             {
-			  AddToCompositeSet(composite, compositesSet);
-	     	}
-	    }
+                AddToCompositeSet(composite, compositesSet);
+            }
+        }
 
         /// <summary>
         /// The add to composite set.

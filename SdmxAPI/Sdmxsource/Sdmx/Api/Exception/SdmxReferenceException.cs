@@ -66,6 +66,19 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="SdmxReferenceException" /> class.
+        /// Creates Exception from a reference to
+        /// </summary>
+        /// <param name="innerException">The inner exception.</param>
+        /// <param name="referenceTo">The reference to</param>
+        public SdmxReferenceException(Exception innerException, IStructureReference referenceTo)
+            : base( GetErrorString(null, referenceTo), innerException)
+        {
+            this._referenceTo = referenceTo;
+        }
+
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="SdmxReferenceException"/> class. 
         /// Creates Exception from a reference from and a reference to
         /// </summary>
