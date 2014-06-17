@@ -63,6 +63,7 @@
     <Compile Include="Engine\IReportedDateEngine.cs" />
     <Compile Include="Engine\Reader\AbstractDataReaderEngine.cs" />
     <Compile Include="Engine\Reader\AbstractSdmxDataReaderEngine.cs" />
+    <Compile Include="Engine\Reader\AbstractWrapperedDataReaderEngine.cs" />
     <Compile Include="Factory\DataWriterFactory.cs" />
     <Compile Include="Factory\SdmxDataReaderFactory.cs" />
     <Compile Include="Manager\DataWriterManager.cs" />
