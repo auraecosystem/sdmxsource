@@ -132,7 +132,7 @@ namespace SdmxStructureRetrievalTests
         /// The file.
         /// </param>
         [TestCase("tests/v20/ESTAT+STS+2.0.xml")]
-        public void TestCrossReferenceResolverEngine(string file)
+        public void TestResolveReference(string file)
         {
             ICrossReferenceResolverEngine crossReferenceResolverEngine = new CrossReferenceResolverEngineCore();
             ISdmxObjects structureBeans;

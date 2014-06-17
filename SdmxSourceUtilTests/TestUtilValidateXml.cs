@@ -15,6 +15,7 @@ namespace SdmxSourceUtilTests
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.XmlHelper;
 
     /// <summary>
@@ -96,7 +97,7 @@ namespace SdmxSourceUtilTests
         [TestCase("tests/v20/StructureRequest/get a dataflow.xml")]
         [TestCase("tests/v20/StructureRequest/get a keyfamily resolve ref.xml")]
         [TestCase("tests/v20/StructureRequest/get a keyfamily.xml")]
-        [TestCase("tests/v20/StructureRequest/get a syntax error.xml", ExpectedException = typeof(XmlSchemaValidationException))]
+        [TestCase("tests/v20/StructureRequest/get a syntax error.xml", ExpectedException = typeof(SdmxSyntaxException))]
         [TestCase("tests/v20/StructureRequest/get all categories resolve ref.xml")]
         [TestCase("tests/v20/StructureRequest/get all categories.xml")]
         [TestCase("tests/v20/StructureRequest/get all codelist.xml")]
@@ -148,7 +149,7 @@ namespace SdmxSourceUtilTests
         [TestCase("tests/v20/validation-error-structure.xml")]
         [TestCase("tests/v20/validation-error.xml")]
         [TestCase("tests/v20/StructureRequest/get a syntax error.xml")]
-        [ExpectedException(typeof(XmlSchemaValidationException))]
+        [ExpectedException(typeof(SdmxSyntaxException))]
         public void TestValidateXmlV20ValidationError(string file)
         {
             using (FileStream stream = File.OpenRead(file))
@@ -165,7 +166,7 @@ namespace SdmxSourceUtilTests
         /// </param>
         [TestCase("tests/v21/demography.xml")]
         [TestCase("tests/v21/ecb_exr_ng_full.xml")]
-        // [TestCase("tests/v21/query_cl_all.xml")]
+        //// [TestCase("tests/v21/query_cl_all.xml")]
         [TestCase("tests/v21/repsonse_cl_all.xml")]
         public void TestValidateXmlV21(string file)
         {

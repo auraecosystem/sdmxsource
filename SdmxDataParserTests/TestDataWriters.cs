@@ -56,7 +56,6 @@ namespace SdmxDataParserTests
 
         [TestCase("tests/v20/ESTAT+DEMOGRAPHY+2.1.xml")]
         [TestCase("tests/v20/CENSUSHUB+ESTAT+1.1_alllevels.xml")]
-        [TestCase("tests/v20/ESTAT_CPI_v1.0.xml")]
         [TestCase("tests/v20/EGR_1_TS+ESTAT+1.4.xml")]
         [TestCase("tests/v20/CENSAGR_CAPOAZ_GEN+IT1+1.3.xml")]
         public void TestCrossSectionalDataWriter(string dsd)
