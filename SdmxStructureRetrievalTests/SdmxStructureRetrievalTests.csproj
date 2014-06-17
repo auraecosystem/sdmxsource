@@ -49,8 +49,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="TestCrossReferenceResolverEngineV20.cs" />
-    <Compile Include="TestCrossReferenceResolverEngineV21.cs" />
+    <Compile Include="TestCrossReferenceResolverEngine.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

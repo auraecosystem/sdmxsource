@@ -38,7 +38,7 @@ namespace SdmxStructureRetrievalTests
     /// The test cross reference resolver engine v 20.
     /// </summary>
     [TestFixture]
-    public class TestCrossReferenceResolverEngineV20
+    public class TestCrossReferenceResolverEngine
     {
         #region Constants
 
@@ -65,11 +65,6 @@ namespace SdmxStructureRetrievalTests
         /// The bean retrival manager.
         /// </summary>
         private Mock<ISdmxObjectRetrievalManager> beanRetrivalManager;
-
-        /// <summary>
-        /// The data query parse manager.
-        /// </summary>
-        private IDataQueryParseManager dataQueryParseManager;
 
         /// <summary>
         /// The data structure object.
@@ -99,8 +94,7 @@ namespace SdmxStructureRetrievalTests
             IStructureWorkspace structureWorkspace;
             IDataflowObject dataflowObject;
 
-            dataQueryParseManager = new DataQueryParseManager(SdmxSchemaEnumType.VersionTwo);
-            parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwo);
+            parsingManager = new StructureParsingManager(SdmxSchemaEnumType.Null);
             beanRetrivalManager = new Mock<ISdmxObjectRetrievalManager>();
 
             using (var fileDataFlowReadableDataLocation = new FileReadableDataLocation(FileDataFlow))
@@ -196,8 +190,8 @@ namespace SdmxStructureRetrievalTests
             IDictionary<IIdentifiableObject, ISet<ICrossReference>> missingCrossRef = crossReferenceResolverEngine.GetMissingCrossReferences(objects, 10, retrievalManager);
             Assert.IsNotEmpty(missingCrossRef);
             Assert.AreEqual(dataStructureObject.DimensionList.Dimensions[0].Urn, missingCrossRef.First().Key.Urn);
-            Assert.AreEqual(dataStructureObject.PrimaryMeasure.Urn, missingCrossRef.Skip(1).First().Key.Urn);
-            Assert.AreEqual(dataStructureObject.TimeDimension.Urn, missingCrossRef.Skip(2).First().Key.Urn);
+            Assert.IsTrue(missingCrossRef.Any(pair => pair.Key.Urn.Equals(this.dataStructureObject.PrimaryMeasure.Urn)));
+            Assert.IsTrue(missingCrossRef.Any(pair => pair.Key.Urn.Equals(this.dataStructureObject.TimeDimension.Urn)));
         }
 
         /// <summary>
