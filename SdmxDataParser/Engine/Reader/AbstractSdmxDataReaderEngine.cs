@@ -235,6 +235,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         #endregion
 
         #region Public Methods and Operators
+        /// <summary>
+        /// Closes the reader engine, and releases all resources.
+        /// </summary>
+        public override void Close()
+        {
+            CloseStreams();
+            if (DataLocation != null)
+            {
+                DataLocation.Close();
+                DataLocation = null;
+            }
+        }
 
         /// <summary>
         ///     Moves the read position back to the start of the Data Set (<see cref="IDataReaderEngine.KeyablePosition" /> moved
@@ -608,12 +620,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         protected abstract IKeyable ProcessSeriesNode();
 
+
         /// <summary>
-        /// The set current dsd.
+        /// Sets the current DSD.
         /// </summary>
-        /// <param name="currentDsd">
-        /// The current dsd.
-        /// </param>
+        /// <param name="currentDsd">The current DSD.</param>
         protected override void SetCurrentDsd(IDataStructureObject currentDsd)
         {
             base.SetCurrentDsd(currentDsd);

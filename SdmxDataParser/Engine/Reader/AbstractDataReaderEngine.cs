@@ -39,11 +39,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         #region Fields
 
         /// <summary>
-        /// The _data location.
-        /// </summary>
-        private readonly IReadableDataLocation _dataLocation;
-
-        /// <summary>
         /// The _object retrieval.
         /// </summary>
         private readonly ISdmxObjectRetrievalManager _objectRetrieval;
@@ -122,6 +117,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// The OBS index.
         /// </summary>
         private int _obsIndex = -1;
+
+        /// <summary>
+        /// The _data location.
+        /// </summary>
+        private IReadableDataLocation _dataLocation;
 
         #endregion
 
@@ -396,7 +396,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Gets the data location.
+        /// Gets or sets the data location.
         /// </summary>
         /// <value>
         /// The data location.
@@ -406,6 +406,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             get
             {
                 return this._dataLocation;
+            }
+
+            set
+            {
+                this._dataLocation = value;
             }
         }
 
