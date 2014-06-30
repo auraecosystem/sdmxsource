@@ -7,7 +7,7 @@
 //   If you do not accept this license, you are not allowed to make any use of this file.
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Estat.Sri.SdmxDataParser.Factory
+namespace Org.Sdmxsource.Sdmx.DataParser.Factory
 {
     using System;
 
@@ -22,6 +22,7 @@ namespace Estat.Sri.SdmxDataParser.Factory
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
     using Org.Sdmxsource.Sdmx.DataParser.Properties;
     using Org.Sdmxsource.Sdmx.EdiParser.Manager;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
@@ -53,6 +54,11 @@ namespace Estat.Sri.SdmxDataParser.Factory
         /// <param name="ediParseManager">The edi parse manager.</param>
         public SdmxDataReaderFactory(IDataInformationManager dataInformationManager, IEdiParseManager ediParseManager)
         {
+            if (dataInformationManager == null)
+            {
+                throw new ArgumentNullException("dataInformationManager");
+            }
+
             this._dataInformationManager = dataInformationManager;
             this._ediParseManager = ediParseManager;
         }
@@ -97,11 +103,16 @@ namespace Estat.Sri.SdmxDataParser.Factory
                 switch (dataFormat.SdmxDataFormat.BaseDataFormat.EnumType)
                 {
                     case BaseDataFormatEnumType.Compact:
-                        break;
+                        return new CompactDataReaderEngine(sourceData, dataflow, dsd);
                     case BaseDataFormatEnumType.Generic:
                         break;
                     case BaseDataFormatEnumType.Edi:
-                        return this._ediParseManager.ParseEdiMessage(sourceData).GetDataReader(dsd, dataflow);
+                        if (this._ediParseManager != null)
+                        {
+                            return this._ediParseManager.ParseEdiMessage(sourceData).GetDataReader(dsd, dataflow);
+                        }
+
+                        break;
                     default:
                         _log.WarnFormat("SdmxDataReaderFactory encountered unsupported SDMX format: {0} ", dataFormat);
                         break;
