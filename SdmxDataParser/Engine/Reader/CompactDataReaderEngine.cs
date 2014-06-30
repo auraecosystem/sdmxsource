@@ -202,7 +202,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             get
             {
                 var returnList = new List<IKeyValue>();
-                foreach (var datasetAttribute in this.DataStructure.DatasetAttributes)
+                foreach (var datasetAttribute in this.CurrentDsdInternal.DatasetAttributes)
                 {
                     string attributeValue;
                     if (this._attributesOnDatasetNode.TryGetValue(datasetAttribute.Id, out attributeValue))
@@ -372,7 +372,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             List<string> conceptList;
             if (!this._groupConcepts.TryGetValue(this.GroupId, out conceptList))
             {
-                throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Data Structure '{0}' does not contain group '{1}'", this.DataStructure, this.GroupId));
+                throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Data Structure '{0}' does not contain group '{1}'", this.CurrentDsdInternal, this.GroupId));
             }
 
             foreach (var groupConcept in conceptList)
@@ -853,12 +853,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             this._observationAttributes = new HashSet<string>(StringComparer.Ordinal);
             this._seriesAttributes = new HashSet<string>(StringComparer.Ordinal);
-            foreach (var attributeObject in this.DataStructure.GetSeriesAttributes(dimensionAtObservation))
+            foreach (var attributeObject in this.CurrentDsdInternal.GetSeriesAttributes(dimensionAtObservation))
             {
                 this._seriesAttributes.Add(this.GetComponentId(attributeObject));
             }
 
-            foreach (var attributeObject in this.DataStructure.GetObservationAttributes(dimensionAtObservation))
+            foreach (var attributeObject in this.CurrentDsdInternal.GetObservationAttributes(dimensionAtObservation))
             {
                 this._observationAttributes.Add(this.GetComponentId(attributeObject));
             }

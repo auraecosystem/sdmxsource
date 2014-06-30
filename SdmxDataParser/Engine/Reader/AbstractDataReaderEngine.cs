@@ -532,6 +532,34 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
         }
 
+        /// <summary>
+        /// Gets the current DSD internal.
+        /// </summary>
+        /// <value>
+        /// The current DSD internal.
+        /// </value>
+        protected IDataStructureObject CurrentDsdInternal
+        {
+            get
+            {
+                return this._currentDsd;
+            }
+        }
+
+        /// <summary>
+        /// Gets the current dataflow internal.
+        /// </summary>
+        /// <value>
+        /// The current dataflow internal.
+        /// </value>
+        protected IDataflowObject CurrentDataflowInternal
+        {
+            get
+            {
+                return this._currentDataflow;
+            }
+        }
+
         #endregion
 
         #region Public Methods and Operators

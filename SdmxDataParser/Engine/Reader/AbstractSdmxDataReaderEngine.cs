@@ -251,6 +251,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
         }
 
+
+        /// <summary>
+        /// Gets a value indicating whether [no series].
+        /// </summary>
+        /// <value>
+        ///   <c>true</c> if [no series]; otherwise, <c>false</c>.
+        /// </value>
+        protected bool NoSeries
+        {
+            get
+            {
+                return this._noSeries;
+            }
+        }
+
         #endregion
 
         #region Public Methods and Operators
