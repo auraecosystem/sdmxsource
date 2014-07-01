@@ -393,7 +393,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                             // We are no longer in a series, so we don't want to process obs attributes here
                             inSeries = false;
                         }
-                    }
+                    } if TODO
+
+                        // TODO!!!
                 }
                 else if (xmlNodeType == XmlNodeType.Text)
                 {
