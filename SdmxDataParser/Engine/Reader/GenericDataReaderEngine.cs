@@ -1,22 +1,22 @@
-﻿// -----------------------------------------------------------------------
+﻿// --------------------------------------------------------------------------------------------------------------------
 // <copyright file="GenericDataReaderEngine.cs" company="Eurostat">
-//   Date Created : 2014-06-30
-//   Copyright (c) 2014 by the European   Commission, represented by Eurostat.   All rights reserved.
-// 
-//   Licensed under the European Union Public License (EUPL) version 1.1. 
-//   If you do not accept this license, you are not allowed to make any use of this file.
+//   Date Created : 2014-07-01
+//   //   Copyright (c) 2014 by the European   Commission, represented by Eurostat.   All rights reserved.
+//   //   Licensed under the European Union Public License (EUPL) version 1.1. 
+//   //   If you do not accept this license, you are not allowed to make any use of this file.
 // </copyright>
-// -----------------------------------------------------------------------
+// <summary>
+//   The generic data reader engine.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 {
     using System;
     using System.Collections.Generic;
-    using System.Linq;
     using System.Xml;
 
     using Estat.Sri.SdmxXmlConstants;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Engine;
@@ -29,18 +29,28 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+    using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Util.Xml;
 
+    /// <summary>
+    /// The generic data reader engine.
+    /// </summary>
     public class GenericDataReaderEngine : AbstractSdmxDataReaderEngine
     {
-        /// <summary>
-        /// The attributes on dataset node
-        /// </summary>
-        private IDictionary<string, string> attributesOnDatasetNode = new Dictionary<string, string>(StringComparer.Ordinal);
+        #region Fields
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="GenericDataReaderEngine"/> class. 
+        ///     The attributes on dataset node
+        /// </summary>
+        private IDictionary<string, string> _attributesOnDatasetNode = new Dictionary<string, string>(StringComparer.Ordinal);
+
+        #endregion
+
+        #region Constructors and Destructors
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="GenericDataReaderEngine"/> class.
         /// </summary>
         /// <param name="dataLocation">
         /// The data Location.
@@ -61,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="GenericDataReaderEngine"/> class. 
+        /// Initializes a new instance of the <see cref="GenericDataReaderEngine"/> class.
         /// </summary>
         /// <param name="dataLocation">
         /// The data Location.
@@ -88,16 +98,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             this.Reset();
         }
 
-        /// <summary>
-        ///     Creates a copy of this data reader engine, the copy is another iterator over the same source data
-        /// </summary>
-        /// <returns>
-        ///     The <see cref="IDataReaderEngine" /> .
-        /// </returns>
-        public override IDataReaderEngine CreateCopy()
-        {
-            return new GenericDataReaderEngine(this.DataLocation, this.ObjectRetrieval,  this.CurrentDataflowInternal, this.CurrentDsdInternal);
-        }
+        #endregion
+
+        #region Public Properties
 
         /// <summary>
         ///     Gets the attributes available for the current dataset
@@ -111,15 +114,34 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 foreach (var datasetAttribute in this.CurrentDsdInternal.DatasetAttributes)
                 {
                     string attributeValue;
-                    if (attributesOnDatasetNode.TryGetValue(datasetAttribute.Id, out attributeValue))
+                    if (this._attributesOnDatasetNode.TryGetValue(datasetAttribute.Id, out attributeValue))
                     {
-                        returnList.Add(new KeyValueImpl(attributeValue,  datasetAttribute.Id));
+                        returnList.Add(new KeyValueImpl(attributeValue, datasetAttribute.Id));
                     }
                 }
 
                 return returnList;
             }
         }
+
+        #endregion
+
+        #region Public Methods and Operators
+
+        /// <summary>
+        ///     Creates a copy of this data reader engine, the copy is another iterator over the same source data
+        /// </summary>
+        /// <returns>
+        ///     The <see cref="IDataReaderEngine" /> .
+        /// </returns>
+        public override IDataReaderEngine CreateCopy()
+        {
+            return new GenericDataReaderEngine(this.DataLocation, this.ObjectRetrieval, this.CurrentDataflowInternal, this.CurrentDsdInternal);
+        }
+
+        #endregion
+
+        #region Methods
 
         /// <summary>
         /// Move to the next OBS.
@@ -132,7 +154,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         protected override bool Next(bool includeObs)
         {
-            string text;
             while (this.Parser.Read())
             {
                 var nodeType = this.Parser.NodeType;
@@ -148,9 +169,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         {
                             case ElementNameTable.DataSet:
                                 this.DatasetPositionInternal = Api.Constants.DatasetPosition.Dataset;
-                                this.attributesOnDatasetNode = new Dictionary<string, string>(StringComparer.Ordinal);
+                                this._attributesOnDatasetNode = new Dictionary<string, string>(StringComparer.Ordinal);
                                 this.DatasetHeader = new DatasetHeaderCore(this.Parser, this.Header);
-                                string dsdId = ProcessDatasetNode();
+                                string dsdId = this.ProcessDatasetNode();
                                 IDatasetStructureReference dataStructureReference = this.DatasetHeader.DataStructureReference;
                                 IStructureReference structureReference = null;
                                 string id = null;
@@ -223,10 +244,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         }
                     }
                 }
-                else if (nodeType == XmlNodeType.Text)
-                {
-                    text = this.Parser.Value;
-                }
                 else if (nodeType == XmlNodeType.EndElement)
                 {
                     nodeName = this.Parser.LocalName;
@@ -242,58 +259,266 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Sends the runAheadParser ahead to see if there are any dataset attributes, will stop running ahead if it finds a series, group or end of dataset element
+        ///     Processes the group node.
         /// </summary>
-        /// <returns>the DSD id referenced.</returns>
-        private string ProcessDatasetNode()
+        /// <returns>
+        ///     The <see cref="IKeyable" />.
+        /// </returns>
+        protected override IKeyable ProcessGroupNode()
         {
-            string text = null;
+            var key = this.GetKeyValues(ElementNameTable.GroupKey);
+            IList<IKeyValue> attributes = null;
+
+            // Send Run ahead parser to check the next node, if it is the attributes node then process it, otherwise stop
             while (this.RunAheadParser.Read())
             {
                 var nodeType = this.RunAheadParser.NodeType;
-                switch (nodeType)
+                if (nodeType == XmlNodeType.Element)
                 {
-                        case XmlNodeType.Element:
-                        {
-                            string nodeName = this.RunAheadParser.LocalName;
-                            if (ElementNameTable.Attributes.Is(nodeName))
-                            {
-                                IList<IKeyValue> attributes = GetKeyValues(ElementNameTable.Attributes);
-                                foreach (var attribute in attributes)
-                                {
-                                    this.attributesOnDatasetNode.Add(attribute.Concept, attribute.Code);
-                                }
-                            }
-                            else if (this.IsTwoPointOne)
-                            {
-                                if (ElementNameTable.Series.Is(nodeName) || ElementNameTable.Group.Is(nodeName))
-                                {
-                                    return null;
-                                }
-                            }
-                        }
-                            break;
-                        case XmlNodeType.Text:
-                        text = this.RunAheadParser.Value;
-                            break;
-                        case XmlNodeType.EndElement:
-                        string localName = this.RunAheadParser.LocalName;
-                        if (ElementNameTable.KeyFamilyRef.Is(localName))
-                        {
-                            return text;
-                        }
-                        
-                        if (ElementNameTable.DataSet.Is(localName))
-                        {
-                            return null;   
-                        }
+                    if (ElementNameTable.Attributes.Is(this.RunAheadParser.LocalName))
+                    {
+                        attributes = this.GetKeyValues(ElementNameTable.Attributes);
+                    }
+                    else
+                    {
                         break;
+                    }
                 }
             }
 
-            return null;
+            this.CurrentKeyValue = this.CreateKeyable(key, attributes, this.GroupId);
+            return this.CurrentKeyValue;
         }
 
+        /// <summary>
+        /// Processes the OBS node.
+        /// </summary>
+        /// <param name="parser">
+        /// The parser.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IObservation"/>.
+        /// </returns>
+        protected override IObservation ProcessObsNode(XmlReader parser)
+        {
+            string obsDimension = null;
+            string obsValue = null;
+            IList<IKeyValue> attributes = null;
+            string text = null;
+            while (parser.Read())
+            {
+                var nodeType = parser.NodeType;
+                if (nodeType == XmlNodeType.Element)
+                {
+                    string nodeName = parser.LocalName;
+                    if (ElementNameTable.ObsDimension.Is(nodeName))
+                    {
+                        obsDimension = parser.GetAttribute(AttributeNameTable.value);
+                    }
+                    else if (ElementNameTable.ObsValue.Is(nodeName))
+                    {
+                        obsValue = parser.GetAttribute(AttributeNameTable.value);
+                    }
+                    else if (ElementNameTable.Attributes.Is(nodeName))
+                    {
+                        attributes = this.GetKeyValues(ElementNameTable.Attributes);
+                    }
+                }
+                else if (nodeType == XmlNodeType.Text)
+                {
+                    text = parser.Value;
+                }
+                else if (nodeType == XmlNodeType.EndElement)
+                {
+                    string nodeName = parser.LocalName;
+                    if (ElementNameTable.Time.Is(nodeName))
+                    {
+                        obsDimension = text;
+                    }
+                    else if (ElementNameTable.Obs.Is(nodeName))
+                    {
+                        break;
+                    }
+                }
+            }
+
+            obsDimension = this.GetComponentId(obsDimension);
+
+            try
+            {
+                if (this.IsTimeSeries)
+                {
+                    return new ObservationImpl(this.CurrentKeyValue, obsDimension, obsValue, attributes);
+                }
+
+                if (obsDimension == null)
+                {
+                    throw new SdmxSemmanticException(
+                        string.Format("Error while processing observation for series '{0}' , missing required cross sectional concept value '{1}'", this.CurrentKey, this.CrossSectionConcept));
+                }
+
+                IKeyValue crossSection = new KeyValueImpl(obsDimension, this.CrossSectionConcept);
+                return new ObservationImpl(this.CurrentKeyValue, this.CurrentKeyValue.ObsTime, obsValue, attributes, crossSection);
+            }
+            catch (SdmxException)
+            {
+                throw;
+            }
+            catch (Exception th)
+            {
+                if (this.CurrentKey != null)
+                {
+                    throw new SdmxException("Error while processing observation for key " + this.CurrentKeyValue, th);
+                }
+
+                throw new SdmxException("Error while processing observation");
+            }
+        }
+
+        /// <summary>
+        ///     Processes the series node.
+        /// </summary>
+        /// <returns>
+        ///     The <see cref="IKeyable" />.
+        /// </returns>
+        protected override IKeyable ProcessSeriesNode()
+        {
+            IList<IKeyValue> key = this.GetKeyValues(this.NoSeries ? ElementNameTable.ObsKey : ElementNameTable.SeriesKey);
+            IList<IKeyValue> attributes = null;
+            TimeFormat timeFormat = null;
+            string obsValue = null;
+            string obsConcept = null;
+
+            // Send Run ahead parser to check the next node, if it is the attributes node then process it, 
+            // Also move forward to the first obs and get the time format, if we hit the end series node, without finding any obs then stop
+            bool inSeries = true;
+            string text = null;
+            while (this.RunAheadParser.Read())
+            {
+                XmlNodeType xmlNodeType = this.RunAheadParser.NodeType;
+                if (xmlNodeType == XmlNodeType.Element)
+                {
+                    string nodeName = this.RunAheadParser.LocalName;
+
+                    if (inSeries && ElementNameTable.Attributes.Is(nodeName))
+                    {
+                        attributes = this.GetKeyValues(ElementNameTable.Attributes);
+                    }
+                    else if (ElementNameTable.Obs.Is(nodeName))
+                    {
+                        if (!this.NoSeries)
+                        {
+                            // We are no longer in a series, so we don't want to process obs attributes here
+                            inSeries = false;
+                        }
+                    }
+                }
+                else if (xmlNodeType == XmlNodeType.Text)
+                {
+                    text = this.RunAheadParser.Value;
+                }
+                else if (xmlNodeType == XmlNodeType.EndElement)
+                {
+                    string nodeName = this.RunAheadParser.LocalName;
+                    if (ElementNameTable.Time.Is(nodeName) || ElementNameTable.ObsDimension.Is(nodeName))
+                    {
+                        obsConcept = text;
+                        break;
+                    }
+
+                    if (ElementNameTable.ObsValue.Is(nodeName))
+                    {
+                        obsValue = text;
+                    }
+                    else if ((this.NoSeries && ElementNameTable.Obs.Is(nodeName)) || ElementNameTable.Series.Is(nodeName))
+                    {
+                        break;
+                    }
+                }
+            }
+
+            if (inSeries)
+            {
+                var seriesKeyValue = new List<IKeyValue>();
+                string obsTime = null;
+                foreach (var currentKeyValue in key)
+                {
+                    if (currentKeyValue.Concept.Equals(DimensionObject.TimeDimensionFixedId))
+                    {
+                        obsTime = currentKeyValue.Code;
+                    }
+                    else
+                    {
+                        seriesKeyValue.Add(currentKeyValue);
+                    }
+                }
+
+                var seriesAttributes = new List<IKeyValue>();
+                var obsAttributes = new List<IKeyValue>();
+                var obsAttributeIds = new HashSet<string>(StringComparer.Ordinal);
+
+                if (attributes != null)
+                {
+                    foreach (var attribute in attributes)
+                    {
+                        if (obsAttributeIds.Contains(attribute.Concept))
+                        {
+                            obsAttributes.Add(attribute);
+                        }
+                        else
+                        {
+                            seriesAttributes.Add(attribute);
+                        }
+                    }
+                }
+
+                timeFormat = DateUtil.GetTimeFormatOfDate(obsTime);
+                this.CurrentKeyValue = CreateKeyable(seriesKeyValue, seriesAttributes, timeFormat);
+                this.CurrentObs = new ObservationImpl(this.CurrentKeyValue, obsTime, obsValue, obsAttributes);
+            }
+            else
+            {
+                if (this.IsTimeSeries)
+                {
+                    if (obsConcept != null)
+                    {
+                        timeFormat = DateUtil.GetTimeFormatOfDate(obsConcept);
+                    }
+
+                    this.CurrentKeyValue = CreateKeyable(key, attributes, timeFormat);
+                }
+                else
+                {
+                    var seriesKeyValue = new List<IKeyValue>();
+                    foreach (var keyValue in key)
+                    {
+                        if (keyValue.Concept.Equals(DimensionObject.TimeDimensionFixedId))
+                        {
+                            string crossSectionTime = keyValue.Code;
+                            timeFormat = DateUtil.GetTimeFormatOfDate(crossSectionTime);
+                        }
+                        else
+                        {
+                            seriesKeyValue.Add(keyValue);
+                        }
+                    }
+
+                    this.CurrentKeyValue = CreateKeyable(seriesKeyValue, attributes, timeFormat);
+                }
+            }
+
+            return this.CurrentKeyValue;
+        }
+
+        /// <summary>
+        /// The get key values.
+        /// </summary>
+        /// <param name="endElement">
+        /// The end element.
+        /// </param>
+        /// <returns>
+        /// The <see cref="IList{IKeyValue}"/>.
+        /// </returns>
         private IList<IKeyValue> GetKeyValues(ElementNameTable endElement)
         {
             IList<IKeyValue> returnList = new List<IKeyValue>();
@@ -326,6 +551,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         {
                             return returnList;
                         }
+
+                        break;
                 }
             }
 
@@ -333,83 +560,61 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        ///     Processes the group node.
+        ///     Sends the runAheadParser ahead to see if there are any dataset attributes, will stop running ahead if it finds a
+        ///     series, group or end of dataset element
         /// </summary>
-        /// <returns>
-        ///     The <see cref="IKeyable" />.
-        /// </returns>
-        protected override IKeyable ProcessGroupNode()
+        /// <returns>the DSD id referenced.</returns>
+        private string ProcessDatasetNode()
         {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Processes the OBS node.
-        /// </summary>
-        /// <param name="parser">
-        /// The parser.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IObservation"/>.
-        /// </returns>
-        protected override IObservation ProcessObsNode(XmlReader parser)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        ///     Processes the series node.
-        /// </summary>
-        /// <returns>
-        ///     The <see cref="IKeyable" />.
-        /// </returns>
-        protected override IKeyable ProcessSeriesNode()
-        {
-            IList<IKeyValue> key = this.GetKeyValues(this.NoSeries ? ElementNameTable.ObsKey : ElementNameTable.SeriesKey);
-            IList<IKeyValue> attributes = null;
-            TimeFormat timeFormat = null;
-            string obsValue = null;
-            string obsConcept = null;
-
-            // Send Run ahead parser to check the next node, if it is the attributes node then process it, 
-            // Also move forward to the first obs and get the time format, if we hit the end series node, without finding any obs then stop
-            bool inSeries = true;
             string text = null;
             while (this.RunAheadParser.Read())
             {
-                XmlNodeType xmlNodeType = this.RunAheadParser.NodeType;
-                if (xmlNodeType == XmlNodeType.Element)
+                var nodeType = this.RunAheadParser.NodeType;
+                switch (nodeType)
                 {
-                    string nodeName = this.RunAheadParser.LocalName;
-
-                    if (inSeries && ElementNameTable.Attributes.Is(nodeName))
-                    {
-                        attributes = this.GetKeyValues(ElementNameTable.Attributes);
-                    }
-                    else if (!ElementNameTable.Obs.Is(nodeName))
-                    {
-                        if (!this.NoSeries)
+                    case XmlNodeType.Element:
                         {
-                            // We are no longer in a series, so we don't want to process obs attributes here
-                            inSeries = false;
+                            string nodeName = this.RunAheadParser.LocalName;
+                            if (ElementNameTable.Attributes.Is(nodeName))
+                            {
+                                IList<IKeyValue> attributes = this.GetKeyValues(ElementNameTable.Attributes);
+                                foreach (var attribute in attributes)
+                                {
+                                    this._attributesOnDatasetNode.Add(attribute.Concept, attribute.Code);
+                                }
+                            }
+                            else if (this.IsTwoPointOne)
+                            {
+                                if (ElementNameTable.Series.Is(nodeName) || ElementNameTable.Group.Is(nodeName))
+                                {
+                                    return null;
+                                }
+                            }
                         }
-                    } if TODO
 
-                        // TODO!!!
-                }
-                else if (xmlNodeType == XmlNodeType.Text)
-                {
-                    text = this.RunAheadParser.Value;
-                }
-                else if (xmlNodeType == XmlNodeType.EndElement)
-                {
-                    string nodeName = this.RunAheadParser.LocalName;
-                    if (ElementNameTable.Time.Is(nodeName))
-                    {
-                        obsConcept = text;
-                    }
+                        break;
+                    case XmlNodeType.Text:
+                        text = this.RunAheadParser.Value;
+                        break;
+                    case XmlNodeType.EndElement:
+                        string localName = this.RunAheadParser.LocalName;
+                        if (ElementNameTable.KeyFamilyRef.Is(localName))
+                        {
+                            return text;
+                        }
+
+                        if (ElementNameTable.DataSet.Is(localName))
+                        {
+                            return null;
+                        }
+
+                        break;
                 }
             }
+
+            return null;
         }
+
+        #endregion
     }
 }
