@@ -35,11 +35,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Extension
                 return reference;
             }
 
-            if ("*".Equals(reference.AgencyId) || "*".Equals(reference.MaintainableId) || "*".Equals(reference.Version))
+            if (SdmxConstants.RestWildcard.Equals(reference.AgencyId) || SdmxConstants.RestWildcard.Equals(reference.MaintainableId) || SdmxConstants.RestWildcard.Equals(reference.Version))
             {
-                string agencyId = "*".Equals(reference.AgencyId) ? null : reference.AgencyId;
-                string version = "*".Equals(reference.Version) ? null : reference.Version;
-                string id = "*".Equals(reference.MaintainableId) ? null : reference.MaintainableId;
+                string agencyId = SdmxConstants.RestWildcard.Equals(reference.AgencyId) ? null : reference.AgencyId;
+                string version = SdmxConstants.RestWildcard.Equals(reference.Version) ? null : reference.Version;
+                string id = SdmxConstants.RestWildcard.Equals(reference.MaintainableId) ? null : reference.MaintainableId;
                 if (reference.HasChildReference())
                 {
                     return new StructureReferenceImpl(agencyId, id, version, reference.TargetReference, reference.IdentifiableIds);
