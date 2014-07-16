@@ -12,6 +12,7 @@ namespace SdmxDataParserTests
 {
     using System.IO;
 
+    using Estat.Sri.SdmxDataParser.Engine;
     using Estat.Sri.SdmxDataParser.Model;
 
     using Moq;
@@ -23,8 +24,10 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.DataParser.Engine;
     using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
     using Org.Sdmxsource.Sdmx.DataParser.Factory;
+    using Org.Sdmxsource.Sdmx.DataParser.Manager;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util.Extensions;
@@ -48,6 +51,11 @@ namespace SdmxDataParserTests
         {
             this._factory = new ReadableDataLocationFactory();
         }
+
+        /// <summary>
+        /// Tests the compact data reader.
+        /// </summary>
+        /// <param name="file">The file.</param>
         [TestCase(@"tests\Data\Compact-VersionTwo.xml")]
         [TestCase(@"tests\Data\Compact-VersionTwoPointOne.xml")]
         public void TestCompactDataReader(string file)
@@ -56,6 +64,29 @@ namespace SdmxDataParserTests
             using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
             {
                 var dataReaderEngine = new CompactDataReaderEngine(sourceData, null, dsd);
+                Assert.NotNull(dataReaderEngine.Header);
+                Assert.IsTrue(dataReaderEngine.MoveNextDataset());
+                Assert.IsTrue(dataReaderEngine.MoveNextKeyable());
+                Assert.AreEqual("Q", dataReaderEngine.CurrentKey.GetKeyValue("FREQ"));
+                Assert.AreEqual("N", dataReaderEngine.CurrentKey.GetKeyValue("ADJUSTMENT"));
+                Assert.AreEqual("A", dataReaderEngine.CurrentKey.GetKeyValue("STS_ACTIVITY"));
+                Assert.IsTrue(dataReaderEngine.MoveNextObservation());
+                Assert.AreEqual("2005-Q1", dataReaderEngine.CurrentObservation.ObsTime);
+            }
+        }
+
+        /// <summary>
+        /// Tests the generic data reader.
+        /// </summary>
+        /// <param name="file">The file.</param>
+        [TestCase(@"tests\Data\Generic-VersionTwo.xml")]
+        [TestCase(@"tests\Data\Generic-VersionTwoPointOne.xml")]
+        public void TestGenericDataReader(string file)
+        {
+            IDataStructureObject dsd = BuildDsd();
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            {
+                var dataReaderEngine = new GenericDataReaderEngine(sourceData, null, dsd);
                 Assert.NotNull(dataReaderEngine.Header);
                 Assert.IsTrue(dataReaderEngine.MoveNextDataset());
                 Assert.IsTrue(dataReaderEngine.MoveNextKeyable());
@@ -80,7 +111,8 @@ namespace SdmxDataParserTests
         public void Test(string file)
         {
             IDataStructureObject dsd = BuildDsd();
-            var sdmxDataReaderFactory = new SdmxDataReaderFactory(null, null);
+            IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
+            var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
             using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
             {
                 var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, dsd, null);
