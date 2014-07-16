@@ -8,7 +8,7 @@
 // </copyright>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Estat.Sri.SdmxDataParser.Manager
+namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
     #region Using directives
 
@@ -21,7 +21,7 @@ namespace Estat.Sri.SdmxDataParser.Manager
 
 
     /// <summary>
-    /// TODO
+    /// The data writer manager 
     /// </summary>
     public interface IDataWriterManager
     {
@@ -40,8 +40,7 @@ namespace Estat.Sri.SdmxDataParser.Manager
         /// The data writer engine
         /// </returns>
         /// throws SdmxNotImplementedException if no {@link DataWriterEngine} could be found to write the requested data
-        IDataWriterEngine GetDataWriterEngine(IDataFormat dataFormat, 
-                                              Stream outPutStream);
+        IDataWriterEngine GetDataWriterEngine(IDataFormat dataFormat, Stream outPutStream);
 
         #endregion
     }

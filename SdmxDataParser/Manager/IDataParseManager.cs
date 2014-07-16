@@ -8,7 +8,7 @@
 // </copyright>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Estat.Sri.SdmxDataParser.Manager
+namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
     #region Using directives
 

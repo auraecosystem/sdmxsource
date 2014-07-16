@@ -8,7 +8,7 @@
 // </copyright>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Estat.Sri.SdmxDataParser.Engine
+namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {
     using System;
     using System.Collections.Generic;
@@ -298,10 +298,10 @@ namespace Estat.Sri.SdmxDataParser.Engine
                 throw new ArgumentNullException("dataStructure");
             }
 
-            componentIdMapping = new Dictionary<string, string>(StringComparer.Ordinal);
+            this.componentIdMapping = new Dictionary<string, string>(StringComparer.Ordinal);
             foreach (IComponent currentComponent in dataStructure.Components)
             {
-                componentIdMapping[currentComponent.Id] = GetComponentId(currentComponent);
+                this.componentIdMapping[currentComponent.Id] = this.GetComponentId(currentComponent);
             }
 
             this._keyFamilyBean = dataStructure;
@@ -712,12 +712,12 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// </param>
         protected string GetComponentId(string componentId)
         {
-            if (IsTwoPointOne)
+            if (this.IsTwoPointOne)
             {
                 return componentId;
             }
             string value;
-            if (componentIdMapping.TryGetValue(componentId, out value))
+            if (this.componentIdMapping.TryGetValue(componentId, out value))
             {
                 return value;
             }
@@ -733,7 +733,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
             {
                 return null;
             }
-            if (IsTwoPointOne)
+            if (this.IsTwoPointOne)
             {
                 return component.Id;
             }

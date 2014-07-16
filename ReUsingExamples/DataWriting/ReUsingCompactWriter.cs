@@ -12,7 +12,6 @@ namespace ReUsingExamples.DataWriting
     using System.Linq;
     using System.Xml;
 
-    using Estat.Sri.SdmxDataParser.Engine;
     using Estat.Sri.SdmxStructureMutableParser.Manager;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -22,6 +21,7 @@ namespace ReUsingExamples.DataWriting
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.DataParser.Engine;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Util.Io;
 

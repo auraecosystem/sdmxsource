@@ -8,19 +8,17 @@
 // </copyright>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Estat.Sri.SdmxDataParser.Factory
+namespace Org.Sdmxsource.Sdmx.DataParser.Factory
 {
-    using System;
     using System.IO;
-    using System.Xml;
 
-    using Estat.Sri.SdmxDataParser.Engine;
     using Estat.Sri.SdmxEdiDataWriter.Engine;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
+    using Org.Sdmxsource.Sdmx.DataParser.Engine;
 
     /// <summary>
     ///     The data writer factory.

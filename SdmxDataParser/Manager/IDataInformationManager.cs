@@ -14,12 +14,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 
     using System.Collections.Generic;
 
-    using Estat.Sri.SdmxDataParser.Model;
-
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.DataParser.Model;
 
     #endregion
 

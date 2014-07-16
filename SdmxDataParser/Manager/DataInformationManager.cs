@@ -15,8 +15,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
     using System.IO;
     using System.Xml;
 
-    using Estat.Sri.SdmxDataParser.Engine;
-    using Estat.Sri.SdmxDataParser.Model;
     using Estat.Sri.SdmxXmlConstants;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -25,6 +23,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.DataParser.Engine;
+    using Org.Sdmxsource.Sdmx.DataParser.Model;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
     using Org.Sdmxsource.Sdmx.Util.Xml;

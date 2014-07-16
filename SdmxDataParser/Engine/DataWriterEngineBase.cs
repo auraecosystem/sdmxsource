@@ -8,7 +8,7 @@
 // </copyright>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Estat.Sri.SdmxDataParser.Engine
+namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {
     using System;
     using System.Xml;
@@ -25,8 +25,6 @@ namespace Estat.Sri.SdmxDataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Date;
-
-    using Constants = Org.Sdmxsource.Sdmx.Api.Constants;
 
     /// <summary>
     ///     The data writer engine base.
@@ -162,9 +160,9 @@ namespace Estat.Sri.SdmxDataParser.Engine
                 case SdmxSchemaEnumType.VersionTwoPointOne:
                     this._isCrossSectional =
                         DimensionObject.TimeDimensionFixedId.Equals(this.DimensionAtObservation);
-                    _isFlat = this.DimensionAtObservation.Equals(Constants.DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value);
+                    this._isFlat = this.DimensionAtObservation.Equals(Api.Constants.DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value);
 
-                    if (!_isFlat)
+                    if (!this._isFlat)
                     {
                         IDimension dimension = dsd.GetDimension(this.DimensionAtObservation);
                         if (dimension == null)
@@ -327,7 +325,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// </summary>
         public void Dispose()
         {
-            if (!_disposed)
+            if (!this._disposed)
             {
                 this.Dispose(true);
                 this._disposed = true;
@@ -357,7 +355,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         protected void WriteFooter(params IFooterMessage[] footer)
         {
 	
-		    if(footer != null && footer.Length > 0 && IsTwoPointOne) 
+		    if(footer != null && footer.Length > 0 && this.IsTwoPointOne) 
             {
               
                this.WriteStartElement(new NamespacePrefixPair("http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message/footer", "footer"), 

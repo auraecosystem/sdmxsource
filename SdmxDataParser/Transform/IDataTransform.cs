@@ -8,11 +8,11 @@
 // </copyright>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Estat.Sri.SdmxDataParser.Transform
+namespace Org.Sdmxsource.Sdmx.DataParser.Transform
 {
     #region Using directives
 
-    using Estat.Sri.SdmxDataParser.Model;
+    using Org.Sdmxsource.Sdmx.DataParser.Model;
 
     #endregion
 

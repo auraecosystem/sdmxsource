@@ -8,11 +8,10 @@
 // </copyright>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Estat.Sri.SdmxDataParser.Manager
+namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
-    using Estat.Sri.SdmxDataParser.Engine;
-
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
+    using Org.Sdmxsource.Sdmx.DataParser.Engine;
 
     /// <summary>
     /// The SDMX Data Retrieval interface for writing the output to <c>SDMX v2.0</c> CrossSectional Datasets.

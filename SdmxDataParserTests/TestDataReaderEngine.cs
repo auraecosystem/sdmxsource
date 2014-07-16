@@ -12,9 +12,6 @@ namespace SdmxDataParserTests
 {
     using System.IO;
 
-    using Estat.Sri.SdmxDataParser.Engine;
-    using Estat.Sri.SdmxDataParser.Model;
-
     using Moq;
 
     using NUnit.Framework;

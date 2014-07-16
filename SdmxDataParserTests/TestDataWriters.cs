@@ -16,8 +16,6 @@ namespace SdmxDataParserTests
     using System.Linq;
     using System.Xml;
 
-    using Estat.Sri.SdmxDataParser.Engine;
-
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -32,6 +30,7 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.DataParser.Engine;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
@@ -41,7 +40,6 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.XmlHelper;
@@ -54,6 +52,10 @@ namespace SdmxDataParserTests
     {
         #region Public Methods and Operators
 
+        /// <summary>
+        /// Tests the cross sectional data writer.
+        /// </summary>
+        /// <param name="dsd">The DSD.</param>
         [TestCase("tests/v20/ESTAT+DEMOGRAPHY+2.1.xml")]
         [TestCase("tests/v20/CENSUSHUB+ESTAT+1.1_alllevels.xml")]
         [TestCase("tests/v20/EGR_1_TS+ESTAT+1.4.xml")]
@@ -61,7 +63,7 @@ namespace SdmxDataParserTests
         public void TestCrossSectionalDataWriter(string dsd)
         {
             ISdmxObjects objects;
-            FileInfo file = new FileInfo(dsd);
+            var file = new FileInfo(dsd);
             IStructureParsingManager manager = new StructureParsingManager(SdmxSchemaEnumType.Null);
             using (var readable = new FileReadableDataLocation(file))
             {
@@ -83,12 +85,11 @@ namespace SdmxDataParserTests
                         switch (component.StructureType.EnumType)
                         {
                                 case SdmxStructureEnumType.Dimension:
-                                crossWriter.WriteDataSetKeyValue(component.ConceptRef.ChildReference.Id,"DS");
+                                crossWriter.WriteDataSetKeyValue(component.ConceptRef.ChildReference.Id, "DS");
                                 break;
                                 case SdmxStructureEnumType.DataAttribute:
-                                crossWriter.WriteAttributeValue(component.ConceptRef.ChildReference.Id,"DS");
+                                crossWriter.WriteAttributeValue(component.ConceptRef.ChildReference.Id, "DS");
                                 break;
-                                
                         }
                     }
 
@@ -120,14 +121,15 @@ namespace SdmxDataParserTests
                                     {
                                         crossWriter.WriteXSGroupKeyValue(component.ConceptRef.ChildReference.Id, "DS");
                                     }
-                                    
                                 }
+
                                 break;
                             case SdmxStructureEnumType.DataAttribute:
                                 if (!component.Equals(timeFormat))
                                 {
                                     crossWriter.WriteAttributeValue(component.ConceptRef.ChildReference.Id, "DS");
                                 }
+
                                 break;
                         }
                     }
@@ -143,7 +145,6 @@ namespace SdmxDataParserTests
                             case SdmxStructureEnumType.DataAttribute:
                                 crossWriter.WriteAttributeValue(component.ConceptRef.ChildReference.Id, "DS");
                                 break;
-
                         }
                     }
 
@@ -183,6 +184,7 @@ namespace SdmxDataParserTests
                             }
                         }
                     }
+
                     crossWriter.Close();
                 }
             }
@@ -276,7 +278,7 @@ namespace SdmxDataParserTests
                 IDataStructureObject dataStructureObject = mutable.ImmutableInstance;
                 IList<IDatasetStructureReference> structures = new List<IDatasetStructureReference> { new DatasetStructureReferenceCore(dataStructureObject.AsReference) };
                 IList<IParty> receiver = new List<IParty> { new PartyCore(new List<ITextTypeWrapper>(), "ZZ9", new List<IContact>(), null) };
-                var sender = new PartyCore( new List<ITextTypeWrapper>() { new TextTypeWrapperImpl( "en", "TEST SENDER", null)}, "ZZ1", null, null);
+                var sender = new PartyCore(new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "TEST SENDER", null) }, "ZZ1", null, null);
                 IHeader header = new HeaderImpl(
                     null, 
                     structures, 
@@ -289,8 +291,8 @@ namespace SdmxDataParserTests
                     DateTime.Now, 
                     null, 
                     null,
-                    new List<ITextTypeWrapper>() { new TextTypeWrapperImpl("en", "test header name", null) },
-                    new List<ITextTypeWrapper>() { new TextTypeWrapperImpl("en", "source 1", null) }, 
+                    new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "test header name", null) },
+                    new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "source 1", null) }, 
                     receiver, 
                     sender, 
                     true);

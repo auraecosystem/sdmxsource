@@ -11,11 +11,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
 {
     using System;
 
-    using Estat.Sri.SdmxDataParser.Manager;
-
     using log4net;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.query;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Factory;
@@ -108,7 +105,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                         return new CompactDataReaderEngine(sourceData, dataflow, dsd);
                     case BaseDataFormatEnumType.Generic:
                         return new GenericDataReaderEngine(sourceData, dataflow, dsd);
-                        break;
                     case BaseDataFormatEnumType.Edi:
                         if (this._ediParseManager != null)
                         {

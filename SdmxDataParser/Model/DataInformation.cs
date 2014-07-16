@@ -8,35 +8,42 @@
 // </copyright>
 // --------------------------------------------------------------------------------------------------------------------
 
-using System.Linq;
-using System.Text;
-
-using Org.Sdmxsource.Sdmx.Api.Engine;
-using Org.Sdmxsource.Sdmx.Api.Model.Data;
-
-namespace Estat.Sri.SdmxDataParser.Model
+namespace Org.Sdmxsource.Sdmx.DataParser.Model
 {
     #region Using directives
 
     using System;
     using System.Collections.Generic;
 
+    using Org.Sdmxsource.Sdmx.Api.Engine;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data;
+
     #endregion
 
     /// <summary>
-    /// TODO
+    /// The Data Information model.
     /// </summary>
     [Serializable]
     public class DataInformation
     {
         #region Fields
 
-        private int _groups = 0;
-	    private int _keys = 0;
-	    private int _observations = 0;
+        /// <summary>
+        /// The _groups
+        /// </summary>
+        private readonly int _groups;
+
+        /// <summary>
+        /// The _keys
+        /// </summary>
+        private readonly int _keys;
+
+        /// <summary>
+        /// The _observations
+        /// </summary>
+        private readonly int _observations;
 
         #endregion
-
 
         #region Constructors and Destructors
 
@@ -48,67 +55,68 @@ namespace Estat.Sri.SdmxDataParser.Model
         /// </param>
         public DataInformation(IDataReaderEngine dre)
         {
-		    if (dre == null) {
+            if (dre == null)
+            {
                 throw new ArgumentException("No DataReaderEngine specified.");
-		    }
-		
-		    dre.Reset();
-		    ISet<string> keySet = new HashSet<string>();
-		    ISet<string> groupSet = new HashSet<string>();
-		
-		    while(dre.MoveNextKeyable()) 
+            }
+
+            dre.Reset();
+            ISet<string> keySet = new HashSet<string>();
+            ISet<string> groupSet = new HashSet<string>();
+
+            while (dre.MoveNextKeyable())
             {
                 IKeyable currentKey = dre.CurrentKey;
 
-                if (currentKey.Series) 
+                if (currentKey.Series)
                 {
-				    keySet.Add(currentKey.ShortCode);
-			    } 
-                else 
+                    keySet.Add(currentKey.ShortCode);
+                }
+                else
                 {
-				    groupSet.Add(currentKey.ShortCode);
-			    }
+                    groupSet.Add(currentKey.ShortCode);
+                }
 
-			    while(dre.MoveNextObservation()) {
-				    this._observations++;
-			    }
-		    }
+                while (dre.MoveNextObservation())
+                {
+                    this._observations++;
+                }
+            }
 
             this._keys = keySet.Count;
             this._groups = groupSet.Count;
-	    }
+        }
 
         #endregion
 
-
         #region Public Properties
-        
+
         /// <summary>
-        /// Return the number of serie's keys
+        /// Gets the number of series keys
         /// </summary>
-        public int NumberOfSeriesKeys 
+        public int NumberOfSeriesKeys
         {
             get
             {
                 return this._keys;
             }
-	    }
+        }
 
         /// <summary>
-        /// Return the number of groups
+        /// Gets the number of groups
         /// </summary>
-	    public int Groups
+        public int Groups
         {
             get
             {
                 return this._groups;
             }
-	    }
+        }
 
         /// <summary>
-        /// Return the number of observations
+        /// Gets the number of observations
         /// </summary>
-	    public int NumberOfObservations 
+        public int NumberOfObservations
         {
             get
             {
@@ -117,6 +125,5 @@ namespace Estat.Sri.SdmxDataParser.Model
         }
 
         #endregion
-
     }
 }
