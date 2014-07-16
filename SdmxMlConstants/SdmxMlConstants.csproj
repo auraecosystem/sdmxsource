@@ -47,6 +47,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Builder\IXmlReaderBuilder.cs" />
+    <Compile Include="Builder\XmlReaderBuilder.cs" />
     <Compile Include="ConcurrentNameTable.cs" />
     <Compile Include="ElementNameExtension.cs" />
     <Compile Include="NameTableCache.cs" />

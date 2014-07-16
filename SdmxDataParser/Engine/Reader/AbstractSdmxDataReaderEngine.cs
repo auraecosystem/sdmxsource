@@ -18,6 +18,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using System.Xml;
 
     using Estat.Sri.SdmxXmlConstants;
+    using Estat.Sri.SdmxXmlConstants.Builder;
 
     using log4net;
 
@@ -39,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using Org.Sdmxsource.Util.Url;
 
     /// <summary>
-    ///     The abstract sdmx data reader engine.
+    ///     The abstract SDMX data reader engine.
     /// </summary>
     public abstract class AbstractSdmxDataReaderEngine : AbstractDataReaderEngine
     {
@@ -53,6 +54,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         #endregion
 
         #region Fields
+
+        /// <summary>
+        /// The XML reader builder
+        /// </summary>
+        private readonly IXmlReaderBuilder _xmlReaderBuilder = new XmlReaderBuilder();
 
         /// <summary>
         ///     The concept automatic component unique identifier
@@ -251,7 +257,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
         }
 
-
         /// <summary>
         /// Gets a value indicating whether [no series].
         /// </summary>
@@ -297,13 +302,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             try
             {
                 this._parseInputStream = this.DataLocation.InputStream;
-                this.Parser = XmlReader.Create(
-                    this._parseInputStream, 
-                    new XmlReaderSettings { IgnoreComments = true, IgnoreProcessingInstructions = true, IgnoreWhitespace = true, NameTable = NameTableCache.Instance.NameTable });
+                this._parser = this._xmlReaderBuilder.Build(this._parseInputStream);
                 this._runAheadParserInputStream = this.DataLocation.InputStream;
-                this.RunAheadParser = XmlReader.Create(
-                    this._runAheadParserInputStream, 
-                    new XmlReaderSettings { IgnoreComments = true, IgnoreProcessingInstructions = true, IgnoreWhitespace = true, NameTable = NameTableCache.Instance.NameTable });
+                this._runAheadParser = this._xmlReaderBuilder.Build(this._runAheadParserInputStream);
                 this.Header = this.ProcessHeader();
             }
             catch (XmlException e)

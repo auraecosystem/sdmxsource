@@ -16,6 +16,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
     using System.Xml;
 
     using Estat.Sri.SdmxXmlConstants;
+    using Estat.Sri.SdmxXmlConstants.Builder;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
@@ -46,9 +47,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// </summary>
         private readonly IReportedDateEngine _reportedDateEngine;
 
+        /// <summary>
+        /// The _XML reader builder
+        /// </summary>
+        private readonly IXmlReaderBuilder _xmlReaderBuilder;
+
         #endregion
 
         #region Constructors and Destructors
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataInformationManager"/> class.
+        /// </summary>
+        public DataInformationManager() : this(null, null)
+        {
+        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DataInformationManager"/> class.
@@ -61,8 +74,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// </param>
         public DataInformationManager(IFixedConceptEngine fixedConceptEngine, IReportedDateEngine reportedDateEngine)
         {
-            this._fixedConceptEngine = fixedConceptEngine;
-            this._reportedDateEngine = reportedDateEngine;
+            this._fixedConceptEngine = fixedConceptEngine ?? new FixedConceptEngine();
+            this._reportedDateEngine = reportedDateEngine ?? new ReportedDateEngine();
+            this._xmlReaderBuilder = new XmlReaderBuilder();
         }
 
         #endregion
@@ -147,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
                         case MessageEnumType.CrossSectionalData:
                             return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.CrossSectional10));
                         case MessageEnumType.MessageGroup:
-                            BaseDataFormatEnumType dataFormat = GetMessageGroupDataFormat(sourceData);
+                            BaseDataFormatEnumType dataFormat = this.GetMessageGroupDataFormat(sourceData);
                             switch (dataFormat)
                             {
                                 case BaseDataFormatEnumType.Compact:
@@ -174,7 +188,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
                         case MessageEnumType.CrossSectionalData:
                             return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.CrossSectional20));
                         case MessageEnumType.MessageGroup:
-                            BaseDataFormatEnumType dataFormat = GetMessageGroupDataFormat(sourceData);
+                            BaseDataFormatEnumType dataFormat = this.GetMessageGroupDataFormat(sourceData);
                             switch (dataFormat)
                             {
                                 case BaseDataFormatEnumType.Compact:
@@ -245,7 +259,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         {
             using (var stream = sourceData.InputStream)
             {
-                return JumpToNode(stream, ElementNameTable.DataSet, null, true).NamespaceURI;
+                return this.JumpToNode(stream, ElementNameTable.DataSet, null, true).NamespaceURI;
             }
         }
 
@@ -262,13 +276,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <returns>
         /// The <see cref="BaseDataFormatEnumType"/>.
         /// </returns>
-        private static BaseDataFormatEnumType GetMessageGroupDataFormat(IReadableDataLocation sourceData)
+        private BaseDataFormatEnumType GetMessageGroupDataFormat(IReadableDataLocation sourceData)
         {
             using (var stream = sourceData.InputStream)
-            using (
-                var parser = XmlReader.Create(
-                    stream, 
-                    new XmlReaderSettings { IgnoreComments = true, IgnoreProcessingInstructions = true, IgnoreWhitespace = true, NameTable = NameTableCache.Instance.NameTable }))
+            using (var parser = this._xmlReaderBuilder.Build(stream))
             {
                 while (parser.Read())
                 {
@@ -326,12 +337,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <exception cref="SdmxSyntaxException">
         /// Could not find element:  + findNodeName
         /// </exception>
-        private static XmlReader JumpToNode(Stream stream, ElementNameTable findNodeName, string doNotProcessPastNodeName, bool throwException)
+        private XmlReader JumpToNode(Stream stream, ElementNameTable findNodeName, string doNotProcessPastNodeName, bool throwException)
         {
-            using (
-                var parser = XmlReader.Create(
-                    stream, 
-                    new XmlReaderSettings { IgnoreComments = true, IgnoreProcessingInstructions = true, IgnoreWhitespace = true, NameTable = NameTableCache.Instance.NameTable }))
+            using (var parser = this._xmlReaderBuilder.Build(stream))
             {
                 bool jumpToNode = StaxUtil.JumpToNode(parser, findNodeName.FastToString(), doNotProcessPastNodeName);
                 if (!jumpToNode && throwException && doNotProcessPastNodeName != null)
