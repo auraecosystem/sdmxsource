@@ -53,6 +53,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Engine\CompactDataWriterEngine.cs" />
+    <Compile Include="Engine\CrossSectionalDataReaderEngine.cs" />
     <Compile Include="Engine\CrossSectionalWriterEngine.cs" />
     <Compile Include="Engine\DataStreamWriterBase.cs" />
     <Compile Include="Engine\DataWriterEngineBase.cs" />
