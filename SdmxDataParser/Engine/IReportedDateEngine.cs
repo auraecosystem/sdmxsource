@@ -8,7 +8,7 @@
 // </copyright>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Estat.Sri.SdmxDataParser.Engine
+namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {
     #region Using directives
 
@@ -20,18 +20,16 @@ namespace Estat.Sri.SdmxDataParser.Engine
     #endregion
 
     /// <summary>
-    /// TODO
+    /// The ReportedDateEngine interface.
     /// </summary>
     public interface IReportedDateEngine
     {
         #region Public Methods and Operators
 
         /// <summary>
-        /// TODO
+        /// Gets all reported dates.
         /// </summary>
-        /// <param name="dataReaderEngine">
-        /// The data reader engine
-        /// </param>
+        /// <param name="dataReaderEngine">The data reader engine</param>
         /// <returns>
         /// The reported dates
         /// </returns>

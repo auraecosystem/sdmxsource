@@ -56,6 +56,7 @@
     <Compile Include="Engine\CrossSectionalWriterEngine.cs" />
     <Compile Include="Engine\DataStreamWriterBase.cs" />
     <Compile Include="Engine\DataWriterEngineBase.cs" />
+    <Compile Include="Engine\FixedConceptEngine.cs" />
     <Compile Include="Engine\GenericDataWriterEngine.cs" />
     <Compile Include="Engine\ICrossSectionalWriterEngine.cs" />
     <Compile Include="Engine\IDataValidationEngine.cs" />
@@ -66,8 +67,10 @@
     <Compile Include="Engine\Reader\AbstractWrapperedDataReaderEngine.cs" />
     <Compile Include="Engine\Reader\CompactDataReaderEngine.cs" />
     <Compile Include="Engine\Reader\GenericDataReaderEngine.cs" />
+    <Compile Include="Engine\ReportedDateEngine.cs" />
     <Compile Include="Factory\DataWriterFactory.cs" />
     <Compile Include="Factory\SdmxDataReaderFactory.cs" />
+    <Compile Include="Manager\DataInformationManager.cs" />
     <Compile Include="Manager\DataWriterManager.cs" />
     <Compile Include="Manager\IDataInformationManager.cs" />
     <Compile Include="Manager\IDataParseManager.cs" />

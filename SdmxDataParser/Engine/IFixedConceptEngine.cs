@@ -8,7 +8,7 @@
 // </copyright>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Estat.Sri.SdmxDataParser.Engine
+namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {
     #region Using directives
 
@@ -20,14 +20,15 @@ namespace Estat.Sri.SdmxDataParser.Engine
     #endregion
 
     /// <summary>
-    /// TODO
+    /// The fixed concept engine interface.
     /// </summary>
+    /// <remarks>No documentation exists in Java master version.</remarks>
     public interface IFixedConceptEngine
     {
         #region Public Methods and Operators
 
         /// <summary>
-        /// TODO
+        /// Gets the fixed concepts.
         /// </summary>
         /// <param name="dre">
         /// The data reader engine
@@ -38,7 +39,7 @@ namespace Estat.Sri.SdmxDataParser.Engine
         /// <param name="includeAttributes">
         /// The include attributes
         /// </param>
-        /// <returns></returns>
+        /// <returns>The list of key values</returns>
         IList<IKeyValue> GetFixedConcepts(IDataReaderEngine dre, bool includeObs, bool includeAttributes);
 
         #endregion

@@ -15,6 +15,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
 
     using log4net;
 
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.query;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Factory;
@@ -23,6 +24,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
+    using Org.Sdmxsource.Sdmx.DataParser.Manager;
     using Org.Sdmxsource.Sdmx.DataParser.Properties;
     using Org.Sdmxsource.Sdmx.EdiParser.Manager;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
@@ -105,6 +107,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                     case BaseDataFormatEnumType.Compact:
                         return new CompactDataReaderEngine(sourceData, dataflow, dsd);
                     case BaseDataFormatEnumType.Generic:
+                        return new GenericDataReaderEngine(sourceData, dataflow, dsd);
                         break;
                     case BaseDataFormatEnumType.Edi:
                         if (this._ediParseManager != null)

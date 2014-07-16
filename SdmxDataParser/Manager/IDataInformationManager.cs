@@ -8,7 +8,7 @@
 // </copyright>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Estat.Sri.SdmxDataParser.Manager
+namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
     #region Using directives
 
@@ -50,7 +50,7 @@ namespace Estat.Sri.SdmxDataParser.Manager
         /// <returns>
         /// The target namespace of the dataset
         /// </returns>
-	    string GetTargetNamepace(IReadableDataLocation sourceData);
+        string GetTargetNamepace(IReadableDataLocation sourceData);
 
         /// <summary>
         /// Returns DataInformation about the data, this processes the entire dataset to give an overview of what is in the dataset.
@@ -61,43 +61,43 @@ namespace Estat.Sri.SdmxDataParser.Manager
         /// <returns>
         /// The DataInformation
         /// </returns>
-	    DataInformation GetDataInformation(IDataReaderEngine dre);
-	
-	    /// <summary>
-	    /// Returns an ordered list of all the unique dates for each time format in the dataset.
-	    /// <p/>
-	    /// This list is ordered with the earliest date first.
-	    /// <p/>
-	    /// This method will call <code>reset()</code> on the dataReaderEngine before and after the 
-	    /// information has been gathered
-	    /// </summary>
-	    /// <param name="dataReaderEngine">
-	    /// The data reader engine
-	    /// </param>
-	    /// <returns>
-	    /// The idictionary of time format to the list of dates that are contained for the time format
-	    /// </returns>
-	    IDictionary<TimeFormat, IList<string>> GetAllReportedDates(IDataReaderEngine dataReaderEngine);
-	
-	    /// <summary>
-	    /// Returns a list of dimension - value pairs where there is only a single value in the data for the dimension.  For example if the entire
-	    /// dataset had FREQ=A then one of the returned KeyValue pairs would be FREQ,A.  If FREQ=A and Q this would not be returned.
-	    /// <p/>
-	    /// <b>Note : an initial call to DataReaderEngine.reset will be made</b>
-	    /// </summary>
-	    /// <param name="dre">
-	    /// The data reader engine
-	    /// </param>
-	    /// <param name="includeObs">
-	    /// The include observation
-	    /// </param>
-	    /// <param name="includeAttributes">
-	    /// If true will also report the attributes that have only one value in the entire dataset
-	    /// </param>
-	    /// <returns>
-	    /// The list of dimension
-	    /// </returns>
-	    IList<IKeyValue> GetFixedConcepts(IDataReaderEngine dre, bool includeObs, bool includeAttributes);
+        DataInformation GetDataInformation(IDataReaderEngine dre);
+
+        /// <summary>
+        /// Returns an ordered list of all the unique dates for each time format in the dataset.
+        /// <p/>
+        /// This list is ordered with the earliest date first.
+        /// <p/>
+        /// This method will call <code>reset()</code> on the dataReaderEngine before and after the 
+        /// information has been gathered
+        /// </summary>
+        /// <param name="dataReaderEngine">
+        /// The data reader engine
+        /// </param>
+        /// <returns>
+        /// The dictionary of time format to the list of dates that are contained for the time format
+        /// </returns>
+        IDictionary<TimeFormat, IList<string>> GetAllReportedDates(IDataReaderEngine dataReaderEngine);
+
+        /// <summary>
+        /// Returns a list of dimension - value pairs where there is only a single value in the data for the dimension.  For example if the entire
+        /// dataset had FREQ=A then one of the returned KeyValue pairs would be FREQ,A.  If FREQ=A and Q this would not be returned.
+        /// <p/>
+        /// <b>Note : an initial call to DataReaderEngine.reset will be made</b>
+        /// </summary>
+        /// <param name="dre">
+        /// The data reader engine
+        /// </param>
+        /// <param name="includeObs">
+        /// The include observation
+        /// </param>
+        /// <param name="includeAttributes">
+        /// If true will also report the attributes that have only one value in the entire dataset
+        /// </param>
+        /// <returns>
+        /// The list of dimension
+        /// </returns>
+        IList<IKeyValue> GetFixedConcepts(IDataReaderEngine dre, bool includeObs, bool includeAttributes);
 
         #endregion
     }

@@ -13,14 +13,49 @@ namespace Org.Sdmxsource.Util.Xml
     using System;
     using System.Xml;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Util;
 
     /// <summary>
     ///  Utility class providing helper methods to aid with XML.
     /// </summary>
-    public class XmlUtil
+    public static class XmlUtil
     {
         #region Public Methods and Operators
+
+        /// <summary>
+        /// Gets the root node of the XML file..
+        /// </summary>
+        /// <param name="sourceData">The source data.</param>
+        /// <returns>The root node</returns>
+        public static string GetRootNode(IReadableDataLocation sourceData)
+        {
+            try
+            {
+                var xmlReaderSettings = new XmlReaderSettings { IgnoreComments = true, IgnoreProcessingInstructions = true, IgnoreWhitespace = true };
+                using (var stream = sourceData.InputStream)
+                using (var parser = XmlReader.Create(stream, xmlReaderSettings))
+                {
+                    while (parser.Read())
+                    {
+                        switch (parser.NodeType)
+                        {
+                            case XmlNodeType.Element:
+                                {
+                                    return parser.LocalName;
+                                }
+                        }
+                    }
+                }
+
+                return null;
+            }
+            catch (XmlException e)
+            {
+                throw new SdmxSyntaxException(e, ExceptionCode.XmlParseException);
+            }
+        }
 
         /// <summary>
         /// Formats the specified XML String so it has indentation

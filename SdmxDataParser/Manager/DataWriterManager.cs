@@ -8,13 +8,14 @@
 // </copyright>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace Estat.Sri.SdmxDataParser.Manager
+namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
     #region Using directives
 
     using System.IO;
 
     using Estat.Sri.SdmxDataParser.Factory;
+    using Estat.Sri.SdmxDataParser.Manager;
 
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Exception;
