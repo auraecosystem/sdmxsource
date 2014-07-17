@@ -1,34 +1,64 @@
-﻿// -----------------------------------------------------------------------
+﻿// --------------------------------------------------------------------------------------------------------------------
 // <copyright file="CrossSectionalDataReaderEngine.cs" company="Eurostat">
 //   Date Created : 2014-07-16
-//   Copyright (c) 2014 by the European   Commission, represented by Eurostat.   All rights reserved.
-// 
-//   Licensed under the European Union Public License (EUPL) version 1.1. 
-//   If you do not accept this license, you are not allowed to make any use of this file.
+//   //   Copyright (c) 2014 by the European   Commission, represented by Eurostat.   All rights reserved.
+//   //   Licensed under the European Union Public License (EUPL) version 1.1. 
+//   //   If you do not accept this license, you are not allowed to make any use of this file.
 // </copyright>
-// -----------------------------------------------------------------------
+// <summary>
+//   Data reader of data in Cross Sectional format.
+//   The Reader is expected to be used by calling first
+//   <see cref="MoveNextDataSet"/>(), then <see cref="MoveNextKeyable"/>() , getNextKey(), then for each <c>Keyable</c> <see cref="MoveNextObservation"/>(),
+//   getNextObservation()
+//   e.g.
+//   <code lang="csharp">
+//   IDataReaderEngine reader = new CrossSectionalDataReaderEngine(datalocation, dsd, dataflow);
+//   reader.MoveNextDataSet();
+//   while (reader.MoveNextKeyable()) {
+//   IKeyable key = GetNextKey();
+//   use key ...
+//   while (reader.MoveNextObservation()) {
+//   IObservation obs = reader.GetNextObservation();
+//   use observation ...
+//   }
+//   }
+//   </code>
+//   Ported/Based on the Java version CrossSectionalDataReaderEngine written by Mihaela Munteanu.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 {
+    using System;
     using System.Collections.Generic;
     using System.IO;
+    using System.Linq;
     using System.Xml;
 
+    using Estat.Sri.SdmxXmlConstants;
     using Estat.Sri.SdmxXmlConstants.Builder;
 
+    using log4net;
+
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.DataParser.Manager;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+    using Org.Sdmxsource.Util.Io;
 
     /// <summary>
-    /// Data reader of data in Cross Sectional format.
-    /// The Reader is expected to be used by calling first 
-    /// moveNextDataSet(), then moveNextKeyable() , getNextKey(), then for each Keyable moveNextObservation(), getNextObservation()
-    /// e.g.
-    /// <code lang="csharp">
+    ///     Data reader of data in Cross Sectional format.
+    ///     The Reader is expected to be used by calling first
+    ///     <see cref="MoveNextDataset"/>(), then <see cref="MoveNextKeyable"/>() , getNextKey(), then for each <see cref="IKeyable"/> <see cref="MoveNextObservation"/>(),
+    ///     getNextObservation()
+    ///     e.g.
+    ///     <code lang="csharp">
     ///       IDataReaderEngine reader = new CrossSectionalDataReaderEngine(datalocation, dsd, dataflow);
     ///       reader.MoveNextDataSet();
     ///       while (reader.MoveNextKeyable()) {
@@ -40,96 +70,129 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     ///        }
     ///     }  
     ///  </code>
-    /// Ported/Based on the Java version CrossSectionalDataReaderEngine written by Mihaela Munteanu.
+    ///     Ported/Based on the Java version CrossSectionalDataReaderEngine written by <c>Mihaela Munteanu</c>. 
     /// </summary>
     public class CrossSectionalDataReaderEngine : IDataReaderEngine
     {
-        private readonly IXmlReaderBuilder _xmlReaderBuilder;
+        #region Static Fields
 
-        /// <summary> The Readable source to be parsed </summary>
-        private IReadableDataLocation dataLocation;
+        /// <summary>
+        ///     The _log
+        /// </summary>
+        private static readonly ILog _log = LogManager.GetLogger(typeof(CrossSectionalDataReaderEngine));
 
-        /// <summary> The given Dataflow </summary>
-        private IDataflowObject dataflow;
+        #endregion
 
-        /// <summary> The given Data Structure </summary>
-        private IDataStructureObject dsd;
+        #region Fields
+        /// <summary> The measure dimensions concepts available from DSD</summary>
+        private readonly List<string> _availableCrossSectionalMeasures = new List<string>();
 
-        /// <summary> Input Stream used for getting the current Items </summary>
-        private Stream inputStream;
+        /// <summary>
+        ///     List with available dimensions from the DSD.
+        ///     If an attribute from item tag is not in this list it is considered an attribute of the artefact.
+        /// </summary>
+        private readonly List<string> _availableDimensions = new List<string>();
 
-        /// <summary> Stream Reader used for getting the current Items </summary>
-        private XmlReader parser;
-
-        /// <summary> Input Stream used for checking ahead moveNext Items </summary>
-        private Stream runAheadInputStream;
-
-        /// <summary> Stream Reader for checking ahead moveNext Items </summary>
-        private XmlReader runAheadParser;
+        /// <summary> The measure dimensions concepts available from DSD</summary>
+        private readonly List<string> _availableMeasureDimensions = new List<string>();
 
         /// <summary> Dictionary with DataSet Attributes e.g. ("TAB_NUM","RQFI05V1"), ("REV_NUM", "1") </summary>
-        private Dictionary<string, string> dataSetAttributes = new Dictionary<string, string>();
+        private readonly Dictionary<string, string> _dataSetAttributes = new Dictionary<string, string>();
 
         /// <summary> Dictionary with DataSet concepts and values if there are any </summary>
-        private Dictionary<string, string> dataSetConcepts = new Dictionary<string, string>();
+        private readonly Dictionary<string, string> _dataSetConcepts = new Dictionary<string, string>();
 
+        /// <summary> The given Dataflow </summary>
+        private readonly IDataflowObject _dataflow;
+
+        /// <summary> The given Data Structure </summary>
+        private readonly ICrossSectionalDataStructureObject _dsd;
 
         /// <summary> Dictionary with Group Attributes if there are any </summary>
-        private Dictionary<string, string> groupAttributes = new Dictionary<string, string>();
+        private readonly Dictionary<string, string> _groupAttributes = new Dictionary<string, string>();
 
         /// <summary> Dictionary with Group concepts and values e.g. ("FREQ","A"), ("COUNTRY","DK") </summary>
-        private Dictionary<string, string> groupConcepts = new Dictionary<string, string>();
+        private readonly Dictionary<string, string> _groupConcepts = new Dictionary<string, string>();
 
-        /// <summary> Dictionary with Section Attributes e.g. (UNIT_MULT,"0"), (DECI,"0"), (UNIT,"PERS") </summary>
-        private Dictionary<string, string> sectionAttributes = new Dictionary<string, string>();
+        /// <summary>
+        ///     The header bean.
+        /// </summary>
+        private readonly IHeader _headerBean;
 
-        /// <summary> Dictionary with Section concepts and values e.g. ("FREQ","A"), ("COUNTRY","DK") </summary>
-        private Dictionary<string, string> sectionConcepts = new Dictionary<string, string>();
+        /// <summary> Input Stream used for getting the current Items </summary>
+        private readonly Stream _inputStream;
 
         /// <summary> Dictionary with Observation Attributes e.g. ("OBS_STATUS","A") </summary>
-        private Dictionary<string, string> observationAttributes = new Dictionary<string, string>();
+        private readonly Dictionary<string, string> _observationAttributes = new Dictionary<string, string>();
 
         /// <summary> Dictionary with Observation concepts and values e.g. ("SEX", "F"), ("CAS", "003" ) </summary>
-        private Dictionary<string, string> observationConcepts = new Dictionary<string, string>();
+        private readonly Dictionary<string, string> _observationConcepts = new Dictionary<string, string>();
 
-        /// <summary> List with available dimesions from the dsd. 
-        ///      If an attribute from item tag is not in this list it is considered an attribute of the artefact. 
-        /// </summary>
-        private List<string> availableDimensions = new List<string>();
-
-        /// <summary> The measure dimensions concepts available from DSD</summary>
-        private List<string> availableMeasureDimensions = new List<string>();
-
-        /// <summary> The measure dimensions concepts available from DSD</summary>
-        private IList<string> availableCrossSectionalMeasures = new List<string>();
+        /// <summary> Stream Reader used for getting the current Items </summary>
+        private readonly XmlReader _parser;
 
         /// <summary> The primary measure dimension </summary>
-        private string primaryMeasure;
+        private readonly string _primaryMeasure;
 
-        /// <summary> The value of observation as it is read from parser </summary>
-        private string observationValue;
+        /// <summary> Input Stream used for checking ahead moveNext Items </summary>
+        private readonly Stream _runAheadInputStream;
 
-        /// <summary> If there are Cross Sectional measures then observation tag looks like this: <PJANT value="34444" SEX="F"/> </summary>     
-        private string crossSectionalObservation;
+        /// <summary> Stream Reader for checking ahead moveNext Items </summary>
+        private readonly XmlReader _runAheadParser;
 
+        /// <summary> Dictionary with Section Attributes e.g. (UNIT_MULT,"0"), (DECI,"0"), (UNIT,"PERS") </summary>
+        private readonly Dictionary<string, string> _sectionAttributes = new Dictionary<string, string>();
+
+        /// <summary> Dictionary with Section concepts and values e.g. ("FREQ","A"), ("COUNTRY","DK") </summary>
+        private readonly Dictionary<string, string> _sectionConcepts = new Dictionary<string, string>();
+
+        /// <summary>
+        ///     The _object retrieval.
+        /// </summary>
         private ISdmxObjectRetrievalManager _objectRetrieval;
 
+        /// <summary>
+        ///     If there are Cross Sectional measures then observation tag looks like this: <PJANT value="34444" SEX="F" />
+        /// </summary>
+        private string _crossSectionalObservation;
 
-        private IObservation currentObs;
-        private IKeyable currentKey;
+        /// <summary>
+        ///     The current key.
+        /// </summary>
+        private IKeyable _currentKey;
 
-        private IHeader headerBean;
+        /// <summary>
+        /// The _current observation.
+        /// </summary>
+        private IObservation _currentObs;
 
-        /// <summary> Flag to see if the Observation is built when Keyable is processed </summary>
-        private bool observationSetFromKeyable = false;
+        /// <summary> The Readable source to be parsed </summary>
+        private IReadableDataLocation _dataLocation;
+
+        /// <summary> Flag to see if the Observation is built when <c>Keyable</c> is processed </summary>
+        private bool _observationSetFromKeyable;
+
+        /// <summary> The value of observation as it is read from parser </summary>
+        private string _observationValue;
+
+        #endregion
+
+        #region Constructors and Destructors
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CrossSectionalDataReaderEngine"/> class.
         /// </summary>
-        /// <param name="dataLocation">The data location.</param>
-        /// <param name="dsd">The DSD. giving the ability to retrieve DSDs for the datasets this reader engine is reading.  This can be null if there is only one relevant DSD - in which case the default DSD should be provided</param>
-        /// <param name="dataflow">The dataflow.</param>
-        public CrossSectionalDataReaderEngine(IReadableDataLocation dataLocation, IDataStructureObject dsd, IDataflowObject dataflow)
+        /// <param name="dataLocation">
+        /// The data location.
+        /// </param>
+        /// <param name="dsd">
+        /// The DSD. giving the ability to retrieve DSDs for the datasets this reader engine is reading.  This
+        ///     can be null if there is only one relevant DSD - in which case the default DSD should be provided
+        /// </param>
+        /// <param name="dataflow">
+        /// The dataflow.
+        /// </param>
+        public CrossSectionalDataReaderEngine(IReadableDataLocation dataLocation, ICrossSectionalDataStructureObject dsd, IDataflowObject dataflow)
             : this(dataLocation, null, dsd, dataflow)
         {
         }
@@ -137,59 +200,81 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <summary>
         /// Initializes a new instance of the <see cref="CrossSectionalDataReaderEngine"/> class.
         /// </summary>
-        /// <param name="dataLocation">The data location.</param>
-        /// <param name="objectRetrieval">The object retrieval.</param>
-        /// <param name="dsd">The DSD. giving the ability to retrieve DSDs for the datasets this reader engine is reading.  This can be null if there is only one relevant DSD - in which case the default DSD should be provided</param>
-        /// <param name="dataflow">The dataflow.</param>
-        public CrossSectionalDataReaderEngine(IReadableDataLocation dataLocation, ISdmxObjectRetrievalManager objectRetrieval, IDataStructureObject dsd, IDataflowObject dataflow)
+        /// <param name="dataLocation">
+        /// The data location.
+        /// </param>
+        /// <param name="objectRetrieval">
+        /// The object retrieval.
+        /// </param>
+        /// <param name="dsd">
+        /// The DSD. giving the ability to retrieve DSDs for the datasets this reader engine is reading.  This
+        ///     can be null if there is only one relevant DSD - in which case the default DSD should be provided
+        /// </param>
+        /// <param name="dataflow">
+        /// The dataflow.
+        /// </param>
+        public CrossSectionalDataReaderEngine(IReadableDataLocation dataLocation, ISdmxObjectRetrievalManager objectRetrieval, ICrossSectionalDataStructureObject dsd, IDataflowObject dataflow)
         {
-            this._xmlReaderBuilder = new XmlReaderBuilder();
+            IXmlReaderBuilder xmlBuilder = new XmlReaderBuilder();
+            if (objectRetrieval == null && dsd == null)
+            {
+                throw new ArgumentException("AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a IDataStructureObject to be able to interpret the structures");
+            }
+
             this._objectRetrieval = objectRetrieval;
-            this.dataLocation = dataLocation;
-            this.dsd = dsd;
-            this.dataflow = dataflow;
+            this._dataLocation = dataLocation;
+            this._dsd = dsd;
+            this._dataflow = dataflow;
 
-            this.inputStream = dataLocation.InputStream;
-            this.parser = this._xmlReaderBuilder.Build(this.inputStream);
-            this.runAheadInputStream = dataLocation.InputStream;
-            this.runAheadParser = this._xmlReaderBuilder.Build(this.runAheadInputStream);
+            try
+            {
+                this._inputStream = dataLocation.InputStream;
+                this._parser = xmlBuilder.Build(this._inputStream);
+                this._runAheadInputStream = dataLocation.InputStream;
+                this._runAheadParser = xmlBuilder.Build(this._runAheadInputStream);
 
+                IHeaderRetrievalManager headerRetrievalManager = new DataHeaderRetrievalManager(this._parser, dsd);
+                this._headerBean = headerRetrievalManager.Header;
+            }
+            catch (XmlException e)
+            {
+                _log.Error("While reseting the reader and processing the header", e);
+                this.Close();
+                throw;
+            }
+
+            this._availableDimensions.AddRange(dsd.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.TimeDimension).Select(dimension => dimension.Id));
+            this._availableMeasureDimensions.AddRange(dsd.GetDimensions(SdmxStructureEnumType.MeasureDimension).Select(dimension => dimension.Id));
+            this._availableCrossSectionalMeasures.AddRange(dsd.CrossSectionalMeasures.Select(measure => measure.Id));
+            this._primaryMeasure = dsd.PrimaryMeasure.Id;
         }
 
+        #endregion
+
+        #region Public Properties
+
         /// <summary>
-        ///     Gets the header information for the current dataset.  This may contain references to the data structure, dataflow, or provision agreement that this data is for
+        ///     Gets the header information for the current dataset.  This may contain references to the data structure, dataflow,
+        ///     or provision agreement that this data is for
         /// </summary>
         /// <value> </value>
         public IDatasetHeader CurrentDatasetHeader
         {
             get
             {
-                throw new System.NotImplementedException();
+                throw new NotImplementedException();
             }
         }
 
         /// <summary>
-        ///     Gets the current Keyable entry in the dataset, if there has been no initial call to moveNextKeyable, then null will be returned.
+        ///     Gets the current <see cref="IKeyable" /> entry in the dataset, if there has been no initial call to
+        ///     <see cref="MoveNextKeyable"/>, then null will be returned.
         /// </summary>
-        /// <value> </value>
         public IKeyable CurrentKey
         {
             get
             {
-                throw new System.NotImplementedException();
-            }
-        }
-
-        /// <summary>
-        /// Gets the dataflow that this reader engine is currently reading data for.
-        /// This is not guaranteed to return a DataflowBean, as it may be unknown or not applicable, in this case null will be returned
-        /// Note this will return null unless there has been a call to moveNextDataset(), this Dataflow returned by this method call may change when reading a new dataset
-        /// </summary>
-        public IDataflowObject Dataflow
-        {
-            get
-            {
-                throw new System.NotImplementedException();
+                return this._currentKey;
             }
         }
 
@@ -198,10 +283,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         ///     <p />
         ///     Gets null if any of the following conditions are met:
         ///     <ul>
-        ///         <li><see cref="IDataReaderEngine.CurrentKey"/> returns null</li>
-        ///         <li><see cref="IDataReaderEngine.CurrentKey"/> returns a Key-able which defines a GroupKey</li>
-        ///         <li><see cref="IDataReaderEngine.MoveNextKeyable"/> has been called with no subsequent call to <see cref="IDataReaderEngine.MoveNextObservation"/></li>
-        ///         <li><see cref="IDataReaderEngine.MoveNextObservation"/> was called and returned false</li>
+        ///         <li><see cref="IDataReaderEngine.CurrentKey" /> returns null</li>
+        ///         <li><see cref="IDataReaderEngine.CurrentKey" /> returns a Key-able which defines a GroupKey</li>
+        ///         <li>
+        ///             <see cref="IDataReaderEngine.MoveNextKeyable" /> has been called with no subsequent call to
+        ///             <see cref="IDataReaderEngine.MoveNextObservation" />
+        ///         </li>
+        ///         <li><see cref="IDataReaderEngine.MoveNextObservation" /> was called and returned false</li>
         ///     </ul>
         /// </summary>
         /// <value> the next observation value </value>
@@ -209,21 +297,37 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                throw new System.NotImplementedException();
+                return this._currentObs;
             }
         }
 
         /// <summary>
         ///     Gets the data structure definition that this reader engine is currently reading data for
         ///     <p />
-        ///     Note this will return null unless there has been a call to moveNextDataset(), this KeyFamily returned by this method call may change when reading a new dataset
+        ///     Note this will return null unless there has been a call to <see cref="MoveNextDataset"/>(), this KeyFamily returned by this
+        ///     method call may change when reading a new dataset
         /// </summary>
         /// <value> </value>
         public IDataStructureObject DataStructure
         {
             get
             {
-                throw new System.NotImplementedException();
+                return this._dsd;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the dataflow that this reader engine is currently reading data for.
+        ///     This is not guaranteed to return a DataflowBean, as it may be unknown or not applicable, in this case null will be
+        ///     returned
+        ///     Note this will return null unless there has been a call to <see cref="MoveNextDataset"/>(), this Dataflow returned by this method
+        ///     call may change when reading a new dataset
+        /// </summary>
+        public IDataflowObject Dataflow
+        {
+            get
+            {
+                return this._dataflow;
             }
         }
 
@@ -235,7 +339,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                throw new System.NotImplementedException();
+                throw new NotImplementedException();
             }
         }
 
@@ -249,24 +353,25 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                throw new System.NotImplementedException();
+                throw new NotImplementedException();
             }
         }
 
         /// <summary>
-        ///     Gets the header of the datasource that this reader engine is reading data for.  The header is related to the message and not an individual dataset
+        ///     Gets the header of the data-source that this reader engine is reading data for.  The header is related to the
+        ///     message and not an individual dataset
         /// </summary>
         /// <value> </value>
         public IHeader Header
         {
             get
             {
-                throw new System.NotImplementedException();
+                return this._headerBean;
             }
         }
 
         /// <summary>
-        ///     Gets the current Keyable index the iterator position is at within the Data Set
+        ///     Gets the current <c>Keyable</c> index the iterator position is at within the Data Set
         ///     <p />
         ///     Index starts at -1 - (no Keys have been Read)
         /// </summary>
@@ -274,12 +379,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                throw new System.NotImplementedException();
+                throw new NotImplementedException();
             }
         }
 
         /// <summary>
-        ///     Gets the current Observation index the iterator position is at within the current Keyable being read.
+        ///     Gets the current Observation index the iterator position is at within the current <c>Keyable</c> being read.
         ///     <p />
         ///     Index starts at -1 (no observations have been read - meaning getCurrentObservation() will return null
         /// </summary>
@@ -288,33 +393,40 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                throw new System.NotImplementedException();
+                throw new NotImplementedException();
             }
         }
 
         /// <summary>
-        /// Gets the provision agreement that this data is for.
+        ///     Gets the provision agreement that this data is for.
         /// </summary>
         /// <value>
-        /// The provision agreement.
+        ///     The provision agreement.
         /// </value>
-        /// <remarks>This is not guaranteed to return a ProvisionAgreementBean, as it may be unknown or not applicable, in this case null will be returned
-        /// Note this will return null unless there has been a call to <see cref="IDataReaderEngine.MoveNextDataset"/>, this Provision Agreement returned by this method call may change when reading a new dataset
+        /// <remarks>
+        ///     This is not guaranteed to return a ProvisionAgreementBean, as it may be unknown or not applicable, in this case
+        ///     null will be returned
+        ///     Note this will return null unless there has been a call to <see cref="IDataReaderEngine.MoveNextDataset" />, this
+        ///     Provision Agreement returned by this method call may change when reading a new dataset
         /// </remarks>
         public IProvisionAgreementObject ProvisionAgreement
         {
             get
             {
-                throw new System.NotImplementedException();
+                throw new NotImplementedException();
             }
         }
+
+        #endregion
+
+        #region Public Methods and Operators
 
         /// <summary>
         ///     Closes the reader engine, and releases all resources.
         /// </summary>
         public void Close()
         {
-            throw new System.NotImplementedException();
+            this.Dispose();
         }
 
         /// <summary>
@@ -325,7 +437,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public void CopyToOutputStream(Stream outputStream)
         {
-            throw new System.NotImplementedException();
+            StreamUtil.CopyStream(this._dataLocation.InputStream, outputStream);
         }
 
         /// <summary>
@@ -336,7 +448,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </returns>
         public IDataReaderEngine CreateCopy()
         {
-            throw new System.NotImplementedException();
+            return new CrossSectionalDataReaderEngine(this._dataLocation, this._dsd, this._dataflow);
+        }
+
+        /// <summary>
+        ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        /// </summary>
+        public void Dispose()
+        {
+            this.Dispose(true);
         }
 
         /// <summary>
@@ -347,7 +467,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </returns>
         public bool MoveNextDataset()
         {
-            throw new System.NotImplementedException();
+            return true;
         }
 
         /// <summary>
@@ -358,7 +478,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </returns>
         public bool MoveNextKeyable()
         {
-            throw new System.NotImplementedException();
+            // TODO inherit AbstractDataReaderEngine
+            try
+            {
+                this.ResetObservationFields();
+                return this.MoveNextKeyableInternal();
+            }
+            catch (XmlException e)
+            {
+                throw new SdmxSyntaxException("Error while trying to get Next <c>Keyable</c> from data source", e);
+            }
         }
 
         /// <summary>
@@ -367,15 +496,368 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <returns> true if series has more observation values </returns>
         public bool MoveNextObservation()
         {
-            throw new System.NotImplementedException();
+            try
+            {
+                return this.MoveNextObservationInternal();
+            }
+            catch (XmlException e)
+            {
+                throw new SdmxException("Error while trying to get Next Observation from data source", e);
+            }
         }
 
         /// <summary>
-        ///     Moves the read position back to the start of the Data Set (<see cref="IDataReaderEngine.KeyablePosition"/> moved back to -1)
+        ///     Moves the read position back to the start of the Data Set (<see cref="IDataReaderEngine.KeyablePosition" /> moved
+        ///     back to -1)
         /// </summary>
         public void Reset()
         {
-            throw new System.NotImplementedException();
+            throw new NotImplementedException();
         }
+
+        #endregion
+
+        #region Methods
+
+        /// <summary>
+        /// Releases unmanaged and - optionally - managed resources.
+        /// </summary>
+        /// <param name="managed">
+        /// <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
+        ///     unmanaged resources.
+        /// </param>
+        protected virtual void Dispose(bool managed)
+        {
+            if (managed)
+            {
+                this.CloseStreams();
+                if (this._dataLocation != null)
+                {
+                    this._dataLocation.Close();
+                    this._dataLocation = null;
+                }
+            }
+        }
+
+        /// <summary>
+        ///     Moves the next <see cref="IKeyable"/>.
+        /// </summary>
+        /// <returns>true if there is a next <see cref="IKeyable"/>.</returns>
+        protected bool MoveNextKeyableInternal()
+        {
+            while (this._runAheadParser.Read())
+            {
+                switch (this._runAheadParser.NodeType)
+                {
+                    case XmlNodeType.Element:
+                        {
+                            string nodeName = this._runAheadParser.LocalName;
+
+                            if (ElementNameTable.DataSet.Is(nodeName))
+                            {
+                                this.ProcessAttributes(this._dataSetConcepts, this._dataSetAttributes);
+                            }
+                            else if (ElementNameTable.Group.Is(nodeName))
+                            {
+                                this.ProcessAttributes(this._groupConcepts, this._groupAttributes);
+                            }
+                            else if (ElementNameTable.Section.Is(nodeName))
+                            {
+                                this.ProcessAttributes(this._sectionConcepts, this._sectionAttributes);
+                            }
+                            else if (this.IsMeasureNode(nodeName))
+                            {
+                                this.ProcessObservation(nodeName);
+
+                                this.BuildCurrentKey();
+                                this.BuildCurrentObservation();
+                                this._observationSetFromKeyable = true;
+                                return true;
+                            }
+                        }
+
+                        break;
+
+                    case XmlNodeType.EndElement:
+                        {
+                            string nodeName = this._runAheadParser.LocalName;
+                            if (this._observationValue != null)
+                            {
+                                if (ElementNameTable.Section.Is(nodeName) || ElementNameTable.Group.Is(nodeName) || ElementNameTable.DataSet.Is(nodeName))
+                                {
+                                    return false;
+                                }
+                            }
+
+                            if (ElementNameTable.CrossSectionalData.Is(nodeName))
+                            {
+                                return false;
+                            }
+                        }
+
+                        break;
+                }
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        ///     The move next observation internal.
+        /// </summary>
+        /// <returns>
+        ///     The <see cref="bool" />.
+        /// </returns>
+        protected bool MoveNextObservationInternal()
+        {
+            if (this._observationSetFromKeyable)
+            {
+                this._observationSetFromKeyable = false;
+                return true;
+            }
+
+            if (this._crossSectionalObservation == null)
+            {
+                return false;
+            }
+
+            while (this._runAheadParser.Read())
+            {
+                switch (this._runAheadParser.NodeType)
+                {
+                    case XmlNodeType.Element:
+                        {
+                            string nodeName = this._runAheadParser.LocalName;
+                            if (this.IsMeasureNode(nodeName))
+                            {
+                                this.ProcessObservation(nodeName);
+
+                                this.BuildCurrentObservation();
+
+                                return true;
+                            }
+
+                            break;
+                        }
+
+                    case XmlNodeType.EndElement:
+                        {
+                            string nodeName = this._runAheadParser.LocalName;
+                            if (this._observationValue != null && this.IsMeasureNode(nodeName))
+                            {
+                                return false;
+                            }
+
+                            if (ElementNameTable.Section.Is(nodeName) || ElementNameTable.Group.Is(nodeName) || ElementNameTable.DataSet.Is(nodeName)
+                                || ElementNameTable.CrossSectionalData.Is(nodeName))
+                            {
+                                return false;
+                            }
+                        }
+
+                        break;
+                }
+
+                this.BuildCurrentObservation();
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        ///     Builds the current key.
+        /// </summary>
+        private void BuildCurrentKey()
+        {
+            var conceptKeys = new List<IKeyValue>();
+            foreach (var key in this._dataSetConcepts)
+            {
+                IKeyValue keyValue = new KeyValueImpl(key.Value, key.Key);
+                conceptKeys.Add(keyValue);
+            }
+
+            foreach (var key in this._groupConcepts)
+            {
+                IKeyValue keyValue = new KeyValueImpl(key.Value, key.Key);
+                conceptKeys.Add(keyValue);
+            }
+
+            foreach (var key in this._sectionConcepts)
+            {
+                IKeyValue keyValue = new KeyValueImpl(key.Value, key.Key);
+                conceptKeys.Add(keyValue);
+            }
+
+            foreach (var key in this._observationConcepts)
+            {
+                IKeyValue keyValue = new KeyValueImpl(key.Value, key.Key);
+                conceptKeys.Add(keyValue);
+            }
+
+            var attributeKeys = new List<IKeyValue>();
+            foreach (var key in this._dataSetAttributes)
+            {
+                IKeyValue keyValue = new KeyValueImpl(key.Value, key.Key);
+                attributeKeys.Add(keyValue);
+            }
+
+            foreach (var key in this._groupAttributes)
+            {
+                IKeyValue keyValue = new KeyValueImpl(key.Value, key.Key);
+                attributeKeys.Add(keyValue);
+            }
+
+            foreach (var key in this._sectionAttributes)
+            {
+                IKeyValue keyValue = new KeyValueImpl(key.Value, key.Key);
+                attributeKeys.Add(keyValue);
+            }
+
+            this._currentKey = new KeyableImpl(this._dataflow, this._dsd, conceptKeys, attributeKeys, string.Empty);
+        }
+
+        /// <summary>
+        ///     Builds the current observation.
+        /// </summary>
+        private void BuildCurrentObservation()
+        {
+            var attributes = new List<IKeyValue>();
+
+            foreach (var key in this._observationAttributes)
+            {
+                IKeyValue keyValue = new KeyValueImpl(key.Value, key.Key);
+                attributes.Add(keyValue);
+            }
+
+            IKeyValue crossSectionValue = null;
+            if (this._crossSectionalObservation != null)
+            {
+                crossSectionValue = new KeyValueImpl(this._crossSectionalObservation, this._availableMeasureDimensions[0]);
+            }
+
+            this._currentObs = new ObservationImpl(this._currentKey, null, this._observationValue, attributes, crossSectionValue);
+        }
+
+        /// <summary>
+        ///     Closes the streams.
+        /// </summary>
+        private void CloseStreams()
+        {
+            if (this._parser != null)
+            {
+                this._parser.Close();
+            }
+
+            if (this._inputStream != null)
+            {
+                this._inputStream.Close();
+            }
+
+            if (this._runAheadParser != null)
+            {
+                this._runAheadParser.Close();
+            }
+
+            if (this._runAheadInputStream != null)
+            {
+                this._runAheadInputStream.Close();
+            }
+        }
+
+        /// <summary>
+        /// Determines whether the specified node name is a measure node.
+        /// </summary>
+        /// <param name="nodeName">
+        /// Name of the node.
+        /// </param>
+        /// <returns>
+        /// The <see cref="bool"/>.
+        /// </returns>
+        private bool IsMeasureNode(string nodeName)
+        {
+            return nodeName.Equals(this._primaryMeasure) || this._availableCrossSectionalMeasures.Contains(nodeName);
+        }
+
+        /// <summary>
+        /// Processes the attributes.
+        /// </summary>
+        /// <param name="setConcepts">
+        /// The set concepts.
+        /// </param>
+        /// <param name="setAttributes">
+        /// The set attributes.
+        /// </param>
+        private void ProcessAttributes(IDictionary<string, string> setConcepts, IDictionary<string, string> setAttributes)
+        {
+            int attributesNumber = this._runAheadParser.AttributeCount;
+            for (int i = 0; i < attributesNumber; i++)
+            {
+                this._runAheadParser.MoveToAttribute(i);
+                var attribName = this._runAheadParser.LocalName;
+                var attribValue = this._runAheadParser.Value;
+                if (this._availableDimensions.Contains(attribName))
+                {
+                    setConcepts.Add(attribName, attribValue);
+                }
+                else
+                {
+                    // TODO FIXME no check if it is an attribute
+                    setAttributes.Add(attribName, attribValue);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Processes the observation.
+        /// </summary>
+        /// <param name="nodeName">
+        /// Name of the node.
+        /// </param>
+        private void ProcessObservation(string nodeName)
+        {
+            int attributesNumber = this._runAheadParser.AttributeCount;
+            for (int i = 0; i < attributesNumber; i++)
+            {
+                this._runAheadParser.MoveToAttribute(i);
+                var attribName = this._runAheadParser.LocalName;
+                var attribValue = this._runAheadParser.Value;
+                if (!AttributeNameTable.value.FastToString().Equals(attribName))
+                {
+                    if (this._availableDimensions.Contains(attribName))
+                    {
+                        this._observationConcepts.Add(attribName, attribValue);
+                    }
+                    else
+                    {
+                        // TODO FIXME no check if it is an attribute
+                        this._observationAttributes.Add(attribName, attribValue);
+                    }
+                }
+                else
+                {
+                    // the value should be added as obs value
+                    this._observationValue = attribValue;
+                }
+            }
+
+            if (!nodeName.Equals(this._primaryMeasure))
+            {
+                this._observationConcepts.Add(this._availableMeasureDimensions[0], nodeName);
+                this._crossSectionalObservation = nodeName;
+            }
+        }
+
+        /// <summary>
+        ///     Resets the observation fields.
+        /// </summary>
+        private void ResetObservationFields()
+        {
+            this._observationValue = null;
+            this._crossSectionalObservation = null;
+            this._observationConcepts.Clear();
+            this._observationAttributes.Clear();
+        }
+
+        #endregion
     }
 }
