@@ -1,6 +1,6 @@
 ﻿// --------------------------------------------------------------------------------------------------------------------
 // <copyright file="AbstractDataReaderEngine.cs" company="Eurostat">
-//   Date Created : 2014-05-16
+//   Date Created : 2014-07-01
 //   //   Copyright (c) 2014 by the European   Commission, represented by Eurostat.   All rights reserved.
 //   //   Licensed under the European Union Public License (EUPL) version 1.1. 
 //   //   If you do not accept this license, you are not allowed to make any use of this file.
@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using Org.Sdmxsource.Util.Io;
 
     /// <summary>
-    /// The abstract data reader engine.
+    ///     The abstract data reader engine.
     /// </summary>
     [Serializable]
     public abstract class AbstractDataReaderEngine : IDataReaderEngine
@@ -39,89 +39,89 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         #region Fields
 
         /// <summary>
-        /// The _object retrieval.
-        /// </summary>
-        private readonly ISdmxObjectRetrievalManager _objectRetrieval;
-
-        /// <summary>
-        /// The default dataflow.
+        ///     The default dataflow.
         /// </summary>
         private readonly IDataflowObject _defaultDataflow;
 
         /// <summary>
-        /// The default DSD.
+        ///     The default DSD.
         /// </summary>
         private readonly IDataStructureObject _defaultDsd;
 
         /// <summary>
-        /// The _current dataflow.
+        ///     The _object retrieval.
+        /// </summary>
+        private readonly ISdmxObjectRetrievalManager _objectRetrieval;
+
+        /// <summary>
+        ///     The _current dataflow.
         /// </summary>
         private IDataflowObject _currentDataflow;
 
         /// <summary>
-        /// The _current DSD.
+        ///     The _current DSD.
         /// </summary>
         private IDataStructureObject _currentDsd;
 
         /// <summary>
-        /// The _dataset header.
-        /// </summary>
-        private IDatasetHeader _datasetHeader;
-
-        /// <summary>
-        /// The current key.
+        ///     The current key.
         /// </summary>
         private IKeyable _currentKey;
 
         /// <summary>
-        /// The current OBS.
+        ///     The current OBS.
         /// </summary>
         private IObservation _currentObs;
 
         /// <summary>
-        /// The current provision agreement.
+        ///     The current provision agreement.
         /// </summary>
         private IProvisionAgreementObject _currentProvisionAgreement;
 
         /// <summary>
-        /// The dataset index.
+        ///     The _data location.
+        /// </summary>
+        private IReadableDataLocation _dataLocation;
+
+        /// <summary>
+        ///     The _dataset header.
+        /// </summary>
+        private IDatasetHeader _datasetHeader;
+
+        /// <summary>
+        ///     The dataset index.
         /// </summary>
         private int _datasetIndex = -1;
 
         /// <summary>
-        /// The dataset position.
+        ///     The dataset position.
         /// </summary>
         private DatasetPosition _datasetPosition;
 
         /// <summary>
-        /// The has next.
+        ///     The has next.
         /// </summary>
         private bool _hasNext = true; // End of File
 
         /// <summary>
-        /// The has next OBS.
+        ///     The has next OBS.
         /// </summary>
         private bool _hasNextObs = true; // End of Obs for current Key
 
         /// <summary>
-        /// The header bean.
+        ///     The header bean.
         /// </summary>
         private IHeader _headerObject;
 
         /// <summary>
-        /// The key-able index.
+        ///     The key-able index.
         /// </summary>
         private int _keyableIndex = -1;
 
         /// <summary>
-        /// The OBS index.
+        ///     The OBS index.
         /// </summary>
         private int _obsIndex = -1;
-
-        /// <summary>
-        /// The _data location.
-        /// </summary>
-        private IReadableDataLocation _dataLocation;
 
         #endregion
 
@@ -161,9 +161,33 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
         }
 
+        /// <summary>
+        /// Finalizes an instance of the <see cref="AbstractDataReaderEngine"/> class.
+        /// </summary>
+        ~AbstractDataReaderEngine()
+        {
+            this.Dispose(false);
+        }
+
         #endregion
 
         #region Public Properties
+
+        /// <summary>
+        ///     Gets the cross section concept.
+        /// </summary>
+        public string CrossSectionConcept
+        {
+            get
+            {
+                if (this._datasetHeader == null)
+                {
+                    return DimensionObject.TimeDimensionFixedId;
+                }
+
+                return this._datasetHeader.DataStructureReference.DimensionAtObservation;
+            }
+        }
 
         /// <summary>
         ///     Gets the header information for the current dataset.  This may contain references to the data structure,
@@ -179,7 +203,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        ///     Gets the current Key-able entry in the dataset, if there has been no initial call to <see cref="MoveNextKeyable"/>, then
+        ///     Gets the current Key-able entry in the dataset, if there has been no initial call to <see cref="MoveNextKeyable" />
+        ///     , then
         ///     null will be returned.
         /// </summary>
         /// <value> </value>
@@ -207,10 +232,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         ///     <p />
         ///     Gets null if any of the following conditions are met:
         ///     <ul>
-        ///         <li><see cref="CurrentKey"/> returns null</li>
-        ///         <li><see cref="CurrentKey"/> returns a Key-able which defines a GroupKey</li>
-        ///         <li><see cref="MoveNextKeyable"/> has been called with no subsequent call to <see cref="MoveNextObservation"/></li>
-        ///         <li><see cref="MoveNextObservation"/> was called and returned false</li>
+        ///         <li><see cref="CurrentKey" /> returns null</li>
+        ///         <li><see cref="CurrentKey" /> returns a Key-able which defines a GroupKey</li>
+        ///         <li>
+        ///             <see cref="MoveNextKeyable" /> has been called with no subsequent call to
+        ///             <see cref="MoveNextObservation" />
+        ///         </li>
+        ///         <li><see cref="MoveNextObservation" /> was called and returned false</li>
         ///     </ul>
         /// </summary>
         /// <value> the next observation value </value>
@@ -284,7 +312,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        ///     Gets or sets the header of the data source that this reader engine is reading data for.  The header is related to the
+        ///     Gets or sets the header of the data source that this reader engine is reading data for.  The header is related to
+        ///     the
         ///     message and not an individual dataset
         /// </summary>
         /// <value> </value>
@@ -298,6 +327,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             protected set
             {
                 this._headerObject = value;
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether it is time series.
+        /// </summary>
+        public bool IsTimeSeries
+        {
+            get
+            {
+                return this.CrossSectionConcept.Equals(DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.Time).Value)
+                       || this.CrossSectionConcept.Equals(DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value);
             }
         }
 
@@ -348,91 +389,62 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
         }
 
-        /// <summary>
-        /// Gets the cross section concept.
-        /// </summary>
-        public string CrossSectionConcept
-        {
-            get
-            {
-                if (this._datasetHeader == null)
-                {
-                    return DimensionObject.TimeDimensionFixedId;
-                }
+        #endregion
 
-                return this._datasetHeader.DataStructureReference.DimensionAtObservation;
-            }
-        }
+        #region Properties
 
         /// <summary>
-        /// Gets a value indicating whether it is time series.
-        /// </summary>
-        public bool IsTimeSeries
-        {
-            get
-            {
-                return this.CrossSectionConcept.Equals(DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.Time).Value)
-                       || this.CrossSectionConcept.Equals(DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value);
-            }
-        }
-
-        /// <summary>
-        /// Gets or sets the dataset position internal.
+        ///     Gets the current dataflow internal.
         /// </summary>
         /// <value>
-        /// The dataset position internal.
+        ///     The current dataflow internal.
         /// </value>
-        protected DatasetPosition DatasetPositionInternal
+        protected IDataflowObject CurrentDataflowInternal
         {
             get
             {
-                return this._datasetPosition;
+                return this._currentDataflow;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the current DSD internal.
+        /// </summary>
+        /// <value>
+        ///     The current DSD internal.
+        /// </value>
+        protected IDataStructureObject CurrentDsdInternal
+        {
+            get
+            {
+                return this._currentDsd;
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the current key value.
+        /// </summary>
+        /// <value>
+        ///     The current key value.
+        /// </value>
+        protected IKeyable CurrentKeyValue
+        {
+            get
+            {
+                return this._currentKey;
             }
 
             set
             {
-                this._datasetPosition = value;
+                this._currentKey = value;
             }
         }
 
         /// <summary>
-        /// Gets or sets the data location.
+        ///     Gets or sets the current observation.
         /// </summary>
         /// <value>
-        /// The data location.
-        /// </value>
-        protected IReadableDataLocation DataLocation
-        {
-            get
-            {
-                return this._dataLocation;
-            }
-
-            set
-            {
-                this._dataLocation = value;
-            }
-        }
-
-        /// <summary>
-        /// Gets the default DSD.
-        /// </summary>
-        /// <value>
-        /// The default DSD.
-        /// </value>
-        protected IDataStructureObject DefaultDsd
-        {
-            get
-            {
-                return this._defaultDsd;
-            }
-        }
-
-        /// <summary>
-        /// Gets or sets the current observation.
-        /// </summary>
-        /// <value>
-        /// The current observation.
+        ///     The current observation.
         /// </value>
         protected IObservation CurrentObs
         {
@@ -448,29 +460,29 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Gets or sets a value indicating whether [has next].
+        ///     Gets or sets the data location.
         /// </summary>
         /// <value>
-        ///   <c>true</c> if [has next]; otherwise, <c>false</c>.
+        ///     The data location.
         /// </value>
-        protected bool HasNext
+        protected IReadableDataLocation DataLocation
         {
             get
             {
-                return this._hasNext;
+                return this._dataLocation;
             }
 
             set
             {
-                this._hasNext = value;
+                this._dataLocation = value;
             }
         }
 
         /// <summary>
-        /// Gets or sets the dataset header.
+        ///     Gets or sets the dataset header.
         /// </summary>
         /// <value>
-        /// The dataset header.
+        ///     The dataset header.
         /// </value>
         protected IDatasetHeader DatasetHeader
         {
@@ -486,24 +498,29 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Gets the object retrieval.
+        ///     Gets or sets the dataset position internal.
         /// </summary>
         /// <value>
-        /// The object retrieval.
+        ///     The dataset position internal.
         /// </value>
-        protected ISdmxObjectRetrievalManager ObjectRetrieval
+        protected DatasetPosition DatasetPositionInternal
         {
             get
             {
-                return this._objectRetrieval;
+                return this._datasetPosition;
+            }
+
+            set
+            {
+                this._datasetPosition = value;
             }
         }
 
         /// <summary>
-        /// Gets the default dataflow.
+        ///     Gets the default dataflow.
         /// </summary>
         /// <value>
-        /// The default dataflow.
+        ///     The default dataflow.
         /// </value>
         protected IDataflowObject DefaultDataflow
         {
@@ -514,49 +531,49 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Gets or sets the current key value.
+        ///     Gets the default DSD.
         /// </summary>
         /// <value>
-        /// The current key value.
+        ///     The default DSD.
         /// </value>
-        protected IKeyable CurrentKeyValue
+        protected IDataStructureObject DefaultDsd
         {
             get
             {
-                return this._currentKey;
+                return this._defaultDsd;
             }
-            
+        }
+
+        /// <summary>
+        ///     Gets or sets a value indicating whether [has next].
+        /// </summary>
+        /// <value>
+        ///     <c>true</c> if [has next]; otherwise, <c>false</c>.
+        /// </value>
+        protected bool HasNext
+        {
+            get
+            {
+                return this._hasNext;
+            }
+
             set
             {
-                this._currentKey = value;
+                this._hasNext = value;
             }
         }
 
         /// <summary>
-        /// Gets the current DSD internal.
+        ///     Gets the object retrieval.
         /// </summary>
         /// <value>
-        /// The current DSD internal.
+        ///     The object retrieval.
         /// </value>
-        protected IDataStructureObject CurrentDsdInternal
+        protected ISdmxObjectRetrievalManager ObjectRetrieval
         {
             get
             {
-                return this._currentDsd;
-            }
-        }
-
-        /// <summary>
-        /// Gets the current dataflow internal.
-        /// </summary>
-        /// <value>
-        /// The current dataflow internal.
-        /// </value>
-        protected IDataflowObject CurrentDataflowInternal
-        {
-            get
-            {
-                return this._currentDataflow;
+                return this._objectRetrieval;
             }
         }
 
@@ -567,7 +584,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     Closes the reader engine, and releases all resources.
         /// </summary>
-        public abstract void Close();
+        public void Close()
+        {
+            this.Dispose();   
+        }
 
         /// <summary>
         /// Copies the entire dataset that the reader is reading, to the output stream (irrespective of current position)
@@ -587,6 +607,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         ///     The <see cref="IDataReaderEngine" /> .
         /// </returns>
         public abstract IDataReaderEngine CreateCopy();
+
+        /// <summary>
+        ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        /// </summary>
+        public void Dispose()
+        {
+            this.Dispose(true);
+            GC.SuppressFinalize(this);
+        }
 
         /// <summary>
         ///     Gets a value indicating whether the there are any more datasets in the data source
@@ -683,46 +712,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         #region Methods
 
         /// <summary>
-        /// The lazy load key.
-        /// </summary>
-        /// <returns>
-        /// The <see cref="IKeyable"/>.
-        /// </returns>
-        protected abstract IKeyable LazyLoadKey();
-
-        /// <summary>
-        /// The lazy load observation.
-        /// </summary>
-        /// <returns>
-        /// The <see cref="IObservation"/>.
-        /// </returns>
-        protected abstract IObservation LazyLoadObservation();
-
-        /// <summary>
-        /// Moves the next dataset internal.
-        /// </summary>
-        /// <returns>
-        /// True if there is another <c>Dataset</c>; otherwise false.
-        /// </returns>
-        protected abstract bool MoveNextDatasetInternal();
-
-        /// <summary>
-        /// Moves the next key-able (internal).
-        /// </summary>
-        /// <returns>
-        /// True if there is another <c>Key-able</c>; otherwise false.
-        /// </returns>
-        protected abstract bool MoveNextKeyableInternal();
-
-        /// <summary>
-        /// Moves the next observation internal.
-        /// </summary>
-        /// <returns>
-        /// True if there is another <c>observation</c>; otherwise false.
-        /// </returns>
-        protected abstract bool MoveNextObservationInternal();
-
-        /// <summary>
         /// Creates the <see cref="IKeyable"/> with the current dataflow and DSD.
         /// </summary>
         /// <param name="keyValues">
@@ -743,13 +732,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Creates the <see cref="IKeyable" /> with the current dataflow and DSD.
+        /// Creates the <see cref="IKeyable"/> with the current dataflow and DSD.
         /// </summary>
-        /// <param name="keyValues">The key values.</param>
-        /// <param name="attributes">The attributes.</param>
-        /// <param name="id">The unique identifier.</param>
+        /// <param name="keyValues">
+        /// The key values.
+        /// </param>
+        /// <param name="attributes">
+        /// The attributes.
+        /// </param>
+        /// <param name="id">
+        /// The unique identifier.
+        /// </param>
         /// <returns>
-        /// The <see cref="IKeyable" />.
+        /// The <see cref="IKeyable"/>.
         /// </returns>
         protected IKeyable CreateKeyable(IList<IKeyValue> keyValues, IList<IKeyValue> attributes, string id)
         {
@@ -778,6 +773,57 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             return new KeyableImpl(this._currentDataflow, this._currentDsd, keyValues, attributes, timeFormat, this.CrossSectionConcept, timeValue);
         }
+
+        /// <summary>
+        /// Releases unmanaged and - optionally - managed resources.
+        /// </summary>
+        /// <param name="managed">
+        /// <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
+        ///     unmanaged resources.
+        /// </param>
+        protected virtual void Dispose(bool managed)
+        {
+        }
+
+        /// <summary>
+        ///     The lazy load key.
+        /// </summary>
+        /// <returns>
+        ///     The <see cref="IKeyable" />.
+        /// </returns>
+        protected abstract IKeyable LazyLoadKey();
+
+        /// <summary>
+        ///     The lazy load observation.
+        /// </summary>
+        /// <returns>
+        ///     The <see cref="IObservation" />.
+        /// </returns>
+        protected abstract IObservation LazyLoadObservation();
+
+        /// <summary>
+        ///     Moves the next dataset internal.
+        /// </summary>
+        /// <returns>
+        ///     True if there is another <c>Dataset</c>; otherwise false.
+        /// </returns>
+        protected abstract bool MoveNextDatasetInternal();
+
+        /// <summary>
+        ///     Moves the next key-able (internal).
+        /// </summary>
+        /// <returns>
+        ///     True if there is another <c>Key-able</c>; otherwise false.
+        /// </returns>
+        protected abstract bool MoveNextKeyableInternal();
+
+        /// <summary>
+        ///     Moves the next observation internal.
+        /// </summary>
+        /// <returns>
+        ///     True if there is another <c>observation</c>; otherwise false.
+        /// </returns>
+        protected abstract bool MoveNextObservationInternal();
 
         /// <summary>
         /// Sets the current DSD.

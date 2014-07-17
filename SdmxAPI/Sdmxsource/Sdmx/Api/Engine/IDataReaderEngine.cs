@@ -12,6 +12,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
 {
     #region Using directives
 
+    using System;
     using System.Collections.Generic;
     using System.IO;
 
@@ -28,7 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
     ///     The DataReaderEngine may contain the dataStructureObject that it is reading data for, and the data being read is not necessarily time series.
     ///     <p />
     /// </summary>
-    public interface IDataReaderEngine
+    public interface IDataReaderEngine : IDisposable
     {
         #region Public Properties
 

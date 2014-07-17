@@ -268,19 +268,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         #region Public Methods and Operators
 
         /// <summary>
-        ///     Closes the reader engine, and releases all resources.
-        /// </summary>
-        public override void Close()
-        {
-            this.CloseStreams();
-            if (this.DataLocation != null)
-            {
-                this.DataLocation.Close();
-                this.DataLocation = null;
-            }
-        }
-
-        /// <summary>
         ///     Moves the read position back to the start of the Data Set (<see cref="IDataReaderEngine.KeyablePosition" /> moved
         ///     back to -1)
         /// </summary>
@@ -653,6 +640,24 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         ///     The <see cref="IKeyable" />.
         /// </returns>
         protected abstract IKeyable ProcessSeriesNode();
+
+        /// <summary>
+        /// Releases unmanaged and - optionally - managed resources.
+        /// </summary>
+        /// <param name="managed"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
+        /// unmanaged resources.</param>
+        protected override void Dispose(bool managed)
+        {
+            if (managed)
+            {
+                this.CloseStreams();
+                if (this.DataLocation != null)
+                {
+                    this.DataLocation.Close();
+                    this.DataLocation = null;
+                }
+            }
+        }
 
         /// <summary>
         /// Sets the current DSD.

@@ -263,5 +263,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             this._dataReaderEngine.Reset();
         }
+
+        /// <summary>
+        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        /// </summary>
+        public virtual void Dispose()
+        {
+            this._dataReaderEngine.Dispose();
+        }
     }
 }
