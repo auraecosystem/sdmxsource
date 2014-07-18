@@ -50,6 +50,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.DataParser.Manager;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+    using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Util.Io;
 
     /// <summary>
@@ -88,6 +89,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         private readonly List<string> _availableCrossSectionalMeasures = new List<string>();
 
         /// <summary>
+        ///     The concept automatic component unique identifier
+        /// </summary>
+        private readonly IDictionary<string, string> _conceptToComponentId = new Dictionary<string, string>(StringComparer.Ordinal);
+
+        /// <summary>
         ///     List with available dimensions from the DSD.
         ///     If an attribute from item tag is not in this list it is considered an attribute of the artefact.
         /// </summary>
@@ -114,37 +120,42 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <summary> Dictionary with Group concepts and values e.g. ("FREQ","A"), ("COUNTRY","DK") </summary>
         private readonly Dictionary<string, string> _groupConcepts = new Dictionary<string, string>();
 
-        /// <summary>
-        ///     The header bean.
-        /// </summary>
-        private readonly IHeader _headerBean;
-
-        /// <summary> Input Stream used for getting the current Items </summary>
-        private readonly Stream _inputStream;
-
         /// <summary> Dictionary with Observation Attributes e.g. ("OBS_STATUS","A") </summary>
         private readonly Dictionary<string, string> _observationAttributes = new Dictionary<string, string>();
 
         /// <summary> Dictionary with Observation concepts and values e.g. ("SEX", "F"), ("CAS", "003" ) </summary>
         private readonly Dictionary<string, string> _observationConcepts = new Dictionary<string, string>();
 
-        /// <summary> Stream Reader used for getting the current Items </summary>
-        private readonly XmlReader _parser;
-
-        /// <summary> The primary measure dimension </summary>
-        private readonly string _primaryMeasure;
-
-        /// <summary> Input Stream used for checking ahead moveNext Items </summary>
-        private readonly Stream _runAheadInputStream;
-
-        /// <summary> Stream Reader for checking ahead moveNext Items </summary>
-        private readonly XmlReader _runAheadParser;
+        /// <summary>
+        /// The _XML builder
+        /// </summary>
+        private readonly IXmlReaderBuilder _xmlBuilder;
 
         /// <summary> Dictionary with Section Attributes e.g. (UNIT_MULT,"0"), (DECI,"0"), (UNIT,"PERS") </summary>
         private readonly Dictionary<string, string> _sectionAttributes = new Dictionary<string, string>();
 
         /// <summary> Dictionary with Section concepts and values e.g. ("FREQ","A"), ("COUNTRY","DK") </summary>
         private readonly Dictionary<string, string> _sectionConcepts = new Dictionary<string, string>();
+
+        /// <summary> Stream Reader used for getting the current Items </summary>
+        private XmlReader _parser;
+
+        /// <summary> Input Stream used for checking ahead moveNext Items </summary>
+        private Stream _runAheadInputStream;
+
+        /// <summary> Stream Reader for checking ahead moveNext Items </summary>
+        private XmlReader _runAheadParser;
+
+        /// <summary> The primary measure dimension </summary>
+        private string _primaryMeasure;
+
+        /// <summary>
+        ///     The header bean.
+        /// </summary>
+        private IHeader _headerBean;
+
+        /// <summary> Input Stream used for getting the current Items </summary>
+        private Stream _inputStream;
 
         /// <summary>
         ///     The _object retrieval.
@@ -174,6 +185,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
         /// <summary> The value of observation as it is read from parser </summary>
         private string _observationValue;
+
+        /// <summary>
+        /// The _time concept.
+        /// </summary>
+        private string _timeDimensionId = string.Empty;
+
+        /// <summary>
+        /// The _obs time
+        /// </summary>
+        private string _obsTime;
 
         #endregion
 
@@ -215,7 +236,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public CrossSectionalDataReaderEngine(IReadableDataLocation dataLocation, ISdmxObjectRetrievalManager objectRetrieval, ICrossSectionalDataStructureObject dsd, IDataflowObject dataflow)
         {
-            IXmlReaderBuilder xmlBuilder = new XmlReaderBuilder();
+            this._xmlBuilder = new XmlReaderBuilder();
             if (objectRetrieval == null && dsd == null)
             {
                 throw new ArgumentException("AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a IDataStructureObject to be able to interpret the structures");
@@ -226,27 +247,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             this._dsd = dsd;
             this._dataflow = dataflow;
 
-            try
-            {
-                this._inputStream = dataLocation.InputStream;
-                this._parser = xmlBuilder.Build(this._inputStream);
-                this._runAheadInputStream = dataLocation.InputStream;
-                this._runAheadParser = xmlBuilder.Build(this._runAheadInputStream);
-
-                IHeaderRetrievalManager headerRetrievalManager = new DataHeaderRetrievalManager(this._parser, dsd);
-                this._headerBean = headerRetrievalManager.Header;
-            }
-            catch (XmlException e)
-            {
-                _log.Error("While reseting the reader and processing the header", e);
-                this.Close();
-                throw;
-            }
-
-            this._availableDimensions.AddRange(dsd.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.TimeDimension).Select(dimension => dimension.Id));
-            this._availableMeasureDimensions.AddRange(dsd.GetDimensions(SdmxStructureEnumType.MeasureDimension).Select(dimension => dimension.Id));
-            this._availableCrossSectionalMeasures.AddRange(dsd.CrossSectionalMeasures.Select(measure => measure.Id));
-            this._primaryMeasure = dsd.PrimaryMeasure.Id;
+            this.Reset();
+            this.SetCurrentDsd(dsd);
         }
 
         #endregion
@@ -339,7 +341,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                throw new NotImplementedException();
+                return new List<IKeyValue>(this._dataSetAttributes.Select(pair => new KeyValueImpl(pair.Value, pair.Key)));
             }
         }
 
@@ -413,7 +415,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             get
             {
-                throw new NotImplementedException();
+                return null;
             }
         }
 
@@ -512,7 +514,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         public void Reset()
         {
-            throw new NotImplementedException();
+            try
+            {
+                this._inputStream = this._dataLocation.InputStream;
+                this._parser = this._xmlBuilder.Build(this._inputStream);
+                this._runAheadInputStream = this._dataLocation.InputStream;
+                this._runAheadParser = this._xmlBuilder.Build(this._runAheadInputStream);
+
+                IHeaderRetrievalManager headerRetrievalManager = new DataHeaderRetrievalManager(this._parser, this._dsd);
+                this._headerBean = headerRetrievalManager.Header;
+            }
+            catch (XmlException e)
+            {
+                _log.Error("While reseting the reader and processing the header", e);
+                this.Close();
+                throw;
+            }
         }
 
         #endregion
@@ -600,6 +617,29 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
 
             return true;
+        }
+
+        /// <summary>
+        /// Sets the current DSD.
+        /// </summary>
+        /// <param name="currentDsd">
+        /// The current DSD.
+        /// </param>
+        protected void SetCurrentDsd(ICrossSectionalDataStructureObject currentDsd)
+        {
+            foreach (var component in currentDsd.Components)
+            {
+                this._conceptToComponentId[component.ConceptRef.FullId] = component.Id;
+            }
+
+            this._availableDimensions.AddRange(currentDsd.GetDimensions(SdmxStructureEnumType.Dimension).Select(dimension => dimension.Id));
+            this._availableMeasureDimensions.AddRange(currentDsd.GetDimensions(SdmxStructureEnumType.MeasureDimension).Select(dimension => dimension.Id));
+            this._availableCrossSectionalMeasures.AddRange(currentDsd.CrossSectionalMeasures.Select(measure => measure.Id));
+            this._primaryMeasure = currentDsd.PrimaryMeasure.Id;
+            if (currentDsd.TimeDimension != null)
+            {
+                this._timeDimensionId = currentDsd.TimeDimension.Id;
+            }
         }
 
         /// <summary>
@@ -713,7 +753,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 attributeKeys.Add(keyValue);
             }
 
-            this._currentKey = new KeyableImpl(this._dataflow, this._dsd, conceptKeys, attributeKeys, string.Empty);
+            if (!string.IsNullOrWhiteSpace(this._timeDimensionId) && !string.IsNullOrWhiteSpace(this._obsTime))
+            {
+                TimeFormat timeFormat = DateUtil.GetTimeFormatOfDate(this._obsTime);
+                this._currentKey = new KeyableImpl(this._dataflow, this._dsd, conceptKeys, attributeKeys, timeFormat, this._timeDimensionId, this._obsTime);
+            }
+            else
+            {
+                this._currentKey = new KeyableImpl(this._dataflow, this._dsd, conceptKeys, attributeKeys, string.Empty);
+            }
         }
 
         /// <summary>
@@ -735,7 +783,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 crossSectionValue = new KeyValueImpl(this._crossSectionalObservation, this._availableMeasureDimensions[0]);
             }
 
-            this._currentObs = new ObservationImpl(this._currentKey, null, this._observationValue, attributes, crossSectionValue);
+            this._currentObs = new ObservationImpl(this._currentKey, this._currentKey.ObsTime, this._observationValue, attributes, crossSectionValue);
         }
 
         /// <summary>
@@ -793,11 +841,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             for (int i = 0; i < attributesNumber; i++)
             {
                 this._runAheadParser.MoveToAttribute(i);
-                var attribName = this._runAheadParser.LocalName;
+                var attribName = this.GetComponentId(this._runAheadParser.LocalName);
                 var attribValue = this._runAheadParser.Value;
                 if (this._availableDimensions.Contains(attribName))
                 {
                     setConcepts.Add(attribName, attribValue);
+                }
+                else if (string.Equals(attribName, this._timeDimensionId))
+                {
+                    this._obsTime = attribValue;
                 }
                 else
                 {
@@ -819,13 +871,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             for (int i = 0; i < attributesNumber; i++)
             {
                 this._runAheadParser.MoveToAttribute(i);
-                var attribName = this._runAheadParser.LocalName;
+                var attribName = this.GetComponentId(this._runAheadParser.LocalName);
                 var attribValue = this._runAheadParser.Value;
                 if (!AttributeNameTable.value.FastToString().Equals(attribName))
                 {
                     if (this._availableDimensions.Contains(attribName))
                     {
                         this._observationConcepts.Add(attribName, attribValue);
+                    }
+                    else if (string.Equals(attribName, this._timeDimensionId))
+                    {
+                        this._obsTime = attribValue;
                     }
                     else
                     {
@@ -856,6 +912,26 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             this._crossSectionalObservation = null;
             this._observationConcepts.Clear();
             this._observationAttributes.Clear();
+        }
+
+        /// <summary>
+        /// Gets the component identifier.
+        /// </summary>
+        /// <param name="componentId">
+        /// The component identifier.
+        /// </param>
+        /// <returns>
+        /// The component ID.
+        /// </returns>
+        private string GetComponentId(string componentId)
+        {
+            string actualComponentId;
+            if (this._conceptToComponentId.TryGetValue(componentId, out actualComponentId))
+            {
+                return actualComponentId;
+            }
+
+            return componentId;
         }
 
         #endregion
