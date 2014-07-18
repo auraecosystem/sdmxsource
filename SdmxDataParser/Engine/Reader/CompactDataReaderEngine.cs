@@ -345,7 +345,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             for (int i = 0; i < this.Parser.AttributeCount; i++)
             {
                 this.Parser.MoveToAttribute(i);
-                string attributeName = this.Parser.LocalName;
+                string attributeName = this.GetComponentId(this.Parser.LocalName);
                 string attributeValue = this.Parser.Value;
                 string ns = this.Parser.NamespaceURI;
 
@@ -458,7 +458,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             for (int i = 0; i < this.Parser.AttributeCount; i++)
             {
                 this.Parser.MoveToAttribute(i);
-                string attributeId = this.Parser.LocalName;
+                string attributeId = this.GetComponentId(this.Parser.LocalName);
                 string attributeValue = this.Parser.Value;
                 if (string.Equals(attributeId, this._timeConcept))
                 {
@@ -774,7 +774,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             {
                 // WARN different behavior than in Java
                 this.Parser.MoveToAttribute(i);
-                this._attributesOnDatasetNode.Add(this.Parser.LocalName, this.Parser.Value);
+                this._attributesOnDatasetNode.Add(GetComponentId(this.Parser.LocalName), this.Parser.Value);
             }
         }
 
@@ -791,7 +791,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             for (int i = 0; i < parser.AttributeCount; i++)
             {
                 parser.MoveToAttribute(i);
-                string attributeId = parser.LocalName;
+                string attributeId = this.GetComponentId(parser.LocalName);
                 string attributeValue = parser.Value;
                 if (!this.IsTimeSeries && attributeId.Equals(this.CrossSectionConcept))
                 {
