@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <exception cref="System.ArgumentException">
         /// DataSet does not contain a Header
         /// </exception>
-        public static IHeader ProcessHeader(XmlReader parser, IDataStructureObject defaultDataStructureObject)
+        private static IHeader ProcessHeader(XmlReader parser, IDataStructureObject defaultDataStructureObject)
         {
             var additionalAttributes = new Dictionary<string, string>(StringComparer.Ordinal);
             IStructureReference dataProviderReference = null;
