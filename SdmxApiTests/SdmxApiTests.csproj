@@ -64,8 +64,10 @@
     <Compile Include="GuideTests\TestGuideSamples.cs" />
     <Compile Include="TestCrossReferenceResolverEngineV20.cs" />
     <Compile Include="TestCrossReferenceResolverEngineV21.cs" />
+    <Compile Include="TestDataQuery.cs" />
     <Compile Include="TestDataQueryParser.cs" />
     <Compile Include="TestDataWriters.cs" />
+    <Compile Include="TestDSD.cs" />
     <Compile Include="TestEnumerations.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TestLoadSdmxMlPart.cs" />
@@ -207,10 +209,28 @@
     <Content Include="tests\v20\CENSUSHUB+ESTAT+1.1_alllevels.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="tests\v20\CENSUSHUB_CATEGORY+ESTAT+1.0.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tests\v20\CENSUSHUB_CONCEPTS+ESTAT+1.0.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tests\v20\CENSUSHUB_HC1+ESTAT+1.0.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tests\v20\CENSUSHUB_HC6+ESTAT+1.0.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tests\v20\CH01_DATAFLOW_TYPE_A_B.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="tests\v20\CL_SEX_v1.1.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="tests\v20\CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME_annotations.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tests\v20\WRDOP+US_WAWA+1.7-uncoded-time.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="tests\v20\DataQuery\defaultLimit2.xml">
@@ -482,6 +502,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="tests\v20\validation-error.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tests\v20\WRDOP+US_WAWA+1.7.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="tests\v21\21_IT1+SEP_IND_COSTR_PR+1.3.xml">

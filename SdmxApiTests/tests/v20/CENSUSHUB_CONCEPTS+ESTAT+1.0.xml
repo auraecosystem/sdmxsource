@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Structure xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message" xmlns:structure="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/structure" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message SDMXMessage.xsd">
+	<Header>
+		<ID>REGISTRY_RESPONSE</ID>
+		<Test>true</Test>
+		<Truncated>false</Truncated>
+		<Prepared>2009-02-11T10:54:45</Prepared>
+		<Sender id="EUROSTAT" />
+		<Extracted>2009-02-11T10:54:45</Extracted>
+	</Header>
+	<Concepts>
+		<structure:ConceptScheme id="CENSUSHUB_CONCEPTS" agencyID="ESTAT" version="1.0" isFinal="true">
+		<structure:Name xml:lang="en">CensusHub domain concept scheme</structure:Name>
+			<structure:Concept id="AGE" coreRepresentation="CL_AGE" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Age</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="BAT" coreRepresentation="CL_BAT" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Bathing facilities</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="CAS" coreRepresentation="CL_CAS" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Current activity status</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="COC" coreRepresentation="CL_COC" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Country of citizenship</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="DFS" coreRepresentation="CL_DFS" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Density standard (floor space)</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="DRM" coreRepresentation="CL_DRM" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Density standard (number of rooms)</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="EDU" coreRepresentation="CL_EDU" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Educational attainment (highest completed level)</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="FREQ" coreRepresentation="CL_FREQ" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Frequency</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="FST" coreRepresentation="CL_FST" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Family status</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="GEO" coreRepresentation="CL_GEO" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Geographical area</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="HAR" coreRepresentation="CL_HAR" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Housing arrangements</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="HC_NOTE">
+				<structure:Name xml:lang="en">Group level Observation</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="HST" coreRepresentation="CL_HST" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Household status</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="IND" coreRepresentation="CL_IND" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Industry (branch of economic activity)</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="LMS" coreRepresentation="CL_LMS" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Legal marital status</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="LOC" coreRepresentation="CL_LOC" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Size of the locality</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="LPW" coreRepresentation="CL_LPW" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Location of place of work</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="NOC" coreRepresentation="CL_NOC" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Number of occupants</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="NOR" coreRepresentation="CL_NOR" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Number of rooms</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="OBS_LEVEL" coreRepresentation="CL_OBS_LEVEL" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Observation level</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="OBS_NOTE">
+				<structure:Name xml:lang="en">Observation Note</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="OBS_STATUS" coreRepresentation="CL_OBS_STATUS" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Observation status</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="OBS_VALUE">
+				<structure:Name xml:lang="en">Observation value</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="OCC" coreRepresentation="CL_OCC" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Occupation</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="OCS" coreRepresentation="CL_OCS" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Occupancy status of conventional dwelling</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="OWS" coreRepresentation="CL_OWS" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Type of ownership</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="POB" coreRepresentation="CL_POB" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Country/place of birth</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="POC" coreRepresentation="CL_POC" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Dwellings by period of construction</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="ROY" coreRepresentation="CL_ROY" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Place of usual residence one year prior to the census</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="SEX" coreRepresentation="CL_SEX" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Sex</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="SFN" coreRepresentation="CL_SFN" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Size of family nucleus</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="SIE" coreRepresentation="CL_SIE" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Status in employment</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="SPH" coreRepresentation="CL_SPH" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Size of private household</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="TFN" coreRepresentation="CL_TFN" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Type of family nucleus</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="TIME" coreRepresentation="CL_TIME" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Time period or range</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="TIME_FORMAT" coreRepresentation="CL_TIME_FORMAT" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Time format cod</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="TLQ" coreRepresentation="CL_TLQ" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Type of living quarter</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="TOB" coreRepresentation="CL_TOB" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Dwellings by type of building</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="TOH" coreRepresentation="CL_TOH" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Type of heating</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="TOI" coreRepresentation="CL_TOI" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Toilet facilities</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="TPH" coreRepresentation="CL_TPH" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Type of private household</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="TSH" coreRepresentation="CL_TSH" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Tenure status of households</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="UFS" coreRepresentation="CL_UFS" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Useful floor space</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="WSS" coreRepresentation="CL_WSS" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Water supply system</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="YAE" coreRepresentation="CL_YAE" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Year of arrival in the country since 1980</structure:Name>
+			</structure:Concept>
+			<structure:Concept id="YAT" coreRepresentation="CL_YAT" coreRepresentationAgency="ESTAT" coreRepresentationVersion="1.0">
+				<structure:Name xml:lang="en">Year of arrival in the country since 2000</structure:Name>
+			</structure:Concept>
+		</structure:ConceptScheme>
+	</Concepts>
+</Structure>

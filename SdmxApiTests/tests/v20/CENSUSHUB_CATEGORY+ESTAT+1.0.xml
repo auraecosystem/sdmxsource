@@ -1,0 +1,464 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Structure xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message" xmlns:structure="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/structure" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message SDMXMessage.xsd">
+	<Header>
+		<ID>REGISTRY_RESPONSE</ID>
+		<Test>true</Test>
+		<Truncated>false</Truncated>
+		<Prepared>2009-02-11T10:54:45</Prepared>
+		<Sender id="EUROSTAT" />
+		<Extracted>2009-02-11T10:54:45</Extracted>
+	</Header>
+	<CategorySchemes>
+		<structure:CategoryScheme id="ESTAT_DATAFLOWS_SCHEME" agencyID="ESTAT" version="1.0" isFinal="true">
+		<structure:Name xml:lang="en">CensusHub domain category scheme</structure:Name>
+			<structure:Category id="1" >
+				<structure:Name xml:lang="en">Households</structure:Name> 
+				<structure:Description xml:lang="en">Households</structure:Description> 
+				<structure:Category id="11" >
+					<structure:Name xml:lang="en">People in households</structure:Name> 
+					<structure:Description xml:lang="en">People in households</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC01</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC02</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC03</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC04</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+				<structure:Category id="12" >
+					<structure:Name xml:lang="en">Private households</structure:Name> 
+					<structure:Description xml:lang="en">Private households</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC05</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+			</structure:Category>
+			<structure:Category id="2" >
+				<structure:Name xml:lang="en">Families</structure:Name> 
+				<structure:Description xml:lang="en">Families</structure:Description> 
+				<structure:Category id="21" >
+					<structure:Name xml:lang="en">People in families</structure:Name> 
+					<structure:Description xml:lang="en">People in families</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC06</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC07</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC08</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC09</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+				<structure:Category id="22" >
+					<structure:Name xml:lang="en">Families</structure:Name> 
+					<structure:Description xml:lang="en">Families</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC52</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+			</structure:Category>
+			<structure:Category id="3" >
+				<structure:Name xml:lang="en">Employment</structure:Name> 
+				<structure:Description xml:lang="en">Employment</structure:Description> 
+				<structure:Category id="31" >
+					<structure:Name xml:lang="en">People where they live</structure:Name> 
+					<structure:Description xml:lang="en">People where they live</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC10</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC11</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC12</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC13</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC14</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC15</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC16</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC17</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC18</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+				<structure:Category id="32" >
+					<structure:Name xml:lang="en">People where they work</structure:Name> 
+					<structure:Description xml:lang="en">People where they work</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC19</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC20</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC21</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC22</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+				<structure:Category id="33" >
+					<structure:Name xml:lang="en">People working abroad</structure:Name> 
+					<structure:Description xml:lang="en">People working abroad</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC23</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC24</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+			</structure:Category>
+			<structure:Category id="4" >
+				<structure:Name xml:lang="en">Migration</structure:Name> 
+				<structure:Description xml:lang="en">Migration</structure:Description> 
+				<structure:Category id="41" >
+					<structure:Name xml:lang="en">Arrival and country</structure:Name> 
+					<structure:Description xml:lang="en">Arrival and country</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC25</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC26</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC27</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC28</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+				<structure:Category id="42" >
+				<structure:Name xml:lang="en">Employment</structure:Name> 
+				<structure:Description xml:lang="en">Employment</structure:Description> 
+					<structure:DataflowRef>
+						<structure:AgencyID>ESTAT</structure:AgencyID>
+						<structure:DataflowID>HC29</structure:DataflowID>
+						<structure:Version>1.0</structure:Version>
+					</structure:DataflowRef>
+					<structure:DataflowRef>
+						<structure:AgencyID>ESTAT</structure:AgencyID>
+						<structure:DataflowID>HC30</structure:DataflowID>
+						<structure:Version>1.0</structure:Version>
+					</structure:DataflowRef>
+					<structure:DataflowRef>
+						<structure:AgencyID>ESTAT</structure:AgencyID>
+						<structure:DataflowID>HC31</structure:DataflowID>
+						<structure:Version>1.0</structure:Version>
+					</structure:DataflowRef>
+					<structure:DataflowRef>
+						<structure:AgencyID>ESTAT</structure:AgencyID>
+						<structure:DataflowID>HC32</structure:DataflowID>
+						<structure:Version>1.0</structure:Version>
+					</structure:DataflowRef>
+					<structure:DataflowRef>
+						<structure:AgencyID>ESTAT</structure:AgencyID>
+						<structure:DataflowID>HC33</structure:DataflowID>
+						<structure:Version>1.0</structure:Version>
+					</structure:DataflowRef>
+					<structure:DataflowRef>
+						<structure:AgencyID>ESTAT</structure:AgencyID>
+						<structure:DataflowID>HC34</structure:DataflowID>
+						<structure:Version>1.0</structure:Version>
+					</structure:DataflowRef>
+					<structure:DataflowRef>
+						<structure:AgencyID>ESTAT</structure:AgencyID>
+						<structure:DataflowID>HC35</structure:DataflowID>
+						<structure:Version>1.0</structure:Version>
+					</structure:DataflowRef>
+					<structure:DataflowRef>
+						<structure:AgencyID>ESTAT</structure:AgencyID>
+						<structure:DataflowID>HC36</structure:DataflowID>
+						<structure:Version>1.0</structure:Version>
+					</structure:DataflowRef>
+					<structure:DataflowRef>
+						<structure:AgencyID>ESTAT</structure:AgencyID>
+						<structure:DataflowID>HC37</structure:DataflowID>
+						<structure:Version>1.0</structure:Version>
+					</structure:DataflowRef>
+				</structure:Category>
+			</structure:Category>
+			<structure:Category id="5" >
+				<structure:Name xml:lang="en">Housing</structure:Name> 
+				<structure:Description xml:lang="en">Housing</structure:Description> 
+				<structure:Category id="51" >
+					<structure:Name xml:lang="en">Population in dwellings and collective living quarters</structure:Name> 
+					<structure:Description xml:lang="en">Population in dwellings and collective living quarters</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC38</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC39</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+				<structure:Category id="52" >
+					<structure:Name xml:lang="en">Homeless and Persons in unconventional shelter</structure:Name> 
+					<structure:Description xml:lang="en">Homeless and Persons in unconventional shelter</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC40</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+				<structure:Category id="53" >
+					<structure:Name xml:lang="en">Living quarters</structure:Name> 
+					<structure:Description xml:lang="en">Living quarters</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC59</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+				<structure:Category id="54" >
+					<structure:Name xml:lang="en">Dwellings</structure:Name> 
+					<structure:Description xml:lang="en">Dwellings</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC53</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC41</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+			</structure:Category>
+			<structure:Category id="6" >
+				<structure:Name xml:lang="en">Single ages</structure:Name> 
+				<structure:Description xml:lang="en">Single ages</structure:Description> 
+				<structure:Category id="61" >
+					<structure:Name xml:lang="en">Population overview</structure:Name> 
+					<structure:Description xml:lang="en">Population overview</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC42</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC43</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC44</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+				<structure:Category id="62" >
+					<structure:Name xml:lang="en">Country</structure:Name> 
+					<structure:Description xml:lang="en">Country</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC45</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+			</structure:Category>
+			<structure:Category id="7" >
+				<structure:Name xml:lang="en">NUTS 3 Regions</structure:Name> 
+				<structure:Description xml:lang="en">NUTS 3 Regions</structure:Description> 
+				<structure:Category id="71" >
+					<structure:Name xml:lang="en">Population overview</structure:Name> 
+					<structure:Description xml:lang="en">Population overview</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC46</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+				<structure:Category id="72" >
+					<structure:Name xml:lang="en">Households</structure:Name> 
+					<structure:Description xml:lang="en">Households</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC47</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC48</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC49</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+				<structure:Category id="73" >
+					<structure:Name xml:lang="en">Families</structure:Name> 
+					<structure:Description xml:lang="en">Families</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC50</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC51</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC52</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+				<structure:Category id="74" >
+					<structure:Name xml:lang="en">Housing</structure:Name> 
+					<structure:Description xml:lang="en">Housing</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC59</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC53</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC54</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+				<structure:Category id="75" >
+					<structure:Name xml:lang="en">Single ages</structure:Name> 
+					<structure:Description xml:lang="en">Single ages</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC55</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+				</structure:Category>
+			<structure:Category id="8" >
+				<structure:Name xml:lang="en">Municipalities</structure:Name> 
+				<structure:Description xml:lang="en">Municipalities</structure:Description> 
+				<structure:Category id="81" >
+					<structure:Name xml:lang="en">Population overview</structure:Name> 
+					<structure:Description xml:lang="en">Population overview</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC56</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+				<structure:Category id="82" >
+					<structure:Name xml:lang="en">Households</structure:Name> 
+					<structure:Description xml:lang="en">Households</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC57</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+				<structure:Category id="83" >
+					<structure:Name xml:lang="en">Families</structure:Name> 
+					<structure:Description xml:lang="en">Families</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC58</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+				<structure:Category id="84" >
+					<structure:Name xml:lang="en">Housing</structure:Name> 
+					<structure:Description xml:lang="en">Housing</structure:Description> 
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC59</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+						<structure:DataflowRef>
+							<structure:AgencyID>ESTAT</structure:AgencyID>
+							<structure:DataflowID>HC60</structure:DataflowID>
+							<structure:Version>1.0</structure:Version>
+						</structure:DataflowRef>
+				</structure:Category>
+			</structure:Category>
+		</structure:CategoryScheme>
+	</CategorySchemes>
+</Structure>

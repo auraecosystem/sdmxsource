@@ -46,7 +46,6 @@ namespace SdmxApiTests
         /// <param name="file">
         /// The file.
         /// </param>
-        [Test]
         [TestCase("tests/v20/CENSAGR_CAPOAZ_GEN+IT1+1.3.xml")]
         [TestCase("tests/v20/EGR_1_TS+ESTAT+1.4.xml")]
         [TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME.xml")]
@@ -62,25 +61,17 @@ namespace SdmxApiTests
         [TestCase("tests/v20/ESTAT_CPI_v1.0.xml")]
         [TestCase("tests/v20/ESTAT_STS2GRP_v2.2.xml", ExpectedException = typeof(MaintainableBeanException))]
         [TestCase("tests/v20/query.xml", ExpectedException = typeof(ArgumentException))]
-        [TestCase("tests/v20/QueryProvisioningRequest.xml")]
-        [TestCase("tests/v20/QueryProvisioningResponse.xml", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("tests/v20/QueryRegistrationRequest.xml")]
-        // TODO: BUG with the URI parsing [TestCase("tests/v20/QueryRegistrationResponse.xml")]
+        [TestCase("tests/v20/QueryProvisioningResponse.xml")]
         [TestCase("tests/v20/queryResponse-estat-sts.xml")]
         [TestCase("tests/v20/QueryResponseDataflowCategories.xml")]
-        [TestCase("tests/v20/QueryStructureRequest.xml")]
-        [TestCase("tests/v20/QueryStructureRequestDataflowCodelist.xml")]
         [TestCase("tests/v20/QueryStructureResponse.xml")]
         [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0.xml", ExpectedException = typeof(MaintainableBeanException))]
         [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0-correct.xml", ExpectedException = typeof(SdmxNotImplementedException))]
         [TestCase("tests/v20/SDMX_Query_Type_A_NO_TRANS.xml", ExpectedException = typeof(ArgumentException))]
-        [TestCase("tests/v20/SubmitProvisioningRequest.xml", ExpectedException = typeof(SdmxSemmanticException))]
-        [TestCase("tests/v20/SubmitProvisioningResponse.xml")]
         [TestCase("tests/v20/SubmitRegistrationRequest.xml", ExpectedException = typeof(SdmxNotImplementedException))]
-        [TestCase("tests/v20/SubmitRegistrationResponse.xml")]
-        [TestCase("tests/v20/SubmitStructureRequest.xml")]
-        [TestCase("tests/v20/SubmitStructureResponse.xml")]
         [TestCase("tests/v20/response.xml")]
+        [TestCase("tests/v20/WRDOP+US_WAWA+1.7.xml")]
+        [TestCase("tests/v20/WRDOP+US_WAWA+1.7-uncoded-time.xml")]
         [TestCase("tests/v20/SubmitSubscriptionRequest.xml", ExpectedException = typeof(SdmxNotImplementedException))] // unsuported schema version 2
         [TestCase("tests/v20/SubmitSubscriptionResponse.xml", ExpectedException = typeof(SdmxNotImplementedException))] // unsuported schema version 2
         public void TestIStructureParsingManagerV20(string file)
@@ -92,6 +83,7 @@ namespace SdmxApiTests
                 Assert.NotNull(structureWorkspace);
                 ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
                 Assert.NotNull(structureBeans);
+                Assert.IsNotEmpty(structureBeans.GetAllMaintainables());
             }
         }
 

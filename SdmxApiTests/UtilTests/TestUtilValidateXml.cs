@@ -15,6 +15,7 @@ namespace SdmxApiTests.UtilTests
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.XmlHelper;
 
     /// <summary>
@@ -31,7 +32,6 @@ namespace SdmxApiTests.UtilTests
         /// <param name="file">
         /// The input filename
         /// </param>
-        [Test]
         [TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME.xml")]
         [TestCase("tests/v20/CENSUSHUB+ESTAT+1.1_alllevels.xml")]
         [TestCase("tests/v20/CL_SEX_v1.1.xml")]
@@ -96,7 +96,7 @@ namespace SdmxApiTests.UtilTests
         [TestCase("tests/v20/StructureRequest/get a dataflow.xml")]
         [TestCase("tests/v20/StructureRequest/get a keyfamily resolve ref.xml")]
         [TestCase("tests/v20/StructureRequest/get a keyfamily.xml")]
-        [TestCase("tests/v20/StructureRequest/get a syntax error.xml", ExpectedException = typeof(XmlSchemaValidationException))]
+        [TestCase("tests/v20/StructureRequest/get a syntax error.xml", ExpectedException = typeof(SdmxSyntaxException))]
         [TestCase("tests/v20/StructureRequest/get all categories resolve ref.xml")]
         [TestCase("tests/v20/StructureRequest/get all categories.xml")]
         [TestCase("tests/v20/StructureRequest/get all codelist.xml")]
@@ -114,6 +114,13 @@ namespace SdmxApiTests.UtilTests
         [TestCase("tests/v20/StructureRequest/get available data with TIME constrain.xml")]
         [TestCase("tests/v20/StructureRequest/get two codelist.xml")]
         [TestCase("tests/v20/StructureRequest/get two concept scheme.xml")]
+        [TestCase("tests/v20/WRDOP+US_WAWA+1.7.xml")]
+        [TestCase("tests/v20/WRDOP+US_WAWA+1.7-uncoded-time.xml")]
+        [TestCase("tests/v20/CENSUSHUB_CATEGORY+ESTAT+1.0.xml")]
+        [TestCase("tests/v20/CENSUSHUB_CONCEPTS+ESTAT+1.0.xml")]
+        [TestCase("tests/v20/CENSUSHUB_HC1+ESTAT+1.0.xml")]
+        [TestCase("tests/v20/CENSUSHUB_HC6+ESTAT+1.0.xml")]
+        [TestCase("tests/v20/CH01_DATAFLOW_TYPE_A_B.xml")]
         public void TestValidateXmlV20(string file)
         {
             using (FileStream stream = File.OpenRead(file))
@@ -148,7 +155,7 @@ namespace SdmxApiTests.UtilTests
         [TestCase("tests/v20/validation-error-structure.xml")]
         [TestCase("tests/v20/validation-error.xml")]
         [TestCase("tests/v20/StructureRequest/get a syntax error.xml")]
-        [ExpectedException(typeof(XmlSchemaValidationException))]
+        [ExpectedException(typeof(SdmxSyntaxException))]
         public void TestValidateXmlV20ValidationError(string file)
         {
             using (FileStream stream = File.OpenRead(file))
