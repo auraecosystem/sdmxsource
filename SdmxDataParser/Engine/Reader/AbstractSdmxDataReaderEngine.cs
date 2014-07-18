@@ -6,7 +6,7 @@
 //   //   If you do not accept this license, you are not allowed to make any use of this file.
 // </copyright>
 // <summary>
-//   The abstract sdmx data reader engine.
+//   The abstract SDMX data reader engine.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
@@ -212,7 +212,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        ///     Gets or sets the parser.
+        ///     Gets the parser.
         /// </summary>
         /// <value>
         ///     The parser.
@@ -223,15 +223,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             {
                 return this._parser;
             }
-
-            set
-            {
-                this._parser = value;
-            }
         }
 
         /// <summary>
-        ///     Gets or sets the run ahead parser.
+        ///     Gets the run ahead parser.
         /// </summary>
         /// <value>
         ///     The run ahead parser.
@@ -241,11 +236,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             get
             {
                 return this._runAheadParser;
-            }
-
-            set
-            {
-                this._runAheadParser = value;
             }
         }
 
