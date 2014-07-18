@@ -772,7 +772,7 @@
             <xs:documentation>Representation schemes indicated which values are valid for identifying objects within each class. For any given representation scheme, two IDs must be provided: the RepresentationScheme must have an ID as assigned to it by it representationSchemeAgency, whose ID must also be provided. The type of the representation scheme is expressed in the representationSchemeType attribute.</xs:documentation>
         </xs:annotation>
         <xs:attribute name="representationScheme" type="common:IDType" use="required"/>
-        <xs:attribute name="representationSchemeVersion" type="xs:string" use="required"/>
+        <xs:attribute name="representationSchemeVersion" type="xs:string" use="optional"/>
         <!-- Added by GPA on 12/06/07 -->
         <xs:attribute name="representationSchemeAgency" type="common:IDType" use="required"/>
         <xs:attribute name="representationSchemeType" type="RepresentationSchemeTypeType" use="required"/>
