@@ -478,7 +478,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// </returns>
         public virtual string GetKeyValue(string dimensionId)
         {
-            return this._keyMap[dimensionId];
+            string value;
+            if (this._keyMap.TryGetValue(dimensionId, out value))
+            {
+                return value;
+            }
+
+            return null;
         }
 
         /// <summary>
