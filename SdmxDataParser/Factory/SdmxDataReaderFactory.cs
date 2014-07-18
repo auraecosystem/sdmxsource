@@ -15,11 +15,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.DataParser.Engine;
     using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
     using Org.Sdmxsource.Sdmx.DataParser.Manager;
     using Org.Sdmxsource.Sdmx.DataParser.Properties;
@@ -105,6 +107,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                         return new CompactDataReaderEngine(sourceData, dataflow, dsd);
                     case BaseDataFormatEnumType.Generic:
                         return new GenericDataReaderEngine(sourceData, dataflow, dsd);
+                    case BaseDataFormatEnumType.CrossSectional:
+                        var crossDsd = dsd as ICrossSectionalDataStructureObject;
+                        if (crossDsd == null)
+                        {
+                            throw new SdmxNotImplementedException("Not supported. Reading from CrossSectional Data for non cross-sectional dsd.");
+                        }
+
+                        return new CrossSectionalDataReaderEngine(sourceData, crossDsd, dataflow);
                     case BaseDataFormatEnumType.Edi:
                         if (this._ediParseManager != null)
                         {
