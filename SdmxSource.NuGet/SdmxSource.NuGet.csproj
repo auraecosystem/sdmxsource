@@ -141,7 +141,14 @@
   <ItemGroup>
       <NuGetExeFile Include="$(SolutionDir)\.nuget\NuGet.exe" />
   </ItemGroup>
+  <ItemGroup>
+      <Dirs Include="$(ProjectDir)\bin\"/>
+      <Dirs Include="$(ProjectDir)\bin\Debug\"/>
+  </ItemGroup>
+
   <Target Name="BeforeBuild">
+      <MakeDir Directories="@(Dirs)" />
+      <MakeDir Directories="@(Folder)"/>
       <Copy SourceFiles="@(NuGetExeFile)" DestinationFolder="$(ProjectDir)" Condition="!Exists('$(ProjectDir)\NuGet.exe')"/>
   </Target>
   <Target Name="AfterBuild">
