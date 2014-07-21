@@ -13,8 +13,6 @@ namespace SdmxDataParserTests
     using System.IO;
     using System.Xml;
 
-    using Moq;
-
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -22,7 +20,6 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.DataParser.Engine;
     using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
@@ -179,9 +176,32 @@ namespace SdmxDataParserTests
         [Test]
         public void TestCrossWriterNoXSMeasureWithOutTimeFlat()
         {
-            ICrossSectionalDataStructureObject crossSectionalDataStructureObject = BuildCrossDsdNoTime();
-            string file = "cross-test.xml";
-            WriteCrossDataNoTime(file, crossSectionalDataStructureObject);
+            ICrossSectionalDataStructureObject crossSectionalDataStructureObject = BuildCrossDsdNoTimeFlat();
+            string file = "cross-test.TestCrossWriterNoXSMeasureWithOutTimeFlat.xml";
+            WriteCrossDataNoTimeFlat(file, crossSectionalDataStructureObject);
+            IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
+            var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, crossSectionalDataStructureObject, null))
+            {
+                Assert.NotNull(dataReaderEngine);
+                Assert.NotNull(dataReaderEngine.Header);
+                Assert.IsTrue(dataReaderEngine.MoveNextDataset());
+                Assert.IsTrue(dataReaderEngine.MoveNextKeyable());
+                Assert.AreEqual("Q", dataReaderEngine.CurrentKey.GetKeyValue("FREQ"));
+                Assert.AreEqual("N", dataReaderEngine.CurrentKey.GetKeyValue("ADJUSTMENT"));
+                Assert.AreEqual("A", dataReaderEngine.CurrentKey.GetKeyValue("STS_ACTIVITY"));
+                Assert.IsTrue(dataReaderEngine.MoveNextObservation());
+                IObservation currentObservation = dataReaderEngine.CurrentObservation;
+            }
+        }
+
+        [Test]
+        public void TestCrossWriterNoXSMeasureWithOutTimeMeasure()
+        {
+            ICrossSectionalDataStructureObject crossSectionalDataStructureObject = BuildCrossDsdNoTimeMeasure();
+            string file = "cross-test.TestCrossWriterNoXSMeasureWithOutTimeMeasure.xml";
+            WriteCrossDataNoTimeMeasure(file, crossSectionalDataStructureObject);
             IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
             var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
             using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
@@ -240,6 +260,29 @@ namespace SdmxDataParserTests
                 crossSectionalWriter.WriteSectionKeyValue("ADJUSTMENT", "N");
                 crossSectionalWriter.StartXSObservation("OBS_VALUE", "1.0");
                 crossSectionalWriter.WriteXSObservationKeyValue("STS_ACTIVITY", "A");
+                crossSectionalWriter.WriteAttributeValue("DECIMALS", "3");
+            }
+        }
+
+        /// <summary>
+        /// Writes the cross data.
+        /// </summary>
+        /// <param name="outputFileName"></param>
+        /// <param name="crossSectionalDataStructureObject"></param>
+        private static void WriteCrossDataNoTimeMeasure(string outputFileName, ICrossSectionalDataStructureObject crossSectionalDataStructureObject)
+        {
+            using (XmlWriter writer = XmlWriter.Create(outputFileName, new XmlWriterSettings() { Indent = true }))
+            using (ICrossSectionalWriterEngine crossSectionalWriter = new CrossSectionalWriterEngine(writer, SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwo)))
+            {
+                crossSectionalWriter.WriteHeader(new HeaderImpl("TEST_ID", "TEST_SENDER"));
+                crossSectionalWriter.StartDataset(null, crossSectionalDataStructureObject, null);
+                crossSectionalWriter.StartXSGroup();
+                crossSectionalWriter.WriteXSGroupKeyValue("FREQ", "Q");
+                crossSectionalWriter.StartSection();
+                crossSectionalWriter.WriteSectionKeyValue("ADJUSTMENT", "N");
+                crossSectionalWriter.StartXSObservation("A", "1.0");
+                crossSectionalWriter.WriteAttributeValue("DECIMALS", "3");
+                crossSectionalWriter.StartXSObservation("B", "2.0");
                 crossSectionalWriter.WriteAttributeValue("DECIMALS", "3");
             }
         }
@@ -312,6 +355,44 @@ namespace SdmxDataParserTests
             return dsdMutableObject.ImmutableInstance;  
         }
 
+
+        /// <summary>
+        /// Builds the cross DSD.
+        /// </summary>
+        /// <returns>The XS DSD</returns>
+        private static ICrossSectionalDataStructureObject BuildCrossDsdNoTimeMeasure()
+        {
+            ICrossSectionalDataStructureMutableObject dsdMutableObject = new CrossSectionalDataStructureMutableCore { AgencyId = "TEST", Id = "TEST_DSD", Version = "1.0" };
+
+            dsdMutableObject.AddName("en", "Test data");
+
+            //  FREQ="Q" ADJUSTMENT="N" STS_ACTIVITY="A" 
+            dsdMutableObject.AddDimension(
+                new StructureReferenceImpl(agencyId: "TEST", maintainableId: "TEST_CS", version: "1.0", targetStructureEnum: SdmxStructureEnumType.Concept, identfiableIds: "FREQ"),
+                new StructureReferenceImpl("SDMX", "CL_FREQ", "1.0", SdmxStructureEnumType.CodeList));
+            dsdMutableObject.AddDimension(
+                new StructureReferenceImpl(agencyId: "TEST", maintainableId: "TEST_CS", version: "1.0", targetStructureEnum: SdmxStructureEnumType.Concept, identfiableIds: "ADJUSTMENT"),
+                new StructureReferenceImpl("SDMX", "CL_ADJUSTMENT", "1.0", SdmxStructureEnumType.CodeList));
+            dsdMutableObject.AddDimension(
+                new StructureReferenceImpl(agencyId: "TEST", maintainableId: "TEST_CS", version: "1.0", targetStructureEnum: SdmxStructureEnumType.Concept, identfiableIds: "STS_ACTIVITY"),
+                new StructureReferenceImpl("STS", "CL_STS_ACTIVITY", "1.0", SdmxStructureEnumType.CodeList)).MeasureDimension = true;
+
+            dsdMutableObject.AddPrimaryMeasure(
+                new StructureReferenceImpl(agencyId: "TEST", maintainableId: "TEST_CS", version: "1.0", targetStructureEnum: SdmxStructureEnumType.Concept, identfiableIds: "OBS_VALUE"));
+            dsdMutableObject.AddCrossSectionalMeasures(new CrossSectionalMeasureMutableCore() { Code = "A", ConceptRef = new StructureReferenceImpl(agencyId: "TEST", maintainableId: "TEST_CS", version: "1.0", targetStructureEnum: SdmxStructureEnumType.Concept, identfiableIds: "A"), MeasureDimension = "STS_ACTIVITY" });
+            dsdMutableObject.AddCrossSectionalMeasures(new CrossSectionalMeasureMutableCore() { Code = "B", ConceptRef = new StructureReferenceImpl(agencyId: "TEST", maintainableId: "TEST_CS", version: "1.0", targetStructureEnum: SdmxStructureEnumType.Concept, identfiableIds: "B"), MeasureDimension = "STS_ACTIVITY" });
+            dsdMutableObject.AddCrossSectionalAttachGroup("FREQ");
+            dsdMutableObject.AddCrossSectionalAttachSection("ADJUSTMENT");
+            var attributeMutableObject =
+                dsdMutableObject.AddAttribute(
+                    new StructureReferenceImpl(agencyId: "TEST", maintainableId: "TEST_CS", version: "1.0", targetStructureEnum: SdmxStructureEnumType.Concept, identfiableIds: "DECIMALS"),
+                    new StructureReferenceImpl("STS", "CL_DECIMALS", "1.0", SdmxStructureEnumType.CodeList));
+            dsdMutableObject.AddCrossSectionalAttachObservation("DECIMALS");
+            attributeMutableObject.AttachmentLevel = AttributeAttachmentLevel.Observation;
+            attributeMutableObject.AssignmentStatus = "Mandatory";
+            return dsdMutableObject.ImmutableInstance;
+        }
+
         /// <summary>
         /// Builds the cross DSD.
         /// </summary>
@@ -344,7 +425,6 @@ namespace SdmxDataParserTests
             attributeMutableObject.AssignmentStatus = "Mandatory";
             return dsdMutableObject.ImmutableInstance;
         }
-
 
         /// <summary>
         /// Builds the cross DSD.
