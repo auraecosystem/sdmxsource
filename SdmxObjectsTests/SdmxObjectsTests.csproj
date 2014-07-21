@@ -50,6 +50,8 @@
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TestCodelistPerformance.cs" />
+    <Compile Include="TestDataQuery.cs" />
+    <Compile Include="TestDSD.cs" />
     <Compile Include="TestHeaderImpl.cs" />
     <Compile Include="TestSdmxObjectCore.cs" />
   </ItemGroup>
