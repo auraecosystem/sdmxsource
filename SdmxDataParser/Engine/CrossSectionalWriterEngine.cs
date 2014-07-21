@@ -167,6 +167,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
         }
 
+        /// <summary>
+        /// Finalizes an instance of the <see cref="CrossSectionalWriterEngine"/> class.
+        /// </summary>
+        ~CrossSectionalWriterEngine()
+        {
+            this.Dispose(false);
+        }
+
         #endregion
 
         #region Public Properties
@@ -262,15 +270,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         public void Close()
         {
-            this.EndObservation();
-            this.EndSection();
-            this.EndGroup();
-            this.EndDataSet();
-            this.CloseMessageTag();
-            if (this._closeXmlWriter)
-            {
-                this.SdmxMLWriter.Close();
-            }
+           this.Dispose(); 
         }
 
         /// <summary>
@@ -456,12 +456,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         public void Dispose()
         {
-            if (!this._disposed)
-            {
-                this.Dispose(true);
-                this._disposed = true;
-                GC.SuppressFinalize(this);
-            }
+            this.Dispose(true);
+            GC.SuppressFinalize(this);
         }
 
         #endregion
@@ -474,9 +470,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="disposable"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
         protected virtual void Dispose(bool disposable)
         {
-            if (disposable)
+            if (!this._disposed)
             {
-                this.Close();
+                if (disposable)
+                {
+                    this.EndObservation();
+                    this.EndSection();
+                    this.EndGroup();
+                    this.EndDataSet();
+                    this.CloseMessageTag();
+                    if (this._closeXmlWriter)
+                    {
+                        this.SdmxMLWriter.Close();
+                    }
+
+                    this._disposed = true;
+                }
             }
         }
 

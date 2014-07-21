@@ -53,6 +53,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private bool _disposed;
 
+        /// <summary>
+        /// The _footer
+        /// </summary>
+        private IFooterMessage[] _footer;
+
         #endregion
 
         #region Constructors and Destructors
@@ -86,6 +91,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         protected DataWriterEngineBase(XmlWriter writer, SdmxNamespaces namespaces, SdmxSchema schema)
             : base(writer, namespaces, schema)
         {
+        }
+
+        /// <summary>
+        /// Finalizes an instance of the <see cref="DataWriterEngineBase"/> class.
+        /// </summary>
+        ~DataWriterEngineBase()
+        {
+            this.Dispose(false);
         }
 
         #endregion
@@ -127,7 +140,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         ///         <li>The last series key or group key has been completed</li>
         ///     </ul>
         /// </summary>
-        public abstract void Close(params IFooterMessage[] footer);
+        public void Close(params IFooterMessage[] footer)
+        {
+            this._footer = footer;
+            this.Dispose();
+        }
 
         /// <summary>
         /// Starts a dataset with the data conforming to the DSD
@@ -145,6 +162,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </exception>
         public override void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
         {
+            this.CheckDisposed();
+
             base.StartDataset(dataflow, dsd, header);
             if (dsd == null)
             {
@@ -200,6 +219,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="annotations"> </param>
         public virtual void StartGroup(string groupId, params IAnnotation[] annotations)
         {
+            this.CheckDisposed();
             this.CheckDataSet("Can not StartGroup, no call has been made to StartDataset");
             this._startedGroup = true;
         }
@@ -210,6 +230,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="annotations"> </param>
         public virtual void StartSeries(params IAnnotation[] annotations)
         {
+            this.CheckDisposed();
             this.CheckDataSet("Can not StartSeries, no call has been made to StartDataset");
         }
 
@@ -229,6 +250,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public virtual void WriteAttributeValue(string id, string valueRen)
         {
+            this.CheckDisposed();
             this.CheckDataSet("Can not WriteAttributeValue, no call has been made to StartDataset");
         }
 
@@ -247,6 +269,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public virtual void WriteGroupKeyValue(string id, string valueRen)
         {
+            this.CheckDisposed();
             this.CheckDataSet("Can not WriteGroupKeyValue, no call has been made to StartDataset");
             if (!this._startedGroup)
             {
@@ -262,6 +285,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="annotations">Any additional annotations that are attached to the observation, can be null if no annotations exist</param>
         public virtual void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
+            this.CheckDisposed();
             this.CheckDataSet("Can not WriteObservation, no call has been made to StartDataset");
         }
 
@@ -281,6 +305,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="annotations"> </param>
         public virtual void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
+            this.CheckDisposed();
             this.CheckDataSet("Can not WriteObservation, no call has been made to StartDataset");
         }
 
@@ -317,6 +342,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         public virtual void WriteSeriesKeyValue(string id, string keyValue)
         {
+            this.CheckDisposed();
             this.CheckDataSet("Can not WriteSeriesKeyValue, no call has been made to StartDataset");
         }
 
@@ -325,12 +351,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         public void Dispose()
         {
-            if (!this._disposed)
-            {
-                this.Dispose(true);
-                this._disposed = true;
-                GC.SuppressFinalize(this);
-            }
+            this.Dispose(true, this._footer);
+            GC.SuppressFinalize(this);
         }
 
         #endregion
@@ -338,14 +360,31 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         #region Methods
 
         /// <summary>
+        /// Checks the disposed.
+        /// </summary>
+        /// <exception cref="System.ObjectDisposedException">This writer is disposed.</exception>
+        protected void CheckDisposed()
+        {
+            if (this._disposed)
+            {
+                throw new ObjectDisposedException("This writer is disposed.");
+            }
+        }
+
+        /// <summary>
         /// Releases unmanaged and - optionally - managed resources.
         /// </summary>
         /// <param name="disposable"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
-        protected virtual void Dispose(bool disposable)
+        /// <param name="messages">The footer messages.</param>
+        protected virtual void Dispose(bool disposable, params IFooterMessage[] messages)
         {
-            if (disposable)
+            if (!this._disposed)
             {
-                this.Close();
+                if (disposable)
+                {
+                }
+                
+                this._disposed = true;
             }
         }
 

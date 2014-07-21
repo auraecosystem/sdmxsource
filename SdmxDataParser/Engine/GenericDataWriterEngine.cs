@@ -49,6 +49,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         private readonly bool _closeXmlWriter;
 
         /// <summary>
+        ///     The component values
+        /// </summary>
+        private readonly List<KeyValuePair<string, string>> _componentVals = new List<KeyValuePair<string, string>>();
+
+        /// <summary>
         /// The _dimension at observation
         /// </summary>
         private string _dimensionAtObservation;
@@ -119,15 +124,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         private IAnnotation[] _groupAnnotations;
 
         /// <summary>
-        ///     The obs annotations
+        ///     The OBS annotations
         /// </summary>
         private IAnnotation[] _obsAnnotations;
 
         /// <summary>
-        ///     The component vals
+        /// The _disposed
         /// </summary>
-        private readonly List<KeyValuePair<string, string>> _componentVals = new List<KeyValuePair<string, string>>();
-
+        private bool _disposed;
 
         #endregion
 
@@ -276,31 +280,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         #endregion
 
         #region Public Methods and Operators
-
-        /// <summary>
-        ///     Close writer
-        /// </summary>
-        public override void Close(params IFooterMessage[] footerMessages)
-        {
-            this.EndKey();
-            this.EndAttribute();
-            this.EndGroup();
-            this.EndObservation();
-            this.EndSeries();
-            this.EndDataSet();
-            if (this.IsTwoPointOne)
-            {
-                this.WriteFooter(footerMessages);
-            }
-
-            this.CloseMessageTag();
-
-            if (this._closeXmlWriter)
-            {
-                this.SdmxMLWriter.Close();
-            }
-        }
-
 
         /// <summary>
         /// Starts a dataset with the data conforming to the DSD
@@ -554,6 +533,42 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         #endregion
 
         #region Methods
+
+        /// <summary>
+        /// Releases unmanaged and - optionally - managed resources.
+        /// </summary>
+        /// <param name="disposable"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
+        /// <param name="messages">The footer messages.</param>
+        protected override void Dispose(bool disposable, params IFooterMessage[] messages)
+        {
+            if (!this._disposed)
+            {
+                if (disposable)
+                {
+                    this.EndKey();
+                    this.EndAttribute();
+                    this.EndGroup();
+                    this.EndObservation();
+                    this.EndSeries();
+                    this.EndDataSet();
+                    if (this.IsTwoPointOne)
+                    {
+                        this.WriteFooter(messages);
+                    }
+
+                    this.CloseMessageTag();
+
+                    if (this._closeXmlWriter)
+                    {
+                        this.SdmxMLWriter.Close();
+                    }
+                }
+
+                this._disposed = true;
+            }
+
+            base.Dispose(disposable, messages);
+        }
 
         /// <summary>
         ///     Conditionally end DataSet element

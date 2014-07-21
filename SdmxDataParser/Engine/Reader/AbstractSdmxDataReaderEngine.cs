@@ -647,6 +647,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     this.DataLocation = null;
                 }
             }
+
+            base.Dispose(managed);
         }
 
         /// <summary>

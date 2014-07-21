@@ -224,7 +224,15 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             this._writer = writer;
             this._useTimeRange = useTimeRange;
         }
-     
+
+        /// <summary>
+        /// Finalizes an instance of the <see cref="GesmesTimeSeriesWriter"/> class.
+        /// </summary>
+        ~GesmesTimeSeriesWriter()
+        {
+            this.Dispose(false);
+        }
+
         #endregion
 
         #region Public Properties
@@ -272,30 +280,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <param name="messages">The messages.</param>
         public void Close(params IFooterMessage[] messages)
         {
-            this.EndObservation();
-            this.EndSeries();
-            this.EndGroup();
-            this.EndDataSet();
-
-            for (int i = 0; i < this._tempFiles.Length; i++)
-            {
-                AttributeTempFile attributeTempFile = this._tempFiles[i];
-                if (attributeTempFile != null)
-                {
-                    attributeTempFile.Dispose();
-                }
-            }
-
-            this._writer.Flush();
-
-            if (this._closeTextWriter)
-            {
-                this._writer.Close();
-            }
-
-            this.RemoveTempDir();
-
-            this._disposed = true;
+           this.Dispose(); 
         }
 
         /// <summary>
@@ -558,7 +543,26 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
 
             if (disposing)
             {
-                this.Close();
+                this.EndObservation();
+                this.EndSeries();
+                this.EndGroup();
+                this.EndDataSet();
+
+                for (int i = 0; i < this._tempFiles.Length; i++)
+                {
+                    AttributeTempFile attributeTempFile = this._tempFiles [i];
+                    if (attributeTempFile != null)
+                    {
+                        attributeTempFile.Dispose();
+                    }
+                }
+
+                this._writer.Flush();
+
+                if (this._closeTextWriter)
+                {
+                    this._writer.Close();
+                }
             }
 
             this.RemoveTempDir();
