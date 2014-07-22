@@ -375,7 +375,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         /// </returns>
         public static int UncodedAttribute(StringBuilder buffer, string name, string value)
         {
-            int segmentCount = IdeAttributeSegment(buffer, GesmesConstants.CodedAttrZ10, name);
+            int segmentCount = IdeAttributeSegment(buffer, GesmesConstants.UncodedAttrZ11, name);
 
             if (string.IsNullOrEmpty(value))
             {

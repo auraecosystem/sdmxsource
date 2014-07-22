@@ -60,6 +60,7 @@
     <Compile Include="Engine\GesmesAttributeGroupWriter.cs" />
     <Compile Include="Engine\GesmesHeaderWriter.cs" />
     <Compile Include="Engine\GesmesTimeSeriesWriter.cs" />
+    <Compile Include="Engine\Reader\EdiReaderDataEngine.cs" />
     <Compile Include="Helper\GesmesHelper.cs" />
     <Compile Include="Manager\IEdiParseManager.cs" />
     <Compile Include="Model\AttributeTempFile.cs" />
@@ -68,12 +69,14 @@
     <Compile Include="Model\GesmesKeyMap.cs" />
     <Compile Include="Model\GesmesObservation.cs" />
     <Compile Include="Model\IEdiWorkspace.cs" />
+    <Compile Include="Model\Reader\IEdiDataReader.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
       <DependentUpon>Resources.resx</DependentUpon>
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Util\EDIUtil.cs" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Properties\Resources.resx">
