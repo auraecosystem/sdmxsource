@@ -20,7 +20,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using Estat.Sri.SdmxXmlConstants;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -538,8 +537,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// Releases unmanaged and - optionally - managed resources.
         /// </summary>
         /// <param name="disposable"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
-        /// <param name="messages">The footer messages.</param>
-        protected override void Dispose(bool disposable, params IFooterMessage[] messages)
+        protected override void Dispose(bool disposable)
         {
             if (!this._disposed)
             {
@@ -553,7 +551,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     this.EndDataSet();
                     if (this.IsTwoPointOne)
                     {
-                        this.WriteFooter(messages);
+                        this.WriteFooter(this.FooterMessage);
                     }
 
                     this.CloseMessageTag();
@@ -567,7 +565,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 this._disposed = true;
             }
 
-            base.Dispose(disposable, messages);
+            base.Dispose(disposable);
         }
 
         /// <summary>

@@ -119,6 +119,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
         }
 
+        /// <summary>
+        /// The _footer
+        /// </summary>
+        protected IFooterMessage[] FooterMessage
+        {
+            get
+            {
+                return this._footer;
+            }
+        }
+
         #endregion
 
         #region Public Methods and Operators
@@ -343,7 +354,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         public void Dispose()
         {
-            this.Dispose(true, this._footer);
+            this.Dispose(true);
             GC.SuppressFinalize(this);
         }
 
@@ -367,8 +378,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// Releases unmanaged and - optionally - managed resources.
         /// </summary>
         /// <param name="disposable"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
-        /// <param name="messages">The footer messages.</param>
-        protected virtual void Dispose(bool disposable, params IFooterMessage[] messages)
+        protected virtual void Dispose(bool disposable)
         {
             if (!this._disposed)
             {
