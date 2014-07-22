@@ -167,14 +167,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
         }
 
-        /// <summary>
-        /// Finalizes an instance of the <see cref="CrossSectionalWriterEngine"/> class.
-        /// </summary>
-        ~CrossSectionalWriterEngine()
-        {
-            this.Dispose(false);
-        }
-
         #endregion
 
         #region Public Properties

@@ -161,14 +161,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
         }
 
-        /// <summary>
-        /// Finalizes an instance of the <see cref="AbstractDataReaderEngine"/> class.
-        /// </summary>
-        ~AbstractDataReaderEngine()
-        {
-            this.Dispose(false);
-        }
-
         #endregion
 
         #region Public Properties

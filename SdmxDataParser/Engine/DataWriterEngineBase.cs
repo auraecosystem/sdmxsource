@@ -93,14 +93,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
         }
 
-        /// <summary>
-        /// Finalizes an instance of the <see cref="DataWriterEngineBase"/> class.
-        /// </summary>
-        ~DataWriterEngineBase()
-        {
-            this.Dispose(false);
-        }
-
         #endregion
 
         #region Properties
