@@ -144,27 +144,6 @@ namespace SdmxStructureParserTests
         }
 
         /// <summary>
-        /// Tests the codelist with parent code.
-        /// </summary>
-        /// <param name="file">The file.</param>
-        [TestCase("tests/v21/CL_CODELIST_PARENT.xml")]
-        [TestCase("tests/v21/CL_CODELIST_PARENT2.xml")]
-        public void TestCodelistWithParentCode(string file)
-        {
-            IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
-            using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(file))
-            {
-                IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
-                Assert.NotNull(structureWorkspace);
-                ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
-                Assert.NotNull(structureBeans);
-                Assert.IsNotEmpty(structureBeans.Codelists);
-                var codelist = structureBeans.Codelists.FirstOrDefault(o => o.Items.Any(code => !string.IsNullOrWhiteSpace(code.ParentCode)));
-                Assert.NotNull(codelist);
-            } 
-        }
-
-        /// <summary>
         /// The test write read big code list v 20.
         /// </summary>
         /// <param name="count">
