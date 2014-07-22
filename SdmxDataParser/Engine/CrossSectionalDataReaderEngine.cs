@@ -192,9 +192,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         private string _timeDimensionId = string.Empty;
 
         /// <summary>
-        /// The _obs time
+        /// The OBS time
         /// </summary>
         private string _obsTime;
+
+        /// <summary>
+        /// The _disposed
+        /// </summary>
+        private bool _disposed;
 
         #endregion
 
@@ -545,6 +550,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         protected virtual void Dispose(bool managed)
         {
+            if (!this._disposed)
+            {
+                return;
+            }
+
             if (managed)
             {
                 this.CloseStreams();
@@ -554,6 +564,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     this._dataLocation = null;
                 }
             }
+
+            this._disposed = true;
         }
 
         /// <summary>
