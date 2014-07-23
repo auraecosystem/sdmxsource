@@ -54,22 +54,34 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Constants\AttachmentLevel.cs" />
+    <Compile Include="Constants\EdiPrefix.cs" />
     <Compile Include="Constants\GesmesConstants.cs" />
     <Compile Include="Constants\RelStatus.cs" />
     <Compile Include="Engine\GesmesAttributeGroupReader.cs" />
     <Compile Include="Engine\GesmesAttributeGroupWriter.cs" />
     <Compile Include="Engine\GesmesHeaderWriter.cs" />
     <Compile Include="Engine\GesmesTimeSeriesWriter.cs" />
-    <Compile Include="Engine\Reader\EdiReaderDataEngine.cs" />
+    <Compile Include="Engine\Reader\EdiDataReaderEngine.cs" />
+    <Compile Include="Extension\EdiPrefixExtension.cs" />
+    <Compile Include="Extension\EdiTimeFormatExtension.cs" />
     <Compile Include="Helper\GesmesHelper.cs" />
     <Compile Include="Manager\IEdiParseManager.cs" />
     <Compile Include="Model\AttributeTempFile.cs" />
+    <Compile Include="Model\Document\IEdiDataDocument.cs" />
+    <Compile Include="Model\Document\IEdiDocumentPosition.cs" />
+    <Compile Include="Model\Document\IEdiSegmentDocument.cs" />
+    <Compile Include="Model\Document\IEdiStructureDocument.cs" />
     <Compile Include="Model\GesmesArrayCell.cs" />
     <Compile Include="Model\GesmesAttributeGroup.cs" />
     <Compile Include="Model\GesmesKeyMap.cs" />
     <Compile Include="Model\GesmesObservation.cs" />
     <Compile Include="Model\IEdiWorkspace.cs" />
+    <Compile Include="Model\Reader\IEdiAbstractPositionalReader.cs" />
     <Compile Include="Model\Reader\IEdiDataReader.cs" />
+    <Compile Include="Model\Document\IEdiMetadata.cs" />
+    <Compile Include="Model\Reader\IEdiReader.cs" />
+    <Compile Include="Model\Reader\IEdiStructureReader.cs" />
+    <Compile Include="Model\Reader\IFileReader.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
       <DependentUpon>Resources.resx</DependentUpon>
@@ -97,6 +109,10 @@
     <ProjectReference Include="..\SdmxMlConstants\SdmxMlConstants.csproj">
       <Project>{F678D2FF-02C1-4D42-902E-A7B995A6731B}</Project>
       <Name>SdmxMlConstants</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SdmxObjects\SdmxObjects.csproj">
+      <Project>{ECC53B22-BD93-49FF-8575-1DDFA2FE9A04}</Project>
+      <Name>SdmxObjects</Name>
     </ProjectReference>
     <ProjectReference Include="..\SdmxSourceUtil\SdmxSourceUtil.csproj">
       <Project>{206D467D-2C89-4FA4-826E-CEFDE000A334}</Project>
