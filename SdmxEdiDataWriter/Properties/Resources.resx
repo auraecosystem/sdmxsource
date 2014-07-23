@@ -146,4 +146,7 @@
   <data name="ErrorInvalidAttachmentLevel" xml:space="preserve">
     <value>level is None</value>
   </data>
+    <data name="UnknownEDIPrefix" xml:space="preserve">
+    <value>Unknown EDI Prefix for Line : </value>
+  </data>
 </root>

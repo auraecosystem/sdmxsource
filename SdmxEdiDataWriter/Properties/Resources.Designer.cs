@@ -140,5 +140,14 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Properties {
                 return ResourceManager.GetString("ErrorStartSeriesNotCalled", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unknown EDI Prefix for Line : .
+        /// </summary>
+        internal static string UnknownEDIPrefix {
+            get {
+                return ResourceManager.GetString("UnknownEDIPrefix", resourceCulture);
+            }
+        }
     }
 }
