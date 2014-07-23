@@ -19,7 +19,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
     /// <summary>
     ///     The EdiDataReader interface.
     /// </summary>
-    public interface IEdiDataReader
+    public interface IEdiDataReader : IEdiAbstractPositionalReader 
     {
         #region Public Properties
 
