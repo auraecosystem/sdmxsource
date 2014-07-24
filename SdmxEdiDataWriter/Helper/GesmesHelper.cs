@@ -273,12 +273,12 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         /// Get the code (number) as string of the specified <paramref name="periodCode"/>
         /// </summary>
         /// <param name="periodCode">
-        /// The <see cref="GesmesPeriodCode"/>
+        /// The <see cref="EdiTimeFormat"/>
         /// </param>
         /// <returns>
         /// The code (number) as string of the specified <paramref name="periodCode"/>
         /// </returns>
-        public static string GetTimeFormatCode(GesmesPeriodCode periodCode)
+        public static string GetTimeFormatCode(EdiTimeFormat periodCode)
         {
             return periodCode.ToString("D");
         }
@@ -287,7 +287,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         /// Get the code (number) as string of the specified <paramref name="periodCode"/>
         /// </summary>
         /// <param name="periodCode">
-        /// The <see cref="GesmesPeriodCode"/>
+        /// The <see cref="EdiTimeFormat"/>
         /// </param>
         /// <returns>
         /// The code (number) as string of the specified <paramref name="periodCode"/>

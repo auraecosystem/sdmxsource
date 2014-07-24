@@ -52,45 +52,29 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         #region Static Fields
 
         /// <summary>
-        /// Gesmes period information
+        /// GESMES period information
         /// </summary>
-        private static readonly GesmesPeriod _gesmesPeriod = new GesmesPeriod
-            {
-               DateFormat = GesmesPeriodCode.Weekly, PeriodFormat = "0", PeriodMax = NumberOfPeriods + 1 
-            };
-
-        /// <summary>
-        /// The singleton instance
-        /// </summary>
-        private static readonly Weekly _instance = new Weekly();
+        private readonly GesmesPeriod _gesmesPeriod;
 
         #endregion
 
         #region Constructors and Destructors
 
         /// <summary>
-        /// Prevents a default instance of the <see cref="Weekly" /> class from being created. 
-        /// Initialize a new instance of the <see cref="Weekly" /> class
+        /// Initializes a new instance of the <see cref="Weekly" /> class
         /// </summary>
-        private Weekly()
+        public Weekly()
             : base(TimeFormatEnumType.Week)
         {
+            this._gesmesPeriod = new GesmesPeriod(this)
+                                {
+                                    DateFormat = EdiTimeFormat.Week, PeriodFormat = "0", PeriodMax = NumberOfPeriods + 1 
+                                };
         }
 
         #endregion
 
         #region Public Properties
-
-        /// <summary>
-        /// Gets the singleton instance
-        /// </summary>
-        public static Weekly Instance
-        {
-            get
-            {
-                return _instance;
-            }
-        }
 
         /// <summary>
         /// Gets when the digit starts inside a period time SDMX Time. (For SDMX TIme Period)

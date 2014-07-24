@@ -54,46 +54,30 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         /// Gesmes period information
         /// </summary>
-        private static readonly GesmesPeriod _gesmesPeriod = new GesmesPeriod
-            {
-                DateFormat = GesmesPeriodCode.Monthly, 
-                RangeFormat = GesmesPeriodCode.RangeMonthly, 
-                PeriodFormat = SdmxFormat, 
-                PeriodMax = NumberOfPeriods
-            };
-
-        /// <summary>
-        /// The singleton instance
-        /// </summary>
-        private static readonly Monthly _instance = new Monthly();
+        private readonly GesmesPeriod _gesmesPeriod;
 
         #endregion
 
         #region Constructors and Destructors
 
         /// <summary>
-        /// Prevents a default instance of the <see cref="Monthly" /> class from being created. 
-        /// Initialize a new instance of the <see cref="Monthly" /> class
+        /// Initializes a new instance of the <see cref="Monthly"/> class.
         /// </summary>
-        private Monthly()
+        public Monthly()
             : base(TimeFormatEnumType.Month)
         {
+            this._gesmesPeriod = new GesmesPeriod(this)
+                                {
+                                    DateFormat = EdiTimeFormat.Month, 
+                                    RangeFormat = EdiTimeFormat.RangeMonthly, 
+                                    PeriodFormat = SdmxFormat, 
+                                    PeriodMax = NumberOfPeriods
+                                };
         }
 
         #endregion
 
         #region Public Properties
-
-        /// <summary>
-        /// Gets the singleton instance
-        /// </summary>
-        public static Monthly Instance
-        {
-            get
-            {
-                return _instance;
-            }
-        }
 
         /// <summary>
         /// Gets when the digit starts inside a period time SDMX Time. (For SDMX TIme Period)

@@ -269,7 +269,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             buffer.Append(GesmesConstants.ColonSeparator);
             buffer.Append(this.GetExtractionDate());
             buffer.Append(GesmesConstants.ColonSeparator);
-            buffer.AppendFormat("{0:D}", GesmesPeriodCode.Hourly);
+            buffer.AppendFormat("{0:D}", EdiTimeFormat.MinuteFourDigYear);
             GesmesHelper.EndSegment(buffer);
 
             // _writer.WriteLine("DTM+242:{0}:203'", GetExtractionDate());

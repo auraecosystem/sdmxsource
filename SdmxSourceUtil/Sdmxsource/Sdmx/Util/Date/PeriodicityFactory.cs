@@ -11,6 +11,7 @@
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
     using System;
+    using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
 
@@ -19,6 +20,26 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
     /// </summary>
     public static class PeriodicityFactory
     {
+        /// <summary>
+        /// The time format to periodicities dictionary
+        /// </summary>
+        private static readonly IDictionary<TimeFormatEnumType, IPeriodicity> _periodicities = new Dictionary<TimeFormatEnumType, IPeriodicity>();
+
+        /// <summary>
+        /// Initializes static members of the <see cref="PeriodicityFactory"/> class.
+        /// </summary>
+        static PeriodicityFactory()
+        {
+            _periodicities.Add(TimeFormatEnumType.Year, new Annual());
+            _periodicities.Add(TimeFormatEnumType.Month, new Monthly());
+            _periodicities.Add(TimeFormatEnumType.QuarterOfYear, new Quarterly());
+            _periodicities.Add(TimeFormatEnumType.HalfOfYear, new Semester());
+            _periodicities.Add(TimeFormatEnumType.Date, new Daily());
+            _periodicities.Add(TimeFormatEnumType.DateTime, new Hourly());
+            _periodicities.Add(TimeFormatEnumType.Hour, new Hourly());
+            _periodicities.Add(TimeFormatEnumType.ThirdOfYear, new TriAnnual());
+        }
+
         #region Public Methods and Operators
 
         /// <summary>
@@ -34,28 +55,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// </exception>
         public static IPeriodicity Create(TimeFormatEnumType timeFormat)
         {
-            switch (timeFormat)
+            IPeriodicity value;
+            if (_periodicities.TryGetValue(timeFormat, out value))
             {
-                case TimeFormatEnumType.Year:
-                    return Annual.Instance;
-                case TimeFormatEnumType.HalfOfYear:
-                    return Semester.Instance;
-                case TimeFormatEnumType.ThirdOfYear:
-                    return TriAnnual.Instance;
-                case TimeFormatEnumType.QuarterOfYear:
-                    return Quarterly.Instance;
-                case TimeFormatEnumType.Month:
-                    return Monthly.Instance;
-                case TimeFormatEnumType.Week:
-                    return Weekly.Instance;
-                case TimeFormatEnumType.Date:
-                    return Daily.Instance;
-                case TimeFormatEnumType.DateTime:
-                case TimeFormatEnumType.Hour:
-                    return Hourly.Instance;
-                default:
-                    throw new ArgumentOutOfRangeException("timeFormat");
+                return value;
             }
+
+            throw new ArgumentOutOfRangeException("timeFormat", timeFormat, "Not supported periodicity.");
         }
 
         #endregion

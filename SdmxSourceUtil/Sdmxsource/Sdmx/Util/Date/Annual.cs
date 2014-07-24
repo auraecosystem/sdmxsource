@@ -49,46 +49,30 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         /// Gesmes period information
         /// </summary>
-        private static readonly GesmesPeriod _gesmesPeriod = new GesmesPeriod
-            {
-                DateFormat = GesmesPeriodCode.Annual, 
-                RangeFormat = GesmesPeriodCode.RangeAnnual, 
-                PeriodFormat = string.Empty, 
-                PeriodMax = NumberOfPeriods
-            };
-
-        /// <summary>
-        /// The singleton instance
-        /// </summary>
-        private static readonly Annual _instance = new Annual();
-
+        private readonly GesmesPeriod _gesmesPeriod;
+        
         #endregion
 
         #region Constructors and Destructors
 
         /// <summary>
-        /// Prevents a default instance of the <see cref="Annual" /> class from being created. 
-        /// Initialize a new instance of the <see cref="Annual" /> class
+        /// Initializes a new instance of the <see cref="Annual"/> class.
         /// </summary>
-        private Annual()
+        public Annual()
             : base(TimeFormatEnumType.Year)
         {
+            this._gesmesPeriod = new GesmesPeriod(this)
+            {
+                DateFormat = EdiTimeFormat.Year, 
+                RangeFormat = EdiTimeFormat.RangeYear, 
+                PeriodFormat = string.Empty, 
+                PeriodMax = NumberOfPeriods
+            };
         }
 
         #endregion
 
         #region Public Properties
-
-        /// <summary>
-        /// Gets the singleton instance
-        /// </summary>
-        public static Annual Instance
-        {
-            get
-            {
-                return _instance;
-            }
-        }
 
         /// <summary>
         /// Gets when the digit starts inside a period time SDMX Time. (For SDMX TIme Period)

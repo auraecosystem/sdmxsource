@@ -46,14 +46,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         #region Static Fields
 
         /// <summary>
-        /// The singleton instance
-        /// </summary>
-        private static readonly TriAnnual _instance = new TriAnnual();
-
-        /// <summary>
         /// The no gesmes.
         /// </summary>
-        private static readonly GesmesPeriod _noGesmes = new GesmesPeriod();
+        private readonly GesmesPeriod _noGesmes;
 
         #endregion
 
@@ -67,25 +62,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// Prevents a default instance of the <see cref="TriAnnual" /> class from being created. 
         /// Initialize a new instance of the <see cref="TriAnnual" /> class
         /// </summary>
-        private TriAnnual()
+        public TriAnnual()
             : base(TimeFormatEnumType.ThirdOfYear)
         {
+            this._noGesmes = new GesmesPeriod(this);
         }
 
         #endregion
 
         #region Public Properties
-
-        /// <summary>
-        /// Gets the singleton instance
-        /// </summary>
-        public static TriAnnual Instance
-        {
-            get
-            {
-                return _instance;
-            }
-        }
 
         /// <summary>
         /// Gets when the digit starts inside a period time SDMX Time. (For SDMX TIme Period)

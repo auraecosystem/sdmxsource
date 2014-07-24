@@ -11,9 +11,9 @@
 namespace Org.Sdmxsource.Sdmx.Util.Date
 {
     /// <summary>
-    /// The gesmes period code.
+    /// The GESMES (EDI) period code.
     /// </summary>
-    public enum GesmesPeriodCode
+    public enum EdiTimeFormat
     {
         /// <summary>
         /// None (default)
@@ -21,54 +21,49 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         None = 0, 
 
         /// <summary>
-        /// Time period range modifier. XOR this with the period code
-        /// </summary>
-        RangeModifier = 0xA4, 
-
-        /// <summary>
-        /// Annual modifier for period range. XOR this with <see cref="RangeModifier" /> and <see cref="Annual" /> to get the Annual time period range
-        /// </summary>
-        AnnualModifier = 0x40, 
-
-        /// <summary>
-        /// Daily modifier for period range. XOR this with <see cref="RangeModifier" /> and <see cref="Daily" /> to get the Daily time period range
-        /// </summary>
-        DailyModifier = 0x205, 
-
-        /// <summary>
         /// Monthly CCYYMM
         /// </summary>
-        Monthly = 610, 
+        Month = 610, 
 
         /// <summary>
         /// Annual CCYY
         /// </summary>
-        Annual = 602, 
+        Year = 602, 
 
         /// <summary>
         /// Quarterly CCYYQ
         /// </summary>
-        Quarterly = 608, 
+        QuarterOfYear = 608, 
 
         /// <summary>
         /// Biannual CCYYB
         /// </summary>
-        Semester = 604, 
+        HalfOfYear = 604,
+
+        /// <summary>
+        /// Daily YYMMDD
+        /// </summary>
+        DailyTwoDigYear = 101, 
 
         /// <summary>
         /// Daily CCYYMMDD
         /// </summary>
-        Daily = 102, 
+        DailyFourDigYear = 102, 
 
         /// <summary>
         /// Weekly CCYYW
         /// </summary>
-        Weekly = 616, 
+        Week = 616, 
+
+        /// <summary>
+        /// Up to minute detail YYDDHHMM
+        /// </summary>
+        MinuteTwoDigYear = 201,
 
         /// <summary>
         /// Up to minute detail CCYYMMDDHHMM (used in DTM+242 tag)
         /// </summary>
-        Hourly = 203, 
+        MinuteFourDigYear = 203, 
 
         /// <summary>
         /// Monthly CCYYMM
@@ -78,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         /// Annual CCYY
         /// </summary>
-        RangeAnnual = 702, 
+        RangeYear = 702, 
 
         /// <summary>
         /// Quarterly CCYYQ
@@ -88,7 +83,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         /// Biannual CCYYB
         /// </summary>
-        RangeSemester = 704, 
+        RangeQuarterOfYear = 704, 
 
         /// <summary>
         /// Daily CCYYMMDD

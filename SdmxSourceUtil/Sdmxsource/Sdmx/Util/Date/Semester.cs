@@ -48,46 +48,30 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         /// The _gesmes period.
         /// </summary>
-        private static readonly GesmesPeriod _gesmesPeriod = new GesmesPeriod
-            {
-                DateFormat = GesmesPeriodCode.Semester, 
-                RangeFormat = GesmesPeriodCode.RangeSemester, 
-                PeriodFormat = "0", 
-                PeriodMax = 2
-            };
-
-        /// <summary>
-        /// The singleton instance
-        /// </summary>
-        private static readonly Semester _instance = new Semester();
+        private readonly GesmesPeriod _gesmesPeriod;
 
         #endregion
 
         #region Constructors and Destructors
 
         /// <summary>
-        /// Prevents a default instance of the <see cref="Semester" /> class from being created. 
         /// Initialize a new instance of the <see cref="Semester" /> class
         /// </summary>
-        private Semester()
+        public Semester()
             : base(TimeFormatEnumType.HalfOfYear)
         {
+            _gesmesPeriod = new GesmesPeriod(this)
+            {
+                DateFormat = EdiTimeFormat.HalfOfYear,
+                RangeFormat = EdiTimeFormat.RangeQuarterOfYear,
+                PeriodFormat = "0",
+                PeriodMax = 2
+            };
         }
 
         #endregion
 
         #region Public Properties
-
-        /// <summary>
-        /// Gets the singleton instance
-        /// </summary>
-        public static Semester Instance
-        {
-            get
-            {
-                return _instance;
-            }
-        }
 
         /// <summary>
         /// Gets when the digit starts inside a period time SDMX Time. (For SDMX TIme Period)

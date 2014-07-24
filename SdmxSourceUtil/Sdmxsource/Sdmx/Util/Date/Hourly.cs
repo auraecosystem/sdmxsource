@@ -64,18 +64,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         /// Gesmes period information
         /// </summary>
-        private static readonly GesmesPeriod _gesmesPeriod = new GesmesPeriod
-        {
-            DateFormat = GesmesPeriodCode.Hourly,
-            RangeFormat = GesmesPeriodCode.None,
-            PeriodFormat = SdmxFormat,
-            PeriodMax = 31 // TODO
-        };
+        private  readonly GesmesPeriod _gesmesPeriod;
 
-        /// <summary>
-        /// The singleton instance
-        /// </summary>
-        private static readonly Hourly _instance = new Hourly();
 
         #endregion
 
@@ -84,25 +74,21 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         /// Prevents a default instance of the <see cref="Hourly" /> class from being created.
         /// </summary>
-        private Hourly()
+        public Hourly()
             : base(TimeFormatEnumType.Hour)
         {
+            this._gesmesPeriod = new GesmesPeriod(this)
+                                {
+                                    DateFormat = EdiTimeFormat.MinuteFourDigYear,
+                                    RangeFormat = EdiTimeFormat.None,
+                                    PeriodFormat = SdmxFormat,
+                                    PeriodMax = 31 // TODO
+                                };
         }
 
         #endregion
 
         #region Public Properties
-
-        /// <summary>
-        /// Gets the singleton instance
-        /// </summary>
-        public static Hourly Instance
-        {
-            get
-            {
-                return _instance;
-            }
-        }
 
         /// <summary>
         /// Gets when the digit starts inside a period time SDMX Time. (For SDMX TIme Period)

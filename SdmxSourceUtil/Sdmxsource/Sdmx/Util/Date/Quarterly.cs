@@ -48,46 +48,29 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         /// The _gesmes period.
         /// </summary>
-        private static readonly GesmesPeriod _gesmesPeriod = new GesmesPeriod
-            {
-                DateFormat = GesmesPeriodCode.Quarterly, 
-                RangeFormat = GesmesPeriodCode.RangeQuarterly, 
-                PeriodFormat = "0", 
-                PeriodMax = 4
-            };
-
-        /// <summary>
-        /// The singleton instance
-        /// </summary>
-        private static readonly Quarterly _instance = new Quarterly();
-
+        private  readonly GesmesPeriod _gesmesPeriod;
         #endregion
 
         #region Constructors and Destructors
 
         /// <summary>
-        /// Prevents a default instance of the <see cref="Quarterly" /> class from being created. 
         /// Initialize a new instance of the <see cref="Quarterly" /> class
         /// </summary>
-        private Quarterly()
+        public Quarterly()
             : base(TimeFormatEnumType.QuarterOfYear)
         {
+            this._gesmesPeriod = new GesmesPeriod(this)
+                                {
+                                    DateFormat = EdiTimeFormat.QuarterOfYear, 
+                                    RangeFormat = EdiTimeFormat.RangeQuarterly, 
+                                    PeriodFormat = "0", 
+                                    PeriodMax = 4
+                                };
         }
 
         #endregion
 
         #region Public Properties
-
-        /// <summary>
-        /// Gets the singleton instance
-        /// </summary>
-        public static Quarterly Instance
-        {
-            get
-            {
-                return _instance;
-            }
-        }
 
         /// <summary>
         /// Gets when the digit starts inside a period time SDMX Time. (For SDMX TIme Period)

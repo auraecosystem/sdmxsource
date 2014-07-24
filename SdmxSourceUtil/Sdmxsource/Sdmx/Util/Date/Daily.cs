@@ -54,18 +54,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         /// Gesmes period information
         /// </summary>
-        private static readonly GesmesPeriod _gesmesPeriod = new GesmesPeriod
-            {
-                DateFormat = GesmesPeriodCode.Daily, 
-                RangeFormat = GesmesPeriodCode.RangeDaily, 
-                PeriodFormat = SdmxFormat, 
-                PeriodMax = 31
-            };
-
-        /// <summary>
-        /// The singleton instance
-        /// </summary>
-        private static readonly Daily _instance = new Daily();
+        private readonly GesmesPeriod _gesmesPeriod;
 
         #endregion
 
@@ -75,25 +64,21 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// Prevents a default instance of the <see cref="Daily" /> class from being created. 
         /// Initialize a new instance of the <see cref="Daily" /> class
         /// </summary>
-        private Daily()
+        public Daily()
             : base(TimeFormatEnumType.Date)
         {
+            this._gesmesPeriod = new GesmesPeriod(this)
+                                {
+                                    DateFormat = EdiTimeFormat.DailyFourDigYear, 
+                                    RangeFormat = EdiTimeFormat.RangeDaily, 
+                                    PeriodFormat = SdmxFormat, 
+                                    PeriodMax = 31
+                                };
         }
 
         #endregion
 
         #region Public Properties
-
-        /// <summary>
-        /// Gets the singleton instance
-        /// </summary>
-        public static Daily Instance
-        {
-            get
-            {
-                return _instance;
-            }
-        }
 
         /// <summary>
         /// Gets when the digit starts inside a period time SDMX Time. (For SDMX TIme Period)

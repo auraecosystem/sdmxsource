@@ -70,7 +70,7 @@
     <Compile Include="Sdmxsource\Sdmx\Util\Date\Daily.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\FrequencyConstants.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\GesmesPeriod.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Date\GesmesPeriodCode.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Date\EdiTimeFormat.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\IPeriodicity.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\Monthly.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\PeriodicityFactory.cs" />
