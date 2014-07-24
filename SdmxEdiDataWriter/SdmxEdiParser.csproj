@@ -56,6 +56,7 @@
     <Compile Include="Constants\AttachmentLevel.cs" />
     <Compile Include="Constants\EdiPrefix.cs" />
     <Compile Include="Constants\GesmesConstants.cs" />
+    <Compile Include="Constants\MessagePosition.cs" />
     <Compile Include="Constants\RelStatus.cs" />
     <Compile Include="Engine\GesmesAttributeGroupReader.cs" />
     <Compile Include="Engine\GesmesAttributeGroupWriter.cs" />
@@ -88,6 +89,7 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Util\EDIDateUtil.cs" />
     <Compile Include="Util\EDIUtil.cs" />
   </ItemGroup>
   <ItemGroup>

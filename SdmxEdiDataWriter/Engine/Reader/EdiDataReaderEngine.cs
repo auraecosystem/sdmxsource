@@ -11,6 +11,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
 {
     using System;
     using System.Collections.Generic;
+    using System.Globalization;
     using System.IO;
 
     using Estat.Sri.SdmxEdiDataWriter.Constants;
@@ -56,7 +57,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
 
         private IObservation currentObs;
 
-        private IKeyable cuurentKey;
+        private IKeyable currentKey;
 
         private IDataStructureObject dataStructureBean;
 
@@ -64,9 +65,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
 
         private string missingValue;
 
-        private string[] dimensions;
+        private string [] dimensions;
 
-        private string[] observations = null;
+        private string [] observations = null;
 
         private int currentObsPos = -1;
 
@@ -232,7 +233,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         {
             get
             {
-                return this.cuurentKey;
+                return this.currentKey;
             }
         }
 
@@ -410,7 +411,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
             this.currentlyProcessingReaderIndex++;
             if (ediDataReaders.Count > this.currentlyProcessingReaderIndex)
             {
-                ediDataReader = ediDataReaders[this.currentlyProcessingReaderIndex];
+                ediDataReader = ediDataReaders [this.currentlyProcessingReaderIndex];
                 this.Start();
                 return true;
             }
@@ -489,7 +490,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
 
         private bool ProcessEDIAttributeSegment()
         {
-            
+
         }
 
         private void ProcessEdiDataLine()
@@ -528,7 +529,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
                 }
                 else
                 {
-                    seriesKey.Add(new KeyValueImpl(val, dimensions[i]));
+                    seriesKey.Add(new KeyValueImpl(val, dimensions [i]));
                 }
             }
 
@@ -567,6 +568,73 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
             else
             {
                 this.currentKey = new KeyableImpl(dataflowBean, dataStructureBean, seriesKey, null, timeFormat);
+            }
+
+        }
+
+        private void ValidateObservation(string [] observations)
+        {
+            if (observations == null)
+            {
+                return;
+            }
+
+            foreach (var observation in observations)
+            {
+                // The values being passed in here are of the format:
+   //    123:A
+   // So everything after the first colon MUST be removed
+   String aVal = EDIUtil.SplitOnColon(string)[0];
+   if (aVal.Length > 15) {
+    throw new SdmxSyntaxException("Illegal observation value - it exceeds 15 characters. Observation value: " + aVal+ ". Line being processed: " +  ediDataReader.getCurrentLine() + " within " + currentKey);
+   }
+   
+   // Ensure that the value passed in is legal.
+   // Legal values are: blank; a dash (indicates the absence of a value (EDI guide line 2035)); or a legal numeric.
+   // Legal numerics means catering for decimals, negatives and the use of exponent (E)
+                decimal obsValue;
+                if (!(aVal.Equals("-") || aVal.Equals("")) && !Decimal.TryParse(aVal, NumberStyles.Float, CultureInfo.InvariantCulture, out obsValue)) {
+    
+     throw new SdmxSyntaxException("Illegal observation value. The observation: " + aVal + " is invalid. Observations must be valid numerics. Line being processed: " +  ediDataReader.CurrentLine);
+    }
+   
+            }
+        
+    }
+        /// <summary>
+        /// Processes the observations by storing the observation dates in a list in the order in which the observations are reported.
+        /// <p/>
+        /// If there are no observations to process (as this could be a delete message deleting a series, or a group of series) then the obsDates list will be empty
+        /// </summary> 
+        private void ProcessObservations(string [] dataLineSplit)
+        {
+            obsDates = new List<string>();
+            if (dataLineSplit.Length > dimensions.Length)
+            {
+                string reportedDate = dataLineSplit [dimensions.Length];
+                string dateFormat = dataLineSplit [dimensions.Length + 1];
+                ediTimeFormat = EdiTimeFormat.ParseString(dateFormat);
+
+                // If there are no observations but we have a time range and this is a delete message,
+                // then create observations with no value for each of the entries in the time range.
+                if (observations == null && ediTimeFormat.RangeTimeFormat &&
+                    CurrentDatasetHeader.Action.EnumType == DatasetActionEnumType.Delete)
+                {
+                    Date startDate = ediTimeFormat.ParseDate(reportedDate);
+                    Date endDate = ediTimeFormat.ParseEndDate(reportedDate);
+                    obsDates = DateUtil.CreateTimeValues(startDate, endDate, ediTimeFormat.SdmxTimeFormat);
+                }
+                else
+                {
+                    if (observations != null && observations.Length > 1)
+                    {
+                        ProcessObservationRange(reportedDate);
+                    }
+                    else
+                    {
+                        ProcessSingleObservation(reportedDate);
+                    }
+                }
             }
 
         }
@@ -615,7 +683,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         /// <exception cref="SdmxNoResultsException">Can not read EDI Data File - Data Structure can not be found: + maintainableRefObject</exception>
         private void Start()
         {
-            ediDataReader = ediDataReaders[this.currentlyProcessingReaderIndex];
+            ediDataReader = ediDataReaders [this.currentlyProcessingReaderIndex];
             ediDataReader.ResetReader();
             inFootNoteSection = false;
             this.missingValue = ediDataReader.MissingValue;
@@ -643,8 +711,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         }
 
         /// <summary>
-          /// Determines if a DSD has obs status, observation confidentiality and 
-          /// observation pre-break attributes present as observation level attributes
+        /// Determines if a DSD has obs status, observation confidentiality and 
+        /// observation pre-break attributes present as observation level attributes
         /// </summary>
         private void DetermineObsAttributes()
         {
