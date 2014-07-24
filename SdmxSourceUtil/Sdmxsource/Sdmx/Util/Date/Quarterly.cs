@@ -54,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initialize a new instance of the <see cref="Quarterly" /> class
+        /// Initializes a new instance of the <see cref="Quarterly" /> class
         /// </summary>
         public Quarterly()
             : base(TimeFormatEnumType.QuarterOfYear)
@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             this._gesmesPeriod = new GesmesPeriod(this)
                                 {
                                     DateFormat = EdiTimeFormat.QuarterOfYear, 
-                                    RangeFormat = EdiTimeFormat.RangeQuarterly, 
+                                    RangeFormat = EdiTimeFormat.RangeQuarterOfYear, 
                                     PeriodFormat = "0", 
                                     PeriodMax = 4
                                 };

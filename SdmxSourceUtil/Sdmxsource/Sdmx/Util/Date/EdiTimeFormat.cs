@@ -78,12 +78,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <summary>
         /// Quarterly CCYYQ
         /// </summary>
-        RangeQuarterly = 708, 
+        RangeQuarterOfYear = 708, 
 
         /// <summary>
         /// Biannual CCYYB
         /// </summary>
-        RangeQuarterOfYear = 704, 
+        RangeHalfOfYear = 704, 
 
         /// <summary>
         /// Daily CCYYMMDD

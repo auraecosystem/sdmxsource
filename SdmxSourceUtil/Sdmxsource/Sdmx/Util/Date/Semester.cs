@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initialize a new instance of the <see cref="Semester" /> class
+        /// Initializes a new instance of the <see cref="Semester" /> class
         /// </summary>
         public Semester()
             : base(TimeFormatEnumType.HalfOfYear)
@@ -63,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             _gesmesPeriod = new GesmesPeriod(this)
             {
                 DateFormat = EdiTimeFormat.HalfOfYear,
-                RangeFormat = EdiTimeFormat.RangeQuarterOfYear,
+                RangeFormat = EdiTimeFormat.RangeHalfOfYear,
                 PeriodFormat = "0",
                 PeriodMax = 2
             };

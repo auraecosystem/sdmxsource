@@ -596,6 +596,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return Weekly.SdmxDateTimeFormat;
         }
 
+        /// <summary>
+        /// Gets the date formatter.
+        /// </summary>
+        /// <param name="pattern">The pattern.</param>
+        /// <returns>The date format.</returns>
+        /// <remarks>Note the <see cref="DateFormat"/> is a very simple port from JDK DateFormat because no such class exists in .NET framework. It only supports Parse and Format.</remarks>
+        public static DateFormat GetDateFormatter(string pattern)
+        {
+            return new DateFormat(pattern);
+        }
+
         #endregion
 
         #region Methods
