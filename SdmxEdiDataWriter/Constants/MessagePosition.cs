@@ -12,85 +12,83 @@
 namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
 {
     /// <summary>
-    /// The message position.
+    ///     The message position.
     /// </summary>
     public enum MessagePosition
     {
         /// <summary>
-        /// The message identification.
+        ///     The message identification.
         /// </summary>
         MessageIdentification, 
 
         /// <summary>
-        /// The message function.
+        ///     The message function.
         /// </summary>
         MessageFunction, 
 
         /// <summary>
-        /// The codelist maintenance agency.
+        ///     The codelist maintenance agency.
         /// </summary>
         CodelistMaintenanceAgency, 
 
         /// <summary>
-        /// The receiver identification.
+        ///     The receiver identification.
         /// </summary>
         ReceiverIdentification, 
 
         /// <summary>
-        /// The sender identification.
+        ///     The sender identification.
         /// </summary>
         SenderIdentification, 
 
         /// <summary>
-        /// The concept identifier.
+        ///     The concept identifier.
         /// </summary>
         ConceptIdentifier, 
 
         /// <summary>
-        /// The concept name.
+        ///     The concept name.
         /// </summary>
         ConceptName, 
 
         /// <summary>
-        /// The codelist identifier.
+        ///     The codelist identifier.
         /// </summary>
         CodelistIdentifier, 
 
         /// <summary>
-        /// The code value.
+        ///     The code value.
         /// </summary>
         CodeValue, 
 
         /// <summary>
-        /// The code description.
+        ///     The code description.
         /// </summary>
         CodeDescription, 
 
         /// <summary>
-        /// The key family identifier.
+        ///     The key family identifier.
         /// </summary>
         KeyFamilyIdentifier, 
 
         /// <summary>
-        /// The key family name.
+        ///     The key family name.
         /// </summary>
         KeyFamilyName, 
 
         /// <summary>
-        /// The dimension.
+        ///     The dimension.
         /// </summary>
         Dimension, 
 
         /// <summary>
-        /// The attribute.
+        ///     The attribute.
         /// </summary>
         Attribute, 
 
         /// <summary>
-        /// The codelist reference.
+        ///     The codelist reference.
         /// </summary>
         CodelistReference
     }
-}
-
 }

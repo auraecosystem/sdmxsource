@@ -165,7 +165,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
 
         /// <summary>
         ///     This is true when the reader has read the next key to see if it was the same as the previous
-        ///     In this instance we do not want the user's call to moveNextKeyable() to actually do anything other then set this
+        ///     In this instance we do not want the user's call to <see cref="MoveNextKeyable"/> to actually do anything other then set this
         ///     back to false, as the next key has already been read
         /// </summary>
         private bool _lookedAhead;
@@ -954,7 +954,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         }
 
         /// <summary>
-        ///     Processes the edi observation.
+        ///     Processes the EDI observation.
         /// </summary>
         /// <exception cref="System.ArgumentException">
         ///     No observation attribute ' <c> GesmesConstants.ObsStatus </c> ' present on DSD, but the data contains a value for
