@@ -15,6 +15,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
     using Estat.Sri.SdmxEdiDataWriter.Helper;
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.EdiParser.Constants;
+    using Org.Sdmxsource.Sdmx.EdiParser.Extension;
+    using Org.Sdmxsource.Sdmx.EdiParser.Model.Reader;
 
     /// <summary>
     /// EDI related utilities.
@@ -53,6 +56,31 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
             {
                 _siblingGroupId = value;
             }
+        }
+
+        /// <summary>
+        /// Checks the prefix is as expected
+        /// <p />
+        /// If the prefix is not as expected an exception will be thrown
+        /// </summary>
+        /// <param name="dataReader">The data reader.</param>
+        /// <param name="prefix">The prefix.</param>
+        /// <param name="errorOnFail">if set to <c>true</c> will throw an exception on fail.</param>
+        /// <returns></returns>
+        /// <exception cref="System.ArgumentException">Expecting prefix : ' <c> prefix.GetPrefix() </c> ' but got ' <c> dataReader.LineType </c> '</exception>
+        public static bool AssertPrefix(IEdiReader dataReader, EdiPrefix prefix, bool errorOnFail)
+        {
+            if (dataReader.LineType != prefix)
+            {
+                if (errorOnFail)
+                {
+                    throw new ArgumentException("Expecting prefix : '" + prefix.GetPrefix() + "' but got '" + dataReader.LineType + "'");
+                }
+
+                return false;
+            }
+
+            return true;
         }
 
         /// <summary>
