@@ -182,20 +182,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="KeyableImpl"/> class.
+        /// Initializes a new instance of the <see cref="KeyableImpl" /> class.
         /// </summary>
-        /// <param name="key">
-        /// The key 0. 
-        /// </param>
-        /// <param name="attributes">
-        /// The attributes 1. 
-        /// </param>
-        /// <param name="groupName">
-        /// The group name 2. 
-        /// </param>
-        /// <param name="timeFormat">
-        /// The time format 3. 
-        /// </param>
+        /// <param name="dataflowObject">The dataflow object.</param>
+        /// <param name="dataStructureObject">The data structure object.</param>
+        /// <param name="key">The key .</param>
+        /// <param name="attributes">The attributes.</param>
+        /// <exception cref="System.ArgumentException">Data Structure can not be null</exception>
+        public KeyableImpl(IDataflowObject dataflowObject, IDataStructureObject dataStructureObject, IList<IKeyValue> key, IList<IKeyValue> attributes)
+            : this(dataflowObject, dataStructureObject, key, attributes: attributes, groupName: null, timeFormat: null)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="KeyableImpl" /> class.
+        /// </summary>
+        /// <param name="dataflowObject">The dataflow object.</param>
+        /// <param name="dataStructureObject">The data structure object.</param>
+        /// <param name="key">The key .</param>
+        /// <param name="attributes">The attributes .</param>
+        /// <param name="groupName">The group name .</param>
+        /// <param name="timeFormat">The time format .</param>
+        /// <param name="annotations">The annotations.</param>
+        /// <exception cref="System.ArgumentException">Data Structure can not be null</exception>
         public KeyableImpl(IDataflowObject dataflowObject,
             IDataStructureObject dataStructureObject,
             IList<IKeyValue> key, IList<IKeyValue> attributes, string groupName, TimeFormat timeFormat
