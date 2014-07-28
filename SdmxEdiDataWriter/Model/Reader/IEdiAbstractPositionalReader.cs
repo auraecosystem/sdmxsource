@@ -5,6 +5,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.EdiParser.Model.Document;
 
+    /// <summary>
+    /// The EdiAbstractPositionalReader interface.
+    /// </summary>
     public interface IEdiAbstractPositionalReader : IEdiReader
     {
         /// <summary>

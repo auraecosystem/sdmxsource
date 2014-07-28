@@ -63,7 +63,6 @@
     <Compile Include="Engine\GesmesHeaderWriter.cs" />
     <Compile Include="Engine\GesmesTimeSeriesWriter.cs" />
     <Compile Include="Engine\Reader\EdiDataReaderEngine.cs" />
-    <Compile Include="Engine\Reader\FileReaderImpl.cs" />
     <Compile Include="Extension\EdiPrefixExtension.cs" />
     <Compile Include="Extension\EdiTimeFormatExtension.cs" />
     <Compile Include="Helper\GesmesHelper.cs" />
@@ -78,6 +77,10 @@
     <Compile Include="Model\GesmesKeyMap.cs" />
     <Compile Include="Model\GesmesObservation.cs" />
     <Compile Include="Model\IEdiWorkspace.cs" />
+    <Compile Include="Model\Reader\EdiAbstractPositionalReader.cs" />
+    <Compile Include="Model\Reader\EdiDataReader.cs" />
+    <Compile Include="Model\Reader\EdiReader.cs" />
+    <Compile Include="Model\Reader\FileReaderImpl.cs" />
     <Compile Include="Model\Reader\IEdiAbstractPositionalReader.cs" />
     <Compile Include="Model\Reader\IEdiDataReader.cs" />
     <Compile Include="Model\Document\IEdiMetadata.cs" />

@@ -10,6 +10,7 @@
 namespace Org.Sdmxsource.Sdmx.EdiParser.Util
 {
     using System;
+    using System.Text;
     using System.Text.RegularExpressions;
 
     using Estat.Sri.SdmxEdiDataWriter.Helper;
@@ -61,12 +62,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         /// <summary>
         /// Checks the prefix is as expected
         /// <p />
-        /// If the prefix is not as expected an exception will be thrown
+        /// If the prefix is not as expected and <paramref name="errorOnFail"/> is set to true, an exception will be thrown
         /// </summary>
         /// <param name="dataReader">The data reader.</param>
         /// <param name="prefix">The prefix.</param>
         /// <param name="errorOnFail">if set to <c>true</c> will throw an exception on fail.</param>
-        /// <returns></returns>
+        /// <returns>true if it the prefix is as expected; otherwise false.</returns>
         /// <exception cref="System.ArgumentException">Expecting prefix : ' <c> prefix.GetPrefix() </c> ' but got ' <c> dataReader.LineType </c> '</exception>
         public static bool AssertPrefix(IEdiReader dataReader, EdiPrefix prefix, bool errorOnFail)
         {
@@ -127,6 +128,21 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         public static string [] SplitOnColon(string input, int expectedNumberOfSplits)
         {
             return SplitOnChar(input, _splitOnColon, ":", expectedNumberOfSplits);
+        }
+
+        /// <summary>
+        /// Takes an Edi string, removes all Edi escape characters
+        /// </summary>
+        /// <param name="inputString">The input string.</param>
+        /// <returns>THe <paramref name="inputString"/> without the escape character.</returns>
+        public static string EdiToString(string inputString)
+        {
+            inputString = Regex.Replace(inputString, "(?<!\\?):", string.Empty);
+            inputString = inputString.Replace("?:", EdiConstants.Colon);
+            inputString = inputString.Replace("?'", EdiConstants.EndTag);
+            inputString = inputString.Replace("?+", EdiConstants.Plus);
+            inputString = inputString.Replace("??", EdiConstants.EscapeChar);
+            return inputString;
         }
 
         /// <summary>

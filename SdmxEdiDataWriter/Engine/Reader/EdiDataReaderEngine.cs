@@ -16,8 +16,6 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
     using System.Globalization;
     using System.IO;
 
-    using Estat.Sri.SdmxEdiDataWriter.Constants;
-
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Engine;

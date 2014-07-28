@@ -9,7 +9,7 @@
 //   The file reader impl.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
+namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
 {
     using System;
     using System.IO;
@@ -18,7 +18,6 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
     using log4net;
 
     using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.EdiParser.Model.Reader;
     using Org.Sdmxsource.Util.Io;
     using Org.Sdmxsource.Util.Text;
 
@@ -304,7 +303,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         /// <returns>
         /// The <see cref="bool"/>.
         /// </returns>
-        public bool MoveNext()
+        public virtual bool MoveNext()
         {
             if (this.filePosition == this._endIndex)
             {
