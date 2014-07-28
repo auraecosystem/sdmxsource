@@ -14,7 +14,6 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
     using System.IO;
     using System.Text;
 
-    using Estat.Sri.SdmxEdiDataWriter.Constants;
     using Estat.Sri.SdmxEdiDataWriter.Helper;
 
     using Org.Sdmxsource.Sdmx.EdiParser.Constants;
@@ -237,7 +236,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
                 int diff = gesmes.Diff(observation.TimePeriodValue, lastperiod);
                 if (diff > 1)
                 {
-                    gesmesWriter.Write(new string(EdiConstants.PlusSeparator, diff - 1));
+                    gesmesWriter.Write(new string(EdiConstants.PlusSeparator[0], diff - 1));
                 }
 
                 lastperiod = observation.TimePeriodValue;

@@ -8,6 +8,8 @@
 // --------------------------------------------------------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
 {
+    using System.Text;
+
     /// <summary>
     ///     Various GESMES/SDMX-EDI Constants. Please consult the SDMX-EDI guide for more details
     /// </summary>
@@ -38,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
         /// <summary>
         ///     The : separator.
         /// </summary>
-        public const char ColonSeparator = ':';
+        public const string ColonSeparator = ":";
 
         /// <summary>
         ///     The COM+ tag
@@ -103,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
         /// <summary>
         ///     The EDI escape character
         /// </summary>
-        public const char EscapeChar = '?';
+        public const string EscapeChar = "?";
 
         /// <summary>
         ///     The extracted time code for <see cref="DtmTag" />
@@ -208,7 +210,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
         /// <summary>
         ///     The + separator
         /// </summary>
-        public const char PlusSeparator = '+';
+        public const string PlusSeparator = "+";
 
         /// <summary>
         ///     Prepared Time, DateTime format
@@ -228,7 +230,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
         /// <summary>
         ///     The segment separator
         /// </summary>
-        public const char SegmentSeparator = '\'';
+        public const string SegmentSeparator = "'";
+
+        /// <summary>
+        /// The end of line REGEX
+        /// </summary>
+        public const string EndOfLineRegEx = "(?<!\\?)\\'";
 
         /// <summary>
         ///     MR+ code for <see cref="NadTag" /> (Message receiver)
@@ -306,5 +313,53 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
         public const string Z02Code = "Z02";
 
         #endregion
+
+        /// <summary>
+        /// The _default field length coded
+        /// </summary>
+        private static string _defaultFieldLengthCoded = "AN..18";
+        /// <summary>
+        /// Gets the default field length coded.
+        /// </summary>
+        /// <value>
+        /// The default field length coded.
+        /// </value>
+        public static string DefaultFieldLengthCoded { get { return _defaultFieldLengthCoded; } }
+        /// <summary>
+        /// The _default field length uncoded
+        /// </summary>
+        private static string _defaultFieldLengthUncoded = "AN..35";
+        /// <summary>
+        /// Gets the default field length uncoded.
+        /// </summary>
+        /// <value>
+        /// The default field length uncoded.
+        /// </value>
+        public static string DefaultFieldLengthUncoded { get { return _defaultFieldLengthUncoded; } }
+        /// <summary>
+        /// The _default field length primary measure
+        /// </summary>
+        private static string _defaultFieldLengthPrimaryMeasure = "AN..15";
+        /// <summary>
+        /// Gets the default field length primary measure.
+        /// </summary>
+        /// <value>
+        /// The default field length primary measure.
+        /// </value>
+        public static string DefaultFieldLengthPrimaryMeasure { get { return _defaultFieldLengthPrimaryMeasure; } }
+
+        /// <summary>
+        /// Gets the char set encoding.
+        /// </summary>
+        /// <value>
+        /// The char-set encoding.
+        /// </value>
+        public static Encoding CharsetEncoding
+        {
+            get
+            {
+                return Encoding.GetEncoding("ISO-8859-1");
+            }
+        }
     }
 }

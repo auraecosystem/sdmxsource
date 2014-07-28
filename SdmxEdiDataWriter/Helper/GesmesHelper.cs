@@ -161,11 +161,11 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
                                        EdiConstants.EscapeChar, EdiConstants.ColonSeparator, 
                                        EdiConstants.SegmentSeparator, EdiConstants.PlusSeparator
                                    };
-            foreach (char specialChar in specialChars)
+            foreach (var specialChar in specialChars)
             {
                 string replacement = string.Format(
                     CultureInfo.InvariantCulture, "{0}{1}", EdiConstants.EscapeChar, specialChar);
-                text = text.Replace(specialChar.ToString(CultureInfo.InvariantCulture), replacement);
+                text = text.Replace(specialChar, replacement);
             }
 
             return text;
