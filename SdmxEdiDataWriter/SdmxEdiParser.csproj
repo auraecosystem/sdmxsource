@@ -63,6 +63,7 @@
     <Compile Include="Engine\GesmesHeaderWriter.cs" />
     <Compile Include="Engine\GesmesTimeSeriesWriter.cs" />
     <Compile Include="Engine\Reader\EdiDataReaderEngine.cs" />
+    <Compile Include="Engine\Reader\FileReaderImpl.cs" />
     <Compile Include="Extension\EdiPrefixExtension.cs" />
     <Compile Include="Extension\EdiTimeFormatExtension.cs" />
     <Compile Include="Helper\GesmesHelper.cs" />
