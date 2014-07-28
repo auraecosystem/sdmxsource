@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
         /// <summary>
         ///     The : separator.
         /// </summary>
-        public const string ColonSeparator = ":";
+        public const string Colon = ":";
 
         /// <summary>
         ///     The COM+ tag
@@ -190,7 +190,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
         /// <summary>
         ///     The character used when observation is missing or not provided: -
         /// </summary>
-        public const string NoObservation = "-";
+        public const string MissingVal = "-";
 
         /// <summary>
         ///     The OBS_CONF flag
@@ -210,7 +210,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
         /// <summary>
         ///     The + separator
         /// </summary>
-        public const string PlusSeparator = "+";
+        public const string Plus = "+";
 
         /// <summary>
         ///     Prepared Time, DateTime format
@@ -230,7 +230,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
         /// <summary>
         ///     The segment separator
         /// </summary>
-        public const string SegmentSeparator = "'";
+        public const string EndTag = "'";
 
         /// <summary>
         /// The end of line REGEX

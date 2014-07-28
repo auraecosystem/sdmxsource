@@ -77,9 +77,9 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
             StartSegment(arr, EdiConstants.ArrTag).Append(lastPos);
             if (arrayCellData.Length > 0)
             {
-                arr.Append(EdiConstants.PlusSeparator)
+                arr.Append(EdiConstants.Plus)
                    .Append(
-                       string.Join(EdiConstants.ColonSeparator.ToString(CultureInfo.InvariantCulture), arrayCellData));
+                       string.Join(EdiConstants.Colon.ToString(CultureInfo.InvariantCulture), arrayCellData));
             }
 
             return EndSegment(arr);
@@ -158,8 +158,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
             // NOTE GesmesConstants.EscapeChar must be first!!!
             var specialChars = new[]
                                    {
-                                       EdiConstants.EscapeChar, EdiConstants.ColonSeparator, 
-                                       EdiConstants.SegmentSeparator, EdiConstants.PlusSeparator
+                                       EdiConstants.EscapeChar, EdiConstants.Colon, 
+                                       EdiConstants.EndTag, EdiConstants.Plus
                                    };
             foreach (var specialChar in specialChars)
             {
@@ -183,12 +183,12 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         /// </returns>
         public static StringBuilder EndSegment(StringBuilder segment)
         {
-            return segment.Append(EdiConstants.SegmentSeparator).AppendLine();
+            return segment.Append(EdiConstants.EndTag).AppendLine();
         }
 
         /// <summary>
         /// Getter that returns the GESMES/TS correct observation value. E.g. if it is null or empty then return a
-        ///     <see cref="EdiConstants.NoObservation"/>
+        ///     <see cref="EdiConstants.MissingVal"/>
         ///     character
         ///     else the observation value as it is
         /// </summary>
@@ -200,7 +200,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         /// </returns>
         public static string GetObsValue(string p)
         {
-            return GetObsValue(p, EdiConstants.NoObservation);
+            return GetObsValue(p, EdiConstants.MissingVal);
         }
 
         /// <summary>

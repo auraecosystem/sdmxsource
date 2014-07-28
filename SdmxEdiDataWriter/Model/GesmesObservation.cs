@@ -89,7 +89,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// </param>
         public void StreamToGesmes(TextWriter gesmesWriter, string prefixSeparator)
         {
-            string colon = EdiConstants.ColonSeparator.ToString(CultureInfo.InvariantCulture);
+            string colon = EdiConstants.Colon.ToString(CultureInfo.InvariantCulture);
             var array = new[]
                             {
                                 this.ObservationValue, this.ObservationStatus, this.ObservationConf, 
@@ -120,13 +120,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         ///     Returns a <see cref="T:System.String" /> that contains the <see cref="ObservationValue" />,
         ///     <see cref="ObservationStatus" />
         ///     , <see cref="ObservationConf" /> and <see cref="ObservationPreBreak" /> separated by
-        ///     <see cref="EdiConstants.ColonSeparator" />
+        ///     <see cref="EdiConstants.Colon" />
         /// </summary>
         /// <returns>
         ///     a <see cref="T:System.String" /> that contains the <see cref="ObservationValue" />, <see cref="ObservationStatus" />,
         ///     <see cref="ObservationConf" />
         ///     and <see cref="ObservationPreBreak" /> separated by
-        ///     <see cref="EdiConstants.ColonSeparator" />
+        ///     <see cref="EdiConstants.Colon" />
         /// </returns>
         /// <filterpriority>2</filterpriority>
         public override string ToString()
@@ -147,7 +147,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
                 return string.Empty;
             }
 
-            return string.Join(EdiConstants.ColonSeparator.ToString(CultureInfo.InvariantCulture), array, 0, i + 1);
+            return string.Join(EdiConstants.Colon.ToString(CultureInfo.InvariantCulture), array, 0, i + 1);
         }
 
         #endregion

@@ -181,7 +181,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
 
             // UNT+4256+MREF000001'
             GesmesHelper.StartSegment(buffer, EdiConstants.UntTag);
-            buffer.Append(segmentCount + 1L).Append(EdiConstants.PlusSeparator).Append(EdiConstants.Mref);
+            buffer.Append(segmentCount + 1L).Append(EdiConstants.Plus).Append(EdiConstants.Mref);
             GesmesHelper.EndSegment(buffer);
 
             // _writer.WriteLine("UNT+{0}+MREF000001'",++segmentCount);
@@ -222,7 +222,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             // NAD+Z02+EUROSTAT'
             GesmesHelper.StartSegment(buffer, EdiConstants.NadTag)
                         .Append(EdiConstants.Z02Code)
-                        .Append(EdiConstants.PlusSeparator)
+                        .Append(EdiConstants.Plus)
                         .Append(this.GetAgency());
             GesmesHelper.EndSegment(buffer);
 
@@ -267,9 +267,9 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             // DTM+242:200908260539:203'
             GesmesHelper.StartSegment(buffer, EdiConstants.DtmTag);
             buffer.Append(EdiConstants.ExtractedDay);
-            buffer.Append(EdiConstants.ColonSeparator);
+            buffer.Append(EdiConstants.Colon);
             buffer.Append(this.GetExtractionDate());
-            buffer.Append(EdiConstants.ColonSeparator);
+            buffer.Append(EdiConstants.Colon);
             buffer.AppendFormat("{0:D}", EdiTimeFormat.MinuteFourDigYear);
             GesmesHelper.EndSegment(buffer);
 
@@ -282,7 +282,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             // IDE+5+ESTAT_ESAIEA'
             GesmesHelper.StartSegment(buffer, EdiConstants.IdeTag);
             buffer.Append(EdiConstants.KeyFamilyIdentifierCode);
-            buffer.Append(EdiConstants.PlusSeparator);
+            buffer.Append(EdiConstants.Plus);
             buffer.Append(this.GetKeyFamily());
             GesmesHelper.EndSegment(buffer);
 
@@ -534,7 +534,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
 
             GesmesHelper.StartSegment(buffer, EdiConstants.ComTag)
                         .Append(GesmesHelper.EdiEscape(GesmesHelper.TrimExtraText(coordinateDetail, 512)))
-                        .Append(EdiConstants.ColonSeparator)
+                        .Append(EdiConstants.Colon)
                         .Append(coordinateType);
             GesmesHelper.EndSegment(buffer);
 
@@ -601,8 +601,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
 
                             // CTA+CP+NA:SMIDT'
                             GesmesHelper.StartSegment(buffer, EdiConstants.CtaTag);
-                            buffer.Append(function).Append(EdiConstants.PlusSeparator);
-                            buffer.Append(department).Append(EdiConstants.ColonSeparator);
+                            buffer.Append(function).Append(EdiConstants.Plus);
+                            buffer.Append(department).Append(EdiConstants.Colon);
                             buffer.Append(name);
                             GesmesHelper.EndSegment(buffer);
 
@@ -643,7 +643,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
 
             GesmesHelper.StartSegment(dtm, EdiConstants.DtmTag)
                         .Append(EdiConstants.Z02Code)
-                        .Append(EdiConstants.ColonSeparator);
+                        .Append(EdiConstants.Colon);
             dtm.Append(begin);
             GesmesPeriod gesmesPeriod = PeriodicityFactory.Create(TimeFormatEnumType.Date).Gesmes;
             string timeFormat = GesmesHelper.GetTimeFormatCode(gesmesPeriod.DateFormat);
@@ -653,7 +653,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
                 timeFormat = GesmesHelper.GetTimeFormatCode(gesmesPeriod.RangeTimeFormat);
             }
 
-            dtm.Append(EdiConstants.ColonSeparator);
+            dtm.Append(EdiConstants.Colon);
             dtm.Append(timeFormat);
             GesmesHelper.EndSegment(dtm);
             this._segmentCount++;
@@ -670,15 +670,15 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             GesmesHelper.StartSegment(unb, EdiConstants.UnbTag);
 
             unb.Append(GetParty(true, this._header.Sender));
-            unb.Append(EdiConstants.PlusSeparator);
+            unb.Append(EdiConstants.Plus);
             unb.Append(GetParty(false, this._header.Receiver));
-            unb.Append(EdiConstants.PlusSeparator);
+            unb.Append(EdiConstants.Plus);
             unb.Append(this.GetPreparationDate());
-            unb.Append(EdiConstants.PlusSeparator);
+            unb.Append(EdiConstants.Plus);
             this.IrefCount++;
             unb.AppendFormat(EdiConstants.Iref, this.IrefCount);
-            unb.Append(EdiConstants.PlusSeparator);
-            unb.Append(EdiConstants.PlusSeparator);
+            unb.Append(EdiConstants.Plus);
+            unb.Append(EdiConstants.Plus);
             unb.Append(EdiConstants.GesmesTs);
 
             // unb.Append("IREF000001++GESMES/TS");

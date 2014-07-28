@@ -108,7 +108,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <summary>
         ///     The default observation value
         /// </summary>
-        private string _defaultObs = EdiConstants.NoObservation;
+        private string _defaultObs = EdiConstants.MissingVal;
 
         /// <summary>
         ///     A file indicating whether this instance has been disposed
@@ -861,7 +861,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
                 return;
             }
 
-            this._defaultObs = this._isDeleteMessage ? EdiConstants.NoObservation : null;
+            this._defaultObs = this._isDeleteMessage ? EdiConstants.MissingVal : null;
 
             this._startedDataSet = true;
         }
