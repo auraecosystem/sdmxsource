@@ -1,6 +1,9 @@
 // --------------------------------------------------------------------------------------------------------------------
-// <copyright file="GesmesConstants.cs" company="EUROSTAT">
-//   TODO
+// <copyright file="EdiConstants.cs" company="Eurostat">
+//   Date Created : 2014-07-22
+//   //   Copyright (c) 2014 by the European   Commission, represented by Eurostat.   All rights reserved.
+//   //   Licensed under the European Union Public License (EUPL) version 1.1. 
+//   //   If you do not accept this license, you are not allowed to make any use of this file.
 // </copyright>
 // <summary>
 //   Various GESMES/SDMX-EDI Constants. Please consult the SDMX-EDI guide for more details
@@ -73,14 +76,14 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
         public const string DefaultPartyId = "ZZ9";
 
         /// <summary>
-        ///     Default Sender id
-        /// </summary>
-        public const string DefaultSenderId = "unknown";
-
-        /// <summary>
         ///     Default Receiver id
         /// </summary>
         public const string DefaultRecieverId = "unknown";
+
+        /// <summary>
+        ///     Default Sender id
+        /// </summary>
+        public const string DefaultSenderId = "unknown";
 
         /// <summary>
         ///     Code for Deleting dataset. It follows a <see cref="ArrTag" />
@@ -101,6 +104,16 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
         ///     Contact type email
         /// </summary>
         public const string Email = "EM";
+
+        /// <summary>
+        ///     The end of line REGEX
+        /// </summary>
+        public const string EndOfLineRegEx = "(?<!\\?)\\'";
+
+        /// <summary>
+        ///     The segment separator
+        /// </summary>
+        public const string EndTag = "'";
 
         /// <summary>
         ///     The EDI escape character
@@ -178,6 +191,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
         public const int MaxFtxComponent = 70;
 
         /// <summary>
+        ///     The character used when observation is missing or not provided: -
+        /// </summary>
+        public const string MissingVal = "-";
+
+        /// <summary>
         ///     The first message MREF000001
         /// </summary>
         public const string Mref = "MREF000001";
@@ -186,11 +204,6 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
         ///     The NAD+ tag
         /// </summary>
         public const string NadTag = "NAD+";
-
-        /// <summary>
-        ///     The character used when observation is missing or not provided: -
-        /// </summary>
-        public const string MissingVal = "-";
 
         /// <summary>
         ///     The OBS_CONF flag
@@ -226,16 +239,6 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
         ///     ESTAT specific used for converting ESTAT agency to EUROSTAT
         /// </summary>
         public const string SdmxEstatAgency = "ESTAT";
-
-        /// <summary>
-        ///     The segment separator
-        /// </summary>
-        public const string EndTag = "'";
-
-        /// <summary>
-        /// The end of line REGEX
-        /// </summary>
-        public const string EndOfLineRegEx = "(?<!\\?)\\'";
 
         /// <summary>
         ///     MR+ code for <see cref="NadTag" /> (Message receiver)
@@ -312,54 +315,56 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
         /// </summary>
         public const string Z02Code = "Z02";
 
+        /// <summary>
+        ///     The _default field length coded
+        /// </summary>
+        public const string DefaultFieldLengthCoded = "AN..18";
+
+        /// <summary>
+        ///     The _default field length primary measure
+        /// </summary>
+        public const string DefaultFieldLengthPrimaryMeasure = "AN..15";
+
+        /// <summary>
+        ///     The _default field length uncoded
+        /// </summary>
+        public const string DefaultFieldLengthUncoded = "AN..35";
+
+        #endregion
+
+        #region Static Fields
+
+        /// <summary>
+        /// The _charset encoding
+        /// </summary>
+        private static readonly Encoding _charsetEncoding;
+       
         #endregion
 
         /// <summary>
-        /// The _default field length coded
+        /// Initializes static members of the <see cref="EdiConstants"/> class.
         /// </summary>
-        private static string _defaultFieldLengthCoded = "AN..18";
-        /// <summary>
-        /// Gets the default field length coded.
-        /// </summary>
-        /// <value>
-        /// The default field length coded.
-        /// </value>
-        public static string DefaultFieldLengthCoded { get { return _defaultFieldLengthCoded; } }
-        /// <summary>
-        /// The _default field length uncoded
-        /// </summary>
-        private static string _defaultFieldLengthUncoded = "AN..35";
-        /// <summary>
-        /// Gets the default field length uncoded.
-        /// </summary>
-        /// <value>
-        /// The default field length uncoded.
-        /// </value>
-        public static string DefaultFieldLengthUncoded { get { return _defaultFieldLengthUncoded; } }
-        /// <summary>
-        /// The _default field length primary measure
-        /// </summary>
-        private static string _defaultFieldLengthPrimaryMeasure = "AN..15";
-        /// <summary>
-        /// Gets the default field length primary measure.
-        /// </summary>
-        /// <value>
-        /// The default field length primary measure.
-        /// </value>
-        public static string DefaultFieldLengthPrimaryMeasure { get { return _defaultFieldLengthPrimaryMeasure; } }
+        static EdiConstants()
+        {
+            _charsetEncoding = Encoding.GetEncoding("ISO-8859-1");
+        }
+
+        #region Public Properties
 
         /// <summary>
-        /// Gets the char set encoding.
+        ///     Gets the char set encoding.
         /// </summary>
         /// <value>
-        /// The char-set encoding.
+        ///     The char-set encoding.
         /// </value>
         public static Encoding CharsetEncoding
         {
             get
             {
-                return Encoding.GetEncoding("ISO-8859-1");
+                return _charsetEncoding;
             }
         }
+
+        #endregion
     }
 }
