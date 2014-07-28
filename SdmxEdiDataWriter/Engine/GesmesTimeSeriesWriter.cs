@@ -107,7 +107,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <summary>
         ///     The default observation value
         /// </summary>
-        private string _defaultObs = GesmesConstants.NoObservation;
+        private string _defaultObs = EdiConstants.NoObservation;
 
         /// <summary>
         ///     A file indicating whether this instance has been disposed
@@ -368,13 +368,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             {
                 switch (attribute)
                 {
-                    case GesmesConstants.ObsStatus:
+                    case EdiConstants.ObsStatus:
                         this._gesmesArrayCell.Observation.ObservationStatus = escapedValue;
                         break;
-                    case GesmesConstants.ObsConf:
+                    case EdiConstants.ObsConf:
                         this._gesmesArrayCell.Observation.ObservationConf = escapedValue;
                         break;
-                    case GesmesConstants.ObsPreBreak:
+                    case EdiConstants.ObsPreBreak:
                         this._gesmesArrayCell.Observation.ObservationPreBreak = escapedValue;
                         break;
                     default:
@@ -791,9 +791,9 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
                     case AttributeAttachmentLevel.Observation:
                         switch (attributeBean.Id)
                         {
-                            case GesmesConstants.ObsStatus:
-                            case GesmesConstants.ObsConf:
-                            case GesmesConstants.ObsPreBreak:
+                            case EdiConstants.ObsStatus:
+                            case EdiConstants.ObsConf:
+                            case EdiConstants.ObsPreBreak:
                                 break;
                             default:
                                 levels |= RelStatus.Observation;
@@ -860,7 +860,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
                 return;
             }
 
-            this._defaultObs = this._isDeleteMessage ? GesmesConstants.NoObservation : null;
+            this._defaultObs = this._isDeleteMessage ? EdiConstants.NoObservation : null;
 
             this._startedDataSet = true;
         }
@@ -879,7 +879,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
                     if (!wroteFns)
                     {
                         wroteFns = true;
-                        this._writer.WriteLine(GesmesConstants.FnsAttributes);
+                        this._writer.WriteLine(EdiConstants.FnsAttributes);
                         this._segmentCount++;
                     }
 

@@ -23,9 +23,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
     using Org.Sdmxsource.Util.Text;
 
     /// <summary>
-    /// The file reader impl.
+    /// The file reader implementation.
     /// </summary>
-    public class FileReaderImpl : IFileReader, IDisposable
+    public class FileReaderImpl : IFileReader
     {
         #region Static Fields
 

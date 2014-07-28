@@ -73,12 +73,12 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
             string lastPos = lastDimensionPosition > -1
                                  ? lastDimensionPosition.ToString(CultureInfo.InvariantCulture)
                                  : string.Empty;
-            StartSegment(arr, GesmesConstants.ArrTag).Append(lastPos);
+            StartSegment(arr, EdiConstants.ArrTag).Append(lastPos);
             if (arrayCellData.Length > 0)
             {
-                arr.Append(GesmesConstants.PlusSeparator)
+                arr.Append(EdiConstants.PlusSeparator)
                    .Append(
-                       string.Join(GesmesConstants.ColonSeparator.ToString(CultureInfo.InvariantCulture), arrayCellData));
+                       string.Join(EdiConstants.ColonSeparator.ToString(CultureInfo.InvariantCulture), arrayCellData));
             }
 
             return EndSegment(arr);
@@ -132,13 +132,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         /// </returns>
         public static int CodedAttribute(StringBuilder buffer, string name, string value)
         {
-            int segmentCount = IdeAttributeSegment(buffer, GesmesConstants.CodedAttrZ10, name);
+            int segmentCount = IdeAttributeSegment(buffer, EdiConstants.CodedAttrZ10, name);
             if (string.IsNullOrEmpty(value))
             {
                 return segmentCount;
             }
 
-            StartSegment(buffer, GesmesConstants.CdvTag).Append(value);
+            StartSegment(buffer, EdiConstants.CdvTag).Append(value);
             EndSegment(buffer);
             return ++segmentCount;
         }
@@ -157,13 +157,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
             // NOTE GesmesConstants.EscapeChar must be first!!!
             var specialChars = new[]
                                    {
-                                       GesmesConstants.EscapeChar, GesmesConstants.ColonSeparator, 
-                                       GesmesConstants.SegmentSeparator, GesmesConstants.PlusSeparator
+                                       EdiConstants.EscapeChar, EdiConstants.ColonSeparator, 
+                                       EdiConstants.SegmentSeparator, EdiConstants.PlusSeparator
                                    };
             foreach (char specialChar in specialChars)
             {
                 string replacement = string.Format(
-                    CultureInfo.InvariantCulture, "{0}{1}", GesmesConstants.EscapeChar, specialChar);
+                    CultureInfo.InvariantCulture, "{0}{1}", EdiConstants.EscapeChar, specialChar);
                 text = text.Replace(specialChar.ToString(CultureInfo.InvariantCulture), replacement);
             }
 
@@ -182,12 +182,12 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         /// </returns>
         public static StringBuilder EndSegment(StringBuilder segment)
         {
-            return segment.Append(GesmesConstants.SegmentSeparator).AppendLine();
+            return segment.Append(EdiConstants.SegmentSeparator).AppendLine();
         }
 
         /// <summary>
         /// Getter that returns the GESMES/TS correct observation value. E.g. if it is null or empty then return a
-        ///     <see cref="GesmesConstants.NoObservation"/>
+        ///     <see cref="EdiConstants.NoObservation"/>
         ///     character
         ///     else the observation value as it is
         /// </summary>
@@ -199,7 +199,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         /// </returns>
         public static string GetObsValue(string p)
         {
-            return GetObsValue(p, GesmesConstants.NoObservation);
+            return GetObsValue(p, EdiConstants.NoObservation);
         }
 
         /// <summary>
@@ -314,7 +314,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         /// </returns>
         public static int IdeAttributeSegment(StringBuilder buffer, string type, string name)
         {
-            StartSegment(buffer, GesmesConstants.IdeTag).Append(type).Append(name);
+            StartSegment(buffer, EdiConstants.IdeTag).Append(type).Append(name);
             EndSegment(buffer);
             return 1;
         }
@@ -375,7 +375,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         /// </returns>
         public static int UncodedAttribute(StringBuilder buffer, string name, string value)
         {
-            int segmentCount = IdeAttributeSegment(buffer, GesmesConstants.UncodedAttrZ11, name);
+            int segmentCount = IdeAttributeSegment(buffer, EdiConstants.UncodedAttrZ11, name);
 
             if (string.IsNullOrEmpty(value))
             {
@@ -383,19 +383,19 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
             }
 
             // Each FTX can have up to 350 characters of free text
-            for (int ftx = 0; ftx < value.Length; ftx += GesmesConstants.MaxFtx)
+            for (int ftx = 0; ftx < value.Length; ftx += EdiConstants.MaxFtx)
             {
-                string ftxValue = value.Substring(ftx, Math.Min(GesmesConstants.MaxFtx, value.Length - ftx)).Trim();
-                StartSegment(buffer, GesmesConstants.FtxTag);
+                string ftxValue = value.Substring(ftx, Math.Min(EdiConstants.MaxFtx, value.Length - ftx)).Trim();
+                StartSegment(buffer, EdiConstants.FtxTag);
 
                 // The free text inside the FTX must be split 
-                for (int component = 0; component < ftxValue.Length; component += GesmesConstants.MaxFtxComponent)
+                for (int component = 0; component < ftxValue.Length; component += EdiConstants.MaxFtxComponent)
                 {
                     string componentValue =
                         EdiEscape(
                             ftxValue.Substring(
-                                component, Math.Min(GesmesConstants.MaxFtxComponent, ftxValue.Length - component)));
-                    buffer.AppendFormat(GesmesConstants.ComponentColonFormat, componentValue);
+                                component, Math.Min(EdiConstants.MaxFtxComponent, ftxValue.Length - component)));
+                    buffer.AppendFormat(EdiConstants.ComponentColonFormat, componentValue);
                 }
 
                 buffer.Length--;

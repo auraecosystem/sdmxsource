@@ -105,8 +105,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             this._keyFamilyBean = null;
             this._header = header;
             DateTime now = DateTime.Now;
-            this._defaultExtractedTime = now.ToString(GesmesConstants.ExtractedTimeDateTimeFormat, fmt);
-            this._defaultPreparationTime = now.ToString(GesmesConstants.PreparedTimeDateTimeFormat, fmt);
+            this._defaultExtractedTime = now.ToString(EdiConstants.ExtractedTimeDateTimeFormat, fmt);
+            this._defaultPreparationTime = now.ToString(EdiConstants.PreparedTimeDateTimeFormat, fmt);
         }
 
         #endregion
@@ -179,14 +179,14 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             var buffer = new StringBuilder();
 
             // UNT+4256+MREF000001'
-            GesmesHelper.StartSegment(buffer, GesmesConstants.UntTag);
-            buffer.Append(segmentCount + 1L).Append(GesmesConstants.PlusSeparator).Append(GesmesConstants.Mref);
+            GesmesHelper.StartSegment(buffer, EdiConstants.UntTag);
+            buffer.Append(segmentCount + 1L).Append(EdiConstants.PlusSeparator).Append(EdiConstants.Mref);
             GesmesHelper.EndSegment(buffer);
 
             // _writer.WriteLine("UNT+{0}+MREF000001'",++segmentCount);
             // UNZ+1+IREF000006'
-            GesmesHelper.StartSegment(buffer, GesmesConstants.UnzTag);
-            buffer.AppendFormat(GesmesConstants.Iref, this.IrefCount);
+            GesmesHelper.StartSegment(buffer, EdiConstants.UnzTag);
+            buffer.AppendFormat(EdiConstants.Iref, this.IrefCount);
             GesmesHelper.EndSegment(buffer);
             this._writer.Write(buffer);
 
@@ -205,23 +205,23 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             var buffer = new StringBuilder();
 
             // UNA:+.? '
-            buffer.AppendLine(GesmesConstants.UnaSegment);
+            buffer.AppendLine(EdiConstants.UnaSegment);
 
             // UNB+UNOC:3+AT1+4D0+090826:0539+IREF000002++GESMES/TS'
             this.WriteUnb(buffer);
 
             // UNH+MREF000001+GESMES:2:1:E6'
-            buffer.AppendLine(GesmesConstants.UnhSegment);
+            buffer.AppendLine(EdiConstants.UnhSegment);
             this._segmentCount++;
 
             // BGM+74'
-            buffer.AppendLine(GesmesConstants.BgmDataSegment);
+            buffer.AppendLine(EdiConstants.BgmDataSegment);
             this._segmentCount++;
 
             // NAD+Z02+EUROSTAT'
-            GesmesHelper.StartSegment(buffer, GesmesConstants.NadTag)
-                        .Append(GesmesConstants.Z02Code)
-                        .Append(GesmesConstants.PlusSeparator)
+            GesmesHelper.StartSegment(buffer, EdiConstants.NadTag)
+                        .Append(EdiConstants.Z02Code)
+                        .Append(EdiConstants.PlusSeparator)
                         .Append(this.GetAgency());
             GesmesHelper.EndSegment(buffer);
 
@@ -229,8 +229,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             this._segmentCount++;
 
             // NAD+MR+4D0'
-            GesmesHelper.StartSegment(buffer, GesmesConstants.NadTag)
-                        .Append(GesmesConstants.SenderMr)
+            GesmesHelper.StartSegment(buffer, EdiConstants.NadTag)
+                        .Append(EdiConstants.SenderMr)
                         .Append(GetParty(false, this._header.Receiver));
             GesmesHelper.EndSegment(buffer);
 
@@ -238,8 +238,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             this._segmentCount++;
 
             // NAD+MS+AT1'
-            GesmesHelper.StartSegment(buffer, GesmesConstants.NadTag)
-                        .Append(GesmesConstants.SenderMs)
+            GesmesHelper.StartSegment(buffer, EdiConstants.NadTag)
+                        .Append(EdiConstants.SenderMs)
                         .Append(GetParty(true, this._header.Sender));
             GesmesHelper.EndSegment(buffer);
 
@@ -252,23 +252,23 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             this.WriteCtaCom(buffer);
 
             // DSI+ESAP2SEC_0800_A'
-            GesmesHelper.StartSegment(buffer, GesmesConstants.DsiTag).Append(this._header.Id);
+            GesmesHelper.StartSegment(buffer, EdiConstants.DsiTag).Append(this._header.Id);
             GesmesHelper.EndSegment(buffer);
             this._segmentCount++;
 
             // STS+3+7'
-            GesmesHelper.StartSegment(buffer, GesmesConstants.StsTag).Append(GetDataSetAction(isDeleteMessage));
+            GesmesHelper.StartSegment(buffer, EdiConstants.StsTag).Append(GetDataSetAction(isDeleteMessage));
             GesmesHelper.EndSegment(buffer);
 
             // _writer.WriteLine("STS+3+{0}'",GetDataSetAction(isDeleteMessage));
             this._segmentCount++;
 
             // DTM+242:200908260539:203'
-            GesmesHelper.StartSegment(buffer, GesmesConstants.DtmTag);
-            buffer.Append(GesmesConstants.ExtractedDay);
-            buffer.Append(GesmesConstants.ColonSeparator);
+            GesmesHelper.StartSegment(buffer, EdiConstants.DtmTag);
+            buffer.Append(EdiConstants.ExtractedDay);
+            buffer.Append(EdiConstants.ColonSeparator);
             buffer.Append(this.GetExtractionDate());
-            buffer.Append(GesmesConstants.ColonSeparator);
+            buffer.Append(EdiConstants.ColonSeparator);
             buffer.AppendFormat("{0:D}", EdiTimeFormat.MinuteFourDigYear);
             GesmesHelper.EndSegment(buffer);
 
@@ -279,9 +279,9 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             this.WriteDtmZ02(buffer);
 
             // IDE+5+ESTAT_ESAIEA'
-            GesmesHelper.StartSegment(buffer, GesmesConstants.IdeTag);
-            buffer.Append(GesmesConstants.KeyFamilyIdentifierCode);
-            buffer.Append(GesmesConstants.PlusSeparator);
+            GesmesHelper.StartSegment(buffer, EdiConstants.IdeTag);
+            buffer.Append(EdiConstants.KeyFamilyIdentifierCode);
+            buffer.Append(EdiConstants.PlusSeparator);
             buffer.Append(this.GetKeyFamily());
             GesmesHelper.EndSegment(buffer);
 
@@ -289,11 +289,11 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             this._segmentCount++;
 
             // GIS+AR3'
-            buffer.AppendLine(GesmesConstants.GisAr3Segment);
+            buffer.AppendLine(EdiConstants.GisAr3Segment);
             this._segmentCount++;
 
             // GIS+1:::-'
-            buffer.AppendLine(GesmesConstants.Gis1Segment);
+            buffer.AppendLine(EdiConstants.Gis1Segment);
             this._segmentCount++;
             this._writer.Write(buffer);
         }
@@ -313,10 +313,10 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// </returns>
         private static int GetDataSetAction(bool isDeleteMessage)
         {
-            int sts = GesmesConstants.DataSetActionUpdateCode;
+            int sts = EdiConstants.DataSetActionUpdateCode;
             if (isDeleteMessage)
             {
-                sts = GesmesConstants.DataSetActionDeleteCode;
+                sts = EdiConstants.DataSetActionDeleteCode;
             }
 
             return sts;
@@ -378,7 +378,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
                 return parties[0].Id;
             }
 
-            return bSender ? GesmesConstants.DefaultSenderId : GesmesConstants.DefaultRecieverId;// GesmesConstants.DefaultPartyId;
+            return bSender ? EdiConstants.DefaultSenderId : EdiConstants.DefaultRecieverId;// GesmesConstants.DefaultPartyId;
         }
 
         /// <summary>
@@ -398,13 +398,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Get the first <c>TextType</c> if it exists else <see cref="GesmesConstants.UnknownText"/>
+        /// Get the first <c>TextType</c> if it exists else <see cref="EdiConstants.UnknownText"/>
         /// </summary>
         /// <param name="textTypeList">
         /// A list of <c>TextType</c>
         /// </param>
         /// <returns>
-        /// The text from the first <c>TextType</c> or else  <see cref="GesmesConstants.UnknownText"/>
+        /// The text from the first <c>TextType</c> or else  <see cref="EdiConstants.UnknownText"/>
         /// </returns>
         private static string GetText(IList<ITextTypeWrapper> textTypeList)
         {
@@ -416,15 +416,15 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
                 }
             }
 
-            return GesmesConstants.UnknownText;
+            return EdiConstants.UnknownText;
         }
 
         /// <summary>
         ///     Get the Agency from either the <see cref="_keyFamilyBean" /> or if it is null the <see cref="_header" />
         ///     KeyFamilyAgency.
-        ///     Agency named <see cref="GesmesConstants.SdmxEstatAgency" /> is converted to
+        ///     Agency named <see cref="EdiConstants.SdmxEstatAgency" /> is converted to
         ///     <see
-        ///         cref="GesmesConstants.GesmesEstatAgency" />
+        ///         cref="EdiConstants.GesmesEstatAgency" />
         /// </summary>
         /// <returns>
         ///     The key family agency
@@ -445,9 +445,9 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
                 }
             }
 
-            if (GesmesConstants.SdmxEstatAgency.Equals(agency))
+            if (EdiConstants.SdmxEstatAgency.Equals(agency))
             {
-                agency = GesmesConstants.GesmesEstatAgency;
+                agency = EdiConstants.GesmesEstatAgency;
             }
 
             return agency;
@@ -464,7 +464,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             if (this._header.Extracted.HasValue)
             {
                 return this._header.Extracted.Value.ToString(
-                    GesmesConstants.ExtractedTimeDateTimeFormat, CultureInfo.InvariantCulture);
+                    EdiConstants.ExtractedTimeDateTimeFormat, CultureInfo.InvariantCulture);
             }
 
             return this._defaultExtractedTime;
@@ -506,7 +506,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             if (this._header.Prepared.HasValue)
             {
                 return this._header.Prepared.Value.ToString(
-                    GesmesConstants.PreparedTimeDateTimeFormat, CultureInfo.InvariantCulture);
+                    EdiConstants.PreparedTimeDateTimeFormat, CultureInfo.InvariantCulture);
             }
 
             return this._defaultPreparationTime;
@@ -531,9 +531,9 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
                 return;
             }
 
-            GesmesHelper.StartSegment(buffer, GesmesConstants.ComTag)
+            GesmesHelper.StartSegment(buffer, EdiConstants.ComTag)
                         .Append(GesmesHelper.EdiEscape(GesmesHelper.TrimExtraText(coordinateDetail, 512)))
-                        .Append(GesmesConstants.ColonSeparator)
+                        .Append(EdiConstants.ColonSeparator)
                         .Append(coordinateType);
             GesmesHelper.EndSegment(buffer);
 
@@ -599,9 +599,9 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
                                 GesmesHelper.EdiEscape(GesmesHelper.TrimExtraText(GetText(contact.Departments), 17));
 
                             // CTA+CP+NA:SMIDT'
-                            GesmesHelper.StartSegment(buffer, GesmesConstants.CtaTag);
-                            buffer.Append(function).Append(GesmesConstants.PlusSeparator);
-                            buffer.Append(department).Append(GesmesConstants.ColonSeparator);
+                            GesmesHelper.StartSegment(buffer, EdiConstants.CtaTag);
+                            buffer.Append(function).Append(EdiConstants.PlusSeparator);
+                            buffer.Append(department).Append(EdiConstants.ColonSeparator);
                             buffer.Append(name);
                             GesmesHelper.EndSegment(buffer);
 
@@ -612,10 +612,10 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
                             // COM+FOO.BAR@SOMEWHERE.COM:EM'
                             int comCount = 0;
 
-                            comCount = this.WriteCom(buffer, contact.Telephone, GesmesConstants.Telephone, comCount);
-                            comCount = this.WriteCom(buffer, contact.Email, GesmesConstants.Email, comCount);
-                            comCount = this.WriteCom(buffer, contact.Fax, GesmesConstants.Fax, comCount);
-                            this.WriteCom(buffer, contact.X400, GesmesConstants.X400, comCount);
+                            comCount = this.WriteCom(buffer, contact.Telephone, EdiConstants.Telephone, comCount);
+                            comCount = this.WriteCom(buffer, contact.Email, EdiConstants.Email, comCount);
+                            comCount = this.WriteCom(buffer, contact.Fax, EdiConstants.Fax, comCount);
+                            this.WriteCom(buffer, contact.X400, EdiConstants.X400, comCount);
                         }
                     }
                 }
@@ -640,9 +640,9 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
                 return;
             }
 
-            GesmesHelper.StartSegment(dtm, GesmesConstants.DtmTag)
-                        .Append(GesmesConstants.Z02Code)
-                        .Append(GesmesConstants.ColonSeparator);
+            GesmesHelper.StartSegment(dtm, EdiConstants.DtmTag)
+                        .Append(EdiConstants.Z02Code)
+                        .Append(EdiConstants.ColonSeparator);
             dtm.Append(begin);
             GesmesPeriod gesmesPeriod = PeriodicityFactory.Create(TimeFormatEnumType.Date).Gesmes;
             string timeFormat = GesmesHelper.GetTimeFormatCode(gesmesPeriod.DateFormat);
@@ -652,7 +652,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
                 timeFormat = GesmesHelper.GetTimeFormatCode(gesmesPeriod.RangeTimeFormat);
             }
 
-            dtm.Append(GesmesConstants.ColonSeparator);
+            dtm.Append(EdiConstants.ColonSeparator);
             dtm.Append(timeFormat);
             GesmesHelper.EndSegment(dtm);
             this._segmentCount++;
@@ -666,24 +666,24 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// </param>
         private void WriteUnb(StringBuilder unb)
         {
-            GesmesHelper.StartSegment(unb, GesmesConstants.UnbTag);
+            GesmesHelper.StartSegment(unb, EdiConstants.UnbTag);
 
             unb.Append(GetParty(true, this._header.Sender));
-            unb.Append(GesmesConstants.PlusSeparator);
+            unb.Append(EdiConstants.PlusSeparator);
             unb.Append(GetParty(false, this._header.Receiver));
-            unb.Append(GesmesConstants.PlusSeparator);
+            unb.Append(EdiConstants.PlusSeparator);
             unb.Append(this.GetPreparationDate());
-            unb.Append(GesmesConstants.PlusSeparator);
+            unb.Append(EdiConstants.PlusSeparator);
             this.IrefCount++;
-            unb.AppendFormat(GesmesConstants.Iref, this.IrefCount);
-            unb.Append(GesmesConstants.PlusSeparator);
-            unb.Append(GesmesConstants.PlusSeparator);
-            unb.Append(GesmesConstants.GesmesTs);
+            unb.AppendFormat(EdiConstants.Iref, this.IrefCount);
+            unb.Append(EdiConstants.PlusSeparator);
+            unb.Append(EdiConstants.PlusSeparator);
+            unb.Append(EdiConstants.GesmesTs);
 
             // unb.Append("IREF000001++GESMES/TS");
             if (this._header.Test)
             {
-                unb.Append(GesmesConstants.TestFlag);
+                unb.Append(EdiConstants.TestFlag);
             }
 
             GesmesHelper.EndSegment(unb);

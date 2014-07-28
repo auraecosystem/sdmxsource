@@ -81,7 +81,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         /// <summary>
         ///     The observation confidentiality concept
         /// </summary>
-        private string _obsConf = GesmesConstants.ObsConf;
+        private string _obsConf = EdiConstants.ObsConf;
 
         /// <summary>
         ///     The sibling group
@@ -720,9 +720,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         /// </summary>
         private void DetermineObsAttributes()
         {
-            this._hasObsStatus = this._dataStructureObject.GetObservationAttribute(GesmesConstants.ObsStatus) != null;
+            this._hasObsStatus = this._dataStructureObject.GetObservationAttribute(EdiConstants.ObsStatus) != null;
             this._hasObsConf = this._dataStructureObject.GetObservationAttribute(this._obsConf) != null;
-            this._hasObsPreBeak = this._dataStructureObject.GetObservationAttribute(GesmesConstants.ObsPreBreak) != null;
+            this._hasObsPreBeak = this._dataStructureObject.GetObservationAttribute(EdiConstants.ObsPreBreak) != null;
         }
 
         /// <summary>
@@ -1015,11 +1015,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
                     {
                         if (this._hasObsStatus)
                         {
-                            attributes.Add(new KeyValueImpl(obsArr[1], GesmesConstants.ObsStatus));
+                            attributes.Add(new KeyValueImpl(obsArr[1], EdiConstants.ObsStatus));
                         }
                         else
                         {
-                            throw new ArgumentException("No observation attribute '" + GesmesConstants.ObsStatus + "' present on Dsd, but the data contains a value for this attribute");
+                            throw new ArgumentException("No observation attribute '" + EdiConstants.ObsStatus + "' present on Dsd, but the data contains a value for this attribute");
                         }
                     }
                     else
@@ -1048,11 +1048,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
                         if (this._hasObsPreBeak)
                         {
                             string obsAttr = obsArr[3].Equals(this._missingValue) ? SdmxConstants.MissingDataValue : obsArr[3];
-                            attributes.Add(new KeyValueImpl(obsAttr, GesmesConstants.ObsPreBreak));
+                            attributes.Add(new KeyValueImpl(obsAttr, EdiConstants.ObsPreBreak));
                         }
                         else
                         {
-                            throw new ArgumentException("No observation attribute '" + GesmesConstants.ObsPreBreak + "' present on Dsd, but the data contains a value for this attribute");
+                            throw new ArgumentException("No observation attribute '" + EdiConstants.ObsPreBreak + "' present on Dsd, but the data contains a value for this attribute");
                         }
                     }
 

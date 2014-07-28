@@ -30,7 +30,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         ///     Colon separator
         /// </summary>
         private static readonly string _separatorColon =
-            GesmesConstants.ColonSeparator.ToString(CultureInfo.InvariantCulture);
+            EdiConstants.ColonSeparator.ToString(CultureInfo.InvariantCulture);
 
         #endregion
 
@@ -192,7 +192,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
             gesmesWriter.Write(_separatorColon);
             gesmesWriter.Write(this.TimeFormat);
             this.Observation.StreamToGesmes(gesmesWriter, _separatorColon);
-            gesmesWriter.WriteLine(GesmesConstants.SegmentSeparator);
+            gesmesWriter.WriteLine(EdiConstants.SegmentSeparator);
         }
 
         /// <summary>
@@ -226,8 +226,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
 
             gesmesWriter.Write(this.TimeFormatRange);
 
-            string plusSeparator = GesmesConstants.PlusSeparator.ToString(CultureInfo.InvariantCulture);
-            string prefixSeparator = GesmesConstants.ColonSeparator.ToString(CultureInfo.InvariantCulture);
+            string plusSeparator = EdiConstants.PlusSeparator.ToString(CultureInfo.InvariantCulture);
+            string prefixSeparator = EdiConstants.ColonSeparator.ToString(CultureInfo.InvariantCulture);
             int lastperiod = this._observations[0].TimePeriodValue;
 
             for (int i = 0; i < this._observations.Count; i++)
@@ -236,7 +236,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
                 int diff = gesmes.Diff(observation.TimePeriodValue, lastperiod);
                 if (diff > 1)
                 {
-                    gesmesWriter.Write(new string(GesmesConstants.PlusSeparator, diff - 1));
+                    gesmesWriter.Write(new string(EdiConstants.PlusSeparator, diff - 1));
                 }
 
                 lastperiod = observation.TimePeriodValue;
@@ -244,7 +244,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
                 prefixSeparator = plusSeparator;
             }
 
-            gesmesWriter.WriteLine(GesmesConstants.SegmentSeparator);
+            gesmesWriter.WriteLine(EdiConstants.SegmentSeparator);
         }
 
         #endregion
@@ -261,8 +261,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         {
             if (this._arrKeys.Length == 0)
             {
-                GesmesHelper.StartSegment(this._arrKeys, GesmesConstants.ArrTag)
-                            .Append(GesmesConstants.PlusSeparator)
+                GesmesHelper.StartSegment(this._arrKeys, EdiConstants.ArrTag)
+                            .Append(EdiConstants.PlusSeparator)
                             .Append(string.Join(_separatorColon, this._dimensionValues));
                 this._arrKeys.Append(_separatorColon);
             }

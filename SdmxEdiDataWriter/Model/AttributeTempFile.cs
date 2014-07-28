@@ -140,7 +140,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
             this._fileStream.Position = 0;
 
             var builder = new StringBuilder();
-            GesmesHelper.StartSegment(builder, GesmesConstants.RelZ01Tag).AppendFormat("{0:D}", this.CurrentGroup.Level);
+            GesmesHelper.StartSegment(builder, EdiConstants.RelZ01Tag).AppendFormat("{0:D}", this.CurrentGroup.Level);
             GesmesHelper.EndSegment(builder);
             gesmesWriter.Write(builder);
 
