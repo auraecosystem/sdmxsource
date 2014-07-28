@@ -17,6 +17,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
     using Estat.Sri.SdmxEdiDataWriter.Constants;
     using Estat.Sri.SdmxEdiDataWriter.Helper;
 
+    using Org.Sdmxsource.Sdmx.EdiParser.Constants;
     using Org.Sdmxsource.Sdmx.Util.Date;
 
     /// <summary>

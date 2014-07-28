@@ -13,6 +13,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
 
     using Estat.Sri.SdmxEdiDataWriter.Constants;
 
+    using Org.Sdmxsource.Sdmx.EdiParser.Constants;
+
     /// <summary>
     ///     The GESMES observation value and flags
     /// </summary>

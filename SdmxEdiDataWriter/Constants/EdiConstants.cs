@@ -6,7 +6,7 @@
 //   Various GESMES/SDMX-EDI Constants. Please consult the SDMX-EDI guide for more details
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-namespace Estat.Sri.SdmxEdiDataWriter.Constants
+namespace Org.Sdmxsource.Sdmx.EdiParser.Constants
 {
     /// <summary>
     ///     Various GESMES/SDMX-EDI Constants. Please consult the SDMX-EDI guide for more details

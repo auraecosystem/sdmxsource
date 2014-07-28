@@ -17,6 +17,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
     using Estat.Sri.SdmxEdiDataWriter.Engine;
     using Estat.Sri.SdmxEdiDataWriter.Helper;
 
+    using Org.Sdmxsource.Sdmx.EdiParser.Constants;
+
     /// <summary>
     ///     This class holds <see cref="FileStream" /> and <see cref="GesmesAttributeGroupWriter" /> instances for attribute value on-disk buffering
     /// </summary>
