@@ -68,6 +68,8 @@
     <Compile Include="Helper\GesmesHelper.cs" />
     <Compile Include="Manager\IEdiParseManager.cs" />
     <Compile Include="Model\AttributeTempFile.cs" />
+    <Compile Include="Model\Document\EdiDocumentPosition.cs" />
+    <Compile Include="Model\Document\EdiMetadata.cs" />
     <Compile Include="Model\Document\IEdiDataDocument.cs" />
     <Compile Include="Model\Document\IEdiDocumentPosition.cs" />
     <Compile Include="Model\Document\IEdiSegmentDocument.cs" />

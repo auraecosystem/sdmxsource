@@ -18,6 +18,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.EdiParser.Model.Document;
 
     /// <summary>
     /// The EdiWorkspace interface.
@@ -35,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         IList<IDatasetHeader> DatasetHeaders { get; }
 
         /// <summary>
-        ///     Gets a value indicating whether any <see cref="IEdiDataDocuments"/> exist in this workspace.
+        ///     Gets a value indicating whether any <see cref="IEdiDataDocument"/> exist in this workspace.
         /// </summary>
         /// <value>
         ///     <c>true</c> if [has data]; otherwise, <c>false</c>.
