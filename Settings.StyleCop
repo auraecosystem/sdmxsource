@@ -17,6 +17,7 @@
       <Value>metadataflows</Value>
       <Value>categorising</Value>
       <Value>maintainables</Value>
+      <Value>uncoded</Value>
     </CollectionProperty>
   </GlobalSettings>
   <Parsers>
