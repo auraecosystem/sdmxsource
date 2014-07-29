@@ -172,7 +172,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         /// </summary>
         void Reset();
 
-      
         #endregion
     }
 }

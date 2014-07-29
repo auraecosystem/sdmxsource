@@ -10,11 +10,6 @@
 
 namespace Org.Sdmxsource.Sdmx.Api.Factory
 {
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
-
     using Org.Sdmxsource.Sdmx.Api.Util;
 
     /// <summary>
@@ -23,9 +18,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Factory
     public interface IWriteableDataLocationFactory
     {
         /// <summary>
-        /// Returns a writeable data location, where data can be written to for temporary purposes
+        /// Returns a write-able data location, where data can be written to for temporary purposes
         /// </summary>
-        /// <returns></returns>
+        /// <returns>The <see cref="IWriteableDataLocation"/></returns>
         IWriteableDataLocation GetTemporaryWriteableDataLocation(); 
     }
 }
