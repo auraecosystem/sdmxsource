@@ -18,6 +18,7 @@
       <Value>categorising</Value>
       <Value>maintainables</Value>
       <Value>uncoded</Value>
+      <Value>keyable</Value>
     </CollectionProperty>
   </GlobalSettings>
   <Parsers>
