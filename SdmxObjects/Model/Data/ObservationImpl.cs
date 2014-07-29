@@ -31,12 +31,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <summary>
         ///   The attribute map.
         /// </summary>
-        private readonly IDictionary<string, IKeyValue> attributeMap;
+        private readonly IDictionary<string, IKeyValue> attributeMap = new Dictionary<string, IKeyValue>(StringComparer.Ordinal);
 
         /// <summary>
         ///   The attributes.
         /// </summary>
-        private readonly IList<IKeyValue> attributes;
+        private readonly IList<IKeyValue> attributes = new List<IKeyValue>();
 
         /// <summary>
         ///   The cross section value.
@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <summary>
         ///   The _annotations.
         /// </summary>
-        private readonly IList<IAnnotation> annotations;
+        private readonly IList<IAnnotation> annotations = new List<IAnnotation>();
 
         #endregion
 
@@ -100,9 +100,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             params IAnnotation[] annotations)
         {
             this._seriesKey = seriesKey;
-            this.attributes = new List<IKeyValue>();
-            this.attributeMap = new Dictionary<string, IKeyValue>();
-            this.annotations = new List<IAnnotation>();
             this.obsValue = obsValue;
             this.obsTime = obsTime;
 
@@ -171,7 +168,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 this.attributes = new List<IKeyValue>(attributes);
                 foreach (IKeyValue currentKv in attributes)
                 {
-                    attributeMap.Add(currentKv.Concept, currentKv);
+                    this.attributeMap.Add(currentKv.Concept, currentKv);
                 }
             }
 

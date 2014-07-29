@@ -384,9 +384,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         {
             foreach (EdiTimeFormat currentTimeFormat in Enum.GetValues(typeof(EdiTimeFormat)))
             {
-                if (currentTimeFormat.GetEdiValue().Equals(ediString))
+                if (currentTimeFormat != EdiTimeFormat.None)
                 {
-                    return currentTimeFormat;
+                    if (currentTimeFormat.GetEdiValue().Equals(ediString))
+                    {
+                        return currentTimeFormat;
+                    }
                 }
             }
 
@@ -628,9 +631,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
             int startIdx = range * dateLength;
             int endIdx = startIdx + dateLength;
 
-            if (dateString.Length < (startIdx + endIdx))
+            if (dateString.Length >= endIdx)
             {
-                string split = dateString.Substring(startIdx, endIdx);
+                string split = dateString.Substring(startIdx, dateLength);
                 return ParseDate(split, tf);
             }
 

@@ -278,10 +278,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         {
             foreach (EdiPrefix ediPrefix in Enum.GetValues(typeof(EdiPrefix)))
             {
-                string prefix = ediPrefix.GetPrefix();
-                if (line.StartsWith(prefix, StringComparison.Ordinal))
+                if (ediPrefix != EdiPrefix.Null)
                 {
-                    return ediPrefix;
+                    string prefix = ediPrefix.GetPrefix();
+                    if (line.StartsWith(prefix, StringComparison.Ordinal))
+                    {
+                        return ediPrefix;
+                    }
                 }
             }
 

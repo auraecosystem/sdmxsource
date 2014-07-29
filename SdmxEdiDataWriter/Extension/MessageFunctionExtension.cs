@@ -68,9 +68,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
             Array currentMfs = Enum.GetValues(typeof(MessageFunction));
             foreach (MessageFunction currentMf in currentMfs)
             {
-                if (currentMf.GetEdiString().Equals(ediStr))
+                if (currentMf != MessageFunction.Null)
                 {
-                    return currentMf;
+                    if (currentMf.GetEdiString().Equals(ediStr))
+                    {
+                        return currentMf;
+                    }
                 }
             }
 

@@ -168,7 +168,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                     case BaseDataFormatEnumType.Generic:
                         break;
                     case BaseDataFormatEnumType.Edi:
-                        return this._ediParseManager.ParseEdiMessage(sourceData).GetDataReader(retrievalManager);
+                        var ediParseManager = this._ediParseManager;
+                        if (ediParseManager != null)
+                        {
+                            return ediParseManager.ParseEdiMessage(sourceData).GetDataReader(retrievalManager);
+                        }
+
+                        break;
                     default:
                         _log.WarnFormat("SdmxDataReaderFactory encountered unsupported SDMX format: {0} ", dataFormat);
                         break;

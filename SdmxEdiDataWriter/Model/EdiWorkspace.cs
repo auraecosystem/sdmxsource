@@ -35,7 +35,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
     /// <summary>
     ///     The EDI workspace.
     /// </summary>
-    public class EdiWorkspace : IEdiWorkspace
+    public class EdiWorkspace : IEdiWorkspace, IDisposable
     {
         #region Fields
 
@@ -58,6 +58,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
         ///     The key family references.
         /// </summary>
         private readonly ISet<IMaintainableRefObject> _keyFamilyReferences = new HashSet<IMaintainableRefObject>();
+
+        /// <summary>
+        /// The _writeable data location
+        /// </summary>
+        private readonly IWriteableDataLocation _writeableDataLocation;
 
         /// <summary>
         ///     The header bean.
@@ -88,45 +93,43 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
             foreach (var documentPosition in this._ediMetadata.DocumentIndex)
             {
                 int start = documentPosition.StartLine;
-                using (IWriteableDataLocation wdl = writeableDataLocationFactory.GetTemporaryWriteableDataLocation())
+                this._writeableDataLocation = writeableDataLocationFactory.GetTemporaryWriteableDataLocation();
+                using (TextWriter osw = new StreamWriter(this._writeableDataLocation.OutputStream, EdiConstants.CharsetEncoding))
                 {
-                    using (TextWriter osw = new StreamWriter(wdl.OutputStream, EdiConstants.CharsetEncoding))
+                    while (fr.MoveNext())
                     {
-                        while (fr.MoveNext())
+                        int idx = fr.LineNumber;
+
+                        // If this next line is within the bounds of the start and end location then write the current line to the writer  
+                        if (idx >= start)
                         {
-                            int idx = fr.LineNumber;
+                            string line = fr.CurrentLine;
+                            Write(osw, line + EdiConstants.EndTag);
 
-                            // If this next line is within the bounds of the start and end location then write the current line to the writer  
-                            if (idx >= start)
+                            // WriteLineSeparator(osw);
+
+                            // Keep going until we encounter the end segment indicator
+                            if (line.StartsWith(EdiPrefix.EndMessageAdministration.ToString()))
                             {
-                                string line = fr.CurrentLine;
-                                Write(osw, line + EdiConstants.EndTag);
-
-                                // WriteLineSeparator(osw);
-
-                                // Keep going until we encounter the end segment indicator
-                                if (line.StartsWith(EdiPrefix.EndMessageAdministration.ToString()))
-                                {
-                                    break;
-                                }
+                                break;
                             }
                         }
-
-                        osw.Flush();
                     }
 
-                    if (documentPosition.IsData)
-                    {
-                        IEdiDataDocument dataDocument = new EdiDataDocument(wdl, documentPosition, this._ediMetadata);
-                        this._dataDocuments.Add(dataDocument);
-                        this._keyFamilyReferences.Add(dataDocument.DataReader.DataSetHeaderObject.DataStructureReference.StructureReference.MaintainableReference);
-                    }
+                    osw.Flush();
+                }
 
-                    ////else
-                    ////{
-                    ////    IEdiStructureDocument doc = new EDIStructureDocumentImpl(wdl, documentPosition, this._ediMetadata);
-                    ////    this._beans.Add(doc.SdmxObjects);
-                    ////}
+                if (documentPosition.IsData)
+                {
+                    IEdiDataDocument dataDocument = new EdiDataDocument(this._writeableDataLocation, documentPosition, this._ediMetadata);
+                    this._dataDocuments.Add(dataDocument);
+                    this._keyFamilyReferences.Add(dataDocument.DataReader.DataSetHeaderObject.DataStructureReference.StructureReference.MaintainableReference);
+                }
+                else
+                {
+                    ////IEdiStructureDocument doc = new EDIStructureDocumentImpl(wdl, documentPosition, this._ediMetadata);
+                    ////this._beans.Add(doc.SdmxObjects);
+                    this._writeableDataLocation.Close();
                 }
             }
 
@@ -305,9 +308,32 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
             return new EdiDataReaderEngine(this._headerBean, dataflow, keyFamily, engines);
         }
 
+        /// <summary>
+        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        /// </summary>
+        public void Dispose()
+        {
+            this.Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
         #endregion
 
         #region Methods
+        /// <summary>
+        /// Releases unmanaged and - optionally - managed resources.
+        /// </summary>
+        /// <param name="managed"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
+        protected virtual void Dispose(bool managed)
+        {
+            if (managed)
+            {
+                if (this._writeableDataLocation != null)
+                {
+                    this._writeableDataLocation.Close();
+                }
+            }
+        }
 
         /// <summary>
         /// Writes the specified output stream writer.

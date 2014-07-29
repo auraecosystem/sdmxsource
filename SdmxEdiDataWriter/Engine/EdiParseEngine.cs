@@ -207,8 +207,6 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 this._reportingBegin = default(DateTime);
                 this._reportingEnd = default(DateTime);
 
-                var df = new DateFormat("yyyyMMddHHmm:ssS"); // .SSSz
-
                 EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.DatasetDatetime, true);
                 string currentLine = this._ediReader.CurrentLine;
                 if (!currentLine.StartsWith("242:"))
@@ -223,7 +221,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                         + "' expecting '242:' to be followed by a date in the following format 'yyyyMMddHHmm:Sss' example : 19811807810530:000 (18th July 1981, 05:30am)");
                 }
 
-                string datePart = currentLine.Substring(4, currentLine.Length);
+                string datePart = currentLine.Substring(4);
+                var df = new DateFormat("yyyyMMddHHmm:ssF"); // .SSSz
                 try
                 {
                     this._datasetPreperation = df.Parse(datePart);
@@ -254,7 +253,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                     int dateFormatStart = currentLine.LastIndexOf(EdiConstants.Colon, StringComparison.Ordinal);
                     string timeFormatString = currentLine.Substring(dateFormatStart + 1); // Add 1 since we don't want the colon character 
                     EdiTimeFormat timeFormat = EdiTimeFormatExtension.ParseString(timeFormatString);
-                    datePart = currentLine.Substring(4, dateFormatStart);
+                    datePart = currentLine.Substring(4, dateFormatStart - 4);
 
                     this._reportingBegin = timeFormat.ParseDate(datePart);
                     if (timeFormat.IsRange())

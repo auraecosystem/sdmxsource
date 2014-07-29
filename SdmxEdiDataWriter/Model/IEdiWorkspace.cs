@@ -11,6 +11,7 @@
 // --------------------------------------------------------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.EdiParser.Model
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Engine;
@@ -23,7 +24,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
     /// <summary>
     /// The EdiWorkspace interface.
     /// </summary>
-    public interface IEdiWorkspace
+    public interface IEdiWorkspace : IDisposable
     {
         #region Public Properties
 
