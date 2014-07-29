@@ -361,7 +361,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
                 }
                 else if (parser.NodeType == XmlNodeType.Text)
                 {
-                    text = parser.LocalName;
+                    text = parser.Value;
                 }
                 else if (parser.NodeType == XmlNodeType.EndElement)
                 {
