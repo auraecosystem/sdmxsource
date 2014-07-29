@@ -95,15 +95,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
 
 	        //Parse any additional parameters
-            if (querystring.IndexOf("?", StringComparison.Ordinal) > 0)
+	        int indexOfQuestionMark = querystring.IndexOf('?');
+	        if (indexOfQuestionMark > 0)
             {
-                string paras = querystring.Substring(querystring.IndexOf("?") + 1);
-                querystring = querystring.Substring(0, (querystring.IndexOf("?")) - (0));
+                string paras = querystring.Substring(indexOfQuestionMark + 1);
+                querystring = querystring.Substring(0, indexOfQuestionMark);
 
                 /* foreach */
-                foreach (string currentParam  in paras.Split('&'))
+                string[] currentParams = paras.Split('&');
+                foreach (string currentParam  in currentParams)
                 {
-                    string[] param = Regex.Split(currentParam, "=");
+                    string[] param = currentParam.Split('=');
                   	if (param.Length < 2) 
                     {
 					   throw new SdmxSemmanticException("Incomplete assignment in data query! Parameter at fault: " + param);

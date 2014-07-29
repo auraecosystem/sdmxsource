@@ -185,7 +185,7 @@ namespace Org.Sdmxsource.Util.Io
                 {
                     string split = e.Message.Split(':')[1];
                     split = split.Trim();
-                    split = split.Substring(0, split.IndexOf(" "));
+                    split = split.Substring(0, split.IndexOf(' '));
 
                     try
                     {
