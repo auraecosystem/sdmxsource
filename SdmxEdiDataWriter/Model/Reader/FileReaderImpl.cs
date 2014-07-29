@@ -1,12 +1,12 @@
 ﻿// --------------------------------------------------------------------------------------------------------------------
 // <copyright file="FileReaderImpl.cs" company="Eurostat">
-//   Date Created : 2014-07-25
+//   Date Created : 2014-07-28
 //   //   Copyright (c) 2014 by the European   Commission, represented by Eurostat.   All rights reserved.
 //   //   Licensed under the European Union Public License (EUPL) version 1.1. 
 //   //   If you do not accept this license, you are not allowed to make any use of this file.
 // </copyright>
 // <summary>
-//   The file reader impl.
+//   The file reader implementation.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
@@ -22,14 +22,14 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
     using Org.Sdmxsource.Util.Text;
 
     /// <summary>
-    /// The file reader implementation.
+    ///     The file reader implementation.
     /// </summary>
     public class FileReaderImpl : IFileReader
     {
         #region Static Fields
 
         /// <summary>
-        /// The log.
+        ///     The log.
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(FileReaderImpl));
 
@@ -38,52 +38,52 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         #region Fields
 
         /// <summary>
-        /// The back line.
-        /// </summary>
-        protected bool backLine;
-
-        /// <summary>
-        /// The current line.
-        /// </summary>
-        protected string currentLine;
-
-        /// <summary>
-        /// The data file.
-        /// </summary>
-        protected IReadableDataLocation dataFile;
-
-        /// <summary>
-        /// The file position.
-        /// </summary>
-        protected int filePosition;
-
-        /// <summary>
-        /// The charset.
+        ///     The character set.
         /// </summary>
         private readonly Encoding _charset;
 
         /// <summary>
-        /// The end index.
+        ///     The end index.
         /// </summary>
         private readonly int _endIndex = -1;
 
         /// <summary>
-        /// The end of line tag.
+        ///     The end of line tag.
         /// </summary>
         private readonly string _endOfLineTag;
 
         /// <summary>
-        /// The start index.
+        ///     The start index.
         /// </summary>
         private readonly int _startIndex = -1;
 
         /// <summary>
-        /// The _disposed.
+        ///     The back line.
+        /// </summary>
+        private bool _backLine;
+
+        /// <summary>
+        ///     The current line.
+        /// </summary>
+        private string _currentLine;
+
+        /// <summary>
+        ///     The data file.
+        /// </summary>
+        private IReadableDataLocation _dataFile;
+
+        /// <summary>
+        ///     The _disposed.
         /// </summary>
         private bool _disposed;
 
         /// <summary>
-        /// The scanner.
+        ///     The file position.
+        /// </summary>
+        private int _filePosition;
+
+        /// <summary>
+        ///     The scanner.
         /// </summary>
         private Scanner _scanner;
 
@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// </param>
         public FileReaderImpl(IReadableDataLocation dataFile, string endOfLineTag)
         {
-            this.dataFile = dataFile;
+            this._dataFile = dataFile;
             this._endOfLineTag = endOfLineTag;
             this.ResetReader();
         }
@@ -121,7 +121,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// </param>
         public FileReaderImpl(IReadableDataLocation dataFile, string endOfLineTag, Encoding charset)
         {
-            this.dataFile = dataFile;
+            this._dataFile = dataFile;
             this._endOfLineTag = endOfLineTag;
             this._charset = charset;
             this.ResetReader();
@@ -144,7 +144,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// </param>
         public FileReaderImpl(IReadableDataLocation dataFile, string endOfLineTag, int startindex, int endIndex)
         {
-            this.dataFile = dataFile;
+            this._dataFile = dataFile;
             this._endOfLineTag = endOfLineTag;
             this._startIndex = startindex;
             this._endIndex = endIndex;
@@ -171,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// </param>
         public FileReaderImpl(IReadableDataLocation dataFile, string endOfLineTag, int startindex, int endIndex, Encoding charset)
         {
-            this.dataFile = dataFile;
+            this._dataFile = dataFile;
             this._endOfLineTag = endOfLineTag;
             this._startIndex = startindex;
             this._endIndex = endIndex;
@@ -184,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         #region Public Properties
 
         /// <summary>
-        ///     Gets the current line.  minus the prefix, if the prefix is unknown then an exception is thrown
+        ///     Gets or sets the current line.  minus the prefix, if the prefix is unknown then an exception is thrown
         /// </summary>
         /// <value>
         ///     The current line.
@@ -193,7 +193,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             get
             {
-                return this.currentLine;
+                return this._currentLine;
+            }
+
+            protected set
+            {
+                this._currentLine = value;
             }
         }
 
@@ -209,7 +214,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             get
             {
-                return this.backLine;
+                return this._backLine;
             }
         }
 
@@ -223,7 +228,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             get
             {
-                return this.filePosition;
+                return this._filePosition;
             }
         }
 
@@ -242,10 +247,10 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             get
             {
-                if (this.backLine)
+                if (this._backLine)
                 {
-                    this.backLine = false;
-                    return this.currentLine;
+                    this._backLine = false;
+                    return this._currentLine;
                 }
 
                 if (this.MoveNext())
@@ -254,6 +259,67 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
                 }
 
                 return null;
+            }
+        }
+
+        #endregion
+
+        #region Properties
+
+        /// <summary>
+        ///     Gets or sets a value indicating whether [back line].
+        /// </summary>
+        /// <value>
+        ///     <c>true</c> if [back line]; otherwise, <c>false</c>.
+        /// </value>
+        protected internal bool BackLine
+        {
+            get
+            {
+                return this._backLine;
+            }
+
+            set
+            {
+                this._backLine = value;
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the data file.
+        /// </summary>
+        /// <value>
+        ///     The data file.
+        /// </value>
+        protected internal IReadableDataLocation DataFile
+        {
+            get
+            {
+                return this._dataFile;
+            }
+
+            set
+            {
+                this._dataFile = value;
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the file position.
+        /// </summary>
+        /// <value>
+        ///     The file position.
+        /// </value>
+        protected internal int FilePosition
+        {
+            get
+            {
+                return this._filePosition;
+            }
+
+            set
+            {
+                this._filePosition = value;
             }
         }
 
@@ -277,7 +343,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// </param>
         public void CopyToStream(Stream output)
         {
-            StreamUtil.CopyStream(this.dataFile.InputStream, output);
+            StreamUtil.CopyStream(this._dataFile.InputStream, output);
         }
 
         /// <summary>
@@ -294,36 +360,36 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// </summary>
         public void MoveBackLine()
         {
-            this.backLine = true;
+            this._backLine = true;
         }
 
         /// <summary>
-        /// The move next.
+        ///     The move next.
         /// </summary>
         /// <returns>
-        /// The <see cref="bool"/>.
+        ///     The <see cref="bool" />.
         /// </returns>
         public virtual bool MoveNext()
         {
-            if (this.filePosition == this._endIndex)
+            if (this._filePosition == this._endIndex)
             {
-                this.currentLine = null;
+                this._currentLine = null;
                 return false;
             }
 
             if (this._scanner.HasNext())
             {
-                this.filePosition++;
-                this.currentLine = this._scanner.Next();
-                _log.Debug("Move Next : " + this.currentLine);
+                this._filePosition++;
+                this._currentLine = this._scanner.Next();
+                _log.Debug("Move Next : " + this._currentLine);
             }
             else
             {
-                this.currentLine = null;
+                this._currentLine = null;
             }
 
             this.CleanLine();
-            return !string.IsNullOrEmpty(this.currentLine);
+            return !string.IsNullOrEmpty(this._currentLine);
         }
 
         /// <summary>
@@ -336,13 +402,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
                 this._scanner.Close();
             }
 
-            this._scanner = new Scanner(this.dataFile.InputStream, this._charset);
+            this._scanner = new Scanner(this._dataFile.InputStream, this._charset);
 
             this._scanner.UseDelimiter(this._endOfLineTag);
-            this.filePosition = 0;
+            this._filePosition = 0;
             if (this._startIndex > 0)
             {
-                while (this.filePosition != this._startIndex)
+                while (this._filePosition != this._startIndex)
                 {
                     this.MoveNext();
                 }
@@ -376,14 +442,14 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         }
 
         /// <summary>
-        /// The clean line.
+        ///     The clean line.
         /// </summary>
         private void CleanLine()
         {
-            if (this.currentLine != null)
+            if (this._currentLine != null)
             {
-                this.currentLine = this.currentLine.Replace("\\u000A", string.Empty); // Removes all new-line characters 
-                this.currentLine = this.currentLine.Replace("\\u000D", string.Empty); // Removes all carriage-return characters
+                this._currentLine = this._currentLine.Replace("\\u000A", string.Empty); // Removes all new-line characters 
+                this._currentLine = this._currentLine.Replace("\\u000D", string.Empty); // Removes all carriage-return characters
             }
         }
 

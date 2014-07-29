@@ -126,7 +126,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             if (managed)
             {
-                this.dataFile.Close();
+                this.DataFile.Close();
             }
 
             base.Dispose(managed);

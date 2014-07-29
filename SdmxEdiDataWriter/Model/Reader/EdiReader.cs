@@ -129,24 +129,24 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
                 // If there are entries in the temporaryStore, pop the first entry, make it the currentLine
                 // and remember to increment the filePosition counter of the superclass, otherwise we'll end up 
                 // with a mismatch of actual to expected lines.
-                this.currentLine = this._tmpStore[0];
+                this.CurrentLine = this._tmpStore[0];
                 this._tmpStore.RemoveAt(0);
-                this.filePosition++;
+                this.FilePosition++;
                 if (this._tmpStore.Count > 0)
                 {
                     this._tmpStore = null;
                 }
 
-                this._lineType = EdiPrefixExtension.ParseString(this.currentLine);
+                this._lineType = EdiPrefixExtension.ParseString(this.CurrentLine);
                 linePrefix = this._lineType.GetPrefix();
-                this.currentLine = this.CurrentLine.Substring(linePrefix.Length);
+                this.CurrentLine = this.CurrentLine.Substring(linePrefix.Length);
 
                 return true;
             }
 
-            if (this.backLine)
+            if (this.BackLine)
             {
-                this.backLine = false;
+                this.BackLine = false;
                 return true;
             }
 
@@ -162,25 +162,25 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
             // So the Edi "Una:+.? '" would now be in currentLine as "Una:+.? ".
             // The trailing whitespace is Vital in this case, so only trim the leading whitespace
             // otherwise we may produce errors.
-            this.currentLine = this.currentLine.TrimStart();
+            this.CurrentLine = this.CurrentLine.TrimStart();
 
             if (this._endOfFileReached)
             {
-                if (this.currentLine.Trim().Length == 0)
+                if (this.CurrentLine.Trim().Length == 0)
                 {
                     // There is whitespace after the end of the file. Just simply ignore it.
-                    this.currentLine = string.Empty;
+                    this.CurrentLine = string.Empty;
                     return true;
                 }
             }
 
             // Does this line contain a ' character? If so, this line needs splitting
-            int idx = this.currentLine.IndexOf(EdiConstants.EndTag, StringComparison.Ordinal);
+            int idx = this.CurrentLine.IndexOf(EdiConstants.EndTag, StringComparison.Ordinal);
             if (idx != -1)
             {
                 // Reset the temporaryStore and evaluate the entire "current line"
                 this._tmpStore = new List<string>();
-                string evaluationString = this.currentLine;
+                string evaluationString = this.CurrentLine;
 
                 while (idx != -1)
                 {
@@ -225,7 +225,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
                 // Pop the first item out of the temporary store
                 // Note: there is no need to increment the filePosition counter of the superclass since it was 
                 // done in the prior call:  super.MoveNext(); 
-                this.currentLine = this._tmpStore[0];
+                this.CurrentLine = this._tmpStore[0];
                 this._tmpStore.RemoveAt(0);
                 if (this._tmpStore.Count > 0)
                 {
@@ -233,14 +233,14 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
                 }
             }
 
-            this._lineType = EdiPrefixExtension.ParseString(this.currentLine);
+            this._lineType = EdiPrefixExtension.ParseString(this.CurrentLine);
             linePrefix = this._lineType.GetPrefix();
             if (linePrefix.Equals("UNZ+"))
             {
                 this._endOfFileReached = true;
             }
 
-            this.currentLine = this.CurrentLine.Substring(linePrefix.Length);
+            this.CurrentLine = this.CurrentLine.Substring(linePrefix.Length);
             return true;
         }
 
@@ -250,10 +250,10 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// <returns>the current line as text</returns>
         public string ParseTextString()
         {
-            string inputString = this.currentLine;
+            string inputString = this.CurrentLine;
             if (_unreservedPlus.IsMatch(inputString))
             {
-                throw new SdmxSyntaxException("Error processing line '" + this.currentLine + "' Reserved character '+' must be escaped by escape character '?'");
+                throw new SdmxSyntaxException("Error processing line '" + this.CurrentLine + "' Reserved character '+' must be escaped by escape character '?'");
             }
 
             if (_unreservedDash.IsMatch(inputString))
