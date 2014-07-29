@@ -49,6 +49,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TestDataReaderEngine.cs" />
     <Compile Include="TestDataWriters.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -99,6 +100,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
+    <Content Include="tests\Data\gesmes-ts-data-writer-tr-False.ges">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tests\Data\gesmes-ts-data-writer-tr-True.ges">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <None Include="tests\TestFile.csv">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
