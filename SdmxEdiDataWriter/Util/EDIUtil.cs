@@ -10,6 +10,7 @@
 namespace Org.Sdmxsource.Sdmx.EdiParser.Util
 {
     using System;
+    using System.Globalization;
     using System.Text;
     using System.Text.RegularExpressions;
 
@@ -143,6 +144,17 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
             inputString = inputString.Replace("?+", EdiConstants.Plus);
             inputString = inputString.Replace("??", EdiConstants.EscapeChar);
             return inputString;
+        }
+
+        /// <summary>
+        /// Parses the string as <see cref="int"/>.
+        /// </summary>
+        /// <param name="s">The input string.</param>
+        /// <returns>An <see cref="int"/>.from the specified <paramref name="s"/></returns>
+        public static int ParseStringAsInt(string s)
+        {
+            // NOte in .NET all exceptions are unchecked.
+            return int.Parse(s, CultureInfo.InvariantCulture);
         }
 
         /// <summary>
