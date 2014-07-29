@@ -140,6 +140,7 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Sdmxsource\Util\Io\URLUtil.cs" />
+    <Compile Include="Sdmxsource\Util\Io\WriteableDataLocationFactory.cs" />
     <Compile Include="Sdmxsource\Util\Io\WriteableDataLocationTmp.cs">
       <SubType>Code</SubType>
     </Compile>
