@@ -607,6 +607,18 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             return new DateFormat(pattern);
         }
 
+        /// <summary>
+        /// Moves to end of the specified period.
+        /// </summary>
+        /// <param name="date">The date.</param>
+        /// <param name="timeFormat">The time format.</param>
+        /// <returns></returns>
+        public static DateTime MoveToEndofPeriod(DateTime date, TimeFormat timeFormat)
+        {
+            string dateAsString = FormatDate(date, timeFormat);
+            return FormatDateEndPeriod(dateAsString);
+        }
+
         #endregion
 
         #region Methods
@@ -742,5 +754,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         #endregion
+
+        /// <summary>
+        /// Formats the date end period.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        /// <returns>The end period</returns>
+        private static DateTime FormatDateEndPeriod(string value)
+        {
+            TimeFormat timeFormat = GetTimeFormatOfDate(value);
+            IPeriodicity periodicity = PeriodicityFactory.Create(timeFormat);
+            return periodicity.ToDateTime(value, false);
+        }
     }
 }
