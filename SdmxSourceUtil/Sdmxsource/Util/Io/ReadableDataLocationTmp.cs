@@ -30,6 +30,11 @@ namespace Org.Sdmxsource.Util.Io
         /// </summary>
         private bool _deleteOnClose;
 
+        /// <summary>
+        /// The _disposed
+        /// </summary>
+        private bool _disposed;
+
         #endregion
 
         #region Constructors and Destructors
@@ -141,6 +146,11 @@ namespace Org.Sdmxsource.Util.Io
         {
             get
             {
+                if (this._disposed)
+                {
+                    throw new ObjectDisposedException(this.ToString());
+                }
+            
                 FileStream fileStream = this._file.OpenRead();
                 this.AddDisposable(fileStream);
                 return fileStream;
@@ -219,10 +229,15 @@ namespace Org.Sdmxsource.Util.Io
         protected override void Dispose(bool dispose)
         {
             base.Dispose(dispose);
-            if (this.DeleteOnClose)
+            if (!this._disposed)
             {
-                this.InstanceFile.Refresh();
-                this.InstanceFile.Delete();
+                if (this.DeleteOnClose)
+                {
+                    this.InstanceFile.Refresh();
+                    this.InstanceFile.Delete();
+                }
+
+                this._disposed = true;
             }
         }
 

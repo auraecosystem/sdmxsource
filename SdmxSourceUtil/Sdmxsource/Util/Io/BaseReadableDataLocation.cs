@@ -66,6 +66,7 @@ namespace Org.Sdmxsource.Util.Io
         public void Dispose()
         {
             this.Dispose(true);
+            GC.SuppressFinalize(this); 
         }
 
         #endregion
