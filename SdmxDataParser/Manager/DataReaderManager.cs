@@ -11,8 +11,6 @@
 // --------------------------------------------------------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 {
-    using System;
-
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Factory;
@@ -41,19 +39,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <summary>
         /// Initializes a new instance of the <see cref="DataReaderManager"/> class.
         /// </summary>
-        /// <param name="retrievalManager">
-        /// The retrieval manager.
-        /// </param>
         /// <param name="engines">
-        /// The engines.
+        ///     The engines.
         /// </param>
-        public DataReaderManager(ISdmxObjectRetrievalManager retrievalManager, params IDataReaderFactory[] engines)
+        public DataReaderManager(params IDataReaderFactory[] engines)
         {
-            if (retrievalManager == null)
-            {
-                throw new ArgumentNullException("retrievalManager");
-            }
-
             if (engines == null || engines.Length == 0)
             {
                 this._engines = new IDataReaderFactory[] { new SdmxDataReaderFactory(new DataInformationManager(), new EdiParseManager()) };
