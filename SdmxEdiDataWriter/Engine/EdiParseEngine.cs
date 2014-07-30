@@ -309,20 +309,22 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.SendingAgency, true);
                 string sendingAgency = this._currentLine;
 
-                this.ReadNextLine();
+                //// this.ReadNextLine();
 
                 IList<ITextTypeWrapper> partyNames = new List<ITextTypeWrapper>();
 
-                if (EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.MessageIdProvidedBySender, false))
-                {
-                    string sendersMessageId = this._ediReader.CurrentLine;
-                    partyNames.Add(new TextTypeWrapperImpl(this._twoLetterIsoLanguageName, sendersMessageId, null));
-                }
-                else
-                {
-                    this._ediReader.MoveBackLine();
-                    return new PartyCore(null, sendingAgency, null, null);
-                }
+                // Note possible bug in SdmxSource.Java. IDE+10 is conditional. But SdmxSource.Java treats it as mandatory.
+                // This is fixed here.
+                ////if (EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.MessageIdProvidedBySender, false))
+                ////{
+                ////    string sendersMessageId = this._ediReader.CurrentLine;
+                ////    partyNames.Add(new TextTypeWrapperImpl(this._twoLetterIsoLanguageName, sendersMessageId, null));
+                ////}
+                ////else
+                ////{
+                ////    this._ediReader.MoveBackLine();
+                ////    return new PartyCore(null, sendingAgency, null, null);
+                ////}
 
                 int contactInfoCount = 0;
                 int communicationChannellInfoCount = 0;
@@ -339,7 +341,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
 
                 while (this._ediReader.MoveNext())
                 {
-                    if (this._ediReader.LineType == EdiPrefix.ContactInformation)
+                    if (EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.MessageIdProvidedBySender, false))
+                    {
+                        string sendersMessageId = this._ediReader.CurrentLine;
+                        partyNames.Add(new TextTypeWrapperImpl(this._twoLetterIsoLanguageName, sendersMessageId, null));
+                    }
+                    else if (this._ediReader.LineType == EdiPrefix.ContactInformation)
                     {
                         contactInfoCount++;
                         if (contactInfoCount > 3)
