@@ -35,7 +35,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
     /// <summary>
     ///     The EDI workspace.
     /// </summary>
-    public class EdiWorkspace : IEdiWorkspace, IDisposable
+    public class EdiWorkspace : IEdiWorkspace
     {
         #region Fields
 
@@ -371,6 +371,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
                     receiver.Add(new PartyCore(null, recievingAgency, null, null));
                 }
             }
+
+            // Possible BUG in SdmxSource.Java v1.1.4 variable structure is not used.
 
             this._headerBean = new HeaderImpl(
                 this._ediMetadata.InterchangeReference, 

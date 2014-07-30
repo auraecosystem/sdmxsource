@@ -279,6 +279,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader
         {
             get
             {
+                if (this._ediDataReader == null)
+                {
+                    throw new InvalidOperationException("MoveNextDataset() not called");
+                }
+
                 return this._ediDataReader.DataSetHeaderObject;
             }
         }
