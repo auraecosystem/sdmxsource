@@ -10,14 +10,19 @@
 
 namespace SdmxDataParserTests
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Globalization;
     using System.IO;
     using System.Xml;
 
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Factory;
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -27,6 +32,7 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Sdmx.DataParser.Manager;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Util.Io;
@@ -123,6 +129,56 @@ namespace SdmxDataParserTests
                 Assert.AreEqual("A", dataReaderEngine.CurrentKey.GetKeyValue("STS_ACTIVITY"));
                 Assert.IsTrue(dataReaderEngine.MoveNextObservation());
                 Assert.AreEqual("2005-Q1", dataReaderEngine.CurrentObservation.ObsTime);
+            }
+        }
+        [TestCase(@"tests\Data\Compact-VersionTwo.xml")]
+        [TestCase(@"tests\Data\Compact-VersionTwoPointOne.xml")]
+        [TestCase(@"tests\Data\Generic-VersionTwo.xml")]
+        [TestCase(@"tests\Data\Generic-VersionTwoPointOne.xml")]
+        public void TestLikeNSIWC(string file)
+        {
+            IDataReaderManager manager = new DataReaderManager();
+            IDataStructureObject dsd = BuildDsd();
+            IList<IDictionary<string, string>> dataSetStoreList = new List<IDictionary<string, string>>(); 
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var compact = manager.GetDataReaderEngine(sourceData, dsd, null))
+            {
+                while (compact.MoveNextKeyable())
+                {
+                    if (compact.CurrentKey.Series)
+                    {
+                        IList<IKeyValue> keyValues = compact.CurrentKey.Key;
+
+                        int index = 0;
+                        while (compact.MoveNextObservation())
+                        {
+                            var dataSetStore = new Dictionary<string, string>(StringComparer.Ordinal);
+                            foreach (var key in keyValues)
+                            {
+                                dataSetStore.Add(key.Concept, key.Code);
+                            }
+
+                            IObservation currentObservation = compact.CurrentObservation;
+                            Assert.IsNotNullOrEmpty(currentObservation.ObservationValue);
+                            Assert.IsNotNullOrEmpty(currentObservation.ObsTime);
+                            if (currentObservation.CrossSection)
+                            {
+                                Assert.IsNotNull(currentObservation.CrossSectionalValue);
+                                dataSetStore.Add(currentObservation.CrossSectionalValue.Concept, currentObservation.CrossSectionalValue.Code);
+                            }
+
+                            dataSetStore.Add(DimensionObject.TimeDimensionFixedId, currentObservation.ObsTime);
+                            ISdmxDate sdmxDate = new SdmxDateCore(currentObservation.ObsTime);
+                            Assert.AreEqual(sdmxDate.TimeFormatOfDate, currentObservation.ObsTimeFormat);
+                            dataSetStore.Add(PrimaryMeasure.FixedId, currentObservation.ObservationValue);
+                            int i = int.Parse(currentObservation.ObservationValue, NumberStyles.Any, CultureInfo.InvariantCulture);
+                            Assert.AreEqual(index, i);
+                            
+                            index++;
+                            dataSetStoreList.Add(dataSetStore);
+                        }
+                    }
+                }
             }
         }
 
