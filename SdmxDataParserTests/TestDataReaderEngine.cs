@@ -131,11 +131,16 @@ namespace SdmxDataParserTests
                 Assert.AreEqual("2005-Q1", dataReaderEngine.CurrentObservation.ObsTime);
             }
         }
+
+        /// <summary>
+        /// Tests the like NSIWC.
+        /// </summary>
+        /// <param name="file">The file.</param>
         [TestCase(@"tests\Data\Compact-VersionTwo.xml")]
         [TestCase(@"tests\Data\Compact-VersionTwoPointOne.xml")]
         [TestCase(@"tests\Data\Generic-VersionTwo.xml")]
         [TestCase(@"tests\Data\Generic-VersionTwoPointOne.xml")]
-        public void TestLikeNSIWC(string file)
+        public void TestLikeNsiWc(string file)
         {
             IDataReaderManager manager = new DataReaderManager();
             IDataStructureObject dsd = BuildDsd();
@@ -182,6 +187,159 @@ namespace SdmxDataParserTests
             }
         }
 
+        /// <summary>
+        /// Tests the like NSIWC.
+        /// </summary>
+        [Test]
+        public void TestLikeNsiWcXsNoXsMeasure()
+        {
+            ICrossSectionalDataStructureObject dsd = BuildCrossDsdNoTime();
+            string file = "cross-test.xml";
+            WriteCrossDataNoTime(file, dsd);
+            IDataReaderManager manager = new DataReaderManager();
+            IList<IDictionary<string, string>> dataSetStoreList = new List<IDictionary<string, string>>();
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var compact = manager.GetDataReaderEngine(sourceData, dsd, null))
+            {
+                while (compact.MoveNextKeyable())
+                {
+                    if (compact.CurrentKey.Series)
+                    {
+                        IList<IKeyValue> keyValues = compact.CurrentKey.Key;
+
+                        int index = 1;
+                        while (compact.MoveNextObservation())
+                        {
+                            var dataSetStore = new Dictionary<string, string>(StringComparer.Ordinal);
+                            foreach (var key in keyValues)
+                            {
+                                dataSetStore.Add(key.Concept, key.Code);
+                            }
+
+                            IObservation currentObservation = compact.CurrentObservation;
+                            Assert.IsNotNullOrEmpty(currentObservation.ObservationValue);
+                            Assert.IsNullOrEmpty(currentObservation.ObsTime);
+                            if (currentObservation.CrossSection)
+                            {
+                                Assert.IsNotNull(currentObservation.CrossSectionalValue);
+                                dataSetStore.Add(currentObservation.CrossSectionalValue.Concept, currentObservation.CrossSectionalValue.Code);
+                            }
+                            
+                            dataSetStore.Add(PrimaryMeasure.FixedId, currentObservation.ObservationValue);
+                            var i = int.Parse(currentObservation.ObservationValue, NumberStyles.Any, CultureInfo.InvariantCulture);
+                            Assert.AreEqual(index, i);
+
+                            index++;
+                            dataSetStoreList.Add(dataSetStore);
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Tests the like NSIWC.
+        /// </summary>
+        [Test]
+        public void TestLikeNsiWcXsNoXsMeasureFlat()
+        {
+            ICrossSectionalDataStructureObject crossSectionalDataStructureObject = BuildCrossDsdNoTimeFlat();
+            string file = "cross-test.TestCrossWriterNoXSMeasureWithOutTimeFlat.xml";
+            WriteCrossDataNoTimeFlat(file, crossSectionalDataStructureObject);
+            IDataReaderManager manager = new DataReaderManager();
+            IList<IDictionary<string, string>> dataSetStoreList = new List<IDictionary<string, string>>();
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var compact = manager.GetDataReaderEngine(sourceData, crossSectionalDataStructureObject, null))
+            {
+                while (compact.MoveNextKeyable())
+                {
+                    if (compact.CurrentKey.Series)
+                    {
+                        IList<IKeyValue> keyValues = compact.CurrentKey.Key;
+
+                        int index = 1;
+                        while (compact.MoveNextObservation())
+                        {
+                            var dataSetStore = new Dictionary<string, string>(StringComparer.Ordinal);
+                            foreach (var key in keyValues)
+                            {
+                                dataSetStore.Add(key.Concept, key.Code);
+                            }
+
+                            IObservation currentObservation = compact.CurrentObservation;
+                            Assert.IsNotNullOrEmpty(currentObservation.ObservationValue);
+                            Assert.IsNullOrEmpty(currentObservation.ObsTime);
+                            if (currentObservation.CrossSection)
+                            {
+                                Assert.IsNotNull(currentObservation.CrossSectionalValue);
+                                dataSetStore.Add(currentObservation.CrossSectionalValue.Concept, currentObservation.CrossSectionalValue.Code);
+                            }
+
+                            dataSetStore.Add(PrimaryMeasure.FixedId, currentObservation.ObservationValue);
+                            int i = int.Parse(currentObservation.ObservationValue, NumberStyles.Any, CultureInfo.InvariantCulture);
+                            Assert.AreEqual(index, i);
+
+                            index++;
+                            dataSetStoreList.Add(dataSetStore);
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Tests the like NSIWC.
+        /// </summary>
+        [Test]
+        public void TestLikeNsiWcXsXsMeasure()
+        {
+            ICrossSectionalDataStructureObject crossSectionalDataStructureObject = BuildCrossDsdNoTimeMeasure();
+            string file = "cross-test.TestCrossWriterXSMeasureWithOutTimeMeasure.xml";
+            WriteCrossDataNoTimeMeasure(file, crossSectionalDataStructureObject);
+            IDataReaderManager manager = new DataReaderManager();
+            IList<IDictionary<string, string>> dataSetStoreList = new List<IDictionary<string, string>>();
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var compact = manager.GetDataReaderEngine(sourceData, crossSectionalDataStructureObject, null))
+            {
+                while (compact.MoveNextKeyable())
+                {
+                    if (compact.CurrentKey.Series)
+                    {
+                        IList<IKeyValue> keyValues = compact.CurrentKey.Key;
+
+                        int index = 1;
+                        while (compact.MoveNextObservation())
+                        {
+                            var dataSetStore = new Dictionary<string, string>(StringComparer.Ordinal);
+                            foreach (var key in keyValues)
+                            {
+                                dataSetStore.Add(key.Concept, key.Code);
+                            }
+
+                            IObservation currentObservation = compact.CurrentObservation;
+                            Assert.IsNotNullOrEmpty(currentObservation.ObservationValue);
+                            Assert.IsNullOrEmpty(currentObservation.ObsTime);
+                            if (currentObservation.CrossSection)
+                            {
+                                Assert.IsNotNull(currentObservation.CrossSectionalValue);
+                                // dataSetStore.Add(currentObservation.CrossSectionalValue.Concept, currentObservation.CrossSectionalValue.Code);
+                            }
+
+                            dataSetStore.Add(PrimaryMeasure.FixedId, currentObservation.ObservationValue);
+                            int i = int.Parse(currentObservation.ObservationValue, NumberStyles.Any, CultureInfo.InvariantCulture);
+                            Assert.AreEqual(index, i);
+
+                            index++;
+                            dataSetStoreList.Add(dataSetStore);
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Tests the cross writer no XS measure with time.
+        /// </summary>
         [Test]
         public void TestCrossWriterNoXSMeasureWithTime()
         {
@@ -252,11 +410,14 @@ namespace SdmxDataParserTests
             }
         }
 
+        /// <summary>
+        /// Tests the cross writer XS measure with out time measure.
+        /// </summary>
         [Test]
-        public void TestCrossWriterNoXSMeasureWithOutTimeMeasure()
+        public void TestCrossWriterXSMeasureWithOutTimeMeasure()
         {
             ICrossSectionalDataStructureObject crossSectionalDataStructureObject = BuildCrossDsdNoTimeMeasure();
-            string file = "cross-test.TestCrossWriterNoXSMeasureWithOutTimeMeasure.xml";
+            string file = "cross-test.TestCrossWriterXSMeasureWithOutTimeMeasure.xml";
             WriteCrossDataNoTimeMeasure(file, crossSectionalDataStructureObject);
             IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
             var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
@@ -278,8 +439,8 @@ namespace SdmxDataParserTests
         /// <summary>
         /// Writes the cross data.
         /// </summary>
-        /// <param name="outputFileName"></param>
-        /// <param name="crossSectionalDataStructureObject"></param>
+        /// <param name="outputFileName">Name of the output file.</param>
+        /// <param name="crossSectionalDataStructureObject">The cross sectional data structure object.</param>
         private static void WriteCrossData(string outputFileName, ICrossSectionalDataStructureObject crossSectionalDataStructureObject)
         {
             using (XmlWriter writer = XmlWriter.Create(outputFileName, new XmlWriterSettings() { Indent = true }))
@@ -292,7 +453,7 @@ namespace SdmxDataParserTests
                 crossSectionalWriter.WriteXSGroupKeyValue("TIME_PERIOD", "2005-Q1");
                 crossSectionalWriter.StartSection();
                 crossSectionalWriter.WriteSectionKeyValue("ADJUSTMENT", "N");
-                crossSectionalWriter.StartXSObservation("OBS_VALUE", "1.0");
+                crossSectionalWriter.StartXSObservation("OBS_VALUE", "1");
                 crossSectionalWriter.WriteXSObservationKeyValue("STS_ACTIVITY", "A");
                 crossSectionalWriter.WriteAttributeValue("DECIMALS", "3");
             }
@@ -301,8 +462,8 @@ namespace SdmxDataParserTests
         /// <summary>
         /// Writes the cross data.
         /// </summary>
-        /// <param name="outputFileName"></param>
-        /// <param name="crossSectionalDataStructureObject"></param>
+        /// <param name="outputFileName">Name of the output file.</param>
+        /// <param name="crossSectionalDataStructureObject">The cross sectional data structure object.</param>
         private static void WriteCrossDataNoTime(string outputFileName, ICrossSectionalDataStructureObject crossSectionalDataStructureObject)
         {
             using (XmlWriter writer = XmlWriter.Create(outputFileName, new XmlWriterSettings() { Indent = true }))
@@ -314,7 +475,7 @@ namespace SdmxDataParserTests
                 crossSectionalWriter.WriteXSGroupKeyValue("FREQ", "Q");
                 crossSectionalWriter.StartSection();
                 crossSectionalWriter.WriteSectionKeyValue("ADJUSTMENT", "N");
-                crossSectionalWriter.StartXSObservation("OBS_VALUE", "1.0");
+                crossSectionalWriter.StartXSObservation("OBS_VALUE", "1");
                 crossSectionalWriter.WriteXSObservationKeyValue("STS_ACTIVITY", "A");
                 crossSectionalWriter.WriteAttributeValue("DECIMALS", "3");
             }
@@ -323,8 +484,8 @@ namespace SdmxDataParserTests
         /// <summary>
         /// Writes the cross data.
         /// </summary>
-        /// <param name="outputFileName"></param>
-        /// <param name="crossSectionalDataStructureObject"></param>
+        /// <param name="outputFileName">Name of the output file.</param>
+        /// <param name="crossSectionalDataStructureObject">The cross sectional data structure object.</param>
         private static void WriteCrossDataNoTimeMeasure(string outputFileName, ICrossSectionalDataStructureObject crossSectionalDataStructureObject)
         {
             using (XmlWriter writer = XmlWriter.Create(outputFileName, new XmlWriterSettings() { Indent = true }))
@@ -336,9 +497,9 @@ namespace SdmxDataParserTests
                 crossSectionalWriter.WriteXSGroupKeyValue("FREQ", "Q");
                 crossSectionalWriter.StartSection();
                 crossSectionalWriter.WriteSectionKeyValue("ADJUSTMENT", "N");
-                crossSectionalWriter.StartXSObservation("A", "1.0");
+                crossSectionalWriter.StartXSObservation("A", "1");
                 crossSectionalWriter.WriteAttributeValue("DECIMALS", "3");
-                crossSectionalWriter.StartXSObservation("B", "2.0");
+                crossSectionalWriter.StartXSObservation("B", "2");
                 crossSectionalWriter.WriteAttributeValue("DECIMALS", "3");
             }
         }
@@ -346,8 +507,8 @@ namespace SdmxDataParserTests
         /// <summary>
         /// Writes the cross data.
         /// </summary>
-        /// <param name="outputFileName"></param>
-        /// <param name="crossSectionalDataStructureObject"></param>
+        /// <param name="outputFileName">Name of the output file.</param>
+        /// <param name="crossSectionalDataStructureObject">The cross sectional data structure object.</param>
         private static void WriteCrossDataNoTimeFlat(string outputFileName, ICrossSectionalDataStructureObject crossSectionalDataStructureObject)
         {
             using (XmlWriter writer = XmlWriter.Create(outputFileName, new XmlWriterSettings() { Indent = true }))
@@ -357,7 +518,7 @@ namespace SdmxDataParserTests
                 crossSectionalWriter.StartDataset(null, crossSectionalDataStructureObject, null);
                 crossSectionalWriter.StartXSGroup();
                 crossSectionalWriter.StartSection();
-                crossSectionalWriter.StartXSObservation("OBS_VALUE", "1.0");
+                crossSectionalWriter.StartXSObservation("OBS_VALUE", "1");
                 crossSectionalWriter.WriteXSObservationKeyValue("FREQ", "Q");
                 crossSectionalWriter.WriteXSObservationKeyValue("ADJUSTMENT", "N");
                 crossSectionalWriter.WriteXSObservationKeyValue("STS_ACTIVITY", "A");
