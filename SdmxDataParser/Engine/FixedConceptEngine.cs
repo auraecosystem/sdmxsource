@@ -1,5 +1,5 @@
 ﻿// -----------------------------------------------------------------------
-// <copyright file="FixConceptEngine.cs" company="Eurostat">
+// <copyright file="FixedConceptEngine.cs" company="Eurostat">
 //   Date Created : 2014-07-16
 //   Copyright (c) 2014 by the European   Commission, represented by Eurostat.   All rights reserved.
 // 

@@ -822,6 +822,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 {
                     this.WriteStartElement(this.DefaultNS, element);
                 }
+
                 foreach (IAnnotation annotation in annotations)
                 {
                     this.WriteStartElement(this.Namespaces.Common, ElementNameTable.Annotation);
@@ -829,6 +830,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                     {
                         this.WriteAttributeString("id", annotation.Id);
                     }
+
                     this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationTitle, annotation.Title);
                     this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationType, annotation.Type);
                     this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationURL, annotation.Uri);
@@ -868,6 +870,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 {
                     this.WriteStartElement(this.DefaultNS, element);
                 }
+
                 foreach (var annotation in annotations)
                 {
                     this.WriteStartElement(this.Namespaces.Common, ElementNameTable.Annotation);
@@ -875,6 +878,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                     {
                         this.WriteAttributeString("id", annotation.Id);
                     }
+
                     this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationTitle, annotation.Title);
                     this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationType, annotation.Type);
                     this.TryToWriteElement(this.Namespaces.Common, ElementNameTable.AnnotationURL, annotation.Uri);
@@ -1395,17 +1399,19 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
-        /// This is an internal method that is used to write a <see cref="ITextTypeWrapper"/>
-        ///     The method create a xml element named by the name parameter.
-        ///     It will only write the xml element if the <see cref="ITextTypeWrapper.Value"/> is not null or empty
+        /// This is an internal method that is used to write a <see cref="ITextTypeWrapper" />
+        /// The method create a XML element named by the name parameter.
+        /// It will only write the XML element if the <see cref="ITextTypeWrapper.Value" /> is not null or empty
         /// </summary>
         /// <param name="namespacePrefix">The namespace prefix that should be used</param>
-        /// <param name="textObject"></param>
-        /// <param name="name"></param>
+        /// <param name="textObject">The text object.</param>
+        /// <param name="name">The name.</param>
         protected void WriteTextType(NamespacePrefixPair namespacePrefix, IList<ITextTypeWrapper> textObject, ElementNameTable name)
         {
-            if(textObject!=null && textObject.Count>0)
+            if (textObject != null && textObject.Count > 0)
+            {
                 this.WriteTextType(namespacePrefix, textObject[0], name);
+            }
         }
 
         /// <summary>
@@ -1476,14 +1482,14 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// <summary>
         /// This is an internal method that is used to write the <paramref name="value"/> for the specified
         ///     <paramref name="locale"/>
-        ///     The method create a xml element named by the name parameter.
-        ///     It will only write the xml element if the text inside <paramref name="value"/> is not null or empty
+        ///     The method create a XML element named by the name parameter.
+        ///     It will only write the XML element if the text inside <paramref name="value"/> is not null or empty
         /// </summary>
         /// <param name="namespacePrefix">
         /// The namespace prefix
         /// </param>
         /// <param name="name">
-        /// The name of the xml element
+        /// The name of the XML element
         /// </param>
         /// <param name="value">
         /// The text value.

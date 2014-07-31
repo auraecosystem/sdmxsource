@@ -357,7 +357,6 @@ namespace SdmxEdiDataWriterTests
                     new StructureReferenceImpl(dsdRef.AgencyId, "CL_OBS_CONF", "1.0", SdmxStructureEnumType.CodeList));
             obsConf.AttachmentLevel = AttributeAttachmentLevel.Observation;
             obsConf.AssignmentStatus = "Conditional";
-            string identfiableIds = "DECIMALS";
 
             AddCodedAttribute(dsdMutableObject, "UNIT_MULT");
             AddCodedAttribute(dsdMutableObject, "UNIT");

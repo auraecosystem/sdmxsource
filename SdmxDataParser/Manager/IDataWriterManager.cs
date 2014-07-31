@@ -19,7 +19,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 
     #endregion
 
-
     /// <summary>
     /// The data writer manager 
     /// </summary>

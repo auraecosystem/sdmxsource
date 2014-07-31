@@ -24,10 +24,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         #region Public Methods and Operators
 
         /// <summary>
-        /// Validates the data and writes any thrown exceptions to the {@link IExceptionHandler} passed in
+        /// Validates the data and writes any thrown exceptions to the <paramref name="exceptionHandler"/> passed in
         /// </summary>
         /// <param name="exceptionHandler">
-        /// The IexceptionHandler
+        /// The <see cref="IExceptionHandler"/>
         /// </param>
         void ValidateData(IExceptionHandler exceptionHandler);
 

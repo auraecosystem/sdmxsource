@@ -120,8 +120,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// The _footer
+        /// Gets the footer message.
         /// </summary>
+        /// <value>
+        /// The footer message.
+        /// </value>
         protected IFooterMessage[] FooterMessage
         {
             get
@@ -135,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         #region Public Methods and Operators
 
         /// <summary>
-        ///     Completes the XML document, closes off all the tags, closes any resources.
+        /// Completes the XML document, closes off all the tags, closes any resources.
         ///     <b>NOTE</b> It is very important to close off a completed DataWriterEngine, as this ensures any output is written to the given location, and any resources are closed.  If this call
         ///     is not made, the output document may be incomplete.
         ///     Validates the following
@@ -143,6 +146,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         ///         <li>The last series key or group key has been completed</li>
         ///     </ul>
         /// </summary>
+        /// <param name="footer">
+        /// The footer.
+        /// </param>
         public void Close(params IFooterMessage[] footer)
         {
             this._footer = footer;
@@ -152,17 +158,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <summary>
         /// Starts a dataset with the data conforming to the DSD
         /// </summary>
-        /// <param name="dataflow"> </param>
-        /// <param name="dsd">
-        /// The <see cref="IDataStructureObject"/> for which the dataset will be created
-        /// </param>
-        /// <param name="header">
-        /// The <see cref="IDatasetHeader"/> of the dataset
-        /// </param>
-        /// <param name="annotations"> </param>
-        /// <exception cref="System.ArgumentNullException">
-        /// if the <paramref name="dsd"/> is null
-        /// </exception>
+        /// <param name="dataflow">Optional. The dataflow can be provided to give extra information about the dataset.</param>
+        /// <param name="dsd">The <see cref="IDataStructureObject" /> for which the dataset will be created</param>
+        /// <param name="header">The <see cref="IDatasetHeader" /> of the dataset</param>
+        /// <param name="annotations">Any additional annotations that are attached to the dataset, can be null if no annotations exist</param>
+        /// <exception cref="System.ArgumentNullException">if the <paramref name="dsd" /> is null</exception>
         public override void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
         {
             this.CheckDisposed();
@@ -202,11 +202,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
         /// <summary>
         /// Starts a group with the given id, the subsequent calls to <c>writeGroupKeyValue</c> will write the id/values to this group.  After
-        ///     the group key is complete <c>writeAttributeValue</c> may be called to add attributes to this group.
-        ///     <p/>
-        ///     <b>Example Usage</b>
-        ///     A group 'demo' is made up of 3 concepts (Country/Sex/Status), and has an attribute (Collection).
-        ///     <code>
+        /// the group key is complete <c>writeAttributeValue</c> may be called to add attributes to this group.
+        /// <p /><b>Example Usage</b>
+        /// A group 'demo' is made up of 3 concepts (Country/Sex/Status), and has an attribute (Collection).
+        /// <code>
         /// DataWriterEngine dre = //Create instance
         /// dre.StartGroup("demo");
         /// dre.WriteGroupKeyValue("Country", "FR");
@@ -216,10 +215,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </code>
         /// Any subsequent calls, for example to start a series, or to start a new group, will close off this exiting group.
         /// </summary>
-        /// <param name="groupId">
-        /// The Group ID
-        /// </param>
-        /// <param name="annotations"> </param>
+        /// <param name="groupId">The Group ID</param>
+        /// <param name="annotations">Annotations any additional annotations that are attached to the group, can be null if no annotations exist</param>
         public virtual void StartGroup(string groupId, params IAnnotation[] annotations)
         {
             this.CheckDisposed();
@@ -228,9 +225,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        ///     Starts a new series, closes off any existing series keys or attribute/observations.
+        /// Starts a new series, closes off any existing series keys or attribute/observations.
         /// </summary>
-        /// <param name="annotations"> </param>
+        /// <param name="annotations">Any additional annotations that are attached to the series, can be null if no annotations exist</param>
         public virtual void StartSeries(params IAnnotation[] annotations)
         {
             this.CheckDisposed();
@@ -294,18 +291,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
         /// <summary>
         /// Writes an Observation value against the current series.
-        ///     <p/>
-        ///     The current series is determined by the latest writeKeyValue call,
-        ///     If this is a cross sectional dataset, then the <paramref name="obsIdValue"/> is expected to be the cross sectional concept value - for example if this is cross sectional on Country the id may be "FR"
-        ///     If this is a time series dataset then the <paramref name="obsIdValue"/> is expected to be the observation time - for example 2006-12-12
-        ///     <p/>
+        /// <p />
+        /// The current series is determined by the latest writeKeyValue call,
+        /// If this is a cross sectional dataset, then the <paramref name="obsConceptValue" /> is expected to be the cross sectional concept value - for example if this is cross sectional on Country the id may be "FR"
+        /// If this is a time series dataset then the <paramref name="obsConceptValue" /> is expected to be the observation time - for example 2006-12-12
+        /// <p />
         /// </summary>
-        /// <param name="observationConceptId"> </param>
-        /// <param name="obsConceptValue"> </param>
-        /// <param name="obsValue">
-        /// the observation value - can be numerical
-        /// </param>
-        /// <param name="annotations"> </param>
+        /// <param name="observationConceptId">the concept id for the observation, for example 'COUNTRY'.  If this is a Time Series, then the id will be DimensionBean.TIME_DIMENSION_FIXED_ID.</param>
+        /// <param name="obsConceptValue">may be the observation time, or the cross section value</param>
+        /// <param name="obsValue">the observation value - can be numerical</param>
+        /// <param name="annotations">Any additional annotations that are attached to the observation, can be null if no annotations exist</param>
         public virtual void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
             this.CheckDisposed();
@@ -326,6 +321,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </param>
         /// <param name="sdmxSwTimeFormat">
         /// the time format to format the <paramref name="obsTime"/> in when converting to a string
+        /// </param>
+        /// <param name="annotations">
+        /// The annotations.
         /// </param>
         public void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat, params IAnnotation[] annotations)
         {
@@ -391,38 +389,39 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        ///   The write footer.
+        /// The write footer.
         /// </summary>
+        /// <param name="footer">The footer.</param>
         protected void WriteFooter(params IFooterMessage[] footer)
         {
-	
-		    if(footer != null && footer.Length > 0 && this.IsTwoPointOne) 
+            if (footer != null && footer.Length > 0 && this.IsTwoPointOne)
             {
-              
-               this.WriteStartElement(new NamespacePrefixPair("http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message/footer", "footer"), 
-                          ElementNameTable.Footer);
+                this.WriteStartElement(
+                    new NamespacePrefixPair("http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message/footer", "footer"),
+                           ElementNameTable.Footer);
 
-			   foreach(IFooterMessage currentFooter in footer)
-               {
-			
-                   this.WriteStartElement(new NamespacePrefixPair("http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message/footer", "footer"), 
-                         ElementNameTable.Message);
+                foreach (IFooterMessage currentFooter in footer)
+                {
+                    this.WriteStartElement(
+                        new NamespacePrefixPair("http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message/footer", "footer"),
+                          ElementNameTable.Message);
 
-                   this.WriteAttributeString("code", currentFooter.Code);
-						
-                   this.WriteAttributeString("severity", currentFooter.Severity.ToString());
-						
-				   foreach(ITextTypeWrapper ttw in currentFooter.FooterText)
-                   {
-                       this.WriteTextType(this.Namespaces.Common, ttw, ElementNameTable.AnnotationText);
-				   }
-				  this.WriteEndElement(); //End Message
-			  }
-			  this.WriteEndElement(); //End footer
-		    }
+                    this.WriteAttributeString("code", currentFooter.Code);
+
+                    this.WriteAttributeString("severity", currentFooter.Severity.ToString());
+
+                    foreach (ITextTypeWrapper ttw in currentFooter.FooterText)
+                    {
+                        this.WriteTextType(this.Namespaces.Common, ttw, ElementNameTable.AnnotationText);
+                    }
+
+                    this.WriteEndElement(); // End Message
+                }
+
+                this.WriteEndElement(); // End footer
+            }
         }
 
         #endregion
-
     }
 }

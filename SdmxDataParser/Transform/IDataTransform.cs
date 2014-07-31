@@ -16,20 +16,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Transform
 
     #endregion
 
-
     /// <summary>
-    /// TODO
+    /// The DataTransform interface.
     /// </summary>
     public interface IDataTransform
     {
         #region Public Methods and Operators
 
         /// <summary>
-        /// TODO
+        /// Transforms the specified data parse metadata.
         /// </summary>
-        /// <param name="dataParseMetadata">
-        /// The data parse metadata
-        /// </param>
+        /// <param name="dataParseMetadata">The data parse metadata</param>
         void Transform(DataParseMetadata dataParseMetadata);
 
         #endregion

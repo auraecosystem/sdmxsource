@@ -27,7 +27,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using Org.Sdmxsource.Sdmx.Util.Objects;
 
     /// <summary>
-    ///     This is a base class for all the Writers classes that writes xml files.
+    ///     This is a base class for all the Writers classes that writes XML files.
     /// </summary>
     public abstract class DataStreamWriterBase : Writer
     {
@@ -98,7 +98,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <summary>
         ///    Contains a mapping from component id - to concept id
         /// </summary>
-        private IDictionary<string, string> componentIdMapping = new Dictionary<string, string>();
+        private IDictionary<string, string> _componentIdMapping = new Dictionary<string, string>(StringComparer.Ordinal);
 
         #endregion
 
@@ -298,10 +298,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 throw new ArgumentNullException("dataStructure");
             }
 
-            this.componentIdMapping = new Dictionary<string, string>(StringComparer.Ordinal);
+            this._componentIdMapping = new Dictionary<string, string>(StringComparer.Ordinal);
             foreach (IComponent currentComponent in dataStructure.Components)
             {
-                this.componentIdMapping[currentComponent.Id] = this.GetComponentId(currentComponent);
+                this._componentIdMapping[currentComponent.Id] = this.GetComponentId(currentComponent);
             }
 
             this._keyFamilyBean = dataStructure;
@@ -535,6 +535,51 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
+        /// Returns the id that should be output for a component Id.  For a 1.0 and 2.0 data message this is the Id of the Concept.
+        /// </summary>
+        /// <param name="componentId">
+        /// The component id.
+        /// </param>
+        /// <returns>
+        /// The id that should be output for a component Id.
+        /// </returns>
+        protected string GetComponentId(string componentId)
+        {
+            if (this.IsTwoPointOne)
+            {
+                return componentId;
+            }
+
+            string value;
+            if (this._componentIdMapping.TryGetValue(componentId, out value))
+            {
+                return value;
+            }
+
+            return componentId;
+        }
+
+        /// <summary>
+        /// Gets the component identifier.
+        /// </summary>
+        /// <param name="component">The component.</param>
+        /// <returns>The component identifier.</returns>
+        protected string GetComponentId(IComponent component)
+        {
+            if (component == null)
+            {
+                return null;
+            }
+
+            if (this.IsTwoPointOne)
+            {
+                return component.Id;
+            }
+
+            return ConceptRefUtil.GetConceptId(component.ConceptRef);
+        }
+
+        /// <summary>
         /// This method is used to write the root xml tag and *Data tag
         ///     with their corresponding attributes
         /// </summary>
@@ -702,44 +747,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     "One or more of the required namespaces are not set. Please set Message, Common, Xsi and either DataSetStructureSpecific or Generic namespaces. Else use another ctor to use the defaults.");
             }
         }
-
-        /// <summary>
-        /// The get component id.
-        /// Returns the id that should be output for a component Id.  For a 1.0 and 2.0 data message this is the Id of the Concept.
-        /// </summary>
-        /// <param name="componentId">
-        /// The component id.
-        /// </param>
-        protected string GetComponentId(string componentId)
-        {
-            if (this.IsTwoPointOne)
-            {
-                return componentId;
-            }
-            string value;
-            if (this.componentIdMapping.TryGetValue(componentId, out value))
-            {
-                return value;
-            }
-            return componentId;
-        }
-
-        /// <summary>
-        /// The get component id.
-        /// </summary>
-        protected string GetComponentId(IComponent component)
-        {
-            if (component == null)
-            {
-                return null;
-            }
-            if (this.IsTwoPointOne)
-            {
-                return component.Id;
-            }
-            return ConceptRefUtil.GetConceptId(component.ConceptRef);
-        }
-
 
         #endregion
     }

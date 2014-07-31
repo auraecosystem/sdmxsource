@@ -39,6 +39,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             {
                 throw new ArgumentNullException("dataReaderEngine");
             }
+
             this._dataReaderEngine = dataReaderEngine;
         }
 

@@ -283,17 +283,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <summary>
         /// Starts a dataset with the data conforming to the DSD
         /// </summary>
-        /// <param name="dataflow"> </param>
-        /// <param name="dsd">
-        /// The <see cref="IDataStructureObject"/> for which the dataset will be created
-        /// </param>
-        /// <param name="header">
-        /// The <see cref="IHeader"/> of the dataset
-        /// </param>
-        /// <param name="annotations"> </param>
-        /// <exception cref="System.ArgumentNullException">
-        /// if the <paramref name="dsd"/> is null
-        /// </exception>
+        /// <param name="dataflow">Optional. The dataflow can be provided to give extra information about the dataset.</param>
+        /// <param name="dsd">The <see cref="IDataStructureObject" /> for which the dataset will be created</param>
+        /// <param name="header">The <see cref="IHeader" /> of the dataset</param>
+        /// <param name="annotations">Any additional annotations that are attached to the dataset, can be null if no annotations exist</param>
+        /// <exception cref="System.ArgumentNullException">if the <paramref name="dsd" /> is null</exception>
         public override void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
         {
             base.StartDataset(dataflow, dsd, header, annotations);
@@ -313,12 +307,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Start a group with <paramref name="groupId"/>
+        /// Start a group with <paramref name="groupId" />
         /// </summary>
-        /// <param name="groupId">
-        /// The group id and the element name
-        /// </param>
-        /// <param name="annotations"> </param>
+        /// <param name="groupId">The group id and the element name</param>
+        /// <param name="annotations">Annotations any additional annotations that are attached to the group, can be null if no annotations exist</param>
+        /// <exception cref="System.InvalidOperationException">Called after <see cref="StartSeries"/></exception>
         public override void StartGroup(string groupId, params IAnnotation[] annotations)
         {
             base.StartGroup(groupId, annotations);
@@ -348,9 +341,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        ///     Start a series
+        /// Start a series
         /// </summary>
-        /// <param name="annotations"> </param>
+        /// <param name="annotations">Any additional annotations that are attached to the series, can be null if no annotations exist</param>
         public override void StartSeries(params IAnnotation[] annotations)
         {
             base.StartSeries(annotations);
@@ -441,8 +434,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             if (this.IsFlat)
             {
                 throw new ArgumentNullException("Can not write observation, as no observation concept id was given, and this is writing a flat dataset. " +
-                        "Plase use the method: WriteObservation(string observationConceptId, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)");
+                        "Please use the method: WriteObservation(string observationConceptId, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)");
             }
+
             string obsConcept = this.IsTwoPointOne ? this._dimensionAtObservation : ConceptRefUtil.GetConceptId(this.KeyFamily.TimeDimension.ConceptRef);
 
             this.WriteObservation(obsConcept, obsConceptValue, obsValue, annotations);
@@ -775,10 +769,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         private void WriteObservation21(string obsConcept)
         {
             this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.ObsDimension);
-            //if (this.IsCrossSectional)
-            //{
+            //// if (this.IsCrossSectional)
+            //// {
                 this.WriteAttributeString(AttributeNameTable.id, this.DimensionAtObservation);
-            //}
+            //// }
 
             this.WriteAttributeString(AttributeNameTable.value, obsConcept);
             this.WriteEndElement();

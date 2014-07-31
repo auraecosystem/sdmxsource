@@ -17,7 +17,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 
     #endregion
 
-
     /// <summary>
     /// Moves the data reader position backwards or forwards
     /// </summary>
@@ -40,12 +39,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <returns>
         /// The position
         /// </returns>
-        IKeyable MoveToPosition(IDataReaderEngine dataReaderEngine, 
-                                int datasetIndex, 
-                                int keyPosition);
-    
+        IKeyable MoveToPosition(IDataReaderEngine dataReaderEngine, int datasetIndex, int keyPosition);
+
         /// <summary>
-        /// Moves the data reader engine to the observation at the given index, from the key otained by the given index
+        /// Moves the data reader engine to the observation at the given index, from the key obtained by the given index
         /// </summary>
         /// <param name="dataReaderEngine">
         /// The data reader engine
@@ -62,10 +59,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// <returns>
         /// The observation
         /// </returns>
-        IObservation MoveToObs(IDataReaderEngine dataReaderEngine, 
-                               int datasetIndex, 
-                               int keyPosition, 
-                               int obsNum);
+        IObservation MoveToObs(IDataReaderEngine dataReaderEngine, int datasetIndex, int keyPosition, int obsNum);
 
         #endregion
     }

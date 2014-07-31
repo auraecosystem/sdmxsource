@@ -42,7 +42,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         /// The data reader engine
         /// </returns>
         /// throws SdmxNotImplementedException if ReadableDataLocation or DataStructureBean is null, also if additioanlInformation is not of the expected type
-        IDataReaderEngine GetDataReaderEngine(IReadableDataLocation sourceData,
+        IDataReaderEngine GetDataReaderEngine(
+                                              IReadableDataLocation sourceData,
                                               IDataStructureObject dsd,
                                               IDataflowObject dataflowObject);
 
@@ -59,7 +60,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
        /// The data reader engine
        /// </returns>
         /// throws SdmxNotImplementedException if ReadableDataLocation or DataStructureBean is null, also if additioanlInformation is not of the expected type
-        IDataReaderEngine GetDataReaderEngine(IReadableDataLocation sourceData,
+        IDataReaderEngine GetDataReaderEngine(
+                                              IReadableDataLocation sourceData,
                                               ISdmxObjectRetrievalManager retrievalManager);
  
         #endregion
