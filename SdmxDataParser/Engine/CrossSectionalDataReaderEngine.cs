@@ -110,12 +110,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <summary> Dictionary with DataSet concepts and values if there are any </summary>
         private readonly Dictionary<string, string> _dataSetConcepts = new Dictionary<string, string>();
 
-        /// <summary> The given Dataflow </summary>
-        private IDataflowObject _dataflow;
-
-        /// <summary> The given Data Structure </summary>
-        private ICrossSectionalDataStructureObject _defaultDsd;
-
         /// <summary> Dictionary with Group Attributes if there are any </summary>
         private readonly Dictionary<string, string> _groupAttributes = new Dictionary<string, string>();
 
@@ -139,6 +133,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <summary> Dictionary with Section concepts and values e.g. ("FREQ","A"), ("COUNTRY","DK") </summary>
         private readonly Dictionary<string, string> _sectionConcepts = new Dictionary<string, string>();
 
+        /// <summary> The given Dataflow </summary>
+        private readonly IDataflowObject _dataflow;
+
+        /// <summary> The given Data Structure </summary>
+        private readonly ICrossSectionalDataStructureObject _defaultDsd;
+
+        /// <summary>
+        ///     The _object retrieval.
+        /// </summary>
+        private readonly ISdmxObjectRetrievalManager _objectRetrieval;
+
         /// <summary> Stream Reader used for getting the current Items </summary>
         private XmlReader _parser;
 
@@ -158,11 +163,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
         /// <summary> Input Stream used for getting the current Items </summary>
         private Stream _inputStream;
-
-        /// <summary>
-        ///     The _object retrieval.
-        /// </summary>
-        private ISdmxObjectRetrievalManager _objectRetrieval;
 
         /// <summary>
         ///     If there are Cross Sectional measures then observation tag looks like this: <PJANT value="34444" SEX="F" />
@@ -208,8 +208,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private IDatasetHeader _datasetHeader;
 
+        /// <summary>
+        /// The _current DSD
+        /// </summary>
         private ICrossSectionalDataStructureObject _currentDsd;
 
+        /// <summary>
+        /// The _current dataflow
+        /// </summary>
         private IDataflowObject _currentDataflow;
 
         #endregion
@@ -694,6 +700,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 return false;
             }
 
+            this.ResetObservationFields();
             while (this._runAheadParser.Read())
             {
                 switch (this._runAheadParser.NodeType)
@@ -765,7 +772,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 datasetStructureReference = this._datasetHeader.DataStructureReference;
                 if (datasetStructureReference == null && this._headerObject != null && this._headerObject.Structures.Count == 1)
                 {
-                    datasetStructureReference = this._headerObject.Structures [0];
+                    datasetStructureReference = this._headerObject.Structures[0];
                 }
             }
 
@@ -854,6 +861,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             this.SetCurrentDsd(dsd);
         }
+
         /// <summary>
         /// Sets the current dataflow.
         /// </summary>
