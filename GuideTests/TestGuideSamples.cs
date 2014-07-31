@@ -12,6 +12,7 @@
 
 namespace GuideTests
 {
+    using GuideTests.Chapter4;
 
     using NUnit.Framework;
 
@@ -85,6 +86,12 @@ namespace GuideTests
             Assert.NotNull(artefact);
             Assert.IsNotEmpty(artefact.Components);
             Assert.IsNotEmpty(artefact.GetDimensions());
+        }
+
+        [Test]
+        public void Chapter4Test()
+        {
+            Chapter4ReadingData.Main(null);
         }
     }
 }

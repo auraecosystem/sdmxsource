@@ -51,6 +51,7 @@
     <Compile Include="Chapter1\Chapter1WritingStructures.cs" />
     <Compile Include="Chapter1\SdmxFileWriter.cs" />
     <Compile Include="Chapter1\StructuresCreator.cs" />
+    <Compile Include="Chapter4\Chapter4ReadingData.cs" />
     <Compile Include="ReadingStructures.cs" />
     <Compile Include="ResolveStructures.cs" />
     <Compile Include="TestGuideSamples.cs" />
@@ -66,6 +67,10 @@
     <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj">
       <Project>{C13FCF38-348B-4848-BCFF-A7BD4D75911C}</Project>
       <Name>SdmxAPI</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SdmxDataParser\SdmxDataParser.csproj">
+      <Project>{D0203D8A-63F9-4914-B9DF-F4D7EF512276}</Project>
+      <Name>SdmxDataParser</Name>
     </ProjectReference>
     <ProjectReference Include="..\SdmxObjects\SdmxObjects.csproj">
       <Project>{ECC53B22-BD93-49FF-8575-1DDFA2FE9A04}</Project>
@@ -85,16 +90,16 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="tests\Data\Compact-VersionTwo.xml">
+    <Content Include="tests\data\chapter3\sample_data.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="tests\Data\Compact-VersionTwoPointOne.xml">
+    <Content Include="tests\structures\chapter2\structures_codelists_concepts.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="tests\Data\Generic-VersionTwo.xml">
+    <Content Include="tests\structures\chapter2\structures_dsd_dataflow.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="tests\Data\Generic-VersionTwoPointOne.xml">
+    <Content Include="tests\structures\chapter2\structures_full.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="tests\v20\allcodelists-for-hcl.xml">
@@ -526,6 +531,7 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
