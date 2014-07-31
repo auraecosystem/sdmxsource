@@ -613,7 +613,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             // Roll up any attribute values
             foreach (var valuePair in this._attributesOnDatasetNode)
             {
-                var component = this.DefaultDsd.GetComponent(valuePair.Key);
+                var component = currentDsd.GetComponent(valuePair.Key);
                 if (component != null)
                 {
                     this._rolledUpAttributes.Add(valuePair);

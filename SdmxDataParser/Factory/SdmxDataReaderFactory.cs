@@ -164,9 +164,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                 switch (dataFormat.SdmxDataFormat.BaseDataFormat.EnumType)
                 {
                     case BaseDataFormatEnumType.Compact:
-                        break;
+                        return new CompactDataReaderEngine(sourceData, retrievalManager, null, null);
                     case BaseDataFormatEnumType.Generic:
-                        break;
+                        return new GenericDataReaderEngine(sourceData, retrievalManager, null, null);
+                    case BaseDataFormatEnumType.CrossSectional:
+                        return new CrossSectionalDataReaderEngine(sourceData, retrievalManager, null, null);
                     case BaseDataFormatEnumType.Edi:
                         var ediParseManager = this._ediParseManager;
                         if (ediParseManager != null)
