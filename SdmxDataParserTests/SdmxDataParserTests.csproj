@@ -111,6 +111,9 @@
     <Content Include="tests\Data\Compact-VersionTwoPointOne.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="tests\Data\Compact21-alldim.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="tests\Data\Generic-VersionTwo.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

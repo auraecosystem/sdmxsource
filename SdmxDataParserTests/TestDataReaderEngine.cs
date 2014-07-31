@@ -109,6 +109,7 @@ namespace SdmxDataParserTests
         /// The file.
         /// </param>
         [TestCase(@"tests\Data\Compact-VersionTwo.xml")]
+        [TestCase(@"tests\Data\Compact21-alldim.xml")]
         [TestCase(@"tests\Data\Compact-VersionTwoPointOne.xml")]
         [TestCase(@"tests\Data\Generic-VersionTwo.xml")]
         [TestCase(@"tests\Data\Generic-VersionTwoPointOne.xml")]
@@ -144,7 +145,8 @@ namespace SdmxDataParserTests
         {
             IDataReaderManager manager = new DataReaderManager();
             IDataStructureObject dsd = BuildDsd();
-            IList<IDictionary<string, string>> dataSetStoreList = new List<IDictionary<string, string>>(); 
+            IList<IDictionary<string, string>> dataSetStoreList = new List<IDictionary<string, string>>();
+            int obscount = 0;
             using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
             using (var compact = manager.GetDataReaderEngine(sourceData, dsd, null))
             {
@@ -177,9 +179,69 @@ namespace SdmxDataParserTests
                             Assert.AreEqual(sdmxDate.TimeFormatOfDate, currentObservation.ObsTimeFormat);
                             dataSetStore.Add(PrimaryMeasure.FixedId, currentObservation.ObservationValue);
                             int i = int.Parse(currentObservation.ObservationValue, NumberStyles.Any, CultureInfo.InvariantCulture);
-                            Assert.AreEqual(index, i);
+                            Assert.AreEqual(index, i, "Expected {0}\nBut was {1} At OBS {2}", index, i, obscount);
                             
                             index++;
+                            obscount++;
+                            dataSetStoreList.Add(dataSetStore);
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Tests the like NSIWC.
+        /// </summary>
+        /// <param name="file">The file.</param>
+        [TestCase(@"tests\Data\Compact21-alldim.xml")]
+        public void TestLikeNsiWcAll(string file)
+        {
+            IDataReaderManager manager = new DataReaderManager();
+            IDataStructureObject dsd = BuildDsd();
+            IList<IDictionary<string, string>> dataSetStoreList = new List<IDictionary<string, string>>();
+            int obscount = 0;
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var compact = manager.GetDataReaderEngine(sourceData, dsd, null))
+            {
+                int index = 0;
+                while (compact.MoveNextKeyable())
+                {
+                    if (compact.CurrentKey.Series)
+                    {
+                        IList<IKeyValue> keyValues = compact.CurrentKey.Key;
+
+                        if (index >= 100)
+                        {
+                            index = 0;
+                        }
+
+                        while (compact.MoveNextObservation())
+                        {
+                            var dataSetStore = new Dictionary<string, string>(StringComparer.Ordinal);
+                            foreach (var key in keyValues)
+                            {
+                                dataSetStore.Add(key.Concept, key.Code);
+                            }
+
+                            IObservation currentObservation = compact.CurrentObservation;
+                            Assert.IsNotNullOrEmpty(currentObservation.ObservationValue);
+                            Assert.IsNotNullOrEmpty(currentObservation.ObsTime);
+                            if (currentObservation.CrossSection)
+                            {
+                                Assert.IsNotNull(currentObservation.CrossSectionalValue);
+                                dataSetStore.Add(currentObservation.CrossSectionalValue.Concept, currentObservation.CrossSectionalValue.Code);
+                            }
+
+                            dataSetStore.Add(DimensionObject.TimeDimensionFixedId, currentObservation.ObsTime);
+                            ISdmxDate sdmxDate = new SdmxDateCore(currentObservation.ObsTime);
+                            Assert.AreEqual(sdmxDate.TimeFormatOfDate, currentObservation.ObsTimeFormat);
+                            dataSetStore.Add(PrimaryMeasure.FixedId, currentObservation.ObservationValue);
+                            int i = int.Parse(currentObservation.ObservationValue, NumberStyles.Any, CultureInfo.InvariantCulture);
+                            Assert.AreEqual(index, i, "Expected {0}\nBut was {1} At OBS {2}", index, i, obscount);
+
+                            index++;
+                            obscount++;
                             dataSetStoreList.Add(dataSetStore);
                         }
                     }
@@ -194,7 +256,7 @@ namespace SdmxDataParserTests
         public void TestLikeNsiWcXsNoXsMeasure()
         {
             ICrossSectionalDataStructureObject dsd = BuildCrossDsdNoTime();
-            string file = "cross-test.xml";
+            string file = "cross-TestLikeNsiWcXsNoXsMeasure.xml";
             WriteCrossDataNoTime(file, dsd);
             IDataReaderManager manager = new DataReaderManager();
             IList<IDictionary<string, string>> dataSetStoreList = new List<IDictionary<string, string>>();
