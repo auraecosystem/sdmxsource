@@ -15,7 +15,6 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
     using System.IO;
     using System.Text;
 
-    using Estat.Sri.SdmxEdiDataWriter.Constants;
     using Estat.Sri.SdmxEdiDataWriter.Helper;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -24,7 +23,6 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.EdiParser.Constants;
     using Org.Sdmxsource.Sdmx.Util.Date;
-    using Org.Sdmxsource.Util;
 
     /// <summary>
     ///     This class is used by the SDMX-EDI or else GESMES/TS write the GESMES/TS Header.
@@ -363,39 +361,37 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Get the first party from a list of <see cref="IParty"/> objects
-        ///     or "ZZ9" if none exists
+        /// Get the first party from a list of <see cref="IParty" /> objects
+        /// or "ZZ9" if none exists
         /// </summary>
-        /// <param name="parties">
-        /// The list of <see cref="IParty"/> objects
-        /// </param>
+        /// <param name="isSender">if set to <c>true</c> it is a sender.</param>
+        /// <param name="parties">The list of <see cref="IParty" /> objects</param>
         /// <returns>
         /// the first PartyTimeBean id or ZZ9
         /// </returns>
-        private static string GetParty(bool bSender, IList<IParty> parties)
+        private static string GetParty(bool isSender, IList<IParty> parties)
         {
             if (parties != null && parties.Count > 0 && !string.IsNullOrEmpty(parties[0].Id))
             {
                 return parties[0].Id;
             }
 
-            return bSender ? EdiConstants.DefaultSenderId : EdiConstants.DefaultRecieverId;// GesmesConstants.DefaultPartyId;
+            return isSender ? EdiConstants.DefaultSenderId : EdiConstants.DefaultRecieverId; // GesmesConstants.DefaultPartyId;
         }
 
         /// <summary>
-        /// Get the first party from a list of <see cref="IParty"/> objects
-        ///     or "ZZ9" if none exists
+        /// Get the first party from a list of <see cref="IParty" /> objects
+        /// or "ZZ9" if none exists
         /// </summary>
-        /// <param name="parties">
-        /// The list of <see cref="IParty"/> objects
-        /// </param>
+        /// <param name="isSender">if set to <c>true</c> is a sender.</param>
+        /// <param name="parties">The list of <see cref="IParty" /> objects</param>
         /// <returns>
         /// the first PartyTimeBean id or ZZ9
         /// </returns>
-        private static string GetParty(bool bSender, params IParty[] parties)
+        private static string GetParty(bool isSender, params IParty[] parties)
         {
             IList<IParty> list = parties;
-            return GetParty(bSender, list);
+            return GetParty(isSender, list);
         }
 
         /// <summary>
@@ -407,7 +403,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <returns>
         /// The text from the first <c>TextType</c> or else  <see cref="EdiConstants.UnknownText"/>
         /// </returns>
-        private static string GetText(IList<ITextTypeWrapper> textTypeList)
+        private static string GetText(IEnumerable<ITextTypeWrapper> textTypeList)
         {
             if (textTypeList != null)
             {
@@ -480,7 +476,6 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// </returns>
         private string GetKeyFamily()
         {
-
             //////IList<IDatasetStructureReference> datasetStructureReferences = this._header.Structures;
             //////if (this._keyFamilyBean == null)
             //////{
@@ -491,7 +486,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
 
             //////    throw new InvalidOperationException("Cannot determine the DataStructureDefinition (KeyFamily/DSD)");
             //////}
-            // TODO fix KF id output
+            //// TODO fix KF id output
             return this._keyFamilyBean.Id;
         }
 

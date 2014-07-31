@@ -34,9 +34,18 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
     ///     A sample in C# for <see cref="GesmesTimeSeriesWriter" />
     ///     <code source="..\ReUsingExamples\DataWriting\ReUsingGesmesWriter.cs" lang="cs" />
     /// </example>
-    public class GesmesTimeSeriesWriter : IDataWriterEngine, IDisposable
+    public class GesmesTimeSeriesWriter : IDataWriterEngine
     {
         #region Fields
+        /// <summary>
+        ///     A value indicating whether time range method should be used.
+        /// </summary>
+        private readonly bool _useTimeRange;
+
+        /// <summary>
+        ///     The writer used for output
+        /// </summary>
+        private readonly TextWriter _writer;
 
         /// <summary>
         /// The close text writer
@@ -47,6 +56,12 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         ///     The set of coded attributes
         /// </summary>
         private readonly Dictionary<string, object> _codedAttributes =
+            new Dictionary<string, object>(StringComparer.Ordinal);
+
+        /// <summary>
+        ///     GESMES compatible TS groups.
+        /// </summary>
+        private readonly Dictionary<string, object> _siblingGroups =
             new Dictionary<string, object>(StringComparer.Ordinal);
 
         /// <summary>
@@ -80,12 +95,6 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         private AttributeTempFile _seriesStream;
 
         /// <summary>
-        ///     GESMES compatible TS groups.
-        /// </summary>
-        private readonly Dictionary<string, object> _siblingGroups =
-            new Dictionary<string, object>(StringComparer.Ordinal);
-
-        /// <summary>
         ///     The collection of temporary files
         /// </summary>
         private AttributeTempFile[] _tempFiles;
@@ -94,16 +103,6 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         ///     The temporary path
         /// </summary>
         private string _tempPath;
-
-        /// <summary>
-        ///     A value indicating whether time range method should be used.
-        /// </summary>
-        private readonly bool _useTimeRange;
-
-        /// <summary>
-        ///     The writer used for output
-        /// </summary>
-        private readonly TextWriter _writer;
 
         /// <summary>
         ///     The default observation value
@@ -435,13 +434,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// Writes an Observation value against the current series.
         ///     <p/>
         ///     The current series is determined by the latest writeKeyValue call,
-        ///     If this is a cross sectional dataset, then the obsConcept is expected to be the cross sectional concept value - for example if this is cross sectional on Country the id may be "FR"
-        ///     If this is a time series dataset then the obsConcept is expected to be the observation time - for example 2006-12-12
+        ///     If this is a cross sectional dataset, then the observation Concept is expected to be the cross sectional concept value - for example if this is cross sectional on Country the id may be "FR"
+        ///     If this is a time series dataset then the observation Concept is expected to be the observation time - for example 2006-12-12
         ///     <p/>
         ///     Validates the following:
         ///     <ul>
-        ///         <li>The obsTime string format is one of an allowed SDMX time format</li>
-        ///         <li>The obsTime does not replicate a previously reported obsTime for the current series</li>
+        ///         <li>The observation Time string format is one of an allowed SDMX time format</li>
+        ///         <li>The observation Time does not replicate a previously reported observation Time for the current series</li>
         ///     </ul>
         /// </summary>
         /// <param name="observationConceptId">the concept id for the observation, for example 'COUNTRY'.  If this is a Time Series, then the id will be DimensionBean.TIME_DIMENSION_FIXED_ID. </param>
@@ -551,7 +550,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
 
                 for (int i = 0; i < this._tempFiles.Length; i++)
                 {
-                    AttributeTempFile attributeTempFile = this._tempFiles [i];
+                    AttributeTempFile attributeTempFile = this._tempFiles[i];
                     if (attributeTempFile != null)
                     {
                         attributeTempFile.Dispose();

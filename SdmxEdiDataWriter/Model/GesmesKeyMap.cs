@@ -63,7 +63,6 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
                         return x.CompareTo(y);
                     }
 
-
                     // time dimension is always last
                     if (x.TimeDimension)
                     {

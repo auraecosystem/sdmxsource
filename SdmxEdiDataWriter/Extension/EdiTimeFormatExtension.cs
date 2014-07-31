@@ -236,7 +236,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         /// The EDI time format.
         /// </param>
         /// <exception cref="SdmxNotImplementedException">
-        /// Cannot convert EDI time format <see cref="ediFormat"/> to SDMX
+        /// Cannot convert EDI time format <paramref name="ediFormat"/> to SDMX
         /// </exception>
         /// <returns>
         /// The <see cref="TimeFormat"/>.

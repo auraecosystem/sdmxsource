@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         /// The _split on plus
         /// </summary>
         private static readonly Regex _splitOnPlus = new Regex("(?<!\\?)\\+", RegexOptions.Compiled);
+
         /// <summary>
         /// The _split on colon
         /// </summary>
@@ -113,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         /// </summary>
         /// <param name="input">The input.</param>
         /// <returns>An array split with colon character.</returns>
-        public static string [] SplitOnColon(string input)
+        public static string[] SplitOnColon(string input)
         {
             return SplitOnColon(input, -1);
         }
@@ -126,7 +127,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         /// <returns>
         /// An array split with colon character.
         /// </returns>
-        public static string [] SplitOnColon(string input, int expectedNumberOfSplits)
+        public static string[] SplitOnColon(string input, int expectedNumberOfSplits)
         {
             return SplitOnChar(input, _splitOnColon, ":", expectedNumberOfSplits);
         }
@@ -167,7 +168,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         /// <returns>
         /// An array split with colon character.
         /// </returns>
-        /// <exception cref="SdmxSemmanticException">Unexpected number of characters, expecting <see cref="expectedNumberOfSplits"/> actual ' + splitOnPlus.Length + '</exception>
+        /// <exception cref="SdmxSemmanticException">Unexpected number of characters, expecting <paramref name="expectedNumberOfSplits"/> actual '<c>splitOnPlus.Length</c>'</exception>
         private static string[] SplitOnChar(string input, Regex expression, string character, int expectedNumberOfSplits)
         {
             var splitOnPlus = expression.Split(input);

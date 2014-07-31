@@ -362,6 +362,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
             {
                 IEdiDataReader reader = currentReader.DataReader;
                 IDatasetHeader header = reader.DataSetHeaderObject;
+
+                // Possible BUG in SdmxSource.Java v1.1.4 variable structure is not used.
                 structure.Add(header.DataStructureReference);
                 sender = reader.SendingAgency;
                 string recievingAgency = reader.RecievingAgency;
@@ -373,7 +375,6 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
             }
 
             // Possible BUG in SdmxSource.Java v1.1.4 variable structure is not used.
-
             this._headerBean = new HeaderImpl(
                 this._ediMetadata.InterchangeReference, 
                 this._ediMetadata.DateOfPreparation, 
