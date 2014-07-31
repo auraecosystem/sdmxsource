@@ -125,7 +125,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 		    }
 
             this.crossSectionValue = crossSectionValue;
-            this.isCrossSection = true;
+            this.isCrossSection = crossSectionValue != null;
         }
 
         /// <summary>
