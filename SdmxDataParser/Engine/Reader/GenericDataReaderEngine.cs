@@ -490,11 +490,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 else
                 {
                     var seriesKeyValue = new List<IKeyValue>();
+                    string crossSectionTime = null;
                     foreach (var keyValue in key)
                     {
                         if (keyValue.Concept.Equals(DimensionObject.TimeDimensionFixedId))
                         {
-                            string crossSectionTime = keyValue.Code;
+                            crossSectionTime = keyValue.Code;
                             timeFormat = DateUtil.GetTimeFormatOfDate(crossSectionTime);
                         }
                         else
@@ -503,7 +504,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         }
                     }
 
-                    this.CurrentKeyValue = CreateKeyable(seriesKeyValue, attributes, timeFormat);
+                    this.CurrentKeyValue = CreateKeyable(seriesKeyValue, attributes, timeFormat, crossSectionTime);
                 }
             }
 
