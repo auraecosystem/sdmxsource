@@ -628,53 +628,80 @@ namespace SdmxDataParserTests
                 Trace.WriteLine(sw.Elapsed);
                 sw.Reset();
 
-                IList<string> measureDim;
-                if (string.Equals(freqConcept.Id, dimAtObs))
-                {
-                    measureDim = freqCl.Items.Select(code => code.Id).ToArray();
-                }
-                else if (string.Equals(adjustmentConcept.Id, dimAtObs))
-                {
-                    measureDim = adjCl.Items.Select(code => code.Id).ToArray();
-                }
-                else if (string.Equals(activityConcpet.Id, dimAtObs))
-                {
-                    measureDim = actCl.Items.Select(code => code.Id).ToArray();
-                }
-                else
-                {
-                    measureDim = series.Select(arg => arg.Time).ToArray();
-                }
-
                 sw.Start();
+                string lastKey = null;
+                int i = 0;
                 foreach (var key in series)
                 {
-                    dataWriter.StartSeries();
+                    var currentKey = new List<string>();
+                    string crossValue = null;
                     if (!string.Equals(freqConcept.Id, dimAtObs))
                     {
-                        dataWriter.WriteSeriesKeyValue(freqConcept.Id, key.Freq);
+                        currentKey.Add(key.Freq);
+                    }
+                    else
+                    {
+                        crossValue = key.Freq;
                     }
 
                     if (!string.Equals(adjustmentConcept.Id, dimAtObs))
                     {
-                        dataWriter.WriteSeriesKeyValue(adjustmentConcept.Id, key.Adj);
+                        currentKey.Add(key.Adj);
+                    }
+                    else
+                    {
+                        crossValue = key.Adj;
                     }
 
                     if (!string.Equals(activityConcpet.Id, dimAtObs))
                     {
-                        dataWriter.WriteSeriesKeyValue(activityConcpet.Id, key.Activity);
+                        currentKey.Add(key.Activity);
+                    }
+                    else
+                    {
+                        crossValue = key.Activity;
                     }
 
                     if (!string.Equals(timeDimensionConcpet.Id, dimAtObs))
                     {
-                        dataWriter.WriteSeriesKeyValue(timeDimensionConcpet.Id, key.Time);
+                        currentKey.Add(key.Time);
+                    }
+                    else
+                    {
+                        crossValue = key.Time;
                     }
 
-                    for (int i = 0; i < measureDim.Count; i++)
+                    var currentKeyValues = string.Join(",", currentKey);
+
+                    if (lastKey == null || !lastKey.Equals(currentKeyValues))
                     {
-                        var crossValue = measureDim[i];
-                        dataWriter.WriteObservation(crossValue, i.ToString(CultureInfo.InvariantCulture));
+                        lastKey = currentKeyValues;
+                        i = 0;
+
+                        dataWriter.StartSeries();
+                        if (!string.Equals(freqConcept.Id, dimAtObs))
+                        {
+                            dataWriter.WriteSeriesKeyValue(freqConcept.Id, key.Freq);
+                        }
+
+                        if (!string.Equals(adjustmentConcept.Id, dimAtObs))
+                        {
+                            dataWriter.WriteSeriesKeyValue(adjustmentConcept.Id, key.Adj);
+                        }
+
+                        if (!string.Equals(activityConcpet.Id, dimAtObs))
+                        {
+                            dataWriter.WriteSeriesKeyValue(activityConcpet.Id, key.Activity);
+                        }
+
+                        if (!string.Equals(timeDimensionConcpet.Id, dimAtObs))
+                        {
+                            dataWriter.WriteSeriesKeyValue(timeDimensionConcpet.Id, key.Time);
+                        }
                     }
+
+                    dataWriter.WriteObservation(crossValue, i.ToString(CultureInfo.InvariantCulture));
+                    i++;
                 }
 
                 dataWriter.Close();
@@ -687,6 +714,15 @@ namespace SdmxDataParserTests
                 var fileReadableDataLocation = new FileReadableDataLocation(outfile);
 
                 XMLParser.ValidateXml(fileReadableDataLocation, fromEnum.SchemaVersion);
+            }
+        }
+
+        private static void WriteSeriesKey(string dimAtObs, string dimensionId, IDataWriterEngine dataWriter, string dimensionValue, List<string> currentKey)
+        {
+            if (!string.Equals(dimensionId, dimAtObs))
+            {
+                dataWriter.WriteSeriesKeyValue(dimensionId, dimensionValue);
+                currentKey.Add(dimensionValue);
             }
         }
 

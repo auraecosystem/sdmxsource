@@ -132,6 +132,64 @@ namespace SdmxDataParserTests
         }
 
         /// <summary>
+        /// Test unit for <see cref="IDataReaderEngine" />
+        /// </summary>
+        /// <param name="file">The file.</param>
+        /// <param name="dimAtObs">The dim at OBS.</param>
+        [TestCase(@"tests\Data\Compact21-ADJUSTMENT.xml", "ADJUSTMENT")]
+        [TestCase(@"tests\Data\Compact21-FREQ.xml", "FREQ")]
+        [TestCase(@"tests\Data\Compact21-STS_ACTIVITY.xml", "STS_ACTIVITY")]
+        [TestCase(@"tests\Data\Generic21-ADJUSTMENT.xml", "ADJUSTMENT")]
+        [TestCase(@"tests\Data\Generic21-FREQ.xml", "FREQ")]
+        [TestCase(@"tests\Data\Generic21-STS_ACTIVITY.xml", "STS_ACTIVITY")]
+        public void TestDimAtObs(string file, string dimAtObs)
+        {
+            IDataStructureObject dsd = BuildDsd();
+            IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
+            var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, dsd, null))
+            {
+                Assert.NotNull(dataReaderEngine);
+                Assert.NotNull(dataReaderEngine.Header);
+                Assert.IsTrue(dataReaderEngine.MoveNextDataset());
+                Assert.IsTrue(dataReaderEngine.MoveNextKeyable());
+                IKeyable currentKey = dataReaderEngine.CurrentKey;
+
+                Assert.IsTrue(dataReaderEngine.MoveNextObservation());
+                var currentObs = dataReaderEngine.CurrentObservation;
+                if (!dimAtObs.Equals("FREQ"))
+                {
+                    Assert.AreEqual("A", currentKey.GetKeyValue("FREQ"));
+                }
+                else
+                {
+                    Assert.AreEqual("A", currentObs.CrossSectionalValue.Code);
+                }
+
+                if (!dimAtObs.Equals("ADJUSTMENT"))
+                {
+                    Assert.AreEqual("N", currentKey.GetKeyValue("ADJUSTMENT"));
+                }
+                else
+                {
+                    Assert.AreEqual("N", currentObs.CrossSectionalValue.Code);
+                }
+
+                if (!dimAtObs.Equals("STS_ACTIVITY"))
+                {
+                    Assert.AreEqual("A", currentKey.GetKeyValue("STS_ACTIVITY"));
+                }
+                else
+                {
+                    Assert.AreEqual("A", currentObs.CrossSectionalValue.Code);
+                }
+
+                Assert.AreEqual("2005", dataReaderEngine.CurrentObservation.ObsTime);
+            }
+        }
+
+        /// <summary>
         /// Tests the like NSIWC.
         /// </summary>
         /// <param name="file">
