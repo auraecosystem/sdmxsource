@@ -15,6 +15,8 @@ using ITimeRange = Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex.ITime
 
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 {
+    using System.Linq;
+
     using Org.Sdmxsource.Sdmx.Api.Exception;
 
     public class ComplexDataQueryImpl : BaseDataQuery, IComplexDataQuery
@@ -559,11 +561,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 	     */
 	    private string GetDimensionAtObservationLevel(IDataStructureObject dataStructure) 
         {
+            //// Change from the SdmxSource Java. 
+            //// MAT-675 : Not all DSD have either time or measure dimension. The standard says in that case 
+            //// use all (flat).
 		    if (dataStructure.TimeDimension != null)
                 return Api.Constants.DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.Time).Value;
-		    else //get the measure dimension id
-			    return dataStructure.GetDimensions(SdmxStructureEnumType.MeasureDimension)[0].Id;
-	    }
+
+	        var measureDimension = dataStructure.GetDimensions(SdmxStructureEnumType.MeasureDimension).FirstOrDefault();
+	        if (measureDimension != null)
+	        {
+	            return measureDimension.Id;
+	        }
+
+	        return Api.Constants.DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value;
+        }
 
         #endregion
 
