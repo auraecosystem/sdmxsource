@@ -10,6 +10,7 @@ namespace SdmxDataParserTests
     using System.Collections.Generic;
     using System.Globalization;
     using System.IO;
+    using System.Linq;
 
     using NUnit.Framework;
 
@@ -17,16 +18,24 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Factory;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.DataParser.Engine;
     using Org.Sdmxsource.Sdmx.DataParser.Engine.Reader;
     using Org.Sdmxsource.Sdmx.DataParser.Factory;
     using Org.Sdmxsource.Sdmx.DataParser.Manager;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Util.Io;
@@ -128,6 +137,35 @@ namespace SdmxDataParserTests
                 Assert.AreEqual("A", dataReaderEngine.CurrentKey.GetKeyValue("STS_ACTIVITY"));
                 Assert.IsTrue(dataReaderEngine.MoveNextObservation());
                 Assert.AreEqual("2005-Q1", dataReaderEngine.CurrentObservation.ObsTime);
+            }
+        }
+
+        [TestCase(@"tests\Data\SDMX-BOP-BdE-sample-corrected.xml", @"tests\v21\Structure\DataStructure-IMF.BOP(1.0).xml")]
+        [TestCase(@"tests\Data\SDMX-BOP-BdE-sample.xml", @"tests\v21\Structure\DataStructure-IMF.BOP(1.0).xml")]
+        public void TestBop(string file, string dsd)
+        {
+            var retrievalManager = new InMemoryRetrievalManager();
+            IDataStructureObject dsdObject;
+            using (IReadableDataLocation dataLocation = _factory.GetReadableDataLocation(new FileInfo(dsd)))
+            {
+               IStructureParsingManager manager = new StructureParsingManager();
+                var structureWorkspace = manager.ParseStructures(dataLocation);
+                retrievalManager.SaveStructures(structureWorkspace.GetStructureObjects(false));
+
+            }
+
+              IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
+            var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, retrievalManager))
+            {
+                Assert.NotNull(dataReaderEngine);
+                Assert.NotNull(dataReaderEngine.Header);
+                Assert.IsTrue(dataReaderEngine.MoveNextDataset());
+                Assert.IsTrue(dataReaderEngine.MoveNextKeyable());
+                IKeyable currentKey = dataReaderEngine.CurrentKey;
+
+                Assert.IsTrue(dataReaderEngine.MoveNextObservation());
             }
         }
 

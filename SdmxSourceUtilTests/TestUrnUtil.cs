@@ -29,6 +29,7 @@ namespace SdmxSourceUtilTests
         [Test]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:STS(2.0).Sibling", SdmxStructureEnumType.Group)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:STS(2.0)", SdmxStructureEnumType.Dsd)]
+        [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=IMF:BOP(1.0):compact", SdmxStructureEnumType.Dsd)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).SSTSCONS",SdmxStructureEnumType.Category)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.codelist.Code=ISO:CL_3166A2(1.0).AR", SdmxStructureEnumType.Code)]
         [TestCase("urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=TFFS:CRED_EXT_DEBT(1.0)", SdmxStructureEnumType.Dsd)]
