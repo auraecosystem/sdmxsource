@@ -48,7 +48,7 @@ namespace SdmxSourceUtilTests
         /// <param name="location">
         /// The location.
         /// </param>
-        [TestCase("http://www.sdmx.org/docs/2_0/SDMXMessage.xsd")]
+        [TestCase("https://registry.sdmx.org/schemas/v2_0/SDMXMessage.xsd")]
         public void TestGetFileFromUri(string location)
         {
             URIUtil tempUriUtil = URIUtil.TempUriUtil;
