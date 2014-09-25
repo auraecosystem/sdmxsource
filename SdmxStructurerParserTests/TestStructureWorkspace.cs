@@ -18,6 +18,7 @@ namespace SdmxStructureParserTests
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Output;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
@@ -100,7 +101,6 @@ namespace SdmxStructureParserTests
         /// <param name="file">
         /// The file.
         /// </param>
-        [Test]
         [TestCase("tests/v21/demography.xml")]
         [TestCase("tests/v21/demography2.xml")]
         [TestCase("tests/v21/structures.xml")]
@@ -110,6 +110,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/ESTAT_STS_3.0.xml")]
         [TestCase("tests/v21/ESTAT_STS_3.1.xml")]
         [TestCase("tests/v21/21_IT1+SEP_IND_COSTR_PR+1.3.xml")]
+        [TestCase("tests/v21/Structure/CNS_PR+UN+1.1.xml")]
         public void TestIStructureParsingManagerV21(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
@@ -121,6 +122,44 @@ namespace SdmxStructureParserTests
                 Assert.NotNull(structureBeans);
             }
         }
+
+        /// <summary>
+        /// The test i structure parsing manager v 21.
+        /// </summary>
+        /// <param name="file">
+        /// The file.
+        /// </param>
+        [TestCase("tests/v21/demography.xml")]
+        [TestCase("tests/v21/demography2.xml")]
+        [TestCase("tests/v21/structures.xml")]
+        [TestCase("tests/v21/ecb_exr_ng_full.xml")]
+        [TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(MaintainableObjectException))]
+        [TestCase("tests/v21/repsonse_cl_all.xml")]
+        [TestCase("tests/v21/ESTAT_STS_3.0.xml")]
+        [TestCase("tests/v21/ESTAT_STS_3.1.xml")]
+        [TestCase("tests/v21/21_IT1+SEP_IND_COSTR_PR+1.3.xml")]
+        [TestCase("tests/v21/Structure/CNS_PR+UN+1.1.xml")]
+        public void TestReadWriteSdmxV21(string file)
+        {
+            IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
+            ISdmxObjects structureBeans;
+            using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
+                Assert.NotNull(structureWorkspace);
+                structureBeans = structureWorkspace.GetStructureObjects(false);
+                Assert.NotNull(structureBeans);
+            }
+
+            IStructureWriterManager writerManager = new StructureWriterManager();
+            
+            using (Stream outputStream = File.Create(file + "-out.xml"))
+            {
+                writerManager.WriteStructures(structureBeans, new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), outputStream);
+                outputStream.Flush();
+            }
+        }
+
 
         /// <summary>
         /// Tests the codelist with parent code.
