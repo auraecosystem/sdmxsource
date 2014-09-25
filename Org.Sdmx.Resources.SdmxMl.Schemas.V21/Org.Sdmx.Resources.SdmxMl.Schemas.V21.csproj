@@ -55,6 +55,7 @@
     <Compile Include="Common\PackageTypeCodelistTypeConstants.cs" />
     <Compile Include="Common\ObjectTypeCodelistTypeConstants.cs" />
     <Compile Include="Common\ReferenceType.cs" />
+    <Compile Include="Common\RegionType.cs" />
     <Compile Include="Common\ReportType.cs" />
     <Compile Include="MessageFactory.cs" />
     <Compile Include="Message\CategorisationQueryType.cs" />

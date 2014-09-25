@@ -107,27 +107,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this.keyValues = new List<IKeyValues>();
             this.attributeValues = new List<IKeyValues>();
 
-            if (cubeRegionType.Attribute != null)
             {
-                foreach (ComponentValueSetType valueSetType in cubeRegionType.Attribute)
+                var attributeValueSetTypes = cubeRegionType.GetTypedAttribute<AttributeValueSetType>();
+                if (attributeValueSetTypes != null)
                 {
-                    if (!valueSetType.include)
+                    foreach (AttributeValueSetType valueSetType in attributeValueSetTypes)
                     {
-                        if (negate)
+                        if (!valueSetType.include)
+                        {
+                            if (negate)
+                            {
+                                this.attributeValues.Add(new KeyValuesCore(valueSetType, this));
+                            }
+                        }
+                        else if (!negate)
                         {
                             this.attributeValues.Add(new KeyValuesCore(valueSetType, this));
                         }
                     }
-                    else if (!negate)
-                    {
-                        this.attributeValues.Add(new KeyValuesCore(valueSetType, this));
-                    }
                 }
             }
 
-            if (cubeRegionType.KeyValue != null)
+            var cubeRegionKeyTypes = cubeRegionType.GetTypedKeyValue<CubeRegionKeyType>();
+            if (cubeRegionKeyTypes != null)
             {
-                foreach (ComponentValueSetType valueSetType0 in cubeRegionType.KeyValue)
+                foreach (var valueSetType0 in cubeRegionKeyTypes)
                 {
                     if (!valueSetType0.include)
                     {

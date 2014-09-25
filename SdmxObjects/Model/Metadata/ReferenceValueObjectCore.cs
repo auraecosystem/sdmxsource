@@ -101,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 
             if (type.DataKey != null)
             {
-                foreach (ComponentValueSetType cvst in type.DataKey.KeyValue)
+                foreach (var cvst in type.DataKey.GetTypedKeyValue<DataKeyValueType>())
                 {
                     this.dataKeys.Add(new DataKeyObjectCore(this, cvst));
                 }

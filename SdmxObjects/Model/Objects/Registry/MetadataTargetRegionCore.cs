@@ -78,16 +78,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this._isInclude = type.include;
             this._report = type.Report;
             this._metadataTarget = type.MetadataTarget;
-            if (type.KeyValue != null)
+            var metadataTargetRegionKeyTypes = type.GetTypedKeyValue<MetadataTargetRegionKeyType>();
+            if (metadataTargetRegionKeyTypes != null)
             {
-                foreach (ComponentValueSetType cv in type.KeyValue)
+                foreach (MetadataTargetRegionKeyType cv in metadataTargetRegionKeyTypes)
                 {
                     this._key.Add(new MetadataTargetKeyValuesCore(cv, this));
                 }
             }
-            if (type.KeyValue != null)
+            var metadataAttributeValueSetTypes = type.GetTypedAttribute<MetadataAttributeValueSetType>();
+            if (metadataAttributeValueSetTypes != null)
             {
-                foreach (ComponentValueSetType cv in type.Attribute)
+                foreach (var cv in metadataAttributeValueSetTypes)
                 {
                     this._attributes.Add(new KeyValuesCore(cv, this));
                 }

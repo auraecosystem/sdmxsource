@@ -380,41 +380,42 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 		{
 			foreach (CubeRegionType cubeRegionType in cubeRegionsTypes)
 			{
-				bool isExcluded = false;
-				bool negate = false;
-				if (cubeRegionType.include)
-				{
-					isExcluded = !cubeRegionType.include;
-				}
+			    bool isExcluded = false;
+			    bool negate = false;
+			    if (cubeRegionType.include)
+			    {
+			        isExcluded = !cubeRegionType.include;
+			    }
+			    var attributeValueSetTypes = cubeRegionType.GetTypedAttribute<AttributeValueSetType>();
+			    if (attributeValueSetTypes != null)
+			    {
+			        foreach (var currentKey in attributeValueSetTypes)
+			        {
+			            if (currentKey.include == false)
+			            {
+			                negate = true;
+			                break;
+			            }
+			        }
+			    }
 
-				if (cubeRegionType.Attribute != null)
-				{
-					foreach (ComponentValueSetType currentKey in cubeRegionType.Attribute)
-					{
-						if (currentKey.include && currentKey.include == false)
-						{
-							negate = true;
-							break;
-						}
-					}
-				}
+			    if (!isExcluded)
+			    {
+			        var cubeRegionKeyTypes = cubeRegionType.GetTypedKeyValue<CubeRegionKeyType>();
+			        if (cubeRegionKeyTypes != null)
+			        {
+			            foreach (var currentKey0 in cubeRegionKeyTypes)
+			            {
+			                if (currentKey0.include == false)
+			                {
+			                    negate = true;
+			                    break;
+			                }
+			            }
+			        }
+			    }
 
-				if (!isExcluded)
-				{
-					if (cubeRegionType.KeyValue != null)
-					{
-						foreach (ComponentValueSetType currentKey0 in cubeRegionType.KeyValue)
-						{
-							if (currentKey0.include && currentKey0.include == false)
-							{
-								negate = true;
-								break;
-							}
-						}
-					}
-				}
-
-				this.StoreCubeRegion(new CubeRegionCore(cubeRegionType, negate, this), isExcluded);
+			    this.StoreCubeRegion(new CubeRegionCore(cubeRegionType, negate, this), isExcluded);
 			}
 		}
 

@@ -130,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             }
             foreach (IMetadataTargetKeyValues keyValues in metadataTargetRegion.Key)
             {
-                ComponentValueSetType componentValue = new MetadataKeyValueType();
+                var componentValue = new MetadataKeyValueType();
                 metadataTargetRegionType.KeyValue.Add(componentValue);
 
                 BuildKeyValues(componentValue, keyValues);
@@ -165,7 +165,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
             foreach (IKeyValues currentKv in cubeRegionBean.KeyValues)
             {
-                ComponentValueSetType cubeRegionKeyType = new CubeRegionKeyType();
+                var cubeRegionKeyType = new CubeRegionKeyType();
                 cubeRegionType.KeyValue.Add(cubeRegionKeyType);
                 cubeRegionKeyType.id = currentKv.Id;
                 if (currentKv.TimeRange != null)

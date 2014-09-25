@@ -88,7 +88,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             this._keyValues = new List<IKeyValue>();
 
-            foreach (ComponentValueSetType componentValueSet in dataKeyType.KeyValue)
+            foreach (DinstinctKeyValueType componentValueSet in dataKeyType.GetTypedKeyValue<DinstinctKeyValueType>())
             {
                 string concept = componentValueSet.id;
                 if (componentValueSet.Value == null || componentValueSet.Value.Count < 1
