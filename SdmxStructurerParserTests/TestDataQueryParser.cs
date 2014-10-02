@@ -222,6 +222,9 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/query/SOAPUI_HC01-300k-Query-failed.xml","tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         [TestCase("tests/v21/query/TC_HC01-Query_failed.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         [TestCase("tests/v21/query/TC_HC01-Query_working.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
+        [TestCase("tests/v21/query/TestQuery_equal.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
+        [TestCase("tests/v21/query/TestQuery_notEqual.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
+        [TestCase("tests/v21/query/TestQuery_notequal_equal.xml", "tests/v21/Dataflow.xml", "tests/v21/ESTAT+HC01+1.0+Description.xml")]
         public void TestDataQueryParserManagerV21(string file,string dataflowFile, string dsdFile)
         {
             ISdmxObjects objects = new SdmxObjectsImpl();
