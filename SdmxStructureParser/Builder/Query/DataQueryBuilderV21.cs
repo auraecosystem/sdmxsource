@@ -59,12 +59,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         /// First N observations.
         /// </returns>
-        private int GetReturnDetailsFirstNobs(DataReturnDetailsType returnDetails)
+        private int? GetReturnDetailsFirstNobs(DataReturnDetailsType returnDetails)
         {
-            if (returnDetails.FirstNObservations != null)//isSetFirstNObservations()
-                return returnDetails.FirstNObservations.Value;
-            else
-                return 0;
+            return returnDetails.FirstNObservations;
         }
 
         /// <summary>
@@ -76,12 +73,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// <returns>
         /// Last N observations.
         /// </returns>
-        private int GetReturnDetailsLastNobs(DataReturnDetailsType returnDetails)
+        private int? GetReturnDetailsLastNobs(DataReturnDetailsType returnDetails)
         {
-            if (returnDetails.LastNObservations != null)
-                return returnDetails.LastNObservations.Value;
-            else
-                return 0;
+            return returnDetails.LastNObservations;
         }
 
         /// <summary>
@@ -916,8 +910,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 
             /**process the DataReturnDetailsType*/
             DataQueryDetail queryDetail = GetReturnDetailsDetail(returnDetails);
-            int firstNObs = GetReturnDetailsFirstNobs(returnDetails);
-            int lastNObs = GetReturnDetailsLastNobs(returnDetails);
+            int? firstNObs = GetReturnDetailsFirstNobs(returnDetails);
+            int? lastNObs = GetReturnDetailsLastNobs(returnDetails);
             int defaultLimit = GetReturnDetailsDefaultLimit(returnDetails);
             ObservationAction obsAction = GetReturnDetailsObsAction(returnDetails);
             IList<object> structureReferenceDetails = GetStructureRefDetails(returnDetails);

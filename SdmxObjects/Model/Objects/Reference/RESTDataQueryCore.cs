@@ -46,9 +46,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
         private ISdmxDate updatedAfter;
 
-        private int firstNObs;
+        private int? firstNObs;
 
-        private int lastNObs;
+        private int? lastNObs;
 
         private DataQueryDetail queryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
 
@@ -248,7 +248,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
         }
 
-        public virtual int LastNObsertations
+        public virtual int? LastNObsertations
         {
             get
             {
@@ -256,7 +256,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
         }
 
-        public virtual int FirstNObservations
+        public virtual int? FirstNObservations
         {
             get
             {
