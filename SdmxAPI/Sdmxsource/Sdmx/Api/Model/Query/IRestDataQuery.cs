@@ -16,11 +16,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     /// <summary>
-    /// TODO: Update summary.
+    /// This interface holds a SDMX REST Data Query.  
     /// </summary>
     public interface IRestDataQuery
     {
-
         /// <summary>
         /// Gets a String representation of this query, in SDMX REST format starting from Data/.
         /// <example>
@@ -65,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         int? FirstNObservations { get; }
 
         /// <summary>
-        /// Gets the level of detail for the returne data, or null if undefined
+        /// Gets the level of detail for the returned data, or null if undefined
         /// </summary>
         DataQueryDetail QueryDetail { get; }
 
@@ -75,7 +74,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
         string DimensionAtObservation { get; }
 
         /// <summary>
-        /// Gets the list of dimension codeid filters, in the same order as the dimensions are defined by the DataStructure
+        /// Gets the list of dimension code id filters, in the same order as the dimensions are defined by the DataStructure
         /// </summary>
         IList<ISet<string>> QueryList { get; }
     }
