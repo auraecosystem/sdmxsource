@@ -11,6 +11,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 {
     using System;
 
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -21,6 +22,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
 
+    using CodeMap = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.CodeMap;
     using CodeMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.CodeMapType;
 
     /// <summary>
@@ -109,12 +111,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         {
             try
             {
-                this.SourceRef = RefUtil.CreateReference(this, codelistMapType.Source);
-                this.TargetRef = RefUtil.CreateReference(this, codelistMapType.Target);
+                var source = codelistMapType.GetTypedSource<CodelistReferenceType>();
+                this.SourceRef = RefUtil.CreateReference(this, source);
+                var target = codelistMapType.GetTypedTarget<CodelistReferenceType>();
+                this.TargetRef = RefUtil.CreateReference(this, target);
 
-                foreach (ItemAssociation codeMap in codelistMapType.ItemAssociation)
+                foreach (CodeMap codeMap in codelistMapType.ItemAssociation)
                 {
-                    IItemMap item = new ItemMapCore(codeMap.Source.Ref.id, codeMap.Target.Ref.id, this);
+                    IItemMap item = new ItemMapCore(codeMap.GetTypedSource<LocalCodeReferenceType>().GetTypedRef<LocalCodeRefType>().id, codeMap.GetTypedTarget<LocalCodeReferenceType>().GetTypedRef<LocalCodeRefType>().id, this);
                     this.AddInternalItem(item);
                 }
             }

@@ -224,7 +224,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     }
                     children.Add(currentUnit);
                     //Check that the parent code is not directly or indirectly a child of the code it is parenting
-                    RecurseParentMap(parentChildMap[currentUnit], parentUnit, parentChildMap);
+
+                    ISet<IOrganisationUnit> currentChildren;
+                    if (parentChildMap.TryGetValue(currentUnit, out currentChildren))
+                    {
+                        RecurseParentMap(currentChildren, parentUnit, parentChildMap);
+                    }
+ 
                 }
             }
         }
@@ -245,7 +251,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new SdmxSemmanticException(ExceptionCode.ParentRecursiveLoop, parentBean.Id);
 			}
 			foreach(IOrganisationUnit currentChild in children) {
-				RecurseParentMap(parentChildMap[currentChild], parentBean, parentChildMap);
+                ISet<IOrganisationUnit> currentChildren;
+			    if (parentChildMap.TryGetValue(currentChild, out currentChildren))
+			    {
+                    RecurseParentMap(currentChildren, parentBean, parentChildMap);
+			    }
 			}
 		}
 	}

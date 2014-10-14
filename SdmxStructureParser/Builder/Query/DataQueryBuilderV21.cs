@@ -152,15 +152,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// </returns>
         private IDataProvider ProcessDataProviderType(DataProviderReferenceType dataProviderRef, ISdmxObjectRetrievalManager structureRetrievalManager)
         {
-            string agencyId = dataProviderRef.Ref.agencyID;
-            string id = dataProviderRef.Ref.maintainableParentID;
-            string version = dataProviderRef.Ref.maintainableParentVersion;
+            var dataProviderRefType = dataProviderRef.GetTypedRef<DataProviderRefType>();
+            string agencyId = dataProviderRefType.agencyID;
+            string id = dataProviderRefType.maintainableParentID;
+            string version = dataProviderRefType.maintainableParentVersion;
 
             IMaintainableRefObject orgSchemeRef = new MaintainableRefObjectImpl(agencyId, id, version);
             IDataProviderScheme dataProviderScheme = structureRetrievalManager.GetMaintainableObject<IDataProviderScheme>(orgSchemeRef);
             foreach (IDataProvider dp in dataProviderScheme.Items)
             {
-                if (dp.Id.Equals(dataProviderRef.Ref.id))
+                if (dp.Id.Equals(dataProviderRefType.id))
                 {
                     return dp;
                 }

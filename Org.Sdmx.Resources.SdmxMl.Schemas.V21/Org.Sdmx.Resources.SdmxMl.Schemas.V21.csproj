@@ -97,6 +97,9 @@
     </Compile>
     <Compile Include="Structure\IdentifiableObjectRepresentationType.cs" />
     <Compile Include="Structure\Item.cs" />
+    <Compile Include="Structure\ItemAssociation.cs" />
+    <Compile Include="Structure\ItemAssociationType.cs" />
+    <Compile Include="Structure\ItemSchemeMapType.cs" />
     <Compile Include="Structure\ItemType.cs" />
     <Compile Include="Structure\KeyDescriptorValuesRepresentationType.cs" />
     <Compile Include="Structure\MetadataStructureType.cs" />

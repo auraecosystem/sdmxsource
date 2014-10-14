@@ -12,6 +12,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using System;
     using System.Collections.Generic;
 
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -110,8 +111,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         protected internal ComponentMapCore(ComponentMapType compMap, IStructureMapObject parent)
             : base(null, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryMap), parent)
         {
-            this.mapConceptRef = compMap.Source.Ref.id;
-            this.mapTargetConceptRef = compMap.Target.Ref.id;
+            this.mapConceptRef = compMap.Source.GetTypedRef<LocalComponentListComponentRefType>().id;
+            this.mapTargetConceptRef = compMap.Target.GetTypedRef<LocalComponentListComponentRefType>().id;
             if (compMap.RepresentationMapping != null)
             {
                 this.repMapRef = new RepresentationMapRefCore(compMap.RepresentationMapping, this);
