@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="agencyScheme"> The agencySchemeMutable. </param>
         /// <param name="actualLocation"> The actual location. </param>
         /// <param name="isServiceUrl"> The is service url. </param>
-        public ConstraintObjectCore(IMaintainableObject agencyScheme, Uri actualLocation, bool isServiceUrl)
+        protected ConstraintObjectCore(IMaintainableObject agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
         }
@@ -76,13 +76,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///   Initializes a new instance of the <see cref="ConstraintObjectCore{T,K}" /> class.
         /// </summary>
         /// <param name="itemMutableObject"> The agencySchemeMutable. </param>
-        public ConstraintObjectCore(IConstraintMutableObject itemMutableObject)
+        protected ConstraintObjectCore(IConstraintMutableObject itemMutableObject)
             : base(itemMutableObject)
         {
-            if(this.MaintainableParent.IsExternalReference.IsTrue)
+            if (this.MaintainableParent.IsExternalReference.IsTrue)
             {
-			   return;
-		    }
+                return;
+            }
+
             if (itemMutableObject.IncludedSeriesKeys != null
                 && itemMutableObject.IncludedSeriesKeys.ConstrainedDataKeys != null
                 && itemMutableObject.IncludedSeriesKeys.ConstrainedDataKeys.Count > 0)
@@ -120,13 +121,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   Initializes a new instance of the <see cref="ConstraintObjectCore{T,K}" /> class.
+        /// Initializes a new instance of the <see cref="ConstraintObjectCore{T,K}" /> class.
         /// </summary>
-        /// <param name="createdFrom"> The created from. </param>
-        /// <param name="structureType"> The structure type. </param>
-        /// ///
+        /// <param name="createdFrom">The created from.</param>
+        /// <param name="structureType">The structure type.</param>
+        /// <param name="constraintAttachmentType">Type of the constraint attachment.</param>
         /// <exception cref="SdmxNotImplementedException">Throws Unsupported Exception.</exception>
-        public ConstraintObjectCore(ConstraintType createdFrom, SdmxStructureType structureType)
+        protected ConstraintObjectCore(ConstraintType createdFrom, SdmxStructureType structureType, ConstraintAttachmentType constraintAttachmentType)
             : base(createdFrom, structureType)
         {
             if (ObjectUtil.ValidCollection(createdFrom.DataKeySet))
@@ -134,12 +135,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 var includedKeySet = new DataKeySetType();
                 var excludedKeySet = new DataKeySetType();
 
-                PopulateKeySets(createdFrom.DataKeySet, includedKeySet, excludedKeySet);
+                this.PopulateKeySets(createdFrom.DataKeySet, includedKeySet, excludedKeySet);
 
                 if (includedKeySet.Key.Count > 0)
                 {
                     this._includedSeriesKeys = new ConstraintDataKeySetCore(includedKeySet, this);
                 }
+
                 if (excludedKeySet.Key.Count > 0)
                 {
                     this._excludedSeriesKeys = new ConstraintDataKeySetCore(excludedKeySet, this);
@@ -151,23 +153,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 var includedMetadataKeySet = new DataKeySetType();
                 var excludedMetadataKeySet = new DataKeySetType();
 
-                PopulateMetadataKeySets(createdFrom.MetadataKeySet, includedMetadataKeySet, excludedMetadataKeySet);
+                this.PopulateMetadataKeySets(createdFrom.MetadataKeySet, includedMetadataKeySet, excludedMetadataKeySet);
 
                 if (includedMetadataKeySet.Key.Count > 0)
                 {
                     this._includedMetadataKeys = new ConstraintDataKeySetCore(includedMetadataKeySet, this);
                 }
+
                 if (excludedMetadataKeySet.Key.Count > 0)
                 {
                     this._excludedMetadataKeys = new ConstraintDataKeySetCore(excludedMetadataKeySet, this);
                 }
             }
-            if (createdFrom.ConstraintAttachment != null)
+
+            if (constraintAttachmentType != null)
             {
-                this._constraintAttachment = new ConstraintAttachmentCore(createdFrom.ConstraintAttachment, this);
+                this._constraintAttachment = new ConstraintAttachmentCore(constraintAttachmentType, this);
             }
 
-            Validate();
+            this.Validate();
         }
 
         private void PopulateMetadataKeySets(

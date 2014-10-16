@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// The type. 
         /// </param>
         public AttachmentConstraintObjectCore(AttachmentConstraintType type)
-            : base(type, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AttachmentConstraint))
+            : base(type, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AttachmentConstraint), type.GetConstraintAttachmentType<AttachmentConstraintAttachmentType>())
         {
         }
 

@@ -63,6 +63,7 @@
     <Compile Include="Message\CodelistQueryType.cs" />
     <Compile Include="Message\ConceptSchemeQueryType.cs" />
     <Compile Include="Message\ConstraintQueryType.cs" />
+    <Compile Include="Structure\ConstraintType.cs" />
     <Compile Include="Message\DataflowQueryType.cs" />
     <Compile Include="Message\DataQueryType.cs" />
     <Compile Include="Message\DataSchemaQueryType.cs" />

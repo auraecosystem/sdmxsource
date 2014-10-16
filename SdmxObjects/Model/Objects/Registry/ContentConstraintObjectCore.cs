@@ -172,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 		/// Throws Validate exception.
 		/// </exception>
 		public ContentConstraintObjectCore(ContentConstraintType type)
-			: base(type, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ContentConstraint))
+            : base(type, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ContentConstraint), type.GetConstraintAttachmentType<ContentConstraintAttachmentType>())
 		{
 			this.isIsDefiningActualDataPresent = true;
 			if (type.type != null)
