@@ -44,10 +44,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 	    private IList<ITimeRange> _lastUpdatedDate = new List<ITimeRange>();
 
 	    private IList<IComplexDataQuerySelectionGroup> _complexDataQuerySelectionGroups = new List<IComplexDataQuerySelectionGroup>();
-	    
+
+        private static readonly string _allDimensions;
+
         #endregion
 
         #region Constructors and Destructors
+
+        /// <summary>
+        /// Initializes static members of the <see cref="ComplexDataQueryImpl"/> class.
+        /// </summary>
+        static ComplexDataQueryImpl()
+        {
+            _allDimensions = Api.Constants.DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value;
+        }
 
 	    public ComplexDataQueryImpl(string datasetId, 
 								TextSearch datasetIdOperator, 
@@ -104,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 		    if (dimensionAtObservation != null)
             {
 			    //the values: 'AllDimensions' and 'TIME_PERIOD' are valid values.
-			    if (dimensionAtObservation.Equals(DimensionAtObservationEnumType.All.ToString()) || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
+			    if (dimensionAtObservation.Equals(_allDimensions) || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
 				    this.DimensionAtObservation = dimensionAtObservation;
 			    else //check if the value is a dimension Value
 				    CheckDimensionExistence(dimensionAtObservation, dataStructure);
@@ -189,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 		    if (dimensionAtObservation != null)
             {
 			    //the values: 'AllDimensions' and 'TIME_PERIOD' are valid values.
-			    if ( dimensionAtObservation.Equals(DimensionAtObservationEnumType.All.ToString()) || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
+			    if ( dimensionAtObservation.Equals(_allDimensions) || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
 				    this.DimensionAtObservation = dimensionAtObservation;
 			    else//check if the value is a dimension Value
 				    CheckDimensionExistence(dimensionAtObservation, dataStructure);
@@ -279,7 +289,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 		    if (dimensionAtObservation != null) 
             {
 			    //the values: 'AllDimensions' and 'TIME_PERIOD' are valid values.
-			    if ( dimensionAtObservation.Equals(DimensionAtObservationEnumType.All.ToString()) || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
+			    if ( dimensionAtObservation.Equals(_allDimensions) || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
 				    this.DimensionAtObservation = dimensionAtObservation;
 			    else //check if the value is a dimension Value
 				    CheckDimensionExistence(dimensionAtObservation, dataStructure);
@@ -374,7 +384,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 		    if (dimensionAtObservation != null)
             {
 			    //the values: 'AllDimensions' and 'TIME_PERIOD' are valid values.
-			    if ( dimensionAtObservation.Equals(DimensionAtObservationEnumType.All.ToString()) || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
+			    if ( dimensionAtObservation.Equals(_allDimensions) || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
                 {
 				    this.DimensionAtObservation = dimensionAtObservation; 
 			    }
@@ -455,7 +465,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 		    if (dimensionAtObservation != null)
             {
 			    //the values: 'AllDimensions' and 'TIME_PERIOD' are valid values.
-			    if (dimensionAtObservation.Equals(DimensionAtObservationEnumType.All.ToString()) || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
+			    if (dimensionAtObservation.Equals(_allDimensions) || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
 				    this.DimensionAtObservation = dimensionAtObservation;
 			    else//check if the value is a dimension Value
 				    CheckDimensionExistence(dimensionAtObservation, dataStructure);
@@ -489,7 +499,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 		    ValidateQuery();
 		    ValidateProvisionAgreement();
 	    }
-	
+
         #endregion
 
 
