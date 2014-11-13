@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <summary>
         ///     The write observation method.
         /// </summary>
-        private Action<string> _writeObservationMethod;
+        private Action<string, string> _writeObservationMethod;
 
         /// <summary>
         ///     This field holds a value that indicates whether the attribute element is open.
@@ -472,7 +472,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Obs);
             string obsValue = string.IsNullOrEmpty(primaryMeasureValue) ? this.DefaultObs : primaryMeasureValue;
-            this._writeObservationMethod(obsConceptValue);
+            this._writeObservationMethod(observationConceptId, obsConceptValue);
 
             if (!string.IsNullOrEmpty(obsValue))
             {
@@ -675,6 +675,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         private void EndSeries()
         {
+            if (IsFlat)
+            {
+                return;
+            }
+
             if (this._startedSeries)
             {
                 if (!this.IsTwoPointOne)
@@ -749,7 +754,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="obsConcept">
         /// The observation concept.
         /// </param>
-        private void WriteObservation20(string obsConcept)
+        /// <param name="obsConceptValue">The observation concept value.</param>
+        private void WriteObservation20(string obsConcept, string obsConceptValue)
         {
             if (!this._startedSeries)
             {
@@ -757,40 +763,39 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
 
             // <generic:Time>2000-01</generic:Time>
-            this.WriteElement(this.Namespaces.Generic, ElementNameTable.Time, obsConcept);
+            this.WriteElement(this.Namespaces.Generic, ElementNameTable.Time, obsConceptValue);
         }
 
         /// <summary>
         /// Write the SDMX 2.1 part of the observation .
         /// </summary>
-        /// <param name="obsConcept">
-        /// The observation concept.
-        /// </param>
-        private void WriteObservation21(string obsConcept)
+        /// <param name="obsConcept">The observation concept.</param>
+        /// <param name="obsConceptValue">The observation concept value.</param>
+        private void WriteObservation21(string obsConcept, string obsConceptValue)
         {
             this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.ObsDimension);
             //// if (this.IsCrossSectional)
             //// {
-                this.WriteAttributeString(AttributeNameTable.id, this.DimensionAtObservation);
+            this.WriteAttributeString(AttributeNameTable.id, obsConcept);
             //// }
 
-            this.WriteAttributeString(AttributeNameTable.value, obsConcept);
+            this.WriteAttributeString(AttributeNameTable.value, obsConceptValue);
             this.WriteEndElement();
         }
 
         /// <summary>
         /// Write the SDMX 2.1 (flat) part of the observation .
         /// </summary>
-        /// <param name="obsConcept">
-        /// The observation concept.
-        /// </param>
-        private void WriteObservation21Flat(string obsConcept)
+        /// <param name="obsConcept">this.DimensionAtObservation
+        /// The observation concept.</param>
+        /// <param name="obsConceptValue">The observation concept value.</param>
+        private void WriteObservation21Flat(string obsConcept, string obsConceptValue)
         {
             this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.ObsKey);
 
             this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Value);
-            this.WriteAttributeString(AttributeNameTable.id, this._dimensionAtObservation);
-            this.WriteAttributeString(AttributeNameTable.value, obsConcept);
+            this.WriteAttributeString(AttributeNameTable.id, obsConcept);
+            this.WriteAttributeString(AttributeNameTable.value, obsConceptValue);
 
             this.WriteEndElement(); //END Value
 
