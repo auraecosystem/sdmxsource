@@ -621,7 +621,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
 
             // Create a list of dimension concepts
-            foreach (var dimension in currentDsd.GetDimensions(SdmxStructureEnumType.Dimension))
+            foreach (var dimension in currentDsd.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension))
             {
                 this._dimensionConcepts.Add(dimension.Id);
             }
