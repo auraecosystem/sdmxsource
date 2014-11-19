@@ -298,7 +298,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             {
                 this.WriteStartElement(ElementNameTable.Group);
                 string format = string.Format(
-                    CultureInfo.InvariantCulture, "{0}:{1}", this.Namespaces.DataSetStructureSpecific.NS, groupId);
+                    CultureInfo.InvariantCulture, "{0}:{1}", this.Namespaces.DataSetStructureSpecific.Prefix, groupId);
                 this.WriteAttributeString(this.Namespaces.Xsi, AttributeNameTable.type, format);
                 this.WriteAnnotations(ElementNameTable.AnnotationType, annotations);
             }
