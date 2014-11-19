@@ -349,7 +349,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 string attributeValue = this.Parser.Value;
                 string ns = this.Parser.NamespaceURI;
 
-                if (XmlConstants.XmlSchemaPrefix.Equals(ns) && "type".Equals(attributeName))
+                if (XmlConstants.XmlSchemaNS.Equals(ns) && "type".Equals(attributeName))
                 {
                     this.GroupId = attributeValue.Contains(":") ? attributeValue.Split(':')[1] : attributeValue;
                 }
