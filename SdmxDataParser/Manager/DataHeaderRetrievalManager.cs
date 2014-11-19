@@ -211,7 +211,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
                                     }
                                     else
                                     {
-                                        structure.Add(new DatasetStructureReferenceCore(new StructureReferenceImpl(dsdAgency, dsdId, MaintainableObject.DefaultVersion, SdmxStructureEnumType.Dsd)));
+                                        structure.Add(new DatasetStructureReferenceCore(new StructureReferenceImpl(dsdAgency, dsdId, null, SdmxStructureEnumType.Dsd)));
                                     }
                                 }
 
