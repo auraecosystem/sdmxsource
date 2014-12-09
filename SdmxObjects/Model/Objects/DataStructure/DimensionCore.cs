@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///   The log.
         /// </summary>
-        private static readonly ILog LOG = LogManager.GetLogger(typeof(DimensionCore));
+        private static readonly ILog _log = LogManager.GetLogger(typeof(DimensionCore));
 
         #endregion
 
@@ -619,7 +619,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 this.Id = DimensionObject.TimeDimensionFixedId;
                 if (this.HasCodedRepresentation())
                 {
-                    throw new SdmxSemmanticException("Time Dimensions can not have coded representation");
+                    // This is exception is comment out because it was requested by Eurostat to allow coded TimeDimensions. 
+                    // See CITnet JIRA ticket SDMXRI-22:
+                    // https://webgate.ec.europa.eu/CITnet/jira/browse/SDMXRI-22
+                    // Also the original ticket in Agilis JIRA: http://www.agilis-sa.gr:8070/browse/SODIHD-1209
+                    // Also read the documentation at  sdmx_maintenance > 2013 > QTM 2013 budget Framework Contract 60402.2012.001-2012.112 LOT2 > 2013.433-SC000030-FC112Lot2-SDMX_tools_corrective_and_evolutive_maintenance-QTM > QTM-2 > Deliverables 
+                    // CIRCABC link: https://circabc.europa.eu/w/browse/91272b61-b03a-431f-ae91-75db31e324cf
+                    // This is part of QTM-4/2014. 
+                    // based on the above. DO NOT UNCOMMENT the following line when sync with SdmxSource.Java:
+                    // throw new SdmxSemmanticException("Time Dimensions can not have coded representation");
+                    _log.Warn("Time Dimensions can not have coded representation.");
                 }
 
                 if (this.LocalRepresentation == null || this.LocalRepresentation.TextFormat == null)
@@ -633,7 +642,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     if (!this.LocalRepresentation.TextFormat.TextType.IsValidTimeDimensionTextType)
                     {
                         // STRIP THE INVALID TEXT FORMAT
-                        LOG.Warn(
+                        _log.Warn(
                             "Invalid Text Format found on Time Dimensions, removing Text Format : "
                             + this.LocalRepresentation.TextFormat.TextType);
                         IRepresentationMutableObject representationMutableCore = new RepresentationMutableCore();
