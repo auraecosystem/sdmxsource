@@ -630,8 +630,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                     // throw new SdmxSemmanticException("Time Dimensions can not have coded representation");
                     _log.Warn("Time Dimensions can not have coded representation.");
                 }
-
-                if (this.LocalRepresentation == null || this.LocalRepresentation.TextFormat == null)
+                else if (this.LocalRepresentation == null || this.LocalRepresentation.TextFormat == null)
                 {
                     IRepresentationMutableObject rep = new RepresentationMutableCore();
                     rep.TextFormat = new TextFormatMutableCore();
