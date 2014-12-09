@@ -11,6 +11,7 @@
 namespace SdmxStructureParserTests
 {
     using System.IO;
+    using System.Linq;
     using System.Xml;
 
     using Estat.Sri.SdmxStructureMutableParser.Factory;
@@ -18,13 +19,21 @@ namespace SdmxStructureParserTests
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Manager.Output;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Io;
 
     /// <summary>
@@ -51,6 +60,60 @@ namespace SdmxStructureParserTests
         {
             this._writerManager = new StructureWriterManager();
             this._parsingManager = new StructureParsingManager();
+        }
+
+        /// <summary>
+        /// Tests the write coded time dimension V20.
+        /// </summary>
+        [Test]
+        public void TestWriteCodedTimeDimensionV20()
+        {
+            IDimensionMutableObject dimension = new DimensionMutableCore();
+            dimension.TimeDimension = true;
+            dimension.Id = DimensionObject.TimeDimensionFixedId;
+            dimension.ConceptRef = new StructureReferenceImpl("TEST_AGENCY", "TEST_CONCEPTS", "1.0", SdmxStructureEnumType.Concept, "TIME_PERIOD");
+            dimension.Representation = new RepresentationMutableCore() { Representation = new StructureReferenceImpl("TEST_AGENCY", "CL_TIME_PERIOD", "1.0", SdmxStructureEnumType.CodeList) };
+            var immutable = BuildDataStructureObject(dimension);
+            using (var stream = new MemoryStream())
+            {
+                this._writerManager.WriteStructure(immutable, new HeaderImpl("TEST", "TEST"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument)), stream);
+
+                stream.Position = 0;
+                using (var location = new MemoryReadableLocation(stream.ToArray()))
+                {
+                    var workspace = _parsingManager.ParseStructures(location);
+                    var dsd = workspace.GetStructureObjects(false).DataStructures.First();
+                    Assert.IsTrue(dsd.TimeDimension.HasCodedRepresentation());
+                }
+            }
+        }
+
+        /// <summary>
+        /// Tests the write coded time dimension V21.
+        /// </summary>
+        [Test]
+        public void TestWriteCodedTimeDimensionV21()
+        {
+            IDimensionMutableObject dimension = new DimensionMutableCore();
+            dimension.TimeDimension = true;
+            dimension.Id = DimensionObject.TimeDimensionFixedId;
+            dimension.ConceptRef = new StructureReferenceImpl("TEST_AGENCY", "TEST_CONCEPTS", "1.0", SdmxStructureEnumType.Concept, "TIME_PERIOD");
+            dimension.Representation = new RepresentationMutableCore() { Representation = new StructureReferenceImpl("TEST_AGENCY", "CL_TIME_PERIOD", "1.0", SdmxStructureEnumType.CodeList) };
+            var immutable = BuildDataStructureObject(dimension);
+            using (var stream = new MemoryStream())
+            {
+                this._writerManager.WriteStructure(immutable, new HeaderImpl("TEST", "TEST"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), stream);
+
+                stream.Position = 0;
+                using (var location = new MemoryReadableLocation(stream.ToArray()))
+                {
+                    var workspace = _parsingManager.ParseStructures(location);
+                    var dsd = workspace.GetStructureObjects(false).DataStructures.First();
+
+                    Assert.IsFalse(dsd.TimeDimension.HasCodedRepresentation());
+                    Assert.IsTrue(ObjectUtil.ValidCollection(dsd.TimeDimension.GetAnnotationsByTitle("CODED_TIME_DIMENSION")));
+                }
+            }
         }
 
         /// <summary>
@@ -105,6 +168,24 @@ namespace SdmxStructureParserTests
                     writer.Flush();
                 }
             }
+        }
+
+        /// <summary>
+        /// Builds the data structure object.
+        /// </summary>
+        /// <param name="dimension">The dimension.</param>
+        /// <returns>
+        /// The <see cref="IDataStructureObject"/>
+        /// </returns>
+        private static IDataStructureObject BuildDataStructureObject(IDimensionMutableObject dimension)
+        {
+            IDataStructureMutableObject dsd = new DataStructureMutableCore() { Id = "TEST_DSD", AgencyId = "TEST", Version = "1.0" };
+            dsd.AddName("en", "TEST_DSD");
+            dsd.AddPrimaryMeasure(new StructureReferenceImpl("TEST_AGENCY", "TEST_CONCEPTS", "1.0", SdmxStructureEnumType.Concept, "OBS_VALUE"));
+            dsd.AddDimension(dimension);
+
+            var immutable = dsd.ImmutableInstance;
+            return immutable;
         }
     }
 }

@@ -77,6 +77,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects
             dimension.Representation = new RepresentationMutableCore() {Representation = new StructureReferenceImpl("TEST_AGENCY", "CL_TIME_PERIOD", "1.0", SdmxStructureEnumType.CodeList) };
             var immutable = BuildDataStructureObject(dimension);
             Assert.NotNull(immutable.TimeDimension);
+            Assert.IsTrue(immutable.TimeDimension.HasCodedRepresentation());
         }
 
         /// <summary>
@@ -92,6 +93,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects
             dimension.Representation = new RepresentationMutableCore() { TextFormat = new TextFormatMutableCore() { TextType = TextType.GetFromEnum(TextEnumType.TimePeriod) } };
             var immutable = BuildDataStructureObject(dimension);
             Assert.NotNull(immutable.TimeDimension);
+            Assert.IsFalse(immutable.TimeDimension.HasCodedRepresentation());
+            Assert.NotNull(immutable.TimeDimension.Representation);
+            Assert.NotNull(immutable.TimeDimension.Representation.TextFormat);
         }
 
         /// <summary>
