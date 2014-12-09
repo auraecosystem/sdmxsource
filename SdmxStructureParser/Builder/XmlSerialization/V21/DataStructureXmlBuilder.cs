@@ -12,9 +12,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Builder;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Annotation;
     using Org.Sdmxsource.Util;
+
+    using DimensionList = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.DimensionList;
+    using MeasureList = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.MeasureList;
+    using PrimaryMeasure = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.PrimaryMeasure;
 
     /// <summary>
     ///     The data structure xml bean builder.
@@ -53,6 +61,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// </summary>
         private readonly TimeDimensionXmlAssembler _timeDimensionXmlAssembler = new TimeDimensionXmlAssembler();
 
+        /// <summary>
+        /// The annotation builder
+        /// </summary>
+        private static readonly IAnnotationBuilder<IMaintainableRefObject> _annotationBuilder = new CodedTimeDimensionAnnotationBuilder<AnnotationMutableCore>();
+
         #endregion
 
         #region Public Methods and Operators
@@ -69,21 +82,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         public virtual DataStructureType Build(IDataStructureObject buildFrom)
         {
             var builtObj = new DataStructureType();
-            this.AssembleMaintainable(builtObj, buildFrom);
+            var normalizedDataStructure = NormalizeForSdmxV21(buildFrom);
+            this.AssembleMaintainable(builtObj, normalizedDataStructure);
 
             DataStructureComponents components = null;
 
-            IList<IDimension> dimensions = buildFrom.GetDimensions();
+            IList<IDimension> dimensions = normalizedDataStructure.GetDimensions();
             if (dimensions.Count > 0)
             {
                 components = new DataStructureComponents();
                 builtObj.DataStructureComponents = components;
                 var dimensionList = new DimensionList();
                 components.DimensionList = dimensionList;
-                this.ProcessDimensionList(dimensionList.Content, buildFrom.DimensionList);
+                this.ProcessDimensionList(dimensionList.Content, normalizedDataStructure.DimensionList);
             }
 
-            if (ObjectUtil.ValidCollection(buildFrom.Groups))
+            if (ObjectUtil.ValidCollection(normalizedDataStructure.Groups))
             {
                 if (components == null)
                 {
@@ -92,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 }
 
                 /* foreach */
-                foreach (IGroup currentGroup in buildFrom.Groups)
+                foreach (IGroup currentGroup in normalizedDataStructure.Groups)
                 {
                     var item = new Group();
                     components.Group.Add(item);
@@ -100,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 }
             }
 
-            if (buildFrom.Attributes.Count > 0)
+            if (normalizedDataStructure.Attributes.Count > 0)
             {
                 if (components == null)
                 {
@@ -111,10 +125,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 var contents = new AttributeListType();
                 components.AttributeList = new AttributeList(contents);
 
-                this.ProcessAttributeList(contents, buildFrom.AttributeList);
+                this.ProcessAttributeList(contents, normalizedDataStructure.AttributeList);
             }
 
-            if (buildFrom.PrimaryMeasure != null)
+            if (normalizedDataStructure.PrimaryMeasure != null)
             {
                 if (components == null)
                 {
@@ -124,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 var content = new MeasureListType();
                 components.MeasureList = new MeasureList(content);
-                this.ProcessMeasureList(content, buildFrom.MeasureList);
+                this.ProcessMeasureList(content, normalizedDataStructure.MeasureList);
             }
 
             return builtObj;
@@ -133,6 +147,34 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         #endregion
 
         #region Methods
+
+        /// <summary>
+        /// Normalizes the specified <paramref name="buildFrom"/> for SDMX V21.
+        /// </summary>
+        /// <param name="buildFrom">The original DSD.</param>
+        /// <returns>
+        /// The <see cref="IDataStructureObject"/>
+        /// </returns>
+        private static IDataStructureObject NormalizeForSdmxV21(IDataStructureObject buildFrom)
+        {
+            if (buildFrom.TimeDimension == null || !buildFrom.TimeDimension.HasCodedRepresentation())
+            {
+                return buildFrom;
+            }
+
+            var mutable = buildFrom.MutableInstance;
+            var timeDimension = mutable.GetDimension(DimensionObject.TimeDimensionFixedId);
+            var codelistRef = timeDimension.Representation.Representation;
+            timeDimension.Representation.Representation = null;
+            if (timeDimension.Representation.TextFormat == null)
+            {
+                timeDimension.Representation = null;
+            }
+
+            timeDimension.AddAnnotation(_annotationBuilder.Build(codelistRef));
+
+            return mutable.ImmutableInstance;
+        }
 
         /// <summary>
         /// The process attribute list.
