@@ -76,8 +76,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects
             dimension.ConceptRef = new StructureReferenceImpl("TEST_AGENCY", "TEST_CONCEPTS", "1.0", SdmxStructureEnumType.Concept, "TIME_PERIOD");
             dimension.Representation = new RepresentationMutableCore() {Representation = new StructureReferenceImpl("TEST_AGENCY", "CL_TIME_PERIOD", "1.0", SdmxStructureEnumType.CodeList) };
             var immutable = BuildDataStructureObject(dimension);
-            Assert.NotNull(immutable.TimeDimension);
-            Assert.IsTrue(immutable.TimeDimension.HasCodedRepresentation());
+            var timeDimension = immutable.TimeDimension;
+            Assert.NotNull(timeDimension);
+            Assert.IsTrue(timeDimension.HasCodedRepresentation());
+            Assert.AreEqual(timeDimension.Representation.Representation.AgencyId, dimension.Representation.Representation.AgencyId);
+            Assert.AreEqual(timeDimension.Representation.Representation.MaintainableId, dimension.Representation.Representation.MaintainableId);
+            Assert.AreEqual(timeDimension.Representation.Representation.Version, dimension.Representation.Representation.Version);
         }
 
         /// <summary>

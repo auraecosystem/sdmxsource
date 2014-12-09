@@ -97,6 +97,32 @@ namespace SdmxStructureParserTests
         }
 
         /// <summary>
+        /// Tests the i structure parsing manager V20 code time dimension.
+        /// </summary>
+        /// <param name="file">The file.</param>
+        /// <param name="expectedAgency">The expected agency.</param>
+        /// <param name="expectedId">The expected identifier.</param>
+        /// <param name="expectedVersion">The expected version.</param>
+        [TestCase("tests/v20/WRDOP+US_WAWA+1.7.xml", "US_WAWA", "CL_ROK", "1.6")]
+        public void TestIStructureParsingManagerV20CodeTimeDimension(string file, string expectedAgency, string expectedId, string expectedVersion)
+        {
+            IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwo);
+            using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
+                Assert.NotNull(structureWorkspace);
+                ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
+                Assert.NotNull(structureBeans);
+                var timeDimension = structureBeans.DataStructures.First().TimeDimension;
+                Assert.IsTrue(timeDimension.HasCodedRepresentation());
+                Assert.AreEqual(expectedAgency, timeDimension.Representation.Representation.AgencyId);
+                Assert.AreEqual(expectedId, timeDimension.Representation.Representation.MaintainableId);
+                Assert.AreEqual(expectedVersion, timeDimension.Representation.Representation.Version);
+            }
+        }
+
+
+        /// <summary>
         /// The test i structure parsing manager v 21.
         /// </summary>
         /// <param name="file">
