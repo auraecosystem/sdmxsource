@@ -11,16 +11,23 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects
 {
     using NUnit.Framework;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
+    /// <summary>
+    /// Tests for DSD
+    /// </summary>
     [TestFixture]
     public class TestDSD
     {
+        /// <summary>
+        /// Tests the freq with concept role.
+        /// </summary>
         [Test]
         public void TestFreqWithConceptRole()
         {
@@ -32,6 +39,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects
             Assert.NotNull(immutable.FrequencyDimension);
         }
 
+        /// <summary>
+        /// Tests the freq with freq concept.
+        /// </summary>
         [Test]
         public void TestFreqWithFreqConcept()
         {
@@ -41,6 +51,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects
             Assert.NotNull(immutable.FrequencyDimension); 
         }
 
+        /// <summary>
+        /// Tests the freq with freq identifier.
+        /// </summary>
         [Test]
         public void TestFreqWithFreqId()
         {
@@ -51,6 +64,43 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects
             Assert.NotNull(immutable.FrequencyDimension);
         }
 
+        /// <summary>
+        /// Tests the coded time dimension.
+        /// </summary>
+        [Test]
+        public void TestCodedTimeDimension()
+        {
+            IDimensionMutableObject dimension = new DimensionMutableCore();
+            dimension.TimeDimension = true;
+            dimension.Id = DimensionObject.TimeDimensionFixedId;
+            dimension.ConceptRef = new StructureReferenceImpl("TEST_AGENCY", "TEST_CONCEPTS", "1.0", SdmxStructureEnumType.Concept, "TIME_PERIOD");
+            dimension.Representation = new RepresentationMutableCore() {Representation = new StructureReferenceImpl("TEST_AGENCY", "CL_TIME_PERIOD", "1.0", SdmxStructureEnumType.CodeList) };
+            var immutable = BuildDataStructureObject(dimension);
+            Assert.NotNull(immutable.TimeDimension);
+        }
+
+        /// <summary>
+        /// Tests the not coded time dimension.
+        /// </summary>
+        [Test]
+        public void TestUnCodeTimeDimension()
+        {
+            IDimensionMutableObject dimension = new DimensionMutableCore();
+            dimension.TimeDimension = true;
+            dimension.Id = DimensionObject.TimeDimensionFixedId;
+            dimension.ConceptRef = new StructureReferenceImpl("TEST_AGENCY", "TEST_CONCEPTS", "1.0", SdmxStructureEnumType.Concept, "TIME_PERIOD");
+            dimension.Representation = new RepresentationMutableCore() { TextFormat = new TextFormatMutableCore() { TextType = TextType.GetFromEnum(TextEnumType.TimePeriod) } };
+            var immutable = BuildDataStructureObject(dimension);
+            Assert.NotNull(immutable.TimeDimension);
+        }
+
+        /// <summary>
+        /// Builds the data structure object.
+        /// </summary>
+        /// <param name="dimension">The dimension.</param>
+        /// <returns>
+        /// The <see cref="IDataStructureObject"/>
+        /// </returns>
         private static IDataStructureObject BuildDataStructureObject(IDimensionMutableObject dimension)
         {
             IDataStructureMutableObject dsd = new DataStructureMutableCore() { Id = "TEST_DSD", AgencyId = "TEST", Version = "1.0" };
