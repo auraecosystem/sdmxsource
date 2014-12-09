@@ -149,10 +149,6 @@ namespace SdmxDataParserTests
         [TestCase(@"tests\Data\SDMX-BOP-BdE-sample.xml", @"tests\v21\Structure\DataStructure-IMF.BOP(1.0).xml")]
         [TestCase(@"tests\Data\compact_demo.xml", @"tests\v20\demo_xs_dsd.xml")]
         [TestCase(@"tests\Data\ESTAT_NA_MAIN_1_0.xml", @"tests\v21\Structure\ESTAT+NA_MAIN+1.0.xml")]
-        [TestCase(@"tests\Data\turn over non domestic market - 2.0 compact.xml", @"tests\v20\STS_MARKET+IT1+3.0.xml")]
-        [TestCase(@"tests\Data\turn over non domestic market - 2.0 generic.xml", @"tests\v20\STS_MARKET+IT1+3.0.xml")]
-        [TestCase(@"tests\Data\turn over non domestic market - 2.1 generic.xml", @"tests\v20\STS_MARKET+IT1+3.0.xml")]
-        [TestCase(@"tests\Data\turn over non domestic market - 2.1 structure specific.xml", @"tests\v20\STS_MARKET+IT1+3.0.xml")]
         public void TestBop(string file, string dsd)
         {
             var retrievalManager = new InMemoryRetrievalManager();
@@ -175,10 +171,6 @@ namespace SdmxDataParserTests
                 Assert.IsTrue(dataReaderEngine.MoveNextDataset());
                 Assert.IsTrue(dataReaderEngine.MoveNextKeyable());
                 IKeyable currentKey = dataReaderEngine.CurrentKey;
-                while (!currentKey.Series && dataReaderEngine.MoveNextKeyable())
-                {
-                    currentKey = dataReaderEngine.CurrentKey;
-                }
 
                 Assert.IsTrue(dataReaderEngine.MoveNextObservation());
             }
