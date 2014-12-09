@@ -172,7 +172,10 @@ namespace SdmxDataParserTests
                 Assert.IsTrue(dataReaderEngine.MoveNextKeyable());
                 IKeyable currentKey = dataReaderEngine.CurrentKey;
 
-                Assert.IsTrue(dataReaderEngine.MoveNextObservation());
+                while (!currentKey.Series && dataReaderEngine.MoveNextKeyable())
+                {
+                    currentKey = dataReaderEngine.CurrentKey;
+                }
             }
         }
 
