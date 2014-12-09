@@ -10388,6 +10388,9 @@ investment fund shareholders</Name>
               <ConceptIdentity>
                 <Ref id="OBS_VALUE" maintainableParentID="CS_NA" maintainableParentVersion="1.0" agencyID="ESTAT" package="conceptscheme" class="Concept" xmlns="" />
               </ConceptIdentity>
+			   <str:LocalRepresentation>
+                <str:TextFormat textType="Double" maxLength="15"/>
+              </str:LocalRepresentation>
             </PrimaryMeasure>
           </MeasureList>
         </DataStructureComponents>
