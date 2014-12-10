@@ -218,6 +218,7 @@ namespace SdmxStructureParserTests
         /// <param name="count">
         /// The count.
         /// </param>
+        [TestCase(100)]
         [TestCase(10000)]
         [TestCase(100000)]
         [TestCase(1000000, Ignore = true)]
@@ -244,7 +245,7 @@ namespace SdmxStructureParserTests
             Trace.WriteLine(string.Format(CultureInfo.InvariantCulture, "To immutable {0} took {1}", countStr, sw.Elapsed));
             CollectionAssert.IsNotEmpty(immutableInstance.Items);
             sw.Restart();
-            using (FileStream writer = File.OpenWrite(output))
+            using (FileStream writer = File.Create(output))
             {
                 writingManager.WriteStructure(immutableInstance, new HeaderImpl("ZZ9", "ZZ9"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument)), writer);
             }
@@ -299,7 +300,7 @@ namespace SdmxStructureParserTests
             Trace.WriteLine(string.Format(CultureInfo.InvariantCulture, "To immutable {0} took {1}", countStr, sw.Elapsed));
             CollectionAssert.IsNotEmpty(immutableInstance.Items);
             sw.Restart();
-            using (FileStream writer = File.OpenWrite(output))
+            using (FileStream writer = File.Create(output))
             {
                 writingManager.WriteStructure(immutableInstance, new HeaderImpl("ZZ9", "ZZ9"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), writer);
             }

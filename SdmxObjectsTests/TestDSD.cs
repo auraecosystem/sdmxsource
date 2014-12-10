@@ -79,9 +79,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects
             var timeDimension = immutable.TimeDimension;
             Assert.NotNull(timeDimension);
             Assert.IsTrue(timeDimension.HasCodedRepresentation());
-            Assert.AreEqual(timeDimension.Representation.Representation.AgencyId, dimension.Representation.Representation.AgencyId);
-            Assert.AreEqual(timeDimension.Representation.Representation.MaintainableId, dimension.Representation.Representation.MaintainableId);
-            Assert.AreEqual(timeDimension.Representation.Representation.Version, dimension.Representation.Representation.Version);
+            var structureReference = dimension.Representation.Representation;
+            Assert.AreEqual(timeDimension.Representation.Representation.AgencyId, structureReference.AgencyId);
+            Assert.AreEqual(timeDimension.Representation.Representation.MaintainableId, structureReference.MaintainableId);
+            Assert.AreEqual(timeDimension.Representation.Representation.Version, structureReference.Version);
         }
 
         /// <summary>

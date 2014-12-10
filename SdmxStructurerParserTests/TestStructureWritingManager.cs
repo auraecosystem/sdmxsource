@@ -72,7 +72,8 @@ namespace SdmxStructureParserTests
             dimension.TimeDimension = true;
             dimension.Id = DimensionObject.TimeDimensionFixedId;
             dimension.ConceptRef = new StructureReferenceImpl("TEST_AGENCY", "TEST_CONCEPTS", "1.0", SdmxStructureEnumType.Concept, "TIME_PERIOD");
-            dimension.Representation = new RepresentationMutableCore() { Representation = new StructureReferenceImpl("TEST_AGENCY", "CL_TIME_PERIOD", "1.0", SdmxStructureEnumType.CodeList) };
+            var structureReference = new StructureReferenceImpl("TEST_AGENCY", "CL_TIME_PERIOD", "1.0", SdmxStructureEnumType.CodeList);
+            dimension.Representation = new RepresentationMutableCore() { Representation = structureReference };
             var immutable = BuildDataStructureObject(dimension);
             using (var stream = new MemoryStream())
             {
@@ -83,7 +84,11 @@ namespace SdmxStructureParserTests
                 {
                     var workspace = _parsingManager.ParseStructures(location);
                     var dsd = workspace.GetStructureObjects(false).DataStructures.First();
-                    Assert.IsTrue(dsd.TimeDimension.HasCodedRepresentation());
+                    var timeDimension = dsd.TimeDimension;
+                    Assert.IsTrue(timeDimension.HasCodedRepresentation());
+                    Assert.AreEqual(timeDimension.Representation.Representation.AgencyId, structureReference.AgencyId);
+                    Assert.AreEqual(timeDimension.Representation.Representation.MaintainableId, structureReference.MaintainableId);
+                    Assert.AreEqual(timeDimension.Representation.Representation.Version, structureReference.Version);
                 }
             }
         }
@@ -98,7 +103,8 @@ namespace SdmxStructureParserTests
             dimension.TimeDimension = true;
             dimension.Id = DimensionObject.TimeDimensionFixedId;
             dimension.ConceptRef = new StructureReferenceImpl("TEST_AGENCY", "TEST_CONCEPTS", "1.0", SdmxStructureEnumType.Concept, "TIME_PERIOD");
-            dimension.Representation = new RepresentationMutableCore() { Representation = new StructureReferenceImpl("TEST_AGENCY", "CL_TIME_PERIOD", "1.0", SdmxStructureEnumType.CodeList) };
+            var structureReference = new StructureReferenceImpl("TEST_AGENCY", "CL_TIME_PERIOD", "1.0", SdmxStructureEnumType.CodeList);
+            dimension.Representation = new RepresentationMutableCore() { Representation = structureReference };
             var immutable = BuildDataStructureObject(dimension);
             using (var stream = new MemoryStream())
             {
@@ -110,8 +116,10 @@ namespace SdmxStructureParserTests
                     var workspace = _parsingManager.ParseStructures(location);
                     var dsd = workspace.GetStructureObjects(false).DataStructures.First();
 
-                    Assert.IsFalse(dsd.TimeDimension.HasCodedRepresentation());
-                    Assert.IsTrue(ObjectUtil.ValidCollection(dsd.TimeDimension.GetAnnotationsByTitle("CODED_TIME_DIMENSION")));
+                    var timeDimension = dsd.TimeDimension;
+                    Assert.IsFalse(timeDimension.HasCodedRepresentation());
+                    Assert.IsTrue(ObjectUtil.ValidCollection(timeDimension.GetAnnotationsByTitle("CODED_TIME_DIMENSION")));
+                   
                 }
             }
         }
