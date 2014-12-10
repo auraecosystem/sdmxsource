@@ -149,12 +149,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         #region Methods
 
         /// <summary>
-        /// Normalizes the specified <paramref name="buildFrom"/> for SDMX V21.
+        /// Normalizes the specified <paramref name="buildFrom" /> for SDMX V21.
         /// </summary>
         /// <param name="buildFrom">The original DSD.</param>
         /// <returns>
-        /// The <see cref="IDataStructureObject"/>
+        /// The <see cref="IDataStructureObject" />
         /// </returns>
+        /// <remarks>
+        /// Convention requested by Eurostat to allow coded TimeDimensions. 
+        /// See <c>CITnet</c> JIRA ticket SDMXRI-22:
+        /// <a href="https://webgate.ec.europa.eu/CITnet/jira/browse/SDMXRI-22">SDMXRI-22</a>
+        /// Also the original ticket in AGILIS JIRA: <a href="http://www.agilis-sa.gr:8070/browse/SODIHD-1209">SODIHD-1209</a>
+        /// Also read the documentation at <c> sdmx_maintenance, 2013, QTM 2013 budget Framework Contract 60402.2012.001-2012.112 LOT2, 2013.433-SC000030-FC112Lot2-SDMX_tools_corrective_and_evolutive_maintenance-QTM, QTM-2, Deliverables </c>
+        /// CIRCABC link: <a href="https://circabc.europa.eu/w/browse/91272b61-b03a-431f-ae91-75db31e324cf">CIRCABC</a>
+        /// This is part of QTM-4/2014. 
+        /// </remarks>
         private static IDataStructureObject NormalizeForSdmxV21(IDataStructureObject buildFrom)
         {
             if (buildFrom.TimeDimension == null || !buildFrom.TimeDimension.HasCodedRepresentation())
