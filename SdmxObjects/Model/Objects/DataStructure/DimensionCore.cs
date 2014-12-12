@@ -34,6 +34,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     /// <summary>
     ///   The dimension core.
     /// </summary>
+    /// <remarks>
+    /// In this implementation the coded representation Time dimension is allowed.
+    /// It is a convention requested by Eurostat to allow coded TimeDimensions. 
+    /// See <c>CITnet</c> JIRA ticket SDMXRI-22:
+    /// <a href="https://webgate.ec.europa.eu/CITnet/jira/browse/SDMXRI-22">SDMXRI-22</a>
+    /// Also the original ticket in AGILIS JIRA: <a href="http://www.agilis-sa.gr:8070/browse/SODIHD-1209">SODIHD-1209</a>
+    /// </remarks>
     [Serializable]
     public class DimensionCore : ComponentCore, IDimension
     {

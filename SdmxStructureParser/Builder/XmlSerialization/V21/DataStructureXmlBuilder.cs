@@ -25,8 +25,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     using PrimaryMeasure = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.PrimaryMeasure;
 
     /// <summary>
-    ///     The data structure xml bean builder.
+    ///     The data structure XML bean builder.
     /// </summary>
+    /// <remarks>
+    /// In this implementation the coded representation Time dimension is replaced with an annotation.
+    /// It is a convention requested by Eurostat to allow coded TimeDimensions. 
+    /// See <c>CITnet</c> JIRA ticket SDMXRI-22:
+    /// <a href="https://webgate.ec.europa.eu/CITnet/jira/browse/SDMXRI-22">SDMXRI-22</a>
+    /// Also the original ticket in AGILIS JIRA: <a href="http://www.agilis-sa.gr:8070/browse/SODIHD-1209">SODIHD-1209</a>
+    /// </remarks>
     public class DataStructureXmlBuilder : MaintainableAssembler, IBuilder<DataStructureType, IDataStructureObject>
     {
         #region Fields
@@ -156,6 +163,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         /// The <see cref="IDataStructureObject" />
         /// </returns>
         /// <remarks>
+        /// In this implementation the coded representation Time dimension is replaced with an annotation.
         /// Convention requested by Eurostat to allow coded TimeDimensions. 
         /// See <c>CITnet</c> JIRA ticket SDMXRI-22:
         /// <a href="https://webgate.ec.europa.eu/CITnet/jira/browse/SDMXRI-22">SDMXRI-22</a>
