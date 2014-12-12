@@ -13,7 +13,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -25,6 +24,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     [Serializable]
     public class OrganisationUnitCore : OrganisationCore<IOrganisationUnit>, IOrganisationUnit
     {
+        /// <summary>
+        /// The _parent identifier
+        /// </summary>
         private readonly string _parentId;
 
         #region Constructors and Destructors
@@ -41,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public OrganisationUnitCore(IOrganisationUnitMutableObject organisationUnitMutableObject, IOrganisationUnitSchemeObject parent)
             : base(organisationUnitMutableObject, parent)
         {
-            this._parentId = organisationUnitMutableObject.ParentUnit;
+            this._parentId = !string.IsNullOrWhiteSpace(organisationUnitMutableObject.ParentUnit) ? organisationUnitMutableObject.ParentUnit : null;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -103,6 +105,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         #endregion
 
 
+        /// <summary>
+        /// Gets true if getParentUnit returns a not null object
+        /// </summary>
         public bool HasParentUnit
         {
             get
@@ -111,6 +116,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the parent organisation unit
+        /// </summary>
         public string ParentUnit
         {
             get
