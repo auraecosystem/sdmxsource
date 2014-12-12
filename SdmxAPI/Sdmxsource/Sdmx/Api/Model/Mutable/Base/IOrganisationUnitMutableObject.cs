@@ -16,8 +16,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base
     public interface IOrganisationUnitMutableObject : IOrganisationMutableObject
     {
         /// <summary>
-        /// Gets the id of the parent organisation unit, or null if there is none
+        /// Gets or sets the id of the parent organisation unit, or null if there is none
         /// </summary>
-        string ParentUnit { get; }
+        string ParentUnit { get; set; }
     }
 }

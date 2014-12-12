@@ -11,7 +11,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 {
     using System;
 
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -22,7 +21,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     [Serializable]
     public class OrganisationUnitMutableCore : OrganisationMutableObjectCore, IOrganisationUnitMutableObject
     {
-        private string _parentUnit; //TODO: Empty
+        /// <summary>
+        /// The _parent unit
+        /// </summary>
+        private string _parentUnit;
 
         #region Constructors and Destructors
 
@@ -35,6 +37,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         public OrganisationUnitMutableCore(IOrganisationUnit objTarget)
             : base(objTarget)
         {
+            this._parentUnit = objTarget.ParentUnit;
         }
 
         /// <summary>
@@ -49,11 +52,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
 
         #region Implementation of IOrganisationUnitMutableObject
 
+        /// <summary>
+        /// Gets or sets the id of the parent organisation unit, or null if there is none
+        /// </summary>
         public string ParentUnit
         {
             get
             {
                 return _parentUnit;
+            }
+
+            set
+            {
+                this._parentUnit = value;
             }
         }
 
