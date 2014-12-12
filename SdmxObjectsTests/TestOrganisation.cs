@@ -17,12 +17,11 @@ namespace SdmxObjectsTests
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 
     /// <summary>
-    /// Test unit for organisation related SDMX Obkects
+    /// Test unit for organisation related SDMX Objects
     /// </summary>
     [TestFixture]
     public class TestOrganisation
     {
-
         /// <summary>
         /// Test unit for <see cref="OrganisationUnitMutableCore"/> 
         /// </summary>
