@@ -11,14 +11,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
 
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
 
     /// <summary>
@@ -42,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <summary>
         ///   The iidentifiable target.
         /// </summary>
-        private readonly IList<IIdentifiableTarget> identifiableTarget;
+        private readonly IList<IIdentifiableTarget> _identifiableTarget;
 
         /// <summary>
         ///   The ikey descriptor values target.
@@ -76,7 +82,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         public MetadataTargetCore(IIdentifiableObject parent, IMetadataTargetMutableObject itemMutableObject)
             : base(itemMutableObject, parent)
         {
-            this.identifiableTarget = new List<IIdentifiableTarget>();
+            this._identifiableTarget = new List<IIdentifiableTarget>();
             if (itemMutableObject.ConstraintContentTarget != null)
             {
                 this.constraintContentTarget = new ConstraintContentTargetCore(this, itemMutableObject.ConstraintContentTarget);
@@ -101,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 foreach (IIdentifiableTargetMutableObject identifiableTargetMutableObject in itemMutableObject.IdentifiableTarget)
                 {
-                    this.identifiableTarget.Add(new IdentifiableTargetCore(identifiableTargetMutableObject, this));
+                    this._identifiableTarget.Add(new IdentifiableTargetCore(identifiableTargetMutableObject, this));
                 }
             }
 
@@ -134,7 +140,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         protected internal MetadataTargetCore(MetadataTargetType metadataTarget, IMetadataStructureDefinitionObject parent)
             : base(metadataTarget, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataTarget), parent)
         {
-            this.identifiableTarget = new List<IIdentifiableTarget>();
+            this._identifiableTarget = new List<IIdentifiableTarget>();
             if (ObjectUtil.ValidCollection(metadataTarget.KeyDescriptorValuesTarget))
             {
                 if (metadataTarget.KeyDescriptorValuesTarget.Count > 1)
@@ -182,7 +188,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 foreach (IdentifiableObjectTarget currentTarget in metadataTarget.IdentifiableObjectTarget)
                 {
-                    this.identifiableTarget.Add(new IdentifiableTargetCore(currentTarget.Content, this));
+                    this._identifiableTarget.Add(new IdentifiableTargetCore(currentTarget.Content, this));
                 }
             }
 
@@ -193,6 +199,86 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             catch (SdmxSemmanticException e)
             {
                 throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
+            }
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MetadataTargetCore"/> class.
+        /// </summary>
+        /// <param name="fullTarget">The SDMX v2.0 full target identifier.</param>
+        /// <param name="parent">The parent.</param>
+        protected internal MetadataTargetCore(FullTargetIdentifierType fullTarget, IMetadataStructureDefinitionObject parent)
+            : base(fullTarget, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataTarget), fullTarget.id, fullTarget.uri, fullTarget.Annotations, parent)
+        {
+            if (fullTarget.IdentifierComponent != null)
+            {
+                foreach (var currentIdentifier in fullTarget.IdentifierComponent)
+                {
+                    var identifiableTarget = new IdentifiableTargetMutableCore() { Id = currentIdentifier.id, Uri = currentIdentifier.uri };
+                    if (currentIdentifier.Annotations != null && currentIdentifier.Annotations.Annotation != null)
+                    {
+                        foreach (var annotationType in currentIdentifier.Annotations.Annotation)
+                        {
+                            var annotation = new AnnotationMutableCore { Title = annotationType.AnnotationTitle, Type = annotationType.AnnotationType1, Uri = annotationType.AnnotationURL };
+                            foreach (var textType in annotationType.AnnotationText)
+                            {
+                                annotation.AddText(textType.lang, textType.TypedValue);
+                            }
+
+                            identifiableTarget.AddAnnotation(annotation);
+                        }
+                    }
+
+                    if (currentIdentifier.RepresentationScheme != null)
+                    {
+                        var id = currentIdentifier.RepresentationScheme.representationScheme;
+                        var agency = currentIdentifier.RepresentationScheme.representationSchemeAgency;
+                        var schemaType = XmlobjectsEnumUtil.GetSdmxStructureTypeV20(currentIdentifier.RepresentationScheme.representationSchemeType1);
+
+                        // Only on .NET
+                        var version = currentIdentifier.RepresentationScheme.RepresentationSchemeVersionEstat;
+
+                        var representation = new RepresentationMutableCore();
+                        var representationRef = new StructureReferenceImpl(new MaintainableRefObjectImpl(agency, id, version), schemaType);
+                        representation.Representation = representationRef;
+                        identifiableTarget.Representation = representation;
+                    }
+
+                    if (currentIdentifier.TargetObjectClass != null)
+                    {
+                        identifiableTarget.ReferencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureTypeV20(currentIdentifier.TargetObjectClass);
+                    }
+
+                    this._identifiableTarget.Add(new IdentifiableTargetCore(identifiableTarget, this));
+                }
+            }
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MetadataTargetCore"/> class.
+        /// </summary>
+        /// <param name="partialTarget">The partial target.</param>
+        /// <param name="fullTarget">The full target.</param>
+        /// <param name="parent">The parent.</param>
+        /// <exception cref="SdmxSemmanticException">Partial Target references undefined IdentifierComponentRef ' + identifierRef + '</exception>
+        protected internal MetadataTargetCore(PartialTargetIdentifierType partialTarget, IMetadataTarget fullTarget, MetadataStructureDefinitionObjectCore parent)
+            : base(partialTarget, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataTarget), partialTarget.id, partialTarget.uri, partialTarget.Annotations, parent)
+        {
+            if (partialTarget.IdentifierComponentRef != null)
+            {
+                foreach (var identifierRef in partialTarget.IdentifierComponentRef)
+                {
+                    if (!string.IsNullOrWhiteSpace(identifierRef))
+                    {
+                        var identifiableTarget = fullTarget.IdentifiableTarget.FirstOrDefault(target => string.Equals(target.Id, identifierRef));
+                        if (identifiableTarget == null)
+                        {
+                            throw new SdmxSemmanticException("Partial Target references undefined IdentifierComponentRef '" + identifierRef + "'");
+                        }
+
+                        this._identifiableTarget.Add(new IdentifiableTargetCore(new IdentifiableTargetMutableCore(identifiableTarget), this));
+                    }
+                }
             }
         }
 
@@ -232,7 +318,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                return new List<IIdentifiableTarget>(this.identifiableTarget);
+                return new List<IIdentifiableTarget>(this._identifiableTarget);
             }
         }
 
@@ -297,7 +383,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     return false;
                 }
 
-                if (!this.Equivalent(this.identifiableTarget, that.IdentifiableTarget, includeFinalProperties))
+                if (!this.Equivalent(this._identifiableTarget, that.IdentifiableTarget, includeFinalProperties))
                 {
                     return false;
                 }
@@ -319,13 +405,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         private void Validate()
         {
             if (this.keyDescriptorValuesTarget == null && this.dataSetTarget == null && this.reportPeriodTarget == null
-                && this.constraintContentTarget == null && !ObjectUtil.ValidCollection(this.identifiableTarget))
+                && this.constraintContentTarget == null && !ObjectUtil.ValidCollection(this._identifiableTarget))
             {
                 throw new SdmxSemmanticException(
                     "Metadata Target must provide at least one target (key descriptor values, dataset, constraint content, report period, or identifiable object)");
             }
 
-            foreach (IIdentifiableTarget currentTarget in this.identifiableTarget)
+            foreach (IIdentifiableTarget currentTarget in this._identifiableTarget)
             {
                 string currentTargetId = currentTarget.Id;
                 if (this.constraintContentTarget != null)
@@ -384,7 +470,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
           base.AddToCompositeSet(this.dataSetTarget, composites);
           base.AddToCompositeSet(this.keyDescriptorValuesTarget, composites);
           base.AddToCompositeSet(this.reportPeriodTarget, composites);
-          base.AddToCompositeSet(this.identifiableTarget, composites);
+          base.AddToCompositeSet(this._identifiableTarget, composites);
           return composites;
       }
 

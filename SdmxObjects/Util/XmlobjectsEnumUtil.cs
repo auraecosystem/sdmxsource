@@ -441,20 +441,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
             }
         }
 
+
         /// <summary>
-        /// The get sdmx structure type v 20.
+        /// Gets the type of the SDMX representation.
         /// </summary>
-        /// <param name="enumType">
-        /// The enum type. 
-        /// </param>
-        /// <returns>
-        /// The <see cref="SdmxStructureType"/> . 
-        /// </returns>
-        /// ///
-        /// <exception cref="SdmxNotImplementedException">
-        /// Throws Unsupported Exception.
-        /// </exception>
-        public static SdmxStructureType GetSdmxStructureTypeV20(string enumType)
+        /// <param name="enumType">Type of the ENUM.</param>
+        /// <returns></returns>
+        /// <exception cref="SdmxNotImplementedException"><paramref name="enumType"/> not supported.</exception>
+        public static SdmxStructureType GetSdmxRepresentationType(string enumType)
         {
             switch (enumType)
             {
@@ -464,6 +458,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                     return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList);
                 case RepresentationTypeTypeConstants.OrganisationScheme:
                     return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme);
+                default:
+                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, enumType);
+            }
+        }
+
+
+        /// <summary>
+        /// Gets the SDMX structure type SDMX V20.
+        /// </summary>
+        /// <param name="enumType">Type of the ENUM.</param>
+        /// <returns>
+        /// The <see cref="SdmxStructureType"/>
+        /// </returns>
+        /// <exception cref="SdmxNotImplementedException"><paramref name="enumType"/> not supported.</exception>
+        public static SdmxStructureType GetSdmxStructureTypeV20(string enumType)
+        {
+            switch (enumType)
+            {
+                case RepresentationSchemeTypeTypeConstants.Category:
+                    return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme);
+                case RepresentationSchemeTypeTypeConstants.Codelist:
+                    return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList);
+                case RepresentationSchemeTypeTypeConstants.Organisation:
+                    return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme);
+                case RepresentationSchemeTypeTypeConstants.Concept:
+                    return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme);
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, enumType);
             }

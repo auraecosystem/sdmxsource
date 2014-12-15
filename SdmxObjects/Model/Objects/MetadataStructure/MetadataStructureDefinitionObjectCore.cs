@@ -228,6 +228,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             Log.Debug("Building IMetadataStructureDefinitionObject from 2.0 SDMX");
             try
             {
+                // add any Target Identifier as MetadataTarget
+                var targetIdentifiers = metadataStructureDefinition.TargetIdentifiers;
+                if (targetIdentifiers != null)
+                {
+                    IMetadataTarget fullTarget = null;
+                    if (targetIdentifiers.FullTargetIdentifier != null)
+                    {
+                        fullTarget = new MetadataTargetCore(targetIdentifiers.FullTargetIdentifier, this);
+                        this.metadataTarget.Add(fullTarget);
+                    }
+
+                    if (targetIdentifiers.PartialTargetIdentifier != null)
+                    {
+                        foreach (var partialTargetIdentifierType in targetIdentifiers.PartialTargetIdentifier)
+                        {
+                            this.metadataTarget.Add(new MetadataTargetCore(partialTargetIdentifierType,fullTarget,this));
+                        }
+                    }
+                }
+
                 // FUNC 2.1 do we support backward compatability here???
                 if (metadataStructureDefinition.ReportStructure != null)
                 {
