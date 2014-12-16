@@ -16,6 +16,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -236,7 +237,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                         var schemaType = XmlobjectsEnumUtil.GetSdmxStructureTypeV20(currentIdentifier.RepresentationScheme.representationSchemeType1);
 
                         // Only on .NET
-                        var version = currentIdentifier.RepresentationScheme.RepresentationSchemeVersionEstat;
+                        var version = currentIdentifier.RepresentationScheme.RepresentationSchemeVersionEstat ?? MaintainableObject.DefaultVersion;
 
                         var representation = new RepresentationMutableCore();
                         var representationRef = new StructureReferenceImpl(new MaintainableRefObjectImpl(agency, id, version), schemaType);

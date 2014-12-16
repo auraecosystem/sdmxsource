@@ -646,5 +646,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         }
 
         #endregion
+
+        /// <summary>
+        /// Gets the type of the SDMX representation scheme.
+        /// </summary>
+        /// <param name="structureType">Type of the structure.</param>
+        /// <returns>The SDMX v2.0 representation scheme type.</returns>
+        public static string GetSdmxRepresentationSchemeType(SdmxStructureType structureType)
+        {
+            switch (structureType.EnumType)
+            {
+                case SdmxStructureEnumType.CategoryScheme:
+                    return RepresentationSchemeTypeTypeConstants.Category;
+                    case SdmxStructureEnumType.CodeList:
+                    return RepresentationSchemeTypeTypeConstants.Codelist;
+                    case SdmxStructureEnumType.ConceptScheme:
+                    return RepresentationSchemeTypeTypeConstants.Concept;
+                    case SdmxStructureEnumType.OrganisationUnitScheme:
+                    case SdmxStructureEnumType.DataProviderScheme:
+                    case SdmxStructureEnumType.DataConsumerScheme:
+                    case SdmxStructureEnumType.AgencyScheme:
+                    return RepresentationSchemeTypeTypeConstants.Organisation;
+                    default: throw new SdmxNotImplementedException(ExceptionCode.Unsupported, structureType);
+            }   
+        }
     }
 }

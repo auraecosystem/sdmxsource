@@ -42,6 +42,7 @@
     <Compile Include="common\ActionTypeConstants.cs" />
     <Compile Include="structure\AttributeType.cs" />
     <Compile Include="structure\CrossSectionalMeasureType.cs" />
+    <Compile Include="structure\MetadataAttributeType.cs" />
     <Compile Include="structure\PrimaryMeasureType.cs" />
     <Compile Include="structure\RepresentationSchemeType.cs" />
     <Compile Include="structure\RepresentationSchemeTypeTypeConstants.cs" />

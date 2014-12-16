@@ -192,11 +192,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 metadataAttribute.Annotations, 
                 metadataAttribute.TextFormat, 
                 metadataAttribute.representationSchemeAgency, 
-                metadataAttribute.representationScheme, 
-                null, 
+                metadataAttribute.representationScheme,
+                metadataAttribute.RepresentationSchemeVersionEstat, 
                 metadataAttribute.conceptSchemeAgency, 
                 metadataAttribute.conceptSchemeRef, 
-                metadataAttribute.conceptVersion, 
+                GetConceptSchemeVersion(metadataAttribute), 
                 metadataAttribute.conceptAgency, 
                 metadataAttribute.conceptRef, 
                 parent)
@@ -404,6 +404,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
           return composites;
       }
 
+      /// <summary>
+      /// Returns concept scheme version. It tries to detect various conventions
+      /// </summary>
+      /// <param name="attributeType">
+      /// The attribute Type.
+      /// </param>
+      /// <returns>
+      /// The concept scheme version; otherwise null
+      /// </returns>
+      private static string GetConceptSchemeVersion(Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.MetadataAttributeType attributeType)
+      {
+          if (!string.IsNullOrWhiteSpace(attributeType.conceptVersion))
+          {
+              return attributeType.conceptVersion;
+          }
+
+          if (!string.IsNullOrWhiteSpace(attributeType.ConceptSchemeVersionEstat))
+          {
+              return attributeType.ConceptSchemeVersionEstat;
+          }
+
+          var extDimension = attributeType as Org.Sdmx.Resources.SdmxMl.Schemas.V20.extension.structure.MetadataAttributeType;
+          if (extDimension != null && !string.IsNullOrWhiteSpace(extDimension.conceptSchemeVersion))
+          {
+              return extDimension.conceptSchemeVersion;
+          }
+
+          return null;
+      }
         #endregion
     }
 }
