@@ -72,7 +72,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/QueryStructureRequestDataflowCodelist.xml")]
         [TestCase("tests/v20/QueryStructureResponse.xml")]
         [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0.xml", ExpectedException = typeof(MaintainableObjectException))]
-        [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0-correct.xml", ExpectedException = typeof(SdmxNotImplementedException))]
+        [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0-correct.xml")]
         [TestCase("tests/v20/SDMX_Query_Type_A_NO_TRANS.xml", ExpectedException = typeof(ArgumentException))]
         [TestCase("tests/v20/SubmitProvisioningRequest.xml")]
         [TestCase("tests/v20/SubmitProvisioningResponse.xml")]
