@@ -105,7 +105,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         private void WriteCodeRef(ICodeRefMutableObject codeRef)
         {
             this.WriteStartElement(this.DefaultNS, ElementNameTable.CodeRef);
-            this.TryToWriteElement(this.DefaultNS, ElementNameTable.URN, codeRef.Urn);
+            // this.TryToWriteElement(this.DefaultNS, ElementNameTable.URN, codeRef.Urn);
             this.TryToWriteElement(this.DefaultNS, ElementNameTable.CodelistAliasRef, codeRef.CodelistAliasRef);
             this.TryToWriteElement(this.DefaultNS, ElementNameTable.CodeID, codeRef.Id);
         }
