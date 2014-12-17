@@ -149,19 +149,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             Log.Debug("Building IMetadataStructureDefinitionObject from 2.1 SDMX");
             try
             {
-                if (metadataStructure.Grouping != null)
+                if (metadataStructure.MetadataStructureComponents != null)
                 {
-                    if (metadataStructure.Grouping.ComponentList != null)
+                    if (metadataStructure.MetadataStructureComponents.MetadataTarget != null)
                     {
-                        foreach (MetadataTarget currentMetadataTarget in metadataStructure.Grouping.ComponentList)
+                        foreach (MetadataTarget currentMetadataTarget in metadataStructure.MetadataStructureComponents.MetadataTarget)
                         {
                             this.metadataTarget.Add(new MetadataTargetCore(currentMetadataTarget.Content, this));
                         }
                     }
 
-                    if (metadataStructure.Grouping.ComponentList != null)
+                    if (metadataStructure.MetadataStructureComponents.ReportStructure != null)
                     {
-                        foreach (ReportStructure currentRs in metadataStructure.Grouping.ComponentList)
+                        foreach (ReportStructure currentRs in metadataStructure.MetadataStructureComponents.ReportStructure)
                         {
                             this.reportStructures.Add(new ReportStructureCore(this, currentRs.Content));
                         }
