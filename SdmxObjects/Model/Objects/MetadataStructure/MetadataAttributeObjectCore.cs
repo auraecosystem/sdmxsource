@@ -142,6 +142,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 {
                     this.maxOccurs = Convert.ToInt32(res);
                 }
+                else
+                {
+                    this.maxOccurs = null; // unbounded 
+                }
             }
 
             if (metadataAttribute.isPresentational)
@@ -247,11 +251,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             get
             {
-                if (this.maxOccurs == null)
-                {
-                    return new int() /* was: null */;
-                }
-
                 return this.maxOccurs;
             }
         }
