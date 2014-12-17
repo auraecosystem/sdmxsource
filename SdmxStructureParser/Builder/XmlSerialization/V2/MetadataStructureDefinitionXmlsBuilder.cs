@@ -9,17 +9,14 @@
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
     using System.Collections.Generic;
-    using System.Resources;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers;
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
 
@@ -173,7 +170,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                     builtObj.ReportStructure.Add(this._reportStructureXmlBuilder.Build(reportStructure));
                 }
             }
-            
+
             // needs to be last in .NET
             if (this.HasAnnotations(buildFrom))
             {
@@ -185,6 +182,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
         #endregion
 
+        /// <summary>
+        /// Builds the partial target identifier.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <returns>
+        /// The <see cref="PartialTargetIdentifierType"/>
+        /// </returns>
         private PartialTargetIdentifierType BuildPartialTargetIdentifier(IMetadataTarget buildFrom)
         {
             var builtObj = new PartialTargetIdentifierType();
@@ -285,7 +289,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             if (buildFrom.ReferencedStructureType != null)
             {
-                var targetObjectClass = buildFrom.ReferencedStructureType == SdmxStructureEnumType.TimeDimension ? SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension) : buildFrom.ReferencedStructureType;
+                var targetObjectClass = buildFrom.ReferencedStructureType == SdmxStructureEnumType.TimeDimension
+                                            ? SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension)
+                                            : buildFrom.ReferencedStructureType;
 
                 builtObj.TargetObjectClass = XmlobjectsEnumUtil.GetSdmxObjectIdType(targetObjectClass);
             }
@@ -321,3 +327,4 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             return builtObj;
         }
     }
+}

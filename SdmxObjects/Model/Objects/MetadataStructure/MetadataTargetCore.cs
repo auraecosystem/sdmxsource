@@ -47,9 +47,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         private readonly IDataSetTarget dataSetTarget;
 
         /// <summary>
-        ///   The iidentifiable target.
+        ///   The identifiable target.
         /// </summary>
-        private readonly IList<IIdentifiableTarget> _identifiableTarget;
+        private readonly IList<IIdentifiableTarget> _identifiableTarget = new List<IIdentifiableTarget>();
 
         /// <summary>
         ///   The ikey descriptor values target.
@@ -83,7 +83,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         public MetadataTargetCore(IIdentifiableObject parent, IMetadataTargetMutableObject itemMutableObject)
             : base(itemMutableObject, parent)
         {
-            this._identifiableTarget = new List<IIdentifiableTarget>();
             if (itemMutableObject.ConstraintContentTarget != null)
             {
                 this.constraintContentTarget = new ConstraintContentTargetCore(this, itemMutableObject.ConstraintContentTarget);
@@ -141,7 +140,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         protected internal MetadataTargetCore(MetadataTargetType metadataTarget, IMetadataStructureDefinitionObject parent)
             : base(metadataTarget, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataTarget), parent)
         {
-            this._identifiableTarget = new List<IIdentifiableTarget>();
             if (ObjectUtil.ValidCollection(metadataTarget.KeyDescriptorValuesTarget))
             {
                 if (metadataTarget.KeyDescriptorValuesTarget.Count > 1)
@@ -247,7 +245,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 
                     if (currentIdentifier.TargetObjectClass != null)
                     {
-                        identifiableTarget.ReferencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureTypeV20(currentIdentifier.TargetObjectClass);
+                        identifiableTarget.ReferencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureType(currentIdentifier.TargetObjectClass);
                     }
 
                     this._identifiableTarget.Add(new IdentifiableTargetCore(identifiableTarget, this));

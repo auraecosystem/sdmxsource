@@ -288,6 +288,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                     return ObjectIDTypeConstants.StructureMap;
                 case SdmxStructureEnumType.StructureSet:
                     return ObjectIDTypeConstants.StructureSet;
+                case SdmxStructureEnumType.MetadataTarget:
+                    return ObjectIDTypeConstants.FullTargetIdentifier; // It could be PartialTargetIdentifier.
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, structureType.EnumType);
             }
@@ -436,6 +438,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                     return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureMap);
                 case ObjectIDTypeConstants.StructureSet:
                     return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureSet);
+                case ObjectIDTypeConstants.FullTargetIdentifier:
+                case ObjectIDTypeConstants.PartialTargetIdentifier:
+                    return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataTarget);
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, enumType);
             }

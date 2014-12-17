@@ -392,12 +392,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                     ExceptionCode.Unsupported, "Content Constraint at SMDX v2.0 - please use SDMX v2.1");
             }
 
-            if (metadataStructureDefinitionObjects.Count > 0)
-            {
-                throw new SdmxNotImplementedException(
-                    ExceptionCode.Unsupported, "Metadata Structure Definition at SMDX v2.0 - please use SDMX v2.1");
-            }
-
             return doc;
         }
 

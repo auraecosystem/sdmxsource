@@ -241,7 +241,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure
         public const string StructureSet = "StructureSet";
 
         /// <summary>
-        /// The xs data set.
+        /// The XS data set.
         /// </summary>
         public const string XSDataSet = "XSDataSet";
 
