@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// Throws Validate exception.
         /// </exception>
         public IdentifiableTargetCore(IIdentifiableTargetMutableObject itemMutableObject, IMetadataTarget parent)
-            : base(itemMutableObject, parent)
+            : base(itemMutableObject, parent, false)
         {
             this.referencedStructureType = itemMutableObject.ReferencedStructureType;
             try
@@ -204,11 +204,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 throw new SdmxSemmanticException("Identifiable target is missing Target CategorisationStructure Type (objectType)");
             }
-        }
-
-        protected new void ValidateComponetReference()
-        {
-            //DO NOTHING
         }
 
         #endregion
