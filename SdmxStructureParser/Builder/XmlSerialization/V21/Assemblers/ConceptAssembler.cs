@@ -44,21 +44,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             // Populate it from inherited super
             this.AssembleNameable(assembleInto, assembleFrom);
 
-            if (assembleFrom.CoreRepresentation != null)
-            {
-                var representationType = new ConceptRepresentation();
-                assembleInto.CoreRepresentation = representationType;
-                _representationXmlBuilder.Assemble(representationType, assembleFrom.CoreRepresentation);
-            }
-
-            string value = assembleFrom.ParentConcept;
-            if (!string.IsNullOrWhiteSpace(value))
+            string parentConcept = assembleFrom.ParentConcept;
+            if (!string.IsNullOrWhiteSpace(parentConcept))
             {
                 var parent = new LocalConceptReferenceType();
                 assembleInto.SetTypedParent(parent);
                 var xref = new LocalConceptRefType();
                 parent.SetTypedRef(xref);
                 xref.id = assembleFrom.ParentConcept;
+            }
+
+            if (assembleFrom.CoreRepresentation != null)
+            {
+                var representationType = new ConceptRepresentation();
+                assembleInto.CoreRepresentation = representationType;
+                _representationXmlBuilder.Assemble(representationType, assembleFrom.CoreRepresentation);
             }
         }
 
