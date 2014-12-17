@@ -178,6 +178,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             string objIdEnum = XmlobjectsEnumUtil.BuildV21(this.referencedStructureType);
             this.referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureTypeV21(objIdEnum);
 
+            if (this.LocalRepresentation == null)
+            {
+                // Create a Local Representation if one doesn't exist. The schema insists on there being an Identifiable Reference
+                ITextFormatMutableObject textFormatMutable = new TextFormatMutableCore();
+                textFormatMutable.TextType = TextType.GetFromEnum(TextEnumType.IdentifiableReference);
+                IRepresentationMutableObject representationMutable = new RepresentationMutableCore();
+                representationMutable.TextFormat = textFormatMutable;
+                this.LocalRepresentation = new RepresentationCore(representationMutable, this);
+                return;
+            }
+
             if (this.LocalRepresentation.Representation == null)
             {
                 // Create a local representation if one doesn't exist. The schema insists on there being an Identifiable Reference 
