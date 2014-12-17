@@ -398,6 +398,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
                     return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider);
                 case ObjectIDTypeConstants.DataSet:
                     return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataset);
+                case ObjectIDTypeConstants.TimeDimension:
+                    return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TimeDimension);
                 case ObjectIDTypeConstants.Dimension:
                     return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension);
                 case ObjectIDTypeConstants.GroupKeyDescriptor:
