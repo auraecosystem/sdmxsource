@@ -272,7 +272,7 @@ namespace SdmxStructureParserTests
             Trace.WriteLine(string.Format(CultureInfo.InvariantCulture, "To immutable {0} took {1}", countStr, sw.Elapsed));
             CollectionAssert.IsNotEmpty(immutableInstance.Items);
             sw.Restart();
-            using (FileStream writer = File.OpenWrite(output))
+            using (FileStream writer = File.Create(output))
             {
                 writingManager.WriteStructure(immutableInstance, new HeaderImpl("ZZ9", "ZZ9"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), writer);
             }
