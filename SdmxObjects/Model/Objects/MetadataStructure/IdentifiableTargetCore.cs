@@ -176,7 +176,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             // Sanity Check, make sure we can build both ways
             string objIdEnum = XmlobjectsEnumUtil.BuildV21(this.referencedStructureType);
-            this.referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureType(objIdEnum);
+            this.referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureTypeV21(objIdEnum);
 
             if (this.LocalRepresentation.Representation == null)
             {
