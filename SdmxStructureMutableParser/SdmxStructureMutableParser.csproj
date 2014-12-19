@@ -69,6 +69,7 @@
     <Compile Include="Engine\V2\DataStructureWriterV2.cs" />
     <Compile Include="Engine\V2\HierarchicalCodeListReaderV2.cs" />
     <Compile Include="Engine\V2\HierarchicalCodeListWriterV2.cs" />
+    <Compile Include="Engine\V2\MetadataStructureReaderV2.cs" />
     <Compile Include="Engine\V2\QueryStructureRequestReaderV2.cs" />
     <Compile Include="Engine\V2\QueryStructureRequestWriterV2.cs" />
     <Compile Include="Engine\V2\QueryStructureResponseReaderV2.cs" />

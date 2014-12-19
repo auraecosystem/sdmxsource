@@ -232,7 +232,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     {
                         var id = currentIdentifier.RepresentationScheme.representationScheme;
                         var agency = currentIdentifier.RepresentationScheme.representationSchemeAgency;
-                        var schemaType = XmlobjectsEnumUtil.GetSdmxStructureTypeV20(currentIdentifier.RepresentationScheme.representationSchemeType1);
+                        var schemaType = XmlobjectsEnumUtil.GetSdmxStructureTypeFromRepresentationSchemeTypeV20(currentIdentifier.RepresentationScheme.representationSchemeType1);
 
                         // Only on .NET
                         var version = currentIdentifier.RepresentationScheme.RepresentationSchemeVersionEstat ?? MaintainableObject.DefaultVersion;

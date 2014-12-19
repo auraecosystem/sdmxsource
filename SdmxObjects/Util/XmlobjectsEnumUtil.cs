@@ -472,14 +472,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
 
 
         /// <summary>
-        /// Gets the SDMX structure type SDMX V20.
+        /// Gets the SDMX structure type from representation scheme type V20.
         /// </summary>
         /// <param name="enumType">Type of the ENUM.</param>
-        /// <returns>
-        /// The <see cref="SdmxStructureType"/>
-        /// </returns>
-        /// <exception cref="SdmxNotImplementedException"><paramref name="enumType"/> not supported.</exception>
-        public static SdmxStructureType GetSdmxStructureTypeV20(string enumType)
+        /// <returns>The <see cref="SdmxStructureType" /></returns>
+        /// <exception cref="SdmxNotImplementedException"><paramref name="enumType" /> not supported.</exception>
+        public static SdmxStructureType GetSdmxStructureTypeFromRepresentationSchemeTypeV20(string enumType)
         {
             switch (enumType)
             {
