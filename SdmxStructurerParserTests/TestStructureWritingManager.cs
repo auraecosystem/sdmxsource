@@ -145,8 +145,6 @@ namespace SdmxStructureParserTests
         /// </summary>
         /// <param name="file">The file.</param>
         [TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME_annotations.xml")]
-        [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0-correct.xml")]
-        [TestCase("tests/v20/ESTAT+ESMS_MSD+2.2.xml")]
         [TestCase("tests/v20/CENSAGR_CAPOAZ_GEN+IT1+1.3.xml")]
         [TestCase("tests/v20/EGR_1_TS+ESTAT+1.4.xml")]
         [TestCase("tests/v20/CENSUSHUB+ESTAT+1.1_alllevels.xml")]

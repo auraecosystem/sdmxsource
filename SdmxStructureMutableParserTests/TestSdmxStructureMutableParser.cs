@@ -147,6 +147,49 @@ namespace SdmxStructureMutableParserTests
         }
 
         /// <summary>
+        /// Test unit for <see cref="StructureReaderV2" />
+        /// </summary>
+        /// <param name="file">The file.</param>
+        /// <param name="expectedNumberOfMaintainable">The expected number of maintainable.</param>
+        [Test]
+        [TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME.xml", 12)]
+        [TestCase("tests/v20/CATEGORY_SCHEME_ESTAT_DATAFLOWS_SCHEME_annotations.xml", 12)]
+        [TestCase("tests/v20/CENSUSHUB+ESTAT+1.1_alllevels.xml", 6)]
+        [TestCase("tests/v20/CL_SEX_v1.1.xml", 1)]
+        [TestCase("tests/v20/ESTAT+DEMOGRAPHY+2.1.xml", 11)]
+        [TestCase("tests/v20/ESTAT+HCL_SAMPLE+2.0.xml",  1)]
+        [TestCase("tests/v20/ESTAT+HCL_SAMPLE_NZ+2.1.xml", 1)]
+        [TestCase("tests/v20/ESTAT+SSTSCONS_PROD_M+2.0.xml", 2)]
+        [TestCase("tests/v20/ESTAT+STS+2.0.xml", 18)]
+        [TestCase("tests/v20/ESTAT+TESTLEVELS+1.0.xml", 1)]
+        [TestCase("tests/v20/ESTAT_CPI_v1.0.xml", 16)]
+        [TestCase("tests/v20/CENSAGR_CAPOAZ_GEN+IT1+1.3.xml", 22)]
+        [TestCase("tests/v20/EGR_1_TS+ESTAT+1.4.xml", 14)]
+        [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0-correct.xml", 13)]
+        [TestCase("tests/v20/ESTAT+ESMS_MSD+2.2.xml", 15)]
+        [TestCase("tests/v20/validation-error-structure.xml", 0, ExpectedException = typeof(XmlSchemaValidationException))]
+        [TestCase("tests/v20/not_well_formed-structure.xml", 0, ExpectedException = typeof(XmlException))]
+        public void TestStructureReaderV2(string file, int expectedNumberOfMaintainable)
+        {
+            var structureReader = new StructureReaderV2();
+            var fileInfo = new FileInfo(file);
+            XmlReaderSettings settings = XMLParser.GetSdmxXmlReaderSettings(SdmxSchemaEnumType.VersionTwo);
+            settings.ValidationEventHandler += OnValidationEventHandler;
+            using (FileStream stream = fileInfo.OpenRead())
+            {
+                settings.NameTable = NameTableCache.Instance.NameTable;
+                using (XmlReader reader = XmlReader.Create(stream, settings))
+                {
+                    IMutableObjects mutableObjects = structureReader.Read(reader);
+                    Assert.NotNull(mutableObjects);
+                    ISdmxObjects structure = mutableObjects.ImmutableObjects;
+                    Assert.NotNull(structure);
+                    Assert.AreEqual(expectedNumberOfMaintainable, structure.GetAllMaintainables().Count);
+                }
+            }
+        }
+
+        /// <summary>
         /// Test unit for <see cref="StructureReaderV2"/>
         /// </summary>
         /// <param name="file">
@@ -168,7 +211,7 @@ namespace SdmxStructureMutableParserTests
         [TestCase("tests/v20/EGR_1_TS+ESTAT+1.4.xml")]
         [TestCase("tests/v20/validation-error-structure.xml", ExpectedException = typeof(XmlSchemaValidationException))]
         [TestCase("tests/v20/not_well_formed-structure.xml", ExpectedException = typeof(XmlException))]
-        public void TestStructureReaderV2(string file)
+        public void TestStructureReaderWriteV2(string file)
         {
             var structureReader = new StructureReaderV2();
             var fileInfo = new FileInfo(file);
