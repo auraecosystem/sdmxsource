@@ -797,7 +797,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             {
                 mutableReader = new HierarchicalCodeListReaderV2(this.Namespaces);
             }
-            else if (NameTableCache.IsElement(localName, ElementNameTable.MetadataStructureDefinition))
+            else if (NameTableCache.IsElement(localName, ElementNameTable.MetadataStructureDefinitions))
             {
                 mutableReader = new MetadataStructureReaderV2(this.Namespaces);
             }

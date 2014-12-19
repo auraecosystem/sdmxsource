@@ -19,14 +19,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
@@ -37,7 +32,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     public class MetadataStructureReaderV2 : StructureReaderBaseV20
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureReaderBaseV20"/> class.
+        /// Initializes a new instance of the <see cref="MetadataStructureReaderV2"/> class. 
         /// </summary>
         /// <param name="namespaces">
         /// The namespaces.
@@ -62,7 +57,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         protected override ElementActions HandleTopLevel(IMutableObjects parent, object localName)
         {
             ElementActions actions = null;
-            if (NameTableCache.IsElement(localName, ElementNameTable.MetadataStructure))
+            if (NameTableCache.IsElement(localName, ElementNameTable.MetadataStructureDefinition))
             {
                 var codelist = new MetadataStructureDefinitionMutableCore();
                 ParseAttributes(codelist, this.Attributes);
@@ -95,6 +90,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                     break;
                 default:
                     component.MinOccurs = 0;
+                    break;
             }
 
             // code list attributes
@@ -122,7 +118,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </returns>
         private ElementActions HandleChildElements(MetadataStructureDefinitionMutableCore parent, object localName)
         {
-            ElementActions actions = ElementActions.Empty;
+            ElementActions actions = null;
             if (NameTableCache.IsElement(localName, ElementNameTable.TargetIdentifiers))
             {
                 actions = this.BuildElementActions(parent, this.HandleChildElements, DoNothing);
@@ -180,6 +176,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 parent.MetadataAttributes.Add(attribute);
                 return this.AddAnnotableAction(attribute, this.HandleChildElements, DoNothing);
             }
+
+            return null;
         }
 
         /// <summary>
@@ -250,7 +248,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 return this.AddAnnotableAction(identifiableTarget, this.HandleChildElements, this.HandleTextChildElement);
             }
             
-            return ElementActions.Empty;
+            return null;
         }
 
         /// <summary>
@@ -266,6 +264,12 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
         }
 
+        /// <summary>
+        /// Handles the child elements.
+        /// </summary>
+        /// <param name="parent">The parent.</param>
+        /// <param name="elementLocalName">Name of the element local.</param>
+        /// <returns>The <see cref="StructureReaderBaseV20.ElementActions"/></returns>
         private ElementActions HandleChildElements(IIdentifiableTargetMutableObject parent, object elementLocalName)
         {
             if (NameTableCache.IsElement(elementLocalName, ElementNameTable.RepresentationScheme))
@@ -284,7 +288,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 parent.Representation.Representation = new StructureReferenceImpl(agency, id, version, structureType);
             }
 
-            return ElementActions.Empty;
+            return null;
         }
     }
 }
