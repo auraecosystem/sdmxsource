@@ -82,6 +82,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/SubmitStructureRequest.xml")]
         [TestCase("tests/v20/SubmitStructureResponse.xml")]
         [TestCase("tests/v20/response.xml")]
+        [TestCase("tests/v20/WRDOP+US_WAWA+1.7.xml")]
         [TestCase("tests/v20/SubmitSubscriptionRequest.xml", ExpectedException = typeof(SdmxNotImplementedException))] // unsuported schema version 2
         [TestCase("tests/v20/SubmitSubscriptionResponse.xml", ExpectedException = typeof(SdmxNotImplementedException))] // unsuported schema version 2
         [TestCase("tests/v20/ESTAT+ESMS_MSD+2.2.xml")]
@@ -96,6 +97,32 @@ namespace SdmxStructureParserTests
                 Assert.NotNull(structureBeans);
             }
         }
+
+        /// <summary>
+        /// Tests the i structure parsing manager V20 code time dimension.
+        /// </summary>
+        /// <param name="file">The file.</param>
+        /// <param name="expectedAgency">The expected agency.</param>
+        /// <param name="expectedId">The expected identifier.</param>
+        /// <param name="expectedVersion">The expected version.</param>
+        [TestCase("tests/v20/WRDOP+US_WAWA+1.7.xml", "US_WAWA", "CL_ROK", "1.6")]
+        public void TestIStructureParsingManagerV20CodeTimeDimension(string file, string expectedAgency, string expectedId, string expectedVersion)
+        {
+            IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwo);
+            using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
+                Assert.NotNull(structureWorkspace);
+                ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
+                Assert.NotNull(structureBeans);
+                var timeDimension = structureBeans.DataStructures.First().TimeDimension;
+                Assert.IsTrue(timeDimension.HasCodedRepresentation());
+                Assert.AreEqual(expectedAgency, timeDimension.Representation.Representation.AgencyId);
+                Assert.AreEqual(expectedId, timeDimension.Representation.Representation.MaintainableId);
+                Assert.AreEqual(expectedVersion, timeDimension.Representation.Representation.Version);
+            }
+        }
+
 
         /// <summary>
         /// The test i structure parsing manager v 21.
@@ -248,6 +275,7 @@ namespace SdmxStructureParserTests
         /// <param name="count">
         /// The count.
         /// </param>
+        [TestCase(100)]
         [TestCase(10000)]
         [TestCase(100000)]
         [TestCase(1000000, Ignore = true)]
@@ -274,7 +302,7 @@ namespace SdmxStructureParserTests
             Trace.WriteLine(string.Format(CultureInfo.InvariantCulture, "To immutable {0} took {1}", countStr, sw.Elapsed));
             CollectionAssert.IsNotEmpty(immutableInstance.Items);
             sw.Restart();
-            using (FileStream writer = File.OpenWrite(output))
+            using (FileStream writer = File.Create(output))
             {
                 writingManager.WriteStructure(immutableInstance, new HeaderImpl("ZZ9", "ZZ9"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument)), writer);
             }
