@@ -149,19 +149,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             Log.Debug("Building IMetadataStructureDefinitionObject from 2.1 SDMX");
             try
             {
-                if (metadataStructure.Grouping != null)
+                if (metadataStructure.MetadataStructureComponents != null)
                 {
-                    if (metadataStructure.Grouping.ComponentList != null)
+                    if (metadataStructure.MetadataStructureComponents.MetadataTarget != null)
                     {
-                        foreach (MetadataTarget currentMetadataTarget in metadataStructure.Grouping.ComponentList)
+                        foreach (MetadataTarget currentMetadataTarget in metadataStructure.MetadataStructureComponents.MetadataTarget)
                         {
                             this.metadataTarget.Add(new MetadataTargetCore(currentMetadataTarget.Content, this));
                         }
                     }
 
-                    if (metadataStructure.Grouping.ComponentList != null)
+                    if (metadataStructure.MetadataStructureComponents.ReportStructure != null)
                     {
-                        foreach (ReportStructure currentRs in metadataStructure.Grouping.ComponentList)
+                        foreach (ReportStructure currentRs in metadataStructure.MetadataStructureComponents.ReportStructure)
                         {
                             this.reportStructures.Add(new ReportStructureCore(this, currentRs.Content));
                         }
@@ -228,6 +228,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             Log.Debug("Building IMetadataStructureDefinitionObject from 2.0 SDMX");
             try
             {
+                // add any Target Identifier as MetadataTarget
+                var targetIdentifiers = metadataStructureDefinition.TargetIdentifiers;
+                if (targetIdentifiers != null)
+                {
+                    IMetadataTarget fullTarget = null;
+                    if (targetIdentifiers.FullTargetIdentifier != null)
+                    {
+                        fullTarget = new MetadataTargetCore(targetIdentifiers.FullTargetIdentifier, this);
+                        this.metadataTarget.Add(fullTarget);
+                    }
+
+                    if (targetIdentifiers.PartialTargetIdentifier != null)
+                    {
+                        foreach (var partialTargetIdentifierType in targetIdentifiers.PartialTargetIdentifier)
+                        {
+                            this.metadataTarget.Add(new MetadataTargetCore(partialTargetIdentifierType,fullTarget,this));
+                        }
+                    }
+                }
+
                 // FUNC 2.1 do we support backward compatability here???
                 if (metadataStructureDefinition.ReportStructure != null)
                 {

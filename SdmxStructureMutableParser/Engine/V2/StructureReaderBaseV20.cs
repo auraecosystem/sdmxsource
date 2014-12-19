@@ -439,6 +439,44 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
         /// <summary>
         /// Adds a <see cref="ElementActions"/> to the stack which is executed at <see cref="ReadContents"/>
+        ///     for a <see cref="INameableMutableObject"/> with default actions together with <paramref name="action"/> and
+        ///     <paramref name="textAction"/>
+        /// </summary>
+        /// <param name="parent">
+        /// The parent.
+        /// </param>
+        /// <param name="action">
+        /// The action.
+        /// </param>
+        /// <param name="textAction">
+        /// The simple element action
+        /// </param>
+        /// <typeparam name="T">
+        /// The type of <paramref name="parent"/>
+        /// </typeparam>
+        /// <returns>
+        /// The <see cref="ElementActions"/>.
+        /// </returns>
+        protected ElementActions AddAnnotableAction<T>(T parent, Func<T, object, ElementActions> action, Action<T, object> textAction) where T : IAnnotableMutableObject
+        {
+            if (action == null)
+            {
+                throw new ArgumentNullException("action");
+            }
+
+            if (textAction == null)
+            {
+                throw new ArgumentNullException("textAction");
+            }
+
+            Func<object, ElementActions> complexAction = BuildAction(parent, this.HandleAnnotableChildElements, action);
+            Action<object> simpleAction = BuildSimpleAction(parent, textAction);
+            var elementActions = new ElementActions(complexAction, simpleAction);
+            return elementActions;
+        }
+
+        /// <summary>
+        /// Adds a <see cref="ElementActions"/> to the stack which is executed at <see cref="ReadContents"/>
         ///     for a <see cref="IReferenceInfo"/> with default actions together with <paramref name="action"/> and
         ///     <paramref name="textAction"/>
         ///     .
@@ -759,6 +797,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             {
                 mutableReader = new HierarchicalCodeListReaderV2(this.Namespaces);
             }
+            else if (NameTableCache.IsElement(localName, ElementNameTable.MetadataStructureDefinitions))
+            {
+                mutableReader = new MetadataStructureReaderV2(this.Namespaces);
+            }
             else
             {
                 return null;
@@ -1048,6 +1090,31 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                     this._simpleAction(localName);
                 }
             }
+        }
+
+        /// <summary>
+        /// Parses the component concept attributes.
+        /// </summary>
+        /// <param name="component">The component.</param>
+        /// <param name="attributes">The attributes.</param>
+        /// <returns>The concept Reference</returns>
+        protected static string ParseComponentConceptAttributes(IComponentMutableObject component, IDictionary<string, string> attributes)
+        {
+            // concepts attributes
+            string conceptRef = Helper.TrySetFromAttribute(attributes, AttributeNameTable.conceptRef, string.Empty);
+
+            string conceptSchemeAgency = Helper.TrySetFromAttribute(attributes, AttributeNameTable.conceptSchemeAgency, string.Empty);
+            string conceptSchemeVersion = Helper.TrySetFromAttribute(attributes, AttributeNameTable.conceptSchemeVersion, string.Empty);
+            if (string.IsNullOrWhiteSpace(conceptSchemeVersion))
+            {
+                conceptSchemeVersion = Helper.TrySetFromAttribute(attributes, AttributeNameTable.conceptVersion, string.Empty);
+            }
+
+            string conceptSchemeRef = Helper.TrySetFromAttribute(attributes, AttributeNameTable.conceptSchemeRef, string.Empty);
+
+            component.ConceptRef = new StructureReferenceImpl(conceptSchemeAgency, conceptSchemeRef, conceptSchemeVersion, SdmxStructureEnumType.Concept, conceptRef);
+
+            return conceptRef;
         }
     }
 }

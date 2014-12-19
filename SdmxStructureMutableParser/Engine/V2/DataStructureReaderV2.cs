@@ -276,19 +276,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private static void ParseComponentBaseAttributes(ICrossSectionalDataStructureMutableObject parent, IComponentMutableObject component, IDictionary<string, string> attributes)
         {
-            // concepts attributes
-            string conceptRef = Helper.TrySetFromAttribute(attributes, AttributeNameTable.conceptRef, string.Empty);
-
-            string conceptSchemeAgency = Helper.TrySetFromAttribute(attributes, AttributeNameTable.conceptSchemeAgency, string.Empty);
-            string conceptSchemeVersion = Helper.TrySetFromAttribute(attributes, AttributeNameTable.conceptSchemeVersion, string.Empty);
-            if (string.IsNullOrWhiteSpace(conceptSchemeVersion))
-            {
-                conceptSchemeVersion = Helper.TrySetFromAttribute(attributes, AttributeNameTable.conceptVersion, string.Empty);
-            }
-
-            string conceptSchemeRef = Helper.TrySetFromAttribute(attributes, AttributeNameTable.conceptSchemeRef, string.Empty);
-
-            component.ConceptRef = new StructureReferenceImpl(conceptSchemeAgency, conceptSchemeRef, conceptSchemeVersion, SdmxStructureEnumType.Concept, conceptRef);
+            var conceptRef = ParseComponentConceptAttributes(component, attributes);
 
             // code list attributes
             string codelist = Helper.TrySetFromAttribute(attributes, AttributeNameTable.codelist, string.Empty);

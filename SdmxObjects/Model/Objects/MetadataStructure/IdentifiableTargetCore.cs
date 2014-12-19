@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// Throws Validate exception.
         /// </exception>
         public IdentifiableTargetCore(IIdentifiableTargetMutableObject itemMutableObject, IMetadataTarget parent)
-            : base(itemMutableObject, parent)
+            : base(itemMutableObject, parent, false)
         {
             this.referencedStructureType = itemMutableObject.ReferencedStructureType;
             try
@@ -176,7 +176,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             // Sanity Check, make sure we can build both ways
             string objIdEnum = XmlobjectsEnumUtil.BuildV21(this.referencedStructureType);
-            this.referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureType(objIdEnum);
+            this.referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureTypeV21(objIdEnum);
+
+            if (this.LocalRepresentation == null)
+            {
+                // Create a Local Representation if one doesn't exist. The schema insists on there being an Identifiable Reference
+                ITextFormatMutableObject textFormatMutable = new TextFormatMutableCore();
+                textFormatMutable.TextType = TextType.GetFromEnum(TextEnumType.IdentifiableReference);
+                IRepresentationMutableObject representationMutable = new RepresentationMutableCore();
+                representationMutable.TextFormat = textFormatMutable;
+                this.LocalRepresentation = new RepresentationCore(representationMutable, this);
+                return;
+            }
 
             if (this.LocalRepresentation.Representation == null)
             {
@@ -204,11 +215,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 throw new SdmxSemmanticException("Identifiable target is missing Target CategorisationStructure Type (objectType)");
             }
-        }
-
-        protected new void ValidateComponetReference()
-        {
-            //DO NOTHING
         }
 
         #endregion

@@ -69,6 +69,7 @@
     <Compile Include="Engine\V2\DataStructureWriterV2.cs" />
     <Compile Include="Engine\V2\HierarchicalCodeListReaderV2.cs" />
     <Compile Include="Engine\V2\HierarchicalCodeListWriterV2.cs" />
+    <Compile Include="Engine\V2\MetadataStructureReaderV2.cs" />
     <Compile Include="Engine\V2\QueryStructureRequestReaderV2.cs" />
     <Compile Include="Engine\V2\QueryStructureRequestWriterV2.cs" />
     <Compile Include="Engine\V2\QueryStructureResponseReaderV2.cs" />
@@ -109,6 +110,18 @@
     <Folder Include="Builder\" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Org.Sdmx.Resources.SdmxMl.Schemas.V10\Org.Sdmx.Resources.SdmxMl.Schemas.V10.csproj">
+      <Project>{a288bfa3-8192-c141-a356-812a0262f2cf}</Project>
+      <Name>Org.Sdmx.Resources.SdmxMl.Schemas.V10</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Org.Sdmx.Resources.SdmxMl.Schemas.V20\Org.Sdmx.Resources.SdmxMl.Schemas.V20.csproj">
+      <Project>{aa97e1e9-e028-fc4d-8736-13372b3712dd}</Project>
+      <Name>Org.Sdmx.Resources.SdmxMl.Schemas.V20</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Org.Sdmx.Resources.SdmxMl.Schemas.V21\Org.Sdmx.Resources.SdmxMl.Schemas.V21.csproj">
+      <Project>{af1e630b-a511-437e-ba63-1bc874403749}</Project>
+      <Name>Org.Sdmx.Resources.SdmxMl.Schemas.V21</Name>
+    </ProjectReference>
     <ProjectReference Include="..\SdmxAPI\SdmxAPI.csproj">
       <Project>{C13FCF38-348B-4848-BCFF-A7BD4D75911C}</Project>
       <Name>SdmxAPI</Name>
@@ -136,6 +149,10 @@
     <ProjectReference Include="..\SdmxStructureRetrieval\SdmxStructureRetrieval.csproj">
       <Project>{61f796e4-e355-4b6b-ad00-89791bab3900}</Project>
       <Name>SdmxStructureRetrieval</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\XObjects\XObjects.csproj">
+      <Project>{29ff8e34-fd09-47df-8f6c-df847e4b3aab}</Project>
+      <Name>XObjects</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

@@ -19,7 +19,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 	using Org.Sdmxsource.Sdmx.Api.Exception;
 	using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 	using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-	using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
 	using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 	using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
 	using Org.Sdmxsource.Sdmx.Util.Objects;
@@ -54,19 +53,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 		#region Constructors and Destructors
 
-		/// <summary>
-		/// Initializes a new instance of the <see cref="ComponentCore"/> class.
-		/// </summary>
-		/// <param name="itemMutableObject">
-		/// The agencyScheme. 
-		/// </param>
-		/// <param name="parent">
-		/// The parent. 
-		/// </param>
-        /// <exception cref="SdmxException">
-		/// Throws Validate exception.
-		/// </exception>
-		protected internal ComponentCore(IComponentMutableObject itemMutableObject, IIdentifiableObject parent)
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ComponentCore" /> class.
+        /// </summary>
+        /// <param name="itemMutableObject">The agencyScheme.</param>
+        /// <param name="parent">The parent.</param>
+        /// <param name="validateComponentAttributes">if set to <c>true</c> [validate component attributes].</param>
+        /// <exception cref="SdmxException">Throws Validate exception.</exception>
+		protected internal ComponentCore(IComponentMutableObject itemMutableObject, IIdentifiableObject parent, bool validateComponentAttributes = true)
 			: base(itemMutableObject, parent)
 		{
 			try
@@ -86,8 +80,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new SdmxException("IsError creating component: " + this, th);
 			}
 
-			this.ValidateComponentAttributes();
-		}
+            if (validateComponentAttributes)
+            {
+                this.ValidateComponentAttributes();
+            }
+        }
 
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 		////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////

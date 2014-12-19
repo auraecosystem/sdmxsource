@@ -9,6 +9,7 @@
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 {
     using System.Collections.Generic;
+    using System.Linq;
     using System.Xml;
 
     using Estat.Sri.SdmxParseBase.Model;
@@ -104,7 +105,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         private void WriteCodeRef(ICodeRefMutableObject codeRef)
         {
             this.WriteStartElement(this.DefaultNS, ElementNameTable.CodeRef);
-            this.TryToWriteElement(this.DefaultNS, ElementNameTable.URN, codeRef.Urn);
+            // this.TryToWriteElement(this.DefaultNS, ElementNameTable.URN, codeRef.Urn);
             this.TryToWriteElement(this.DefaultNS, ElementNameTable.CodelistAliasRef, codeRef.CodelistAliasRef);
             this.TryToWriteElement(this.DefaultNS, ElementNameTable.CodeID, codeRef.Id);
         }
@@ -117,7 +118,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </param>
         private void WriteCodeRefTrailingElements(ICodeRefMutableObject codeRef)
         {
-            this.TryToWriteElement(this.DefaultNS, ElementNameTable.LevelRef, codeRef.LevelReference);
+            var level = string.IsNullOrEmpty(codeRef.LevelReference) ? null : codeRef.LevelReference.Split('.').Last();
+            this.TryToWriteElement(this.DefaultNS, ElementNameTable.LevelRef, level);
             this.TryToWriteElement(this.DefaultNS, ElementNameTable.NodeAliasID, codeRef.CodeId);
 
             ////TryToWriteElement(this.DefaultNS, ElementNameTable.Version, codeRef.Version);

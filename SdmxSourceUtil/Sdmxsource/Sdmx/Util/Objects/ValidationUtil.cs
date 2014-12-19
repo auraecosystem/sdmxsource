@@ -34,13 +34,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// The _id pattern.
         /// </summary>
         private static readonly Regex _idPattern = new Regex(
-            "^([A-Z]|[a-z])+([A-Z]|[a-z]|\\\\|@|[0-9]|_|\\$|\\-)*$", RegexOptions.Compiled);
+            "^([A-Z]|[a-z])+([A-Z]|[a-z]|\\\\|\\*|@|[0-9]|_|\\$|\\-)*$", RegexOptions.Compiled);
 
         /// <summary>
         /// The _id pattern int allowed.
         /// </summary>
         private static readonly Regex _idPatternIntAllowed = new Regex(
-            "^([A-Z]|[a-z]|\\\\|@|[0-9]|_|\\$|\\-)*$", RegexOptions.Compiled);
+            "^([A-Z]|[a-z]|\\\\|\\*|@|[0-9]|_|\\$|\\-)*$", RegexOptions.Compiled);
 
         #endregion
 

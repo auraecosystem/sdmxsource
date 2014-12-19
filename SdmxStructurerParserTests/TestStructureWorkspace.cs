@@ -31,6 +31,7 @@ namespace SdmxStructureParserTests
     using Org.Sdmxsource.Sdmx.Structureparser.Manager;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Util.Io;
+    using Org.Sdmxsource.XmlHelper;
 
     /// <summary>
     ///     Test unit for <see cref="IStructureParsingManager" />
@@ -72,7 +73,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/QueryStructureRequestDataflowCodelist.xml")]
         [TestCase("tests/v20/QueryStructureResponse.xml")]
         [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0.xml", ExpectedException = typeof(MaintainableObjectException))]
-        [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0-correct.xml", ExpectedException = typeof(SdmxNotImplementedException))]
+        [TestCase("tests/v20/QUESTIONNAIRE_MSD_v0-correct.xml")]
         [TestCase("tests/v20/SDMX_Query_Type_A_NO_TRANS.xml", ExpectedException = typeof(ArgumentException))]
         [TestCase("tests/v20/SubmitProvisioningRequest.xml")]
         [TestCase("tests/v20/SubmitProvisioningResponse.xml")]
@@ -83,6 +84,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v20/response.xml")]
         [TestCase("tests/v20/SubmitSubscriptionRequest.xml", ExpectedException = typeof(SdmxNotImplementedException))] // unsuported schema version 2
         [TestCase("tests/v20/SubmitSubscriptionResponse.xml", ExpectedException = typeof(SdmxNotImplementedException))] // unsuported schema version 2
+        [TestCase("tests/v20/ESTAT+ESMS_MSD+2.2.xml")]
         public void TestIStructureParsingManagerV20(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwo);
@@ -142,6 +144,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/ESTAT_STS_3.1.xml")]
         [TestCase("tests/v21/21_IT1+SEP_IND_COSTR_PR+1.3.xml")]
         [TestCase("tests/v21/Structure/CNS_PR+UN+1.1.xml")]
+        [TestCase("tests/v21/Structure/MSDv21-TEST.xml")]
         public void TestReadWriteSdmxV21(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
@@ -155,12 +158,66 @@ namespace SdmxStructureParserTests
             }
 
             IStructureWriterManager writerManager = new StructureWriterManager();
-            
-            using (Stream outputStream = File.Create(file + "-out.xml"))
+
+            var outputFileName = file + "-out.xml";
+            using (Stream outputStream = File.Create(outputFileName))
             {
                 writerManager.WriteStructures(structureBeans, new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), outputStream);
                 outputStream.Flush();
             }
+
+            using (var stream = File.OpenRead(outputFileName))
+            {
+                XMLParser.ValidateXml(stream, SdmxSchemaEnumType.VersionTwoPointOne);
+            }
+        }
+
+        /// <summary>
+        /// The test i structure parsing manager v 21.
+        /// </summary>
+        /// <param name="file">
+        /// The file.
+        /// </param>
+        [TestCase("tests/v21/demography.xml")]
+        [TestCase("tests/v21/demography2.xml")]
+        [TestCase("tests/v21/structures.xml")]
+        [TestCase("tests/v21/ecb_exr_ng_full.xml")]
+        [TestCase("tests/v21/response_demo_stub.xml", ExpectedException = typeof(MaintainableObjectException))]
+        [TestCase("tests/v21/repsonse_cl_all.xml")]
+        [TestCase("tests/v21/ESTAT_STS_3.0.xml")]
+        [TestCase("tests/v21/ESTAT_STS_3.1.xml")]
+        [TestCase("tests/v21/21_IT1+SEP_IND_COSTR_PR+1.3.xml")]
+        [TestCase("tests/v21/Structure/CNS_PR+UN+1.1.xml")]
+        [TestCase("tests/v21/Structure/MSDv21-TEST.xml")]
+        public void TestReadWriteSdmxV21ObjectCount(string file)
+        {
+            IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
+            ISdmxObjects structureBeans;
+            using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
+                Assert.NotNull(structureWorkspace);
+                structureBeans = structureWorkspace.GetStructureObjects(false);
+                Assert.NotNull(structureBeans);
+            }
+
+            IStructureWriterManager writerManager = new StructureWriterManager();
+
+            var outputFileName = file + "-out.xml";
+            using (Stream outputStream = File.Create(outputFileName))
+            {
+                writerManager.WriteStructures(structureBeans, new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), outputStream);
+                outputStream.Flush();
+            }
+
+            ISdmxObjects objects2;
+            using (IReadableDataLocation location = new FileReadableDataLocation(outputFileName))
+            {
+                var structureWorkspace = parsingManager.ParseStructures(location);
+                objects2 = structureWorkspace.GetStructureObjects(false);
+            }
+
+            Assert.AreEqual(structureBeans.GetAllMaintainables().Count, objects2.GetAllMaintainables().Count);
         }
 
 
@@ -272,7 +329,7 @@ namespace SdmxStructureParserTests
             Trace.WriteLine(string.Format(CultureInfo.InvariantCulture, "To immutable {0} took {1}", countStr, sw.Elapsed));
             CollectionAssert.IsNotEmpty(immutableInstance.Items);
             sw.Restart();
-            using (FileStream writer = File.OpenWrite(output))
+            using (FileStream writer = File.Create(output))
             {
                 writingManager.WriteStructure(immutableInstance, new HeaderImpl("ZZ9", "ZZ9"), new SdmxStructureFormat(StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument)), writer);
             }

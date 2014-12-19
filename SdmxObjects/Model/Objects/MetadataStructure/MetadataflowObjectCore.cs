@@ -97,7 +97,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         {
             Log.Debug("Building IMetadataFlow from 2.1 SDMX");
             var dataStructureReferenceType = metadataflow.GetStructure<MetadataStructureReferenceType>();
-            this.metadataStructureRef = RefUtil.CreateReference(this, dataStructureReferenceType);
+            if (!metadataflow.isExternalReference)
+            {
+                this.metadataStructureRef = RefUtil.CreateReference(this, dataStructureReferenceType);
+            }
+
             if (Log.IsDebugEnabled)
             {
                 Log.Debug("IMetadataFlow Built " + this.Urn);

@@ -131,6 +131,11 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure
         public const string Dimension = "Dimension";
 
         /// <summary>
+        /// The dimension.
+        /// </summary>
+        public const string TimeDimension = "TimeDimension";
+
+        /// <summary>
         /// The full target identifier.
         /// </summary>
         public const string FullTargetIdentifier = "FullTargetIdentifier";
@@ -241,7 +246,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure
         public const string StructureSet = "StructureSet";
 
         /// <summary>
-        /// The xs data set.
+        /// The XS data set.
         /// </summary>
         public const string XSDataSet = "XSDataSet";
 

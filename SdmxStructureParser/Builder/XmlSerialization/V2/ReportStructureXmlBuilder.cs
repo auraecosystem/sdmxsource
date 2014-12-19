@@ -21,50 +21,31 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     /// </summary>
     public class ReportStructureXmlBuilder : AbstractBuilder, IBuilder<ReportStructureType, IReportStructure>
     {
-        #region Static Fields
-
-        /// <summary>
-        ///     The instance. TODO is singleton needed ???
-        /// </summary>
-        private static readonly ReportStructureXmlBuilder _instance = new ReportStructureXmlBuilder();
-
-        #endregion
-
         #region Fields
 
         /// <summary>
-        ///     The metadata attribute xml bean builder.
+        ///     The metadata attribute XML bean builder.
         /// </summary>
         private readonly MetadataAttributeXmlBuilder _metadataAttributeXmlBuilder;
 
         #endregion
 
-        #region Constructors and Destructors
-
         /// <summary>
-        ///     Prevents a default instance of the <see cref="ReportStructureXmlBuilder" /> class from being created.
+        /// Initializes a new instance of the <see cref="ReportStructureXmlBuilder"/> class.
         /// </summary>
-        private ReportStructureXmlBuilder()
+        public ReportStructureXmlBuilder()
+            : this(null)
         {
-            this._metadataAttributeXmlBuilder = MetadataAttributeXmlBuilder.Instance;
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///     Gets the instance.
+        /// Initializes a new instance of the <see cref="ReportStructureXmlBuilder"/> class.
         /// </summary>
-        public static ReportStructureXmlBuilder Instance
+        /// <param name="metadataAttributeXmlBuilder">The metadata attribute XML builder.</param>
+        public ReportStructureXmlBuilder(MetadataAttributeXmlBuilder metadataAttributeXmlBuilder)
         {
-            get
-            {
-                return _instance;
-            }
+            this._metadataAttributeXmlBuilder = metadataAttributeXmlBuilder ?? new MetadataAttributeXmlBuilder();
         }
-
-        #endregion
 
         #region Public Methods and Operators
 
@@ -96,19 +77,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 builtObj.urn = buildFrom.Urn;
             }
 
+            if (buildFrom.TargetMetadatas != null && buildFrom.TargetMetadatas.Count > 0)
+            {
+                builtObj.target = buildFrom.TargetMetadatas [0];
+            }
+
             var text = new TextType();
             builtObj.Name.Add(text);
             this.SetDefaultText(text);
-
-            if (this.HasAnnotations(buildFrom))
-            {
-                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
-            }
-
-            if (buildFrom.TargetMetadatas != null && buildFrom.TargetMetadatas.Count > 0)
-            {
-                builtObj.target = buildFrom.TargetMetadatas[0];
-            }
 
             IList<IMetadataAttributeObject> metadataAttributes = buildFrom.MetadataAttributes;
             if (ObjectUtil.ValidCollection(metadataAttributes))
@@ -118,6 +94,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 {
                     builtObj.MetadataAttribute.Add(this._metadataAttributeXmlBuilder.Build(currentMa));
                 }
+            }
+
+            // needs to be last in .NET
+            if (this.HasAnnotations(buildFrom))
+            {
+                builtObj.Annotations = this.GetAnnotationsType(buildFrom);
             }
 
             return builtObj;

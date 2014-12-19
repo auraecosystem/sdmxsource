@@ -3560,5 +3560,10 @@ namespace Estat.Sri.SdmxXmlConstants
         /// The <c>XML</c> attribute <c>version</c>.
         /// </summary>
         version = 701,
+
+        /// <summary>
+        /// The <c>XML</c> attribute <c>representationSchemeVersion</c>. ESTAT extension to SDMX v2.0
+        /// </summary>
+        representationSchemeVersion = 702
     }
 }

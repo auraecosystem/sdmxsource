@@ -67,6 +67,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportStructure))
         {
             this._metadataAttributes = new List<IMetadataAttributeMutableObject>();
+            this._targetMetadatas = new List<string>();
         }
 
         #endregion

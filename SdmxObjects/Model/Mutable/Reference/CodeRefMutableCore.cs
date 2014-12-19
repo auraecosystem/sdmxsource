@@ -54,12 +54,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         /// <summary>
         ///   The valid from.
         /// </summary>
-        private DateTime _validFrom;
+        private DateTime? _validFrom;
 
         /// <summary>
         ///   The valid to.
         /// </summary>
-        private DateTime _validTo;
+        private DateTime? _validTo;
 
         #endregion
 
@@ -185,7 +185,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         /// <summary>
         ///   Gets or sets the valid from.
         /// </summary>
-        public virtual DateTime ValidFrom
+        public virtual DateTime? ValidFrom
         {
             get
             {
@@ -201,7 +201,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         /// <summary>
         ///   Gets or sets the valid to.
         /// </summary>
-        public virtual DateTime ValidTo
+        public virtual DateTime? ValidTo
         {
             get
             {

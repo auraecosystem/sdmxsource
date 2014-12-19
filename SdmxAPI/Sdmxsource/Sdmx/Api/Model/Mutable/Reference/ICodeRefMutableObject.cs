@@ -55,12 +55,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference
         /// <summary>
         ///     Gets or sets the valid from.
         /// </summary>
-        DateTime ValidFrom { get; set; }
+        DateTime? ValidFrom { get; set; }
 
         /// <summary>
         ///     Gets or sets the valid to.
         /// </summary>
-        DateTime ValidTo { get; set; }
+        DateTime? ValidTo { get; set; }
 
         #endregion
 

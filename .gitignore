@@ -45,3 +45,5 @@ packages/*
 UpgradeLog*
 _UpgradeReport_Files/*
 *.nupkg
+*.GhostDoc.xml
+*.GhostDoc.user.dic
