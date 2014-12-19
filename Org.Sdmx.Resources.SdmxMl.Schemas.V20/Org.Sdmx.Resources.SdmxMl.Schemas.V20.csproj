@@ -41,6 +41,7 @@
     <Compile Include="AssemblyInfo.cs" />
     <Compile Include="common\ActionTypeConstants.cs" />
     <Compile Include="structure\AttributeType.cs" />
+    <Compile Include="structure\ConceptType.cs" />
     <Compile Include="structure\CrossSectionalMeasureType.cs" />
     <Compile Include="structure\MetadataAttributeType.cs" />
     <Compile Include="structure\PrimaryMeasureType.cs" />

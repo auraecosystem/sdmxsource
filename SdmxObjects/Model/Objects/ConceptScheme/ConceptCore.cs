@@ -168,11 +168,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                     representationAgency = parent.AgencyId;
                 }
 
+                string representationVersion = concept.CoreRepresentationVersionEstat ?? MaintainableObject.DefaultVersion;
+
                 this.coreRepresentation = new RepresentationCore(
                     concept.TextFormat, 
                     representationAgency, 
                     concept.coreRepresentation, 
-                    MaintainableObject.DefaultVersion, 
+                    representationVersion, 
                     this);
             }
 
