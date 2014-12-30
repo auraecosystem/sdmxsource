@@ -285,7 +285,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
             catch (FormatException e)
             {
-                throw new SdmxSemmanticException("Could not format 'startPeriod' value " + startPeriod + " as a date");
+                throw new SdmxSemmanticException("Could not format 'startPeriod' value " + startPeriod + " as a date", e);
             }
         }
 
