@@ -246,20 +246,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
 
         public virtual IDataStructureMutableObject RemoveComponent(string id)
         {
-            RemoveComponent (_dimensionList.Dimensions, id);
-            RemoveComponent (_attributeList.Attributes, id);
+            RemoveComponent (this.Dimensions, id);
+            RemoveComponent (this.Attributes, id);
 		     return this;
 	    }
 	
 	
 	    public virtual IDimensionMutableObject GetDimension(string id) 
         {
-		     return GetComponentById(_dimensionList.Dimensions, id);
+		     return GetComponentById(this.Dimensions, id);
 	    }
 
 	    public  virtual IAttributeMutableObject GetAttribute(string id) 
         {
-		     return GetComponentById(_attributeList.Attributes, id);
+		     return GetComponentById(this.Attributes, id);
 	    }
 	
 	    private void RemoveComponent<T>(IList<T> comps, string removeId) where T :IComponentMutableObject
