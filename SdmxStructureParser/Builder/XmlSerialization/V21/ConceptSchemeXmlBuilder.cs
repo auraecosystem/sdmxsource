@@ -16,7 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     /// <summary>
     ///     The concept scheme xml bean builder.
     /// </summary>
-    public class ConceptSchemeXmlBuilder : MaintainableAssembler, IBuilder<ConceptSchemeType, IConceptSchemeObject>
+    public class ConceptSchemeXmlBuilder : ItemSchemeAssembler, IBuilder<ConceptSchemeType, IConceptSchemeObject>
     {
         #region Fields
 
@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 builtObj.isPartial = true;
 
             // Populate it from inherited super
-            this.AssembleMaintainable(builtObj, buildFrom);
+            this.AssembleItemScheme(builtObj, buildFrom);
 
             // Populate it using this class's specifics
             foreach (IConceptObject eachConceptBean in buildFrom.Items)

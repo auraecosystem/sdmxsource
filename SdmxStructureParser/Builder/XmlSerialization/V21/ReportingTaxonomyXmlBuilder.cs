@@ -16,7 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     /// <summary>
     ///     The reporting taxonomy xml bean builder.
     /// </summary>
-    public class ReportingTaxonomyXmlBuilder : MaintainableAssembler, 
+    public class ReportingTaxonomyXmlBuilder : ItemSchemeAssembler, 
                                                IBuilder<ReportingTaxonomyType, IReportingTaxonomyObject>
     {
         #region Fields
@@ -45,7 +45,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             var builtObj = new ReportingTaxonomyType();
 
             // Populate it from inherited super
-            this.AssembleMaintainable(builtObj, buildFrom);
+            this.AssembleItemScheme(builtObj, buildFrom);
 
             // Populate it using this class's specifics
             foreach (IReportingCategoryObject eachReportingCategoryBean in buildFrom.Items)

@@ -18,7 +18,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     /// <summary>
     ///     The category scheme xml bean builder.
     /// </summary>
-    public class CategorySchemeXmlBuilder : MaintainableAssembler, IBuilder<CategorySchemeType, ICategorySchemeObject>
+    public class CategorySchemeXmlBuilder : ItemSchemeAssembler, IBuilder<CategorySchemeType, ICategorySchemeObject>
     {
         #region Fields
 
@@ -46,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             var builtObj = new CategorySchemeType();
 
             // Populate it from inherited super
-            this.AssembleMaintainable(builtObj, buildFrom);
+            this.AssembleItemScheme(builtObj, buildFrom);
 
             // Populate it using this class's specifics
             foreach (ICategoryObject eachCat in buildFrom.Items)

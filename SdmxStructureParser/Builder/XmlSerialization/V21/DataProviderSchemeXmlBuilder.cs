@@ -16,7 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     /// <summary>
     ///     The data provider scheme xml bean builder.
     /// </summary>
-    public class DataProviderSchemeXmlBuilder : MaintainableAssembler,
+    public class DataProviderSchemeXmlBuilder : ItemSchemeAssembler,
                                                 IBuilder<DataProviderSchemeType, IDataProviderScheme>
     {
         /// <summary>
@@ -59,7 +59,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             if (buildFrom.Partial)
                 returnType.isPartial = true;
 
-            this.AssembleMaintainable(returnType, buildFrom);
+            this.AssembleItemScheme(returnType, buildFrom);
             if (buildFrom.Items != null)
             {
                 /* foreach */

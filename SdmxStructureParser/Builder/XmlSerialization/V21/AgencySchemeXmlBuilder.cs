@@ -16,7 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     /// <summary>
     ///     The agency scheme xml bean builder.
     /// </summary>
-    public class AgencySchemeXmlBuilder : MaintainableAssembler, IBuilder<AgencySchemeType, IAgencyScheme>
+    public class AgencySchemeXmlBuilder : ItemSchemeAssembler, IBuilder<AgencySchemeType, IAgencyScheme>
     {
         /// <summary>
         /// The organisation xml assembler.
@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         public virtual AgencySchemeType Build(IAgencyScheme buildFrom)
         {
             var returnType = new AgencySchemeType();
-            this.AssembleMaintainable(returnType, buildFrom);
+            this.AssembleItemScheme(returnType, buildFrom);
             if (buildFrom.Items != null)
             {
                 foreach (IAgency currentBean in buildFrom.Items)

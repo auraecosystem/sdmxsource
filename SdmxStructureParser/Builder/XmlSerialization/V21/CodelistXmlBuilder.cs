@@ -18,7 +18,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     /// <summary>
     ///     The codelist xml bean builder.
     /// </summary>
-    public class CodelistXmlBuilder : MaintainableAssembler, IBuilder<CodelistType, ICodelistObject>
+    public class CodelistXmlBuilder : ItemSchemeAssembler, IBuilder<CodelistType, ICodelistObject>
     {
         #region Fields
 
@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 builtObj.isPartial = true;
 
             // Populate it from inherited super
-            this.AssembleMaintainable(builtObj, buildFrom);
+            this.AssembleItemScheme(builtObj, buildFrom);
 
             // Populate it using this class's specifics
             IList<ICode> codes = buildFrom.Items;

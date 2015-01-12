@@ -143,6 +143,7 @@
     <Compile Include="Builder\XmlSerialization\V21\Assemblers\HierarchyAssembler.cs" />
     <Compile Include="Builder\XmlSerialization\V21\Assemblers\IAssembler.cs" />
     <Compile Include="Builder\XmlSerialization\V21\Assemblers\IdentifiableAssembler.cs" />
+    <Compile Include="Builder\XmlSerialization\V21\Assemblers\ItemSchemeAssembler.cs" />
     <Compile Include="Builder\XmlSerialization\V21\Assemblers\LevelAssembler.cs" />
     <Compile Include="Builder\XmlSerialization\V21\Assemblers\MaintainableAssembler.cs" />
     <Compile Include="Builder\XmlSerialization\V21\Assemblers\MeasureDimensionXmlAssembler.cs" />

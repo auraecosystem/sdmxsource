@@ -19,7 +19,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     /// <summary>
     ///     The organisation unit scheme xml bean builder.
     /// </summary>
-    public class OrganisationUnitSchemeXmlBuilder : MaintainableAssembler, 
+    public class OrganisationUnitSchemeXmlBuilder : ItemSchemeAssembler, 
                                                     IBuilder<OrganisationUnitSchemeType, IOrganisationUnitSchemeObject>
     {
         private OrganisationXmlAssembler _organisationXmlAssembler = new OrganisationXmlAssembler();
@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         public virtual OrganisationUnitSchemeType Build(IOrganisationUnitSchemeObject buildFrom)
         {
             var returnType = new OrganisationUnitSchemeType();
-            this.AssembleMaintainable(returnType, buildFrom);
+            this.AssembleItemScheme(returnType, buildFrom);
             if (buildFrom.Items != null)
             {
                 /* foreach */

@@ -16,7 +16,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     /// <summary>
     ///     The data consumer scheme xml bean builder.
     /// </summary>
-    public class DataConsumerSchemeXmlBuilder : MaintainableAssembler, 
+    public class DataConsumerSchemeXmlBuilder : ItemSchemeAssembler, 
                                                 IBuilder<DataConsumerSchemeType, IDataConsumerScheme>
     {
         private OrganisationXmlAssembler _organisationXmlAssembler = new OrganisationXmlAssembler();
@@ -35,7 +35,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         public virtual DataConsumerSchemeType Build(IDataConsumerScheme buildFrom)
         {
             var returnType = new DataConsumerSchemeType();
-            this.AssembleMaintainable(returnType, buildFrom);
+            this.AssembleItemScheme(returnType, buildFrom);
             if (buildFrom.Items != null)
             {
                 /* foreach */
