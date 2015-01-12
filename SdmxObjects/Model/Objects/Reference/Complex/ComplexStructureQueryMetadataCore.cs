@@ -32,27 +32,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         /// <summary>
         ///   The reference detail.
         /// </summary>
-        private StructureReferenceDetail _referenceDetail;
+        private readonly StructureReferenceDetail _referenceDetail;
 
         /// <summary>
         ///   The query detail.
         /// </summary>
-	    private ComplexStructureQueryDetail _queryDetail = ComplexStructureQueryDetail.GetFromEnum(ComplexStructureQueryDetailEnumType.Full);
+	    private readonly ComplexStructureQueryDetail _queryDetail = ComplexStructureQueryDetail.GetFromEnum(ComplexStructureQueryDetailEnumType.Full);
 
         /// <summary>
         ///   The return matched artefact.
         /// </summary>
-        private bool _returnMatchedArtefact;
+        private readonly bool _returnMatchedArtefact;
 
         /// <summary>
         ///   The reference specific structures.
         /// </summary>
-	    private IList<SdmxStructureType> _referenceSpecificStructures;
+	    private readonly IList<SdmxStructureType> _referenceSpecificStructures;
 
         /// <summary>
         ///   The references query detail.
         /// </summary>
-        private ComplexMaintainableQueryDetail _referencesQueryDetail = ComplexMaintainableQueryDetail.GetFromEnum(ComplexMaintainableQueryDetailEnumType.Full);
+        private readonly ComplexMaintainableQueryDetail _referencesQueryDetail = ComplexMaintainableQueryDetail.GetFromEnum(ComplexMaintainableQueryDetailEnumType.Full);
+
+        /// <summary>
+        /// The _process constraints
+        /// </summary>
+        private readonly bool _processConstraints;
 
         #endregion
 
@@ -98,6 +103,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
 		  this._referenceDetail = referenceDetail;
 		  this._referenceSpecificStructures = referenceSpecificStructures;
 	   }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ComplexAnnotationReferenceCore" /> class.
+        /// </summary>
+        /// <param name="returnMatchedArtefact">The return matched artefact.</param>
+        /// <param name="processConstraints">if set to <c>true</c> [process constraints].</param>
+        /// <param name="queryDetail">The query detail.</param>
+        /// <param name="referencesQueryDetail">The references query detail.</param>
+        /// <param name="referenceDetail">The reference detail.</param>
+        /// <param name="referenceSpecificStructures">The reference specific structures.</param>
+        public ComplexStructureQueryMetadataCore(bool returnMatchedArtefact, bool processConstraints, ComplexStructureQueryDetail queryDetail,
+            ComplexMaintainableQueryDetail referencesQueryDetail, StructureReferenceDetail referenceDetail,
+            IList<SdmxStructureType> referenceSpecificStructures)
+
+            : this(returnMatchedArtefact, queryDetail, referencesQueryDetail, referenceDetail, referenceSpecificStructures)
+        {
+            this._processConstraints = processConstraints;
+        }
 
         #endregion
 
@@ -146,8 +169,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
             return _referenceSpecificStructures;
         }
       }
-       
-      #endregion
+
+      /// <summary>
+      /// Gets a value indicating whether the attribute processConstraints is set to true. Triggers potential creation of partial structures.
+      /// </summary>
+      /// <value><c>true</c> if the attribute processConstraints is set to true. otherwise, <c>false</c>.</value>
+      public bool IsProcessConstraints
+      {
+          get
+          {
+              return this._processConstraints;
+          }
+      }
+
+        #endregion
 
       #region Public Methods and Operators
 

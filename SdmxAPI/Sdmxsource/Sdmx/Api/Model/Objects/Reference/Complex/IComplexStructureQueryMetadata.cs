@@ -66,6 +66,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
             get;
         }
 
+        /// <summary>
+        /// Gets a value indicating whether the attribute processConstraints is set to true. Triggers potential creation of partial structures.
+        /// </summary>
+        /// <value><c>true</c> if the attribute processConstraints is set to true. otherwise, <c>false</c>.</value>
+        bool IsProcessConstraints { get; }
+
         #endregion
     }
 }
