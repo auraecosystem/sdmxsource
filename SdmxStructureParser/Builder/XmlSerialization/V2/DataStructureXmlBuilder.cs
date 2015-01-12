@@ -144,7 +144,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
                 builtObj.isFinal = buildFrom.IsFinal.IsTrue;
             }
 
-            ComponentsType componentsType = builtObj.Components = new ComponentsType();
+            
+            ComponentsType componentsType = new ComponentsType();
+            if (buildFrom.PrimaryMeasure != null)
+            {
+                builtObj.Components = componentsType;
+            }
 
             IList<IComponent> crossSectionalAttachDataSet = new List<IComponent>();
             IList<IComponent> crossSectionalAttachGroup = new List<IComponent>();
