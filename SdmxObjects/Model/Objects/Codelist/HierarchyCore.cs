@@ -73,6 +73,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             : base(hierarchy, parent)
         {
             // LEVELS MUST BE SET BEFORE ANYTHING ELSE
+            this._hasFormalLevels = hierarchy.FormalLevels;
+            if (hierarchy.ChildLevel != null)
+            {
+                this._level = new LevelCore(this, hierarchy.ChildLevel);
+            }
+
             this._codeRefs = new List<IHierarchicalCode>();
 
             if (hierarchy.HierarchicalCodeObjects != null)
@@ -81,12 +87,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 {
                     this._codeRefs.Add(new HierarchicalCodeCore(currentCoderef, this));
                 }
-            }
-
-            this._hasFormalLevels = hierarchy.FormalLevels;
-            if (hierarchy.ChildLevel != null)
-            {
-                this._level = new LevelCore(this, hierarchy.ChildLevel);
             }
 
             try

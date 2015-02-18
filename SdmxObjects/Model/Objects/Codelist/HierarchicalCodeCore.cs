@@ -113,6 +113,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 
                 this._codelistAliasRef = codeRefMutableObject.CodelistAliasRef;
                 this._codeId = codeRefMutableObject.CodeId;
+                this._levelRef = codeRefMutableObject.LevelReference;
+
                 this.BuildCodeReferences(codeRefMutableObject, o => o.CodeRefs, (o, code) => new HierarchicalCodeCore(o, code));
             }
             catch (Exception th)
@@ -159,6 +161,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 
                 this._codelistAliasRef = codeRefMutableObject.CodelistAliasRef;
                 this._codeId = codeRefMutableObject.CodeId;
+                this._levelRef = codeRefMutableObject.LevelReference;
             }
             catch (Exception th)
             {
