@@ -544,7 +544,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             foreach (ICrossSectionalMeasure currentMeasure in this._crossSectionalMeasures)
             {
-                if (currentMeasure.Id.Equals(id))
+                if (currentMeasure.Id.Equals(id) || string.Equals(currentMeasure.Code, id))
                 {
                     return currentMeasure;
                 }
