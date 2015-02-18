@@ -99,7 +99,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             var dataStructureReferenceType = metadataflow.GetStructure<MetadataStructureReferenceType>();
             if (!metadataflow.isExternalReference)
             {
-                this.metadataStructureRef = RefUtil.CreateReference(this, dataStructureReferenceType);
+                if (dataStructureReferenceType != null)
+                {
+                    this.metadataStructureRef = RefUtil.CreateReference(this, dataStructureReferenceType);
+                }
             }
 
             if (Log.IsDebugEnabled)
