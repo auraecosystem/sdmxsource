@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Annotation
         /// </exception>
         public IAnnotationMutableObject Build(IMaintainableRefObject buildFrom)
         {
-            var impl = new TImpl { Title = "CODED_TIME_DIMENSION", Type = string.Format(CultureInfo.InvariantCulture, "{0}:{1}({2})", buildFrom.AgencyId, buildFrom.MaintainableId, buildFrom.Version) };
+            var impl = new TImpl { Title = AnnotationConstant.CodeTimeDimensionTitle, Type = string.Format(CultureInfo.InvariantCulture, "{0}:{1}({2})", buildFrom.AgencyId, buildFrom.MaintainableId, buildFrom.Version) };
             impl.AddText("en", "The TimeDimension has coded representation. But SDMX v2.1 does not allow coded representation for TimeDimenions.");
             return impl;
         }

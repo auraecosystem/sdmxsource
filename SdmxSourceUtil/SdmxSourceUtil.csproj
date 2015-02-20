@@ -81,6 +81,7 @@
     <Compile Include="Sdmxsource\Sdmx\Util\Date\Triannual.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\Weekly.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Extension\StructureExtension.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Annotation\AnnotationConstant.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Annotation\CodedTimeDimensionAnnotationBuilder.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Annotation\IAnnotationBuilder.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\ConceptRefUtil.cs" />
