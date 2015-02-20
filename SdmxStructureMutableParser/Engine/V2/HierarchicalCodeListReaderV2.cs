@@ -91,23 +91,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Hierarchy))
             {
-                ILevelMutableObject previous = null;
-                foreach (KeyValuePair<int, ILevelMutableObject> levelMutableObject in this._currentLevels)
-                {
-                    if (previous == null)
-                    {
-                        this._currentHierarchy.FormalLevels = true;
-                        this._currentHierarchy.ChildLevel = levelMutableObject.Value;
-                        previous = levelMutableObject.Value;
-                    }
-                    else
-                    {
-                        previous.ChildLevel = levelMutableObject.Value;
-                        previous = levelMutableObject.Value;
-                    }
-                }
+                var levelMutableObjects = this._currentLevels;
+                var currentHierarchy = this._currentHierarchy;
+                SetupHierarchyLevels(levelMutableObjects, currentHierarchy);
 
-                this._currentLevels.Clear();
+                SetupCodeRefLevels(currentHierarchy);
+
+
+                levelMutableObjects.Clear();
             }
         }
 
@@ -136,6 +127,74 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
 
             return actions;
+        }
+
+        /// <summary>
+        /// Setups the code reference levels.
+        /// </summary>
+        /// <param name="currentHierarchy">The current hierarchy.</param>
+        private static void SetupCodeRefLevels(IHierarchyMutableObject currentHierarchy)
+        {
+            if (currentHierarchy.ChildLevel != null)
+            {
+                var stack = new Stack<ICodeRefMutableObject>(currentHierarchy.HierarchicalCodeObjects);
+                while (stack.Count != 0)
+                {
+                    var currentCode = stack.Pop();
+                    if (!string.IsNullOrWhiteSpace(currentCode.LevelReference))
+                    {
+                        currentCode.LevelReference = string.Join(".", BuildLevelRef(currentCode.LevelReference, currentHierarchy));
+                    }
+
+                    foreach (var codeRefMutableObject in currentCode.CodeRefs)
+                    {
+                        stack.Push(codeRefMutableObject);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Setups the hierarchy levels.
+        /// </summary>
+        /// <param name="levelMutableObjects">The level mutable objects.</param>
+        /// <param name="currentHierarchy">The current hierarchy.</param>
+        private static void SetupHierarchyLevels(SortedList<int, ILevelMutableObject> levelMutableObjects, IHierarchyMutableObject currentHierarchy)
+        {
+            ILevelMutableObject previous = null;
+            foreach (KeyValuePair<int, ILevelMutableObject> levelMutableObject in levelMutableObjects)
+            {
+                if (previous == null)
+                {
+                    currentHierarchy.FormalLevels = true;
+                    currentHierarchy.ChildLevel = levelMutableObject.Value;
+                    previous = levelMutableObject.Value;
+                }
+                else
+                {
+                    previous.ChildLevel = levelMutableObject.Value;
+                    previous = levelMutableObject.Value;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Build level ref.
+        /// </summary>
+        /// <param name="levelRef">The level reference.</param>
+        /// <param name="hierarchyMutableObject">The hierarchy mutable object.</param>
+        /// <returns>The <see cref="IEnumerable{String}" />.</returns>
+        private static IEnumerable<string> BuildLevelRef(string levelRef, IHierarchyMutableObject hierarchyMutableObject)
+        {
+            var hierarchy = hierarchyMutableObject;
+            var level = hierarchy.ChildLevel;
+            while (!level.Id.Equals(levelRef))
+            {
+                yield return level.Id;
+                level = level.ChildLevel;
+            }
+
+            yield return level.Id;
         }
 
         /// <summary>
