@@ -10,8 +10,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
     using System.Collections.Generic;
 
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.query;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Builder;
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -20,7 +22,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     using Org.Sdmxsource.Sdmx.Util.Objects.Annotation;
     using Org.Sdmxsource.Util;
 
+    using AttributeType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.AttributeType;
     using DimensionList = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.DimensionList;
+    using DimensionType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.DimensionType;
     using MeasureList = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.MeasureList;
     using PrimaryMeasure = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.PrimaryMeasure;
 
@@ -89,7 +93,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         public virtual DataStructureType Build(IDataStructureObject buildFrom)
         {
             var builtObj = new DataStructureType();
-            var normalizedDataStructure = NormalizeForSdmxV21(buildFrom);
+            var normalizedDataStructure = AddDefaultTimeDimensionTextFormat(NormalizeForSdmxV21(buildFrom));
             this.AssembleMaintainable(builtObj, normalizedDataStructure);
 
             DataStructureComponents components = null;
@@ -154,6 +158,42 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         #endregion
 
         #region Methods
+
+        /// <summary>
+        /// Adds the default time dimension text format.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <returns>The <see cref="IDataStructureObject" />.</returns>
+        /// <remarks>This is needed for matching the output of <c>SdmxSource.Java</c>.</remarks>
+        private static IDataStructureObject AddDefaultTimeDimensionTextFormat(IDataStructureObject buildFrom)
+        {
+            if (buildFrom.TimeDimension == null)
+            {
+                return buildFrom;
+            }
+
+            var mutable = buildFrom.MutableInstance;
+            var timeDimension = mutable.GetDimension(DimensionObject.TimeDimensionFixedId);
+            if (!buildFrom.TimeDimension.HasCodedRepresentation())
+            {
+                if (buildFrom.TimeDimension.Representation == null)
+                {
+                    timeDimension.Representation = new RepresentationMutableCore();
+                }
+
+                if (timeDimension.Representation.TextFormat == null)
+                {
+                    timeDimension.Representation.TextFormat = new TextFormatMutableCore();
+                }
+
+                if (timeDimension.Representation.TextFormat.TextType == null)
+                {
+                    timeDimension.Representation.TextFormat.TextType = TextType.GetFromEnum(TextEnumType.ObservationalTimePeriod);
+                }
+            }
+
+            return mutable.ImmutableInstance;
+        }
 
         /// <summary>
         /// Normalizes the specified <paramref name="buildFrom" /> for SDMX V21.
