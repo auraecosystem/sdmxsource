@@ -7295,6 +7295,15 @@
                             <Ref xmlns="" id="FREQ" containerID="DimensionList" class="Dimension" package="datastructure"/>
                         </Target>
                     </ComponentMap>
+					<ComponentMap>
+                        <Source>
+                            <Ref xmlns="" id="REF_AREA" containerID="DimensionList" class="Dimension" package="datastructure"/>
+                        </Source>
+                        <Target>
+                            <Ref xmlns="" id="REF_AREA" containerID="DimensionList" class="Dimension" package="datastructure"/>
+                        </Target>
+                    </ComponentMap>
+
                 </StructureMap>
             </StructureSet>
         </StructureSets>
