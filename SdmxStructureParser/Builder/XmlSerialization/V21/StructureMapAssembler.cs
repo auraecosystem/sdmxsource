@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
             var target = new StructureOrUsageReferenceType();
             var targetRef = new StructureOrUsageRefType();
-            source.SetTypedRef(targetRef);
+            target.SetTypedRef(targetRef);
             assembleInto.Target = target;
             this.SetReference(targetRef, assembleFrom.TargetRef);
 
