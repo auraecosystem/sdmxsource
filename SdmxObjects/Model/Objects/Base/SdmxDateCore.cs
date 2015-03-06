@@ -126,17 +126,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the sdmxDate as calendar.
-        /// </summary>
-        public virtual Calendar DateAsCalendar
-        {
-            get
-            {
-                return DateUtil.CreateCalendar(this._date);
-            }
-        }
-
-        /// <summary>
         ///   Gets the sdmxDate in sdmx format.
         /// </summary>
         public virtual string DateInSdmxFormat

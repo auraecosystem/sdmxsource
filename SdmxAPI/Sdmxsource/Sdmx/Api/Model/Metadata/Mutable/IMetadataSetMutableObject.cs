@@ -12,6 +12,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Metadata.Mutable
 {
     #region Using directives
 
+    using System;
     using System.Collections.Generic;
     using System.Globalization;
 
@@ -43,18 +44,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Metadata.Mutable
         ///     Gets or sets the four digit ISo 8601 year of publication
         /// </summary>
         /// <value> </value>
-        Calendar PublicationYear { get; set; }
+        DateTime PublicationYear { get; set; }
 
         /// <summary>
         ///     Gets or sets the reportingBeginDate the inclusive start time of the data reported in the metadata set
         /// </summary>
-        Calendar ReportingBeginDate { get; set; }
+        DateTime ReportingBeginDate { get; set; }
 
         /// <summary>
         ///     Gets or sets the inclusive end time of the data reported in the metadata set
         /// </summary>
         /// <value>  </value>
-        Calendar ReportingEndDate { get; set; }
+        DateTime ReportingEndDate { get; set; }
 
         /// <summary>
         ///     Gets the reports.
@@ -71,13 +72,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Metadata.Mutable
         ///     Gets or sets the inclusive start time of the validity of the info in the metadata set
         /// </summary>
         /// <value>  </value>
-        Calendar ValidFromDate { get; set; }
+        DateTime ValidFromDate { get; set; }
 
         /// <summary>
         ///     Gets or sets the inclusive end time of the validity of the info in the metadata set
         /// </summary>
         /// <value>  </value>
-        Calendar ValidToDate { get; set; }
+        DateTime ValidToDate { get; set; }
 
         #endregion
 

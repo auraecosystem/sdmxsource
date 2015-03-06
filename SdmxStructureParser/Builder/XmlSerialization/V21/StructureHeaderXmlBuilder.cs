@@ -54,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             if (buildFrom == null)
             {
                 headerType.ID = "IDREF" + Guid.NewGuid().ToString();
-                headerType.Prepared = DateUtil.CreateCalendar(new DateTime());
+                headerType.Prepared = DateTime.Now;
                 SenderType senderType = new SenderType();
                 senderType.id = UnknownId;
                 headerType.Sender = senderType;

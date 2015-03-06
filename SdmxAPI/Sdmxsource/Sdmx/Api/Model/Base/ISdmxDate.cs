@@ -34,11 +34,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
         DateTime? Date { get; }
 
         /// <summary>
-        ///     Gets the date as calendar.
-        /// </summary>
-        Calendar DateAsCalendar { get; }
-
-        /// <summary>
         ///     Gets the Date in SDMX format
         /// </summary>
         string DateInSdmxFormat { get; }
