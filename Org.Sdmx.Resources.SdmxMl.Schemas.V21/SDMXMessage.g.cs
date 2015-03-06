@@ -26071,17 +26071,17 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common {
     
     /// <summary>
     /// <para>
-    /// OccurenceType is used to express the maximum occurrence of an object. It combines an integer, greater than 1, and the literal text, "unbounded", for objects which have no upper limit on its occurrence.
+    /// OccurrenceType is used to express the maximum occurrence of an object. It combines an integer, greater than 1, and the literal text, "unbounded", for objects which have no upper limit on its occurrence.
     /// </para>
     /// </summary>
-    public sealed class OccurenceType {
+    public sealed class OccurrenceType {
         
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         public static Xml.Schema.Linq.SimpleTypeValidator TypeDefinition = new Xml.Schema.Linq.UnionSimpleTypeValidator(XmlSchemaType.GetBuiltInSimpleType(XmlTypeCode.AnyAtomicType), null, new Xml.Schema.Linq.SimpleTypeValidator[] {
                     Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.MaxOccursNumberType.TypeDefinition,
                     Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.UnboundedCodeType.TypeDefinition});
         
-        private OccurenceType() {
+        private OccurrenceType() {
         }
     }
     
@@ -46737,10 +46737,10 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure {
         public object maxOccurs {
             get {
                 XAttribute x = this.Attribute(XName.Get("maxOccurs", ""));
-                return XTypedServices.ParseUnionValue(x, global::Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.OccurenceType.TypeDefinition);
+                return XTypedServices.ParseUnionValue(x, global::Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.OccurrenceType.TypeDefinition);
             }
             set {
-                this.SetUnionAttribute(value, "maxOccurs", this, XName.Get("maxOccurs", ""), global::Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.OccurenceType.TypeDefinition);
+                this.SetUnionAttribute(value, "maxOccurs", this, XName.Get("maxOccurs", ""), global::Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.OccurrenceType.TypeDefinition);
             }
         }
         

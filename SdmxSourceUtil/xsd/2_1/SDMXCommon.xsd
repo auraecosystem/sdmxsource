@@ -444,9 +444,9 @@
 		</xs:attribute>
 	</xs:complexType>
 	
-	<xs:simpleType name="OccurenceType">
+	<xs:simpleType name="OccurrenceType">
 		<xs:annotation>
-			<xs:documentation>OccurenceType is used to express the maximum occurrence of an object. It combines an integer, greater than 1, and the literal text, "unbounded", for objects which have no upper limit on its occurrence.</xs:documentation>
+			<xs:documentation>OccurrenceType is used to express the maximum occurrence of an object. It combines an integer, greater than 1, and the literal text, "unbounded", for objects which have no upper limit on its occurrence.</xs:documentation>
 		</xs:annotation>
 		<xs:union memberTypes="MaxOccursNumberType UnboundedCodeType"/>
 	</xs:simpleType>
