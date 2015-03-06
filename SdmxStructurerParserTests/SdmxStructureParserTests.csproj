@@ -54,6 +54,7 @@
     <Compile Include="TestsQueryParsingManager.cs" />
     <Compile Include="TestStructureWorkspace.cs" />
     <Compile Include="TestStructureWritingManager.cs" />
+    <Compile Include="TestSubmitStructureResponseBuilder.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
@@ -86,6 +87,10 @@
     <ProjectReference Include="..\SdmxStructureRetrieval\SdmxStructureRetrieval.csproj">
       <Project>{61F796E4-E355-4B6B-AD00-89791BAB3900}</Project>
       <Name>SdmxStructureRetrieval</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\XObjects\XObjects.csproj">
+      <Project>{29FF8E34-FD09-47DF-8F6C-DF847E4B3AAB}</Project>
+      <Name>XObjects</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
