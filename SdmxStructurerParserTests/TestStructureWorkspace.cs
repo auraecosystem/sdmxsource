@@ -155,6 +155,23 @@ namespace SdmxStructureParserTests
             }
         }
 
+        [TestCase("tests/v21/Structure/StructureSet-sdmxv2.1-ESTAT+STS+2.0.xml", 2)]
+        public void TestIStructureParsingManagerComponentMapV21(string file, int expectedComponentMap)
+        {
+            IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
+            using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
+                Assert.NotNull(structureWorkspace);
+                ISdmxObjects structureBeans = structureWorkspace.GetStructureObjects(false);
+                Assert.NotNull(structureBeans);
+                Assert.IsNotEmpty(structureBeans.StructureSets);
+                var structureMap = structureBeans.StructureSets.First(o => o.StructureMapList.Count > 0).StructureMapList.First();
+                Assert.AreEqual(expectedComponentMap, structureMap.Components.Count);
+            }
+        }
+
+
         /// <summary>
         /// The test i structure parsing manager v 21.
         /// </summary>
@@ -172,6 +189,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/21_IT1+SEP_IND_COSTR_PR+1.3.xml")]
         [TestCase("tests/v21/Structure/CNS_PR+UN+1.1.xml")]
         [TestCase("tests/v21/Structure/MSDv21-TEST.xml")]
+        [TestCase("tests/v21/Structure/StructureSet-sdmxv2.1-ESTAT+STS+2.0.xml")]
         public void TestReadWriteSdmxV21(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
@@ -216,6 +234,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/21_IT1+SEP_IND_COSTR_PR+1.3.xml")]
         [TestCase("tests/v21/Structure/CNS_PR+UN+1.1.xml")]
         [TestCase("tests/v21/Structure/MSDv21-TEST.xml")]
+        [TestCase("tests/v21/Structure/StructureSet-sdmxv2.1-ESTAT+STS+2.0.xml")]
         public void TestReadWriteSdmxV21ObjectCount(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
