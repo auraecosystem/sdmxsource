@@ -53,47 +53,47 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
 
         /// <summary> NotifyRegistryEvent element name </summary>
         private static readonly XName _nameNotifyRegistryEvent = XName.Get(
-            "NotifyRegistryEvent", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/registry");
+            "NotifyRegistryEvent", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message");
 
         /// <summary> QueryRegistrationRequest element name </summary>
         private static readonly XName _nameQueryRegistrationRequest = XName.Get(
-            "QueryRegistrationRequest", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/registry");
+            "QueryRegistrationRequest", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message");
 
         /// <summary> QueryRegistrationResponse element name </summary>
         private static readonly XName _nameQueryRegistrationResponse = XName.Get(
-            "QueryRegistrationResponse", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/registry");
+            "QueryRegistrationResponse", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message");
 
         /// <summary> QuerySubscriptionRequest element name </summary>
         private static readonly XName _nameQuerySubscriptionRequest = XName.Get(
-            "QuerySubscriptionRequest", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/registry");
+            "QuerySubscriptionRequest", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message");
 
         /// <summary> QuerySubscriptionResponse element name </summary>
         private static readonly XName _nameQuerySubscriptionResponse = XName.Get(
-            "QuerySubscriptionResponse", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/registry");
+            "QuerySubscriptionResponse", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message");
 
         /// <summary> SubmitRegistrationsRequest element name </summary>
         private static readonly XName _nameSubmitRegistrationsRequest = XName.Get(
-            "SubmitRegistrationsRequest", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/registry");
+            "SubmitRegistrationsRequest", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message");
 
         /// <summary> SubmitRegistrationsResponse element name </summary>
         private static readonly XName _nameSubmitRegistrationsResponse = XName.Get(
-            "SubmitRegistrationsResponse", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/registry");
+            "SubmitRegistrationsResponse", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message");
 
         /// <summary> SubmitStructureRequest element name </summary>
         private static readonly XName _nameSubmitStructureRequest = XName.Get(
-            "SubmitStructureRequest", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/registry");
+            "SubmitStructureRequest", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message");
 
         /// <summary> SubmitStructureResponse element name </summary>
         private static readonly XName _nameSubmitStructureResponse = XName.Get(
-            "SubmitStructureResponse", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/registry");
+            "SubmitStructureResponse", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message");
 
         /// <summary> SubmitSubscriptionsRequest element name </summary>
         private static readonly XName _nameSubmitSubscriptionsRequest = XName.Get(
-            "SubmitSubscriptionsRequest", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/registry");
+            "SubmitSubscriptionsRequest", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message");
 
         /// <summary> SubmitSubscriptionsResponse element name </summary>
         private static readonly XName _nameSubmitSubscriptionsResponse = XName.Get(
-            "SubmitSubscriptionsResponse", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/registry");
+            "SubmitSubscriptionsResponse", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message");
 
         /// <summary> NotifyRegistryEvent type </summary>
         private static readonly Type _typeNotifyRegistryEvent = typeof(Registry.NotifyRegistryEventType);
@@ -397,18 +397,21 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
             // TODO check if the transition numbers just need to be in order or need to have specific values ?!? 
             var transitions = new Dictionary<int, Transitions>
                 {
-                    { 1, new Transitions(new SingleTransition(_headerXName, 2)) }, 
-                    { 2, new Transitions(new SingleTransition(_nameSubmitRegistrationsRequest, 4)) }, 
-                    { 2, new Transitions(new SingleTransition(_nameSubmitRegistrationsResponse, 4)) }, 
-                    { 2, new Transitions(new SingleTransition(_nameQueryRegistrationRequest, 4)) }, 
-                    { 2, new Transitions(new SingleTransition(_nameQueryRegistrationResponse, 4)) }, 
-                    { 2, new Transitions(new SingleTransition(_nameSubmitStructureRequest, 4)) }, 
-                    { 2, new Transitions(new SingleTransition(_nameSubmitStructureResponse, 4)) }, 
-                    { 2, new Transitions(new SingleTransition(_nameSubmitSubscriptionsRequest, 4)) }, 
-                    { 2, new Transitions(new SingleTransition(_nameSubmitSubscriptionsResponse, 4)) }, 
-                    { 2, new Transitions(new SingleTransition(_nameQuerySubscriptionRequest, 4)) }, 
-                    { 2, new Transitions(new SingleTransition(_nameQuerySubscriptionResponse, 4)) }, 
-                    { 2, new Transitions(new SingleTransition(_nameNotifyRegistryEvent, 4)) }, 
+                    { 1, new Transitions(new SingleTransition(_headerXName, 2)) },
+                    {
+                        2,
+                        new Transitions(
+                        new SingleTransition(_nameSubmitRegistrationsRequest, 4),
+                        new SingleTransition(_nameSubmitRegistrationsResponse, 4),
+                        new SingleTransition(_nameQueryRegistrationRequest, 4), 
+                    new SingleTransition(_nameQueryRegistrationResponse, 4), 
+                    new SingleTransition(_nameSubmitStructureRequest, 4), 
+                    new SingleTransition(_nameSubmitStructureResponse, 4), 
+                    new SingleTransition(_nameSubmitSubscriptionsRequest, 4), 
+                    new SingleTransition(_nameSubmitSubscriptionsResponse, 4), 
+                    new SingleTransition(_nameQuerySubscriptionRequest, 4), 
+                    new SingleTransition(_nameQuerySubscriptionResponse, 4), 
+                    new SingleTransition(_nameNotifyRegistryEvent, 4)) }, 
                     {
                         4, 
                         new Transitions(

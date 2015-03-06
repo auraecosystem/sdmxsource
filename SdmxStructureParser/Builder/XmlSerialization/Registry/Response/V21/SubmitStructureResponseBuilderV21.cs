@@ -65,9 +65,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 
             var responseType = new RegistryInterface();
             RegistryInterfaceType regInterface = responseType.Content;
+            V21Helper.Header = regInterface;
             var returnType = new SubmitStructureResponseType();
             regInterface.SubmitStructureResponse = returnType;
-            V21Helper.Header = regInterface;
             this.AddSubmissionResult(returnType, errorBean, exception);
             return responseType;
         }
@@ -85,10 +85,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         {
             var responseType = new RegistryInterface();
             RegistryInterfaceType regInterface = responseType.Content;
+            regInterface.Header = this._headerXmlsBuilder.Build(beans.Header);
             var returnType = new SubmitStructureResponseType();
             regInterface.SubmitStructureResponse = returnType;
 
-            regInterface.Header = this._headerXmlsBuilder.Build(beans.Header);
 
             this.ProcessMaintainables(returnType, beans.GetAllMaintainables());
             return responseType;
