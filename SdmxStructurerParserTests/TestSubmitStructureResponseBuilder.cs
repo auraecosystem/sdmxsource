@@ -104,13 +104,16 @@ namespace SdmxStructureParserTests
             }
             
             sdmxObjects.AddCodelist(codelist.ImmutableInstance);
-            var output = responseBuilder.BuildErrorResponse(new SdmxSyntaxException("Invalid syntax"), new StructureReferenceImpl("TEST", "CL_TEST", "1.0", SdmxStructureEnumType.CodeList), SdmxSchema.GetFromEnum(version));
+            const string ErrorMessage = "Invalid syntax";
+            var output = responseBuilder.BuildErrorResponse(new SdmxSyntaxException(ErrorMessage), new StructureReferenceImpl("TEST", "CL_TEST", "1.0", SdmxStructureEnumType.CodeList), SdmxSchema.GetFromEnum(version));
             var fileName = "TestBuildErrorResponse" + version + ".xml";
             output.Untyped.Save(fileName);
             using (IReadableDataLocation dataLocation = new FileReadableDataLocation(fileName))
             {
                 XMLParser.ValidateXml(dataLocation, version);
             }
+
+            Assert.IsTrue(File.ReadAllText(fileName).Contains(ErrorMessage));
         }
     }
 }
