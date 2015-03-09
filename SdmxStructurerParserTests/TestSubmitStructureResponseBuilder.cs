@@ -11,6 +11,7 @@
 namespace SdmxStructureParserTests
 {
     using System.Globalization;
+    using System.IO;
 
     using NUnit.Framework;
 
@@ -21,6 +22,7 @@ namespace SdmxStructureParserTests
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response;
+    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util.Io;
@@ -59,7 +61,27 @@ namespace SdmxStructureParserTests
             {
                 XMLParser.ValidateXml(dataLocation, version);
             }
+        }
 
+        [TestCase(SdmxSchemaEnumType.VersionTwoPointOne, @"tests\v21\Structure\NA_PENS+ESTAT+1.0.xml")]
+        public void TestBuildSuccessResponseFile(SdmxSchemaEnumType version, string file)
+        {
+            var responseBuilder = new SubmitStructureResponseBuilder();
+            ISdmxObjects sdmxObjects;
+            using (IReadableDataLocation dataLocation = new FileReadableDataLocation(file))
+            {
+                StructureParsingManager parsingManager = new StructureParsingManager();
+                var structureWorkspace = parsingManager.ParseStructures(dataLocation);
+                sdmxObjects = structureWorkspace.GetStructureObjects(false);
+            }
+
+            var output = responseBuilder.BuildSuccessResponse(sdmxObjects, SdmxSchema.GetFromEnum(version));
+            var fileName = "TestBuildSuccessResponse" + version + ".xml";
+            output.Untyped.Save(fileName);
+            using (IReadableDataLocation dataLocation = new FileReadableDataLocation(fileName))
+            {
+                XMLParser.ValidateXml(dataLocation, version);
+            }
         }
 
         /// <summary>
