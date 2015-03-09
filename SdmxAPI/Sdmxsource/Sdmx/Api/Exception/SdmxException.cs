@@ -329,12 +329,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
                 if (this._codeStr == null)
                 {
                     var sb = new StringBuilder();
+                    sb.Append(base.Message);
                     if (this.InnerException != null)
                     {
-                        sb.Append(InnerException.Message);
                         sb.AppendLine("  - caused by ");
                         var exception = this.InnerException as SdmxException;
-                        sb.Append(exception != null ? exception.FullMessage : base.Message);
+                        sb.Append(exception != null ? exception.FullMessage : this.InnerException.Message);
                     }
                     return sb.ToString();
                 }
