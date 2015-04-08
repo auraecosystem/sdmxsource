@@ -56,14 +56,10 @@ namespace GuideTests.Chapter1
         #region Public Methods and Operators
 
         /// <summary>
-        /// The write structure to file.
+        /// Writes the structure to file.
         /// </summary>
-        /// <param name="outputFormat">
-        /// The output format.
-        /// </param>
-        /// <param name="outputStream">
-        /// The output stream.
-        /// </param>
+        /// <param name="outputFormat">The output format.</param>
+        /// <param name="outputStream">The output stream.</param>
         public void writeStructureToFile(IStructureFormat outputFormat, Stream outputStream)
         {
             ISdmxObjects sdmxObjects = new SdmxObjectsImpl();

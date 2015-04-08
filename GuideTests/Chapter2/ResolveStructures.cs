@@ -6,25 +6,24 @@
  * 
  * To change this template use Tools | Options | Coding | Edit Standard Headers.
  */
-using System;
-using System.Collections.Generic;
-using System.IO;
-using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
-using Org.Sdmxsource.Sdmx.Api.Factory;
-using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
-using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-using Org.Sdmxsource.Sdmx.Api.Model;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.Api.Util;
-using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-using Org.Sdmxsource.Util.Io;
-using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
 
-namespace GuideTests
+namespace GuideTests.Chapter2
 {
-	/// <summary>
+    using System;
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+    using Org.Sdmxsource.Sdmx.Api.Model;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Util;
+    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+    using Org.Sdmxsource.Util.Io;
+
+    /// <summary>
 	/// Description of ResolveStructures.
 	/// </summary>
 	public class ResolveStructures
@@ -37,17 +36,17 @@ namespace GuideTests
 		
 		public void resolveStructures(String codelistsConceptsFile, String dsdFile, SdmxSchemaEnumType schema) {
 			
-			spm = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
+			this.spm = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
 			
 			IReadableDataLocation codelistRdl = new FileReadableDataLocation(codelistsConceptsFile);
-			ISdmxObjectRetrievalManager retManager = new InMemoryRetrievalManager(codelistRdl, spm, null);
+			ISdmxObjectRetrievalManager retManager = new InMemoryRetrievalManager(codelistRdl, this.spm, null);
 			
 			Console.WriteLine("In memory objects built!!!");
 			
 			IReadableDataLocation dsdRdl = new FileReadableDataLocation(dsdFile);
 			ResolutionSettings settings = new ResolutionSettings(ResolveExternalSetting.Resolve, ResolveCrossReferences.ResolveExcludeAgencies);
 								
-			IStructureWorkspace workspace = spm.ParseStructures(dsdRdl, settings, retManager);
+			IStructureWorkspace workspace = this.spm.ParseStructures(dsdRdl, settings, retManager);
 			ISdmxObjects sdmxObjects = workspace.GetStructureObjects(true);
 			
 			ISet<IMaintainableObject> maintainables =  sdmxObjects.GetAllMaintainables();

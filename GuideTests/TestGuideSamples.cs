@@ -12,6 +12,7 @@
 
 namespace GuideTests
 {
+    using GuideTests.Chapter2;
     using GuideTests.Chapter4;
 
     using NUnit.Framework;
@@ -41,7 +42,7 @@ namespace GuideTests
         {
             ReadingStructures rs = new ReadingStructures();
 
-            rs.readStructures("tests/v21/structures.xml", SdmxSchemaEnumType.VersionTwoPointOne);
+            rs.readStructures("tests/v21/structures.xml");
         }
 
         /// <summary>
