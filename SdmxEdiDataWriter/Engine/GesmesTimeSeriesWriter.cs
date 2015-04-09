@@ -362,6 +362,12 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// </param>
         public void WriteAttributeValue(string attribute, string valueRen)
         {
+            if ("TIME_FORMAT".Equals(attribute))
+            {
+                // Ignore this - The Time Format should not be output at the attribute level
+                return;
+            }
+
             string escapedValue = GesmesHelper.EdiEscape(valueRen);
             GesmesAttributeGroup targetGroup = null;
             if (this._startedObservation)
