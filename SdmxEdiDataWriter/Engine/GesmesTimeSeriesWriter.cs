@@ -19,6 +19,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
     using Estat.Sri.SdmxParseBase.Helper;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
@@ -456,7 +457,33 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <param name="annotations">Any additional annotations that are attached to the observation, can be null if no annotations exist </param>
         public void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-           throw new NotImplementedException("GESMES/TS does not support this method.");
+            if (observationConceptId == null)
+            {
+                observationConceptId = DimensionObject.TimeDimensionFixedId;
+            }
+
+            if (!DimensionObject.TimeDimensionFixedId.Equals(observationConceptId))
+            {
+                throw new ArgumentException("SDMX_EDI only supported time Series data, the observation conceptId is expected to be TIME_PERIOD, but got:" + observationConceptId, "observationConceptId");
+            }
+
+            this.EndObservation();
+
+            this._startedObservation = true;
+            if (string.IsNullOrEmpty(this._gesmesArrayCell.Frequency))
+            {
+                throw new InvalidOperationException("Frequency value not set");
+            }
+
+            if (this._periodicity == null)
+            {
+                TimeFormat timeFormatFromCodeId = TimeFormat.GetTimeFormatFromCodeId(this._gesmesArrayCell.Frequency);
+                this._periodicity = PeriodicityFactory.Create(timeFormatFromCodeId.EnumType);
+            }
+
+            this._gesmesArrayCell.Observation.TimePeriod = GesmesHelper.GetPeriodValue(obsConceptValue);
+            this._gesmesArrayCell.Observation.ObservationValue = GesmesHelper.GetObsValue(
+                obsValue, this._defaultObs);
         }
 
         /// <summary>
@@ -496,23 +523,7 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// <param name="annotations">Any additional annotations that are attached to the observation, can be null if no annotations exist</param>
         public void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-            this.EndObservation();
-
-            this._startedObservation = true;
-            if (string.IsNullOrEmpty(this._gesmesArrayCell.Frequency))
-            {
-                throw new InvalidOperationException("Frequency value not set");
-            }
-
-            if (this._periodicity == null)
-            {
-                TimeFormat timeFormatFromCodeId = TimeFormat.GetTimeFormatFromCodeId(this._gesmesArrayCell.Frequency);
-                this._periodicity = PeriodicityFactory.Create(timeFormatFromCodeId.EnumType);
-            }
-
-            this._gesmesArrayCell.Observation.TimePeriod = GesmesHelper.GetPeriodValue(obsConceptValue);
-            this._gesmesArrayCell.Observation.ObservationValue = GesmesHelper.GetObsValue(
-                obsValue, this._defaultObs);
+           this.WriteObservation(DimensionObject.TimeDimensionFixedId, obsConceptValue, obsValue, annotations);
         }
 
         /// <summary>
