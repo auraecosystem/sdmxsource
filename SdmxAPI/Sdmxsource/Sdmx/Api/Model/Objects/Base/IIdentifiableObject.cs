@@ -23,7 +23,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     ///     An Identifiable Object describes a Object which contains a unique identifier (urn) and can therefore
     ///     be identified uniquely.
     /// </summary>
-    public interface IIdentifiableObject : IAnnotableObject, ISdmxStructure
+    public interface IIdentifiableObject : IAnnotableObject
     {
         #region Public Properties
 
