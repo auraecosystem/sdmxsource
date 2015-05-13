@@ -1,8 +1,8 @@
-﻿using Org.Sdmxsource.Sdmx.Api.Engine;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-
-namespace UseCase2
+﻿namespace GuideTests.Chapter12.DataRetrievalExample
 {
+    using Org.Sdmxsource.Sdmx.Api.Engine;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+
     public class SampleDataWriter
     {
         public void writeSampleData(IDataStructureObject dsd, IDataflowObject dataflow, IDataWriterEngine dwe){

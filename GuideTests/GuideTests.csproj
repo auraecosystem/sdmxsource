@@ -52,14 +52,14 @@
     <Compile Include="Chapter11\Chapter11RestQueryBuilder.cs" />
     <Compile Include="Chapter12\DatabaseHelper.cs" />
     <Compile Include="Chapter12\DatabaseRetrievalManager.cs" />
+    <Compile Include="Chapter12\DataRetrievalExample\ReadingStructuresFromStream.cs" />
+    <Compile Include="Chapter12\DataRetrievalExample\SampleDataWriter.cs" />
     <Compile Include="Chapter12\Program.cs" />
     <Compile Include="Chapter1\Chapter1WritingStructures.cs" />
     <Compile Include="Chapter1\SdmxFileWriter.cs" />
     <Compile Include="Chapter1\StructuresCreator.cs" />
     <Compile Include="Chapter2\ReadingStructures.cs" />
-    <Compile Include="Chapter2\ReadingStructuresFromStream.cs" />
     <Compile Include="Chapter2\ResolveStructures.cs" />
-    <Compile Include="Chapter2\SampleDataWriter.cs" />
     <Compile Include="Chapter3\SampleDataWriter.cs" />
     <Compile Include="Chapter3\WritingData.cs" />
     <Compile Include="Chapter4\Chapter4ReadingData.cs" />
