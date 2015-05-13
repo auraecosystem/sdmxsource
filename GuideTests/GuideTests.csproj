@@ -49,6 +49,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Chapter0\ReferenceExamples.cs" />
     <Compile Include="Chapter11\Chapter11RestQueryBuilder.cs" />
     <Compile Include="Chapter12\DatabaseHelper.cs" />
     <Compile Include="Chapter12\DatabaseRetrievalManager.cs" />
