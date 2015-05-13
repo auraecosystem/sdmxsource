@@ -135,7 +135,7 @@ namespace Chapter3WritingData
 
         private static void FlatTest(IDataWriterEngine writerEngine, IDataStructureObject dsd, IDataflowObject dataflowObject)
         {
-            IDatasetStructureReference dsRef = new DatasetStructureReferenceCore("Test", dsd.AsReference, null, null, "AllDimensions");
+            IDatasetStructureReference dsRef = new DatasetStructureReferenceCore("Test", dsd.AsReference, null, null, DatasetStructureReference.AllDimensions);
             IDatasetHeader header = new DatasetHeaderCore("DS12345", DatasetActionEnumType.Information, dsRef);
             writerEngine.StartDataset(dataflowObject, dsd, header);
 
