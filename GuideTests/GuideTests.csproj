@@ -63,7 +63,6 @@
     <Compile Include="Chapter3\SampleDataWriter.cs" />
     <Compile Include="Chapter3\WritingData.cs" />
     <Compile Include="Chapter4\Chapter4ReadingData.cs" />
-    <Compile Include="Chapter5\SdmxWebService\AssemblyInfo.cs" />
     <Compile Include="Chapter5\SdmxWebService\DataQueryManagerImpl.cs" />
     <Compile Include="Chapter5\SdmxWebService\Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
