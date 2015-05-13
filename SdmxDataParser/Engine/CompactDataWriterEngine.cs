@@ -505,7 +505,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                         this.WriteFooter(this.FooterMessage);
                     }
 
-                    this.CloseMessageTag();
+                    switch (this.SdmxMLWriter.WriteState)
+                    {
+                        case WriteState.Start:
+                        case WriteState.Closed:
+                        case WriteState.Error:
+                            break;
+                        default:
+                            this.CloseMessageTag();
+                            break;
+                    }
 
                     if (this._closeXmlWriter)
                     {
