@@ -118,7 +118,7 @@ namespace GuideTests.Chapter1
         }
 
         /// <summary>
-        /// Builds a dataflow that refernces a dsd
+        /// Builds a dataflow that references a dsd
         /// </summary>
         /// <param name="id">
         /// the id of the dataflow
