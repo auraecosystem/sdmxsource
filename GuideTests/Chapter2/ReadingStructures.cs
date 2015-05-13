@@ -11,6 +11,7 @@ namespace GuideTests.Chapter2
 {
     using System;
     using System.Collections.Generic;
+    using System.IO;
 
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
@@ -21,7 +22,7 @@ namespace GuideTests.Chapter2
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Util.Io;
 
-    class ReadingStructures
+    internal class ReadingStructures
     {
         private readonly IStructureParsingManager _structureParsingManager;
 
@@ -52,7 +53,17 @@ namespace GuideTests.Chapter2
             }
         }
 
-        /// <summary>
+        public void ReadStructures(Stream stream)
+        {
+            IStructureWorkspace workspace;
+            using (IReadableDataLocation rdl = this._dataLocationFactory.GetReadableDataLocation(stream))
+            {
+                // ...
+            }
+        }
+    
+
+    /// <summary>
         /// Defines the entry point of the application.
         /// </summary>
         /// <param name="args">The arguments.</param>
