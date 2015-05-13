@@ -13,6 +13,9 @@
 namespace GuideTests
 {
     using System.IO;
+
+    using Chapter3WritingData;
+
     using GuideTests.Chapter2;
     using GuideTests.Chapter4;
 
@@ -52,7 +55,7 @@ namespace GuideTests
         public void TestResolveStructuresMain(string dependencies, string structure)
         {
             ResolveStructures resolv = new ResolveStructures();
-            resolv.Resolve(dependencies, structure);
+            resolv.Resolve(new FileInfo(dependencies), new FileInfo(structure));
         }
 
         [Test]
@@ -86,6 +89,12 @@ namespace GuideTests
             Assert.NotNull(artefact);
             Assert.IsNotEmpty(artefact.Components);
             Assert.IsNotEmpty(artefact.GetDimensions());
+        }
+
+        [Test]
+        public void Chapter3Test()
+        {
+            WritingData.Main(null);
         }
 
         [Test]

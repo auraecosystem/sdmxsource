@@ -11,6 +11,7 @@ namespace GuideTests.Chapter2
 {
     using System;
     using System.Collections.Generic;
+    using System.IO;
 
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
@@ -38,7 +39,7 @@ namespace GuideTests.Chapter2
             this._dataLocationFactory = new ReadableDataLocationFactory();
 		}
 		
-		public void Resolve(string codelistsConceptsFile, string dsdFile) 
+		public void Resolve(FileInfo codelistsConceptsFile, FileInfo dsdFile) 
         {
 		    ISdmxObjectRetrievalManager retManager;
 		    using (IReadableDataLocation codelistRdl = this._dataLocationFactory.GetReadableDataLocation(codelistsConceptsFile))
@@ -64,7 +65,5 @@ namespace GuideTests.Chapter2
 				Console.WriteLine(" --- ");
 			}
 		}
-		
-
 	}
 }
