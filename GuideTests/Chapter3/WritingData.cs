@@ -64,6 +64,55 @@ namespace Chapter3WritingData
 		    }
 		}
 
+        public void WriteDataXs(FileInfo structureFile)
+        {
+            ISdmxObjectRetrievalManager retrievalManager;
+            using (IReadableDataLocation structureRdl = this._dataLocationFactory.GetReadableDataLocation(structureFile))
+            {
+                retrievalManager = new InMemoryRetrievalManager(structureRdl, this._parsingManager, null);
+            }
+
+            string agencyId = "SDMXSOURCE";
+            string version = MaintainableObject.DefaultVersion; // 1.0
+
+            IMaintainableRefObject dsdRef = new MaintainableRefObjectImpl(agencyId, "WDI", version);
+            IMaintainableRefObject flowRef = new MaintainableRefObjectImpl(agencyId, "DF_WDI", version);
+
+            IDataStructureObject dsd = retrievalManager.GetMaintainableObject<IDataStructureObject>(dsdRef);
+            IDataflowObject dataflow = retrievalManager.GetMaintainableObject<IDataflowObject>(flowRef);
+            IDataFormat dataFormat = new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Compact21));
+            using (Stream fileOutputStream = new FileStream("output/xs_data.xml", FileMode.Create))
+            using (IDataWriterEngine compactWriter = this._dataWriterManager.GetDataWriterEngine(dataFormat, fileOutputStream))
+            {
+                CrossSectionalTest(compactWriter, dsd, dataflow);
+            }
+        }
+
+        public void WriteDataFlat(FileInfo structureFile)
+        {
+            ISdmxObjectRetrievalManager retrievalManager;
+            using (IReadableDataLocation structureRdl = this._dataLocationFactory.GetReadableDataLocation(structureFile))
+            {
+                retrievalManager = new InMemoryRetrievalManager(structureRdl, this._parsingManager, null);
+            }
+
+            string agencyId = "SDMXSOURCE";
+            string version = MaintainableObject.DefaultVersion; // 1.0
+
+            IMaintainableRefObject dsdRef = new MaintainableRefObjectImpl(agencyId, "WDI", version);
+            IMaintainableRefObject flowRef = new MaintainableRefObjectImpl(agencyId, "DF_WDI", version);
+
+            IDataStructureObject dsd = retrievalManager.GetMaintainableObject<IDataStructureObject>(dsdRef);
+            IDataflowObject dataflow = retrievalManager.GetMaintainableObject<IDataflowObject>(flowRef);
+            IDataFormat dataFormat = new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Compact21));
+            using (Stream fileOutputStream = new FileStream("output/flat_data.xml", FileMode.Create))
+            using (IDataWriterEngine compactWriter = this._dataWriterManager.GetDataWriterEngine(dataFormat, fileOutputStream))
+            {
+                FlatTest(compactWriter, dsd, dataflow);
+            }
+        }
+
+
         private static void CrossSectionalTest(IDataWriterEngine writerEngine, IDataStructureObject dsd, IDataflowObject dataflowObject)
         {
             IDatasetStructureReference dsRef = new DatasetStructureReferenceCore("Test", dsd.AsReference, null, null, "COUNTRY");
@@ -84,6 +133,26 @@ namespace Chapter3WritingData
             writerEngine.WriteObservation("FR", "15.53");
         }
 
+        private static void FlatTest(IDataWriterEngine writerEngine, IDataStructureObject dsd, IDataflowObject dataflowObject)
+        {
+            IDatasetStructureReference dsRef = new DatasetStructureReferenceCore("Test", dsd.AsReference, null, null, "AllDimensions");
+            IDatasetHeader header = new DatasetHeaderCore("DS12345", DatasetActionEnumType.Information, dsRef);
+            writerEngine.StartDataset(dataflowObject, dsd, header);
+
+            writerEngine.StartSeries();
+            writerEngine.WriteSeriesKeyValue("INDICATOR", "E_P");
+            writerEngine.WriteSeriesKeyValue(DimensionObject.TimeDimensionFixedId, "2000");
+            writerEngine.WriteObservation("COUNTRY", "UK", "18.22");
+            writerEngine.WriteObservation("COUNTRY", "FR", "22.22");
+
+            writerEngine.StartSeries();
+            writerEngine.WriteSeriesKeyValue("INDICATOR", "E_P");
+            string date = DateUtil.FormatDate(DateTime.Now, TimeFormatEnumType.Week);
+            writerEngine.WriteSeriesKeyValue(DimensionObject.TimeDimensionFixedId, date);
+            writerEngine.WriteObservation("COUNTRY", "UK", "17.63");
+            writerEngine.WriteObservation("COUNTRY", "FR", "15.53");
+        }
+
         private static Stream GetFileOutputStream()
         {
             return new FileStream("output/compact_data.xml", FileMode.Create);
@@ -91,11 +160,22 @@ namespace Chapter3WritingData
 
         public static void Main(string[] args)
 		{
+            if (!Directory.Exists("output"))
+            {
+                Directory.CreateDirectory("output");
+            }
 			WritingData wd = new WritingData();
-			wd.WriteData(new FileInfo("structures/structures.xml"));
+            var structureFile = new FileInfo("tests/structures/chapter2/structures_dsd_dataflow.xml");
+            wd.WriteData(structureFile);
+			wd.WriteDataXs(structureFile);
+			wd.WriteDataFlat(structureFile);
+
 			
 			Console.Write("Press any key to continue . . . ");
-			Console.ReadKey(true);
+            if ((Console.LargestWindowHeight + Console.LargestWindowWidth) != 0)
+            {
+                Console.ReadKey(true);
+            }
 		}
 	}
 }
