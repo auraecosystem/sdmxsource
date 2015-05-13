@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Interface Name="Org.Sdmxsource.Sdmx.Api.Model.Objects.Base.ISdmxObject" Collapsed="true">
+    <Position X="3.75" Y="1.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAgAAAAAAACAAAAAIAAQBAAAAAAAAAAAAAAAAQAIAA=</HashCode>
+      <FileName>Sdmxsource\Sdmx\Api\Model\Objects\Base\ISDMXObject.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Org.Sdmxsource.Sdmx.Api.Model.Objects.Base.ISdmxStructure" Collapsed="true">
+    <Position X="3.75" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAgQAAAAAQAAAAAAAAAAAAAAAAAgAAAA=</HashCode>
+      <FileName>Sdmxsource\Sdmx\Api\Model\Objects\Base\ISdmxStructure.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Org.Sdmxsource.Sdmx.Api.Model.Objects.Base.IAnnotableObject" Collapsed="true">
+    <Position X="3.75" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAACAAAAAAAAAAAAAQAAAAAAAAAAIAAAQAAA=</HashCode>
+      <FileName>Sdmxsource\Sdmx\Api\Model\Objects\Base\IAnnotableObject.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Org.Sdmxsource.Sdmx.Api.Model.Objects.Base.IIdentifiableObject" Collapsed="true">
+    <Position X="3.75" Y="4.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAQAAAAIAAAAAAAAAKAAAAAAAAAA=</HashCode>
+      <FileName>Sdmxsource\Sdmx\Api\Model\Objects\Base\IIdentifiableObject.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Org.Sdmxsource.Sdmx.Api.Model.Objects.Base.IComponent" Collapsed="true">
+    <Position X="2.5" Y="5.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAEAAAgAAAA=</HashCode>
+      <FileName>Sdmxsource\Sdmx\Api\Model\Objects\Base\IComponent.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Org.Sdmxsource.Sdmx.Api.Model.Objects.Base.INameableObject" Collapsed="true">
+    <Position X="5" Y="5.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAgAAAAAAgAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Sdmxsource\Sdmx\Api\Model\Objects\Base\INameableObject.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Org.Sdmxsource.Sdmx.Api.Model.Objects.Base.IMaintainableObject" Collapsed="true">
+    <Position X="3.75" Y="7.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IAIAIAAACAAACACQAAAAAAAoAAAAAAAAAAAAAEAAAAA=</HashCode>
+      <FileName>Sdmxsource\Sdmx\Api\Model\Objects\Base\IMaintainableObject.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Org.Sdmxsource.Sdmx.Api.Model.Objects.Base.IStructureUsage" Collapsed="true">
+    <Position X="2.75" Y="8.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Sdmxsource\Sdmx\Api\Model\Objects\Base\IStructureUsage.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Org.Sdmxsource.Sdmx.Api.Model.Objects.Base.IItemSchemeObject&lt;T&gt;" Collapsed="true">
+    <Position X="5" Y="8.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAgAAAAAACAAAAAAAAAAAAAAAAAAAAAAEAAAAAAA=</HashCode>
+      <FileName>Sdmxsource\Sdmx\Api\Model\Objects\Base\IItemSchemeObject.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="Org.Sdmxsource.Sdmx.Api.Model.Objects.Base.IItemObject" Collapsed="true">
+    <Position X="6.25" Y="7.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Sdmxsource\Sdmx\Api\Model\Objects\Base\IItemObject.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
