@@ -8,7 +8,7 @@
  */
 using System;
 using System.IO;
-using System.Xml;
+
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 using Org.Sdmxsource.Sdmx.Api.Engine;
@@ -24,45 +24,51 @@ using Org.Sdmxsource.Util.Io;
 
 namespace Chapter3WritingData
 {
-    using Org.Sdmxsource.Sdmx.DataParser.Engine;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data;
+    using Org.Sdmxsource.Sdmx.DataParser.Manager;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
 
-    class WritingData
+    public class WritingData
 	{
-		public void writeData(String structureFile) {
-			
-			XmlWriter xmlWriter = getXmlWriter();
-			IDataWriterEngine compactWriter = 
-				new CompactDataWriterEngine(xmlWriter, SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwoPointOne));
-			
-			IReadableDataLocation structureRdl = new FileReadableDataLocation(structureFile);
-			IStructureParsingManager spm = new StructureParsingManager();
-			ISdmxObjectRetrievalManager retManager = new InMemoryRetrievalManager(structureRdl, spm, null);
-			
-			String agencyId = "SDMXSOURCE";
-			String version = MaintainableObject.DefaultVersion; // 1.0
-			
-			IMaintainableRefObject dsdRef = new MaintainableRefObjectImpl(agencyId, "WDI", version);
-			IMaintainableRefObject flowRef = new MaintainableRefObjectImpl(agencyId, "DF_WDI", version);
-			
-			IDataStructureObject dsd = retManager.GetMaintainableObject<IDataStructureObject>(dsdRef);
-			IDataflowObject dataflow = retManager.GetMaintainableObject<IDataflowObject>(flowRef);
-			
-			SampleDataWriter sampleDataWriter = new SampleDataWriter();
-			sampleDataWriter.WriteSampleData(dsd, dataflow, compactWriter);
-			
-			xmlWriter.Close();
+        private readonly IReadableDataLocationFactory _dataLocationFactory = new ReadableDataLocationFactory();
+        private readonly IStructureParsingManager _parsingManager = new StructureParsingManager();
+        private readonly IDataWriterManager _dataWriterManager = new DataWriterManager();
+        private readonly SampleDataWriter _sampleDataWriter = new SampleDataWriter();
+
+		public void WriteData(FileInfo structureFile) {
+            IDataFormat dataFormat = new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.Compact21));
+		    using (Stream fileOutputStream = GetFileOutputStream())
+		    using (IDataWriterEngine compactWriter = this._dataWriterManager.GetDataWriterEngine(dataFormat, fileOutputStream))
+		    {
+		        ISdmxObjectRetrievalManager retrievalManager;
+		        using (IReadableDataLocation structureRdl = this._dataLocationFactory.GetReadableDataLocation(structureFile))
+		        {
+		            retrievalManager = new InMemoryRetrievalManager(structureRdl, this._parsingManager, null);
+		        }
+
+		        string agencyId = "SDMXSOURCE";
+		        string version = MaintainableObject.DefaultVersion; // 1.0
+
+		        IMaintainableRefObject dsdRef = new MaintainableRefObjectImpl(agencyId, "WDI", version);
+		        IMaintainableRefObject flowRef = new MaintainableRefObjectImpl(agencyId, "DF_WDI", version);
+
+		        IDataStructureObject dsd = retrievalManager.GetMaintainableObject<IDataStructureObject>(dsdRef);
+		        IDataflowObject dataflow = retrievalManager.GetMaintainableObject<IDataflowObject>(flowRef);
+
+		        this._sampleDataWriter.WriteSampleData(dsd, dataflow, compactWriter);
+		    }
 		}
-		
-		private XmlWriter getXmlWriter() {
-			Stream stream = new FileStream("output/compact_data.xml", FileMode.Create);
-			return XmlWriter.Create(stream, new XmlWriterSettings { Indent = true });
-		}
-		
-		public static void Main(string[] args)
+
+        private static Stream GetFileOutputStream()
+        {
+            return new FileStream("output/compact_data.xml", FileMode.Create);
+        }
+
+        public static void Main(string[] args)
 		{
 			WritingData wd = new WritingData();
-			wd.writeData("structures/structures.xml");
+			wd.WriteData(new FileInfo("structures/structures.xml"));
 			
 			Console.Write("Press any key to continue . . . ");
 			Console.ReadKey(true);

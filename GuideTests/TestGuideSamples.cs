@@ -17,8 +17,6 @@ namespace GuideTests
 
     using NUnit.Framework;
 
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-
     using GuideTests.Chapter1;
 
     /// <summary>
@@ -35,25 +33,25 @@ namespace GuideTests
         }
 
         /// <summary>
-        /// Test unit for <see cref="ReadingStructures.readStructures"/> 
+        /// Test unit for <see cref="ReadingStructures.ReadStructures"/> 
         /// </summary>
         [Test]
         public void TestReadingStructuresMain()
         {
             ReadingStructures rs = new ReadingStructures();
 
-            rs.readStructures("tests/v21/structures.xml");
+            rs.ReadStructures("tests/v21/structures.xml");
         }
 
         /// <summary>
-        /// Test unit for <see cref="ReadingStructures.readStructures"/> 
+        /// Test unit for <see cref="ReadingStructures.ReadStructures"/> 
         /// </summary>
         [TestCase("tests/v21/codelists_concepts.xml", "tests/v21/dsd.xml")]
         [TestCase("tests/v21/Structures_codelists_concepts.xml", "tests/v21/Structures_dsd_dataflow.xml")]
         public void TestResolveStructuresMain(string dependencies, string structure)
         {
             ResolveStructures resolv = new ResolveStructures();
-            resolv.resolveStructures(dependencies, structure, SdmxSchemaEnumType.VersionTwoPointOne);
+            resolv.Resolve(dependencies, structure);
         }
 
         [Test]
