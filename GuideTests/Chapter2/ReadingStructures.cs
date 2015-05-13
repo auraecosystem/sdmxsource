@@ -12,6 +12,7 @@ namespace GuideTests.Chapter2
     using System;
     using System.Collections.Generic;
 
+    using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
@@ -21,37 +22,48 @@ namespace GuideTests.Chapter2
     using Org.Sdmxsource.Util.Io;
 
     class ReadingStructures
-	{
-		private IStructureParsingManager spm;
-		
-		public ReadingStructures() {
-			
-		}
-		
-		public void readStructures(String structureFile) {
-			IReadableDataLocation rdl = new FileReadableDataLocation(structureFile);
-			this.spm = new StructureParsingManager();
-			
-			IStructureWorkspace workspace = this.spm.ParseStructures(rdl);
-			
-			ISdmxObjects sdmxObjects = workspace.GetStructureObjects(false);
-			
-			ISet<IMaintainableObject> maintainables =  sdmxObjects.GetAllMaintainables();
-			foreach (IMaintainableObject m in maintainables) {
-				Console.WriteLine(m.Urn);
-				Console.WriteLine(m.StructureType.StructureType + " - " + m.Name);
-				Console.WriteLine(" --- ");
-			}
-		}
-		
-		public static void Main(string[] args)
-		{
-			ReadingStructures rs = new ReadingStructures();
-			
-			rs.readStructures("output/structures.xml");
-			
-			Console.Write("Press any key to continue . . . ");
-			Console.ReadKey(true);
-		}
-	}
+    {
+        private readonly IStructureParsingManager _structureParsingManager;
+
+        private readonly IReadableDataLocationFactory _dataLocationFactory;
+
+        public ReadingStructures()
+        {
+            this._structureParsingManager = new StructureParsingManager();
+            this._dataLocationFactory = new ReadableDataLocationFactory();
+        }
+
+        public void ReadStructures(string structureFile)
+        {
+            IStructureWorkspace workspace;
+            using (IReadableDataLocation rdl = this._dataLocationFactory.GetReadableDataLocation(structureFile))
+            {
+                workspace = this._structureParsingManager.ParseStructures(rdl);
+            }
+
+            ISdmxObjects sdmxObjects = workspace.GetStructureObjects(false);
+
+            ISet<IMaintainableObject> maintainable = sdmxObjects.GetAllMaintainables();
+            foreach (IMaintainableObject m in maintainable)
+            {
+                Console.WriteLine(m.Urn);
+                Console.WriteLine("{0} - {1}", m.StructureType.StructureType, m.Name);
+                Console.WriteLine(" --- ");
+            }
+        }
+
+        /// <summary>
+        /// Defines the entry point of the application.
+        /// </summary>
+        /// <param name="args">The arguments.</param>
+        public static void Main(string[] args)
+        {
+            ReadingStructures rs = new ReadingStructures();
+
+            rs.ReadStructures("output/structures.xml");
+
+            Console.Write("Press any key to continue . . . ");
+            Console.ReadKey(true);
+        }
+    }
 }
