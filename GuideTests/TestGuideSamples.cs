@@ -12,6 +12,7 @@
 
 namespace GuideTests
 {
+    using System.IO;
     using GuideTests.Chapter2;
     using GuideTests.Chapter4;
 
@@ -40,7 +41,7 @@ namespace GuideTests
         {
             ReadingStructures rs = new ReadingStructures();
 
-            rs.ReadStructures("tests/v21/structures.xml");
+            rs.ReadStructures(new FileInfo("tests/v21/structures.xml"));
         }
 
         /// <summary>

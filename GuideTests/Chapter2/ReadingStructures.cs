@@ -34,7 +34,7 @@ namespace GuideTests.Chapter2
             this._dataLocationFactory = new ReadableDataLocationFactory();
         }
 
-        public void ReadStructures(string structureFile)
+        public void ReadStructures(FileInfo structureFile)
         {
             IStructureWorkspace workspace;
             using (IReadableDataLocation rdl = this._dataLocationFactory.GetReadableDataLocation(structureFile))
@@ -71,7 +71,7 @@ namespace GuideTests.Chapter2
         {
             ReadingStructures rs = new ReadingStructures();
 
-            rs.ReadStructures("output/structures.xml");
+            rs.ReadStructures(new FileInfo("output/structures.xml"));
 
             Console.Write("Press any key to continue . . . ");
             Console.ReadKey(true);
