@@ -38,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
             _periodicities.Add(TimeFormatEnumType.DateTime, new Hourly());
             _periodicities.Add(TimeFormatEnumType.Hour, new Hourly());
             _periodicities.Add(TimeFormatEnumType.ThirdOfYear, new TriAnnual());
+            _periodicities.Add(TimeFormatEnumType.Week, new Weekly());
         }
 
         #region Public Methods and Operators
