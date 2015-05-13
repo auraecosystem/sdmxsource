@@ -25,9 +25,13 @@ using Org.Sdmxsource.Util.Io;
 namespace Chapter3WritingData
 {
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
+    using Org.Sdmxsource.Sdmx.Api.Model.Header;
+    using Org.Sdmxsource.Sdmx.DataParser.Engine;
     using Org.Sdmxsource.Sdmx.DataParser.Manager;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+    using Org.Sdmxsource.Sdmx.Util.Date;
 
     public class WritingData
 	{
@@ -59,6 +63,26 @@ namespace Chapter3WritingData
 		        this._sampleDataWriter.WriteSampleData(dsd, dataflow, compactWriter);
 		    }
 		}
+
+        private static void CrossSectionalTest(IDataWriterEngine writerEngine, IDataStructureObject dsd, IDataflowObject dataflowObject)
+        {
+            IDatasetStructureReference dsRef = new DatasetStructureReferenceCore("Test", dsd.AsReference, null, null, "COUNTRY");
+            IDatasetHeader header = new DatasetHeaderCore("DS12345", DatasetActionEnumType.Information, dsRef);
+            writerEngine.StartDataset(dataflowObject, dsd, header);
+
+            writerEngine.StartSeries();
+            writerEngine.WriteSeriesKeyValue("INDICATOR", "E_P");
+            writerEngine.WriteSeriesKeyValue(DimensionObject.TimeDimensionFixedId, "2000");
+            writerEngine.WriteObservation("UK", "18.22");
+            writerEngine.WriteObservation("FR", "22.22");
+
+            writerEngine.StartSeries();
+            writerEngine.WriteSeriesKeyValue("INDICATOR", "E_P");
+            string date = DateUtil.FormatDate(DateTime.Now, TimeFormatEnumType.Week);
+            writerEngine.WriteSeriesKeyValue(DimensionObject.TimeDimensionFixedId, date);
+            writerEngine.WriteObservation("UK", "17.63");
+            writerEngine.WriteObservation("FR", "15.53");
+        }
 
         private static Stream GetFileOutputStream()
         {
