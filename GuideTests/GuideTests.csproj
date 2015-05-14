@@ -64,25 +64,12 @@
     <Compile Include="Chapter3\SampleDataWriter.cs" />
     <Compile Include="Chapter3\WritingData.cs" />
     <Compile Include="Chapter4\Chapter4ReadingData.cs" />
-    <Compile Include="Chapter5\SdmxWebService\DataQueryManagerImpl.cs" />
-    <Compile Include="Chapter5\SdmxWebService\Global.asax.cs">
-      <DependentUpon>Global.asax</DependentUpon>
-    </Compile>
-    <Compile Include="Chapter5\SdmxWebService\RestService.ashx.cs">
-      <DependentUpon>RestService.ashx</DependentUpon>
-    </Compile>
-    <Compile Include="Chapter5\SdmxWebService\SampleDataRetrieval.cs" />
     <Compile Include="TestGuideSamples.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Chapter12\DatabaseScripts\create-db-sqlauth.cmd" />
     <None Include="Chapter12\DatabaseScripts\create-db-winauth.cmd" />
-    <None Include="Chapter5\SdmxWebService\log4net.config" />
-    <None Include="Chapter5\SdmxWebService\RestService.ashx" />
-    <None Include="Chapter5\SdmxWebService\Settings.StyleCop" />
-    <None Include="Chapter5\SdmxWebService\StyleCop.Cache" />
-    <None Include="Chapter5\SdmxWebService\Web.config" />
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
@@ -122,11 +109,6 @@
   <ItemGroup />
   <ItemGroup>
     <Content Include="Chapter12\DatabaseScripts\DDL.sql" />
-    <Content Include="Chapter5\SdmxWebService\App_Data\structures.xml" />
-    <Content Include="Chapter5\SdmxWebService\default.htm" />
-    <Content Include="Chapter5\SdmxWebService\Global.asax" />
-    <Content Include="Chapter5\SdmxWebService\SdmxWebService.csproj" />
-    <Content Include="Chapter5\SdmxWebService\SdmxWebService.csproj.user" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />

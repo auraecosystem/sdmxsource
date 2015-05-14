@@ -13,6 +13,7 @@
 namespace GuideTests
 {
     using System.IO;
+    using System.Web;
 
     using Chapter3WritingData;
 
@@ -22,6 +23,7 @@ namespace GuideTests
     using NUnit.Framework;
 
     using GuideTests.Chapter1;
+
 
     /// <summary>
     /// Test unit for <see cref="ReadingStructures"/>

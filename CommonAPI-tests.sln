@@ -73,6 +73,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GuideTests", "GuideTests\Gu
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxQueryBuilderTests", "SdmxQueryBuilderTests\SdmxQueryBuilderTests.csproj", "{361CA040-CF51-48EF-A64D-E1E325EAA8DD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GuideTests.SdmxWebService", "GuideTests.SdmxWebService\GuideTests.SdmxWebService.csproj", "{CEF044DE-2C5B-4FEE-8657-CD4C63E68BD8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -237,6 +239,12 @@ Global
 		{361CA040-CF51-48EF-A64D-E1E325EAA8DD}.DebugTest|Any CPU.ActiveCfg = Debug|Any CPU
 		{361CA040-CF51-48EF-A64D-E1E325EAA8DD}.DebugTest|Any CPU.Build.0 = Debug|Any CPU
 		{361CA040-CF51-48EF-A64D-E1E325EAA8DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CEF044DE-2C5B-4FEE-8657-CD4C63E68BD8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CEF044DE-2C5B-4FEE-8657-CD4C63E68BD8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CEF044DE-2C5B-4FEE-8657-CD4C63E68BD8}.DebugTest|Any CPU.ActiveCfg = Debug|Any CPU
+		{CEF044DE-2C5B-4FEE-8657-CD4C63E68BD8}.DebugTest|Any CPU.Build.0 = Debug|Any CPU
+		{CEF044DE-2C5B-4FEE-8657-CD4C63E68BD8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CEF044DE-2C5B-4FEE-8657-CD4C63E68BD8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

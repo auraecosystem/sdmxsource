@@ -6,16 +6,14 @@
  * 
  * To change this template use Tools | Options | Coding | Edit Standard Headers.
  */
-using System;
-using Org.Sdmxsource.Sdmx.Api.Engine;
-using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Data;
 
-namespace SdmxWebService
+namespace GuideTests.SdmxWebService
 {
     using Chapter3WritingData;
 
+    using Org.Sdmxsource.Sdmx.Api.Engine;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
-
 
     /// <summary>
 	/// Description of SampleDataRetrieval.
