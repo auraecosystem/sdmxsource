@@ -47,10 +47,9 @@ namespace GuideTests.Chapter8
         private void PrintMaintainable(IMaintainableObject maintainableObject)
         {
             this._writer.WriteLine("<tr><td>{0}</td>", maintainableObject.AgencyId);
-            this._writer.WriteLine("<td>{0}</td>", maintainableObject.AgencyId);
             this._writer.WriteLine("<td>{0}</td>", maintainableObject.StructureType.StructureType);
             this._writer.WriteLine("<td>{0}</td>", maintainableObject.Name);
-            this._writer.WriteLine("<td>{0}</td>", maintainableObject.IdentifiableComposites.Count.ToString(CultureInfo.InvariantCulture));
+            this._writer.WriteLine("<td>{0}</td>", maintainableObject.IdentifiableComposites.Count);
             this._writer.WriteLine("</tr>");
         }
         private void PrintHtmlTable()
