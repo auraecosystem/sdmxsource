@@ -44,7 +44,7 @@ namespace SkeletonApplication
         {
             // Steps 1 - 4 are performed in the new class DatabaseRetrievalManager, an implementation of the ISdmxObjectRetrievalManager interface.
             // DatabaseRetrievalManager: Step 1. Creating an implementation of  the ISdmxObjectRetrievalManager interface
-            // DatabaseRetrievalManager: Step 2. Implementing ISdmxObjectRetrievalManager GetCodelist* methods.
+            // DatabaseRetrievalManager: Step 2. Implementing ISdmxObjectRetrievalManager GetMaintainableObjects<> method.
             // DatabaseRetrievalManager: Step 3. Retrieving codelists from database. 
             // DatabaseRetrievalManager: Step 4. Retrieving Codes from the database.
 
