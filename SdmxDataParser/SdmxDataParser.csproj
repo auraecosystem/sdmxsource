@@ -89,6 +89,7 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Rest\RestDataQueryManager.cs" />
     <Compile Include="Transform\IDataReaderWriterTransform.cs" />
     <Compile Include="Transform\IDataTransform.cs" />
   </ItemGroup>
