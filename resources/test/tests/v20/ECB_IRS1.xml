@@ -1,0 +1,3399 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- SDMX-ML from Gesmes/TS Suite -->
+<!-- @(#)$Id: SDMXMLWriter.java,v 1.29 2014/10/01 12:45:25 trainot Exp $ -->
+
+<Structure xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message" xmlns:message="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message https://stats.ecb.int/stats/vocabulary/sdmx/2.0/SDMXMessage.xsd http://www.SDMX.org/resources/SDMXML/schemas/v2_0/structure https://stats.ecb.int/stats/vocabulary/sdmx/2.0/SDMXStructure.xsd">
+	<Header>
+		<ID>IREF000806</ID>
+		<Test>false</Test>
+		<Name>ECB structural definitions</Name>
+		<Prepared>2015-01-22T18:08:00+01:00</Prepared>
+		<Sender id="4F0"/>
+		<Receiver id="ZZZ"/>
+	</Header>
+	<message:CodeLists xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/structure">
+	  <CodeList agencyID="ECB" id="CL_FREQ">
+			<Name>Frequency code list</Name>
+			<Code value="A">
+				<Description>Annual</Description>
+			</Code>
+			<Code value="B">
+				<Description>Business</Description>
+			</Code>
+			<Code value="D">
+				<Description>Daily</Description>
+			</Code>
+			<Code value="E">
+				<Description>Event (not supported)</Description>
+			</Code>
+			<Code value="H">
+				<Description>Half-yearly</Description>
+			</Code>
+			<Code value="M">
+				<Description>Monthly</Description>
+			</Code>
+			<Code value="N">
+				<Description>Minutely</Description>
+			</Code>
+			<Code value="Q">
+				<Description>Quarterly</Description>
+			</Code>
+			<Code value="S">
+				<Description>Half Yearly, semester (value H exists but change to S in 2009, move from H to this new value to be agreed in ESCB context)</Description>
+			</Code>
+			<Code value="W">
+				<Description>Weekly</Description>
+			</Code>
+		</CodeList>
+		<CodeList agencyID="ECB" id="CL_AREA_EE">
+			<Name>Area code list</Name>
+			<Code value="1A">
+				<Description>International organisations</Description>
+			</Code>
+			<Code value="1B">
+				<Description>UN organisations</Description>
+			</Code>
+			<Code value="1C">
+				<Description>International Monetary Fund (IMF)</Description>
+			</Code>
+			<Code value="1D">
+				<Description>World Trade Organisation</Description>
+			</Code>
+			<Code value="1E">
+				<Description>International Bank for Reconstruction and Development</Description>
+			</Code>
+			<Code value="1F">
+				<Description>International Development Association</Description>
+			</Code>
+			<Code value="1G">
+				<Description>Other UN Organisations (includes 1H, 1J-1T)</Description>
+			</Code>
+			<Code value="1H">
+				<Description>UNESCO (United Nations Educational, Scientific and Cultural Organisation)</Description>
+			</Code>
+			<Code value="1J">
+				<Description>FAO (Food and Agriculture Organisation)</Description>
+			</Code>
+			<Code value="1K">
+				<Description>WHO (World Health Organisation)</Description>
+			</Code>
+			<Code value="1L">
+				<Description>IFAD (International Fund for Agricultural Development)</Description>
+			</Code>
+			<Code value="1M">
+				<Description>IFC (International Finance Corporation)</Description>
+			</Code>
+			<Code value="1N">
+				<Description>MIGA (Multilateral Investment Guarantee Agency)</Description>
+			</Code>
+			<Code value="1O">
+				<Description>UNICEF (United Nations Children Fund)</Description>
+			</Code>
+			<Code value="1P">
+				<Description>UNHCR (United Nations High Commissioner for Refugees)</Description>
+			</Code>
+			<Code value="1Q">
+				<Description>UNRWA (United Nations Relief and Works Agency for Palestine)</Description>
+			</Code>
+			<Code value="1R">
+				<Description>IAEA (International Atomic Energy Agency)</Description>
+			</Code>
+			<Code value="1S">
+				<Description>ILO (International Labour Organisation)</Description>
+			</Code>
+			<Code value="1T">
+				<Description>ITU (International Telecommunication Union)</Description>
+			</Code>
+			<Code value="1W">
+				<Description>World Bank</Description>
+			</Code>
+			<Code value="1Z">
+				<Description>Rest of UN Organisations n.i.e.</Description>
+			</Code>
+			<Code value="4A">
+				<Description>European Community Institutions, Organs and Organisms</Description>
+			</Code>
+			<Code value="4B">
+				<Description>EMS (European Monetary System)</Description>
+			</Code>
+			<Code value="4C">
+				<Description>European Investment Bank</Description>
+			</Code>
+			<Code value="4D">
+				<Description>European Commission</Description>
+			</Code>
+			<Code value="4E">
+				<Description>European Development Fund</Description>
+			</Code>
+			<Code value="4F">
+				<Description>European Central Bank (ECB)</Description>
+			</Code>
+			<Code value="4G">
+				<Description>EIF (European Investment Fund)</Description>
+			</Code>
+			<Code value="4H">
+				<Description>European Community of Steel and Coal</Description>
+			</Code>
+			<Code value="4I">
+				<Description>Neighbourhood Investment Facility</Description>
+			</Code>
+			<Code value="4J">
+				<Description>Other EC Institutions, Organs and Organisms covered by General budget</Description>
+			</Code>
+			<Code value="4K">
+				<Description>European Parliament</Description>
+			</Code>
+			<Code value="4L">
+				<Description>Council of the European Union</Description>
+			</Code>
+			<Code value="4M">
+				<Description>Court of Justice</Description>
+			</Code>
+			<Code value="4N">
+				<Description>Court of Auditors</Description>
+			</Code>
+			<Code value="4O">
+				<Description>European Council</Description>
+			</Code>
+			<Code value="4P">
+				<Description>Economic and Social Committee</Description>
+			</Code>
+			<Code value="4Q">
+				<Description>Committee of Regions</Description>
+			</Code>
+			<Code value="4R">
+				<Description>EU-Africa Infrastructure Trust Fund</Description>
+			</Code>
+			<Code value="4S">
+				<Description>European Stability Mechanism (ESM)</Description>
+			</Code>
+			<Code value="4T">
+				<Description>Joint Committee of the European Supervisory Authorities (ESAs)</Description>
+			</Code>
+			<Code value="4V">
+				<Description>FEMIP (Facility for Euro-Mediterranean Investment and Partnership)</Description>
+			</Code>
+			<Code value="4X">
+				<Description>All the European Union Institutions not financed via the EU budget</Description>
+			</Code>
+			<Code value="4Y">
+				<Description>All EU Institutions (i.e. European Community Institutions, Organs and Organisms, the ECB and ESM)</Description>
+			</Code>
+			<Code value="4Z">
+				<Description>Other European Community Institutions, Organs and Organisms</Description>
+			</Code>
+			<Code value="5A">
+				<Description>Organisation for Economic Cooperation and Development (OECD)</Description>
+			</Code>
+			<Code value="5B">
+				<Description>Bank for International Settlements (BIS)</Description>
+			</Code>
+			<Code value="5C">
+				<Description>Inter-American Development Bank</Description>
+			</Code>
+			<Code value="5D">
+				<Description>African Development Bank</Description>
+			</Code>
+			<Code value="5E">
+				<Description>Asian Development Bank</Description>
+			</Code>
+			<Code value="5F">
+				<Description>European Bank for Reconstruction and Development</Description>
+			</Code>
+			<Code value="5G">
+				<Description>IIC (Inter-American Investment Corporation)</Description>
+			</Code>
+			<Code value="5H">
+				<Description>NIB (Nordic Investment Bank)</Description>
+			</Code>
+			<Code value="5I">
+				<Description>Eastern Caribbean Central Bank (ECCB)</Description>
+			</Code>
+			<Code value="5J">
+				<Description>IBEC (International Bank for Economic Co-operation)</Description>
+			</Code>
+			<Code value="5K">
+				<Description>IIB (International Investment Bank)</Description>
+			</Code>
+			<Code value="5L">
+				<Description>CDB (Caribbean Development Bank)</Description>
+			</Code>
+			<Code value="5M">
+				<Description>AMF (Arab Monetary Fund)</Description>
+			</Code>
+			<Code value="5N">
+				<Description>BADEA (Banque arabe pour le developpement economique en Afrique)</Description>
+			</Code>
+			<Code value="5O">
+				<Description>Banque Centrale des Etats de l`Afrique de l`Ouest (BCEAO)</Description>
+			</Code>
+			<Code value="5P">
+				<Description>CASDB (Central African States Development Bank)</Description>
+			</Code>
+			<Code value="5Q">
+				<Description>African Development Fund</Description>
+			</Code>
+			<Code value="5R">
+				<Description>Asian Development Fund</Description>
+			</Code>
+			<Code value="5S">
+				<Description>Fonds special unifie de developpement</Description>
+			</Code>
+			<Code value="5T">
+				<Description>CABEI (Central American Bank for Economic Integration)</Description>
+			</Code>
+			<Code value="5U">
+				<Description>ADC (Andean Development Corporation)</Description>
+			</Code>
+			<Code value="5V">
+				<Description>Other International Organisations (financial institutions)</Description>
+			</Code>
+			<Code value="5W">
+				<Description>Banque des Etats de l`Afrique Centrale (BEAC)</Description>
+			</Code>
+			<Code value="5X">
+				<Description>Communaute economique et Monetaire de l`Afrique Centrale (CEMAC)</Description>
+			</Code>
+			<Code value="5Y">
+				<Description>Eastern Caribbean Currency Union (ECCU)</Description>
+			</Code>
+			<Code value="5Z">
+				<Description>Other International Financial Organisations n.i.e.</Description>
+			</Code>
+			<Code value="6A">
+				<Description>Other International Organisations (non-financial institutions)</Description>
+			</Code>
+			<Code value="6B">
+				<Description>NATO (North Atlantic Treaty Organisation)</Description>
+			</Code>
+			<Code value="6C">
+				<Description>Council of Europe</Description>
+			</Code>
+			<Code value="6D">
+				<Description>ICRC (International Committee of the Red Cross)</Description>
+			</Code>
+			<Code value="6E">
+				<Description>ESA (European Space Agency)</Description>
+			</Code>
+			<Code value="6F">
+				<Description>EPO (European Patent Office)</Description>
+			</Code>
+			<Code value="6G">
+				<Description>EUROCONTROL (European Organisation for the Safety of Air Navigation)</Description>
+			</Code>
+			<Code value="6H">
+				<Description>EUTELSAT (European Telecommunications Satellite Organisation)</Description>
+			</Code>
+			<Code value="6I">
+				<Description>West African Economic and Monetary Union (WAEMU)</Description>
+			</Code>
+			<Code value="6J">
+				<Description>INTELSAT (International Telecommunications Satellite Organisation)</Description>
+			</Code>
+			<Code value="6K">
+				<Description>EBU/UER (European Broadcasting Union/Union europeenne de radio-television)</Description>
+			</Code>
+			<Code value="6L">
+				<Description>EUMETSAT (European Organisation for the Exploitation of Meteorological Satellites)</Description>
+			</Code>
+			<Code value="6M">
+				<Description>ESO (European Southern Observatory)</Description>
+			</Code>
+			<Code value="6N">
+				<Description>ECMWF (European Centre for Medium-Range Weather Forecasts)</Description>
+			</Code>
+			<Code value="6O">
+				<Description>EMBL (European Molecular Biology Laboratory)</Description>
+			</Code>
+			<Code value="6P">
+				<Description>CERN (European Organisation for Nuclear Research)</Description>
+			</Code>
+			<Code value="6Q">
+				<Description>IOM (International Organisation for Migration)</Description>
+			</Code>
+			<Code value="6R">
+				<Description>Islamic Development Bank (IDB)</Description>
+			</Code>
+			<Code value="6S">
+				<Description>Eurasian Development Bank (EDB)</Description>
+			</Code>
+			<Code value="6T">
+				<Description>Paris Club Creditor Institutions</Description>
+			</Code>
+			<Code value="6U">
+				<Description>Council of Europe Development Bank (CEB)</Description>
+			</Code>
+			<Code value="6Z">
+				<Description>Other International Non-Financial Organisations n.i.e.</Description>
+			</Code>
+			<Code value="7Z">
+				<Description>International Organisations excluding Eur.Community Institutions (4A)</Description>
+			</Code>
+			<Code value="8A">
+				<Description>International Union of Credit and Investment Insurers</Description>
+			</Code>
+			<Code value="A0">
+				<Description>Other EEA countries (all countries excluding the reference area)</Description>
+			</Code>
+			<Code value="A1">
+				<Description>World (all entities)</Description>
+			</Code>
+			<Code value="A2">
+				<Description>EUR12 (Intra Eur12)</Description>
+			</Code>
+			<Code value="A3">
+				<Description>Belgo-Luxembourg Economic Union</Description>
+			</Code>
+			<Code value="A4">
+				<Description>Extra EUR12</Description>
+			</Code>
+			<Code value="A5">
+				<Description>European Free Trade Association</Description>
+			</Code>
+			<Code value="A6">
+				<Description>European Economic Area</Description>
+			</Code>
+			<Code value="A7">
+				<Description>Extra EEA</Description>
+			</Code>
+			<Code value="A8">
+				<Description>OECD countries</Description>
+			</Code>
+			<Code value="A9">
+				<Description>Countries from Central and Eastern Europe</Description>
+			</Code>
+			<Code value="AD">
+				<Description>Andorra</Description>
+			</Code>
+			<Code value="AE">
+				<Description>United Arab Emirates</Description>
+			</Code>
+			<Code value="AF">
+				<Description>Afghanistan</Description>
+			</Code>
+			<Code value="AG">
+				<Description>Antigua and Barbuda</Description>
+			</Code>
+			<Code value="AI">
+				<Description>Anguilla</Description>
+			</Code>
+			<Code value="AL">
+				<Description>Albania</Description>
+			</Code>
+			<Code value="AM">
+				<Description>Armenia</Description>
+			</Code>
+			<Code value="AN">
+				<Description>Netherlands Antilles</Description>
+			</Code>
+			<Code value="AO">
+				<Description>Angola</Description>
+			</Code>
+			<Code value="AQ">
+				<Description>Antarctica</Description>
+			</Code>
+			<Code value="AR">
+				<Description>Argentina</Description>
+			</Code>
+			<Code value="AS">
+				<Description>American Samoa</Description>
+			</Code>
+			<Code value="AT">
+				<Description>Austria</Description>
+			</Code>
+			<Code value="AU">
+				<Description>Australia</Description>
+			</Code>
+			<Code value="AW">
+				<Description>Aruba</Description>
+			</Code>
+			<Code value="AX">
+				<Description>Aland Islands</Description>
+			</Code>
+			<Code value="AZ">
+				<Description>Azerbaijan</Description>
+			</Code>
+			<Code value="B0">
+				<Description>Emerging and developing economies</Description>
+			</Code>
+			<Code value="B1">
+				<Description>North American Free Trade Association</Description>
+			</Code>
+			<Code value="B2">
+				<Description>Latin America</Description>
+			</Code>
+			<Code value="B3">
+				<Description>Countries for the Association of South-East Asian Nations</Description>
+			</Code>
+			<Code value="B4">
+				<Description>Organization of Petroleum Exporting Countries</Description>
+			</Code>
+			<Code value="B5">
+				<Description>African, Caribbean and Pacific countries (Lome convention)</Description>
+			</Code>
+			<Code value="B6">
+				<Description>African ACP countries</Description>
+			</Code>
+			<Code value="B7">
+				<Description>Caribbean ACP countries</Description>
+			</Code>
+			<Code value="B8">
+				<Description>Pacific ACP countries</Description>
+			</Code>
+			<Code value="B9">
+				<Description>Core Newly Industrializing Countries</Description>
+			</Code>
+			<Code value="BA">
+				<Description>Bosnia and Herzegovina</Description>
+			</Code>
+			<Code value="BB">
+				<Description>Barbados</Description>
+			</Code>
+			<Code value="BD">
+				<Description>Bangladesh</Description>
+			</Code>
+			<Code value="BE">
+				<Description>Belgium</Description>
+			</Code>
+			<Code value="BF">
+				<Description>Burkina Faso</Description>
+			</Code>
+			<Code value="BG">
+				<Description>Bulgaria</Description>
+			</Code>
+			<Code value="BH">
+				<Description>Bahrain</Description>
+			</Code>
+			<Code value="BI">
+				<Description>Burundi</Description>
+			</Code>
+			<Code value="BJ">
+				<Description>Benin</Description>
+			</Code>
+			<Code value="BL">
+				<Description>Saint Barthelemy</Description>
+			</Code>
+			<Code value="BM">
+				<Description>Bermuda</Description>
+			</Code>
+			<Code value="BN">
+				<Description>Brunei Darussalam</Description>
+			</Code>
+			<Code value="BO">
+				<Description>Bolivia</Description>
+			</Code>
+			<Code value="BQ">
+				<Description>Bonaire, Saint Eustatius and Saba</Description>
+			</Code>
+			<Code value="BR">
+				<Description>Brazil</Description>
+			</Code>
+			<Code value="BS">
+				<Description>Bahamas</Description>
+			</Code>
+			<Code value="BT">
+				<Description>Bhutan</Description>
+			</Code>
+			<Code value="BV">
+				<Description>Bouvet Island</Description>
+			</Code>
+			<Code value="BW">
+				<Description>Botswana</Description>
+			</Code>
+			<Code value="BY">
+				<Description>Belarus</Description>
+			</Code>
+			<Code value="BZ">
+				<Description>Belize</Description>
+			</Code>
+			<Code value="C1">
+				<Description>Asian NICs of the second wave of industrialization</Description>
+			</Code>
+			<Code value="C2">
+				<Description>Latin American NICs of the second wave of industrialization</Description>
+			</Code>
+			<Code value="C3">
+				<Description>Mediterranean Basin countries</Description>
+			</Code>
+			<Code value="C4">
+				<Description>Offshore financial centers</Description>
+			</Code>
+			<Code value="C5">
+				<Description>French Franc zone</Description>
+			</Code>
+			<Code value="C6">
+				<Description>Community of Independant States</Description>
+			</Code>
+			<Code value="C7">
+				<Description>Maghreb countries</Description>
+			</Code>
+			<Code value="C8">
+				<Description>Mashrek Countries</Description>
+			</Code>
+			<Code value="C9">
+				<Description>Mercado comun de los paises del cono sur</Description>
+			</Code>
+			<Code value="CA">
+				<Description>Canada</Description>
+			</Code>
+			<Code value="CC">
+				<Description>Cocos (Keeling) Islands</Description>
+			</Code>
+			<Code value="CD">
+				<Description>Congo, the Democratic Republic of the</Description>
+			</Code>
+			<Code value="CF">
+				<Description>Central African Republic</Description>
+			</Code>
+			<Code value="CG">
+				<Description>Congo</Description>
+			</Code>
+			<Code value="CH">
+				<Description>Switzerland</Description>
+			</Code>
+			<Code value="CI">
+				<Description>Cote d`Ivoire</Description>
+			</Code>
+			<Code value="CK">
+				<Description>Cook Islands</Description>
+			</Code>
+			<Code value="CL">
+				<Description>Chile</Description>
+			</Code>
+			<Code value="CM">
+				<Description>Cameroon</Description>
+			</Code>
+			<Code value="CN">
+				<Description>China</Description>
+			</Code>
+			<Code value="CO">
+				<Description>Colombia</Description>
+			</Code>
+			<Code value="CR">
+				<Description>Costa Rica</Description>
+			</Code>
+			<Code value="CS">
+				<Description>Serbia and Montenegro</Description>
+			</Code>
+			<Code value="CU">
+				<Description>Cuba</Description>
+			</Code>
+			<Code value="CV">
+				<Description>Cape Verde</Description>
+			</Code>
+			<Code value="CW">
+				<Description>Curacao</Description>
+			</Code>
+			<Code value="CX">
+				<Description>Christmas Island</Description>
+			</Code>
+			<Code value="CY">
+				<Description>Cyprus</Description>
+			</Code>
+			<Code value="CZ">
+				<Description>Czech Republic</Description>
+			</Code>
+			<Code value="D0">
+				<Description>EU (changing composition)</Description>
+			</Code>
+			<Code value="D1">
+				<Description>Asia-Pacific Economic Co-operation</Description>
+			</Code>
+			<Code value="D2">
+				<Description>EU 15 (fixed composition)</Description>
+			</Code>
+			<Code value="D3">
+				<Description>EU 25 (fixed composition)</Description>
+			</Code>
+			<Code value="D4">
+				<Description>Extra-EU 15 (fixed composition)</Description>
+			</Code>
+			<Code value="D5">
+				<Description>Extra-EU 25 (fixed composition)</Description>
+			</Code>
+			<Code value="D6">
+				<Description>Candidate Countries (CCs)</Description>
+			</Code>
+			<Code value="D7">
+				<Description>Mediterranean countries in the Euro-Mediterranean Partnership</Description>
+			</Code>
+			<Code value="D8">
+				<Description>New EU member states 2004 (CY,CZ,EE,HU,LV,LT,MT,PL,SK,SI)</Description>
+			</Code>
+			<Code value="D9">
+				<Description>Extra-EU (changing composition)</Description>
+			</Code>
+			<Code value="DE">
+				<Description>Germany</Description>
+			</Code>
+			<Code value="DJ">
+				<Description>Djibouti</Description>
+			</Code>
+			<Code value="DK">
+				<Description>Denmark</Description>
+			</Code>
+			<Code value="DM">
+				<Description>Dominica</Description>
+			</Code>
+			<Code value="DO">
+				<Description>Dominican Republic</Description>
+			</Code>
+			<Code value="DZ">
+				<Description>Algeria</Description>
+			</Code>
+			<Code value="E0">
+				<Description>Other North American countries</Description>
+			</Code>
+			<Code value="E1">
+				<Description>Europe</Description>
+			</Code>
+			<Code value="E2">
+				<Description>Other European countries (not EU nor EFTA)</Description>
+			</Code>
+			<Code value="E3">
+				<Description>Baltic countries</Description>
+			</Code>
+			<Code value="E4">
+				<Description>Africa</Description>
+			</Code>
+			<Code value="E5">
+				<Description>North Africa countries</Description>
+			</Code>
+			<Code value="E6">
+				<Description>Central and South Africa countries</Description>
+			</Code>
+			<Code value="E7">
+				<Description>America</Description>
+			</Code>
+			<Code value="E8">
+				<Description>North American countries</Description>
+			</Code>
+			<Code value="E9">
+				<Description>Central American countries</Description>
+			</Code>
+			<Code value="EC">
+				<Description>Ecuador</Description>
+			</Code>
+			<Code value="EE">
+				<Description>Estonia</Description>
+			</Code>
+			<Code value="EG">
+				<Description>Egypt</Description>
+			</Code>
+			<Code value="EH">
+				<Description>Western Sahara</Description>
+			</Code>
+			<Code value="ER">
+				<Description>Eritrea</Description>
+			</Code>
+			<Code value="ES">
+				<Description>Spain</Description>
+			</Code>
+			<Code value="ET">
+				<Description>Ethiopia</Description>
+			</Code>
+			<Code value="F0">
+				<Description>Africa and Middle East countries</Description>
+			</Code>
+			<Code value="F1">
+				<Description>South American countries</Description>
+			</Code>
+			<Code value="F2">
+				<Description>Asia</Description>
+			</Code>
+			<Code value="F3">
+				<Description>Near and Middle East countries</Description>
+			</Code>
+			<Code value="F4">
+				<Description>Gulf Arabian Countries</Description>
+			</Code>
+			<Code value="F5">
+				<Description>Other Near and Middle East countries</Description>
+			</Code>
+			<Code value="F6">
+				<Description>Other Asian countries</Description>
+			</Code>
+			<Code value="F7">
+				<Description>Australia, Oceania and other territories</Description>
+			</Code>
+			<Code value="F8">
+				<Description>Australian Oceania</Description>
+			</Code>
+			<Code value="F9">
+				<Description>American Oceania</Description>
+			</Code>
+			<Code value="FI">
+				<Description>Finland</Description>
+			</Code>
+			<Code value="FJ">
+				<Description>Fiji</Description>
+			</Code>
+			<Code value="FK">
+				<Description>Falkland Islands (Malvinas)</Description>
+			</Code>
+			<Code value="FM">
+				<Description>Micronesia, Federated States of</Description>
+			</Code>
+			<Code value="FO">
+				<Description>Faroe Islands</Description>
+			</Code>
+			<Code value="FR">
+				<Description>France</Description>
+			</Code>
+			<Code value="G0">
+				<Description>Other European countries</Description>
+			</Code>
+			<Code value="G1">
+				<Description>New Zealand Oceania</Description>
+			</Code>
+			<Code value="G2">
+				<Description>Polar regions</Description>
+			</Code>
+			<Code value="G3">
+				<Description>G20 (Argentina,Australia,Brazil,Canada,China,European Union,France,Germany,India,Indonesia,Italy,Japan,Mexico,Russia,Saudi Arabia,South Africa,South Korea,Turkey,United Kingdom,United States)</Description>
+			</Code>
+			<Code value="GA">
+				<Description>Gabon</Description>
+			</Code>
+			<Code value="GB">
+				<Description>United Kingdom</Description>
+			</Code>
+			<Code value="GD">
+				<Description>Grenada</Description>
+			</Code>
+			<Code value="GE">
+				<Description>Georgia</Description>
+			</Code>
+			<Code value="GF">
+				<Description>French Guiana</Description>
+			</Code>
+			<Code value="GG">
+				<Description>Guernsey</Description>
+			</Code>
+			<Code value="GH">
+				<Description>Ghana</Description>
+			</Code>
+			<Code value="GI">
+				<Description>Gibraltar</Description>
+			</Code>
+			<Code value="GL">
+				<Description>Greenland</Description>
+			</Code>
+			<Code value="GM">
+				<Description>Gambia</Description>
+			</Code>
+			<Code value="GN">
+				<Description>Guinea</Description>
+			</Code>
+			<Code value="GP">
+				<Description>Guadeloupe</Description>
+			</Code>
+			<Code value="GQ">
+				<Description>Equatorial Guinea</Description>
+			</Code>
+			<Code value="GR">
+				<Description>Greece</Description>
+			</Code>
+			<Code value="GS">
+				<Description>South Georgia and the South Sandwich Islands</Description>
+			</Code>
+			<Code value="GT">
+				<Description>Guatemala</Description>
+			</Code>
+			<Code value="GU">
+				<Description>Guam</Description>
+			</Code>
+			<Code value="GW">
+				<Description>Guinea-Bissau</Description>
+			</Code>
+			<Code value="GY">
+				<Description>Guyana</Description>
+			</Code>
+			<Code value="H0">
+				<Description>EEA except the euro area and reference area</Description>
+			</Code>
+			<Code value="HK">
+				<Description>Hong Kong</Description>
+			</Code>
+			<Code value="HM">
+				<Description>Heard Island and McDonald Islands</Description>
+			</Code>
+			<Code value="HN">
+				<Description>Honduras</Description>
+			</Code>
+			<Code value="HR">
+				<Description>Croatia</Description>
+			</Code>
+			<Code value="HT">
+				<Description>Haiti</Description>
+			</Code>
+			<Code value="HU">
+				<Description>Hungary</Description>
+			</Code>
+			<Code value="I1">
+				<Description>Euro area 11 (fixed composition)</Description>
+			</Code>
+			<Code value="I2">
+				<Description>Euro area 12 (fixed composition)</Description>
+			</Code>
+			<Code value="I3">
+				<Description>Euro area 13 (fixed composition)</Description>
+			</Code>
+			<Code value="I4">
+				<Description>Euro area 15 (fixed composition)</Description>
+			</Code>
+			<Code value="I5">
+				<Description>Euro area 16 (fixed composition)</Description>
+			</Code>
+			<Code value="I6">
+				<Description>Euro area 17 (fixed composition)</Description>
+			</Code>
+			<Code value="I7">
+				<Description>Euro area 18 (fixed composition)</Description>
+			</Code>
+			<Code value="I8">
+				<Description>Euro area 19 (fixed composition)</Description>
+			</Code>
+			<Code value="ID">
+				<Description>Indonesia</Description>
+			</Code>
+			<Code value="IE">
+				<Description>Ireland</Description>
+			</Code>
+			<Code value="IL">
+				<Description>Israel</Description>
+			</Code>
+			<Code value="IM">
+				<Description>Isle of Man</Description>
+			</Code>
+			<Code value="IN">
+				<Description>India</Description>
+			</Code>
+			<Code value="IO">
+				<Description>British Indian Ocean territory</Description>
+			</Code>
+			<Code value="IQ">
+				<Description>Iraq</Description>
+			</Code>
+			<Code value="IR">
+				<Description>Iran, Islamic Republic of</Description>
+			</Code>
+			<Code value="IS">
+				<Description>Iceland</Description>
+			</Code>
+			<Code value="IT">
+				<Description>Italy</Description>
+			</Code>
+			<Code value="J1">
+				<Description>Extra-Euro area 11 (fixed composition)</Description>
+			</Code>
+			<Code value="J2">
+				<Description>Extra-Euro area 12 (fixed composition)</Description>
+			</Code>
+			<Code value="J3">
+				<Description>Extra-Euro area 13 (fixed composition)</Description>
+			</Code>
+			<Code value="J4">
+				<Description>Extra-Euro area 15 (fixed composition)</Description>
+			</Code>
+			<Code value="J5">
+				<Description>Extra-Euro area 16 (fixed composition)</Description>
+			</Code>
+			<Code value="J6">
+				<Description>Extra-Euro area 17 (fixed composition)</Description>
+			</Code>
+			<Code value="J7">
+				<Description>Extra-Euro area 18 (fixed composition)</Description>
+			</Code>
+			<Code value="J8">
+				<Description>Extra-Euro area 19 (fixed composition)</Description>
+			</Code>
+			<Code value="JE">
+				<Description>Jersey</Description>
+			</Code>
+			<Code value="JM">
+				<Description>Jamaica</Description>
+			</Code>
+			<Code value="JO">
+				<Description>Jordan</Description>
+			</Code>
+			<Code value="JP">
+				<Description>Japan</Description>
+			</Code>
+			<Code value="K1">
+				<Description>EU member states not belonging to Euro area 11 (fixed composition)</Description>
+			</Code>
+			<Code value="K2">
+				<Description>EU member states not belonging to Euro area 12 (fixed composition)</Description>
+			</Code>
+			<Code value="K3">
+				<Description>EU member states not belonging to Euro area 13 (fixed composition)</Description>
+			</Code>
+			<Code value="K4">
+				<Description>EU member states not belonging to Euro area 15 (fixed composition)</Description>
+			</Code>
+			<Code value="K5">
+				<Description>EU member states not belonging to Euro area 16 (fixed composition)</Description>
+			</Code>
+			<Code value="K6">
+				<Description>EU member states not belonging to Euro area 17 (fixed composition)</Description>
+			</Code>
+			<Code value="K7">
+				<Description>EU28 Member States not belonging to Euro Area 17 (fixed composition)</Description>
+			</Code>
+			<Code value="K8">
+				<Description>EU28 member states not belonging to Euro area 18 (fixed composition)</Description>
+			</Code>
+			<Code value="KE">
+				<Description>Kenya</Description>
+			</Code>
+			<Code value="KG">
+				<Description>Kyrgyzstan</Description>
+			</Code>
+			<Code value="KH">
+				<Description>Cambodia</Description>
+			</Code>
+			<Code value="KI">
+				<Description>Kiribati</Description>
+			</Code>
+			<Code value="KM">
+				<Description>Comoros</Description>
+			</Code>
+			<Code value="KN">
+				<Description>Saint Kitts and Nevis</Description>
+			</Code>
+			<Code value="KP">
+				<Description>Korea, Democratic People`s Republic of</Description>
+			</Code>
+			<Code value="KR">
+				<Description>Korea, Republic of</Description>
+			</Code>
+			<Code value="KW">
+				<Description>Kuwait</Description>
+			</Code>
+			<Code value="KY">
+				<Description>Cayman Islands</Description>
+			</Code>
+			<Code value="KZ">
+				<Description>Kazakhstan</Description>
+			</Code>
+			<Code value="L0">
+				<Description>Other EU member states (all countries except the reference area)</Description>
+			</Code>
+			<Code value="L1">
+				<Description>Other Euro area 11 member states (fixed composition - all countries except the reference area)</Description>
+			</Code>
+			<Code value="L2">
+				<Description>Other Euro area 12 member states (fixed composition - all countries except the reference area)</Description>
+			</Code>
+			<Code value="L3">
+				<Description>Other Euro area 13 member states (fixed composition - all countries except the reference area)</Description>
+			</Code>
+			<Code value="L4">
+				<Description>Other Euro area 15 member states (fixed composition - all countries except the reference area)</Description>
+			</Code>
+			<Code value="L5">
+				<Description>Other Euro area 16 member states (fixed composition - all countries except the reference area)</Description>
+			</Code>
+			<Code value="L6">
+				<Description>Other Euro area 17 member states (fixed composition - all countries except the reference area)</Description>
+			</Code>
+			<Code value="L7">
+				<Description>Other Euro area 18 member states (fixed composition - all countries except the reference area)</Description>
+			</Code>
+			<Code value="LA">
+				<Description>Lao People`s Democratic Republic</Description>
+			</Code>
+			<Code value="LB">
+				<Description>Lebanon</Description>
+			</Code>
+			<Code value="LC">
+				<Description>Saint Lucia</Description>
+			</Code>
+			<Code value="LI">
+				<Description>Liechtenstein</Description>
+			</Code>
+			<Code value="LK">
+				<Description>Sri Lanka</Description>
+			</Code>
+			<Code value="LR">
+				<Description>Liberia</Description>
+			</Code>
+			<Code value="LS">
+				<Description>Lesotho</Description>
+			</Code>
+			<Code value="LT">
+				<Description>Lithuania</Description>
+			</Code>
+			<Code value="LU">
+				<Description>Luxembourg</Description>
+			</Code>
+			<Code value="LV">
+				<Description>Latvia</Description>
+			</Code>
+			<Code value="LY">
+				<Description>Libya</Description>
+			</Code>
+			<Code value="M0">
+				<Description>All areas other than EU 15 and reference/home area</Description>
+			</Code>
+			<Code value="M1">
+				<Description>All areas other than Euro area 11 (fixed composition) and reference/home area</Description>
+			</Code>
+			<Code value="M2">
+				<Description>All areas other than Euro area 12 (fixed composition) and reference/home area</Description>
+			</Code>
+			<Code value="M3">
+				<Description>All areas other than Euro area 13 (fixed composition) and reference/home area</Description>
+			</Code>
+			<Code value="M4">
+				<Description>All areas other than Euro area 15 (fixed composition) and reference/home area</Description>
+			</Code>
+			<Code value="M5">
+				<Description>All areas other than Euro area 16 (fixed composition) and reference/home area</Description>
+			</Code>
+			<Code value="M6">
+				<Description>All areas other than Euro area 17 (fixed composition) and reference/home area</Description>
+			</Code>
+			<Code value="M7">
+				<Description>All areas other than Euro area 18 (fixed composition) and reference/home area</Description>
+			</Code>
+			<Code value="MA">
+				<Description>Morocco</Description>
+			</Code>
+			<Code value="MC">
+				<Description>Monaco</Description>
+			</Code>
+			<Code value="MD">
+				<Description>Moldova, Republic of</Description>
+			</Code>
+			<Code value="ME">
+				<Description>Montenegro</Description>
+			</Code>
+			<Code value="MF">
+				<Description>Saint Martin (French part)</Description>
+			</Code>
+			<Code value="MG">
+				<Description>Madagascar</Description>
+			</Code>
+			<Code value="MH">
+				<Description>Marshall islands</Description>
+			</Code>
+			<Code value="MK">
+				<Description>Macedonia, The Former Yugoslav Republic of</Description>
+			</Code>
+			<Code value="ML">
+				<Description>Mali</Description>
+			</Code>
+			<Code value="MM">
+				<Description>Myanmar</Description>
+			</Code>
+			<Code value="MN">
+				<Description>Mongolia</Description>
+			</Code>
+			<Code value="MO">
+				<Description>Macao</Description>
+			</Code>
+			<Code value="MP">
+				<Description>Northern Mariana Islands</Description>
+			</Code>
+			<Code value="MQ">
+				<Description>Martinique</Description>
+			</Code>
+			<Code value="MR">
+				<Description>Mauritania</Description>
+			</Code>
+			<Code value="MS">
+				<Description>Montserrat</Description>
+			</Code>
+			<Code value="MT">
+				<Description>Malta</Description>
+			</Code>
+			<Code value="MU">
+				<Description>Mauritius</Description>
+			</Code>
+			<Code value="MV">
+				<Description>Maldives</Description>
+			</Code>
+			<Code value="MW">
+				<Description>Malawi</Description>
+			</Code>
+			<Code value="MX">
+				<Description>Mexico</Description>
+			</Code>
+			<Code value="MY">
+				<Description>Malaysia</Description>
+			</Code>
+			<Code value="MZ">
+				<Description>Mozambique</Description>
+			</Code>
+			<Code value="N0">
+				<Description>Intra EU Extra Euro Area not allocated (changing composition)</Description>
+			</Code>
+			<Code value="N1">
+				<Description>Intra-Euro area 11 (fixed composition) not allocated</Description>
+			</Code>
+			<Code value="N2">
+				<Description>Intra-Euro area 12 (fixed composition) not allocated</Description>
+			</Code>
+			<Code value="N3">
+				<Description>Intra-Euro area 13 (fixed composition) not allocated</Description>
+			</Code>
+			<Code value="N4">
+				<Description>Intra-Euro area 15 (fixed composition) not allocated</Description>
+			</Code>
+			<Code value="N5">
+				<Description>Intra-Euro area 16 (fixed composition) not allocated</Description>
+			</Code>
+			<Code value="N6">
+				<Description>Intra-Euro area 17 (fixed composition) not allocated</Description>
+			</Code>
+			<Code value="NA">
+				<Description>Namibia</Description>
+			</Code>
+			<Code value="NC">
+				<Description>New Caledonia</Description>
+			</Code>
+			<Code value="NE">
+				<Description>Niger</Description>
+			</Code>
+			<Code value="NF">
+				<Description>Norfolk Island</Description>
+			</Code>
+			<Code value="NG">
+				<Description>Nigeria</Description>
+			</Code>
+			<Code value="NI">
+				<Description>Nicaragua</Description>
+			</Code>
+			<Code value="NL">
+				<Description>Netherlands</Description>
+			</Code>
+			<Code value="NO">
+				<Description>Norway</Description>
+			</Code>
+			<Code value="NP">
+				<Description>Nepal</Description>
+			</Code>
+			<Code value="NR">
+				<Description>Nauru</Description>
+			</Code>
+			<Code value="NU">
+				<Description>Niue</Description>
+			</Code>
+			<Code value="NZ">
+				<Description>New Zealand</Description>
+			</Code>
+			<Code value="O1">
+				<Description>Extra-Euro area 11 (fixed composition) not allocated</Description>
+			</Code>
+			<Code value="O2">
+				<Description>Extra-Euro area 12 (fixed composition) not allocated</Description>
+			</Code>
+			<Code value="O3">
+				<Description>Extra-Euro area 13 (fixed composition) not allocated</Description>
+			</Code>
+			<Code value="O4">
+				<Description>Extra-Euro area 15 (fixed composition) not allocated</Description>
+			</Code>
+			<Code value="O5">
+				<Description>Extra-Euro area 16 (fixed composition) not allocated</Description>
+			</Code>
+			<Code value="O6">
+				<Description>Extra-Euro area 17 (fixed composition) not allocated</Description>
+			</Code>
+			<Code value="OM">
+				<Description>Oman</Description>
+			</Code>
+			<Code value="P1">
+				<Description>World not allocated (Euro area 11 - fixed composition)</Description>
+			</Code>
+			<Code value="P2">
+				<Description>World not allocated (Euro area 12 - fixed composition)</Description>
+			</Code>
+			<Code value="P3">
+				<Description>World not allocated (Euro area 13 - fixed composition)</Description>
+			</Code>
+			<Code value="P4">
+				<Description>World not allocated (Euro area 15 - fixed composition)</Description>
+			</Code>
+			<Code value="P5">
+				<Description>World not allocated (Euro area 16 - fixed composition)</Description>
+			</Code>
+			<Code value="P6">
+				<Description>World not allocated (Euro area 17 - fixed composition)</Description>
+			</Code>
+			<Code value="PA">
+				<Description>Panama</Description>
+			</Code>
+			<Code value="PE">
+				<Description>Peru</Description>
+			</Code>
+			<Code value="PF">
+				<Description>French Polynesia</Description>
+			</Code>
+			<Code value="PG">
+				<Description>Papua New Guinea</Description>
+			</Code>
+			<Code value="PH">
+				<Description>Philippines</Description>
+			</Code>
+			<Code value="PK">
+				<Description>Pakistan</Description>
+			</Code>
+			<Code value="PL">
+				<Description>Poland</Description>
+			</Code>
+			<Code value="PM">
+				<Description>Saint Pierre and Miquelon</Description>
+			</Code>
+			<Code value="PN">
+				<Description>Pitcairn</Description>
+			</Code>
+			<Code value="PR">
+				<Description>Puerto Rico</Description>
+			</Code>
+			<Code value="PS">
+				<Description>Palestinian Territory, Occupied</Description>
+			</Code>
+			<Code value="PT">
+				<Description>Portugal</Description>
+			</Code>
+			<Code value="PW">
+				<Description>Palau</Description>
+			</Code>
+			<Code value="PY">
+				<Description>Paraguay</Description>
+			</Code>
+			<Code value="Q6">
+				<Description>EU 28 member states, outside the euro area 18, excluding DK, SE, GB (CZ,HU,LT,PL,RO,BG)</Description>
+			</Code>
+			<Code value="QA">
+				<Description>Qatar</Description>
+			</Code>
+			<Code value="R0">
+				<Description>Candidate countries (IS,ME,MK,RS,TR)</Description>
+			</Code>
+			<Code value="R1">
+				<Description>West Germany</Description>
+			</Code>
+			<Code value="R2">
+				<Description>East Germany</Description>
+			</Code>
+			<Code value="R6">
+				<Description>Candidates countries (HR, MK, TR)</Description>
+			</Code>
+			<Code value="R7">
+				<Description>Candidate countries (HR,IS,MK,TR)</Description>
+			</Code>
+			<Code value="R8">
+				<Description>New EU member states joining in 2004 and 2007 (BG,CY,CZ,EE,HU,LV,LT,MT,PL,RO,SK,SI)</Description>
+			</Code>
+			<Code value="R9">
+				<Description>Candidate countries (HR,IS,ME,MK,TR)</Description>
+			</Code>
+			<Code value="RE">
+				<Description>Reunion</Description>
+			</Code>
+			<Code value="RO">
+				<Description>Romania</Description>
+			</Code>
+			<Code value="RS">
+				<Description>Serbia</Description>
+			</Code>
+			<Code value="RU">
+				<Description>Russian Federation</Description>
+			</Code>
+			<Code value="RW">
+				<Description>Rwanda</Description>
+			</Code>
+			<Code value="S0">
+				<Description>Euro area (moving concept in the Real Time database context)</Description>
+			</Code>
+			<Code value="S1">
+				<Description>EU 15 (fixed composition) excluding LU</Description>
+			</Code>
+			<Code value="S2">
+				<Description>EU 12 (fixed composition) including West Germany</Description>
+			</Code>
+			<Code value="S3">
+				<Description>EU 27 member states, outside the euro area 13, excluding DK, SE, GB (CY,CZ,EE,HU,LV,LT,MT,PL,SK,RO,BG)</Description>
+			</Code>
+			<Code value="S4">
+				<Description>EU 27 member states, outside the euro area 15, excluding DK, SE, GB (CZ,EE,HU,LV,LT,PL,SK,RO,BG)</Description>
+			</Code>
+			<Code value="S5">
+				<Description>EU 27 member states, outside the euro area 16, excluding DK, SE, GB (CZ,EE,HU,LV,LT,PL,RO,BG)</Description>
+			</Code>
+			<Code value="S6">
+				<Description>EU 27 member states, outside the euro area 17, excluding DK, SE, GB (CZ,HU,LV,LT,PL,RO,BG)</Description>
+			</Code>
+			<Code value="S7">
+				<Description>EU 28 member states, outside the euro area 17, excluding DK, SE, GB (CZ,HU,LV,LT,PL,RO,BG,HR)</Description>
+			</Code>
+			<Code value="SA">
+				<Description>Saudi Arabia</Description>
+			</Code>
+			<Code value="SB">
+				<Description>Solomon Islands</Description>
+			</Code>
+			<Code value="SC">
+				<Description>Seychelles</Description>
+			</Code>
+			<Code value="SD">
+				<Description>Sudan</Description>
+			</Code>
+			<Code value="SE">
+				<Description>Sweden</Description>
+			</Code>
+			<Code value="SG">
+				<Description>Singapore</Description>
+			</Code>
+			<Code value="SH">
+				<Description>Saint Helena</Description>
+			</Code>
+			<Code value="SI">
+				<Description>Slovenia</Description>
+			</Code>
+			<Code value="SJ">
+				<Description>Svalbard and Jan Mayen</Description>
+			</Code>
+			<Code value="SK">
+				<Description>Slovakia</Description>
+			</Code>
+			<Code value="SL">
+				<Description>Sierra Leone</Description>
+			</Code>
+			<Code value="SM">
+				<Description>San Marino</Description>
+			</Code>
+			<Code value="SN">
+				<Description>Senegal</Description>
+			</Code>
+			<Code value="SO">
+				<Description>Somalia</Description>
+			</Code>
+			<Code value="SR">
+				<Description>Suriname</Description>
+			</Code>
+			<Code value="SS">
+				<Description>South Sudan</Description>
+			</Code>
+			<Code value="ST">
+				<Description>Sao Tome and Principe</Description>
+			</Code>
+			<Code value="SV">
+				<Description>El Salvador</Description>
+			</Code>
+			<Code value="SX">
+				<Description>Sint Maarten (Dutch part)</Description>
+			</Code>
+			<Code value="SY">
+				<Description>Syrian Arab Republic</Description>
+			</Code>
+			<Code value="SZ">
+				<Description>Swaziland</Description>
+			</Code>
+			<Code value="T1">
+				<Description>Euro area 11 (fixed composition) excluding LU</Description>
+			</Code>
+			<Code value="T2">
+				<Description>Euro area countries except Germany, France, Italy and Spain</Description>
+			</Code>
+			<Code value="T3">
+				<Description>Euro area countries (moving composition) excluding DE and FR</Description>
+			</Code>
+			<Code value="TC">
+				<Description>Turks and Caicos Islands</Description>
+			</Code>
+			<Code value="TD">
+				<Description>Chad</Description>
+			</Code>
+			<Code value="TF">
+				<Description>French Southern Territories</Description>
+			</Code>
+			<Code value="TG">
+				<Description>Togo</Description>
+			</Code>
+			<Code value="TH">
+				<Description>Thailand</Description>
+			</Code>
+			<Code value="TJ">
+				<Description>Tajikistan</Description>
+			</Code>
+			<Code value="TK">
+				<Description>Tokelau</Description>
+			</Code>
+			<Code value="TL">
+				<Description>Timor-Leste</Description>
+			</Code>
+			<Code value="TM">
+				<Description>Turkmenistan</Description>
+			</Code>
+			<Code value="TN">
+				<Description>Tunisia</Description>
+			</Code>
+			<Code value="TO">
+				<Description>Tonga</Description>
+			</Code>
+			<Code value="TR">
+				<Description>Turkey</Description>
+			</Code>
+			<Code value="TT">
+				<Description>Trinidad and Tobago</Description>
+			</Code>
+			<Code value="TV">
+				<Description>Tuvalu</Description>
+			</Code>
+			<Code value="TW">
+				<Description>Taiwan, Province of China</Description>
+			</Code>
+			<Code value="TZ">
+				<Description>Tanzania, United Republic of</Description>
+			</Code>
+			<Code value="U0">
+				<Description>EU excluding the Euro area and reference area</Description>
+			</Code>
+			<Code value="U2">
+				<Description>Euro area (changing composition)</Description>
+			</Code>
+			<Code value="U3">
+				<Description>EU member states not belonging to the Euro area</Description>
+			</Code>
+			<Code value="U4">
+				<Description>Extra Euro area</Description>
+			</Code>
+			<Code value="U5">
+				<Description>Other Euro area member states (all countries except the reference area)</Description>
+			</Code>
+			<Code value="U6">
+				<Description>Domestic (home or reference area)</Description>
+			</Code>
+			<Code value="U7">
+				<Description>Euro area and the reference area</Description>
+			</Code>
+			<Code value="U8">
+				<Description>All areas other than Euro area and ref./home area</Description>
+			</Code>
+			<Code value="U9">
+				<Description>All areas other than EU and ref./home area</Description>
+			</Code>
+			<Code value="UA">
+				<Description>Ukraine</Description>
+			</Code>
+			<Code value="UG">
+				<Description>Uganda</Description>
+			</Code>
+			<Code value="UM">
+				<Description>United States Minor outlying islands</Description>
+			</Code>
+			<Code value="US">
+				<Description>United States</Description>
+			</Code>
+			<Code value="UY">
+				<Description>Uruguay</Description>
+			</Code>
+			<Code value="UZ">
+				<Description>Uzbekistan</Description>
+			</Code>
+			<Code value="V1">
+				<Description>EU 27 (fixed composition)</Description>
+			</Code>
+			<Code value="V2">
+				<Description>Extra-EU 27 (fixed composition)</Description>
+			</Code>
+			<Code value="V3">
+				<Description>EU 28 (fixed composition)</Description>
+			</Code>
+			<Code value="V4">
+				<Description>Extra-EU 28 (fixed composition)</Description>
+			</Code>
+			<Code value="VA">
+				<Description>Holy See (Vatican City State)</Description>
+			</Code>
+			<Code value="VC">
+				<Description>Saint Vincent and the Grenadines</Description>
+			</Code>
+			<Code value="VE">
+				<Description>Venezuela, Bolivarian Republic</Description>
+			</Code>
+			<Code value="VG">
+				<Description>Virgin Islands, British</Description>
+			</Code>
+			<Code value="VI">
+				<Description>Virgin Islands, U.S.</Description>
+			</Code>
+			<Code value="VN">
+				<Description>Viet Nam</Description>
+			</Code>
+			<Code value="VU">
+				<Description>Vanuatu</Description>
+			</Code>
+			<Code value="W0">
+				<Description>Intra-EU (changing composition) not allocated</Description>
+			</Code>
+			<Code value="W1">
+				<Description>Gaza and Jericho</Description>
+			</Code>
+			<Code value="W2">
+				<Description>Intra-Euro area not allocated</Description>
+			</Code>
+			<Code value="W4">
+				<Description>Extra-Euro area not allocated</Description>
+			</Code>
+			<Code value="W5">
+				<Description>Extra-EU 25 (fixed composition) not allocated</Description>
+			</Code>
+			<Code value="W6">
+				<Description>Residual for BOP and IIP step 3 ECB needs (J2-DK-GB-SE-4A-D8-CH-CA-US-JP-C4-7Z)</Description>
+			</Code>
+			<Code value="W7">
+				<Description>Intra-EU 25 (fixed composition) not allocated</Description>
+			</Code>
+			<Code value="W8">
+				<Description>Intra-EU 27 (fixed composition) not allocated</Description>
+			</Code>
+			<Code value="W9">
+				<Description>Extra-EU 27 (fixed composition) not allocated</Description>
+			</Code>
+			<Code value="WF">
+				<Description>Wallis and Futuna</Description>
+			</Code>
+			<Code value="WS">
+				<Description>Samoa</Description>
+			</Code>
+			<Code value="X0">
+				<Description>Not applicable</Description>
+			</Code>
+			<Code value="XK">
+				<Description>Kosovo</Description>
+			</Code>
+			<Code value="YE">
+				<Description>Yemen</Description>
+			</Code>
+			<Code value="YT">
+				<Description>Mayotte</Description>
+			</Code>
+			<Code value="YU">
+				<Description>Yugoslavia</Description>
+			</Code>
+			<Code value="Z0">
+				<Description>World not allocated (EU 12)</Description>
+			</Code>
+			<Code value="Z1">
+				<Description>World not allocated (EU 15)</Description>
+			</Code>
+			<Code value="Z2">
+				<Description>Intra-EU 12 (fixed composition) not allocated</Description>
+			</Code>
+			<Code value="Z3">
+				<Description>World not allocated (Euro area)</Description>
+			</Code>
+			<Code value="Z4">
+				<Description>Extra-EU 12 (fixed composition) not allocated</Description>
+			</Code>
+			<Code value="Z5">
+				<Description>World not allocated (geographically)</Description>
+			</Code>
+			<Code value="Z6">
+				<Description>Intra-EU 15 (fixed composition) not allocated</Description>
+			</Code>
+			<Code value="Z7">
+				<Description>Equally-shared control of UCIs (ultimate controlling institutional units of a foreign affiliate) of more than one EU member state</Description>
+			</Code>
+			<Code value="Z8">
+				<Description>Extra-EU 15 (fixed composition) not allocated</Description>
+			</Code>
+			<Code value="Z9">
+				<Description>Rest of the World</Description>
+			</Code>
+			<Code value="ZA">
+				<Description>South Africa</Description>
+			</Code>
+			<Code value="ZM">
+				<Description>Zambia</Description>
+			</Code>
+			<Code value="ZW">
+				<Description>Zimbabwe</Description>
+			</Code>
+		</CodeList>
+		<CodeList agencyID="ECB" id="CL_IR_TYPE">
+			<Name>Interest rate type code list</Name>
+			<Code value="B">
+				<Description>Bank interest rates</Description>
+			</Code>
+			<Code value="C">
+				<Description>Capital market interest rates</Description>
+			</Code>
+			<Code value="L">
+				<Description>Long-term interest rate for convergence purposes</Description>
+			</Code>
+			<Code value="L1">
+				<Description>Long-term interest rate for convergence purposes (1st benchmark bond of the basket)</Description>
+			</Code>
+			<Code value="L2">
+				<Description>Long-term interest rate for convergence purposes (2nd benchmark bond of the basket)</Description>
+			</Code>
+			<Code value="L3">
+				<Description>Long-term interest rate for convergence purposes (3rd benchmark bond of the basket)</Description>
+			</Code>
+			<Code value="L4">
+				<Description>Long-term interest rate for convergence purposes (4th benchmark bond of the basket)</Description>
+			</Code>
+			<Code value="L5">
+				<Description>Long-term interest rate for convergence purposes (5th benchmark bond of the basket)</Description>
+			</Code>
+			<Code value="M">
+				<Description>Money market interest rates</Description>
+			</Code>
+			<Code value="O">
+				<Description>Official interest rates</Description>
+			</Code>
+		</CodeList>
+		<CodeList agencyID="ECB" id="CL_TR_TYPE">
+			<Name>Transaction type code list</Name>
+			<Code value="A20">
+				<Description>Loans</Description>
+			</Code>
+			<Code value="A21">
+				<Description>Consumer credit</Description>
+			</Code>
+			<Code value="A22">
+				<Description>Loans for house purchasing</Description>
+			</Code>
+			<Code value="A23">
+				<Description>Loans for other purposes</Description>
+			</Code>
+			<Code value="A2L">
+				<Description>Loans to households for house purchase and to non-financial corporations</Description>
+			</Code>
+			<Code value="L20">
+				<Description>Deposit liabilities</Description>
+			</Code>
+			<Code value="L21">
+				<Description>Overnight deposits</Description>
+			</Code>
+			<Code value="L22">
+				<Description>Deposits with agreed maturity</Description>
+			</Code>
+			<Code value="L23">
+				<Description>Deposits redeemable at notice</Description>
+			</Code>
+			<Code value="L40">
+				<Description>Debt security issued</Description>
+			</Code>
+			<Code value="O10">
+				<Description>Open market operation</Description>
+			</Code>
+			<Code value="O90">
+				<Description>Other official transactions</Description>
+			</Code>
+		</CodeList>
+		<CodeList agencyID="ECB" id="CL_MATURITY_CAT">
+			<Name>Maturity category code list</Name>
+			<Code value="AA">
+				<Description>Total</Description>
+			</Code>
+			<Code value="BA">
+				<Description>Up to 3 months</Description>
+			</Code>
+			<Code value="BB">
+				<Description>Over 3 months</Description>
+			</Code>
+			<Code value="BC">
+				<Description>Up to 1 year</Description>
+			</Code>
+			<Code value="BD">
+				<Description>Over 1 and up to 2 years</Description>
+			</Code>
+			<Code value="BE">
+				<Description>Over 2 years</Description>
+			</Code>
+			<Code value="BF">
+				<Description>Over 1 and up to 5 years</Description>
+			</Code>
+			<Code value="BG">
+				<Description>Over 1 year</Description>
+			</Code>
+			<Code value="BH">
+				<Description>Up to 2 years</Description>
+			</Code>
+			<Code value="BI">
+				<Description>Over 5 years and up to 10 years</Description>
+			</Code>
+			<Code value="BJ">
+				<Description>Over 5 years</Description>
+			</Code>
+			<Code value="BK">
+				<Description>Over 2 years and up to 5 years</Description>
+			</Code>
+			<Code value="BL">
+				<Description>Over 2 years and up to 3 years</Description>
+			</Code>
+			<Code value="BM">
+				<Description>Over 3 years and up to 4 years</Description>
+			</Code>
+			<Code value="BN">
+				<Description>Over 4 years and up to 5 years</Description>
+			</Code>
+			<Code value="BO">
+				<Description>Over 5 years and up to 6 years</Description>
+			</Code>
+			<Code value="BP">
+				<Description>Over 6 years and up to 7 years</Description>
+			</Code>
+			<Code value="BQ">
+				<Description>Over 7 years and up to 8 years</Description>
+			</Code>
+			<Code value="BR">
+				<Description>Over 8 years and up to 9 years</Description>
+			</Code>
+			<Code value="BS">
+				<Description>Over 9 years and up to 10 years</Description>
+			</Code>
+			<Code value="CA">
+				<Description>2 years</Description>
+			</Code>
+			<Code value="CB">
+				<Description>3 years</Description>
+			</Code>
+			<Code value="CC">
+				<Description>4 years</Description>
+			</Code>
+			<Code value="CD">
+				<Description>5 years</Description>
+			</Code>
+			<Code value="CE">
+				<Description>6 years</Description>
+			</Code>
+			<Code value="CF">
+				<Description>7 years</Description>
+			</Code>
+			<Code value="CG">
+				<Description>8 years</Description>
+			</Code>
+			<Code value="CH">
+				<Description>9 years</Description>
+			</Code>
+			<Code value="CI">
+				<Description>10 years</Description>
+			</Code>
+			<Code value="CJ">
+				<Description>over 10 years</Description>
+			</Code>
+			<Code value="DA">
+				<Description>0-3 days</Description>
+			</Code>
+			<Code value="DB">
+				<Description>4-9 days</Description>
+			</Code>
+			<Code value="DC">
+				<Description>10-40 days</Description>
+			</Code>
+			<Code value="DD">
+				<Description>41-100 days</Description>
+			</Code>
+			<Code value="DE">
+				<Description>101-200 days</Description>
+			</Code>
+			<Code value="DF">
+				<Description>201-366 days</Description>
+			</Code>
+			<Code value="DG">
+				<Description>0-7 days</Description>
+			</Code>
+			<Code value="DH">
+				<Description>8-31 days</Description>
+			</Code>
+			<Code value="DI">
+				<Description>32-91 days</Description>
+			</Code>
+			<Code value="DJ">
+				<Description>92-183 days</Description>
+			</Code>
+			<Code value="DK">
+				<Description>184-274 days</Description>
+			</Code>
+			<Code value="DL">
+				<Description>275-366 days</Description>
+			</Code>
+			<Code value="KS">
+				<Description>Spot/Next</Description>
+			</Code>
+			<Code value="KT">
+				<Description>Tomorrow/Next</Description>
+			</Code>
+			<Code value="LA">
+				<Description>Up to 1 week</Description>
+			</Code>
+			<Code value="LB">
+				<Description>Over 1 week and up to 1 month</Description>
+			</Code>
+			<Code value="LC">
+				<Description>Over 1 month and up to 3 months</Description>
+			</Code>
+			<Code value="LD">
+				<Description>Over 3 months and up to 6 months</Description>
+			</Code>
+			<Code value="LE">
+				<Description>Over 6 months and up to 1 year</Description>
+			</Code>
+			<Code value="LM">
+				<Description>Up to 1 month</Description>
+			</Code>
+			<Code value="LN">
+				<Description>Tomorrow/Next up to 1 month</Description>
+			</Code>
+			<Code value="LO">
+				<Description>Over 3 months and up to 12 months</Description>
+			</Code>
+			<Code value="MA">
+				<Description>Overnight</Description>
+			</Code>
+			<Code value="MB">
+				<Description>1 month (20-40 days)</Description>
+			</Code>
+			<Code value="MC">
+				<Description>3 months (80-100 days)</Description>
+			</Code>
+			<Code value="MD">
+				<Description>6 months (165-195 days)</Description>
+			</Code>
+			<Code value="ME">
+				<Description>12 months</Description>
+			</Code>
+			<Code value="MF">
+				<Description>2 months (50-70 days)</Description>
+			</Code>
+			<Code value="MG">
+				<Description>4 months</Description>
+			</Code>
+			<Code value="MH">
+				<Description>5 months</Description>
+			</Code>
+			<Code value="MI">
+				<Description>7 months</Description>
+			</Code>
+			<Code value="MJ">
+				<Description>8 months</Description>
+			</Code>
+			<Code value="MK">
+				<Description>9 months</Description>
+			</Code>
+			<Code value="WA">
+				<Description>1 week (4-9 days)</Description>
+			</Code>
+			<Code value="XX">
+				<Description>Unspecified</Description>
+			</Code>
+			<Code value="ZZ">
+				<Description>Not applicable</Description>
+			</Code>
+		</CodeList>
+		<CodeList agencyID="ECB" id="CL_BS_COUNT_SECTOR">
+			<Name>Balance sheet counterpart sector code list</Name>
+			<Code value="0000">
+				<Description>Unspecified counterpart sector</Description>
+			</Code>
+			<Code value="0099">
+				<Description>IMF</Description>
+			</Code>
+			<Code value="00BK">
+				<Description>Non-resident banks</Description>
+			</Code>
+			<Code value="00NB">
+				<Description>Non-resident non-banks</Description>
+			</Code>
+			<Code value="00NR">
+				<Description>Non-resident non-banks excluding general government</Description>
+			</Code>
+			<Code value="0100">
+				<Description>MFI Sector (1000), General Government (2100) and other residents (2200)</Description>
+			</Code>
+			<Code value="0200">
+				<Description>Non-investment funds</Description>
+			</Code>
+			<Code value="0300">
+				<Description>EU large banking groups (EBA sample of 56 EU LBG)</Description>
+			</Code>
+			<Code value="0400">
+				<Description>Banks except central banks and EU large banking groups</Description>
+			</Code>
+			<Code value="0500">
+				<Description>Government (General government plus central banks)</Description>
+			</Code>
+			<Code value="0600">
+				<Description>Other financial intermediaries (OFIs plus MMF)</Description>
+			</Code>
+			<Code value="1000">
+				<Description>MFIs</Description>
+			</Code>
+			<Code value="1100">
+				<Description>Central Bank (S.121)</Description>
+			</Code>
+			<Code value="1110">
+				<Description>ECB</Description>
+			</Code>
+			<Code value="1120">
+				<Description>NCB</Description>
+			</Code>
+			<Code value="1130">
+				<Description>Credit institutions (all credit institutions, according to EU Law)</Description>
+			</Code>
+			<Code value="11N0">
+				<Description>ESCB</Description>
+			</Code>
+			<Code value="1200">
+				<Description>Other monetary financial institutions (OMFI)</Description>
+			</Code>
+			<Code value="1210">
+				<Description>Deposit-taking corporations except the central bank (S.122)</Description>
+			</Code>
+			<Code value="1211">
+				<Description>Credit institutions</Description>
+			</Code>
+			<Code value="1212">
+				<Description>Deposit-taking corporations other than credit institutions</Description>
+			</Code>
+			<Code value="1220">
+				<Description>Money market funds (S.123)</Description>
+			</Code>
+			<Code value="1400">
+				<Description>MFIs excluding ESCB</Description>
+			</Code>
+			<Code value="2000">
+				<Description>Non-MFIs</Description>
+			</Code>
+			<Code value="2100">
+				<Description>General Government</Description>
+			</Code>
+			<Code value="2110">
+				<Description>Central Government</Description>
+			</Code>
+			<Code value="2120">
+				<Description>Other General Government</Description>
+			</Code>
+			<Code value="2121">
+				<Description>State Government</Description>
+			</Code>
+			<Code value="2122">
+				<Description>Local Authorities</Description>
+			</Code>
+			<Code value="2123">
+				<Description>Social security Funds</Description>
+			</Code>
+			<Code value="2200">
+				<Description>Non-MFIs excluding general government</Description>
+			</Code>
+			<Code value="2210">
+				<Description>Other financial institutions (S.123 and S.124)</Description>
+			</Code>
+			<Code value="2211">
+				<Description>Other financial institutions - o/w financial vehicle corporations engaged in securitisation transactions</Description>
+			</Code>
+			<Code value="2212">
+				<Description>Central counterparties (CCPs)</Description>
+			</Code>
+			<Code value="2220">
+				<Description>Insurance corporations and pension funds (S.125)</Description>
+			</Code>
+			<Code value="2221">
+				<Description>Insurance corporations (S.128)</Description>
+			</Code>
+			<Code value="2222">
+				<Description>Pension funds (S.129)</Description>
+			</Code>
+			<Code value="2230">
+				<Description>Non-Financial corporations and Households (S.11 and S.14 and S.15)</Description>
+			</Code>
+			<Code value="2240">
+				<Description>Non-Financial corporations (S.11)</Description>
+			</Code>
+			<Code value="2240A">
+				<Description>Non-financial corporations (S.11), of which industry activities i.e. agriculture, forestry and fishing</Description>
+			</Code>
+			<Code value="2240B">
+				<Description>Non-financial corporations (S.11), of which industry activities i.e. mining and quarrying</Description>
+			</Code>
+			<Code value="2240BC">
+				<Description>Non-financial corporations (S.11), of which industry activities i.e. mining and quarrying, manufacturing</Description>
+			</Code>
+			<Code value="2240C">
+				<Description>Non-financial corporations (S.11), of which industry activities i.e manufacturing</Description>
+			</Code>
+			<Code value="2240D">
+				<Description>Non-financial corporations (S.11), of which industry activities i.e. electricity, gas, steam and air conditioning supply</Description>
+			</Code>
+			<Code value="2240DE">
+				<Description>Non-financial corporations (S.11), of which industry activities i.e. electricity, gas, steam and air conditioning, water supply, severage, waste management and remediation activities</Description>
+			</Code>
+			<Code value="2240E">
+				<Description>Non-financial corporations (S.11), of which industry activities i.e. water supply, severage, waste management and remediation activities</Description>
+			</Code>
+			<Code value="2240F">
+				<Description>Non-financial corporations (S.11), of which industry activities i.e. construction</Description>
+			</Code>
+			<Code value="2240G">
+				<Description>Non-financial corporations (S.11), of which industry activities i.e. wholesale and retail trade, repair of motor vehicles and motorcycles</Description>
+			</Code>
+			<Code value="2240H">
+				<Description>Non-financial corporations (S.11), of which industry activities i.e. transport and storage</Description>
+			</Code>
+			<Code value="2240HJ">
+				<Description>Non-financial corporations (S.11), of which industry activities i.e. transport and storage, information and communication</Description>
+			</Code>
+			<Code value="2240I">
+				<Description>Non-financial corporations (S.11), of which industry activities i.e. accomodation and food service activities</Description>
+			</Code>
+			<Code value="2240J">
+				<Description>Non-financial corporations (S.11), of which industry activities i.e. information and communication</Description>
+			</Code>
+			<Code value="2240L">
+				<Description>Non-financial corporations (S.11), of which industry activities i.e. real estate activities</Description>
+			</Code>
+			<Code value="2240LMN">
+				<Description>Non-financial corporations (S.11), of which industry activities i.e. real estate activities, professional, scientific and technical activities, administrative and support service activities</Description>
+			</Code>
+			<Code value="2240M">
+				<Description>Non-financial corporations (S.11), of which industry activities i.e. professional, scientific and technical activities</Description>
+			</Code>
+			<Code value="2240MN">
+				<Description>Non-financial corporations (S.11), of which industry activities i.e.professional, scientific and technical activities, administrative and support service activities</Description>
+			</Code>
+			<Code value="2240N">
+				<Description>Non-financial corporations (S.11), of which industry activities i.e. administrative and support service activities</Description>
+			</Code>
+			<Code value="2240Z">
+				<Description>Non-financial corporations (S.11), of which industry activities i.e. P. education; Q. human health and social work activities; R. arts, entertainment and recreation; S. other service activities; T. activities of households as employers; undifferentiated good</Description>
+			</Code>
+			<Code value="2250">
+				<Description>Households and non-profit institutions serving households (S.14 and S.15)</Description>
+			</Code>
+			<Code value="2251">
+				<Description>Households (S.14)</Description>
+			</Code>
+			<Code value="2252">
+				<Description>Non-Profit institutions serving Households (S.15)</Description>
+			</Code>
+			<Code value="2253">
+				<Description>Households of which sole proprietors and unincorporated partnerships (SP/UP)</Description>
+			</Code>
+			<Code value="2260">
+				<Description>Non-MMF investment funds (S.124)</Description>
+			</Code>
+			<Code value="2270">
+				<Description>Other financial intermediaries &amp; financial auxiliaries &amp; captive financial institutions and money lenders (sum of S.125, S.126, S.127)</Description>
+			</Code>
+			<Code value="2271">
+				<Description>Financial vehicle corporations engaged in securitisation</Description>
+			</Code>
+			<Code value="2272">
+				<Description>Central counterparties (CCPs)</Description>
+			</Code>
+			<Code value="22F0">
+				<Description>Other financial institutions and Insurance corporations and pension funds (2210 and 2220)</Description>
+			</Code>
+			<Code value="22FG">
+				<Description>Other financial institutions and Insurance corporations and pension funds and Other General Government (2210 and 2220 and 2120)</Description>
+			</Code>
+			<Code value="2300">
+				<Description>Non-MFIs excluding central government</Description>
+			</Code>
+			<Code value="3000">
+				<Description>MFIs excluding Eurosystem not subject to minimum reserve requirements and Non-MFIs</Description>
+			</Code>
+		</CodeList>
+		<CodeList agencyID="ECB" id="CL_CURRENCY">
+			<Name>Currency code list</Name>
+			<Code value="_T">
+				<Description>All currencies of denomination</Description>
+			</Code>
+			<Code value="_X">
+				<Description>Not specified</Description>
+			</Code>
+			<Code value="_Z">
+				<Description>Not applicable</Description>
+			</Code>
+			<Code value="ADF">
+				<Description>Andorran Franc (1-1 peg to the French franc)</Description>
+			</Code>
+			<Code value="ADP">
+				<Description>Andorran Peseta (1-1 peg to the Spanish peseta)</Description>
+			</Code>
+			<Code value="AED">
+				<Description>United Arab Emirates dirham</Description>
+			</Code>
+			<Code value="AFA">
+				<Description>Afghanistan afghani (old)</Description>
+			</Code>
+			<Code value="AFN">
+				<Description>Afghanistan, Afghanis</Description>
+			</Code>
+			<Code value="ALL">
+				<Description>Albanian lek</Description>
+			</Code>
+			<Code value="AMD">
+				<Description>Armenian dram</Description>
+			</Code>
+			<Code value="ANG">
+				<Description>Netherlands Antillean guilder</Description>
+			</Code>
+			<Code value="AOA">
+				<Description>Angola, Kwanza</Description>
+			</Code>
+			<Code value="AON">
+				<Description>Angolan kwanza (old)</Description>
+			</Code>
+			<Code value="AOR">
+				<Description>Angolan kwanza readjustado</Description>
+			</Code>
+			<Code value="ARS">
+				<Description>Argentine peso</Description>
+			</Code>
+			<Code value="ATS">
+				<Description>Austrian schilling</Description>
+			</Code>
+			<Code value="AUD">
+				<Description>Australian dollar</Description>
+			</Code>
+			<Code value="AWG">
+				<Description>Aruban florin/guilder</Description>
+			</Code>
+			<Code value="AZM">
+				<Description>Azerbaijanian manat (old)</Description>
+			</Code>
+			<Code value="AZN">
+				<Description>Azerbaijan, manats</Description>
+			</Code>
+			<Code value="BAM">
+				<Description>Bosnia-Hezergovinian convertible mark</Description>
+			</Code>
+			<Code value="BBD">
+				<Description>Barbados dollar</Description>
+			</Code>
+			<Code value="BDT">
+				<Description>Bangladesh taka</Description>
+			</Code>
+			<Code value="BEF">
+				<Description>Belgian franc</Description>
+			</Code>
+			<Code value="BEL">
+				<Description>Belgian franc (financial)</Description>
+			</Code>
+			<Code value="BGL">
+				<Description>Bulgarian lev (old)</Description>
+			</Code>
+			<Code value="BGN">
+				<Description>Bulgarian lev</Description>
+			</Code>
+			<Code value="BHD">
+				<Description>Bahraini dinar</Description>
+			</Code>
+			<Code value="BIF">
+				<Description>Burundi franc</Description>
+			</Code>
+			<Code value="BMD">
+				<Description>Bermudian dollar</Description>
+			</Code>
+			<Code value="BND">
+				<Description>Brunei dollar</Description>
+			</Code>
+			<Code value="BOB">
+				<Description>Bolivian boliviano</Description>
+			</Code>
+			<Code value="BRE">
+				<Description>Brasilian cruzeiro (old)</Description>
+			</Code>
+			<Code value="BRL">
+				<Description>Brazilian real</Description>
+			</Code>
+			<Code value="BSD">
+				<Description>Bahamas dollar</Description>
+			</Code>
+			<Code value="BTN">
+				<Description>Bhutan ngultrum</Description>
+			</Code>
+			<Code value="BWP">
+				<Description>Botswana pula</Description>
+			</Code>
+			<Code value="BYB">
+				<Description>Belarussian rouble (old)</Description>
+			</Code>
+			<Code value="BYR">
+				<Description>Belarus, Rubles</Description>
+			</Code>
+			<Code value="BZD">
+				<Description>Belize dollar</Description>
+			</Code>
+			<Code value="C36">
+				<Description>European Commission IC-36 group of currencies (European Union 27 Member States, i.e. BE, DE, EE, GR, ES, FR, IE, IT, CY, LU, NL, MT, AT, PT, SI, SK, FI, BG, CZ, DK, LV, LT, HU, PL, RO, SE, GB, and US, AU, CA, JP, MX, NZ, NO, CH, TR)</Description>
+			</Code>
+			<Code value="CAD">
+				<Description>Canadian dollar</Description>
+			</Code>
+			<Code value="CDF">
+				<Description>Congo franc (ex Zaire)</Description>
+			</Code>
+			<Code value="CHE">
+				<Description>WIR Euro</Description>
+			</Code>
+			<Code value="CHF">
+				<Description>Swiss franc</Description>
+			</Code>
+			<Code value="CHW">
+				<Description>WIR Franc</Description>
+			</Code>
+			<Code value="CLF">
+				<Description>Chile Unidades de fomento</Description>
+			</Code>
+			<Code value="CLP">
+				<Description>Chilean peso</Description>
+			</Code>
+			<Code value="CNH">
+				<Description>Chinese yuan offshore</Description>
+			</Code>
+			<Code value="CNY">
+				<Description>Chinese yuan renminbi</Description>
+			</Code>
+			<Code value="COP">
+				<Description>Colombian peso</Description>
+			</Code>
+			<Code value="COU">
+				<Description>Unidad de Valor Real</Description>
+			</Code>
+			<Code value="CRC">
+				<Description>Costa Rican colon</Description>
+			</Code>
+			<Code value="CSD">
+				<Description>Serbian dinar</Description>
+			</Code>
+			<Code value="CUC">
+				<Description>Cuban convertible peso</Description>
+			</Code>
+			<Code value="CUP">
+				<Description>Cuban peso</Description>
+			</Code>
+			<Code value="CVE">
+				<Description>Cape Verde escudo</Description>
+			</Code>
+			<Code value="CYP">
+				<Description>Cyprus pound</Description>
+			</Code>
+			<Code value="CZK">
+				<Description>Czech koruna</Description>
+			</Code>
+			<Code value="DEM">
+				<Description>German mark</Description>
+			</Code>
+			<Code value="DJF">
+				<Description>Djibouti franc</Description>
+			</Code>
+			<Code value="DKK">
+				<Description>Danish krone</Description>
+			</Code>
+			<Code value="DOP">
+				<Description>Dominican peso</Description>
+			</Code>
+			<Code value="DZD">
+				<Description>Algerian dinar</Description>
+			</Code>
+			<Code value="E0">
+				<Description>Euro area changing composition vis-a-vis the EER-12 group of trading partners (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB and US)</Description>
+			</Code>
+			<Code value="E1">
+				<Description>Euro area-18 countries vis-a-vis the EER-20 group of trading partners (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, BG, CZ, LT, HU, PL, RO, HR and CN)</Description>
+			</Code>
+			<Code value="E2">
+				<Description>Euro area-18 countries vis-a-vis the EER-19 group of trading partners (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, BG, CZ, LT, HU, PL, RO, and CN)</Description>
+			</Code>
+			<Code value="E3">
+				<Description>Euro area-18 countries vis-a-vis the EER-39 group of trading partners (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, BG, CZ, LT, HU, PL, RO, CN, DZ, AR, BR, CL, HR, IS, IN, ID, IL, MY, MX, MA, NZ, PH, RU, ZA, TW, TH, TR and VE)</Description>
+			</Code>
+			<Code value="E4">
+				<Description>Euro area-18 countries vis-a-vis the EER-12 group of trading partners (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB and US)</Description>
+			</Code>
+			<Code value="E5">
+				<Description>Euro area-19 countries vis-a-vis the EER-19 group of trading partners (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, BG, CZ, HU, PL, RO, HR and CN)</Description>
+			</Code>
+			<Code value="E6">
+				<Description>Euro area-19 countries vis-a-vis the EER-18 group of trading partners (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, BG, CZ, HU, PL, RO, and CN)</Description>
+			</Code>
+			<Code value="E7">
+				<Description>Euro area-19 countries vis-a-vis the EER-38 group of trading partners (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, BG, CZ, HU, PL, RO, CN, DZ, AR, BR, CL, HR, IS, IN, ID, IL, MY, MX, MA, NZ, PH, RU, ZA, TW, TH, TR and VE)</Description>
+			</Code>
+			<Code value="E8">
+				<Description>Euro area-19 countries vis-a-vis the EER-12 group of trading partners (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB and US)</Description>
+			</Code>
+			<Code value="ECS">
+				<Description>Ecuador sucre</Description>
+			</Code>
+			<Code value="EEK">
+				<Description>Estonian kroon</Description>
+			</Code>
+			<Code value="EGP">
+				<Description>Egyptian pound</Description>
+			</Code>
+			<Code value="ERN">
+				<Description>Erytrean nafka</Description>
+			</Code>
+			<Code value="ESP">
+				<Description>Spanish peseta</Description>
+			</Code>
+			<Code value="ETB">
+				<Description>Ethiopian birr</Description>
+			</Code>
+			<Code value="EUR">
+				<Description>Euro</Description>
+			</Code>
+			<Code value="FIM">
+				<Description>Finnish markka</Description>
+			</Code>
+			<Code value="FJD">
+				<Description>Fiji dollar</Description>
+			</Code>
+			<Code value="FKP">
+				<Description>Falkland Islands pound</Description>
+			</Code>
+			<Code value="FRF">
+				<Description>French franc</Description>
+			</Code>
+			<Code value="GBP">
+				<Description>UK pound sterling</Description>
+			</Code>
+			<Code value="GEL">
+				<Description>Georgian lari</Description>
+			</Code>
+			<Code value="GGP">
+				<Description>Guernsey, Pounds</Description>
+			</Code>
+			<Code value="GHC">
+				<Description>Ghana Cedi (old)</Description>
+			</Code>
+			<Code value="GHS">
+				<Description>Ghana Cedi</Description>
+			</Code>
+			<Code value="GIP">
+				<Description>Gibraltar pound</Description>
+			</Code>
+			<Code value="GMD">
+				<Description>Gambian dalasi</Description>
+			</Code>
+			<Code value="GNF">
+				<Description>Guinea franc</Description>
+			</Code>
+			<Code value="GRD">
+				<Description>Greek drachma</Description>
+			</Code>
+			<Code value="GTQ">
+				<Description>Guatemalan quetzal</Description>
+			</Code>
+			<Code value="GWP">
+				<Description>Guinea-Bissau peso (old)</Description>
+			</Code>
+			<Code value="GYD">
+				<Description>Guyanan dollar</Description>
+			</Code>
+			<Code value="H1">
+				<Description>Euro area 18 currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, CY, EE, LV, MT, SK)</Description>
+			</Code>
+			<Code value="H10">
+				<Description>ECB EER-38 group of currencies and Euro area (latest composition) currencies (FR,BE,LU,NL,DE,IT,IE,PT,ES,FI,AT,GR,SI,AU,CA,CN,DK,HK,JP,NO,SG,KR,SE,CH,GB,US,CY,CZ,EE,HU,LV,LT,MT,PL,SK,BG,RO,NZ,DZ,AR,BR,HR,IN,ID,IL,MY,MX,MA,PH,RU,ZA,TW,TH,TR,IS,CL,VE)</Description>
+			</Code>
+			<Code value="H11">
+				<Description>ECB EER-19 group of currencies and Euro area (latest composition) currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, AU, CA, CN, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, CY, CZ, EE, HU, LV, LT, MT, PL, SK, BG, RO, HR)</Description>
+			</Code>
+			<Code value="H2">
+				<Description>ECB EER-12 group of currencies and Euro area (latest composition) currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, CY, EE, LV, MT, SK, AU, CA, CN, DK, HK, JP, NO, SG, KR, SE, CH, GB, US)</Description>
+			</Code>
+			<Code value="H3">
+				<Description>ECB EER-19 group of currencies and Euro area (latest composition) currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, AU, CA, CN, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, CY, CZ, EE, HU, LV, LT, MT, PL, SK, BG, RO)</Description>
+			</Code>
+			<Code value="H36">
+				<Description>European Commission IC-36 group of currencies (European Union 27 Member States, i.e. BE, DE, EE, GR, ES, FR, IE, IT, CY, LU, NL, MT, AT, PT, SI, SK, FI, BG, CZ, DK, LV, LT, HU, PL, RO, SE, GB, and US, AU, CA, JP, MX, NZ, NO, CH, TR)</Description>
+			</Code>
+			<Code value="H37">
+				<Description>European Commission IC-37 group of currencies (European Union 28 Member States, i.e. BE, DE, EE, GR, ES, FR, IE, IT, CY, LU, NL, MT, AT, PT, SI, SK, FI, BG, CZ, DK, HR, LV, LT, HU, PL, RO, SE, GB, and US, AU, CA, JP, MX, NZ, NO, CH, TR)</Description>
+			</Code>
+			<Code value="H4">
+				<Description>ECB EER-39 group of currencies and Euro area (latest composition) currencies (FR,BE,LU,NL,DE,IT,IE,PT,ES,FI,AT,GR,SI,AU,CA,CN,DK,HK,JP,NO,SG,KR,SE,CH,GB,US,CY,CZ,EE,HU,LV,LT,MT,PL,SK,BG,RO,NZ,DZ,AR,BR,HR,IN,ID,IL,MY,MX,MA,PH,RU,ZA,TW,TH,TR,IS,CL,VE)</Description>
+			</Code>
+			<Code value="H42">
+				<Description>European Commission IC-42 group of currencies (European Union 28 Member States, i.e. BE,DE,EE,GR,ES,FR,IE,IT,CY,LU,NL,MT,AT,PT,SI,SK,FI,BG,CZ,DK,HR,LV,LT,HU,PL,RO,SE,GB, and US,AU,CA,JP,MX,NZ,NO,CH,TR,KR,CN,HK,RU,BR)</Description>
+			</Code>
+			<Code value="H5">
+				<Description>ECB EER-20 group of currencies and Euro area (latest composition) currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, AU, CA, CN, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, CY, CZ, EE, HU, LV, LT, MT, PL, SK, BG, RO, HR)</Description>
+			</Code>
+			<Code value="H6">
+				<Description>ECB EER-12 group of currencies and Euro area (latest composition) currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, AU, CA, CN, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, CY, CZ, EE, HU, LV, LT, MT, PL, SK, BG, RO, HR, TR and RU)</Description>
+			</Code>
+			<Code value="H7">
+				<Description>Euro area 19 currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, CY, EE, LT, LV, MT, SK)</Description>
+			</Code>
+			<Code value="H8">
+				<Description>ECB EER-12 group of currencies and Euro area (latest composition) currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, CY, EE, LT, LV, MT, SK, AU, CA, CN, DK, HK, JP, NO, SG, KR, SE, CH, GB, US)</Description>
+			</Code>
+			<Code value="H9">
+				<Description>ECB EER-18 group of currencies and Euro area (latest composition) currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, AU, CA, CN, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, CY, CZ, EE, HU, LV, LT, MT, PL, SK, BG, RO)</Description>
+			</Code>
+			<Code value="HKD">
+				<Description>Hong Kong dollar</Description>
+			</Code>
+			<Code value="HKQ">
+				<Description>Hong Kong dollar (old)</Description>
+			</Code>
+			<Code value="HNL">
+				<Description>Honduran lempira</Description>
+			</Code>
+			<Code value="HRK">
+				<Description>Croatian kuna</Description>
+			</Code>
+			<Code value="HTG">
+				<Description>Haitian gourde</Description>
+			</Code>
+			<Code value="HUF">
+				<Description>Hungarian forint</Description>
+			</Code>
+			<Code value="IDR">
+				<Description>Indonesian rupiah</Description>
+			</Code>
+			<Code value="IEP">
+				<Description>Irish pound</Description>
+			</Code>
+			<Code value="ILS">
+				<Description>Israeli shekel</Description>
+			</Code>
+			<Code value="IMP">
+				<Description>Isle of Man, Pounds</Description>
+			</Code>
+			<Code value="INR">
+				<Description>Indian rupee</Description>
+			</Code>
+			<Code value="IQD">
+				<Description>Iraqi dinar</Description>
+			</Code>
+			<Code value="IRR">
+				<Description>Iranian rial</Description>
+			</Code>
+			<Code value="ISK">
+				<Description>Iceland krona</Description>
+			</Code>
+			<Code value="ITL">
+				<Description>Italian lira</Description>
+			</Code>
+			<Code value="JEP">
+				<Description>Jersey, Pounds</Description>
+			</Code>
+			<Code value="JMD">
+				<Description>Jamaican dollar</Description>
+			</Code>
+			<Code value="JOD">
+				<Description>Jordanian dinar</Description>
+			</Code>
+			<Code value="JPY">
+				<Description>Japanese yen</Description>
+			</Code>
+			<Code value="KES">
+				<Description>Kenyan shilling</Description>
+			</Code>
+			<Code value="KGS">
+				<Description>Kyrgyzstan som</Description>
+			</Code>
+			<Code value="KHR">
+				<Description>Kampuchean real (Cambodian)</Description>
+			</Code>
+			<Code value="KMF">
+				<Description>Comoros franc</Description>
+			</Code>
+			<Code value="KPW">
+				<Description>Korean won (North)</Description>
+			</Code>
+			<Code value="KRW">
+				<Description>Korean won (Republic)</Description>
+			</Code>
+			<Code value="KWD">
+				<Description>Kuwait dinar</Description>
+			</Code>
+			<Code value="KYD">
+				<Description>Cayman Islands dollar</Description>
+			</Code>
+			<Code value="KZT">
+				<Description>Kazakstan tenge</Description>
+			</Code>
+			<Code value="LAK">
+				<Description>Lao kip</Description>
+			</Code>
+			<Code value="LBP">
+				<Description>Lebanese pound</Description>
+			</Code>
+			<Code value="LKR">
+				<Description>Sri Lanka rupee</Description>
+			</Code>
+			<Code value="LRD">
+				<Description>Liberian dollar</Description>
+			</Code>
+			<Code value="LSL">
+				<Description>Lesotho loti</Description>
+			</Code>
+			<Code value="LTL">
+				<Description>Lithuanian litas</Description>
+			</Code>
+			<Code value="LUF">
+				<Description>Luxembourg franc</Description>
+			</Code>
+			<Code value="LVL">
+				<Description>Latvian lats</Description>
+			</Code>
+			<Code value="LYD">
+				<Description>Libyan dinar</Description>
+			</Code>
+			<Code value="MAD">
+				<Description>Moroccan dirham</Description>
+			</Code>
+			<Code value="MDL">
+				<Description>Moldovian leu</Description>
+			</Code>
+			<Code value="MGA">
+				<Description>Madagascar, Ariary</Description>
+			</Code>
+			<Code value="MGF">
+				<Description>Malagasy franc</Description>
+			</Code>
+			<Code value="MKD">
+				<Description>Macedonian denar</Description>
+			</Code>
+			<Code value="MMK">
+				<Description>Myanmar kyat</Description>
+			</Code>
+			<Code value="MNT">
+				<Description>Mongolian tugrik</Description>
+			</Code>
+			<Code value="MOP">
+				<Description>Macau pataca</Description>
+			</Code>
+			<Code value="MRO">
+				<Description>Mauritanian ouguiya</Description>
+			</Code>
+			<Code value="MTL">
+				<Description>Maltese lira</Description>
+			</Code>
+			<Code value="MUR">
+				<Description>Mauritius rupee</Description>
+			</Code>
+			<Code value="MVR">
+				<Description>Maldive rufiyaa</Description>
+			</Code>
+			<Code value="MWK">
+				<Description>Malawi kwacha</Description>
+			</Code>
+			<Code value="MXN">
+				<Description>Mexican peso</Description>
+			</Code>
+			<Code value="MXP">
+				<Description>Mexican peso (old)</Description>
+			</Code>
+			<Code value="MXV">
+				<Description>Mexican Unidad de Inversion (UDI)</Description>
+			</Code>
+			<Code value="MYR">
+				<Description>Malaysian ringgit</Description>
+			</Code>
+			<Code value="MZM">
+				<Description>Mozambique metical (old)</Description>
+			</Code>
+			<Code value="MZN">
+				<Description>Mozambique, Meticais</Description>
+			</Code>
+			<Code value="NAD">
+				<Description>Namibian dollar</Description>
+			</Code>
+			<Code value="NGN">
+				<Description>Nigerian naira</Description>
+			</Code>
+			<Code value="NIO">
+				<Description>Nicaraguan cordoba</Description>
+			</Code>
+			<Code value="NLG">
+				<Description>Netherlands guilder</Description>
+			</Code>
+			<Code value="NOK">
+				<Description>Norwegian krone</Description>
+			</Code>
+			<Code value="NPR">
+				<Description>Nepaleese rupee</Description>
+			</Code>
+			<Code value="NZD">
+				<Description>New Zealand dollar</Description>
+			</Code>
+			<Code value="OMR">
+				<Description>Oman Sul rial</Description>
+			</Code>
+			<Code value="PAB">
+				<Description>Panama balboa</Description>
+			</Code>
+			<Code value="PEN">
+				<Description>Peru nuevo sol</Description>
+			</Code>
+			<Code value="PGK">
+				<Description>Papua New Guinea kina</Description>
+			</Code>
+			<Code value="PHP">
+				<Description>Philippine peso</Description>
+			</Code>
+			<Code value="PKR">
+				<Description>Pakistan rupee</Description>
+			</Code>
+			<Code value="PLN">
+				<Description>Polish zloty</Description>
+			</Code>
+			<Code value="PLZ">
+				<Description>Polish zloty (old)</Description>
+			</Code>
+			<Code value="PTE">
+				<Description>Portugese escudo</Description>
+			</Code>
+			<Code value="PYG">
+				<Description>Paraguay guarani</Description>
+			</Code>
+			<Code value="QAR">
+				<Description>Qatari rial</Description>
+			</Code>
+			<Code value="ROL">
+				<Description>Romanian leu (old)</Description>
+			</Code>
+			<Code value="RON">
+				<Description>Romanian leu</Description>
+			</Code>
+			<Code value="RSD">
+				<Description>Serbian dinar</Description>
+			</Code>
+			<Code value="RUB">
+				<Description>Rouble</Description>
+			</Code>
+			<Code value="RUR">
+				<Description>Russian ruble (old)</Description>
+			</Code>
+			<Code value="RWF">
+				<Description>Rwanda franc</Description>
+			</Code>
+			<Code value="SAR">
+				<Description>Saudi riyal</Description>
+			</Code>
+			<Code value="SBD">
+				<Description>Solomon Islands dollar</Description>
+			</Code>
+			<Code value="SCR">
+				<Description>Seychelles rupee</Description>
+			</Code>
+			<Code value="SDD">
+				<Description>Sudanese dinar</Description>
+			</Code>
+			<Code value="SDG">
+				<Description>Sudan, Dinars</Description>
+			</Code>
+			<Code value="SDP">
+				<Description>Sudanese pound (old)</Description>
+			</Code>
+			<Code value="SEK">
+				<Description>Swedish krona</Description>
+			</Code>
+			<Code value="SGD">
+				<Description>Singapore dollar</Description>
+			</Code>
+			<Code value="SHP">
+				<Description>St. Helena pound</Description>
+			</Code>
+			<Code value="SIT">
+				<Description>Slovenian tolar</Description>
+			</Code>
+			<Code value="SKK">
+				<Description>Slovak koruna</Description>
+			</Code>
+			<Code value="SLL">
+				<Description>Sierra Leone leone</Description>
+			</Code>
+			<Code value="SOS">
+				<Description>Somali shilling</Description>
+			</Code>
+			<Code value="SPL">
+				<Description>Seborga, Luigini</Description>
+			</Code>
+			<Code value="SRD">
+				<Description>Suriname, Dollars</Description>
+			</Code>
+			<Code value="SRG">
+				<Description>Suriname guilder</Description>
+			</Code>
+			<Code value="SSP">
+				<Description>South sudanese pound</Description>
+			</Code>
+			<Code value="STD">
+				<Description>Sao Tome and Principe dobra</Description>
+			</Code>
+			<Code value="SVC">
+				<Description>El Salvador colon</Description>
+			</Code>
+			<Code value="SYP">
+				<Description>Syrian pound</Description>
+			</Code>
+			<Code value="SZL">
+				<Description>Swaziland lilangeni</Description>
+			</Code>
+			<Code value="THB">
+				<Description>Thai bhat</Description>
+			</Code>
+			<Code value="TJR">
+				<Description>Tajikistan rouble</Description>
+			</Code>
+			<Code value="TJS">
+				<Description>Tajikistan, Somoni</Description>
+			</Code>
+			<Code value="TMM">
+				<Description>Turkmenistan manat (old)</Description>
+			</Code>
+			<Code value="TMT">
+				<Description>Turkmenistan manat</Description>
+			</Code>
+			<Code value="TND">
+				<Description>Tunisian dinar</Description>
+			</Code>
+			<Code value="TOP">
+				<Description>Tongan paanga</Description>
+			</Code>
+			<Code value="TPE">
+				<Description>East Timor escudo</Description>
+			</Code>
+			<Code value="TRL">
+				<Description>Turkish lira (old)</Description>
+			</Code>
+			<Code value="TRY">
+				<Description>Turkish lira</Description>
+			</Code>
+			<Code value="TTD">
+				<Description>Trinidad and Tobago dollar</Description>
+			</Code>
+			<Code value="TVD">
+				<Description>Tuvalu, Tuvalu Dollars</Description>
+			</Code>
+			<Code value="TWD">
+				<Description>New Taiwan dollar</Description>
+			</Code>
+			<Code value="TZS">
+				<Description>Tanzania shilling</Description>
+			</Code>
+			<Code value="U1">
+				<Description>Euro and domestic currency</Description>
+			</Code>
+			<Code value="UAH">
+				<Description>Ukraine hryvnia</Description>
+			</Code>
+			<Code value="UGX">
+				<Description>Uganda Shilling</Description>
+			</Code>
+			<Code value="USD">
+				<Description>US dollar</Description>
+			</Code>
+			<Code value="UYI">
+				<Description>Uruguay Peso en Unidades Indexadas</Description>
+			</Code>
+			<Code value="UYU">
+				<Description>Uruguayan peso</Description>
+			</Code>
+			<Code value="UZS">
+				<Description>Uzbekistan sum</Description>
+			</Code>
+			<Code value="VEB">
+				<Description>Venezuela bolivar (old)</Description>
+			</Code>
+			<Code value="VEF">
+				<Description>Venezuela bolivar</Description>
+			</Code>
+			<Code value="VND">
+				<Description>Vietnamese dong</Description>
+			</Code>
+			<Code value="VUV">
+				<Description>Vanuatu vatu</Description>
+			</Code>
+			<Code value="WST">
+				<Description>Samoan tala</Description>
+			</Code>
+			<Code value="X1">
+				<Description>All currencies except national currency</Description>
+			</Code>
+			<Code value="X2">
+				<Description>All currencies except USD</Description>
+			</Code>
+			<Code value="X3">
+				<Description>All currencies except EUR</Description>
+			</Code>
+			<Code value="X4">
+				<Description>All currencies except EUR, USD</Description>
+			</Code>
+			<Code value="X5">
+				<Description>All currencies except EUR, JPY, USD</Description>
+			</Code>
+			<Code value="X6">
+				<Description>All currencies except EUR, CHF, GBP, JPY, USD</Description>
+			</Code>
+			<Code value="X7">
+				<Description>All currencies except EUR, USD, JPY, GBP, CHF, domestic currency</Description>
+			</Code>
+			<Code value="XAF">
+				<Description>CFA franc / BEAC</Description>
+			</Code>
+			<Code value="XAG">
+				<Description>Silver</Description>
+			</Code>
+			<Code value="XAU">
+				<Description>Gold in units of grams</Description>
+			</Code>
+			<Code value="XBA">
+				<Description>European composite unit</Description>
+			</Code>
+			<Code value="XBB">
+				<Description>European Monetary unit EC-6</Description>
+			</Code>
+			<Code value="XBC">
+				<Description>European Unit of Account 9 (E.U.A.-9)</Description>
+			</Code>
+			<Code value="XBD">
+				<Description>European Unit of Account 17 (E.U.A.-17)</Description>
+			</Code>
+			<Code value="XCD">
+				<Description>Eastern Caribbean dollar</Description>
+			</Code>
+			<Code value="XDB">
+				<Description>Currencies included in the SDR basket, gold and SDRs</Description>
+			</Code>
+			<Code value="XDC">
+				<Description>Domestic currency (incl. conversion to current currency made using a fixed parity)</Description>
+			</Code>
+			<Code value="XDM">
+				<Description>Domestic currency (incl. conversion to current currency made using market exchange rate)</Description>
+			</Code>
+			<Code value="XDO">
+				<Description>Other currencies not included in the SDR basket, exc. gold and SDRs</Description>
+			</Code>
+			<Code value="XDR">
+				<Description>Special Drawing Rights (SDR)</Description>
+			</Code>
+			<Code value="XEU">
+				<Description>European Currency Unit (E.C.U.)</Description>
+			</Code>
+			<Code value="XFO">
+				<Description>Gold-Franc</Description>
+			</Code>
+			<Code value="XFU">
+				<Description>UIC-Franc</Description>
+			</Code>
+			<Code value="XGO">
+				<Description>Gold fine troy ounces</Description>
+			</Code>
+			<Code value="XNC">
+				<Description>Euro area non-participating foreign currency</Description>
+			</Code>
+			<Code value="XOF">
+				<Description>CFA franc / BCEAO</Description>
+			</Code>
+			<Code value="XPC">
+				<Description>Euro area participating foreign currency</Description>
+			</Code>
+			<Code value="XPD">
+				<Description>Palladium Ounces</Description>
+			</Code>
+			<Code value="XPF">
+				<Description>Pacific franc</Description>
+			</Code>
+			<Code value="XPT">
+				<Description>Platinum, Ounces</Description>
+			</Code>
+			<Code value="XRH">
+				<Description>Rhodium</Description>
+			</Code>
+			<Code value="XSU">
+				<Description>Sucre</Description>
+			</Code>
+			<Code value="XTS">
+				<Description>Codes specifically reserved for testing purposes</Description>
+			</Code>
+			<Code value="XUA">
+				<Description>ADB Unit of Account</Description>
+			</Code>
+			<Code value="XXX">
+				<Description>Transactions where no currency is involved</Description>
+			</Code>
+			<Code value="YER">
+				<Description>Yemeni rial</Description>
+			</Code>
+			<Code value="YUM">
+				<Description>Yugoslav dinar</Description>
+			</Code>
+			<Code value="Z01">
+				<Description>All currencies combined</Description>
+			</Code>
+			<Code value="Z02">
+				<Description>Euro and euro area national currencies</Description>
+			</Code>
+			<Code value="Z03">
+				<Description>Other EU currencies combined</Description>
+			</Code>
+			<Code value="Z04">
+				<Description>Other currencies than EU combined</Description>
+			</Code>
+			<Code value="Z05">
+				<Description>All currencies other than EU, EUR, USD, CHF, JPY</Description>
+			</Code>
+			<Code value="Z06">
+				<Description>Non-Euro and non-euro area currencies combined</Description>
+			</Code>
+			<Code value="Z07">
+				<Description>All currencies other than domestic, Euro and euro area currencies</Description>
+			</Code>
+			<Code value="Z08">
+				<Description>ECB EER-12 group of currencies (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US), changing composition of the euro area</Description>
+			</Code>
+			<Code value="Z09">
+				<Description>EER broad group of currencies including also Greece until 01 january 2001</Description>
+			</Code>
+			<Code value="Z0Z">
+				<Description>Not applicable</Description>
+			</Code>
+			<Code value="Z10">
+				<Description>EER-12 group of currencies (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US)</Description>
+			</Code>
+			<Code value="Z11">
+				<Description>EER broad group of currencies (excluding Greece)</Description>
+			</Code>
+			<Code value="Z12">
+				<Description>Euro and Euro Area countries currencies (including Greece)</Description>
+			</Code>
+			<Code value="Z13">
+				<Description>Other EU currencies combined (MU12; excluding GRD)</Description>
+			</Code>
+			<Code value="Z14">
+				<Description>Other currencies than EU15 and EUR combined</Description>
+			</Code>
+			<Code value="Z15">
+				<Description>All currencies other than EU15, EUR, USD, CHF, JPY</Description>
+			</Code>
+			<Code value="Z16">
+				<Description>Non-MU12 currencies combined</Description>
+			</Code>
+			<Code value="Z17">
+				<Description>ECB EER-12 group of currencies and Euro Area countries currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US)</Description>
+			</Code>
+			<Code value="Z18">
+				<Description>ECB EER broad group of currencies and Euro Area countries currencies</Description>
+			</Code>
+			<Code value="Z19">
+				<Description>ECB EER-12 group of currencies and Euro area 11 countries currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US)</Description>
+			</Code>
+			<Code value="Z20">
+				<Description>ECB EER-12 group of currencies (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US) - Euro area 15</Description>
+			</Code>
+			<Code value="Z21">
+				<Description>ECB EER broad group, regional breakdown, industrialised countries</Description>
+			</Code>
+			<Code value="Z22">
+				<Description>ECB EER broad group, regional breakdown, non-Japan Asia</Description>
+			</Code>
+			<Code value="Z23">
+				<Description>ECB EER broad group, regional breakdown, Latin America</Description>
+			</Code>
+			<Code value="Z24">
+				<Description>ECB EER broad group, regional breakdown, Central and Eastern Europe (CEEC)</Description>
+			</Code>
+			<Code value="Z25">
+				<Description>ECB EER broad group, regional breakdown, other countries</Description>
+			</Code>
+			<Code value="Z26">
+				<Description>Euro area 15 countries currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, MT and CY)</Description>
+			</Code>
+			<Code value="Z27">
+				<Description>ECB EER-12 group of currencies and Euro area 15 country currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, CY, MT, AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US)</Description>
+			</Code>
+			<Code value="Z28">
+				<Description>Euro area-16 countries (BE, DE, IE, GR, ES, FR, IT, CY, LU, MT, NL, AT, PT, SI, SK and FI)</Description>
+			</Code>
+			<Code value="Z29">
+				<Description>Euro area-16 countries vis-a-vis the EER-12 group of trading partners and other euro area countries (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, BE, DE, IE, GR, ES, FR, IT, CY, LU, MT, NL, AT, PT, SI, SK and FI)</Description>
+			</Code>
+			<Code value="Z30">
+				<Description>EER-23 group of currencies (CZ, CY, DK, EE, LV, LT, HU, MT, PL, SI, SK, SE, GB, AU, CA, CN, HK, JP, NO, SG, KR, CH, US)</Description>
+			</Code>
+			<Code value="Z31">
+				<Description>EER-42 group of currencies (CZ, CY, DK, EE, LV, LT, HU, MT, PL, SI, SK, SE, GB, AU, CA, CN, HK, JP, NO, SG, KR, CH, US, DZ, AR, BR, BG, HR, IN, ID, IL, MY, MX, MA, NZ, PH, RO, RU, ZA, TW, TH, TR)</Description>
+			</Code>
+			<Code value="Z32">
+				<Description>Euro area-17 countries (BE, DE, EE, IE, GR, ES, FR, IT, CY, LU, MT, NL, AT, PT, SI, SK and FI)</Description>
+			</Code>
+			<Code value="Z33">
+				<Description>Euro area-17 countries vis-a-vis the EER-12 group of trading partners and other euro area countries (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, BE, DE, EE, IE, GR, ES, FR, IT, CY, LU, MT, NL, AT, PT, SI, SK and FI)</Description>
+			</Code>
+			<Code value="Z37">
+				<Description>ECB EER-23 group of currencies and Euro Area countries currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, CZ, CY, DK, EE, LV, LT, HU, MT, PL, SI, SK, SE, GB, AU, CA, CN, HK, JP, NO, SG, KR, CH, US)</Description>
+			</Code>
+			<Code value="Z38">
+				<Description>ECB EER-42 group of currencies and Euro Area countries currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, CZ, CY, DK, EE, LV, LT, HU, MT, PL, SI, SK, SE, GB, AU, CA, CN, HK, JP, NO, SG, KR, CH, US, DZ, AR, BR, BG, HR, IN, ID, IL, MY, MX, MA, NZ, PH, RO, RU, ZA, TW, TH, TR)</Description>
+			</Code>
+			<Code value="Z40">
+				<Description>ECB EER-12 group of currencies (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US)</Description>
+			</Code>
+			<Code value="Z41">
+				<Description>All currencies other than domestic</Description>
+			</Code>
+			<Code value="Z42">
+				<Description>All currencies other than EUR, USD, GBP, CHF, JPY and domestic</Description>
+			</Code>
+			<Code value="Z44">
+				<Description>Other currencies than EU15, EUR and domestic</Description>
+			</Code>
+			<Code value="Z45">
+				<Description>All currencies other than EU15, EUR, USD, CHF, JPY and domestic</Description>
+			</Code>
+			<Code value="Z46">
+				<Description>All currencies other than EUR, USD, GBP and JPY</Description>
+			</Code>
+			<Code value="Z50">
+				<Description>ECB EER-24 group of currencies (AU, CA, CN, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, CY, CZ, EE, HU, LV, LT, MT, PL, SK, BG, RO)</Description>
+			</Code>
+			<Code value="Z51">
+				<Description>ECB EER-44 group of currencies (AU, CA, CN, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, CY, CZ, EE, HU, LV, LT, MT, PL, SK, BG, RO, NZ, DZ, AR, BR, HR, IN, ID, IL, MY, MX, MA, PH, RU, ZA, TW, TH, TR, IS, CL, VE)</Description>
+			</Code>
+			<Code value="Z52">
+				<Description>Euro and Euro area 13 country currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI)</Description>
+			</Code>
+			<Code value="Z53">
+				<Description>Non-euro area 13 currencies combined (all currencies other than those related to FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI)</Description>
+			</Code>
+			<Code value="Z54">
+				<Description>ECB EER-22 group of currencies (AU, CA, CN, DK, HK, JP, NO, SG, KR, SE, CH, GB, US,CZ, EE, HU, LV, LT, PL, SK, BG, RO) - Euro area 15</Description>
+			</Code>
+			<Code value="Z55">
+				<Description>ECB EER-42 group of currencies (AU, CA, CN, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, CZ, EE, HU, LV, LT, PL, SK, BG, RO, NZ, DZ, AR, BR, HR, IN, ID, IL, MY, MX, MA, PH, RU, ZA, TW, TH, TR, IS, CL, VE) - Euro area 15</Description>
+			</Code>
+			<Code value="Z56">
+				<Description>ECB EER-12 group of currencies and Euro area country currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US)</Description>
+			</Code>
+			<Code value="Z57">
+				<Description>ECB EER-20 group of currencies and Euro area 17 country currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, AU, CA, CN, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, CY, CZ, EE, HU, LV, LT, MT, PL, SK, BG, RO)</Description>
+			</Code>
+			<Code value="Z58">
+				<Description>ECB EER-40 group of currencies and Euro area 17 country currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, AU, CA, CN, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, CY, CZ, EE, HU, LV, LT, MT, PL, SK, BG, RO, NZ, DZ, AR, BR, HR, IN, ID, IL, MY, MX, MA, PH, RU, ZA, TW, TH, TR, IS, CL, VE)</Description>
+			</Code>
+			<Code value="Z59">
+				<Description>Euro area-16 countries vis-a-vis the EER-21 group of trading partners (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, BG, CZ, EE, LV, LT, HU, PL, RO and CN)</Description>
+			</Code>
+			<Code value="Z60">
+				<Description>Euro area-16 countries vis-a-vis the EER-41 group of trading partners (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, BG, CZ, EE, LV, LT, HU, PL, RO, CN, DZ, AR, BR, CL, HR, IS, IN, ID, IL, MY, MX, MA, NZ, PH, RU, ZA, TW, TH, TR and VE)</Description>
+			</Code>
+			<Code value="Z61">
+				<Description>ECB EER-21 group of currencies and Euro area 17 country currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, AU, CA, CN, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, CY, CZ, EE, HU, LV, LT, MT, PL, SK, BG, RO, HR)</Description>
+			</Code>
+			<Code value="Z62">
+				<Description>Euro and Euro area 15 country currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, CY, MT)</Description>
+			</Code>
+			<Code value="Z63">
+				<Description>Non-euro area 15 currencies combined (all currencies other than those related to FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, CY, MT)</Description>
+			</Code>
+			<Code value="Z64">
+				<Description>Euro area-17 countries vis-a-vis the EER-20 group of trading partners (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, BG, CZ, LV, LT, HU, PL, RO and CN)</Description>
+			</Code>
+			<Code value="Z65">
+				<Description>Euro area-17 countries vis-a-vis the EER-40 group of trading partners (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, BG, CZ, LV, LT, HU, PL, RO, CN, DZ, AR, BR, CL, HR, IS, IN, ID, IL, MY, MX, MA, NZ, PH, RU, ZA, TW, TH, TR and VE)</Description>
+			</Code>
+			<Code value="Z66">
+				<Description>Euro area-17 countries vis-a-vis the EER-21 group of trading partners (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, BG, CZ, LV, LT, HU, PL, RO, HR and CN)</Description>
+			</Code>
+			<Code value="Z67">
+				<Description>Euro area-16 countries vis-a-vis the EER-12 group of trading partners (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB and US)</Description>
+			</Code>
+			<Code value="Z68">
+				<Description>Euro area-17 countries vis-a-vis the EER-12 group of trading partners (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB and US)</Description>
+			</Code>
+			<Code value="Z69">
+				<Description>Euro area-17 countries vis-a-vis the EER-23 group of trading partners (AU, CA, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, BG, CZ, LV, LT, HU, PL, RO, HR, TR, RU and CN)</Description>
+			</Code>
+			<Code value="Z70">
+				<Description>ECB EER-23 group of currencies and Euro area 17 country currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, AU, CA, CN, DK, HK, JP, NO, SG, KR, SE, CH, GB, US, CY, CZ, EE, HU, LV, LT, MT, PL, SK, BG, RO, HR, TR and RU)</Description>
+			</Code>
+			<Code value="Z72">
+				<Description>Euro and Euro area 16 country currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, CY, MT, SK)</Description>
+			</Code>
+			<Code value="Z73">
+				<Description>Non-euro area 16 currencies combined (all currencies other than those related to FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, CY, MT, SK)</Description>
+			</Code>
+			<Code value="Z82">
+				<Description>Euro and Euro area 17 country currencies (FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, CY, MT, SK, EE)</Description>
+			</Code>
+			<Code value="Z83">
+				<Description>Non-euro area 17 currencies combined (all currencies other than those related to FR, BE, LU, NL, DE, IT, IE, PT, ES, FI, AT, GR, SI, CY, MT, SK, EE)</Description>
+			</Code>
+			<Code value="ZAR">
+				<Description>South African Rand</Description>
+			</Code>
+			<Code value="ZMK">
+				<Description>Zambian kwacha</Description>
+			</Code>
+			<Code value="ZMW">
+				<Description>New zambian kwacha</Description>
+			</Code>
+			<Code value="ZWD">
+				<Description>Zimbabwe dollar</Description>
+			</Code>
+			<Code value="ZWL">
+				<Description>Fourth Zimbabwe dollar</Description>
+			</Code>
+			<Code value="ZWN">
+				<Description>Zimbabwe, Zimbabwe Dollars</Description>
+			</Code>
+			<Code value="ZWR">
+				<Description>Third Zimbabwe dollar</Description>
+			</Code>
+		</CodeList>
+		<CodeList agencyID="ECB" id="CL_IR_BUS_COV">
+			<Name>Interest rate business coverage code list</Name>
+			<Code value="N">
+				<Description>New business</Description>
+			</Code>
+			<Code value="O">
+				<Description>Outstanding amount</Description>
+			</Code>
+			<Code value="R">
+				<Description>Renegotiation</Description>
+			</Code>
+			<Code value="Z">
+				<Description>Unspecified</Description>
+			</Code>
+		</CodeList>
+		<CodeList agencyID="ECB" id="CL_IR_FV_TYPE">
+			<Name>Interest rate type (fixed/variable) code list</Name>
+			<Code value="A">
+				<Description>All rates (fixed, variable, zero coupon)</Description>
+			</Code>
+			<Code value="C">
+				<Description>Zero coupon</Description>
+			</Code>
+			<Code value="F">
+				<Description>Fixed</Description>
+			</Code>
+			<Code value="P">
+				<Description>Fixed/variable proportion</Description>
+			</Code>
+			<Code value="V">
+				<Description>Variable</Description>
+			</Code>
+			<Code value="Z">
+				<Description>Unspecified</Description>
+			</Code>
+		</CodeList>
+		<CodeList agencyID="ECB" id="CL_OBS_STATUS">
+			<Name>Observation status code list</Name>
+			<Code value="A">
+				<Description>Normal value</Description>
+			</Code>
+			<Code value="B">
+				<Description>Time series break</Description>
+			</Code>
+			<Code value="D">
+				<Description>Definition differs</Description>
+			</Code>
+			<Code value="E">
+				<Description>Estimated value</Description>
+			</Code>
+			<Code value="F">
+				<Description>Forecast value</Description>
+			</Code>
+			<Code value="G">
+				<Description>Experimental value</Description>
+			</Code>
+			<Code value="H">
+				<Description>Missing value; holiday or weekend</Description>
+			</Code>
+			<Code value="I">
+				<Description>Imputed value (CCSA definition)</Description>
+			</Code>
+			<Code value="J">
+				<Description>Derogation</Description>
+			</Code>
+			<Code value="L">
+				<Description>Missing value; data exist but were not collected</Description>
+			</Code>
+			<Code value="M">
+				<Description>Missing value; data cannot exist</Description>
+			</Code>
+			<Code value="N">
+				<Description>Not significant</Description>
+			</Code>
+			<Code value="P">
+				<Description>Provisional value</Description>
+			</Code>
+			<Code value="Q">
+				<Description>Missing value; suppressed</Description>
+			</Code>
+			<Code value="S">
+				<Description>Strike and any special events</Description>
+			</Code>
+			<Code value="U">
+				<Description>Low reliability</Description>
+			</Code>
+			<Code value="V">
+				<Description>Unvalidated value</Description>
+			</Code>
+		</CodeList>
+		<CodeList agencyID="ECB" id="CL_CONF_STATUS">
+			<Name>Confidentiality status code list</Name>
+			<Code value="C">
+				<Description>Confidential statistical information</Description>
+			</Code>
+			<Code value="D">
+				<Description>Secondary confidentiality set by the sender, not for publication</Description>
+			</Code>
+			<Code value="F">
+				<Description>Free (free for publication)</Description>
+			</Code>
+			<Code value="N">
+				<Description>Not for publication, restricted for internal use only</Description>
+			</Code>
+			<Code value="S">
+				<Description>Secondary confidentiality set and managed by the receiver, not for publication</Description>
+			</Code>
+		</CodeList>
+	</message:CodeLists>
+   <message:Concepts xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/structure">  
+      <Concept agencyID="ECB" id="FREQ">
+			<Name>Frequency</Name>
+	   </Concept>
+	   <Concept agencyID="ECB" id="REF_AREA">
+		   <Name>Reference area</Name>
+	  </Concept>
+	  <Concept agencyID="ECB" id="IR_TYPE">
+		   <Name>Interest rate type</Name>
+	  </Concept>
+	  <Concept agencyID="ECB" id="TR_TYPE">
+			<Name>Transaction type</Name>
+	  </Concept>
+	  <Concept agencyID="ECB" id="MATURITY_CAT">
+			<Name>Maturity category</Name>
+	  </Concept>
+	  <Concept agencyID="ECB" id="BS_COUNT_SECTOR">
+			<Name>BS counterpart sector</Name>
+	  </Concept>
+	  <Concept agencyID="ECB" id="CURRENCY_TRANS">
+			<Name>Currency of transaction</Name>
+	  </Concept>
+	  <Concept agencyID="ECB" id="IR_BUS_COV">
+			<Name>IR business coverage</Name>
+     </Concept>
+     <Concept agencyID="ECB" id="IR_FV_TYPE">
+			<Name>Interest rate type (fix/var)</Name>
+	  </Concept>
+	  <Concept agencyID="ECB" id="TIME_PERIOD">
+		   <Name>Time period or range</Name>
+	 </Concept>
+	 <Concept agencyID="ECB" id="OBS_STATUS">
+			<Name>Observation status</Name>
+	  </Concept>
+	  <Concept agencyID="ECB" id="CONF_STATUS">
+			<Name>Confidentiality status</Name>
+	  </Concept>
+   </message:Concepts>
+   <message:KeyFamilies xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/structure">
+      <KeyFamily agencyID="ECB" id="ECB_IRS1" version="1.0" uri="https://www.ecb.europa.eu/vocabulary/stats/irs/1">
+			<Name>Interest Rate Statistics (2004 EU Member States &amp; ACCBs)</Name>
+			<Components>
+				<Dimension conceptRef="FREQ" codelist="CL_FREQ" isFrequencyDimension="true"/>
+				<Dimension conceptRef="REF_AREA" codelist="CL_AREA_EE" isFrequencyDimension="false"/>
+				<Dimension conceptRef="IR_TYPE" codelist="CL_IR_TYPE" isFrequencyDimension="false"/>
+				<Dimension conceptRef="TR_TYPE" codelist="CL_TR_TYPE" isFrequencyDimension="false"/>
+				<Dimension conceptRef="MATURITY_CAT" codelist="CL_MATURITY_CAT" isFrequencyDimension="false"/>
+				<Dimension conceptRef="BS_COUNT_SECTOR" codelist="CL_BS_COUNT_SECTOR" isFrequencyDimension="false"/>
+				<Dimension conceptRef="CURRENCY_TRANS" codelist="CL_CURRENCY" isFrequencyDimension="false"/>
+				<Dimension conceptRef="IR_BUS_COV" codelist="CL_IR_BUS_COV" isFrequencyDimension="false"/>
+				<Dimension conceptRef="IR_FV_TYPE" codelist="CL_IR_FV_TYPE" isFrequencyDimension="false"/>
+				<TimeDimension conceptRef="TIME_PERIOD"/>
+				<Group id="Group">
+					<DimensionRef>REF_AREA</DimensionRef>
+					<DimensionRef>IR_TYPE</DimensionRef>
+					<DimensionRef>TR_TYPE</DimensionRef>
+					<DimensionRef>MATURITY_CAT</DimensionRef>
+					<DimensionRef>BS_COUNT_SECTOR</DimensionRef>
+					<DimensionRef>CURRENCY_TRANS</DimensionRef>
+					<DimensionRef>IR_BUS_COV</DimensionRef>
+					<DimensionRef>IR_FV_TYPE</DimensionRef>
+				</Group>
+				<PrimaryMeasure conceptRef="OBS_VALUE"/>
+				<Attribute conceptRef="TIME_FORMAT" attachmentLevel="Series" assignmentStatus="Mandatory" isTimeFormat="true">
+					<TextFormat textType="String" minLength="3" maxLength="3"/>
+				</Attribute>
+				<Attribute conceptRef="OBS_STATUS" attachmentLevel="Observation" codelist="CL_OBS_STATUS" assignmentStatus="Mandatory" isTimeFormat="false">
+					<TextFormat textType="String" minLength="1" maxLength="1"/>
+				</Attribute>
+				<Attribute conceptRef="OBS_CONF" attachmentLevel="Observation" codelist="CL_OBS_CONF" assignmentStatus="Conditional" isTimeFormat="false">
+					<TextFormat textType="String" minLength="1" maxLength="1"/>
+				</Attribute>
+				<Attribute conceptRef="OBS_PRE_BREAK" attachmentLevel="Observation" assignmentStatus="Conditional" isTimeFormat="false">
+					<TextFormat textType="String" minLength="0" maxLength="15"/>
+				</Attribute>
+				<Attribute conceptRef="OBS_COM" attachmentLevel="Observation" assignmentStatus="Conditional" isTimeFormat="false">
+					<TextFormat textType="String" minLength="0" maxLength="1050"/>
+				</Attribute>
+				<Attribute conceptRef="BREAKS" attachmentLevel="Series" assignmentStatus="Conditional" isTimeFormat="false">
+					<TextFormat textType="String" minLength="0" maxLength="350"/>
+				</Attribute>
+				<Attribute conceptRef="COLLECTION" attachmentLevel="Series" codelist="CL_COLLECTION" assignmentStatus="Mandatory" isTimeFormat="false">
+					<TextFormat textType="String" minLength="1" maxLength="1"/>
+				</Attribute>
+				<Attribute conceptRef="DOM_SER_IDS" attachmentLevel="Series" assignmentStatus="Conditional" isTimeFormat="false">
+					<TextFormat textType="String" minLength="0" maxLength="70"/>
+				</Attribute>
+				<Attribute conceptRef="PUBL_ECB" attachmentLevel="Series" assignmentStatus="Conditional" isTimeFormat="false">
+					<TextFormat textType="String" minLength="0" maxLength="1050"/>
+				</Attribute>
+				<Attribute conceptRef="PUBL_MU" attachmentLevel="Series" assignmentStatus="Conditional" isTimeFormat="false">
+					<TextFormat textType="String" minLength="0" maxLength="1050"/>
+				</Attribute>
+				<Attribute conceptRef="PUBL_PUBLIC" attachmentLevel="Series" assignmentStatus="Conditional" isTimeFormat="false">
+					<TextFormat textType="String" minLength="0" maxLength="1050"/>
+				</Attribute>
+				<Attribute conceptRef="COMPILATION" attachmentLevel="Group" assignmentStatus="Conditional" isTimeFormat="false">
+					<TextFormat textType="String" minLength="0" maxLength="1050"/>
+					<AttachmentGroup>Group</AttachmentGroup>
+				</Attribute>
+				<Attribute conceptRef="COVERAGE" attachmentLevel="Group" assignmentStatus="Conditional" isTimeFormat="false">
+					<TextFormat textType="String" minLength="0" maxLength="350"/>
+					<AttachmentGroup>Group</AttachmentGroup>
+				</Attribute>
+				<Attribute conceptRef="DECIMALS" attachmentLevel="Group" codelist="CL_DECIMALS" assignmentStatus="Mandatory" isTimeFormat="false">
+					<TextFormat textType="BigInteger" minLength="0" maxLength="2"/>
+					<AttachmentGroup>Group</AttachmentGroup>
+				</Attribute>
+				<Attribute conceptRef="NAT_TITLE" attachmentLevel="Group" assignmentStatus="Conditional" isTimeFormat="false">
+					<TextFormat textType="String" minLength="0" maxLength="350"/>
+					<AttachmentGroup>Group</AttachmentGroup>
+				</Attribute>
+				<Attribute conceptRef="SOURCE_AGENCY" attachmentLevel="Group" codelist="CL_ORGANISATION" assignmentStatus="Conditional" isTimeFormat="false">
+					<TextFormat textType="String" minLength="0" maxLength="4"/>
+					<AttachmentGroup>Group</AttachmentGroup>
+				</Attribute>
+				<Attribute conceptRef="TITLE" attachmentLevel="Group" assignmentStatus="Conditional" isTimeFormat="false">
+					<TextFormat textType="String" minLength="0" maxLength="200"/>
+					<AttachmentGroup>Group</AttachmentGroup>
+				</Attribute>
+				<Attribute conceptRef="TITLE_COMPL" attachmentLevel="Group" assignmentStatus="Mandatory" isTimeFormat="false">
+					<TextFormat textType="String" minLength="0" maxLength="1050"/>
+					<AttachmentGroup>Group</AttachmentGroup>
+				</Attribute>
+				<Attribute conceptRef="UNIT" attachmentLevel="Group" codelist="CL_UNIT" assignmentStatus="Mandatory" isTimeFormat="false">
+					<TextFormat textType="String" minLength="0" maxLength="12"/>
+					<AttachmentGroup>Group</AttachmentGroup>
+				</Attribute>
+				<Attribute conceptRef="UNIT_MULT" attachmentLevel="Group" codelist="CL_UNIT_MULT" assignmentStatus="Mandatory" isTimeFormat="false">
+					<TextFormat textType="String" minLength="0" maxLength="2"/>
+					<AttachmentGroup>Group</AttachmentGroup>
+				</Attribute>
+			</Components>
+		</KeyFamily>
+	</message:KeyFamilies>
+</Structure>
+

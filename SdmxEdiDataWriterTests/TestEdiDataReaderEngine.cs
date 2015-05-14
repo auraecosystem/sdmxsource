@@ -22,12 +22,15 @@ namespace SdmxEdiDataWriterTests
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Factory;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.DataParser.Engine;
     using Org.Sdmxsource.Sdmx.DataParser.Factory;
     using Org.Sdmxsource.Sdmx.DataParser.Manager;
@@ -35,6 +38,8 @@ namespace SdmxEdiDataWriterTests
     using Org.Sdmxsource.Sdmx.EdiParser.Manager;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
+    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util.Extensions;
     using Org.Sdmxsource.Util.Io;
@@ -183,6 +188,59 @@ namespace SdmxEdiDataWriterTests
                 }
             }
         }
+
+
+        [TestCase(@"tests\Data\ECB_IRS1_M_CB_1000_0001_V2851.GES", @"tests\v20\ECB_IRS1.xml")]
+        public void TestLikeNSIWCVariousDataWithDsdFile(string file, string dsdFile)
+        {
+            IDataReaderManager manager = new DataReaderManager();
+            ISdmxObjects objects;
+            using (var dataLocation = this._factory.GetReadableDataLocation(new FileInfo(dsdFile)))
+            {
+                IStructureParsingManager parsingManager = new StructureParsingManager();
+                objects = parsingManager.ParseStructures(dataLocation).GetStructureObjects(false);
+            }
+            var retrievalManager = new InMemoryRetrievalManager(objects); 
+            IList<IDictionary<string, string>> dataSetStoreList = new List<IDictionary<string, string>>();
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var compact = manager.GetDataReaderEngine(sourceData, retrievalManager))
+            {
+                while (compact.MoveNextKeyable())
+                {
+                    if (compact.CurrentKey.Series)
+                    {
+                        IList<IKeyValue> keyValues = compact.CurrentKey.Key;
+
+                        while (compact.MoveNextObservation())
+                        {
+                            var dataSetStore = new Dictionary<string, string>(StringComparer.Ordinal);
+                            foreach (var key in keyValues)
+                            {
+                                dataSetStore.Add(key.Concept, key.Code);
+                            }
+
+                            IObservation currentObservation = compact.CurrentObservation;
+                            Assert.IsNotNullOrEmpty(currentObservation.ObservationValue);
+                            Assert.IsNotNullOrEmpty(currentObservation.ObsTime);
+                            Assert.IsFalse(currentObservation.CrossSection);
+                            dataSetStore.Add(DimensionObject.TimeDimensionFixedId, currentObservation.ObsTime);
+                            ISdmxDate sdmxDate = new SdmxDateCore(currentObservation.ObsTime);
+                            Assert.NotNull(sdmxDate);
+                            Assert.AreEqual(sdmxDate.TimeFormatOfDate, currentObservation.ObsTimeFormat);
+                            dataSetStore.Add(PrimaryMeasure.FixedId, currentObservation.ObservationValue);
+                            if (!currentObservation.ObservationValue.Equals(EdiConstants.MissingVal))
+                            {
+                                double i;
+                                Assert.IsTrue(double.TryParse(currentObservation.ObservationValue, NumberStyles.Any, CultureInfo.InvariantCulture, out i), "Cannot convert to int {0}", currentObservation.ObservationValue);
+                            }
+
+                            dataSetStoreList.Add(dataSetStore);
+                        }
+                    }
+                }
+            }
+        }
+
 
         /// <summary>
         /// Test unit for <see cref="IDataReaderEngine" />
