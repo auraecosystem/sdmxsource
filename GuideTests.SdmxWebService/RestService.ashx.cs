@@ -45,7 +45,6 @@ namespace SdmxWebService
     using DataType = Org.Sdmxsource.Sdmx.Api.Constants.DataType;
 
     public class RestService : IHttpHandler {
-        private readonly string _path;
 
         /// <summary>
         /// The map that contains the known HTTP Accept header values and the corresponding <see cref="IDataFormat"/>
@@ -104,7 +103,7 @@ namespace SdmxWebService
 
             
             _dataQueryManager = new RestDataQueryManager(new SampleDataRetrieval(), dataWriterManager, retrievalManager);
-            _restStructureQueryManager = new RestStructureQueryManager(new StructureWriterManager(), retrievalManager);
+            _restStructureQueryManager = new RestStructureQueryManager(structureWriterManager, retrievalManager);
 
         }
 
