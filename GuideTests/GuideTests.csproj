@@ -64,6 +64,9 @@
     <Compile Include="Chapter3\SampleDataWriter.cs" />
     <Compile Include="Chapter3\WritingData.cs" />
     <Compile Include="Chapter4\Chapter4ReadingData.cs" />
+    <Compile Include="Chapter8\HtmlOutputFormat.cs" />
+    <Compile Include="Chapter8\HtmlStructureOutputFactory.cs" />
+    <Compile Include="Chapter8\HtmlStructureWriterEngine.cs" />
     <Compile Include="TestGuideSamples.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
