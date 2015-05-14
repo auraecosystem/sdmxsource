@@ -149,6 +149,7 @@ namespace SdmxDataParserTests
         [TestCase(@"tests\Data\SDMX-BOP-BdE-sample.xml", @"tests\v21\Structure\DataStructure-IMF.BOP(1.0).xml")]
         [TestCase(@"tests\Data\compact_demo.xml", @"tests\v20\demo_xs_dsd.xml")]
         [TestCase(@"tests\Data\ESTAT_NA_MAIN_1_0.xml", @"tests\v21\Structure\ESTAT+NA_MAIN+1.0.xml")]
+        [TestCase(@"tests\Data\MessageGroupInput.xml", @"tests\v20\MessageGroupDSD.xml")]
         public void TestBop(string file, string dsd)
         {
             var retrievalManager = new InMemoryRetrievalManager();
@@ -168,6 +169,7 @@ namespace SdmxDataParserTests
             {
                 Assert.NotNull(dataReaderEngine);
                 Assert.NotNull(dataReaderEngine.Header);
+
                 Assert.IsTrue(dataReaderEngine.MoveNextDataset());
                 Assert.IsTrue(dataReaderEngine.MoveNextKeyable());
                 IKeyable currentKey = dataReaderEngine.CurrentKey;
@@ -175,6 +177,50 @@ namespace SdmxDataParserTests
                 while (!currentKey.Series && dataReaderEngine.MoveNextKeyable())
                 {
                     currentKey = dataReaderEngine.CurrentKey;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Tests the bop.
+        /// </summary>
+        /// <param name="file">The file.</param>
+        /// <param name="dsd">The data structure definition.</param>
+        [TestCase(@"tests\Data\SDMX-BOP-BdE-sample-corrected.xml", @"tests\v21\Structure\DataStructure-IMF.BOP(1.0).xml")]
+        [TestCase(@"tests\Data\SDMX-BOP-BdE-sample.xml", @"tests\v21\Structure\DataStructure-IMF.BOP(1.0).xml")]
+        [TestCase(@"tests\Data\compact_demo.xml", @"tests\v20\demo_xs_dsd.xml")]
+        [TestCase(@"tests\Data\ESTAT_NA_MAIN_1_0.xml", @"tests\v21\Structure\ESTAT+NA_MAIN+1.0.xml")]
+        [TestCase(@"tests\Data\MessageGroupInput.xml", @"tests\v20\MessageGroupDSD.xml")]
+        public void TestFull(string file, string dsd)
+        {
+            var retrievalManager = new InMemoryRetrievalManager();
+            IDataStructureObject dsdObject;
+            using (IReadableDataLocation dataLocation = _factory.GetReadableDataLocation(new FileInfo(dsd)))
+            {
+                IStructureParsingManager manager = new StructureParsingManager();
+                var structureWorkspace = manager.ParseStructures(dataLocation);
+                retrievalManager.SaveStructures(structureWorkspace.GetStructureObjects(false));
+
+            }
+
+            IReportedDateEngine reportedDateEngine = new ReportedDateEngine();
+            var sdmxDataReaderFactory = new SdmxDataReaderFactory(new DataInformationManager(new FixedConceptEngine(), reportedDateEngine), null);
+            using (var sourceData = this._factory.GetReadableDataLocation(new FileInfo(file)))
+            using (var dataReaderEngine = sdmxDataReaderFactory.GetDataReaderEngine(sourceData, retrievalManager))
+            {
+                while (dataReaderEngine.MoveNextDataset())
+                {
+                    while (dataReaderEngine.MoveNextKeyable())
+                    {
+                        IKeyable currentKey = dataReaderEngine.CurrentKey;
+                        if (currentKey.Series)
+                        {
+                            while (dataReaderEngine.MoveNextObservation())
+                            {
+                                
+                            }
+                        }
+                    }
                 }
             }
         }

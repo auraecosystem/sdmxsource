@@ -1,0 +1,372 @@
+<message:MessageGroup xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/generic" 
+xsi:schemaLocation="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/generic http://www.sdmx.org/docs/2_0/SDMXGenericData.xsd 
+http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message http://www.sdmx.org/docs/2_0/SDMXMessage.xsd" 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+xmlns:message="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message">
+	<Header xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message">
+		<ID>none</ID>
+		<Test>false</Test>
+		<Truncated>false</Truncated>
+		<Prepared>2009-06-08T10:47:35</Prepared>
+		<Sender id="OECD">
+			<Name xml:lang="en">Organisation for Economic Co-operation and Development</Name>
+			<Name xml:lang="fr">Organisation de coopération et de développement économiques</Name>
+		</Sender>
+	</Header>
+	<DataSet>
+		<KeyFamilyRef>REFSERIES</KeyFamilyRef>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="IPI"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2008</Time>
+				<ObsValue value="106.4786"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="EXPGOOD"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2008</Time>
+				<ObsValue value="15.47286"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="IMPGOOD"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2008</Time>
+				<ObsValue value="15.72436"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="NETGOOD"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2008</Time>
+				<ObsValue value="-0.2514962"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="GDP_EO"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2008</Time>
+				<ObsValue value="1177263826968.44"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="GDPV_EO"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2008</Time>
+				<ObsValue value="1047548321729.31"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="CCUS"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2008</Time>
+				<ObsValue value="1.1975"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="XF"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2008</Time>
+				<ObsValue value="20015.5"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="BPBLTT01"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2008</Time>
+				<ObsValue value="-42645.51"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="SP"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2008</Time>
+				<ObsValue value="113.7225"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="UNRTSDTT"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2008</Time>
+				<ObsValue value="4.2349998863111"/>
+			</Obs>
+		</Series>		
+	</DataSet>
+	<DataSet>
+		<KeyFamilyRef>TestDSD</KeyFamilyRef>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="PGDP_EO"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2008</Time>
+				<ObsValue value="1.12382770565179"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="PCP_EO"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2008</Time>
+				<ObsValue value="1.08131544484252"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="CPITOT"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2008</Time>
+				<ObsValue value="110.5652"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="CPILF"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2008</Time>
+				<ObsValue value="108.469"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="PPPGDP"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2008</Time>
+				<ObsValue value="1.474030848"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="IRLT"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2008</Time>
+				<ObsValue value="5.82"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="GDP_EO"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2009</Time>
+				<ObsValue value="1221892999984.25"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="GDPV_EO"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2009</Time>
+				<ObsValue value="1064861793872.8"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="PGDP_EO"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2009</Time>
+				<ObsValue value="1.14746627873684"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="PCP_EO"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2009</Time>
+				<ObsValue value="1.12016928889106"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="GDP_EO"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2010</Time>
+				<ObsValue value="1283383260127.75"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="GDPV_EO"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2010</Time>
+				<ObsValue value="1093680682906.54"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="PGDP_EO"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2010</Time>
+				<ObsValue value="1.17345334903151"/>
+			</Obs>
+		</Series>
+		<Series>
+			<SeriesKey>
+				<Value concept="LOCATION" value="AUS"/>
+				<Value concept="SUBJECT" value="PCP_EO"/>
+				<Value concept="FREQUENCY" value="A"/>
+			</SeriesKey>
+			<Attributes>
+				<Value concept="TIME_FORMAT" value="P1Y"/>
+			</Attributes>
+			<Obs>
+				<Time>2010</Time>
+				<ObsValue value="1.14728400354249"/>
+			</Obs>
+		</Series>
+	</DataSet>
+</message:MessageGroup>
