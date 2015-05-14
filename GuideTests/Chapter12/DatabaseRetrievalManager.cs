@@ -21,22 +21,18 @@ namespace SkeletonApplication
     using System.Reflection;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+    using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+    using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
-    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
@@ -44,308 +40,272 @@ namespace SkeletonApplication
     /// The database retrieval manager.
     /// </summary>
     ///// Step 1. Creating an implementation of  the ISdmxObjectRetrievalManager interface
-    public class DatabaseRetrievalManager :  BaseSdmxObjectRetrievalManager, ISdmxObjectRetrievalManager
+    public class DatabaseRetrievalManager :  ISdmxObjectRetrievalManager
     {
         #region Public Methods and Operators
 
+
         /// <summary>
-        /// The get agency.
+        /// Returns the agency with the given Id, if the Agency is a child of another Agency (other then SDMX), then it should be a dot separated id, for 
+        /// example DEMO.SUBDEMO
         /// </summary>
-        /// <param name="id">
-        /// The id.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IAgency"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
+        /// <param name="id">The unique identifier.</param>
+        /// <returns>agency, or null if none could be found with the supplied id</returns>
         public IAgency GetAgency(string id)
         {
             throw new NotImplementedException();
         }
 
         /// <summary>
-        /// The get agency scheme object.
+        /// Gets the identifiable objects.
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IAgencyScheme"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IAgencyScheme GetAgencySchemeObject(IMaintainableRefObject xref)
+        /// <typeparam name="T">The type of the identifiable objects to return.</typeparam>
+        /// <param name="structureReference">The structure reference.</param>
+        /// <returns>Returns a set of identifiable objects that match the structure reference, which may be a full or partial reference to a maintainable or identifiable</returns>
+        public ISet<T> GetIdentifiableObjects<T>(IStructureReference structureReference) where T : IIdentifiableObject
         {
             throw new NotImplementedException();
         }
 
         /// <summary>
-        /// The get agency scheme object.
+        /// Resolves an identifiable reference
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
+        /// <param name="crossReference"> Cross-reference object
+        /// </param>
+        /// <returns>
+        /// The <see cref="IIdentifiableObject"/> .
+        /// </returns>
+        /// <exception cref="CrossReferenceException">
+        /// if the ICrossReference could not resolve to an IIdentifiableObject
+        /// </exception>
+        public IIdentifiableObject GetIdentifiableObject(ICrossReference crossReference)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Resolves an reference to a Object of type T, this will return the Object of the given type, throwing an exception if either the
+        ///     Object can not be resolved or if it is not of type T
+        /// </summary>
+        /// <typeparam name="T"> Generic type parameter. </typeparam>
+        /// <param name="crossReference">
+        ///     Cross-reference object
+        /// </param>
+        /// <returns>
+        /// The <see cref="T"/> .
+        /// </returns>
+        /// <exception cref="CrossReferenceException">
+        /// if the ICrossReference could not resolve to an IIdentifiableObject
+        /// </exception>
+        public T GetIdentifiableObject<T>(ICrossReference crossReference)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Resolves an reference to a Object of type T, this will return the Object of the given type, throwing an exception if e
+        ///     Object is not of type T
+        /// </summary>
+        /// <typeparam name="T">Generic type parameter.
+        /// </typeparam>
+        /// <param name="crossReference">Structure-reference object
+        /// </param>
+        /// <returns>
+        /// The <see cref="T"/> .
+        /// </returns>
+        /// <exception cref="SdmxReferenceException">
+        /// if the ICrossReference could not resolve to an IIdentifiableObject
+        /// </exception>
+        public T GetIdentifiableObject<T>(IStructureReference crossReference)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Get all the maintainable that match the <paramref name="restquery"/>
+        /// </summary>
+        /// <param name="restquery">The REST structure query.</param>
+        /// <returns>the maintainable that match the <paramref name="restquery"/></returns>
+        public ISdmxObjects GetMaintainables(IRestStructureQuery restquery)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Gets the SDMX objects.
+        /// </summary>
+        /// <param name="structureReference">The <see cref="IStructureReference"/> which must not be null.</param>
+        /// <param name="resolveCrossReferences">either 'do not resolve', 'resolve all' or 'resolve all excluding agencies'. If not set to 'do not resolve' then all the structures that are referenced by the resulting structures are also returned (and also their children).  This will be equivalent to descendants for a <c>RESTful</c> query..</param>
+        /// <returns>Returns a <see cref="ISdmxObjects"/> container containing all the Maintainable Objects that match the query parameters as defined by the <paramref name="structureReference"/>.</returns>
+        public ISdmxObjects GetSdmxObjects(IStructureReference structureReference, ResolveCrossReferences resolveCrossReferences)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Gets a maintainable defined by the StructureQueryObject parameter.
+        ///     <p/>
+        ///     Expects only ONE maintainable to be returned from this query
+        /// </summary>
+        /// <param name="structureReference">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one MaintainableObject
+        /// </param>
+        /// <returns>
+        /// The <see cref="IMaintainableObject"/> .
+        /// </returns>
+        public IMaintainableObject GetMaintainableObject(IStructureReference structureReference)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Gets a maintainable defined by the StructureQueryObject parameter.
+        ///     <p/>
+        ///     Expects only ONE maintainable to be returned from this query
+        /// </summary>
+        /// <param name="structureReference">
+        /// The reference object defining the search parameters, this is expected to uniquely identify one MaintainableObject
         /// </param>
         /// <param name="returnStub">
-        /// The return stub.
+        /// If true then a stub object will be returned
         /// </param>
         /// <returns>
-        /// The <see cref="IAgencyScheme"/>.
+        /// The <see cref="IMaintainableObject"/> .
         /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IAgencyScheme GetAgencySchemeObject(IMaintainableRefObject xref, bool returnStub)
+        public IMaintainableObject GetMaintainableObject(IStructureReference structureReference, bool returnStub, bool returnLatest)
         {
             throw new NotImplementedException();
         }
 
         /// <summary>
-        /// The get agency scheme objects.
+        /// Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the IMaintainableRefObject.
+        ///     <p/>
+        ///     Expects only ONE maintainable to be returned from this query
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
+        /// <param name="maintainableReference">
+        /// The reference object that must match on the returned structure. If version information is missing, then latest version is assumed
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="IMaintainableObject"/> .
         /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IAgencyScheme> GetAgencySchemeObjects(IMaintainableRefObject xref)
+        public T GetMaintainableObject<T>(IMaintainableRefObject maintainableReference) where T : IMaintainableObject
         {
-            throw new NotImplementedException();
+            SdmxStructureType structureType = SdmxStructureType.ParseClass(typeof(T));
+            switch (structureType.EnumType)
+            {
+                case SdmxStructureEnumType.CodeList:
+                    return (T)this.GetCodelist(maintainableReference);
+                default:
+                    throw new SdmxNotImplementedException(structureType.StructureType);
+            } 
         }
 
         /// <summary>
-        /// The get agency scheme objects.
+        /// Gets a maintainable that is of the given type, determined by T, and matches the reference parameters in the IMaintainableRefObject.
+        ///     <p/>
+        ///     Expects only ONE maintainable to be returned from this query
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
+        /// <param name="maintainableReference">
+        /// The reference object that must match on the returned structure. If version information is missing, then latest version is assumed
         /// </param>
         /// <param name="returnStub">
-        /// The return stub.
+        /// If true then a stub object will be returned
+        /// </param>
+        /// /// <param name="returnLatest">
+        /// If true then the latest version is returned, regardless of whether version information is supplied
         /// </param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The <see cref="IMaintainableObject"/> .
         /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IAgencyScheme> GetAgencySchemeObjects(IMaintainableRefObject xref, bool returnStub)
+        public T GetMaintainableObject<T>(IMaintainableRefObject maintainableReference, bool returnStub, bool returnLatest) where T : IMaintainableObject
         {
-            throw new NotImplementedException();
+            SdmxStructureType structureType = SdmxStructureType.ParseClass(typeof(T));
+            switch (structureType.EnumType)
+            {
+                case SdmxStructureEnumType.CodeList:
+                    return (T)this.GetCodelistObjects(maintainableReference, returnLatest, returnStub).FirstOrDefault();
+                default:
+                    throw new SdmxNotImplementedException(structureType.StructureType);
+            } 
         }
 
         /// <summary>
-        /// The get attachment constraint.
+        /// Gets a set of all MaintainableObjects of type T
+        ///     <p/>
+        ///     An empty Set will be returned if there are no matches to the query
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
         /// <returns>
-        /// The <see cref="IAttachmentConstraintObject"/>.
+        /// The set of <see cref="IMaintainableObject"/> .
         /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IAttachmentConstraintObject GetAttachmentConstraint(IMaintainableRefObject xref)
+        public ISet<T> GetMaintainableObjects<T>() where T : IMaintainableObject
         {
-            throw new NotImplementedException();
+            return new HashSet<T>(this.GetCodelistObjects(new MaintainableRefObjectImpl()).Cast<T>());
         }
 
         /// <summary>
-        /// The get attachment constraint.
+        /// Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject argument.
+        //     <p/>
+        ///     An empty Set will be returned if there are no matches to the query
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
+        /// <param name="maintainableReference">
+        /// Contains the identifiers of the structures to returns, can include widcarded values (null indicates a wildcard). 
+        /// </param>
+        /// <returns>
+        /// The set of <see cref="IMaintainableObject"/> .
+        /// </returns>
+        public ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference) where T : IMaintainableObject
+        {
+            SdmxStructureType structureType = SdmxStructureType.ParseClass(typeof(T));
+            switch (structureType.EnumType)
+            {
+                   case SdmxStructureEnumType.CodeList:
+                    return new HashSet<T>(this.GetCodelistObjects(maintainableReference).Cast<T>());
+                default:
+                    throw new SdmxNotImplementedException(structureType.StructureType);
+            }
+        }
+
+        /// <summary>
+        /// Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject argument.
+        //     <p/>
+        ///     An empty Set will be returned if there are no matches to the query
+        /// </summary>
+        /// <param name="maintainableReference">
+        /// Contains the identifiers of the structures to returns, can include widcarded values (null indicates a wildcard). 
         /// </param>
         /// <param name="returnStub">
-        /// The return stub.
+        /// If true then a stub object will be returned
+        /// </param>
+        /// /// <param name="returnLatest">
+        /// If true then the latest version is returned, regardless of whether version information is supplied
         /// </param>
         /// <returns>
-        /// The <see cref="IAttachmentConstraintObject"/>.
+        /// The set of <see cref="IMaintainableObject"/> .
         /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IAttachmentConstraintObject GetAttachmentConstraint(IMaintainableRefObject xref, bool returnStub)
+        public ISet<T> GetMaintainableObjects<T>(IMaintainableRefObject maintainableReference, bool returnStub, bool returnLatest) where T : IMaintainableObject
         {
-            throw new NotImplementedException();
+            SdmxStructureType structureType = SdmxStructureType.ParseClass(typeof(T));
+            switch (structureType.EnumType)
+            {
+                case SdmxStructureEnumType.CodeList:
+                    return new HashSet<T>(this.GetCodelistObjects(maintainableReference, returnLatest, returnStub).Cast<T>());
+                default:
+                    throw new SdmxNotImplementedException(structureType.StructureType);
+            }
         }
 
         /// <summary>
-        /// The get attachment constraints.
+        /// Gets a set of all MaintainableObjects of type T that match the reference parameters in the IMaintainableRefObject argument.
+        /// An empty Set will be returned if there are no matches to the query
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
+        /// <typeparam name="T">The type of the maintainable. It is constraint  </typeparam>
+        /// <param name="maintainableInterface">The maintainable interface.</param>
+        /// <param name="maintainableReference">Contains the identifiers of the structures to returns, can include wild-carded values (null indicates a wild-card).</param>
         /// <returns>
-        /// The <see cref="ISet"/>.
+        /// The set of <see cref="IMaintainableObject" /> .
         /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IAttachmentConstraintObject> GetAttachmentConstraints(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get attachment constraints.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnLatest">
-        /// The return latest.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IAttachmentConstraintObject> GetAttachmentConstraints(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get categorisation.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ICategorisationObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ICategorisationObject GetCategorisation(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get categorisation.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ICategorisationObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ICategorisationObject GetCategorisation(IMaintainableRefObject xref, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get categorisation objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<ICategorisationObject> GetCategorisationObjects(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get categorisation objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<ICategorisationObject> GetCategorisationObjects(IMaintainableRefObject xref, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get category scheme.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ICategorySchemeObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ICategorySchemeObject GetCategoryScheme(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get category scheme.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ICategorySchemeObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ICategorySchemeObject GetCategoryScheme(IMaintainableRefObject xref, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get category scheme objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<ICategorySchemeObject> GetCategorySchemeObjects(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get category scheme objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnLatest">
-        /// The return latest.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<ICategorySchemeObject> GetCategorySchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
+        /// <remarks>This method exists only for compatibility reasons with Java implementation of this interface which uses raw types and unchecked generics.</remarks>
+        public ISet<T> GetMaintainableObjects<T>(Type maintainableInterface, IMaintainableRefObject maintainableReference) where T : ISdmxObject
         {
             throw new NotImplementedException();
         }
@@ -469,1040 +429,6 @@ namespace SkeletonApplication
             return immutableObjects.GetCodelists(new MaintainableRefObjectImpl(query.AgencyId, query.MaintainableId, null));
         }
 
-        /// <summary>
-        /// The get concept scheme.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IConceptSchemeObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IConceptSchemeObject GetConceptScheme(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get concept scheme.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IConceptSchemeObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IConceptSchemeObject GetConceptScheme(IMaintainableRefObject xref, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get concept scheme objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IConceptSchemeObject> GetConceptSchemeObjects(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get concept scheme objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnLatest">
-        /// The return latest.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IConceptSchemeObject> GetConceptSchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get content constraint.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IContentConstraintObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IContentConstraintObject GetContentConstraint(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get content constraint.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IContentConstraintObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IContentConstraintObject GetContentConstraint(IMaintainableRefObject xref, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get content constraints.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IContentConstraintObject> GetContentConstraints(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get content constraints.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnLatest">
-        /// The return latest.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IContentConstraintObject> GetContentConstraints(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get data consumer scheme object.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IDataConsumerScheme"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IDataConsumerScheme GetDataConsumerSchemeObject(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get data consumer scheme object.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IDataConsumerScheme"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IDataConsumerScheme GetDataConsumerSchemeObject(IMaintainableRefObject xref, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get data consumer scheme objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IDataConsumerScheme> GetDataConsumerSchemeObjects(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get data consumer scheme objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IDataConsumerScheme> GetDataConsumerSchemeObjects(IMaintainableRefObject xref, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get data provider scheme object.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IDataProviderScheme"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IDataProviderScheme GetDataProviderSchemeObject(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get data provider scheme object.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IDataProviderScheme"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IDataProviderScheme GetDataProviderSchemeObject(IMaintainableRefObject xref, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get data provider scheme objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IDataProviderScheme> GetDataProviderSchemeObjects(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get data provider scheme objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IDataProviderScheme> GetDataProviderSchemeObjects(IMaintainableRefObject xref, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get data structure.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IDataStructureObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IDataStructureObject GetDataStructure(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get data structure.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IDataStructureObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IDataStructureObject GetDataStructure(IMaintainableRefObject xref, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get data structure objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IDataStructureObject> GetDataStructureObjects(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get data structure objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnLatest">
-        /// The return latest.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IDataStructureObject> GetDataStructureObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get dataflow.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IDataflowObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IDataflowObject GetDataflow(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get dataflow.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IDataflowObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IDataflowObject GetDataflow(IMaintainableRefObject xref, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get dataflow objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IDataflowObject> GetDataflowObjects(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get dataflow objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnLatest">
-        /// The return latest.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IDataflowObject> GetDataflowObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get hierarchic code list.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IHierarchicalCodelistObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IHierarchicalCodelistObject GetHierarchicCodeList(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get hierarchic code list.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IHierarchicalCodelistObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IHierarchicalCodelistObject GetHierarchicCodeList(IMaintainableRefObject xref, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get hierarchic code list objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IHierarchicalCodelistObject> GetHierarchicCodeListObjects(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get hierarchic code list objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnLatest">
-        /// The return latest.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IHierarchicalCodelistObject> GetHierarchicCodeListObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get maintainable.
-        /// </summary>
-        /// <param name="sRref">
-        /// The s rref.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IMaintainableObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IMaintainableObject GetMaintainable(IStructureReference sRref, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get metadata structure.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IMetadataStructureDefinitionObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IMetadataStructureDefinitionObject GetMetadataStructure(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get metadata structure.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IMetadataStructureDefinitionObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IMetadataStructureDefinitionObject GetMetadataStructure(IMaintainableRefObject xref, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get metadata structure objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IMetadataStructureDefinitionObject> GetMetadataStructureObjects(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get metadata structure objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnLatest">
-        /// The return latest.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IMetadataStructureDefinitionObject> GetMetadataStructureObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get metadataflow.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IMetadataFlow"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IMetadataFlow GetMetadataflow(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get metadataflow.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IMetadataFlow"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IMetadataFlow GetMetadataflow(IMaintainableRefObject xref, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get metadataflow objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IMetadataFlow> GetMetadataflowObjects(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get metadataflow objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnLatest">
-        /// The return latest.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IMetadataFlow> GetMetadataflowObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get organisation unit scheme.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IOrganisationUnitSchemeObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IOrganisationUnitSchemeObject GetOrganisationUnitScheme(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get organisation unit scheme.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IOrganisationUnitSchemeObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IOrganisationUnitSchemeObject GetOrganisationUnitScheme(IMaintainableRefObject xref, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get organisation unit scheme objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IOrganisationUnitSchemeObject> GetOrganisationUnitSchemeObjects(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get organisation unit scheme objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnLatest">
-        /// The return latest.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IOrganisationUnitSchemeObject> GetOrganisationUnitSchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get process object.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IProcessObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IProcessObject GetProcessObject(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get process object.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IProcessObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IProcessObject GetProcessObject(IMaintainableRefObject xref, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get process objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IProcessObject> GetProcessObjects(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get process objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnLatest">
-        /// The return latest.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IProcessObject> GetProcessObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get provision agreement object.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IProvisionAgreementObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IProvisionAgreementObject GetProvisionAgreementObject(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get provision agreement object.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IProvisionAgreementObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IProvisionAgreementObject GetProvisionAgreementObject(IMaintainableRefObject xref, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get provision agreement objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IProvisionAgreementObject> GetProvisionAgreementObjects(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get provision agreement objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnLatest">
-        /// The return latest.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IProvisionAgreementObject> GetProvisionAgreementObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get reporting taxonomy.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IReportingTaxonomyObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IReportingTaxonomyObject GetReportingTaxonomy(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get reporting taxonomy.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IReportingTaxonomyObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IReportingTaxonomyObject GetReportingTaxonomy(IMaintainableRefObject xref, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get reporting taxonomy objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IReportingTaxonomyObject> GetReportingTaxonomyObjects(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get reporting taxonomy objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnLatest">
-        /// The return latest.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IReportingTaxonomyObject> GetReportingTaxonomyObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get structure set.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IStructureSetObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IStructureSetObject GetStructureSet(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get structure set.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IStructureSetObject"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public IStructureSetObject GetStructureSet(IMaintainableRefObject xref, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get structure set objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IStructureSetObject> GetStructureSetObjects(IMaintainableRefObject xref)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// The get structure set objects.
-        /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
-        /// <param name="returnLatest">
-        /// The return latest.
-        /// </param>
-        /// <param name="returnStub">
-        /// The return stub.
-        /// </param>
-        /// <returns>
-        /// The <see cref="ISet"/>.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        /// </exception>
-        public ISet<IStructureSetObject> GetStructureSetObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
-        {
-            throw new NotImplementedException();
-        }
 
         #endregion
 
@@ -1742,5 +668,6 @@ namespace SkeletonApplication
         }
 
         #endregion
+
     }
 }
