@@ -44,16 +44,20 @@ namespace SdmxWebService
 
     using DataType = Org.Sdmxsource.Sdmx.Api.Constants.DataType;
 
-    public class RestService : IHttpHandler {
-
+    public class RestService : IHttpHandler 
+    {
         /// <summary>
         /// The map that contains the known HTTP Accept header values and the corresponding <see cref="IDataFormat"/>
         /// </summary>
-        private readonly IDictionary<string, IDataFormat>  _acceptTodataFormats;
+        private readonly IDictionary<string, IDataFormat>  _acceptToDataFormats;
+
+        /// <summary>
+        /// The map that contains the known HTTP Accept header values and the corresponding <see cref="IStructureFormat"/>
+        /// </summary>
         private readonly IDictionary<string, IStructureFormat> _acceptToStructureFormats;
-
+            
+        // managers
         private readonly IRestDataQueryManager _dataQueryManager;
-
         private readonly IRestStructureQueryManager _restStructureQueryManager;
 
         // data formats
@@ -75,7 +79,7 @@ namespace SdmxWebService
             IStructureWriterManager structureWriterManager = new StructureWriterManager(new SdmxStructureWriterFactory() /*, add your factories here */);
 
             // a map between the HTTP Accept header value and the IDataFormat
-            this._acceptTodataFormats = new Dictionary<string, IDataFormat>(StringComparer.Ordinal) {
+            this._acceptToDataFormats = new Dictionary<string, IDataFormat>(StringComparer.Ordinal) {
                                                 { "application/vnd.sdmx.genericdata+xml", this._genericV21Format },
                                                 { "application/xml", this._genericV21Format },
                                                 { "application/vnd.sdmx.structurespecificdata+xml", this._structureSpecificFormat },
@@ -101,10 +105,8 @@ namespace SdmxWebService
 
             ISdmxObjectRetrievalManager retrievalManager = new InMemoryRetrievalManager(objects);
 
-            
             _dataQueryManager = new RestDataQueryManager(new SampleDataRetrieval(), dataWriterManager, retrievalManager);
             _restStructureQueryManager = new RestStructureQueryManager(structureWriterManager, retrievalManager);
-
         }
 
         public void ProcessRequest(HttpContext context) {
@@ -167,7 +169,7 @@ namespace SdmxWebService
                 {
                     var acceptHeader = accept [i];
                     IDataFormat format;
-                    if (this._acceptTodataFormats.TryGetValue(acceptHeader, out format))
+                    if (this._acceptToDataFormats.TryGetValue(acceptHeader, out format))
                     {
                         return new KeyValuePair<string, IDataFormat>(acceptHeader, format);
                     }
