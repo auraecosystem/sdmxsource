@@ -15,18 +15,12 @@ namespace SdmxStructureRetrievalTests
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Output;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Rest;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
-    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Rest;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
     using Org.Sdmxsource.Sdmx.Util.Extension;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
@@ -37,14 +31,17 @@ namespace SdmxStructureRetrievalTests
     [TestFixture]
     public class TestInMemoryRetrievalManager
     {
+        /// <summary>
+        /// The _structure parsing manager
+        /// </summary>
         private readonly StructureParsingManager _structureParsingManager;
 
-        private readonly IStructureWriterManager _structureWritingManager;
-
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TestInMemoryRetrievalManager"/> class.
+        /// </summary>
         public TestInMemoryRetrievalManager()
         {
-            _structureParsingManager = new StructureParsingManager();
-            _structureWritingManager = new StructureWriterManager();
+            this._structureParsingManager = new StructureParsingManager();
         }
 
         /// <summary>
@@ -53,20 +50,25 @@ namespace SdmxStructureRetrievalTests
         [Test]
         public void TestSaveStructure()
         {
-            IDataflowMutableObject dataflow = new DataflowMutableCore() {Id = "TEST_DF", AgencyId = "TEST_AGENCY", DataStructureRef = new StructureReferenceImpl("TEST_AGENCY", "TEST_DSD", "1.0", SdmxStructureEnumType.Dsd)};
+            IDataflowMutableObject dataflow = new DataflowMutableCore { Id = "TEST_DF", AgencyId = "TEST_AGENCY", DataStructureRef = new StructureReferenceImpl("TEST_AGENCY", "TEST_DSD", "1.0", SdmxStructureEnumType.Dsd) };
             dataflow.AddName("en", "A test DF");
             
-            InMemoryRetrievalManager retrievalManager = new InMemoryRetrievalManager();
+            var retrievalManager = new InMemoryRetrievalManager();
             Assert.AreEqual(0, retrievalManager.GetMaintainableObjects<IDataflowObject>().Count);
             retrievalManager.SaveStructure(dataflow.ImmutableInstance);
             Assert.AreEqual(1, retrievalManager.GetMaintainableObjects<IDataflowObject>().Count);
         }
 
+        /// <summary>
+        /// Tests the get maintainable with rest query.
+        /// </summary>
+        /// <param name="structureFilePath">The structure file path.</param>
+        /// <param name="restQuery">The rest query.</param>
         [TestCase(@"tests\v21\structures.xml", "datastructure/SDMXSOURCE/WDI/ALL?references=children")]
         public void TestGetMaintainablesRest(string structureFilePath, string restQuery)
         {
             ISdmxObjects objects = new FileInfo(structureFilePath).GetSdmxObjects(this._structureParsingManager);
-            InMemoryRetrievalManager retrievalManager = new InMemoryRetrievalManager(objects);
+            var retrievalManager = new InMemoryRetrievalManager(objects);
             ISdmxObjects sdmxObjects = retrievalManager.GetMaintainables(new RESTStructureQueryCore(restQuery));
             Assert.NotNull(sdmxObjects);
             Assert.IsNotEmpty(sdmxObjects.GetAllMaintainables());
