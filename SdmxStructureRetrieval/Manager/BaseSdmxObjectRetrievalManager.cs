@@ -12,7 +12,9 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     using System;
     using System.Collections.Generic;
     using System.Linq;
+
     using log4net;
+
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
@@ -31,13 +33,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Query;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
+    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager.CrossReference;
     using Org.Sdmxsource.Sdmx.Util.Extension;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 
     /// <summary>
     /// The base SDMX object retrieval manager.
@@ -54,27 +55,27 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// <summary>
         /// The service retrieval manager
         /// </summary>
-        protected static IServiceRetrievalManager _serviceRetrievalManager;
+        private IServiceRetrievalManager _serviceRetrievalManager;
 
         /// <summary>
         /// The external service retrieval manager
         /// </summary>
-        private static IExternalReferenceRetrievalManager _externalReferenceRetrievalManager;
+        private  IExternalReferenceRetrievalManager _externalReferenceRetrievalManager;
 
         /// <summary>
         /// The header retrieval manager
         /// </summary>
-        private static HeaderRetrievalManager _headerRetrievalManager;
+        private  HeaderRetrievalManager _headerRetrievalManager;
 
         /// <summary>
         /// The cross referenced retrieval manager
         /// </summary>
-        private readonly ICrossReferencedRetrievalManager _crossReferenceRetrievalManager;
+        private ICrossReferencedRetrievalManager _crossReferenceRetrievalManager;
 
         /// <summary>
         /// The cross referencing retrieval manager
         /// </summary>
-        protected ICrossReferencingRetrievalManager _crossReferencingRetrievalManager;
+        private ICrossReferencingRetrievalManager _crossReferencingRetrievalManager;
 
         /// <summary>
         /// The  retrieval manager
@@ -92,6 +93,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         protected BaseSdmxObjectRetrievalManager()
         {
             this.RetrievalManager = this;
+            this._crossReferenceRetrievalManager = new CrossReferencedRetrievalManager(this);
         }
 
         /// <summary>
@@ -103,6 +105,97 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         protected BaseSdmxObjectRetrievalManager(ISdmxObjectRetrievalManager retrievalManager)
             : base(null, retrievalManager)
         {
+            this._crossReferenceRetrievalManager = new CrossReferencedRetrievalManager(this.RetrievalManager);
+        }
+
+        /// <summary>
+        /// Gets or sets the service retrieval manager
+        /// </summary>
+        public IServiceRetrievalManager ServiceRetrievalManager
+        {
+            get
+            {
+                return this._serviceRetrievalManager;
+            }
+            set
+            {
+                this._serviceRetrievalManager = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the external service retrieval manager
+        /// </summary>
+        public IExternalReferenceRetrievalManager ExternalReferenceRetrievalManager
+        {
+            get
+            {
+                return this._externalReferenceRetrievalManager;
+            }
+            set
+            {
+                this._externalReferenceRetrievalManager = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the header retrieval manager
+        /// </summary>
+        public HeaderRetrievalManager HeaderRetrievalManager
+        {
+            get
+            {
+                return this._headerRetrievalManager;
+            }
+            set
+            {
+                this._headerRetrievalManager = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the cross referenced retrieval manager
+        /// </summary>
+        public ICrossReferencedRetrievalManager CrossReferenceRetrievalManager
+        {
+            get
+            {
+                return this._crossReferenceRetrievalManager;
+            }
+            set
+            {
+                this._crossReferenceRetrievalManager = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the cross referencing retrieval manager
+        /// </summary>
+        public ICrossReferencingRetrievalManager CrossReferencingRetrievalManager
+        {
+            get
+            {
+                return this._crossReferencingRetrievalManager;
+            }
+            set
+            {
+                this._crossReferencingRetrievalManager = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the retrieval manager
+        /// </summary>
+        public ISdmxObjectRetrievalManager Proxy
+        {
+            get
+            {
+                return this._proxy;
+            }
+            set
+            {
+                this._proxy = value;
+            }
         }
 
         #endregion
@@ -563,12 +656,12 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             }
 
             ISet<IMaintainableObject> resolvedStubs = new HashSet<IMaintainableObject>();
-            if (_externalReferenceRetrievalManager != null && !isAllStubs)
+            if (this.ExternalReferenceRetrievalManager != null && !isAllStubs)
             {
                 foreach (IMaintainableObject currentMaint in queryResultMaintainables)
                 {
                     if (currentMaint.IsExternalReference.IsTrue)
-                        resolvedStubs.Add(_externalReferenceRetrievalManager.ResolveFullStructure(currentMaint));
+                        resolvedStubs.Add(this.ExternalReferenceRetrievalManager.ResolveFullStructure(currentMaint));
                 }
             }
 
@@ -578,8 +671,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             _log.Info("Returned " + queryResultMaintainables.Count + " results");
 
             IHeader header = null;
-            if (_headerRetrievalManager != null)
-                header = _headerRetrievalManager.Header;
+            if (this.HeaderRetrievalManager != null)
+                header = this.HeaderRetrievalManager.Header;
 
             ISdmxObjects referencedBeans = new SdmxObjectsImpl(header);
             ISdmxObjects referenceMerge = new SdmxObjectsImpl();
@@ -663,7 +756,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             foreach (IMaintainableObject currentMaintainable in resolveFor)
             {
                 _log.Debug("Resolving Children of " + currentMaintainable.Urn);
-                referencedBeans.AddIdentifiables(_crossReferenceRetrievalManager.GetCrossReferencedStructures(currentMaintainable, returnStub, specificType));
+                referencedBeans.AddIdentifiables(this._crossReferenceRetrievalManager.GetCrossReferencedStructures(currentMaintainable, returnStub, specificType));
                 if (this._crossReferencingRetrievalManager != null)
                     referencedBeans.AddIdentifiables(_crossReferencingRetrievalManager.GetCrossReferencingStructures(currentMaintainable, returnStub, specificType));
             }
@@ -709,6 +802,11 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         private void ResolveChildren<T>(IEnumerable<T> resolveFor, ISdmxObjects referencedBeans, bool returnStub) where T : IMaintainableObject
         {
             _log.Info("Resolving Child Structures");
+            if (this._crossReferenceRetrievalManager == null)
+            {
+                throw new SdmxNotImplementedException("Cannot resolve children because CrossReferenceRetrievalManager is not set");
+            }
+
             foreach (T currentMaintainable in resolveFor)
             {
                 _log.Debug("Resolving Children of " + currentMaintainable.Urn);
@@ -819,8 +917,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IAttachmentConstraintObject> GetAttachmentConstraints(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
-            if (_proxy != null)
-                return _proxy.GetMaintainableObjects<IAttachmentConstraintObject>(xref, returnStub, returnLatest);
+            if (this.Proxy != null)
+                return this.Proxy.GetMaintainableObjects<IAttachmentConstraintObject>(xref, returnStub, returnLatest);
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetAttachmentConstraints");
         }
 
@@ -839,8 +937,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<ICategorisationObject> GetCategorisationObjects(IMaintainableRefObject xref, bool returnStub)
         {
-            if (_proxy != null)
-                return _proxy.GetMaintainableObjects<ICategorisationObject>(xref, returnStub, false);
+            if (this.Proxy != null)
+                return this.Proxy.GetMaintainableObjects<ICategorisationObject>(xref, returnStub, false);
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetCategorisationObjects");
         }
 
@@ -863,8 +961,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<ICodelistObject> GetCodelistObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
-            if (_proxy != null)
-                return _proxy.GetMaintainableObjects<ICodelistObject>(xref, returnStub, returnLatest);
+            if (this.Proxy != null)
+                return this.Proxy.GetMaintainableObjects<ICodelistObject>(xref, returnStub, returnLatest);
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetCodelistObjects");
         }
 
@@ -887,8 +985,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IConceptSchemeObject> GetConceptSchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
-            if (_proxy != null)
-                return _proxy.GetMaintainableObjects<IConceptSchemeObject>(xref, returnStub, returnLatest);
+            if (this.Proxy != null)
+                return this.Proxy.GetMaintainableObjects<IConceptSchemeObject>(xref, returnStub, returnLatest);
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetConceptSchemeObjects");
         }
 
@@ -911,8 +1009,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IContentConstraintObject> GetContentConstraints(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
-            if (_proxy != null)
-                return _proxy.GetMaintainableObjects<IContentConstraintObject>(xref, returnStub, returnLatest);
+            if (this.Proxy != null)
+                return this.Proxy.GetMaintainableObjects<IContentConstraintObject>(xref, returnStub, returnLatest);
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetContentConstraints");
         }
 
@@ -935,8 +1033,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<ICategorySchemeObject> GetCategorySchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
-            if (_proxy != null)
-                return _proxy.GetMaintainableObjects<ICategorySchemeObject>(xref, returnStub, returnLatest);
+            if (this.Proxy != null)
+                return this.Proxy.GetMaintainableObjects<ICategorySchemeObject>(xref, returnStub, returnLatest);
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetCategorySchemeObjects");
         }
 
@@ -959,8 +1057,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IDataflowObject> GetDataflowObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
-            if (_proxy != null)
-                return _proxy.GetMaintainableObjects<IDataflowObject>(xref, returnStub, returnLatest);
+            if (this.Proxy != null)
+                return this.Proxy.GetMaintainableObjects<IDataflowObject>(xref, returnStub, returnLatest);
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetDataflowObjects");
         }
 
@@ -983,8 +1081,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IHierarchicalCodelistObject> GetHierarchicCodeListObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
-            if (_proxy != null)
-                return _proxy.GetMaintainableObjects<IHierarchicalCodelistObject>(xref, returnStub, returnLatest);
+            if (this.Proxy != null)
+                return this.Proxy.GetMaintainableObjects<IHierarchicalCodelistObject>(xref, returnStub, returnLatest);
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetHierarchicCodeListObjects");
         }
 
@@ -1007,8 +1105,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IMetadataFlow> GetMetadataflowObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
-            if (_proxy != null)
-                return _proxy.GetMaintainableObjects<IMetadataFlow>(xref, returnStub, returnLatest);
+            if (this.Proxy != null)
+                return this.Proxy.GetMaintainableObjects<IMetadataFlow>(xref, returnStub, returnLatest);
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetMetadataflowObjects");
         }
 
@@ -1031,8 +1129,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IDataStructureObject> GetDataStructureObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
-            if (_proxy != null)
-                return _proxy.GetMaintainableObjects<IDataStructureObject>(xref, returnStub, returnLatest);
+            if (this.Proxy != null)
+                return this.Proxy.GetMaintainableObjects<IDataStructureObject>(xref, returnStub, returnLatest);
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetDataStructureObjects");
         }
 
@@ -1055,8 +1153,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IMetadataStructureDefinitionObject> GetMetadataStructureObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
-            if (_proxy != null)
-                return _proxy.GetMaintainableObjects<IMetadataStructureDefinitionObject>(xref, returnStub, returnLatest);
+            if (this.Proxy != null)
+                return this.Proxy.GetMaintainableObjects<IMetadataStructureDefinitionObject>(xref, returnStub, returnLatest);
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetMetadataStructureObjects");
         }
 
@@ -1079,8 +1177,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IOrganisationUnitSchemeObject> GetOrganisationUnitSchemeObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
-            if (_proxy != null)
-                return _proxy.GetMaintainableObjects<IOrganisationUnitSchemeObject>(xref, returnStub, returnLatest);
+            if (this.Proxy != null)
+                return this.Proxy.GetMaintainableObjects<IOrganisationUnitSchemeObject>(xref, returnStub, returnLatest);
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetOrganisationUnitSchemeObjects");
         }
 
@@ -1099,8 +1197,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IDataProviderScheme> GetDataProviderSchemeObjects(IMaintainableRefObject xref, bool returnStub)
         {
-            if (_proxy != null)
-                return _proxy.GetMaintainableObjects<IDataProviderScheme>(xref, returnStub, false);
+            if (this.Proxy != null)
+                return this.Proxy.GetMaintainableObjects<IDataProviderScheme>(xref, returnStub, false);
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetDataProviderSchemeObjects");
         }
 
@@ -1119,8 +1217,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IDataConsumerScheme> GetDataConsumerSchemeObjects(IMaintainableRefObject xref, bool returnStub)
         {
-            if (_proxy != null)
-                return _proxy.GetMaintainableObjects<IDataConsumerScheme>(xref, returnStub, false);
+            if (this.Proxy != null)
+                return this.Proxy.GetMaintainableObjects<IDataConsumerScheme>(xref, returnStub, false);
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetDataConsumerSchemeObjects");
         }
 
@@ -1139,8 +1237,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IAgencyScheme> GetAgencySchemeObjects(IMaintainableRefObject xref, bool returnStub)
         {
-            if (_proxy != null)
-                return _proxy.GetMaintainableObjects<IAgencyScheme>(xref, returnStub, false);
+            if (this.Proxy != null)
+                return this.Proxy.GetMaintainableObjects<IAgencyScheme>(xref, returnStub, false);
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetAgencySchemeObjects");
         }
 
@@ -1163,8 +1261,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IProcessObject> GetProcessObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
-            if (_proxy != null)
-                return _proxy.GetMaintainableObjects<IProcessObject>(xref, returnStub, returnLatest);
+            if (this.Proxy != null)
+                return this.Proxy.GetMaintainableObjects<IProcessObject>(xref, returnStub, returnLatest);
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetProcessObjects");
         }
 
@@ -1187,8 +1285,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IProvisionAgreementObject> GetProvisionAgreementObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
-            if (_proxy != null)
-                return _proxy.GetMaintainableObjects<IProvisionAgreementObject>(xref, returnStub, returnLatest);
+            if (this.Proxy != null)
+                return this.Proxy.GetMaintainableObjects<IProvisionAgreementObject>(xref, returnStub, returnLatest);
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetProvisionAgreementObjects");
         }
 
@@ -1211,8 +1309,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IReportingTaxonomyObject> GetReportingTaxonomyObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
-            if (_proxy != null)
-                return _proxy.GetMaintainableObjects<IReportingTaxonomyObject>(xref, returnStub, returnLatest);
+            if (this.Proxy != null)
+                return this.Proxy.GetMaintainableObjects<IReportingTaxonomyObject>(xref, returnStub, returnLatest);
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetReportingTaxonomyObjects");
         }
 
@@ -1235,8 +1333,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<IStructureSetObject> GetStructureSetObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
-            if (_proxy != null)
-                return _proxy.GetMaintainableObjects<IStructureSetObject>(xref, returnStub, returnLatest);
+            if (this.Proxy != null)
+                return this.Proxy.GetMaintainableObjects<IStructureSetObject>(xref, returnStub, returnLatest);
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetStructureSetObjects");
         }
 
@@ -1251,8 +1349,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         /// </returns>
         public virtual ISet<ISubscriptionObject> GetSubscriptionObjects(IMaintainableRefObject xref, bool returnLatest, bool returnStub)
         {
-            if (_proxy != null)
-                return _proxy.GetMaintainableObjects<ISubscriptionObject>(xref, returnStub, returnLatest);
+            if (this.Proxy != null)
+                return this.Proxy.GetMaintainableObjects<ISubscriptionObject>(xref, returnStub, returnLatest);
             throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "GetSubscriptionObjects");
         }
     }
