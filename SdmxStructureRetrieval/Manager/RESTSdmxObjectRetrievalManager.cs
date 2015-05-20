@@ -119,9 +119,11 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public override ISdmxObjects GetMaintainables(IRestStructureQuery _sQuery)
         {
             string restQuery = _restURL + "/" + _restQueryBuilder.BuildStructureQuery(_sQuery);
-           
-            IReadableDataLocation rdl = rdlFactory.GetReadableDataLocation(restQuery);
-            return spm.ParseStructures(rdl).GetStructureObjects(false);
+
+            using (IReadableDataLocation rdl = rdlFactory.GetReadableDataLocation(restQuery))
+            {
+                return this.spm.ParseStructures(rdl).GetStructureObjects(false);
+            }
         }
 
         /// <summary>
