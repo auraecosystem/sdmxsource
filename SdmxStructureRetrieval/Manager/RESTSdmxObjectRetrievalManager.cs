@@ -17,10 +17,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 {
     using System;
     using System.Collections.Generic;
-    using System.Net;
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Model;
@@ -119,16 +117,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         public override ISdmxObjects GetMaintainables(IRestStructureQuery _sQuery)
         {
             string restQuery = _restURL + "/" + _restQueryBuilder.BuildStructureQuery(_sQuery);
-            WebRequest restURL;
-            try
-            {
-                restURL = WebRequest.Create(restQuery);
-            }
-            catch (WebException e)
-            {
-                throw new SdmxException("Could not open a conneciton to URL: " + restQuery, e);
-            }
-            IReadableDataLocation rdl = rdlFactory.GetReadableDataLocation(_restURL);
+           
+            IReadableDataLocation rdl = rdlFactory.GetReadableDataLocation(restQuery);
             return spm.ParseStructures(rdl).GetStructureObjects(false);
         }
 
