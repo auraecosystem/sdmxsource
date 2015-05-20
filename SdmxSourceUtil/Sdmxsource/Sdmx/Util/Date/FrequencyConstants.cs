@@ -18,24 +18,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         #region Constants
 
         /// <summary>
-        /// The annual.
-        /// </summary>
-        public const char Annual = 'A';
-
-        /// <summary>
         /// The biannual.
         /// </summary>
         public const char Biannual = 'B';
-
-        /// <summary>
-        /// The daily.
-        /// </summary>
-        public const char Daily = 'D';
-
-        /// <summary>
-        /// The monthly.
-        /// </summary>
-        public const char Monthly = 'M';
 
         /// <summary>
         /// The null.
@@ -46,11 +31,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// The quarterly.
         /// </summary>
         public const char Quarterly = 'Q';
-
-        /// <summary>
-        /// The semester.
-        /// </summary>
-        public const char Semester = 'H';
 
         /// <summary>
         /// The tri annual.

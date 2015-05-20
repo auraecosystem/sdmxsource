@@ -34,11 +34,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         string Format { get; }
 
         /// <summary>
-        /// Gets the frequency code
-        /// </summary>
-        char FrequencyCode { get; }
-
-        /// <summary>
         /// Gets the <see cref="GesmesPeriod" />
         /// </summary>
         GesmesPeriod Gesmes { get; }

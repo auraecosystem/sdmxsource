@@ -97,17 +97,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        /// Gets the the frequency code
-        /// </summary>
-        public char FrequencyCode
-        {
-            get
-            {
-                return FrequencyConstants.TriAnnual;
-            }
-        }
-
-        /// <summary>
         /// Gets the <see cref="GesmesPeriod" />
         /// </summary>
         public GesmesPeriod Gesmes
@@ -147,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             get
             {
-                return this.FrequencyCode;
+                return FrequencyConstants.TriAnnual;
             }
         }
 
