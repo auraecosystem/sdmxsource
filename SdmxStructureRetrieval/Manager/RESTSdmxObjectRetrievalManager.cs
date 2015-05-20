@@ -17,6 +17,8 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
 {
     using System;
     using System.Collections.Generic;
+    using System.Linq;
+
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Factory;
@@ -171,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             StructureReferenceDetail refDetail = StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None);
             StructureQueryDetail queryDetail = returnStub ? StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.AllStubs) : StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full);
             IRestStructureQuery query = new RESTStructureQueryCore(queryDetail, refDetail, null, sRef, returnLatest);
-            return (ISet<T>)GetMaintainables(query).GetMaintainables(sRef.MaintainableStructureEnumType);
+            return new HashSet<T>(GetMaintainables(query).GetMaintainables(sRef.MaintainableStructureEnumType).Cast<T>());
         }
 
         /// <summary>
@@ -194,7 +196,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             StructureReferenceDetail refDetail = StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None);
             StructureQueryDetail queryDetail = StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full);
             IRestStructureQuery query = new RESTStructureQueryCore(queryDetail, refDetail, null, sRef, false);
-            return (ISet<T>)GetMaintainables(query).GetMaintainables(sRef.MaintainableStructureEnumType);
+            return new HashSet<T>(GetMaintainables(query).GetMaintainables(sRef.MaintainableStructureEnumType).Cast<T>());
         }
 
         #endregion
