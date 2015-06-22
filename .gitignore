@@ -6,8 +6,6 @@ StyleCop.Cache
 *.log
 *.user
 *.suo
-CommonAPI.sln.DotSettings
-*.DotSettings
 *.7z
 [Bb]in
 [Dd]ebug*/
