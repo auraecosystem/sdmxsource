@@ -1,11 +1,32 @@
-// --------------------------------------------------------------------------------------------------------------------
+// -----------------------------------------------------------------------
 // <copyright file="RefUtil.cs" company="EUROSTAT">
-//   TODO
+//   Date Created : 2013-01-29
+//   Copyright (c) 2012, 2015 by the European Commission, represented by Eurostat. 
+// 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+// 
+//     This file is part of SdmxObjects.
+// 
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+// 
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+// 
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
-// <summary>
-//   Utility static methods for building SDMXObjects from v2.1+ Schemas, where common features are reused.
-// </summary>
-// --------------------------------------------------------------------------------------------------------------------
+// -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
 {
     using System;
@@ -14,7 +35,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
     using System.Reflection;
     using System.Text.RegularExpressions;
 
-    using V20 = Org.Sdmx.Resources.SdmxMl.Schemas.V20;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -25,16 +45,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
     using AttachmentConstraintRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.AttachmentConstraintRefType;
     using CategoryRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.CategoryRefType;
     using CategorySchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.CategorySchemeRefType;
-    using CodeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.CodeRefType;
     using CodelistRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.CodelistRefType;
+    using CodeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.CodeRefType;
     using ConceptSchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.ConceptSchemeRefType;
-    using DataProviderRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.DataProviderRefType;
     using DataflowRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.DataflowRefType;
+    using DataProviderRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.DataProviderRefType;
     using HierarchicalCodelistRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.HierarchicalCodelistRefType;
-    using MetadataStructureRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.MetadataStructureRefType;
     using MetadataflowRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.MetadataflowRefType;
+    using MetadataStructureRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.MetadataStructureRefType;
     using OrganisationSchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.OrganisationSchemeRefType;
     using ProvisionAgreementRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.ProvisionAgreementRefType;
+    using V20 = Org.Sdmx.Resources.SdmxMl.Schemas.V20;
 
     /// <summary>
     ///     Utility static methods for building SDMXObjects from v2.1+ Schemas, where common features are reused.
