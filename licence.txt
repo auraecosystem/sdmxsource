@@ -1,0 +1,16 @@
+SdmxSource.NET is © 2013 by the European Community, represented by Eurostat.
+All rights reserved.
+
+SdmxSource.NET is published under the LGPL v3.0.
+
+SdmxSource.NET makes use of third-party Libraries, which are released
+under different licenses. Below you can find a list of these libraries
+and the license under which each of them is released. If you do not
+accept these licenses, you are not allowed to make any use of the 
+SdmxSource or any parts thereof.
+
+Component							|	License
+---------------------------------------------------------
+NUnit v2.x							| NUnit license
+Log4net v1.2.13 					| Apache License v2.0
+Moq									| New BSD license
