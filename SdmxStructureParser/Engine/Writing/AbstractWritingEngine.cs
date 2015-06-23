@@ -1,29 +1,47 @@
-// --------------------------------------------------------------------------------------------------------------------
-// <copyright file="AbstractWriterEngine.cs" company="Eurostat">
-//   Date Created : 2013-03-21
-//   //   Copyright (c) 2013 by the European   Commission, represented by Eurostat.   All rights reserved.
-//   //   Licensed under the European Union Public License (EUPL) version 1.1. 
-//   //   If you do not accept this license, you are not allowed to make any use of this file.
+// -----------------------------------------------------------------------
+// <copyright file="AbstractWritingEngine.cs" company="EUROSTAT">
+//   Date Created : 2013-01-29
+//   Copyright (c) 2012, 2015 by the European Commission, represented by Eurostat. 
+// 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+// 
+//     This file is part of SdmxStructureParser.
+// 
+//     SdmxStructureParser is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+// 
+//     SdmxStructureParser is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+// 
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
+//     
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
-// <summary>
-//   The abstract writing engine.
-// </summary>
-// --------------------------------------------------------------------------------------------------------------------
+// -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing
 {
     using System;
+    using System.Collections.Generic;
     using System.IO;
     using System.Xml;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Engine;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
     using Xml.Schema.Linq;
-    using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using System.Collections.Generic;
 
     /// <summary>
     ///     The abstract writing engine.
