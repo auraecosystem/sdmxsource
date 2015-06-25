@@ -4,8 +4,8 @@
     <id>SdmxSource.NuGet</id>
     <version>0.6.1.0</version>
     <title>SdmxSource.NuGet</title>
-    <authors>Intrasoft Intl. S.A.</authors>
-    <owners></owners>
+    <authors>Eurostat</authors>
+    <owners>Eurostat</owners>
     <description>
       SdmxSource.NET based on SdmxSource.Java v1.1.4b + DataReaderEngine
     </description>
@@ -16,8 +16,8 @@
     </summary>
     <language>en-US</language>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
-    <licenseUrl>http://opensource.org/licenses/EUPL-1.1</licenseUrl>
-    <copyright>Copyright  2012-2014</copyright>
+    <licenseUrl>https://www.gnu.org/licenses/lgpl-3.0.txt</licenseUrl>
+    <copyright>Copyright  2012-2015</copyright>
     <dependencies>
         <group targetFramework="net40">
           <dependency id="log4net" version="2.0.3" />
