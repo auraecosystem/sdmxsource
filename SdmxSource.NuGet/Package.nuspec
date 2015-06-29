@@ -2,7 +2,7 @@
 <package >
   <metadata>
     <id>SdmxSource.NuGet</id>
-    <version>0.6.1.0</version>
+    <version>0.7.0.0</version>
     <title>SdmxSource.NuGet</title>
     <authors>Eurostat</authors>
     <owners>Eurostat</owners>
