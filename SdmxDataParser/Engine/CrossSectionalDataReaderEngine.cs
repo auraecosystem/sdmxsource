@@ -629,6 +629,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     case XmlNodeType.EndElement:
                         {
                             string nodeName = this._runAheadParser.LocalName;
+                            this.ResetComponentMaps(nodeName);
                             if (this._observationValue != null)
                             {
                                 if (ElementNameTable.Section.Is(nodeName) || ElementNameTable.Group.Is(nodeName) || ElementNameTable.DataSet.Is(nodeName))
@@ -743,6 +744,34 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// Resets the component maps.
+        /// </summary>
+        /// <param name="nodeName">Name of the node.</param>
+        private void ResetComponentMaps(string nodeName)
+        {
+            ElementNameTable tag;
+            if (Enum.TryParse(nodeName, false, out tag))
+            {
+                switch (tag)
+                {
+                    case ElementNameTable.DataSet:
+                        this._dataSetConcepts.Clear();
+                        this._dataSetAttributes.Clear();
+                        goto case ElementNameTable.Group;
+                    case ElementNameTable.Group:
+                        this._groupConcepts.Clear();
+                        this._groupAttributes.Clear();
+                        goto case ElementNameTable.Section;
+
+                    case ElementNameTable.Section:
+                        this._sectionConcepts.Clear();
+                        this._sectionAttributes.Clear();
+                        break;
+                }
+            }
         }
 
         /// <summary>
