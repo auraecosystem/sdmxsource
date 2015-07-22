@@ -45,3 +45,4 @@ _UpgradeReport_Files/*
 *.nupkg
 *.GhostDoc.xml
 *.GhostDoc.user.dic
+*.cse
