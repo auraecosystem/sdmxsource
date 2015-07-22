@@ -2,7 +2,7 @@
 	<s:String x:Key="/Default/CodeStyle/FileHeader/FileHeaderText/@EntryValue">-----------------------------------------------------------------------&#xD;
 &lt;copyright file="$FILENAME$" company="EUROSTAT"&gt;&#xD;
   Date Created : $CREATED_YEAR$-$CREATED_MONTH$-$CREATED_DAY$&#xD;
-  Copyright (c) 2012, $CURRENT_YEAR$ by the European Commission, represented by Eurostat. &#xD;
+  Copyright (c) 2012, $CURRENT_YEAR$ by the European Union. &#xD;
 &#xD;
     All rights reserved. This program and the accompanying materials are made&#xD;
    available under the terms of the GNU Lesser General Public License v 3.0&#xD;
