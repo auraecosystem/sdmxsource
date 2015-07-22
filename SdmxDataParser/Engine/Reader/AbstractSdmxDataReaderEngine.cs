@@ -1,7 +1,7 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="AbstractSdmxDataReaderEngine.cs" company="EUROSTAT">
-//   Date Created : 2014-05-16
-//   Copyright (c) 2012, 2015 by the European Commission, represented by Eurostat. 
+//   Date Created : 2015-07-02
+//   Copyright (c) 2012, 2015 by the European Union. 
 // 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
