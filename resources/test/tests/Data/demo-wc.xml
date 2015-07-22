@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CrossSectionalData xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message" xmlns:ns1="urn:estat:sdmx.infomodel.keyfamily.KeyFamily=ESTAT:DEMOGRAPHY:2.1:cross" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message SDMXMessage.xsd">
+  <Header>
+    <ID>IT1001</ID>
+    <Test>true</Test>
+    <Name xml:lang="en">Trans46302</Name>
+    <Prepared>2001-03-11T15:30:47</Prepared>
+    <Sender id="ISTAT">
+      <Name xml:lang="en">Italian Statistical Institute</Name>
+      <Contact>
+        <Name xml:lang="en">Francesco Rizzo</Name>
+        <Department xml:lang="en">Statistics</Department>
+        <Role xml:lang="en">Francesco Rizzo</Role>
+        <Telephone>210 2222222</Telephone>
+        <Fax>210 00010999</Fax>
+        <URI>http://www.sdmx.org</URI>
+        <Email>rizzo@istat.it</Email>
+      </Contact>
+    </Sender>
+    <Receiver id="ESTAT">
+      <Name xml:lang="en">Eurostat</Name>
+      <Contact>
+        <Name xml:lang="en">Bengt-Ake Lindblad</Name>
+        <Department xml:lang="en">Information Technology</Department>
+        <Role xml:lang="en">Bengt-Ake Lindblad</Role>
+        <Telephone>210 1234567</Telephone>
+        <Fax>210 3810999</Fax>
+        <X400>lalala</X400>
+        <URI>http://www.sdmx.org</URI>
+        <Email>bengt-ake.lindblad@ec.europa.eu</Email>
+      </Contact>
+    </Receiver>
+    <KeyFamilyRef>DEMOGRAPHY</KeyFamilyRef>
+    <KeyFamilyAgency>ESTAT</KeyFamilyAgency>
+    <DataSetAgency>BIS</DataSetAgency>
+    <DataSetID>ISTAT_JD_237</DataSetID>
+    <DataSetAction>Append</DataSetAction>
+    <Extracted>2001-03-11T15:30:47</Extracted>
+    <ReportingBegin>2000-12-01T00:00:00</ReportingBegin>
+    <ReportingEnd>2006-01-01T00:00:00</ReportingEnd>
+    <Source xml:lang="en">source</Source>
+  </Header>
+  <ns1:DataSet TAB_NUM="RQFI05V1" REV_NUM="1">
+    <ns1:Group FREQ="A" COUNTRY="DK" TIME="1901" TIME_FORMAT="P1Y">
+      <ns1:Section UNIT_MULT="0" DECI="0" UNIT="UNITS">
+        <ns1:ADJT value="86787" SEX="F" />
+        <ns1:DEATHST value="86475" SEX="F" />
+        <ns1:LBIRTHST value="874678" SEX="F" />
+        <ns1:PJANT value="67541" SEX="F" />
+        <ns1:PJAN1T value="97480" SEX="F" />
+        <ns1:EMIGT value="23679" SEX="F" />
+        <ns1:NETMT value="123567" SEX="F" />
+        <ns1:DEATHUN1 value="42578340" SEX="F" />
+        <ns1:MAR value="871240" SEX="F" />
+        <ns1:DIV value="7389478" SEX="F" />
+        <ns1:TFRNSI value="673896" SEX="F" />
+        <ns1:LEXPNSIT value="456398" SEX="F" />
+        <ns1:IMMIT value="83674" SEX="F" />
+        <ns1:LBIRTHOUT value="6378291" SEX="F" />
+      </ns1:Section>
+    </ns1:Group>
+    <ns1:Group FREQ="A" COUNTRY="EE" TIME="1901" TIME_FORMAT="P1Y">
+      <ns1:Section UNIT_MULT="0" DECI="0" UNIT="UNITS">
+        <ns1:ADJT value="86787" SEX="F" />
+        <ns1:DEATHST value="86475" SEX="F" />
+        <ns1:LBIRTHST value="874678" SEX="F" />
+        <ns1:PJANT value="67541" SEX="F" />
+        <ns1:PJAN1T value="97480" SEX="F" />
+        <ns1:EMIGT value="23679" SEX="F" />
+        <ns1:NETMT value="123567" SEX="F" />
+        <ns1:DEATHUN1 value="42578340" SEX="F" />
+        <ns1:MAR value="871240" SEX="F" />
+        <ns1:DIV value="7389478" SEX="F" />
+        <ns1:TFRNSI value="673896" SEX="F" />
+        <ns1:LEXPNSIT value="456398" SEX="F" />
+        <ns1:IMMIT value="83674" SEX="F" />
+        <ns1:LBIRTHOUT value="6378291" SEX="F" />
+      </ns1:Section>
+    </ns1:Group>
+    <ns1:Group FREQ="A" COUNTRY="FI" TIME="1901" TIME_FORMAT="P1Y">
+      <ns1:Section UNIT_MULT="0" DECI="0" UNIT="UNITS">
+        <ns1:ADJT value="86787" SEX="F" />
+        <ns1:DEATHST value="86475" SEX="F" />
+        <ns1:LBIRTHST value="874678" SEX="F" />
+        <ns1:PJANT value="67541" SEX="F" />
+        <ns1:PJAN1T value="97480" SEX="F" />
+        <ns1:EMIGT value="23679" SEX="F" />
+        <ns1:NETMT value="123567" SEX="F" />
+        <ns1:DEATHUN1 value="42578340" SEX="F" />
+        <ns1:MAR value="871240" SEX="F" />
+        <ns1:DIV value="7389478" SEX="F" />
+        <ns1:TFRNSI value="673896" SEX="F" />
+        <ns1:LEXPNSIT value="456398" SEX="F" />
+        <ns1:IMMIT value="83674" SEX="F" />
+        <ns1:LBIRTHOUT value="6378291" SEX="F" />
+      </ns1:Section>
+    </ns1:Group>
+    <ns1:Group FREQ="A" COUNTRY="FR" TIME="1901" TIME_FORMAT="P1Y">
+      <ns1:Section UNIT_MULT="0" DECI="0" UNIT="UNITS">
+        <ns1:ADJT value="86787" SEX="F" />
+        <ns1:DEATHST value="86475" SEX="F" />
+        <ns1:LBIRTHST value="874678" SEX="F" />
+        <ns1:PJANT value="67541" SEX="F" />
+        <ns1:PJAN1T value="97480" SEX="F" />
+        <ns1:EMIGT value="23679" SEX="F" />
+        <ns1:NETMT value="123567" SEX="F" />
+        <ns1:DEATHUN1 value="42578340" SEX="F" />
+        <ns1:MAR value="871240" SEX="F" />
+        <ns1:DIV value="7389478" SEX="F" />
+        <ns1:TFRNSI value="673896" SEX="F" />
+        <ns1:LEXPNSIT value="456398" SEX="F" />
+        <ns1:IMMIT value="83674" SEX="F" />
+        <ns1:LBIRTHOUT value="6378291" SEX="F" />
+      </ns1:Section>
+    </ns1:Group>
+    <ns1:Group FREQ="A" COUNTRY="DE" TIME="1901" TIME_FORMAT="P1Y">
+      <ns1:Section UNIT_MULT="0" DECI="0" UNIT="UNITS">
+        <ns1:ADJT value="86787" SEX="F" />
+        <ns1:DEATHST value="86475" SEX="F" />
+        <ns1:LBIRTHST value="874678" SEX="F" />
+        <ns1:PJANT value="67541" SEX="F" />
+        <ns1:PJAN1T value="97480" SEX="F" />
+        <ns1:EMIGT value="23679" SEX="F" />
+        <ns1:NETMT value="123567" SEX="F" />
+        <ns1:DEATHUN1 value="42578340" SEX="F" />
+        <ns1:MAR value="871240" SEX="F" />
+        <ns1:DIV value="7389478" SEX="F" />
+        <ns1:TFRNSI value="673896" SEX="F" />
+        <ns1:LEXPNSIT value="456398" SEX="F" />
+        <ns1:IMMIT value="83674" SEX="F" />
+        <ns1:LBIRTHOUT value="6378291" SEX="F" />
+      </ns1:Section>
+    </ns1:Group>
+    <ns1:Group FREQ="A" COUNTRY="EL" TIME="1901" TIME_FORMAT="P1Y">
+      <ns1:Section UNIT_MULT="0" DECI="0" UNIT="UNITS">
+        <ns1:ADJT value="86787" SEX="F" />
+        <ns1:DEATHST value="86475" SEX="F" />
+        <ns1:LBIRTHST value="874678" SEX="F" />
+        <ns1:PJANT value="67541" SEX="F" />
+        <ns1:PJAN1T value="97480" SEX="F" />
+        <ns1:EMIGT value="23679" SEX="F" />
+        <ns1:NETMT value="123567" SEX="F" />
+        <ns1:DEATHUN1 value="42578340" SEX="F" />
+        <ns1:MAR value="871240" SEX="F" />
+        <ns1:DIV value="7389478" SEX="F" />
+        <ns1:TFRNSI value="673896" SEX="F" />
+        <ns1:LEXPNSIT value="456398" SEX="F" />
+        <ns1:IMMIT value="83674" SEX="F" />
+        <ns1:LBIRTHOUT value="6378291" SEX="F" />
+      </ns1:Section>
+    </ns1:Group>
+    <ns1:Group FREQ="A" COUNTRY="HU" TIME="1901" TIME_FORMAT="P1Y">
+      <ns1:Section UNIT_MULT="0" DECI="0" UNIT="UNITS">
+        <ns1:ADJT value="86787" SEX="F" />
+        <ns1:DEATHST value="86475" SEX="F" />
+        <ns1:LBIRTHST value="874678" SEX="F" />
+        <ns1:PJANT value="67541" SEX="F" />
+        <ns1:PJAN1T value="97480" SEX="F" />
+        <ns1:EMIGT value="23679" SEX="F" />
+        <ns1:NETMT value="123567" SEX="F" />
+        <ns1:DEATHUN1 value="42578340" SEX="F" />
+        <ns1:MAR value="871240" SEX="F" />
+        <ns1:DIV value="7389478" SEX="F" />
+        <ns1:TFRNSI value="673896" SEX="F" />
+        <ns1:LEXPNSIT value="456398" SEX="F" />
+        <ns1:IMMIT value="83674" SEX="F" />
+        <ns1:LBIRTHOUT value="6378291" SEX="F" />
+      </ns1:Section>
+    </ns1:Group>
+    <ns1:Group FREQ="A" COUNTRY="IT" TIME="1901" TIME_FORMAT="P1Y">
+      <ns1:Section UNIT_MULT="0" DECI="0" UNIT="UNITS">
+        <ns1:ADJT value="86787" SEX="F" />
+        <ns1:DEATHST value="86475" SEX="F" />
+        <ns1:LBIRTHST value="874678" SEX="F" />
+        <ns1:PJANT value="67541" SEX="F" />
+        <ns1:PJAN1T value="97480" SEX="F" />
+        <ns1:EMIGT value="23679" SEX="F" />
+        <ns1:NETMT value="123567" SEX="F" />
+        <ns1:DEATHUN1 value="42578340" SEX="F" />
+        <ns1:MAR value="871240" SEX="F" />
+        <ns1:DIV value="7389478" SEX="F" />
+        <ns1:TFRNSI value="673896" SEX="F" />
+        <ns1:LEXPNSIT value="456398" SEX="F" />
+        <ns1:IMMIT value="83674" SEX="F" />
+        <ns1:LBIRTHOUT value="6378291" SEX="F" />
+      </ns1:Section>
+    </ns1:Group>
+    <ns1:Group FREQ="A" COUNTRY="PL" TIME="1901" TIME_FORMAT="P1Y">
+      <ns1:Section UNIT_MULT="0" DECI="0" UNIT="UNITS">
+        <ns1:ADJT value="86787" SEX="F" />
+        <ns1:DEATHST value="86475" SEX="F" />
+        <ns1:LBIRTHST value="874678" SEX="F" />
+        <ns1:PJANT value="67541" SEX="F" />
+        <ns1:PJAN1T value="97480" SEX="F" />
+        <ns1:EMIGT value="23679" SEX="F" />
+        <ns1:NETMT value="123567" SEX="F" />
+        <ns1:DEATHUN1 value="42578340" SEX="F" />
+        <ns1:MAR value="871240" SEX="F" />
+        <ns1:DIV value="7389478" SEX="F" />
+        <ns1:TFRNSI value="673896" SEX="F" />
+        <ns1:LEXPNSIT value="456398" SEX="F" />
+        <ns1:IMMIT value="83674" SEX="F" />
+        <ns1:LBIRTHOUT value="6378291" SEX="F" />
+      </ns1:Section>
+    </ns1:Group>
+    <ns1:Group FREQ="A" COUNTRY="PT" TIME="1901" TIME_FORMAT="P1Y">
+      <ns1:Section UNIT_MULT="0" DECI="0" UNIT="UNITS">
+        <ns1:ADJT value="86787" SEX="F" />
+        <ns1:DEATHST value="86475" SEX="F" />
+        <ns1:LBIRTHST value="874678" SEX="F" />
+        <ns1:PJANT value="67541" SEX="F" />
+        <ns1:PJAN1T value="97480" SEX="F" />
+        <ns1:EMIGT value="23679" SEX="F" />
+        <ns1:NETMT value="123567" SEX="F" />
+        <ns1:DEATHUN1 value="42578340" SEX="F" />
+        <ns1:MAR value="871240" SEX="F" />
+        <ns1:DIV value="7389478" SEX="F" />
+        <ns1:TFRNSI value="673896" SEX="F" />
+        <ns1:LEXPNSIT value="456398" SEX="F" />
+        <ns1:IMMIT value="83674" SEX="F" />
+        <ns1:LBIRTHOUT value="6378291" SEX="F" />
+      </ns1:Section>
+    </ns1:Group>
+    <ns1:Group FREQ="A" COUNTRY="SI" TIME="1901" TIME_FORMAT="P1Y">
+      <ns1:Section UNIT_MULT="0" DECI="0" UNIT="UNITS">
+        <ns1:ADJT value="86787" SEX="F" />
+        <ns1:DEATHST value="86475" SEX="F" />
+        <ns1:LBIRTHST value="874678" SEX="F" />
+        <ns1:PJANT value="67541" SEX="F" />
+        <ns1:PJAN1T value="97480" SEX="F" />
+        <ns1:EMIGT value="23679" SEX="F" />
+        <ns1:NETMT value="123567" SEX="F" />
+        <ns1:DEATHUN1 value="42578340" SEX="F" />
+        <ns1:MAR value="871240" SEX="F" />
+        <ns1:DIV value="7389478" SEX="F" />
+        <ns1:TFRNSI value="673896" SEX="F" />
+        <ns1:LEXPNSIT value="456398" SEX="F" />
+        <ns1:IMMIT value="83674" SEX="F" />
+        <ns1:LBIRTHOUT value="6378291" SEX="F" />
+      </ns1:Section>
+    </ns1:Group>
+    <ns1:Group FREQ="A" COUNTRY="ES" TIME="1901" TIME_FORMAT="P1Y">
+      <ns1:Section UNIT_MULT="0" DECI="0" UNIT="UNITS">
+        <ns1:ADJT value="86787" SEX="F" />
+        <ns1:DEATHST value="86475" SEX="F" />
+        <ns1:LBIRTHST value="874678" SEX="F" />
+        <ns1:PJANT value="67541" SEX="F" />
+        <ns1:PJAN1T value="97480" SEX="F" />
+        <ns1:EMIGT value="23679" SEX="F" />
+        <ns1:NETMT value="123567" SEX="F" />
+        <ns1:DEATHUN1 value="42578340" SEX="F" />
+        <ns1:MAR value="871240" SEX="F" />
+        <ns1:DIV value="7389478" SEX="F" />
+        <ns1:TFRNSI value="673896" SEX="F" />
+        <ns1:LEXPNSIT value="456398" SEX="F" />
+        <ns1:IMMIT value="83674" SEX="F" />
+        <ns1:LBIRTHOUT value="6378291" SEX="F" />
+      </ns1:Section>
+    </ns1:Group>
+  </ns1:DataSet>
+</CrossSectionalData>

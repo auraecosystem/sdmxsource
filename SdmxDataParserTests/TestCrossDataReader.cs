@@ -33,13 +33,17 @@ namespace SdmxDataParserTests
     using System.Collections.Generic;
     using System.Globalization;
     using System.IO;
+    using System.Linq;
     using System.Xml;
+
+    using log4net;
 
     using NUnit.Framework;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Factory;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -48,6 +52,7 @@ namespace SdmxDataParserTests
     using Org.Sdmxsource.Sdmx.DataParser.Manager;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
+    using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util.Io;
 
@@ -57,6 +62,11 @@ namespace SdmxDataParserTests
     public class TestCrossDataReader
     {
         #region Fields
+
+        /// <summary>
+        /// The _log
+        /// </summary>
+        private static readonly ILog _log = LogManager.GetLogger(typeof(TestCrossDataReader));
 
         /// <summary>
         ///     The _factory
@@ -78,6 +88,65 @@ namespace SdmxDataParserTests
         #endregion
 
         #region Public Methods and Operators
+
+        [TestCase(@"tests\Data\demo-wc.xml", @"tests\v20\demo_xs_dsd.xml")]
+        public void TestDemoFile(string dataFile, string dsdFIle)
+        {
+            IStructureParsingManager manager = new StructureParsingManager();
+            IDataStructureObject dsd;
+            using (var dsdLocation = _factory.GetReadableDataLocation(new FileInfo(dsdFIle)))
+            {
+                var structureWorkspace = manager.ParseStructures(dsdLocation);
+                dsd = structureWorkspace.GetStructureObjects(false).DataStructures.First();
+
+            }
+
+            var fileInfo = new FileInfo(dataFile);
+            IDataReaderManager parseManager = new DataReaderManager();
+            var crossDsd = (ICrossSectionalDataStructureObject)dsd;
+            var mandatoryDataSetAttributes =
+                crossDsd.GetCrossSectionalAttachDataSet(true, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataAttribute))
+                    .Cast<IAttributeObject>()
+                    .Where(o => o.Mandatory)
+                    .ToDictionary(component => component.Id);
+            using (var dataLocation = _factory.GetReadableDataLocation(fileInfo))
+            {
+                var dataReaderEngine = parseManager.GetDataReaderEngine(dataLocation, dsd, null);
+                int datasetCount = 0;
+                if (dataReaderEngine.MoveNextDataset())
+                {
+                    datasetCount++;
+                    _log.DebugFormat("DataSet {0}", dataReaderEngine.DatasetAttributes);
+                    Assert.NotNull(dataReaderEngine.DatasetAttributes);
+                    
+                    int keyCount = 0;
+                    while (dataReaderEngine.MoveNextKeyable())
+                    {
+                        keyCount++;
+                        var key = dataReaderEngine.CurrentKey;
+                        _log.DebugFormat("Key {0}", key.Series);
+                        if (key.Series)
+                        {
+                            int obsCount = 0;
+                            while (dataReaderEngine.MoveNextObservation())
+                            {
+                                obsCount++;
+                                
+                                var obs = dataReaderEngine.CurrentObservation;
+                                _log.DebugFormat("obs {0}", obs);
+                                Assert.NotNull(obs);
+                            }
+
+                            Assert.AreEqual(14, obsCount);
+                        }
+                    }
+
+                    Assert.AreEqual(12, keyCount);
+                }
+
+                Assert.AreEqual(1, datasetCount);
+            }
+        }
 
         /// <summary>
         ///     Tests the cross writer with no XS measure and without time.
