@@ -421,7 +421,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <param name="value">The value.</param>
         private void SetProvider(string value)
         {
-            if (!value.Equals(ALL, StringComparison.OrdinalIgnoreCase))
+            if (!value.Equals(ALL, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(value))
             {
                 this.providerRef = ParseProviderRef(value);
             }
