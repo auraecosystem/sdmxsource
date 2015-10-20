@@ -224,7 +224,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             {
                 SetProvider(querystring[3]);
             }
-            if (querystring.Count > 4)
+            if (querystring.Count > 4 && !string.IsNullOrWhiteSpace(querystring[4]))
             {
                 throw new SdmxSemmanticException("Data query expected unexpected 4th argument");
             }
