@@ -77,6 +77,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         public StructureMapMutableCore(IStructureMapObject objTarget)
             : base(objTarget)
         {
+            this._components = new List<IComponentMapMutableObject>();
             this._extension = objTarget.Extension;
 
             // create mutable list of component maps

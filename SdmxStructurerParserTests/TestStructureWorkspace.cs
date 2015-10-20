@@ -42,6 +42,7 @@ namespace SdmxStructureParserTests
     using Org.Sdmxsource.Sdmx.Api.Manager.Output;
     using Org.Sdmxsource.Sdmx.Api.Manager.Parse;
     using Org.Sdmxsource.Sdmx.Api.Model;
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
@@ -164,6 +165,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Structure/TEST_5+ESTAT+1.0.xml")]
         [TestCase("tests/v21/Structure/StructureSet-sdmxv2.1-ESTAT+STS+2.0.xml")]
         [TestCase("tests/v21/Structure/AGENCIES+ESTAT+1.0.xml")]
+        [TestCase("tests/v21/Structure/StructureSet_example.xml")]
         public void TestIStructureParsingManagerV21(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
@@ -192,6 +194,33 @@ namespace SdmxStructureParserTests
             }
         }
 
+        [TestCase("tests/v21/demography.xml")]
+        [TestCase("tests/v21/demography2.xml")]
+        [TestCase("tests/v21/structures.xml")]
+        [TestCase("tests/v21/ecb_exr_ng_full.xml")]
+        [TestCase("tests/v21/repsonse_cl_all.xml")]
+        [TestCase("tests/v21/ESTAT_STS_3.0.xml")]
+        [TestCase("tests/v21/ESTAT_STS_3.1.xml")]
+        [TestCase("tests/v21/21_IT1+SEP_IND_COSTR_PR+1.3.xml")]
+        [TestCase("tests/v21/Structure/CNS_PR+UN+1.1.xml")]
+        [TestCase("tests/v21/Structure/MSDv21-TEST.xml")]
+        [TestCase("tests/v21/Structure/StructureSet-sdmxv2.1-ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v21/Structure/StructureSet_example.xml")]
+        public void TestGetMuttableInstance(string file)
+        {
+            IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
+            ISdmxObjects structureBeans;
+            using (IReadableDataLocation fileReadableDataLocation = new FileReadableDataLocation(file))
+            {
+                IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(fileReadableDataLocation);
+                Assert.NotNull(structureWorkspace);
+                structureBeans = structureWorkspace.GetStructureObjects(false);
+                Assert.NotNull(structureBeans);
+            }
+
+            var mutableObjects = structureBeans.MutableObjects;
+            Assert.NotNull(mutableObjects);
+        }
 
         /// <summary>
         /// The test i structure parsing manager v 21.
@@ -211,6 +240,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Structure/CNS_PR+UN+1.1.xml")]
         [TestCase("tests/v21/Structure/MSDv21-TEST.xml")]
         [TestCase("tests/v21/Structure/StructureSet-sdmxv2.1-ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v21/Structure/StructureSet_example.xml")]
         public void TestReadWriteSdmxV21(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
@@ -256,6 +286,7 @@ namespace SdmxStructureParserTests
         [TestCase("tests/v21/Structure/CNS_PR+UN+1.1.xml")]
         [TestCase("tests/v21/Structure/MSDv21-TEST.xml")]
         [TestCase("tests/v21/Structure/StructureSet-sdmxv2.1-ESTAT+STS+2.0.xml")]
+        [TestCase("tests/v21/Structure/StructureSet_example.xml")]
         public void TestReadWriteSdmxV21ObjectCount(string file)
         {
             IStructureParsingManager parsingManager = new StructureParsingManager(SdmxSchemaEnumType.VersionTwoPointOne);
