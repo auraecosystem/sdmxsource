@@ -288,6 +288,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
         }
 
+        /// <summary>
+        /// Gets or sets a value indicating whether the message tag <see cref="MessageElement"/> has been written
+        /// </summary>
+        /// <value><c>true</c> if the message has been written; otherwise, <c>false</c>.</value>
+        protected bool StartedMessage { get; set; }
+
         #endregion
 
         #region Public Methods and Operators
@@ -426,8 +432,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// </summary>
         protected void CloseMessageTag()
         {
-            this.WriteEndElement();
-            this.WriteEndDocument();
+            if (this.StartedMessage)
+            {
+                this.WriteEndElement();
+                this.WriteEndDocument();
+            }
         }
 
         /// <summary>
@@ -630,6 +639,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
             // <CompactData
             this.WriteStartElement(this.Namespaces.Message, element);
+            this.StartedMessage = true;
 
             // xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message"
             this.WriteNamespaceDecl(this.Namespaces.Message);
