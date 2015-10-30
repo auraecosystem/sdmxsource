@@ -143,8 +143,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                     {
                         response = this._structv2Builder.Build(beans);
                     }
-
-                    response = this._queryStructureResponseBuilderV2.BuildSuccessResponse(beans);
+                    else
+                    {
+                        response = this._queryStructureResponseBuilderV2.BuildSuccessResponse(beans);
+                    }
                     break;
                 case SdmxSchemaEnumType.VersionOne:
                     response = this._structv1Builder.Build(beans);
