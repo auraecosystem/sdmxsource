@@ -106,6 +106,16 @@ namespace Estat.Sri.SdmxParseBase.Model
         /// </summary>
         public NamespacePrefixPair Xsi { get; set; }
 
+        /// <summary>
+        /// Gets or sets URI of the footer namespace.
+        /// </summary>
+        public NamespacePrefixPair Footer { get; set; }
+
+        /// <summary>
+        ///     Gets or sets the URI of the XML namespace
+        /// </summary>
+        public NamespacePrefixPair Xml { get; set; }
+
         #endregion
     }
 }
