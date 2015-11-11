@@ -743,7 +743,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     namespaces.Common = new NamespacePrefixPair(SdmxConstants.CommonNs21, PrefixConstants.Common);
                     namespaces.Message = new NamespacePrefixPair(SdmxConstants.MessageNs21, PrefixConstants.Message);
                     namespaces.Generic = new NamespacePrefixPair(SdmxConstants.GenericNs21, PrefixConstants.Generic);
-                    namespaces.Footer = new NamespacePrefixPair(SdmxConstants.GenericNs21, PrefixConstants.Footer);
+                    namespaces.Footer = new NamespacePrefixPair(SdmxConstants.FooterNs21, PrefixConstants.Footer);
                     namespaces.StructureSpecific21 = new NamespacePrefixPair(
                         SdmxConstants.StructureSpecificNs21, PrefixConstants.StructureSpecific21);
                     namespaces.SchemaLocation = string.Format(
