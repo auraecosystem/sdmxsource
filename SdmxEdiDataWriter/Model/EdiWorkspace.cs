@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
     using System;
     using System.Collections.Generic;
     using System.IO;
+    using System.Linq;
 
     using Org.Sdmxsource.Sdmx.Api.Engine;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -47,6 +48,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
     using Org.Sdmxsource.Sdmx.EdiParser.Engine.Reader;
     using Org.Sdmxsource.Sdmx.EdiParser.Model.Document;
     using Org.Sdmxsource.Sdmx.EdiParser.Model.Reader;
+    using Org.Sdmxsource.Sdmx.EdiParser.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
@@ -309,7 +311,10 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
                 throw new ArgumentException("Attempting to read data from an Edi file that does not contain data");
             }
 
-            if (!this._keyFamilyReferences.Contains(keyFamily.AsReference.MaintainableReference))
+            var keyFamilyRef = keyFamily.AsReference.MaintainableReference;
+
+            // EDI has not versions so we should not check against a version.
+            if (!this._keyFamilyReferences.Any(o => EDIUtil.CheckEqualsWithNoVersion(o, keyFamilyRef)))
             {
                 return null;
             }
@@ -317,7 +322,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model
             IList<IEdiDataReader> engines = new List<IEdiDataReader>();
             foreach (var dataDocument in this._dataDocuments)
             {
-                if (dataDocument.DataReader.DataSetHeaderObject.DataStructureReference.StructureReference.MaintainableReference.Equals(keyFamily.AsReference.MaintainableReference))
+                if (EDIUtil.CheckEqualsWithNoVersion(dataDocument.DataReader.DataSetHeaderObject.DataStructureReference.StructureReference, keyFamily.AsReference))
                 {
                     engines.Add(dataDocument.DataReader);
                 }

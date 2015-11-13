@@ -37,6 +37,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
     using Estat.Sri.SdmxEdiDataWriter.Helper;
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.EdiParser.Constants;
     using Org.Sdmxsource.Sdmx.EdiParser.Extension;
     using Org.Sdmxsource.Sdmx.EdiParser.Model.Reader;
@@ -176,6 +177,70 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         {
             // NOte in .NET all exceptions are unchecked.
             return int.Parse(s, CultureInfo.InvariantCulture);
+        }
+
+
+        /// <summary>
+        /// Checks if <paramref name="first"/> and <paramref name="second"/>  without checking the version.
+        /// </summary>
+        /// <param name="first">The first <see cref="IMaintainableRefObject"/>.</param>
+        /// <param name="second">The second <see cref="IMaintainableRefObject"/>.</param>
+        /// <returns><c>true</c> if <paramref name="first"/> and <paramref name="second"/> have the same MaintainableId and AgencyId, <c>false</c> otherwise.</returns>
+        public static bool CheckEqualsWithNoVersion(IMaintainableRefObject first, IMaintainableRefObject second)
+        {
+            if (first == null && second == null)
+            {
+                return true;
+            } 
+            
+            if (first == null || second == null)
+            {
+                return false;
+            }
+
+            if (first.HasMaintainableId() && second.HasMaintainableId())
+            {
+                if (!first.MaintainableId.Equals(second.MaintainableId))
+                {
+                    return false;
+                }
+            } 
+            else if (first.HasMaintainableId() || second.HasMaintainableId())
+            {
+                return false;
+            }
+
+            if (first.HasAgencyId() && second.HasAgencyId())
+            {
+                var firstAgency = NormalizeAgencyId(first);
+                var secondAgency = NormalizeAgencyId(second);
+                if (!firstAgency.Equals(secondAgency))
+                {
+
+                    return false;
+                }
+            }
+            else if (first.HasAgencyId() || second.HasAgencyId())
+            {
+                return false;
+            }
+
+            return true;
+        }
+
+        /// <summary>
+        /// Normalizes the ESTAT agency identifier.
+        /// </summary>
+        /// <param name="maintainableRef">The maintainable reference.</param>
+        /// <returns>The normalized agency id.</returns>
+        private static string NormalizeAgencyId(IMaintainableRefObject maintainableRef)
+        {
+            if (EdiConstants.SdmxEstatAgency.Equals(maintainableRef.AgencyId))
+            {
+                return EdiConstants.GesmesEstatAgency;
+            }
+
+            return maintainableRef.AgencyId;
         }
 
         /// <summary>
