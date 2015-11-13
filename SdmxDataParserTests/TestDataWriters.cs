@@ -232,47 +232,17 @@ namespace SdmxDataParserTests
         {
             string outfile = string.Format("{0}.xml", format);
             DataType fromEnum = DataType.GetFromEnum(format);
-            ISdmxObjects objects;
-            var file = new FileInfo("tests/v21/Structure/test-sdmxv2.1-ESTAT+STS+2.0.xml");
-            IStructureParsingManager manager = new StructureParsingManager(SdmxSchemaEnumType.Null);
-            using (var readable = new FileReadableDataLocation(file))
-            {
-                IStructureWorkspace structureWorkspace = manager.ParseStructures(readable);
-                objects = structureWorkspace.GetStructureObjects(false);
-            }
+            var objects = GetSdmxObjects();
             IDataStructureObject dataStructureObject = objects.DataStructures.First();
-            ICodelistObject freqCl = objects.GetCodelists(new MaintainableRefObjectImpl(null, "CL_FREQ", null)).First();
-            ICodelistObject adjCl = objects.GetCodelists(new MaintainableRefObjectImpl(null, "CL_ADJUSTMENT", null)).First();
-            ICodelistObject actCl = objects.GetCodelists(new MaintainableRefObjectImpl(null, "CL_STS_ACTIVITY", null)).First();
-            var freqCodes = new[] { "Q", "A", "M" };
-            var validFreqCodes = freqCl.Items.Where(code => freqCodes.Contains(code.Id));
-            var series = (from f in validFreqCodes from ad in adjCl.Items from ac in actCl.Items.Where(code => code.Id.StartsWith("NS0")) select new { f, ad, ac }).ToArray();
+            dynamic series = BuildSeries(objects);
+            var dataWriterManager = new DataWriterManager();
+            var startTime = new DateTime(2005, 1, 1);
             using (Stream writer = File.Create(outfile))
             {
-                var dataWriterManager = new DataWriterManager();
                 Stopwatch sw;
                 using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(new SdmxDataFormatCore(fromEnum), writer))
                 {
-                    IList<IDatasetStructureReference> structures = new List<IDatasetStructureReference> { new DatasetStructureReferenceCore(dataStructureObject.AsReference) };
-                    IList<IParty> receiver = new List<IParty> { new PartyCore(new List<ITextTypeWrapper>(), "ZZ9", new List<IContact>(), null) };
-                    var sender = new PartyCore(new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "TEST SENDER", null) }, "ZZ1", null, null);
-                    IHeader header = new HeaderImpl(
-                        null, 
-                        structures, 
-                        null, 
-                        DatasetAction.GetFromEnum(DatasetActionEnumType.Information), 
-                        "TEST_DATAFLOW", 
-                        "DATASET_ID", 
-                        null, 
-                        DateTime.Now, 
-                        DateTime.Now, 
-                        null, 
-                        null, 
-                        new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "test header name", null) }, 
-                        new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "source 1", null) }, 
-                        receiver, 
-                        sender, 
-                        true);
+                    var header = GetHeader(dataStructureObject);
                     dataWriter.WriteHeader(header);
 
                     dataWriter.StartDataset(null, dataStructureObject, null);
@@ -283,7 +253,6 @@ namespace SdmxDataParserTests
                     Trace.WriteLine(sw.Elapsed);
                     sw.Reset();
 
-                    var startTime = new DateTime(2005, 1, 1);
                     sw.Start();
                     foreach (var key in series)
                     {
@@ -291,41 +260,12 @@ namespace SdmxDataParserTests
                         dataWriter.WriteSeriesKeyValue("FREQ", key.f.Id);
                         dataWriter.WriteSeriesKeyValue("REF_AREA", "DE");
                         dataWriter.WriteSeriesKeyValue("ADJUSTMENT", key.ad.Id);
-                        dataWriter.WriteSeriesKeyValue("STS_ACTIVITY", key.ac.Id);
                         dataWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
+                        dataWriter.WriteSeriesKeyValue("STS_ACTIVITY", key.ac.Id);
                         dataWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
                         dataWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
-                        Func<int, string> getPeriod = null;
-                        switch (key.f.Id)
-                        {
-                            case "Q":
-                                getPeriod = i =>
-                                    {
-                                        DateTime months = startTime.AddMonths(3 * i);
-                                        return DateUtil.FormatDate(months, TimeFormatEnumType.QuarterOfYear);
-                                    };
-                                dataWriter.WriteAttributeValue("TIME_FORMAT", "P3M");
-                                break;
-                            case "A":
-                                getPeriod = i =>
-                                    {
-                                        DateTime months = startTime.AddMonths(12 * i);
-                                        return DateUtil.FormatDate(months, TimeFormatEnumType.Year);
-                                    };
-                                dataWriter.WriteAttributeValue("TIME_FORMAT", "P1Y");
-                                break;
-                            case "M":
-                                getPeriod = i =>
-                                    {
-                                        DateTime months = startTime.AddMonths(i + 1);
-                                        return DateUtil.FormatDate(months, TimeFormatEnumType.Month);
-                                    };
-                                dataWriter.WriteAttributeValue("TIME_FORMAT", "P1M");
-                                break;
-                            default:
-                                Assert.Fail("Test bug. Check CL_FREQ codes");
-                                break;
-                        }
+                        var getPeriod = GetPeriodFunc(key.f.Id, startTime);
+                        dataWriter.WriteAttributeValue("TIME_FORMAT", GetTimeFormat(key.f.Id));
 
                         for (int i = 0; i < 10; i++)
                         {
@@ -347,6 +287,190 @@ namespace SdmxDataParserTests
 
                 XMLParser.ValidateXml(fileReadableDataLocation, fromEnum.SchemaVersion);
             }
+
+            var dataReaderManager = new DataReaderManager();
+            int dataSetCount = 0;
+            using (var location = new FileReadableDataLocation(outfile))
+            using (var reader = dataReaderManager.GetDataReaderEngine(location, dataStructureObject, null))
+            {
+                while (reader.MoveNextDataset())
+                {
+                    Assert.IsEmpty(reader.DatasetAttributes);
+                    dataSetCount++;
+                    int seriesCount = 0;
+                    while (reader.MoveNextKeyable())
+                    {
+                        var keyValues = reader.CurrentKey;
+                        if (keyValues.Series)
+                        {
+                            dynamic expectedSeries = series[seriesCount];
+                            Assert.AreEqual(keyValues.Key.First(k => k.Concept.Equals("FREQ")).Code, expectedSeries.f.Id);
+                            Assert.AreEqual(keyValues.Key.First(k => k.Concept.Equals("ADJUSTMENT")).Code, expectedSeries.ad.Id);
+                            Assert.AreEqual(keyValues.Key.First(k => k.Concept.Equals("STS_ACTIVITY")).Code, expectedSeries.ac.Id);
+                            Assert.AreEqual(keyValues.Key.First(k => k.Concept.Equals("REF_AREA")).Code, "DE");
+                            Assert.AreEqual(keyValues.Key.First(k => k.Concept.Equals("STS_INDICATOR")).Code, "PROD");
+                            Assert.AreEqual(keyValues.Key.First(k => k.Concept.Equals("STS_INSTITUTION")).Code, "1");
+                            Assert.AreEqual(keyValues.Key.First(k => k.Concept.Equals("STS_BASE_YEAR")).Code, "2000");
+                            if (fromEnum.SchemaVersion != SdmxSchemaEnumType.Edi)
+                            {
+                                Assert.AreEqual(keyValues.Attributes.First(k => k.Concept.Equals("TIME_FORMAT")).Code, GetTimeFormat(expectedSeries.f.Id));
+                            }
+
+                            seriesCount++;
+                            var getPeriod = GetPeriodFunc(expectedSeries.f.Id, startTime);
+                            int obsCount = 0;
+                            while (reader.MoveNextObservation())
+                            {
+                                var currentObservation = reader.CurrentObservation;
+                                Assert.AreEqual(obsCount.ToString(CultureInfo.InvariantCulture), currentObservation.ObservationValue);
+                                Assert.AreEqual(getPeriod(obsCount), currentObservation.ObsTime);
+                                obsCount++;
+                            }
+
+                            Assert.AreEqual(10, obsCount);
+                        }
+                    }
+
+                    Assert.AreEqual(series.Length, seriesCount);
+                }
+
+                Assert.AreEqual(1, dataSetCount);
+            }
+            
+        }
+
+        /// <summary>
+        /// Builds the series.
+        /// </summary>
+        /// <param name="objects">The objects.</param>
+        /// <returns>The <see cref="System.Object"/>.</returns>
+        private static dynamic BuildSeries(ISdmxObjects objects)
+        {
+            ICodelistObject freqCl = objects.GetCodelists(new MaintainableRefObjectImpl(null, "CL_FREQ", null)).First();
+            ICodelistObject adjCl = objects.GetCodelists(new MaintainableRefObjectImpl(null, "CL_ADJUSTMENT", null)).First();
+            ICodelistObject actCl = objects.GetCodelists(new MaintainableRefObjectImpl(null, "CL_STS_ACTIVITY", null)).First();
+            var freqCodes = new[] { "Q", "A", "M" };
+            var validFreqCodes = freqCl.Items.Where(code => freqCodes.Contains(code.Id));
+            var series = (from f in validFreqCodes from ad in adjCl.Items from ac in actCl.Items.Where(code => code.Id.StartsWith("NS0")) select new { f, ad, ac }).ToArray();
+            return series;
+        }
+
+        /// <summary>
+        /// Writes the time format.
+        /// </summary>
+        /// <param name="key">The frequency code.</param>
+        /// <returns>The TIme format.</returns>
+        private static string GetTimeFormat(string key)
+        {
+            switch (key)
+            {
+                case "Q":
+
+                    return "P3M";
+                case "A":
+
+                    return "P1Y";
+                case "M":
+
+                    return "P1M";
+                default:
+                    Assert.Fail("Test bug. Check CL_FREQ codes");
+                    break;
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Gets the period function.
+        /// </summary>
+        /// <param name="key">
+        /// The frequency code.
+        /// </param>
+        /// <param name="startTime">
+        /// The start time.
+        /// </param>
+        /// <returns>
+        /// The method that returns the period.
+        /// </returns>
+        private static Func<int, string> GetPeriodFunc(string key, DateTime startTime)
+        {
+            Func<int, string> getPeriod = null;
+            switch (key)
+            {
+                case "Q":
+                    getPeriod = i =>
+                        {
+                            DateTime months = startTime.AddMonths(3 * i);
+                            return DateUtil.FormatDate(months, TimeFormatEnumType.QuarterOfYear);
+                        };
+                    break;
+                case "A":
+                    getPeriod = i =>
+                        {
+                            DateTime months = startTime.AddMonths(12 * i);
+                            return DateUtil.FormatDate(months, TimeFormatEnumType.Year);
+                        };
+                    break;
+                case "M":
+                    getPeriod = i =>
+                        {
+                            DateTime months = startTime.AddMonths(i + 1);
+                            return DateUtil.FormatDate(months, TimeFormatEnumType.Month);
+                        };
+                    break;
+                default:
+                    Assert.Fail("Test bug. Check CL_FREQ codes");
+                    break;
+            }
+            return getPeriod;
+        }
+
+        /// <summary>
+        /// Gets the header.
+        /// </summary>
+        /// <param name="dataStructureObject">The data structure object.</param>
+        /// <returns>The <see cref="IHeader"/>.</returns>
+        private static IHeader GetHeader(IDataStructureObject dataStructureObject)
+        {
+            IList<IDatasetStructureReference> structures = new List<IDatasetStructureReference> { new DatasetStructureReferenceCore(dataStructureObject.AsReference) };
+            IList<IParty> receiver = new List<IParty> { new PartyCore(new List<ITextTypeWrapper>(), "ZZ9", new List<IContact>(), null) };
+            var sender = new PartyCore(new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "TEST SENDER", null) }, "ZZ1", null, null);
+            IHeader header = new HeaderImpl(
+                null,
+                structures,
+                null,
+                DatasetAction.GetFromEnum(DatasetActionEnumType.Information),
+                "TEST_DATAFLOW",
+                "DATASET_ID",
+                null,
+                DateTime.Now,
+                DateTime.Now,
+                null,
+                null,
+                new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "test header name", null) },
+                new List<ITextTypeWrapper> { new TextTypeWrapperImpl("en", "source 1", null) },
+                receiver,
+                sender,
+                true);
+            return header;
+        }
+
+        /// <summary>
+        /// Gets the SDMX objects.
+        /// </summary>
+        /// <returns>The <see cref="ISdmxObjects"/>.</returns>
+        private static ISdmxObjects GetSdmxObjects()
+        {
+            ISdmxObjects objects;
+            var file = new FileInfo("tests/v21/Structure/test-sdmxv2.1-ESTAT+STS+2.0.xml");
+            IStructureParsingManager manager = new StructureParsingManager(SdmxSchemaEnumType.Null);
+            using (var readable = new FileReadableDataLocation(file))
+            {
+                IStructureWorkspace structureWorkspace = manager.ParseStructures(readable);
+                objects = structureWorkspace.GetStructureObjects(false);
+            }
+            return objects;
         }
 
         /// <summary>
@@ -707,15 +831,6 @@ namespace SdmxDataParserTests
                 var fileReadableDataLocation = new FileReadableDataLocation(outfile);
 
                 XMLParser.ValidateXml(fileReadableDataLocation, fromEnum.SchemaVersion);
-            }
-        }
-
-        private static void WriteSeriesKey(string dimAtObs, string dimensionId, IDataWriterEngine dataWriter, string dimensionValue, List<string> currentKey)
-        {
-            if (!string.Equals(dimensionId, dimAtObs))
-            {
-                dataWriter.WriteSeriesKeyValue(dimensionId, dimensionValue);
-                currentKey.Add(dimensionValue);
             }
         }
 
