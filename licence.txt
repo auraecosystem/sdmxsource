@@ -1,4 +1,4 @@
-SdmxSource.NET is © 2013 by the European Community, represented by Eurostat.
+SdmxSource.NET is © 2013 by the European Union.
 All rights reserved.
 
 SdmxSource.NET is published under the LGPL v3.0.
