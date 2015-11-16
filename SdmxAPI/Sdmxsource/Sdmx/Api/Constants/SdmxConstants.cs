@@ -65,6 +65,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </summary>
         public const string CommonNs21 = "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common";
 
+
+        /// <summary>
+        ///     The footer namespace 21.
+        /// </summary>
+        public const string FooterNs21 = "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message/footer";
+
         /// <summary>
         ///     The compact data root node.
         /// </summary>
@@ -414,17 +420,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             get
             {
                 IList<string> allNamespaces = new List<string>();
-                allNamespaces.Add(GenericNs20);
-                allNamespaces.Add(MessageNs20);
-                allNamespaces.Add(CompactNs20);
-                allNamespaces.Add(UtilityNs20);
-                allNamespaces.Add(CrossNs20);
-                allNamespaces.Add(CommonNs20);
-                allNamespaces.Add(QueryNs20);
-                allNamespaces.Add(RegistryNs20);
-                allNamespaces.Add(StructureNs20);
-                allNamespaces.Add(GenericMetadataNs20);
-                allNamespaces.Add(MetadatareportNs20);
+                allNamespaces.Add(GenericNs21);
+                allNamespaces.Add(MessageNs21);
+                allNamespaces.Add(CompactNs21);
+                allNamespaces.Add(CommonNs21);
+                allNamespaces.Add(QueryNs21);
+                allNamespaces.Add(RegistryNs21);
+                allNamespaces.Add(StructureNs21);
+                allNamespaces.Add(GenericMetadataNs21);
+                allNamespaces.Add(MetadatareportNs21);
+                allNamespaces.Add(FooterNs21);
                 return allNamespaces;
             }
         }

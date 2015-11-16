@@ -76,6 +76,11 @@ namespace Estat.Sri.SdmxXmlConstants
         /// </summary>
         public const string StructureSpecific21 = "ss";
 
+        /// <summary>
+        /// The footer prefix (2.1 only)
+        /// </summary>
+        public const string Footer = "footer";
+
         #endregion
     }
 }

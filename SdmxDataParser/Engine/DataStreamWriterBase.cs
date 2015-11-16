@@ -271,6 +271,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         protected abstract string MessageElement { get; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether to enable schema location.
+        /// </summary>
+        /// <value><c>true</c> if schema location is enabled; otherwise, <c>false</c>.</value>
+        protected bool EnabledSchemaLocation { get; set; }
+
+        /// <summary>
         ///     Gets or sets a value indicating whether the
         ///     <see cref="DataWriterEngineBase.StartDataset" />
         ///     has been called
@@ -642,7 +648,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             this.StartedMessage = true;
 
             // xmlns="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message"
-            this.WriteNamespaceDecl(this.Namespaces.Message);
+            if (this.IsTwoPointOne)
+            {
+                if (this.DataFormatType == BaseDataFormatEnumType.Compact)
+                {
+                    this.WriteNamespaceDecl(this.Namespaces.StructureSpecific21);
+                }
+
+                this.WriteNamespaceDecl(this.Namespaces.Footer);
+            }
             if (string.IsNullOrEmpty(this._namespacePrefix))
             {
                 this._namespacePrefix = string.Format(
@@ -664,23 +678,30 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     break;
             }
 
+            // We are trying to emulate Java behavior here.
             this.WriteNamespaceDecl(this._dataSetNS);
+
+            this.WriteNamespaceDecl(this.Namespaces.Message);
+            this.WriteNamespaceDecl(this.Namespaces.Common);
 
             // xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
             this.WriteNamespaceDecl(this.Namespaces.Xsi);
+            this.WriteNamespaceDecl(this.Namespaces.Xml);
 
-            // xsi:schemaLocation="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message SDMXMessage.xsd">
-            string schemaLocation = this.Namespaces.SchemaLocation ?? string.Empty;
-            string structureSpecific = this.GetSchemaLocation(this.TargetSchema.EnumType);
-            if (!string.IsNullOrWhiteSpace(structureSpecific))
+            if (this.EnabledSchemaLocation)
             {
-                schemaLocation = string.Format(
-                    CultureInfo.InvariantCulture, "{0} {1}", schemaLocation, structureSpecific);
-            }
+                // xsi:schemaLocation="http://www.SDMX.org/resources/SDMXML/schemas/v2_0/message SDMXMessage.xsd">
+                string schemaLocation = this.Namespaces.SchemaLocation ?? string.Empty;
+                string structureSpecific = this.GetSchemaLocation(this.TargetSchema.EnumType);
+                if (!string.IsNullOrWhiteSpace(structureSpecific))
+                {
+                    schemaLocation = string.Format(CultureInfo.InvariantCulture, "{0} {1}", schemaLocation, structureSpecific);
+                }
 
-            if (!string.IsNullOrWhiteSpace(schemaLocation))
-            {
-                this.WriteAttributeString(this.Namespaces.Xsi, XmlConstants.SchemaLocation, schemaLocation);
+                if (!string.IsNullOrWhiteSpace(schemaLocation))
+                {
+                    this.WriteAttributeString(this.Namespaces.Xsi, XmlConstants.SchemaLocation, schemaLocation);
+                }
             }
         }
 
@@ -699,7 +720,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                                  {
                                      Xsi =
                                          new NamespacePrefixPair(
-                                         XmlConstants.XmlSchemaNS, XmlConstants.XmlSchemaPrefix)
+                                         XmlConstants.XmlSchemaNS, XmlConstants.XmlSchemaPrefix),
+                                         Xml = new NamespacePrefixPair(XmlConstants.XmlNamespace, XmlConstants.XmlPrefix)
                                  };
             switch (sdmxSchema)
             {
@@ -721,6 +743,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     namespaces.Common = new NamespacePrefixPair(SdmxConstants.CommonNs21, PrefixConstants.Common);
                     namespaces.Message = new NamespacePrefixPair(SdmxConstants.MessageNs21, PrefixConstants.Message);
                     namespaces.Generic = new NamespacePrefixPair(SdmxConstants.GenericNs21, PrefixConstants.Generic);
+                    namespaces.Footer = new NamespacePrefixPair(SdmxConstants.FooterNs21, PrefixConstants.Footer);
                     namespaces.StructureSpecific21 = new NamespacePrefixPair(
                         SdmxConstants.StructureSpecificNs21, PrefixConstants.StructureSpecific21);
                     namespaces.SchemaLocation = string.Format(

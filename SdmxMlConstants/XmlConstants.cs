@@ -61,6 +61,11 @@ namespace Estat.Sri.SdmxXmlConstants
         /// <summary>
         ///     The W3.org Schema XSD 1.0 namespace: http://www.w3.org/2001/XMLSchema-instance
         /// </summary>
+        public const string XmlNamespace = "http://www.w3.org/XML/1998/namespace";
+
+        /// <summary>
+        ///     The W3.org Schema XSD 1.0 namespace: http://www.w3.org/2001/XMLSchema-instance
+        /// </summary>
         public const string XmlSchemaNS = "http://www.w3.org/2001/XMLSchema-instance";
 
         /// <summary>
