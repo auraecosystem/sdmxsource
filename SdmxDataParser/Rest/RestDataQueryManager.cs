@@ -90,8 +90,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Rest
         public void ExecuteQuery(IRestDataQuery dataQuery, IDataFormat dataFormat, Stream outPutStream)
         {
             IDataQuery query = new DataQueryImpl(dataQuery, this._objectRetrievalManager);
-            IDataWriterEngine dataWriterEngine = this._dataWriterManager.GetDataWriterEngine(dataFormat, outPutStream);
-            this._dataRetrievalWithWriter.GetData(query, dataWriterEngine);
+            using (IDataWriterEngine dataWriterEngine = this._dataWriterManager.GetDataWriterEngine(dataFormat, outPutStream))
+            {
+                this._dataRetrievalWithWriter.GetData(query, dataWriterEngine);
+            }
         }
     }
 }
