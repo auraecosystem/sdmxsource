@@ -41,8 +41,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
     ///     A DataQuery is a Schema independent representation of a DataWhere/REST query
     /// </summary>
     /// <example>
-    ///     A sample implementation in C# of <see cref="IDataQuery" />
+    ///     How to build using existing data queries <see cref="IDataQuery" />
     ///     <code source="..\ReUsingExamples\DataQuery\ReUsingDataQueryParsingManager.cs" lang="cs" />
+    ///     How to build programmatic:
+    ///     <code source="..\ReUsingExamples\DataQuery\BuildDataQuery.cs" lang="cs" />
     /// </example>
     public interface IDataQuery : IBaseDataQuery
     {

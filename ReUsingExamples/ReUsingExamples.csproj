@@ -49,6 +49,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DataQuery\BuildDataQuery.cs" />
     <Compile Include="DataQuery\ReUsingDataQueryParsingManager.cs" />
     <Compile Include="DataWriting\ReUsingCrossWriter.cs" />
     <Compile Include="DataWriting\ReUsingBinaryTabularWriter.cs" />
