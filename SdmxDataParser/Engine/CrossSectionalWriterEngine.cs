@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using System;
     using System.Globalization;
     using System.IO;
+    using System.Text;
     using System.Xml;
 
     using Estat.Sri.SdmxParseBase.Model;
@@ -110,11 +111,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="sdmxVersion">
         /// The SDMX Version.
         /// </param>
-        /// <exception cref="ArgumentNullException">
-        /// keyFamily is null
-        /// </exception>
         public CrossSectionalWriterEngine(Stream writer, SdmxSchema sdmxVersion)
-            : this(XmlWriter.Create(writer), sdmxVersion)
+            : this(writer, sdmxVersion, Encoding.UTF8)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CrossSectionalWriterEngine" /> class.
+        /// </summary>
+        /// <param name="writer">The output <see cref="XmlWriter" /></param>
+        /// <param name="sdmxVersion">The SDMX Version.</param>
+        /// <param name="encoding">The encoding.</param>
+        public CrossSectionalWriterEngine(Stream writer, SdmxSchema sdmxVersion, Encoding encoding)
+            : this(XmlWriter.Create(writer, new XmlWriterSettings() { Encoding = encoding }), sdmxVersion)
         {
             this._closeXmlWriter = true;
         }
@@ -128,9 +137,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="sdmxVersion">
         /// The SDMX Version.
         /// </param>
-        /// <exception cref="ArgumentNullException">
-        /// keyFamily is null
-        /// </exception>
         public CrossSectionalWriterEngine(XmlWriter writer, SdmxSchema sdmxVersion)
             : this(writer, sdmxVersion, true)
         {
@@ -148,9 +154,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="useEstatUrn">
         /// The use ESTAT URN format.
         /// </param>
-        /// <exception cref="ArgumentNullException">
-        /// keyFamily is null
-        /// </exception>
         public CrossSectionalWriterEngine(XmlWriter writer, SdmxSchema sdmxVersion, bool useEstatUrn)
             : base(writer, sdmxVersion)
         {

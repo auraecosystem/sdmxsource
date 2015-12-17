@@ -33,6 +33,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using System.Collections.Generic;
     using System.Globalization;
     using System.IO;
+    using System.Text;
     using System.Xml;
 
     using Estat.Sri.SdmxParseBase.Engine;
@@ -184,7 +185,18 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         /// <param name="outStream">The out stream.</param>
         /// <param name="schemaVersion">The schema version.</param>
         public CompactDataWriterEngine(Stream outStream, SdmxSchema schemaVersion)
-            : this(XmlWriter.Create(outStream), schemaVersion)
+            : this(outStream, schemaVersion, Encoding.UTF8)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CompactDataWriterEngine" /> class.
+        /// </summary>
+        /// <param name="outStream">The out stream.</param>
+        /// <param name="schemaVersion">The schema version.</param>
+        /// <param name="encoding">The encoding.</param>
+        public CompactDataWriterEngine(Stream outStream, SdmxSchema schemaVersion, Encoding encoding)
+            : this(XmlWriter.Create(outStream, new XmlWriterSettings { Encoding = encoding }), schemaVersion)
         {
             this._closeXmlWriter = true;
         }

@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     using System;
     using System.Collections.Generic;
     using System.IO;
+    using System.Text;
     using System.Xml;
 
     using Estat.Sri.SdmxParseBase.Engine;
@@ -156,16 +157,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="GenericDataWriterEngine"/> class.
+        /// Initializes a new instance of the <see cref="GenericDataWriterEngine" /> class.
         /// </summary>
-        /// <param name="writer">
-        /// The writer.
-        /// </param>
-        /// <param name="schema">
-        /// The schema.
-        /// </param>
+        /// <param name="writer">The writer.</param>
+        /// <param name="schema">The schema.</param>
         public GenericDataWriterEngine(Stream writer, SdmxSchema schema)
-            : this(XmlWriter.Create(writer), schema)
+            : this(writer, schema, Encoding.UTF8)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="GenericDataWriterEngine" /> class.
+        /// </summary>
+        /// <param name="writer">The writer.</param>
+        /// <param name="schema">The schema.</param>
+        /// <param name="encoding">The encoding.</param>
+        public GenericDataWriterEngine(Stream writer, SdmxSchema schema, Encoding encoding)
+            : this(XmlWriter.Create(writer, new XmlWriterSettings { Encoding = encoding }), schema)
         {
             this._closeXmlWriter = true;
         }
