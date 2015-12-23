@@ -587,7 +587,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         {
             if (this._startedDataSet)
             {
-                return;
+                this.EndGroup();
+                this.EndObservation();
+                this.EndSeries();
+                this.EndDataSet();
             }
 
             NamespacePrefixPair dataSetNS = this.TargetSchema.EnumType != SdmxSchemaEnumType.VersionTwoPointOne

@@ -534,7 +534,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
 
                 this.TryWriteAttribute(AttributeNameTable.validFrom, header.ValidFrom);
                 this.TryWriteAttribute(AttributeNameTable.validTo, header.ValidTo);
-
+                this.TryWriteAttribute(AttributeNameTable.action, header.Action.Action);
                 //// TODO MessageGroup support
             }
 

@@ -339,6 +339,88 @@ namespace SdmxDataParserTests
             
         }
 
+
+        /// <summary>
+        /// Test unit for <see cref="CompactDataWriterEngine"/>
+        /// </summary>
+        /// <param name="format">
+        /// The format.
+        /// </param>
+        [TestCase(DataEnumType.Compact21)]
+        [TestCase(DataEnumType.Generic21)]
+        public void TestDataWriterEngineMultiDataset(DataEnumType format)
+        {
+            string outfile = string.Format("{0}-multi.xml", format);
+            DataType fromEnum = DataType.GetFromEnum(format);
+            var objects = GetSdmxObjects();
+            IDataStructureObject dataStructureObject = objects.DataStructures.First();
+            var dataWriterManager = new DataWriterManager();
+            var startTime = new DateTime(2012, 1, 1);
+            
+            using (Stream writer = File.Create(outfile))
+            {
+                using (IDataWriterEngine dataWriter = dataWriterManager.GetDataWriterEngine(new SdmxDataFormatCore(fromEnum), writer))
+                {
+                    var header = new HeaderImpl("IDTEST", "ZZ9");
+                    dataWriter.WriteHeader(header);
+
+                    IDatasetHeader dataSetHeader = new DatasetHeaderCore(
+                        "UPDATE",
+                        DatasetAction.GetFromEnum(DatasetActionEnumType.Replace),
+                        new DatasetStructureReferenceCore(dataStructureObject.AsReference));
+                    dataWriter.StartDataset(null, dataStructureObject, dataSetHeader);
+                    dataWriter.StartSeries();
+                    dataWriter.WriteSeriesKeyValue("FREQ", "M");
+                    dataWriter.WriteSeriesKeyValue("REF_AREA", "DE");
+                    dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "N");
+                    dataWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
+                    dataWriter.WriteSeriesKeyValue("STS_ACTIVITY", "NS0030");
+                    dataWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
+                    dataWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
+                    var getPeriod1 = GetPeriodFunc("M", startTime);
+                    dataWriter.WriteAttributeValue("TIME_FORMAT", GetTimeFormat("M"));
+
+                    for (int i = 0; i < 5; i++)
+                    {
+                        string period = getPeriod1(i);
+                        dataWriter.WriteObservation(period, i.ToString(CultureInfo.InvariantCulture));
+                        dataWriter.WriteAttributeValue("OBS_STATUS", "A");
+                    }
+
+                    IDatasetHeader dataSetHeaderDelete = new DatasetHeaderCore(
+                        "DELETE",
+                        DatasetAction.GetFromEnum(DatasetActionEnumType.Delete),
+                        new DatasetStructureReferenceCore(dataStructureObject.AsReference));
+                    dataWriter.StartDataset(null, dataStructureObject, dataSetHeaderDelete);
+                    dataWriter.StartSeries();
+                    dataWriter.WriteSeriesKeyValue("FREQ", "M");
+                    dataWriter.WriteSeriesKeyValue("REF_AREA", "DE");
+                    dataWriter.WriteSeriesKeyValue("ADJUSTMENT", "N");
+                    dataWriter.WriteSeriesKeyValue("STS_INDICATOR", "PROD");
+                    dataWriter.WriteSeriesKeyValue("STS_ACTIVITY", "NS0030");
+                    dataWriter.WriteSeriesKeyValue("STS_INSTITUTION", "1");
+                    dataWriter.WriteSeriesKeyValue("STS_BASE_YEAR", "2000");
+                    var getPeriod = GetPeriodFunc("M", new DateTime(2006, 1, 1));
+
+                    for (int i = 0; i < 5; i++)
+                    {
+                        string period = getPeriod(i);
+                        dataWriter.WriteObservation(period, "NaN");
+                    }
+
+                    dataWriter.Close();
+                }
+            }
+
+            if (fromEnum.BaseDataFormat.EnumType == BaseDataFormatEnumType.Generic)
+            {
+                var fileReadableDataLocation = new FileReadableDataLocation(outfile);
+
+                XMLParser.ValidateXml(fileReadableDataLocation, fromEnum.SchemaVersion);
+            }
+        }
+
+
         /// <summary>
         /// Builds the series.
         /// </summary>
