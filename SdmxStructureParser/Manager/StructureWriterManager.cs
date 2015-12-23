@@ -63,15 +63,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         #endregion
 
         #region Constructors and Destructors
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="StructureWriterManager"/> class.
-        /// </summary>
-        public StructureWriterManager()
-            : this(null)
-        {
-        }
-
         /// <summary>
         /// Initializes a new instance of the <see cref="StructureWriterManager"/> class.
         /// </summary>

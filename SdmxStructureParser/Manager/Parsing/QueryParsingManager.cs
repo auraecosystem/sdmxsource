@@ -85,6 +85,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <summary>
         /// Initializes a new instance of the <see cref="QueryParsingManager"/> class.
         /// </summary>
+        public QueryParsingManager()
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="QueryParsingManager"/> class.
+        /// </summary>
         /// <param name="sdmxSchema">
         /// The SDMX schema.
         /// </param>

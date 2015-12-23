@@ -79,6 +79,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// <summary>
         /// Initializes a new instance of the <see cref="DataQueryParseManager"/> class.
         /// </summary>
+        public DataQueryParseManager()
+            : this(SdmxSchemaEnumType.Null)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataQueryParseManager"/> class.
+        /// </summary>
         /// <param name="sdmxSchema">
         /// The sdmx schema.
         /// </param>
