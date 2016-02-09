@@ -37,14 +37,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects;
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.CategoryScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Codelist;
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.ConceptScheme;
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Registry;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
 
     #endregion
 

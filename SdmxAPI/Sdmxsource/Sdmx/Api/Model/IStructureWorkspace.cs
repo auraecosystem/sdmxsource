@@ -35,11 +35,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
     using System.IO;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
     using Org.Sdmxsource.Sdmx.Api.Util;
 
     #endregion

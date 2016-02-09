@@ -34,8 +34,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Output
     using System.Collections.Generic;
     using System.IO;
 
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Format;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
 
     #endregion
 

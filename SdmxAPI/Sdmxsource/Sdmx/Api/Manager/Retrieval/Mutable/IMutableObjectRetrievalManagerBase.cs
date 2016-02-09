@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
 {
     #region Using directives
 
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableBaseObjects.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     #endregion

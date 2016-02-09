@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
     using System;
     using System.Collections.Generic;
 
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
 
     /// <summary>
     ///   Utility methods for dealing with CodeLists.

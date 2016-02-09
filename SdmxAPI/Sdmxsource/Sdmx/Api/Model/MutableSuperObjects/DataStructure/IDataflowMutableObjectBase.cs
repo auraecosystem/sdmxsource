@@ -27,11 +27,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.MutableBaseObjects.DataStructure
+namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure
 {
     #region Using directives
 
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableBaseObjects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
 
     #endregion
 

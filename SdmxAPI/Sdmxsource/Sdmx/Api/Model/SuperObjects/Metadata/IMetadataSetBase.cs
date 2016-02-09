@@ -27,17 +27,17 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Metadata
+namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata
 {
     #region Using directives
 
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 
     #endregion
 

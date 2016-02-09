@@ -27,11 +27,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Codelist
+namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist
 {
     using System.Collections.Generic;
 
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 
     /// <summary>
     /// The interface for a <see cref="ISet{T}"/> of <see cref="IHierarchyObjectBase{T}"/> of type <typeparamref name="T"/>

@@ -27,7 +27,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.MutableBaseObjects.Base
+namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base
 {
     using System;
 

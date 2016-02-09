@@ -27,11 +27,11 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.CategoryScheme
+namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme
 {
     #region Using directives
 
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 
     #endregion
 
