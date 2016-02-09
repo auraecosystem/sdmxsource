@@ -50,11 +50,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// <returns>
         /// The size of the longest code or zero. 
         /// </returns>
-        public static int DetermineMaxCodeLength(ICodelistObjectBase codelistObject)
+        public static int DetermineMaxCodeLength(ICodelistSuperObject codelistObject)
         {
-            IList<ICodeObjectBase> codes = codelistObject.Codes;
+            IList<ICodeSuperObject> codes = codelistObject.Codes;
             int longestCodeLength = 0;
-            foreach (ICodeObjectBase codeObjectBase in codes)
+            foreach (ICodeSuperObject codeObjectBase in codes)
             {
                 longestCodeLength = Math.Max(DetermineMaxCodeLength(codeObjectBase), longestCodeLength);
             }
@@ -75,12 +75,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// <returns>
         /// The <see cref="int"/> . 
         /// </returns>
-        private static int DetermineMaxCodeLength(ICodeObjectBase codeObject)
+        private static int DetermineMaxCodeLength(ICodeSuperObject codeObject)
         {
             int longestCodeLength = codeObject.Id.Length;
             if (codeObject.HasChildren())
             {
-                foreach (ICodeObjectBase child in codeObject.Children)
+                foreach (ICodeSuperObject child in codeObject.Children)
                 {
                     longestCodeLength = Math.Max(DetermineMaxCodeLength(child), longestCodeLength);
                 }

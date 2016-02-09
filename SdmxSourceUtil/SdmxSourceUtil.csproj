@@ -88,7 +88,7 @@
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\ConceptRefUtil.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\AgencyMetadataImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\MutableObjectsImpl.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\ObjectBaseImpl.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\SuperObjectImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\SdmxObjectsImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\SdmxObjectsInfoImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\DataStructureUtil.cs" />

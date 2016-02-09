@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
     /// corresponding object (from)
     /// </typeparam>
     public interface ISuperObjectBuilder<out TOutput, in TInput>
-        where TOutput : IObjectBase where TInput : ISdmxObject
+        where TOutput : ISuperObject where TInput : ISdmxObject
     {
         #region Public Methods and Operators
 
@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
         /// <returns>
         /// K - the Sdmx super object representation of the SdmxObject argument
         /// </returns>
-        TOutput Build(TInput buildFrom, ISdmxObjectRetrievalManager objectRetrievalManager, IObjectsBase exitingObjects);
+        TOutput Build(TInput buildFrom, ISdmxObjectRetrievalManager objectRetrievalManager, ISuperObjects exitingObjects);
 
         #endregion
     }

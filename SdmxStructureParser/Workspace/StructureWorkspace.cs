@@ -210,13 +210,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         ///     Gets the super sdmxObjects.
         /// </summary>
         /// <exception cref="NotImplementedException">
-        ///     BaseObjects/BaseObjects are not supported in this implementation
+        ///     SuperObjects/SuperObjects are not supported in this implementation
         /// </exception>
-        public virtual IObjectsBase BaseObjects
+        public virtual ISuperObjects SuperObjects
         {
             get
             {
-                throw new NotImplementedException("BaseObjects/BaseObjects are not supported in this implementation");
+                throw new NotImplementedException("SuperObjects/SuperObjects are not supported in this implementation");
             }
         }
 

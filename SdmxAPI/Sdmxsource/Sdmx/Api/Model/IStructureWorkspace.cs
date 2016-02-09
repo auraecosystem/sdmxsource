@@ -72,7 +72,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
         ///     All the cross-referenced objects must be present for the base objects to be built successfully.
         /// </summary>
         /// <value> </value>
-        IObjectsBase BaseObjects { get; }
+        ISuperObjects SuperObjects { get; }
 
         #endregion
 

@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process
     /// <summary>
     ///     The ProcessStepObjectBase interface.
     /// </summary>
-    public interface IProcessStepObjectBase : INameableObjectBase
+    public interface IProcessStepObjectBase : INameableSuperObject
     {
         #region Public Properties
 
@@ -53,12 +53,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process
         /// <summary>
         ///     Gets the input.
         /// </summary>
-        IList<IInputOutputObjectBase> Input { get; }
+        IList<IInputOutputSuperObject> Input { get; }
 
         /// <summary>
         ///     Gets the output.
         /// </summary>
-        IList<IInputOutputObjectBase> Output { get; }
+        IList<IInputOutputSuperObject> Output { get; }
 
         /// <summary>
         ///     Gets the process step.

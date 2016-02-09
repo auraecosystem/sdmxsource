@@ -41,7 +41,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
     /// <summary>
     ///     Builds a Super Objects container from the contents of the SdmxObjects container.
     /// </summary>
-    public interface ISuperObjectsBuilder : IBuilder<IObjectsBase, ISdmxObjects>
+    public interface ISuperObjectsBuilder : IBuilder<ISuperObjects, ISdmxObjects>
     {
         #region Public Methods and Operators
 
@@ -57,12 +57,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
         /// <param name="objectRetrievalManager">The Retrieval Manager
         /// </param>
         /// <returns>
-        /// The <see cref="IObjectsBase"/> .
+        /// The <see cref="ISuperObjects"/> .
         /// </returns>
         /// <exception cref="SdmxException">
         /// Could not build object
         /// </exception>
-        IObjectsBase Build(ISdmxObjects buildFrom, IObjectsBase exitingObjects, ISdmxObjectRetrievalManager objectRetrievalManager);
+        ISuperObjects Build(ISdmxObjects buildFrom, ISuperObjects exitingObjects, ISdmxObjectRetrievalManager objectRetrievalManager);
 
         #endregion
     }
