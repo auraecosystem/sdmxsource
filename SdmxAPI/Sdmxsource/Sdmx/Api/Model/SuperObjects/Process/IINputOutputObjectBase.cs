@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="IBaseObjectsBuilder.cs" company="EUROSTAT">
+// <copyright file="IINputOutputObjectBase.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -27,42 +27,38 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Builder
+namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Process
 {
     #region Using directives
 
-    using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
 
     #endregion
 
     /// <summary>
-    ///     Builds a BaseObjects container from the contents of the SdmxObjects container.
+    ///     The InputOutputObjectBase interface.
     /// </summary>
-    public interface IBaseObjectsBuilder : IBuilder<IObjectsBase, ISdmxObjects>
+    public interface IInputOutputObjectBase : IAnnotableObjectBase
     {
-        #region Public Methods and Operators
+        #region Public Properties
 
         /// <summary>
-        /// Builds base objects from the input objects, obtains any additional required objects from the retrieval manager
+        ///     Gets the input output object.
         /// </summary>
-        /// <param name="buildFrom">
-        /// The source SDMX Object
-        /// </param>
-        /// <param name="exitingObjects">
-        /// if any base objects exist then they should be passed in here in order to reuse - new objects will be added to this container
-        /// </param>
-        /// <param name="objectRetrievalManager">The Retrieval Manager
-        /// </param>
-        /// <returns>
-        /// The <see cref="IObjectsBase"/> .
-        /// </returns>
-        /// <exception cref="SdmxException">
-        /// Could not build object
-        /// </exception>
-        IObjectsBase Build(ISdmxObjects buildFrom, IObjectsBase exitingObjects, ISdmxObjectRetrievalManager objectRetrievalManager);
+        new IInputOutputObject BuiltFrom { get; }
+
+        /// <summary>
+        ///     Gets the localID attribute is an optional identification for the input or output within the process.
+        /// </summary>
+        /// <value> </value>
+        string LocalId { get; }
+
+        /// <summary>
+        ///     Gets the structure.
+        /// </summary>
+        IIdentifiableObject Structure { get; }
 
         #endregion
     }

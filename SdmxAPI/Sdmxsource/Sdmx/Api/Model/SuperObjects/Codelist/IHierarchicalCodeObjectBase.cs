@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="IBaseObjectBuilder.cs" company="EUROSTAT">
+// <copyright file="IHierarchicalCodeObjectBase.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -27,47 +27,38 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Builder
+namespace Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Codelist
 {
     #region Using directives
 
-    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects;
+    using System.Collections.Generic;
+
     using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.Base;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 
     #endregion
 
     /// <summary>
-    /// Base interface for specific base object builder classes, to be built from corresponding plain objects.
+    ///     The HierarchicalCodeObjectBase interface.
     /// </summary>
-    /// <typeparam name="TOutput">
-    /// structure base object (to)
-    /// </typeparam>
-    /// <typeparam name="TInput">
-    /// corresponding object (from)
-    /// </typeparam>
-    public interface IBaseObjectBuilder<out TOutput, in TInput>
-        where TOutput : IObjectBase where TInput : ISdmxObject
+    public interface IHierarchicalCodeObjectBase : IIdentifiableObjectBase
     {
-        #region Public Methods and Operators
+        #region Public Properties
 
         /// <summary>
-        /// Build a BaseObject from a SdmxObject and a corresponding SdmxObjectRetrievalManager (optional) to resolve any cross referenced artifacts
+        ///     Gets the code.
         /// </summary>
-        /// <param name="buildFrom">
-        /// - the SdmxObject to build from
-        /// </param>
-        /// <param name="objectRetrievalManager">
-        /// - to resolve any cross referenced artifacts declared by V - the buildFrom argument
-        /// </param>
-        /// <param name="exitingObjects">
-        /// - can be null if none already exit
-        /// </param>
-        /// <returns>
-        /// K - the Sdmx base object representation of the SdmxObject argument
-        /// </returns>
-        TOutput Build(TInput buildFrom, ISdmxObjectRetrievalManager objectRetrievalManager, IObjectsBase exitingObjects);
+        ICode Code { get; }
+
+        /// <summary>
+        ///     Gets the code refs.
+        /// </summary>
+        IList<IHierarchicalCodeObjectBase> CodeRefs { get; }
+
+        /// <summary>
+        ///     Gets the IHierarchicalCode built from object.
+        /// </summary>
+        new IHierarchicalCode BuiltFrom { get; }
 
         #endregion
     }
