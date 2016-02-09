@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="ICodelistMutableObjectBase.cs" company="EUROSTAT">
+// <copyright file="IComponentMutableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -27,27 +27,32 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist
+namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base
 {
     #region Using directives
 
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.ConceptScheme;
 
     #endregion
 
     /// <summary>
-    ///     The CodelistMutableObjectBase interface.
+    ///     A component is something that can be conceptualised and where the values of the component
+    ///     can also be taken from a Codelist, an example is a Dimensions
     /// </summary>
-    public interface ICodelistMutableObjectBase : IMaintainableMutableObjectBase
+    public interface IComponentMutableSuperObject : IIdentifiableMutableSuperObject
     {
         #region Public Properties
 
         /// <summary>
-        ///     Gets the codes.
+        ///     Gets or sets the codelist object.
         /// </summary>
-        IList<ICodeMutableObjectBase> Codes { get; }
+        ICodelistMutableSuperObject CodelistObject { get; set; }
+
+        /// <summary>
+        ///     Gets or sets the concept object base.
+        /// </summary>
+        IConceptMutableSuperObject ConceptSuperObject { get; set; }
 
         #endregion
     }

@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="IConceptSchemeMutableObjectBase.cs" company="EUROSTAT">
+// <copyright file="ICodelistMutableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -27,7 +27,7 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.ConceptScheme
+namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist
 {
     #region Using directives
 
@@ -38,16 +38,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.ConceptScheme
     #endregion
 
     /// <summary>
-    ///     The ConceptSchemeMutableObjectBase interface.
+    ///     The CodelistMutableObjectBase interface.
     /// </summary>
-    public interface IConceptSchemeMutableObjectBase : IMaintainableMutableObjectBase
+    public interface ICodelistMutableSuperObject : IMaintainableMutableSuperObject
     {
         #region Public Properties
 
         /// <summary>
-        ///     Gets the concepts.
+        ///     Gets the codes.
         /// </summary>
-        ISet<IConceptMutableObjectBase> Concepts { get; }
+        IList<ICodeMutableSuperObject> Codes { get; }
 
         #endregion
     }

@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="INameableMutableObjectBase.cs" company="EUROSTAT">
+// <copyright file="IHierarchicalCodelistMutableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -27,32 +27,27 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base
+namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist
 {
     #region Using directives
 
     using System.Collections.Generic;
 
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
 
     #endregion
 
     /// <summary>
-    ///     The NameableMutableObjectBase interface.
+    ///     The HierarchicalCodelistMutableObjectBase interface.
     /// </summary>
-    public interface INameableMutableObjectBase : IIdentifiableMutableObjectBase
+    public interface IHierarchicalCodelistMutableSuperObject : IMaintainableMutableSuperObject
     {
         #region Public Properties
 
         /// <summary>
-        ///     Gets the descriptions.
+        ///     Gets the hierarchies.
         /// </summary>
-        IList<ITextTypeWrapperMutableObject> Descriptions { get; }
-
-        /// <summary>
-        ///     Gets the names.
-        /// </summary>
-        IList<ITextTypeWrapperMutableObject> Names { get; }
+        ISet<IHierarchyMutableSuperObject> Hierarchies { get; }
 
         #endregion
     }

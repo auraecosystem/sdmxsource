@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="IAnnotableMutableObjectBase.cs" company="EUROSTAT">
+// <copyright file="IMaintainableMutableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -29,23 +29,30 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base
 {
-    #region Using directives
-
-    using System.Collections.Generic;
-
-    #endregion
-
     /// <summary>
-    ///     An Annotable Object is one which can hold annotations against it.
+    ///     A Maintainable Object is one that is maintainable by a maintenance agency
     /// </summary>
-    public interface IAnnotableMutableObjectBase
+    public interface IMaintainableMutableSuperObject : INameableMutableSuperObject
     {
         #region Public Properties
 
         /// <summary>
-        ///     Gets a list of annotations that exist for this Annotable Object
+        ///     Gets or sets the agency id of the agency maintaining this object
         /// </summary>
-        ISet<IAnnotationMutableObjectBase> Annotations { get; }
+        /// <returns> </returns>
+        string AgencyId { get; set; }
+
+        /// <summary>
+        ///     Gets or sets a value indicating whether this maintainable is final
+        /// </summary>
+        /// <returns> </returns>
+        bool IsFinal { get; set; }
+
+        /// <summary>
+        ///     Gets or sets the version of this maintainable object
+        /// </summary>
+        /// <returns> </returns>
+        string Version { get; set; }
 
         #endregion
     }

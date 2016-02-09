@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="IConceptMutableObjectBase.cs" company="EUROSTAT">
+// <copyright file="INameableMutableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -27,18 +27,33 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.ConceptScheme
+namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base
 {
     #region Using directives
 
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 
     #endregion
 
     /// <summary>
-    ///     The ConceptMutableObjectBase interface.
+    ///     The NameableMutableObjectBase interface.
     /// </summary>
-    public interface IConceptMutableObjectBase : INameableMutableObjectBase
+    public interface INameableMutableSuperObject : IIdentifiableMutableSuperObject
     {
+        #region Public Properties
+
+        /// <summary>
+        ///     Gets the descriptions.
+        /// </summary>
+        IList<ITextTypeWrapperMutableObject> Descriptions { get; }
+
+        /// <summary>
+        ///     Gets the names.
+        /// </summary>
+        IList<ITextTypeWrapperMutableObject> Names { get; }
+
+        #endregion
     }
 }

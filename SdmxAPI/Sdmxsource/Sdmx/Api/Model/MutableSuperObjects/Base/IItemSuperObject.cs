@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="IHierarchicalCodelistMutableObjectBase.cs" company="EUROSTAT">
+// <copyright file="IItemSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -27,27 +27,23 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist
+namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base
 {
-    #region Using directives
-
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
-
-    #endregion
-
     /// <summary>
-    ///     The HierarchicalCodelistMutableObjectBase interface.
+    /// An Item is an object which lives inside of an Item Scheme
     /// </summary>
-    public interface IHierarchicalCodelistMutableObjectBase : IMaintainableMutableObjectBase
+    /// <typeparam name="T">
+    /// The parent ItemScheme
+    /// </typeparam>
+    public interface IItemSuperObject<out T> : INameableMutableSuperObject
+        where T : IMaintainableMutableSuperObject
     {
         #region Public Properties
 
         /// <summary>
-        ///     Gets the hierarchies.
+        ///     Gets the Item Scheme that this item lives inside
         /// </summary>
-        ISet<IHierarchyMutableObjectBase> Hierarchies { get; }
+        T ItemScheme { get; }
 
         #endregion
     }

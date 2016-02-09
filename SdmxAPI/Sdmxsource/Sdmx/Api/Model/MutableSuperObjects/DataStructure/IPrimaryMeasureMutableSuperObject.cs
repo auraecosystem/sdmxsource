@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="ICodeMutableObjectBase.cs" company="EUROSTAT">
+// <copyright file="IPrimaryMeasureMutableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -27,38 +27,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist
+namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure
 {
     #region Using directives
-
-    using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
 
     #endregion
 
     /// <summary>
-    ///     The CodeMutableObjectBase interface.
+    ///     This is the measure used in time series data.  There can only be one primary measure.
     /// </summary>
-    public interface ICodeMutableObjectBase : IIdentifiableMutableObjectBase
+    public interface IPrimaryMeasureMutableSuperObject : IComponentMutableSuperObject
     {
-        #region Public Properties
-
-        /// <summary>
-        ///     Gets the children.
-        /// </summary>
-        IList<ICodeMutableObjectBase> Children { get; }
-
-        /// <summary>
-        ///     Gets or sets the parent.
-        /// </summary>
-        ICodeMutableObjectBase Parent { get; set; }
-
-        /// <summary>
-        ///     Gets or sets the value.
-        /// </summary>
-        string Value { get; set; }
-
-        #endregion
     }
 }

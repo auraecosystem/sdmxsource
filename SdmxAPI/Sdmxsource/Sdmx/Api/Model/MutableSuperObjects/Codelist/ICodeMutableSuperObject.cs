@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="IGroupMutableObjectBase.cs" company="EUROSTAT">
+// <copyright file="ICodeMutableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -27,19 +27,38 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure
+namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist
 {
     #region Using directives
+
+    using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
 
     #endregion
 
     /// <summary>
-    ///     A group is a subset of the dimensionality of the full key.  It is purely to attach attributes.
+    ///     The CodeMutableObjectBase interface.
     /// </summary>
-    public interface IGroupMutableObjectBase : IIdentifiableMutableObjectBase
+    public interface ICodeMutableSuperObject : IIdentifiableMutableSuperObject
     {
-        // TODO
+        #region Public Properties
+
+        /// <summary>
+        ///     Gets the children.
+        /// </summary>
+        IList<ICodeMutableSuperObject> Children { get; }
+
+        /// <summary>
+        ///     Gets or sets the parent.
+        /// </summary>
+        ICodeMutableSuperObject Parent { get; set; }
+
+        /// <summary>
+        ///     Gets or sets the value.
+        /// </summary>
+        string Value { get; set; }
+
+        #endregion
     }
 }

@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="IPrimaryMeasureMutableObjectBase.cs" company="EUROSTAT">
+// <copyright file="IProcessStepSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -27,18 +27,54 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure
+namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process
 {
     #region Using directives
 
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 
     #endregion
 
     /// <summary>
-    ///     This is the measure used in time series data.  There can only be one primary measure.
+    ///     The ProcessStepObjectBase interface.
     /// </summary>
-    public interface IPrimaryMeasureMutableObjectBase : IComponentMutableObjectBase
+    public interface IProcessStepSuperObject : INameableSuperObject
     {
+        #region Public Properties
+
+        /// <summary>
+        ///     Gets the computation.
+        /// </summary>
+        IComputationObject Computation { get; }
+
+        /// <summary>
+        ///     Gets the input.
+        /// </summary>
+        IList<IInputOutputSuperObject> Input { get; }
+
+        /// <summary>
+        ///     Gets the output.
+        /// </summary>
+        IList<IInputOutputSuperObject> Output { get; }
+
+        /// <summary>
+        ///     Gets the process step.
+        /// </summary>
+        new IProcessStepObject BuiltFrom { get; }
+
+        /// <summary>
+        ///     Gets the process steps.
+        /// </summary>
+        IList<IProcessStepSuperObject> ProcessSteps { get; }
+
+        /// <summary>
+        ///     Gets the transitions.
+        /// </summary>
+        IList<ITransition> Transitions { get; }
+
+        #endregion
     }
 }

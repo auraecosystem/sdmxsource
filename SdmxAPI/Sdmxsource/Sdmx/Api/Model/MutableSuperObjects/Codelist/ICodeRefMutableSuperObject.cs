@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="IItemObjectBase.cs" company="EUROSTAT">
+// <copyright file="ICodeRefMutableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -27,23 +27,33 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base
+namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist
 {
+    #region Using directives
+
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
+
+    #endregion
+
     /// <summary>
-    /// An Item is an object which lives inside of an Item Scheme
+    ///     The CodeRefMutableObjectBase interface.
     /// </summary>
-    /// <typeparam name="T">
-    /// The parent ItemScheme
-    /// </typeparam>
-    public interface IItemObjectBase<out T> : INameableMutableObjectBase
-        where T : IMaintainableMutableObjectBase
+    public interface ICodeRefMutableSuperObject : IIdentifiableMutableSuperObject
     {
         #region Public Properties
 
         /// <summary>
-        ///     Gets the Item Scheme that this item lives inside
+        ///     Gets or sets the code.
         /// </summary>
-        T ItemScheme { get; }
+        ICodeMutableObject Code { get; set; }
+
+        /// <summary>
+        ///     Gets the code refs.
+        /// </summary>
+        IList<ICodeRefMutableSuperObject> CodeRefs { get; }
 
         #endregion
     }

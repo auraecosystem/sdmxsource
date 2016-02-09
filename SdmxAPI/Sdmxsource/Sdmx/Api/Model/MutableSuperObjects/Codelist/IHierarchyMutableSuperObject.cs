@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="IMaintainableMutableObjectBase.cs" company="EUROSTAT">
+// <copyright file="IHierarchyMutableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -27,32 +27,50 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base
+namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist
 {
+    #region Using directives
+
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
+
+    #endregion
+
     /// <summary>
-    ///     A Maintainable Object is one that is maintainable by a maintenance agency
+    ///     The HierarchyMutableObjectBase interface.
     /// </summary>
-    public interface IMaintainableMutableObjectBase : INameableMutableObjectBase
+    public interface IHierarchyMutableSuperObject : INameableMutableSuperObject
     {
         #region Public Properties
 
         /// <summary>
-        ///     Gets or sets the agency id of the agency maintaining this object
+        ///     Gets or sets the child level.
         /// </summary>
-        /// <returns> </returns>
-        string AgencyId { get; set; }
+        ILevelMutableObject ChildLevel { get; set; }
 
         /// <summary>
-        ///     Gets or sets a value indicating whether this maintainable is final
+        ///     Gets the code refs.
         /// </summary>
-        /// <returns> </returns>
-        bool IsFinal { get; set; }
+        IList<ICodeRefMutableSuperObject> CodeRefs { get; }
 
         /// <summary>
-        ///     Gets or sets the version of this maintainable object
+        ///    Gets or sets a value indicating whether the formal levels are set.
         /// </summary>
-        /// <returns> </returns>
-        string Version { get; set; }
+        bool FormalLevels { get; set; }
+
+        #endregion
+
+        #region Public Methods and Operators
+
+        /// <summary>
+        ///     The has formal levels.
+        /// </summary>
+        /// <returns>
+        ///     The <see cref="bool" /> .
+        /// </returns>
+        bool HasFormalLevels();
 
         #endregion
     }

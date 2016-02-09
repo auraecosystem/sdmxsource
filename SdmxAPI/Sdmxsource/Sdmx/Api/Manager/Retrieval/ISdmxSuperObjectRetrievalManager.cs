@@ -55,51 +55,51 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         ///     is missing then the latest version is assumed.
         ///     If no category scheme is found with the given reference, then null is returned
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
+        /// <param name="reference">
+        /// The maintainable reference.
         /// </param>
         /// <returns>
         /// The <see cref="ICategorySchemeSuperObject"/> .
         /// </returns>
-        ICategorySchemeSuperObject GetCategorySchemeBaseObject(IMaintainableRefObject xref);
+        ICategorySchemeSuperObject GetCategorySchemeSuperObject(IMaintainableRefObject reference);
 
         /// <summary>
         /// Gets ICategorySchemeSuperObject that match the parameters in the ref maintainableObject.  If the ref maintainableObject is null or
         ///     has no attributes set, then this will be interpreted as a search for all ICategorySchemeSuperObject
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
+        /// <param name="reference">
+        /// The maintainable reference.
         /// </param>
         /// <returns>
         /// list of Objects that match the search criteria
         /// </returns>
-        ISet<ICategorySchemeSuperObject> GetCategorySchemeBaseObjects(IMaintainableRefObject xref);
+        ISet<ICategorySchemeSuperObject> GetCategorySchemeSuperObjects(IMaintainableRefObject reference);
 
         /// <summary>
         /// Gets a single ICodelistSuperObject , this expects the ref object either to contain
         ///     a URN or all the attributes required to uniquely identify the object.  If version information
         ///     is missing then the latest version is assumed.
-        ///     If no codelist is found with the given refernce, then null is returned
+        ///     If no codelist is found with the given reference, then null is returned
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
+        /// <param name="reference">
+        /// The maintainable reference.
         /// </param>
         /// <returns>
         /// The <see cref="ICodelistSuperObject"/> .
         /// </returns>
-        ICodelistSuperObject GetCodelistBaseObject(IMaintainableRefObject xref);
+        ICodelistSuperObject GetCodelistSuperObject(IMaintainableRefObject reference);
 
         /// <summary>
         /// Gets ICodelistSuperObject that match the parameters in the ref maintainableObject.  If the ref maintainableObject is null or
         ///     has no attributes set, then this will be interpreted as a search for all ICodelistSuperObject
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
+        /// <param name="reference">
+        /// The maintainable reference.
         /// </param>
         /// <returns>
         /// list of Objects that match the search criteria
         /// </returns>
-        ISet<ICodelistSuperObject> GetCodelistBaseObjects(IMaintainableRefObject xref);
+        ISet<ICodelistSuperObject> GetCodelistSuperObjects(IMaintainableRefObject reference);
 
         /// <summary>
         /// Gets a single IConceptSchemeSuperObject , this expects the ref object either to contain
@@ -107,25 +107,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         ///     is missing then the latest version is assumed.
         ///     If no concept scheme is found with the given reference, then null is returned
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
+        /// <param name="reference">
+        /// The maintainable reference.
         /// </param>
         /// <returns>
         /// The <see cref="IConceptSchemeSuperObject"/> .
         /// </returns>
-        IConceptSchemeSuperObject GetConceptSchemeBaseObject(IMaintainableRefObject xref);
+        IConceptSchemeSuperObject GetConceptSchemeSuperObject(IMaintainableRefObject reference);
 
         /// <summary>
         /// Gets IConceptSchemeSuperObject that match the parameters in the ref maintainableObject.  If the ref maintainableObject is null or
-        ///     has no attributes set, then this will be interpreted as a search for all ConceptSchemeBaseObjectss
+        ///     has no attributes set, then this will be interpreted as a search for all ConceptSchemeSuperObjects
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
+        /// <param name="reference">
+        /// The maintainable reference.
         /// </param>
         /// <returns>
         /// list of Objects that match the search criteria
         /// </returns>
-        ISet<IConceptSchemeSuperObject> GetConceptSchemeBaseObjects(IMaintainableRefObject xref);
+        ISet<IConceptSchemeSuperObject> GetConceptSchemeSuperObjects(IMaintainableRefObject reference);
 
         /// <summary>
         /// Gets a single IDataStructureSuperObject , this expects the ref object either to contain
@@ -133,25 +133,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         ///     is missing then the latest version is assumed.
         ///     If no DSD is found with the given reference, then null is returned
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
+        /// <param name="reference">
+        /// The maintainable reference.
         /// </param>
         /// <returns>
         /// The <see cref="IDataStructureSuperObject"/> .
         /// </returns>
-        IDataStructureSuperObject GetDataStructureBaseObject(IMaintainableRefObject xref);
+        IDataStructureSuperObject GetDataStructureSuperObject(IMaintainableRefObject reference);
 
         /// <summary>
-        /// Gets DataStructureBaseObjects that match the parameters in the ref maintainableObject.  If the ref maintainableObject is null or
-        ///     has no attributes set, then this will be interpreted as a search for all DataStructureBaseObjects.
+        /// Gets DataStructureSuperObjects that match the parameters in the ref maintainableObject.  If the ref maintainableObject is null or
+        ///     has no attributes set, then this will be interpreted as a search for all DataStructureSuperObjects.
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
+        /// <param name="reference">
+        /// The maintainable reference.
         /// </param>
         /// <returns>
         /// list of Objects that match the search criteria
         /// </returns>
-        ISet<IDataStructureSuperObject> GetDataStructureBaseObjects(IMaintainableRefObject xref);
+        ISet<IDataStructureSuperObject> GetDataStructureSuperObjects(IMaintainableRefObject reference);
 
         /// <summary>
         /// Gets a single Dataflow , this expects the ref object either to contain
@@ -159,25 +159,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         ///     is missing then the latest version is assumed.
         ///     If no dataflow is found with the given reference, then null is returned
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
+        /// <param name="reference">
+        /// The maintainable reference.
         /// </param>
         /// <returns>
         /// The <see cref="IDataflowSuperObject"/> .
         /// </returns>
-        IDataflowSuperObject GetDataflowBaseObject(IMaintainableRefObject xref);
+        IDataflowSuperObject GetDataflowSuperObject(IMaintainableRefObject reference);
 
         /// <summary>
         /// Gets IDataflowSuperObject that match the parameters in the ref maintainableObject.  If the ref maintainableObject is null or
         ///     has no attributes set, then this will be interpreted as a search for all IDataflowSuperObject
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
+        /// <param name="reference">
+        /// The maintainable reference.
         /// </param>
         /// <returns>
         /// list of Objects that match the search criteria
         /// </returns>
-        ISet<IDataflowSuperObject> GetDataflowBaseObjects(IMaintainableRefObject xref);
+        ISet<IDataflowSuperObject> GetDataflowSuperObjects(IMaintainableRefObject reference);
 
         /// <summary>
         /// Gets a single HierarchicCodeList , this expects the ref object either to contain
@@ -185,25 +185,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         ///     is missing then the latest version is assumed.
         ///     If no hierarchical codelist is found with the given reference, then null is returned
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
+        /// <param name="reference">
+        /// The maintainable reference.
         /// </param>
         /// <returns>
         /// The <see cref="IHierarchicalCodelistSuperObject"/> .
         /// </returns>
-        IHierarchicalCodelistSuperObject GetHierarchicCodeListBaseObject(IMaintainableRefObject xref);
+        IHierarchicalCodelistSuperObject GetHierarchicCodeListSuperObject(IMaintainableRefObject reference);
 
         /// <summary>
         /// Gets IHierarchicalCodelistSuperObject that match the parameters in the ref maintainableObject.  If the ref maintainableObject is null or
         ///     has no attributes set, then this will be interpreted as a search for all IHierarchicalCodelistSuperObject
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
+        /// <param name="reference">
+        /// The maintainable reference.
         /// </param>
         /// <returns>
         /// list of Objects that match the search criteria
         /// </returns>
-        ISet<IHierarchicalCodelistSuperObject> GetHierarchicCodeListBaseObjects(IMaintainableRefObject xref);
+        ISet<IHierarchicalCodelistSuperObject> GetHierarchicCodeListSuperObjects(IMaintainableRefObject reference);
 
         /// <summary>
         /// Gets a single IProvisionAgreementSuperObject , this expects the ref object either to contain
@@ -211,25 +211,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         ///     is missing then the latest version is assumed.
         ///     If no Provision Agreement is found with the given reference, then null is returned
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
+        /// <param name="reference">
+        /// The maintainable reference.
         /// </param>
         /// <returns>
         /// The <see cref="IProvisionAgreementSuperObject"/> .
         /// </returns>
-        IProvisionAgreementSuperObject GetProvisionAgreementBaseObject(IMaintainableRefObject xref);
+        IProvisionAgreementSuperObject GetProvisionAgreementSuperObject(IMaintainableRefObject reference);
 
         /// <summary>
-        /// Gets ProvisionAgreementBaseObjects that match the parameters in the ref maintainableObject.  If the ref maintainableObject is null or
-        ///     has no attributes set, then this will be interpreted as a search for all ProvisionAgreementBaseObjectss
+        /// Gets ProvisionAgreementSuperObjects that match the parameters in the ref maintainableObject.  If the ref maintainableObject is null or
+        ///     has no attributes set, then this will be interpreted as a search for all ProvisionAgreementSuperObjects
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
+        /// <param name="reference">
+        /// The maintainable reference.
         /// </param>
         /// <returns>
         /// list of Objects that match the search criteria
         /// </returns>
-        ISet<IProvisionAgreementSuperObject> GetProvisionAgreementBaseObjects(IMaintainableRefObject xref);
+        ISet<IProvisionAgreementSuperObject> GetProvisionAgreementSuperObjects(IMaintainableRefObject reference);
 
         #endregion
     }

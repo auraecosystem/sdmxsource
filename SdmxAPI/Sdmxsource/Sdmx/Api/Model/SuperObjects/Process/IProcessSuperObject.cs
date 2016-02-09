@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process
         /// <summary>
         ///     Gets the process steps.
         /// </summary>
-        IList<IProcessStepObjectBase> ProcessSteps { get; }
+        IList<IProcessStepSuperObject> ProcessSteps { get; }
 
         #endregion
     }

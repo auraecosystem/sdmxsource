@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="IProcessStepObjectBase.cs" company="EUROSTAT">
+// <copyright file="IDataStructureMutableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -27,53 +27,42 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process
+namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure
 {
     #region Using directives
 
     using System.Collections.Generic;
 
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Process;
-    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
 
     #endregion
 
     /// <summary>
-    ///     The ProcessStepObjectBase interface.
+    ///     The DataStructureMutableObjectBase interface.
     /// </summary>
-    public interface IProcessStepObjectBase : INameableSuperObject
+    public interface IDataStructureMutableSuperObject : IMaintainableMutableSuperObject
     {
         #region Public Properties
 
         /// <summary>
-        ///     Gets the computation.
+        ///     Gets the attributes.
         /// </summary>
-        IComputationObject Computation { get; }
+        IList<IAttributeMutableSuperObject> Attributes { get; }
 
         /// <summary>
-        ///     Gets the input.
+        ///     Gets the dimensions.
         /// </summary>
-        IList<IInputOutputSuperObject> Input { get; }
+        IList<IDimensionMutableSuperObject> Dimensions { get; }
 
         /// <summary>
-        ///     Gets the output.
+        ///     Gets the groups.
         /// </summary>
-        IList<IInputOutputSuperObject> Output { get; }
+        IList<IGroupMutableSuperObject> Groups { get; }
 
         /// <summary>
-        ///     Gets the process step.
+        ///     Gets or sets the primary measure.
         /// </summary>
-        new IProcessStepObject BuiltFrom { get; }
-
-        /// <summary>
-        ///     Gets the process steps.
-        /// </summary>
-        IList<IProcessStepObjectBase> ProcessSteps { get; }
-
-        /// <summary>
-        ///     Gets the transitions.
-        /// </summary>
-        IList<ITransition> Transitions { get; }
+        IPrimaryMeasureMutableSuperObject PrimaryMeasure { get; set; }
 
         #endregion
     }

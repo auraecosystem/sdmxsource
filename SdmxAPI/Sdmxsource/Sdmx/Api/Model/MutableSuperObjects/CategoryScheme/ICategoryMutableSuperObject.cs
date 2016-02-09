@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="ICodeRefMutableObjectBase.cs" company="EUROSTAT">
+// <copyright file="ICategoryMutableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -27,33 +27,32 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist
+namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.CategoryScheme
 {
     #region Using directives
 
     using System.Collections.Generic;
 
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
 
     #endregion
 
     /// <summary>
-    ///     The CodeRefMutableObjectBase interface.
+    ///     The CategoryMutableObjectBase interface.
     /// </summary>
-    public interface ICodeRefMutableObjectBase : IIdentifiableMutableObjectBase
+    public interface ICategoryMutableSuperObject : IIdentifiableMutableSuperObject
     {
         #region Public Properties
 
         /// <summary>
-        ///     Gets or sets the code.
+        ///     Gets the children.
         /// </summary>
-        ICodeMutableObject Code { get; set; }
+        IList<ICategoryMutableSuperObject> Children { get; }
 
         /// <summary>
-        ///     Gets the code refs.
+        ///     Gets or sets the parent.
         /// </summary>
-        IList<ICodeRefMutableObjectBase> CodeRefs { get; }
+        ICategoryMutableSuperObject Parent { get; set; }
 
         #endregion
     }

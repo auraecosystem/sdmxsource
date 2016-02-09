@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="ICategorySchemeMutableObjectBase.cs" company="EUROSTAT">
+// <copyright file="IIdentifiableMutableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -27,27 +27,30 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.CategoryScheme
+namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base
 {
-    #region Using directives
-
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
-
-    #endregion
+    using System;
 
     /// <summary>
-    ///     The CategorySchemeMutableObjectBase interface.
+    ///     An Identifiable Object is one which can be identified uniquely with a URN.
+    ///     <p />
+    ///     An identifiable also has other attributes such as name and description
     /// </summary>
-    public interface ICategorySchemeMutableObjectBase : IMaintainableMutableObjectBase
+    public interface IIdentifiableMutableSuperObject : IAnnotableMutableSuperObject
     {
         #region Public Properties
 
         /// <summary>
-        ///     Gets the categories.
+        ///     Gets or sets the Id of the Identifiable Object
         /// </summary>
-        IList<ICategoryMutableObjectBase> Categories { get; }
+        /// <returns> </returns>
+        string Id { get; set; }
+
+        /// <summary>
+        ///     Gets or sets the URN of the Identifiable Object
+        /// </summary>
+        /// <returns> </returns>
+         Uri Urn { get; set; }
 
         #endregion
     }

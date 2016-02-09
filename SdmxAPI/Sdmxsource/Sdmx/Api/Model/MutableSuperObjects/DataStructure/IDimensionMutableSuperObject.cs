@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="IDimensionMutableObjectBase.cs" company="EUROSTAT">
+// <copyright file="IDimensionMutableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure
     ///     A dimension is one component of a key that together with other dimensions of the key
     ///     uniquely identify the observation.
     /// </summary>
-    public interface IDimensionMutableObjectBase : IComponentMutableObjectBase
+    public interface IDimensionMutableSuperObject : IComponentMutableSuperObject
     {
     }
 }

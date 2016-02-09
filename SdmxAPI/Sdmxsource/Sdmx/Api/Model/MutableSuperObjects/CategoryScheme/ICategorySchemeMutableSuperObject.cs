@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="IDataflowMutableObjectBase.cs" company="EUROSTAT">
+// <copyright file="ICategorySchemeMutableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -27,25 +27,27 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure
+namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.CategoryScheme
 {
     #region Using directives
+
+    using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
 
     #endregion
 
     /// <summary>
-    ///     The DataflowMutableObjectBase interface.
+    ///     The CategorySchemeMutableObjectBase interface.
     /// </summary>
-    public interface IDataflowMutableObjectBase : IMaintainableMutableObjectBase
+    public interface ICategorySchemeMutableSuperObject : IMaintainableMutableSuperObject
     {
         #region Public Properties
 
         /// <summary>
-        ///     Gets or sets the data structure.
+        ///     Gets the categories.
         /// </summary>
-        IDataStructureMutableObjectBase DataStructure { get; set; }
+        IList<ICategoryMutableSuperObject> Categories { get; }
 
         #endregion
     }

@@ -53,9 +53,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval.Mutable
         /// The xref.
         /// </param>
         /// <returns>
-        /// The <see cref="IHierarchicalCodelistMutableObjectBase"/> .
+        /// The <see cref="IHierarchicalCodelistMutableSuperObject"/> .
         /// </returns>
-        IHierarchicalCodelistMutableObjectBase GetHierarchicCodeListSuperObject(IMaintainableRefObject xref);
+        IHierarchicalCodelistMutableSuperObject GetHierarchicCodeListSuperObject(IMaintainableRefObject xref);
 
         #endregion
     }

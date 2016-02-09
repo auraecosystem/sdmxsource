@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="IAttributeMutableObjectBase.cs" company="EUROSTAT">
+// <copyright file="IAnnotationMutableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -27,20 +27,50 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure
+namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base
 {
     #region Using directives
 
-    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
+    using System;
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 
     #endregion
 
     /// <summary>
-    ///     An Attribute is a item of information used to add additional metadata to a key or observation or
-    ///     group.
+    ///   An Annotation is a piece of information that can be held against an Annotable Object.
+    ///   <p />
+    ///   It can be thought of as a placeholder for any extraneous information that needs to be stored, where there is no
+    ///   other appropriate place to store this.
     /// </summary>
-    public interface IAttributeMutableObjectBase : IComponentMutableObjectBase
+    public interface IAnnotationMutableSuperObject
     {
-        // TODO Complete
+        #region Public Properties
+
+        /// <summary>
+        ///   Gets the texts.
+        /// </summary>
+        IList<ITextTypeWrapperMutableObject> Texts { get; }
+
+        /// <summary>
+        ///   Gets the title of the annotation
+        /// </summary>
+        /// <value> </value>
+        string Title { get; }
+
+        /// <summary>
+        ///   Gets the type of the annotation
+        /// </summary>
+        /// <value> </value>
+        string Type { get; }
+
+        /// <summary>
+        ///   Gets the Uri of the annotation
+        /// </summary>
+        /// <value> </value>
+        Uri Url { get; }
+
+        #endregion
     }
 }

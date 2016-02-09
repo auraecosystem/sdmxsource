@@ -71,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <returns>
         /// The <see cref="ISet{ICategorisationSuperObject}"/> .
         /// </returns>
-        ISet<ICategorisationSuperObject> GetCategorisationBaseObjectForCategory(IIdentifiableObject identifiable);
+        ISet<ICategorisationSuperObject> GetCategorisationSuperObjectForCategory(IIdentifiableObject identifiable);
 
         /// <summary>
         /// Gets the categorisation base objects for a given category, optionally a filter of allowable categorised
@@ -86,7 +86,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// <returns>
         /// The <see cref="ISet{ICategorisationSuperObject}"/> .
         /// </returns>
-        ISet<ICategorisationSuperObject> GetCategorisationBaseObjectForCategory(ICategoryObject category, params SdmxStructureType[] includeTypes);
+        ISet<ICategorisationSuperObject> GetCategorisationSuperObjectForCategory(ICategoryObject category, params SdmxStructureType[] includeTypes);
 
         /// <summary>
         /// Gets the categorizations for category scheme.

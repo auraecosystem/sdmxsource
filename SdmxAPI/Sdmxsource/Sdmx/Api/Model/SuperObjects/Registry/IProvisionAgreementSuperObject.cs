@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry
         ///     Gets the dataflow super @object that this provision agreement references
         /// </summary>
         /// <value> </value>
-        IDataflowSuperObject DataflowObjectBase { get; }
+        IDataflowSuperObject DataflowSuperObject { get; }
 
         #endregion
     }

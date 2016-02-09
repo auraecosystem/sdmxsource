@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="IDataStructureMutableObjectBase.cs" company="EUROSTAT">
+// <copyright file="IConceptMutableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -27,43 +27,18 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure
+namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.ConceptScheme
 {
     #region Using directives
-
-    using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
 
     #endregion
 
     /// <summary>
-    ///     The DataStructureMutableObjectBase interface.
+    ///     The ConceptMutableObjectBase interface.
     /// </summary>
-    public interface IDataStructureMutableObjectBase : IMaintainableMutableObjectBase
+    public interface IConceptMutableSuperObject : INameableMutableSuperObject
     {
-        #region Public Properties
-
-        /// <summary>
-        ///     Gets the attributes.
-        /// </summary>
-        IList<IAttributeMutableObjectBase> Attributes { get; }
-
-        /// <summary>
-        ///     Gets the dimensions.
-        /// </summary>
-        IList<IDimensionMutableObjectBase> Dimensions { get; }
-
-        /// <summary>
-        ///     Gets the groups.
-        /// </summary>
-        IList<IGroupMutableObjectBase> Groups { get; }
-
-        /// <summary>
-        ///     Gets or sets the primary measure.
-        /// </summary>
-        IPrimaryMeasureMutableObjectBase PrimaryMeasure { get; set; }
-
-        #endregion
     }
 }

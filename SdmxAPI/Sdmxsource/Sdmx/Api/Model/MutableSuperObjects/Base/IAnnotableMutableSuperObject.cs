@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="IIdentifiableMutableObjectBase.cs" company="EUROSTAT">
+// <copyright file="IAnnotableMutableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -29,28 +29,23 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base
 {
-    using System;
+    #region Using directives
+
+    using System.Collections.Generic;
+
+    #endregion
 
     /// <summary>
-    ///     An Identifiable Object is one which can be identified uniquely with a URN.
-    ///     <p />
-    ///     An identifiable also has other attributes such as name and description
+    ///     An Annotable Object is one which can hold annotations against it.
     /// </summary>
-    public interface IIdentifiableMutableObjectBase : IAnnotableMutableObjectBase
+    public interface IAnnotableMutableSuperObject
     {
         #region Public Properties
 
         /// <summary>
-        ///     Gets or sets the Id of the Identifiable Object
+        ///     Gets a list of annotations that exist for this Annotable Object
         /// </summary>
-        /// <returns> </returns>
-        string Id { get; set; }
-
-        /// <summary>
-        ///     Gets or sets the URN of the Identifiable Object
-        /// </summary>
-        /// <returns> </returns>
-         Uri Urn { get; set; }
+        ISet<IAnnotationMutableSuperObject> Annotations { get; }
 
         #endregion
     }

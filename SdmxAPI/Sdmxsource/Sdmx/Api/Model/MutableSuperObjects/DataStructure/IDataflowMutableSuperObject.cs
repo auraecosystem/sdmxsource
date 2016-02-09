@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="IHierarchyMutableObjectBase.cs" company="EUROSTAT">
+// <copyright file="IDataflowMutableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -27,50 +27,25 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
-namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist
+namespace Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure
 {
     #region Using directives
 
-    using System.Collections.Generic;
-
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
 
     #endregion
 
     /// <summary>
-    ///     The HierarchyMutableObjectBase interface.
+    ///     The DataflowMutableObjectBase interface.
     /// </summary>
-    public interface IHierarchyMutableObjectBase : INameableMutableObjectBase
+    public interface IDataflowMutableSuperObject : IMaintainableMutableSuperObject
     {
         #region Public Properties
 
         /// <summary>
-        ///     Gets or sets the child level.
+        ///     Gets or sets the data structure.
         /// </summary>
-        ILevelMutableObject ChildLevel { get; set; }
-
-        /// <summary>
-        ///     Gets the code refs.
-        /// </summary>
-        IList<ICodeRefMutableObjectBase> CodeRefs { get; }
-
-        /// <summary>
-        ///    Gets or sets a value indicating whether the formal levels are set.
-        /// </summary>
-        bool FormalLevels { get; set; }
-
-        #endregion
-
-        #region Public Methods and Operators
-
-        /// <summary>
-        ///     The has formal levels.
-        /// </summary>
-        /// <returns>
-        ///     The <see cref="bool" /> .
-        /// </returns>
-        bool HasFormalLevels();
+        IDataStructureMutableSuperObject DataStructure { get; set; }
 
         #endregion
     }
