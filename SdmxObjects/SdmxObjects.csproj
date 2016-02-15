@@ -340,6 +340,11 @@
     <Compile Include="Model\SuperObjects\DataStructure\GroupSuperObject.cs" />
     <Compile Include="Model\SuperObjects\DataStructure\PrimaryMeasureSuperObject.cs" />
     <Compile Include="Model\SuperObjects\Metadata\MetadataReportSuperObject.cs" />
+    <Compile Include="Model\SuperObjects\Metadata\MetadataSetSuperObject.cs" />
+    <Compile Include="Model\SuperObjects\Metadata\MetadataSuperObject.cs" />
+    <Compile Include="Model\SuperObjects\Metadata\ReferenceValueSuperObject.cs" />
+    <Compile Include="Model\SuperObjects\Metadata\ReportedAttributeSuperObject.cs" />
+    <Compile Include="Model\SuperObjects\Metadata\TargetSuperObject.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Util\CodeListUtil.cs" />
     <Compile Include="Util\CrossSectionalUtil.cs" />
