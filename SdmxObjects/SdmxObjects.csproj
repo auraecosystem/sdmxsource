@@ -332,6 +332,14 @@
     <Compile Include="Model\SuperObjects\Codelist\CodeSuperBeanImpl.cs" />
     <Compile Include="Model\SuperObjects\Codelist\HierarchicalCodelistSuperBeanImpl.cs" />
     <Compile Include="Model\SuperObjects\Codelist\HierarchySuperBeanImpl.cs" />
+    <Compile Include="Model\SuperObjects\ConceptScheme\ConceptSchemeSuperObject.cs" />
+    <Compile Include="Model\SuperObjects\ConceptScheme\ConceptSuperObject.cs" />
+    <Compile Include="Model\SuperObjects\DataStructure\DataflowSuperObject.cs" />
+    <Compile Include="Model\SuperObjects\DataStructure\DataStructureSuperObject.cs" />
+    <Compile Include="Model\SuperObjects\DataStructure\DimensionSuperObject.cs" />
+    <Compile Include="Model\SuperObjects\DataStructure\GroupSuperObject.cs" />
+    <Compile Include="Model\SuperObjects\DataStructure\PrimaryMeasureSuperObject.cs" />
+    <Compile Include="Model\SuperObjects\Metadata\MetadataReportSuperObject.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Util\CodeListUtil.cs" />
     <Compile Include="Util\CrossSectionalUtil.cs" />
@@ -372,9 +380,6 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Model\SuperObjects\ConceptScheme\" />
-    <Folder Include="Model\SuperObjects\DataStructure\" />
-    <Folder Include="Model\SuperObjects\Metadata\" />
     <Folder Include="Model\SuperObjects\Process\" />
     <Folder Include="Model\SuperObjects\Registry\" />
   </ItemGroup>
