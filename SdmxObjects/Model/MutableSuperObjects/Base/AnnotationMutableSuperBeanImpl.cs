@@ -33,47 +33,56 @@ using System;
 using System.Collections.Generic;
 using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 
-public class AnnotationMutableSuperBeanImpl : IAnnotationMutableSuperObject  {
-	private static long serialVersionUID = 1L;
+public class AnnotationMutableSuperBeanImpl : IAnnotationMutableSuperObject
+{
+    private static long serialVersionUID = 1L;
 
-	private String title;
-	private String url;
-	private String type;
-	private List<ITextTypeWrapperMutableObject> texts;
-	
-	
-	public AnnotationMutableSuperBeanImpl(AnnotationSuperBean annotation) {
-		this.title = annotation.getTitle();
-		if(annotation.getUri() != null) {
-			this.url = annotation.getUri().toString();
-		}
-		this.type = annotation.getType();
-		//HACK This is a hack
+    private List<ITextTypeWrapperMutableObject> texts;
+
+
+    public AnnotationMutableSuperBeanImpl(IAnnotationSuperObject annotation)
+    {
+        Title = annotation.Title;
+        if (annotation.Url != null)
+        {
+            Url = annotation.Url;
+        }
+        Type = annotation.Type;
+        //HACK This is a hack
 //		if(annotation.getTexts() != null) {
 //			for (TextTypeWrapper currentTextType : annotation.getTexts()) {
 //				this.texts.add(new TextTypeWrapperMutableBeanImpl(currentTextType));
 //			}
 //		}
-	}
-	
-	public AnnotationMutableSuperBeanImpl(AnnotationBean annotation) {
-		this.title = annotation.getTitle();
-		if(annotation.getUri() != null) {
-			this.url = annotation.getUri().toString();
-		}
-		this.type = annotation.getType();
-		if(annotation.getText() != null) {
-			for (TextTypeWrapper currentTextType : annotation.getText()) {
-				this.texts.add(new TextTypeWrapperMutableBeanImpl(currentTextType));
-			}
-		}
-	}
-	
-	public AnnotationMutableSuperBeanImpl() {
-	}
+    }
 
-	public IList<ITextTypeWrapperMutableObject> Texts { get; private set; }
+    public AnnotationMutableSuperBeanImpl(IAnnotation annotation)
+    {
+        Title = annotation.Title;
+        if (annotation.Uri != null)
+        {
+            Url = annotation.Uri;
+        }
+        Type = annotation.Type;
+        if (annotation.Text != null)
+        {
+            Texts = new List<ITextTypeWrapperMutableObject>();
+            foreach (var text in annotation.Text)
+            {
+                Texts.Add(new TextTypeWrapperMutableCore(text));
+            }
+        }
+    }
+
+    public AnnotationMutableSuperBeanImpl()
+    {
+    }
+
+    public IList<ITextTypeWrapperMutableObject> Texts { get; private set; }
     public string Title { get; private set; }
     public string Type { get; private set; }
     public Uri Url { get; private set; }

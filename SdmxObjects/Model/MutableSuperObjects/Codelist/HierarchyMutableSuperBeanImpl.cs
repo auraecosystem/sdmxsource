@@ -25,55 +25,35 @@
  * Contributors:
  * Metadata Technology - initial API and implementation
  ******************************************************************************/
-public class HierarchyMutableSuperBeanImpl: NameableMutableSuperBeanImpl, HierarchyMutableSuperBean {
-	private static long serialVersionUID = -8694260774111353443L;
-	private List<CodeRefMutableSuperBean> codeRefs = new ArrayList<CodeRefMutableSuperBean>();
-	private LevelMutableBean childLevel;
-	private boolean hasFormalLevels;
-	
-	public HierarchyMutableSuperBeanImpl() {
-		super();
+
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+
+public class HierarchyMutableSuperBeanImpl: NameableMutableSuperBeanImpl, IHierarchyMutableSuperObject {
+	public HierarchyMutableSuperBeanImpl()
+	{
 	}
 
-	public HierarchyMutableSuperBeanImpl(HierarchySuperBean<HierarchicalCodelistSuperBean> hSuperBean) {
-		super(hSuperBean);
-		for(HierarchicalCodeSuperBean currentCodeRef : hSuperBean.getCodes()) {
-			codeRefs.add(new CodeRefMutableSuperBeanImpl(currentCodeRef));
+	public HierarchyMutableSuperBeanImpl(IHierarchySuperObject<IHierarchicalCodelistSuperObject> hSuperBean) :base(hSuperBean) {
+        CodeRefs = new List<ICodeRefMutableSuperObject>();
+	    foreach (var hierarchicalCodeSuperObject in hSuperBean.Codes)
+	    {
+	        CodeRefs.Add(new CodeRefMutableSuperBeanImpl(hierarchicalCodeSuperObject));
+	    }
+		if(hSuperBean.Level != null) {
+            this.ChildLevel = new LevelMutableCore(hSuperBean.Level);
 		}
-		if(hSuperBean.getLevel() != null) {
-			this.childLevel = new LevelMutableBeanImpl(hSuperBean.getLevel());
-		}
-		this.hasFormalLevels = hSuperBean.hasFormalLevels();
+		this.FormalLevels = hSuperBean.HasFormalLevels();
 	}
 
-	@Override
-	public List<CodeRefMutableSuperBean> getCodeRefs() {
-		return codeRefs;
-	}
-
-	@Override
-	public void setCodeRefs(List<CodeRefMutableSuperBean> codeRefs) {
-		this.codeRefs = codeRefs;
-	}
-
-	@Override
-	public LevelMutableBean getChildLevel() {
-		return childLevel;
-	}
-
-	@Override
-	public void setChildLevel(LevelMutableBean level) {
-		this.childLevel = level;
-	}
-
-	@Override
-	public boolean hasFormalLevels() {
-		return hasFormalLevels;
-	}
-
-	@Override
-	public void setFormalLevels(boolean bool) {
-		this.hasFormalLevels = bool;
-	}
-
+	public ILevelMutableObject ChildLevel { get; set; }
+    public IList<ICodeRefMutableSuperObject> CodeRefs { get; private set; }
+    public bool FormalLevels { get; set; }
+    public bool HasFormalLevels()
+    {
+        return FormalLevels;
+    }
 }

@@ -234,7 +234,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
                     return currentRS;
                 }
             }
-            throw new SdmxSemmanticException("Can not find reference to report structure with id " + currentMR.id);
+            throw new SdmxSemmanticException("Can not find reference to report structure with id " + currentMR.Id);
         } 
         #endregion
     }

@@ -31,6 +31,7 @@
 
 using System.Collections.Generic;
 using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
 
 public class CodelistMutableSuperObject: MaintainableMutableSuperBeanImpl, ICodelistMutableSuperObject {
 
@@ -39,26 +40,18 @@ public class CodelistMutableSuperObject: MaintainableMutableSuperBeanImpl, ICode
 	private List<ICodeMutableSuperObject> codes = new List<ICodeMutableSuperObject>();
 	
 	
-	public CodelistMutableSuperBeanImpl(CodelistSuperBean codelist) {
-		super(codelist);
-		if(codelist.getCodes() != null) {
-			for(CodeSuperBean currentBean : codelist.getCodes()) {
-				codes.add(new CodeMutableSuperBeanImpl(this, currentBean, null));
-			}
+	public CodelistMutableSuperObject(ICodelistSuperObject codelist) :base(codelist) {
+		if(codelist.Codes != null) {
+		    foreach (var codeSuperObject in codelist.Codes)
+		    {
+		        codes.Add(new CodeMutableSuperBeanImpl(this, codeSuperObject, null));
+		    }
 		}
 	}
 
-	public CodelistMutableSuperBeanImpl() {
+    public CodelistMutableSuperObject()
+    {
 	}
 
-	@Override
-	public List<CodeMutableSuperBean> getCodes() {
-		return codes;
-	}
-
-	@Override
-	public void setCodes(List<CodeMutableSuperBean> codes) {
-		this.codes = codes;
-	}
-
+	public IList<ICodeMutableSuperObject> Codes { get; private set; }
 }

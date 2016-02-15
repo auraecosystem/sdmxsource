@@ -27,35 +27,24 @@
  ******************************************************************************/
 
 using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
 using Xml.Schema.Linq;
 
-public class ConceptSchemeMutableSuperBeanImpl : MaintainableMutableSuperBeanImpl, ConceptSchemeMutableSuperBean {
+public class ConceptSchemeMutableSuperBeanImpl : MaintainableMutableSuperBeanImpl, IConceptSchemeMutableSuperObject {
 
-	private static long serialVersionUID = 1L;
-
-	private Set<ConceptMutableSuperBean> concepts;
-	
-	public ConceptSchemeMutableSuperBeanImpl(ConceptSchemeSuperBean conceptSchemeType) {
-		super(conceptSchemeType);
-		
-		if(conceptSchemeType.getConcepts() != null) {
-			concepts = new HashSet<ConceptMutableSuperBean>();
-			for(ConceptSuperBean currentBean : conceptSchemeType.getConcepts()) {
-				concepts.add(new ConceptMutableSuperBeanImpl(currentBean));
-			}
+	public ConceptSchemeMutableSuperBeanImpl(IConceptSchemeSuperObject conceptSchemeType) :base(conceptSchemeType){
+	    if(conceptSchemeType.Concepts != null) {
+            Concepts = new HashSet<IConceptMutableSuperObject>();
+	        foreach (var conceptMutableSuperObject in conceptSchemeType.Concepts)
+	        {
+	            Concepts.Add(new ConceptMutableSuperBeanImpl(conceptMutableSuperObject));
+	        }
 		}
 	}
 	
 	public ConceptSchemeMutableSuperBeanImpl() {
 	}
 
-	@Override
-	public Set<ConceptMutableSuperBean> getConcepts() {
-		return concepts;
-	}
-
-	@Override
-	public void setConcepts(Set<ConceptMutableSuperBean> concepts) {
-		this.concepts = concepts;
-	}
+	public ISet<IConceptMutableSuperObject> Concepts { get; private set; }
 }

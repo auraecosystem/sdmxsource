@@ -36,7 +36,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base
     /// The parent item scheme
     /// </typeparam>
     public interface IItemSuperObject<out T> : INameableSuperObject
-        where T : IMaintainableSuperObject
     {
         #region Public Properties
 

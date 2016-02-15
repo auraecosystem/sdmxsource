@@ -25,140 +25,143 @@
  * Contributors:
  * Metadata Technology - initial API and implementation
  ******************************************************************************/
-public class AttributeMutableSuperBeanImpl extends ComponentMutableSuperBeanImpl implements AttributeMutableSuperBean {
-	private static final long serialVersionUID = 1L;
+
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure;
+
+public class AttributeMutableSuperBeanImpl: ComponentMutableSuperBeanImpl,IAttributeMutableSuperObject {
+    //private static final long serialVersionUID = 1L;
 	
-	private String assignmentStatus;
-	private ATTRIBUTE_ATTACHMENT_LEVEL attachmantLevel;
-	private String attachmentGroup;
-	private List<String> attachmentMeasure;
-	private boolean isCountAttribute;
-	private boolean isEntityAttribute;
-	private boolean isFrequencyAttribute;
-	private boolean isIdentityAttribute;
-	private boolean isMandatory;
-	private boolean isNonObservationTimeAttribute;
-	private boolean isTimeFormat;
+    //private String assignmentStatus;
+    //private ATTRIBUTE_ATTACHMENT_LEVEL attachmantLevel;
+    //private String attachmentGroup;
+    //private List<String> attachmentMeasure;
+    //private boolean isCountAttribute;
+    //private boolean isEntityAttribute;
+    //private boolean isFrequencyAttribute;
+    //private boolean isIdentityAttribute;
+    //private boolean isMandatory;
+    //private boolean isNonObservationTimeAttribute;
+    //private boolean isTimeFormat;
 	
-	public AttributeMutableSuperBeanImpl(AttributeSuperBean attributeBean) {
-		super(attributeBean);
-		//TODO Implement
-		this.assignmentStatus = attributeBean.getAssignmentStatus();
-		this.attachmantLevel = attributeBean.getAttachmentLevel();
-		this.isMandatory = attributeBean.isMandatory();
-	}
+    //public AttributeMutableSuperBeanImpl(AttributeSuperBean attributeBean) {
+    //    super(attributeBean);
+    //    //TODO Implement
+    //    this.assignmentStatus = attributeBean.getAssignmentStatus();
+    //    this.attachmantLevel = attributeBean.getAttachmentLevel();
+    //    this.isMandatory = attributeBean.isMandatory();
+    //}
 	
 	
-	public AttributeMutableSuperBeanImpl() {
-	}
+    //public AttributeMutableSuperBeanImpl() {
+    //}
 
 
-	public String getAssignmentStatus() {
-		return assignmentStatus;
-	}
+    //public String getAssignmentStatus() {
+    //    return assignmentStatus;
+    //}
 
 
-	public void setAssignmentStatus(String assignmentStatus) {
-		this.assignmentStatus = assignmentStatus;
-	}
+    //public void setAssignmentStatus(String assignmentStatus) {
+    //    this.assignmentStatus = assignmentStatus;
+    //}
 
 
-	public ATTRIBUTE_ATTACHMENT_LEVEL getAttachmantLevel() {
-		return attachmantLevel;
-	}
+    //public ATTRIBUTE_ATTACHMENT_LEVEL getAttachmantLevel() {
+    //    return attachmantLevel;
+    //}
 
 
-	public void setAttachmantLevel(ATTRIBUTE_ATTACHMENT_LEVEL attachmantLevel) {
-		this.attachmantLevel = attachmantLevel;
-	}
+    //public void setAttachmantLevel(ATTRIBUTE_ATTACHMENT_LEVEL attachmantLevel) {
+    //    this.attachmantLevel = attachmantLevel;
+    //}
 
 
-	public String getAttachmentGroup() {
-		return attachmentGroup;
-	}
+    //public String getAttachmentGroup() {
+    //    return attachmentGroup;
+    //}
 
 
-	public void setAttachmentGroup(String attachmentGroup) {
-		this.attachmentGroup = attachmentGroup;
-	}
+    //public void setAttachmentGroup(String attachmentGroup) {
+    //    this.attachmentGroup = attachmentGroup;
+    //}
 
 
-	public List<String> getAttachmentMeasure() {
-		return attachmentMeasure;
-	}
+    //public List<String> getAttachmentMeasure() {
+    //    return attachmentMeasure;
+    //}
 
 
-	public void setAttachmentMeasure(List<String> attachmentMeasure) {
-		this.attachmentMeasure = attachmentMeasure;
-	}
+    //public void setAttachmentMeasure(List<String> attachmentMeasure) {
+    //    this.attachmentMeasure = attachmentMeasure;
+    //}
 
 
-	public boolean getCountAttribute() {
-		return isCountAttribute;
-	}
+    //public boolean getCountAttribute() {
+    //    return isCountAttribute;
+    //}
 
 
-	public void setCountAttribute(boolean isCountAttribute) {
-		this.isCountAttribute = isCountAttribute;
-	}
+    //public void setCountAttribute(boolean isCountAttribute) {
+    //    this.isCountAttribute = isCountAttribute;
+    //}
 
 
-	public boolean getEntityAttribute() {
-		return isEntityAttribute;
-	}
+    //public boolean getEntityAttribute() {
+    //    return isEntityAttribute;
+    //}
 
 
-	public void setEntityAttribute(boolean isEntityAttribute) {
-		this.isEntityAttribute = isEntityAttribute;
-	}
+    //public void setEntityAttribute(boolean isEntityAttribute) {
+    //    this.isEntityAttribute = isEntityAttribute;
+    //}
 
 
-	public boolean getFrequencyAttribute() {
-		return isFrequencyAttribute;
-	}
+    //public boolean getFrequencyAttribute() {
+    //    return isFrequencyAttribute;
+    //}
 
 
-	public void setFrequencyAttribute(boolean isFrequencyAttribute) {
-		this.isFrequencyAttribute = isFrequencyAttribute;
-	}
+    //public void setFrequencyAttribute(boolean isFrequencyAttribute) {
+    //    this.isFrequencyAttribute = isFrequencyAttribute;
+    //}
 
 
-	public boolean getIdentityAttribute() {
-		return isIdentityAttribute;
-	}
+    //public boolean getIdentityAttribute() {
+    //    return isIdentityAttribute;
+    //}
 
 
-	public void setIdentityAttribute(boolean isIdentityAttribute) {
-		this.isIdentityAttribute = isIdentityAttribute;
-	}
+    //public void setIdentityAttribute(boolean isIdentityAttribute) {
+    //    this.isIdentityAttribute = isIdentityAttribute;
+    //}
 
 
-	public boolean getMandatory() {
-		return isMandatory;
-	}
+    //public boolean getMandatory() {
+    //    return isMandatory;
+    //}
 
 
-	public void setMandatory(boolean isMandatory) {
-		this.isMandatory = isMandatory;
-	}
+    //public void setMandatory(boolean isMandatory) {
+    //    this.isMandatory = isMandatory;
+    //}
 
 
-	public boolean getNonObservationTimeAttribute() {
-		return isNonObservationTimeAttribute;
-	}
+    //public boolean getNonObservationTimeAttribute() {
+    //    return isNonObservationTimeAttribute;
+    //}
 
 
-	public void setNonObservationTimeAttribute(boolean isNonObservationTimeAttribute) {
-		this.isNonObservationTimeAttribute = isNonObservationTimeAttribute;
-	}
+    //public void setNonObservationTimeAttribute(boolean isNonObservationTimeAttribute) {
+    //    this.isNonObservationTimeAttribute = isNonObservationTimeAttribute;
+    //}
 
 
-	public boolean getTimeFormat() {
-		return isTimeFormat;
-	}
+    //public boolean getTimeFormat() {
+    //    return isTimeFormat;
+    //}
 
 
-	public void setTimeFormat(boolean isTimeFormat) {
-		this.isTimeFormat = isTimeFormat;
-	}
+    //public void setTimeFormat(boolean isTimeFormat) {
+    //    this.isTimeFormat = isTimeFormat;
+    //}
 }

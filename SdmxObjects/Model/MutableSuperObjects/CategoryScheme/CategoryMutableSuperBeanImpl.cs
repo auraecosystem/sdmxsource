@@ -32,43 +32,25 @@
 using System.Collections;
 using System.Collections.Generic;
 using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
 
-public class CategoryMutableSuperBeanImpl : ItemMutableSuperBeanImpl<ICategorySchemeMutableSuperObject>,ICategoryMutableSuperObject {
-	private static long serialVersionUID = 1L;
+public class CategoryMutableSuperBeanImpl : ItemMutableSuperBeanImpl<ICategorySchemeMutableSuperObject, ICategorySchemeSuperObject>, ICategoryMutableSuperObject
+{
+	public CategoryMutableSuperBeanImpl(ICategorySchemeMutableSuperObject categopryScheme, ICategorySuperObject cat, ICategoryMutableSuperObject parent):base(categopryScheme,cat) {
+		this.Parent = parent;
+		if(cat.HasChildren()) {
 
-	private ICategoryMutableSuperObject parent;
-	private List<ICategoryMutableSuperObject> children = new List<ICategoryMutableSuperObject>();
-	
-	public CategoryMutableSuperBeanImpl(CategorySchemeMutableSuperBean categopryScheme, CategorySuperBean cat, CategoryMutableSuperBean parent) {
-		super(categopryScheme, cat);
-		this.parent = parent;
-		if(cat.hasChildren()) {
-			for(CategorySuperBean currentBean : cat.getChildren()) {
-				children.add(new CategoryMutableSuperBeanImpl(categopryScheme, currentBean, this));
-			}
+            Children = new List<ICategoryMutableSuperObject>();
+		    foreach (var child in cat.Children)
+		    {
+		        Children.Add(new CategoryMutableSuperBeanImpl(categopryScheme, child, this));
+		    }
 		}
 	}
 	
 	public CategoryMutableSuperBeanImpl() {
 	}
 
-	@Override
-	public CategoryMutableSuperBean getParent() {
-		return parent;
-	}
-
-	@Override
-	public void setParent(CategoryMutableSuperBean parent) {
-		this.parent = parent;
-	}
-
-	@Override
-	public List<CategoryMutableSuperBean> getChildren() {
-		return children;
-	}
-
-	@Override
-	public void setChildren(List<CategoryMutableSuperBean> children) {
-		this.children = children;
-	}	
+    public IList<ICategoryMutableSuperObject> Children { get; private set; }
+    public ICategoryMutableSuperObject Parent { get; set; }
 }

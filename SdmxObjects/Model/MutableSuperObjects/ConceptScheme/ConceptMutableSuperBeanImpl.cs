@@ -28,14 +28,16 @@
 /**
  * 
  */
-public class ConceptMutableSuperBeanImpl: NameableMutableSuperBeanImpl, ConceptMutableSuperBean {
+
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
+
+public class ConceptMutableSuperBeanImpl: NameableMutableSuperBeanImpl, IConceptMutableSuperObject {
 
 	private static long serialVersionUID = 1L;
 
 
-	public ConceptMutableSuperBeanImpl(ConceptSuperBean concept) {
-		super(concept);
-		
+	public ConceptMutableSuperBeanImpl(IConceptSuperObject concept):base(concept) {
 	}
 	
 	public ConceptMutableSuperBeanImpl() {

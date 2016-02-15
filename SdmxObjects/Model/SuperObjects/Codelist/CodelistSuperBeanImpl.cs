@@ -30,28 +30,29 @@
  */
 
 using System.Collections.Generic;
+using log4net;
 using log4net.Repository.Hierarchy;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
 using Org.Sdmxsource.Util;
+using Org.Sdmxsource.Util.Io;
 using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
 public class CodelistSuperBeanImpl : MaintainableSuperBeanImpl, ICodelistSuperObject
 {
-    private static long serialVersionUID = 1L;
-
+    private static readonly ILog _log = LogManager.GetLogger(typeof(CodelistSuperBeanImpl));
     private readonly IDictionary<string, ICodeSuperObject> codeValueMap = new Dictionary<string, ICodeSuperObject>();
 
     public CodelistSuperBeanImpl(ICodelistObject codelist) : base(codelist)
     {
-        LOG.debug("Create Codelist Super Bean");
+        _log.Debug("Create Codelist Super Bean");
         BuiltFrom = codelist;
         var allCodes = codelist.Items;
         if (allCodes != null)
         {
             var codeChildMap = new Dictionary<ICode, List<ICode>>();
-            LOG.debug("Create code Child Map");
+            _log.Debug("Create code Child Map");
             foreach (var currentCode in allCodes)
             {
                 if (ObjectUtil.ValidString(currentCode.ParentCode))
@@ -69,15 +70,15 @@ public class CodelistSuperBeanImpl : MaintainableSuperBeanImpl, ICodelistSuperOb
                 }
             }
 
-            LOG.debug("Map Created");
+            _log.Debug("Map Created");
 
             foreach (var currentCode in allCodes)
             {
                 if (!ObjectUtil.ValidString(currentCode.ParentCode))
                 {
-                    LOG.debug("Create Top Level Code Super Bean: " + currentCode.Id);
+                    _log.Debug("Create Top Level Code Super Bean: " + currentCode.Id);
                     var code = new CodeSuperBeanImpl(this, currentCode, codeChildMap, null);
-                    LOG.debug("Create Top Level Code Super Bean Created: " + currentCode.Id);
+                    _log.Debug("Create Top Level Code Super Bean Created: " + currentCode.Id);
                     Codes.Add(code);
                 }
             }

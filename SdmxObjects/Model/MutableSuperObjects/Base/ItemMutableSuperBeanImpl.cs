@@ -27,26 +27,19 @@
  ******************************************************************************/
 
 using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
-public abstract class ItemMutableSuperBeanImpl<T> : NameableMutableSuperObject where T : IMaintainableMutableSuperObject   {
-	private static long serialVersionUID = 1L;
-	
-	private T itemScheme;
-	
-	public ItemMutableSuperBeanImpl(T itemScheme, @SuppressWarnings("rawtypes") ItemSuperBean item) {
-		super(item);
-		this.itemScheme = itemScheme;
+public abstract class ItemMutableSuperBeanImpl<T,TV> : NameableMutableSuperBeanImpl where T : IMaintainableMutableSuperObject
+{
+    public ItemMutableSuperBeanImpl(T itemScheme, Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base.IItemSuperObject<TV> item)
+        : base(item)
+    {
+		this.ItemScheme = itemScheme;
 	}
-	
-	public ItemMutableSuperBeanImpl() {
+
+    public T ItemScheme { get; set; }
+
+    public ItemMutableSuperBeanImpl() {
 		
 	}
-
-	public T getItemScheme() {
-		return itemScheme;
-	}
-
-	public void setItemScheme(T itemScheme) {
-		this.itemScheme = itemScheme;
-	}	
 }

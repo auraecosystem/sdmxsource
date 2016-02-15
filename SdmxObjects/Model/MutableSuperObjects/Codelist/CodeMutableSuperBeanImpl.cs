@@ -29,58 +29,33 @@
  * 
  */
 
-using System;
 using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
 
-public class CodeMutableSuperBeanImpl: ItemMutableSuperBeanImpl<CodelistMutableSuperBeanImpl>, CodeMutableSuperBean  {
+public class CodeMutableSuperBeanImpl : ItemMutableSuperBeanImpl<CodelistMutableSuperObject, ICodelistSuperObject>,
+    ICodeMutableSuperObject
+{
+    public CodeMutableSuperBeanImpl(CodelistMutableSuperObject codelist, ICodeSuperObject code,
+        CodeMutableSuperBeanImpl parent) : base(codelist, code)
+    {
+        if (code.HasChildren())
+        {
+            Children = new List<ICodeMutableSuperObject>();
 
-	private static long serialVersionUID = 1L;
+            foreach (var codeSuperObject in code.Children)
+            {
+                Children.Add(new CodeMutableSuperBeanImpl(codelist, codeSuperObject, this));
+            }
+        }
+        Parent = parent;
+    }
 
-	private List<CodeMutableSuperBean> children;
-	private CodeMutableSuperBean parent;
-	private String value;
-	
-	public CodeMutableSuperBeanImpl(CodelistMutableSuperBeanImpl codelist, CodeSuperBean code, CodeMutableSuperBeanImpl parent) {
-		super(codelist, code);
-		if(code.hasChildren()) {
-			children = new ArrayList<CodeMutableSuperBean>();
-			for(CodeSuperBean currentBean : code.getChildren()) {
-				children.add(new CodeMutableSuperBeanImpl(codelist, currentBean, this));
-			}
-		}
-		this.parent = parent;
-	}
-	
-	public CodeMutableSuperBeanImpl() {
-	}
+    public CodeMutableSuperBeanImpl()
+    {
+    }
 
-	@Override
-	public List<CodeMutableSuperBean> getChildren() {
-		return children;
-	}
-
-	@Override
-	public void setChildren(List<CodeMutableSuperBean> children) {
-		this.children = children;
-	}
-
-	@Override
-	public CodeMutableSuperBean getParent() {
-		return parent;
-	}
-
-	@Override
-	public void setParent(CodeMutableSuperBean parent) {
-		this.parent = parent;
-	}
-
-	@Override
-	public String getValue() {
-		return value;
-	}
-
-	@Override
-	public void setValue(String value) {
-		this.value = value;
-	}
+    public IList<ICodeMutableSuperObject> Children { get; private set; }
+    public ICodeMutableSuperObject Parent { get; set; }
+    public string Value { get; set; }
 }

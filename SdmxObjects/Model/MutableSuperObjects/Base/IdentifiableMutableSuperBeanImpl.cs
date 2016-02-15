@@ -31,64 +31,50 @@
 
 using System;
 using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 
-public class IdentifiableMutableSuperBeanImpl : AnnotableMutableSuperObject, IIdentifiableMutableSuperObject {
-	private static long serialVersionUID = 1L;
-	private String id;
-	private String urn;
-	
-	public IdentifiableMutableSuperBeanImpl(IdentifiableSuperObject identifiable) {
-		super(identifiable);
-		this.id = identifiable.getId();
-		this.urn = identifiable.getUrn();		
-	}
-	
-	public IdentifiableMutableSuperBeanImpl(IdentifiableBean identifiable) {
-		super(identifiable);
-		this.id = identifiable.getId();
-		this.urn = identifiable.getUrn();		
-	}
-	
-	public IdentifiableMutableSuperBeanImpl() {
-	}
+public class IdentifiableMutableSuperBeanImpl : AnnotableMutableSuperObject, IIdentifiableMutableSuperObject
+{
+    public IdentifiableMutableSuperBeanImpl(IIdentifiableSuperObject identifiable) : base(identifiable)
+    {
+        Id = identifiable.Id;
+        Urn = identifiable.Urn;
+    }
 
-	@Override
-	public String getId() {
-		return id;
-	}
+    public IdentifiableMutableSuperBeanImpl(IIdentifiableObject identifiable) : base(identifiable)
+    {
+        Id = identifiable.Id;
+        Urn = identifiable.Urn;
+    }
 
-	@Override
-	public void setId(String id) {
-		this.id = id;
-	}
+    public IdentifiableMutableSuperBeanImpl()
+    {
+    }
 
-	@Override
-	public String getUrn() {
-		return urn;
-	}
+    public string Id { get; set; }
+    public Uri Urn { get; set; }
 
-	@Override
-	public void setUrn(String urn) {
-		this.urn = urn;
-	}
+    public override bool Equals(object obj)
+    {
+        if (obj.GetType() == typeof (IdentifiableMutableSuperBeanImpl))
+        {
+            var that = (IdentifiableMutableSuperBeanImpl) obj;
+            if (Urn == null || that.Urn == null)
+            {
+                return false;
+            }
+            return Urn.Equals(that.Urn);
+        }
+        return false;
+    }
 
-	@Override
-	public boolean equals(Object obj) {
-		if(obj instanceof IdentifiableMutableSuperBeanImpl) {
-			IdentifiableMutableSuperBeanImpl that = (IdentifiableMutableSuperBeanImpl)obj;
-			if(this.getUrn() == null || that.getUrn() == null) {
-				return false;
-			}
-			return this.getUrn().equals(that.getUrn());
-		}
-		return false;
-	}
-
-	@Override
-	public int hashCode() {
-		if(getUrn() == null) {
-			return super.hashCode();
-		}
-		return this.getUrn().hashCode();
-	}
+    public override int GetHashCode()
+    {
+        if (Urn == null)
+        {
+            return base.GetHashCode();
+        }
+        return Urn.GetHashCode();
+    }
 }

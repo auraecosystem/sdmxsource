@@ -28,70 +28,73 @@
 /**
  * 
  */
-public class DimensionMutableSuperBeanImpl extends ComponentMutableSuperBeanImpl implements DimensionMutableSuperBean {
-	private static final long serialVersionUID = 1L;
-	private boolean isFrequencyDimension;
-	private boolean isCountDimension;
-	private boolean isEntityDimension;
-	private boolean isIdentityDimension;
-	private boolean isMeasureDimension;
-	private boolean isNonObservationTimeDimension;
+
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure;
+
+public class DimensionMutableSuperBeanImpl:ComponentMutableSuperBeanImpl, IDimensionMutableSuperObject {
+    //private static final long serialVersionUID = 1L;
+    //private boolean isFrequencyDimension;
+    //private boolean isCountDimension;
+    //private boolean isEntityDimension;
+    //private boolean isIdentityDimension;
+    //private boolean isMeasureDimension;
+    //private boolean isNonObservationTimeDimension;
 	
-	public DimensionMutableSuperBeanImpl(DimensionSuperBean dimension) {
-		super(dimension);
-		this.isFrequencyDimension = dimension.isFrequencyDimension();
-		this.isMeasureDimension = dimension.isMeasureDimension();
-	}
+    //public DimensionMutableSuperBeanImpl(DimensionSuperBean dimension) {
+    //    super(dimension);
+    //    this.isFrequencyDimension = dimension.isFrequencyDimension();
+    //    this.isMeasureDimension = dimension.isMeasureDimension();
+    //}
 	
-	public DimensionMutableSuperBeanImpl() {
+    //public DimensionMutableSuperBeanImpl() {
 		
-	}
+    //}
 
-	public boolean getFrequencyDimension() {
-		return isFrequencyDimension;
-	}
+    //public boolean getFrequencyDimension() {
+    //    return isFrequencyDimension;
+    //}
 
-	public void setFrequencyDimension(boolean isFrequencyDimension) {
-		this.isFrequencyDimension = isFrequencyDimension;
-	}
+    //public void setFrequencyDimension(boolean isFrequencyDimension) {
+    //    this.isFrequencyDimension = isFrequencyDimension;
+    //}
 
-	public boolean getCountDimension() {
-		return isCountDimension;
-	}
+    //public boolean getCountDimension() {
+    //    return isCountDimension;
+    //}
 
-	public void setCountDimension(boolean isCountDimension) {
-		this.isCountDimension = isCountDimension;
-	}
+    //public void setCountDimension(boolean isCountDimension) {
+    //    this.isCountDimension = isCountDimension;
+    //}
 
-	public boolean getEntityDimension() {
-		return isEntityDimension;
-	}
+    //public boolean getEntityDimension() {
+    //    return isEntityDimension;
+    //}
 
-	public void setEntityDimension(boolean isEntityDimension) {
-		this.isEntityDimension = isEntityDimension;
-	}
+    //public void setEntityDimension(boolean isEntityDimension) {
+    //    this.isEntityDimension = isEntityDimension;
+    //}
 
-	public boolean getIdentityDimension() {
-		return isIdentityDimension;
-	}
+    //public boolean getIdentityDimension() {
+    //    return isIdentityDimension;
+    //}
 
-	public void setIdentityDimension(boolean isIdentityDimension) {
-		this.isIdentityDimension = isIdentityDimension;
-	}
+    //public void setIdentityDimension(boolean isIdentityDimension) {
+    //    this.isIdentityDimension = isIdentityDimension;
+    //}
 
-	public boolean getMeasureDimension() {
-		return isMeasureDimension;
-	}
+    //public boolean getMeasureDimension() {
+    //    return isMeasureDimension;
+    //}
 
-	public void setMeasureDimension(boolean isMeasureDimension) {
-		this.isMeasureDimension = isMeasureDimension;
-	}
+    //public void setMeasureDimension(boolean isMeasureDimension) {
+    //    this.isMeasureDimension = isMeasureDimension;
+    //}
 
-	public boolean getNonObservationTimeDimension() {
-		return isNonObservationTimeDimension;
-	}
+    //public boolean getNonObservationTimeDimension() {
+    //    return isNonObservationTimeDimension;
+    //}
 
-	public void setNonObservationTimeDimension(boolean isNonObservationTimeDimension) {
-		this.isNonObservationTimeDimension = isNonObservationTimeDimension;
-	}
+    //public void setNonObservationTimeDimension(boolean isNonObservationTimeDimension) {
+    //    this.isNonObservationTimeDimension = isNonObservationTimeDimension;
+    //}
 }

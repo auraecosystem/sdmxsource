@@ -25,34 +25,40 @@
  * Contributors:
  * Metadata Technology - initial API and implementation
  ******************************************************************************/
-public class DataStructureMutableSuperBeanImpl extends MaintainableMutableSuperBeanImpl implements DataStructureMutableSuperBean {
 
-	private static final long serialVersionUID = 1L;
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
 
-	private List<DimensionMutableSuperBean> dimensions = new ArrayList<DimensionMutableSuperBean>();
-	private List<AttributeMutableSuperBean> attributes = new ArrayList<AttributeMutableSuperBean>();
-	private PrimaryMeasureMutableSuperBean primaryMeasure;
-	private List<GroupMutableSuperBean> groups = new ArrayList<GroupMutableSuperBean>();
-	
-	public DataStructureMutableSuperBeanImpl(DataStructureSuperBean keyFamily) {
-		super(keyFamily);
-		if(keyFamily.getDimensions() != null) {
-			for(DimensionSuperBean currentBean : keyFamily.getDimensions()) {
-				this.dimensions.add(new DimensionMutableSuperBeanImpl(currentBean));
-			}
+public class DataStructureMutableSuperBeanImpl: MaintainableMutableSuperBeanImpl , IDataStructureMutableSuperObject {
+
+	public DataStructureMutableSuperBeanImpl(IDataStructureSuperObject keyFamily) :base(keyFamily){
+		if(keyFamily.Dimensions != null) {
+            Dimensions = new List<IDimensionMutableSuperObject>();
+		    foreach (var dimensionSuperObject in keyFamily.Dimensions)
+		    {
+		        this.Dimensions.Add(new DimensionMutableSuperBeanImpl(dimensionSuperObject));
+		    }
 		}
-		if(keyFamily.getAttributes() != null) {
-			for(AttributeSuperBean currentBean : keyFamily.getAttributes()) {
-				this.attributes.add(new AttributeMutableSuperBeanImpl(currentBean));
-			}
+		if(keyFamily.Attributes != null) {
+            Attributes = new List<IAttributeMutableSuperObject>();
+		    foreach (var attributeSuperObject in keyFamily.Attributes)
+		    {
+		    this.Attributes.Add(new AttributeMutableSuperBeanImpl(attributeSuperObject));
+		        
+		    }
 		}
-		if(keyFamily.getGroups()!= null) {
-			for(GroupSuperBean currentBean : keyFamily.getGroups()) {
-				this.groups.add(new GroupMutableSuperBeanImpl(currentBean));
-			}
+		if(keyFamily.Groups!= null) {
+            Groups = new List<IGroupMutableSuperObject>();
+		    foreach (var group in keyFamily.Groups)
+		    {
+		        this.Groups.Add(new GroupMutableSuperBeanImpl(group));
+		    }
 		}
-		if(keyFamily.getPrimaryMeasure() != null) {
-			this.primaryMeasure = new PrimaryMeasureMutableSuperBeanImpl(keyFamily.getPrimaryMeasure());
+
+
+		if(keyFamily.PrimaryMeasure != null) {
+			this.PrimaryMeasure = new PrimaryMeasureMutableSuperBeanImpl(keyFamily.PrimaryMeasure);
 		}
 	}
 	
@@ -60,43 +66,8 @@ public class DataStructureMutableSuperBeanImpl extends MaintainableMutableSuperB
 		
 	}
 
-	@Override
-	public List<DimensionMutableSuperBean> getDimensions() {
-		return dimensions;
-	}
-
-	@Override
-	public void setDimensions(List<DimensionMutableSuperBean> dimensions) {
-		this.dimensions = dimensions;
-	}
-
-	@Override
-	public List<AttributeMutableSuperBean> getAttributes() {
-		return attributes;
-	}
-
-	@Override
-	public void setAttributes(List<AttributeMutableSuperBean> attributes) {
-		this.attributes = attributes;
-	}
-
-	@Override
-	public PrimaryMeasureMutableSuperBean getPrimaryMeasure() {
-		return primaryMeasure;
-	}
-
-	@Override
-	public void setPrimaryMeasure(PrimaryMeasureMutableSuperBean primaryMeasure) {
-		this.primaryMeasure = primaryMeasure;
-	}
-
-	@Override
-	public List<GroupMutableSuperBean> getGroups() {
-		return groups;
-	}
-
-	@Override
-	public void setGroups(List<GroupMutableSuperBean> groups) {
-		this.groups = groups;
-	}
+    public IList<IAttributeMutableSuperObject> Attributes { get; private set; }
+    public IList<IDimensionMutableSuperObject> Dimensions { get; private set; }
+    public IList<IGroupMutableSuperObject> Groups { get; private set; }
+    public IPrimaryMeasureMutableSuperObject PrimaryMeasure { get; set; }
 }

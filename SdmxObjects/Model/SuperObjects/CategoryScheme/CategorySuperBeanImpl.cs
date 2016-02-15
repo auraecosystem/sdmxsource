@@ -72,12 +72,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
 
         public bool HasChildren()
         {
-            return children != null && children.Count > 0;
+            return Children != null && Children.Count > 0;
         }
 
         public bool HasParent()
         {
-            return parent != null;
+            return Parent != null;
         }
     }
 }

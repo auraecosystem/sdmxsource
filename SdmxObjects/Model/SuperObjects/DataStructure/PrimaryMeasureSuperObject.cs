@@ -26,6 +26,7 @@
  * Metadata Technology - initial API and implementation
  ******************************************************************************/
 
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
@@ -51,7 +52,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// <param name="primaryMeasureBean">The primary measure bean.</param>
         /// <param name="codelistBean">The codelist bean.</param>
         /// <param name="conceptSuperBean">The concept super bean.</param>
-        public PrimaryMeasureSuperObject(IPrimaryMeasureObject primaryMeasureBean,
+        public PrimaryMeasureSuperObject(IPrimaryMeasure primaryMeasureBean,
             ICodelistSuperObject codelistBean, IConceptSuperObject conceptSuperBean)
             : base(primaryMeasureBean, codelistBean, conceptSuperBean)
         {

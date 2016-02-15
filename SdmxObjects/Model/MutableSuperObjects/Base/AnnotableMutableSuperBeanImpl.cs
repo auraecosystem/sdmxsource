@@ -38,21 +38,24 @@
 
 using System.Collections.Generic;
 using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
 public abstract class AnnotableMutableSuperObject : IAnnotableMutableSuperObject  {
-	private static long serialVersionUID = 1L;
-
-    private ISet<AnnotationMutableSuperObject> annotations = new HashSet<AnnotationMutableSuperObject>();
 
     /// <summary>
     /// Initializes a new instance of the <see cref="AnnotableMutableSuperObject"/> class.
     /// </summary>
     /// <param name="superBean">The super bean.</param>
-	public AnnotableMutableSuperObject(AnnotableSuperObject superBean) {
-		if(superBean.getAnnotations() != null) {
-			for(AnnotationSuperBean currentBean : superBean.getAnnotations()) {
-				annotations.add(new AnnotationMutableSuperBeanImpl(currentBean));
-			}
+    public AnnotableMutableSuperObject(IAnnotableSuperObject superBean)
+    {
+		if(superBean.Annotations != null) {
+            Annotations = new HashSet<IAnnotationMutableSuperObject>();
+		    foreach (var annotation in superBean.Annotations)
+		    {
+                Annotations.Add(new AnnotationMutableSuperBeanImpl(annotation));
+		    }
 		}
 	}
 
@@ -60,11 +63,14 @@ public abstract class AnnotableMutableSuperObject : IAnnotableMutableSuperObject
     /// Initializes a new instance of the <see cref="AnnotableMutableSuperObject"/> class.
     /// </summary>
     /// <param name="superBean">The super bean.</param>
-	public AnnotableMutableSuperObject(AnnotableBean superBean) {
-		if(superBean.getAnnotations() != null) {
-			for(AnnotationBean currentBean : superBean.getAnnotations()) {
-				annotations.add(new AnnotationMutableSuperBeanImpl(currentBean));
-			}
+	public AnnotableMutableSuperObject(IAnnotableObject superBean) {
+		if(superBean.Annotations != null) {
+            Annotations = new HashSet<IAnnotationMutableSuperObject>();
+		    foreach (var annotationSuperObject in superBean.Annotations)
+		    {
+                Annotations.Add(new AnnotationMutableSuperBeanImpl(annotationSuperObject));
+		    }
+			
 		}
 	}
 
@@ -74,5 +80,5 @@ public abstract class AnnotableMutableSuperObject : IAnnotableMutableSuperObject
 	public AnnotableMutableSuperObject() {
 	}
 
-	public ISet<IAnnotationMutableSuperObject> Annotations { get; private set; }
+	public ISet<IAnnotationMutableSuperObject> Annotations { get; private set; } 
 }

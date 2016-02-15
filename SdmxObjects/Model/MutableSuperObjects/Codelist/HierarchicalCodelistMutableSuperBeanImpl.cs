@@ -27,29 +27,22 @@
  ******************************************************************************/
 
 using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
 using Xml.Schema.Linq;
 
-public class HierarchicalCodelistMutableSuperBeanImpl: MaintainableMutableSuperBeanImpl,HierarchicalCodelistMutableSuperBean {
-	private static long serialVersionUID = -2632900501883738769L;
-	private Set<HierarchyMutableSuperBean> hierarchies = new HashSet<HierarchyMutableSuperBean>();
-	
+public class HierarchicalCodelistMutableSuperBeanImpl: MaintainableMutableSuperBeanImpl,IHierarchicalCodelistMutableSuperObject {
 	
 	public HierarchicalCodelistMutableSuperBeanImpl() { }
 	
-	public HierarchicalCodelistMutableSuperBeanImpl(HierarchicalCodelistSuperBean hCodelist) {
-		super(hCodelist);
-		for(HierarchySuperBean<HierarchicalCodelistSuperBean> hSuperBean : hCodelist.getHierarchies()) {
-			this.hierarchies.add(new HierarchyMutableSuperBeanImpl(hSuperBean));
-		}
+	public HierarchicalCodelistMutableSuperBeanImpl(IHierarchicalCodelistSuperObject hCodelist):base(hCodelist) {
+        Hierarchies = new HashSet<IHierarchyMutableSuperObject>();
+	    foreach (var hierarchySuperObject in hCodelist.Hierarchies)
+	    {
+	        this.Hierarchies.Add(new HierarchyMutableSuperBeanImpl(hierarchySuperObject));
+	    }
+        
 	}
 
-	@Override
-	public Set<HierarchyMutableSuperBean> getHierarchies() {
-		return hierarchies;
-	}
-
-	@Override
-	public void setHierarchies(Set<HierarchyMutableSuperBean> hierarchies) {
-		this.hierarchies = hierarchies;
-	}	
+	public ISet<IHierarchyMutableSuperObject> Hierarchies { get; private set; }
 }

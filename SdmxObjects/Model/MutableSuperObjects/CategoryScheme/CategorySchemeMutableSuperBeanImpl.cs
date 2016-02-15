@@ -31,32 +31,24 @@
 
 using System.Collections.Generic;
 using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.CategoryScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
 
-public class CategorySchemeMutableSuperBeanImpl: MaintainableMutableSuperObject,ICategorySchemeMutableSuperObject {
-	private static long serialVersionUID = 1L;
-
-	private List<ICategoryMutableSuperObject> categories = new List<ICategoryMutableSuperObject>();
-
+public class CategorySchemeMutableSuperBeanImpl: MaintainableMutableSuperBeanImpl,ICategorySchemeMutableSuperObject {
 	
-	public CategorySchemeMutableSuperBeanImpl(CategorySchemeSuperBean categoryScheme) {
-		super(categoryScheme);
-		if(categoryScheme.getCategories() != null) {
-			for(CategorySuperBean currentBean : categoryScheme.getCategories()) {
-				categories.add(new CategoryMutableSuperBeanImpl(this, currentBean, null));
-			}
+	public CategorySchemeMutableSuperBeanImpl(ICategorySchemeSuperObject categoryScheme) :base(categoryScheme) {
+
+        Categories = new List<ICategoryMutableSuperObject>();
+
+        if(categoryScheme.Categories != null) {
+            foreach (var categoryMutableSuperObject in categoryScheme.Categories)
+            {
+                Categories.Add(new CategoryMutableSuperBeanImpl(this, categoryMutableSuperObject, null));
+            }
 		}
 	}
 	
 	public CategorySchemeMutableSuperBeanImpl() {
 	}
 
-	@Override
-	public List<CategoryMutableSuperBean> getCategories() {
-		return categories;
-	}
-
-	@Override
-	public void setCategories(List<CategoryMutableSuperBean> categories) {
-		this.categories = categories;
-	}
+    public IList<ICategoryMutableSuperObject> Categories { get; private set; }
 }

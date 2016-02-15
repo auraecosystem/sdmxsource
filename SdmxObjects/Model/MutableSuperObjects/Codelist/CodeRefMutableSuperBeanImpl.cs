@@ -25,48 +25,34 @@
  * Contributors:
  * Metadata Technology - initial API and implementation
  ******************************************************************************/
-public class CodeRefMutableSuperBeanImpl:IdentifiableMutableSuperBeanImpl, CodeRefMutableSuperBean  {
-	private static long serialVersionUID = -1845045383400597647L;
-	private CodeMutableBean code;
-	private MaintainableRefBean codelistRef;
-	private List<CodeRefMutableSuperBean> codeRefs = new ArrayList<CodeRefMutableSuperBean>();
-	
+
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+
+public class CodeRefMutableSuperBeanImpl:IdentifiableMutableSuperBeanImpl, ICodeRefMutableSuperObject  {
 	public CodeRefMutableSuperBeanImpl() { }
 	
-	public CodeRefMutableSuperBeanImpl(HierarchicalCodeSuperBean codeRefSuperBean) {
-		super(codeRefSuperBean);
-		code = new CodeMutableBeanImpl(codeRefSuperBean.getCode());
-		codelistRef = codeRefSuperBean.getCode().getMaintainableParent().asReference().getMaintainableReference();
-		for(HierarchicalCodeSuperBean currentCodeRef : codeRefSuperBean.getCodeRefs()) {
-			codeRefs.add(new CodeRefMutableSuperBeanImpl(currentCodeRef));
-		}
+	public CodeRefMutableSuperBeanImpl(IHierarchicalCodeSuperObject codeRefSuperBean) :base(codeRefSuperBean){
+        Code = new CodeMutableCore(codeRefSuperBean.Code);
+		CodelistRef = codeRefSuperBean.Code.MaintainableParent.AsReference.MaintainableReference;
+        CodeRefs = new List<ICodeRefMutableSuperObject>();
+        foreach (var hierarchicalCodeSuperObject in codeRefSuperBean.CodeRefs)
+	    {
+	        CodeRefs.Add(new CodeRefMutableSuperBeanImpl(hierarchicalCodeSuperObject));
+	    }
 	}
 
-	public MaintainableRefBean getCodelistRef() {
-		return codelistRef;
-	}
-
-	public void setCodelistRef(MaintainableRefBean codelistRef) {
-		this.codelistRef = codelistRef;
-	}
-
-	@Override
-	public CodeMutableBean getCode() {
-		return code;
-	}
-
-	@Override
-	public void setCode(CodeMutableBean code) {
-		this.code = code;
-	}
-
-	@Override
-	public List<CodeRefMutableSuperBean> getCodeRefs() {
-		return codeRefs;
-	}
-
-	@Override
-	public void setCodeRefs(List<CodeRefMutableSuperBean> codeRefs) {
-		this.codeRefs = codeRefs;
-	}
+    /// <summary>
+    /// Gets or sets the codelist reference.
+    /// </summary>
+    /// <value>
+    /// The codelist reference.
+    /// </value>
+    public IMaintainableRefObject CodelistRef { get; set; }
+    public ICodeMutableObject Code { get; set; }
+    public IList<ICodeRefMutableSuperObject> CodeRefs { get; private set; }
 }

@@ -25,11 +25,13 @@
  * Contributors:
  * Metadata Technology - initial API and implementation
  ******************************************************************************/
-public class PrimaryMeasureMutableSuperBeanImpl extends ComponentMutableSuperBeanImpl implements PrimaryMeasureMutableSuperBean {
-	private static long serialVersionUID = 1L;
 
-	public PrimaryMeasureMutableSuperBeanImpl(PrimaryMeasureSuperBean primaryMeasureBean) {
-		super(primaryMeasureBean);
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+
+public class PrimaryMeasureMutableSuperBeanImpl : ComponentMutableSuperBeanImpl , IPrimaryMeasureMutableSuperObject {
+
+	public PrimaryMeasureMutableSuperBeanImpl(IPrimaryMeasureSuperObject primaryMeasureBean) :base(primaryMeasureBean) {
 	}
 
 	public PrimaryMeasureMutableSuperBeanImpl() {

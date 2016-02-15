@@ -28,31 +28,21 @@
 /**
  * 
  */
-public class DataflowMutableSuperBeanImpl extends MaintainableMutableSuperBeanImpl implements DataflowMutableSuperBean {
 
-	private static final long serialVersionUID = 1L;
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
 
-	private DataStructureMutableSuperBean keyFamily;
-	
-	
-	public DataflowMutableSuperBeanImpl(DataflowSuperBean dataflow) {
-		super(dataflow);
+public class DataflowMutableSuperBeanImpl : MaintainableMutableSuperBeanImpl, IDataflowMutableSuperObject {
+
+	public DataflowMutableSuperBeanImpl(IDataflowSuperObject dataflow):base(dataflow) {
 		
-		if(dataflow.getDataStructure() != null) {
-			this.keyFamily = new DataStructureMutableSuperBeanImpl(dataflow.getDataStructure());
+		if(dataflow.DataStructure != null) {
+			this.DataStructure = new DataStructureMutableSuperBeanImpl(dataflow.DataStructure);
 		}
 	}
 	
 	public DataflowMutableSuperBeanImpl() {
 	}
 
-	@Override
-	public DataStructureMutableSuperBean getDataStructure() {
-		return keyFamily;
-	}
-
-	@Override
-	public void setDataStructure(DataStructureMutableSuperBean keyFamily) {
-		this.keyFamily = keyFamily;
-	}
+    public IDataStructureMutableSuperObject DataStructure { get; set; }
 }

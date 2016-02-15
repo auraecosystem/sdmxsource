@@ -26,46 +26,25 @@
  * Metadata Technology - initial API and implementation
  ******************************************************************************/
 
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 
-public abstract class ComponentMutableSuperBeanImpl extends IdentifiableMutableSuperBeanImpl implements ComponentMutableSuperBean {
+public abstract class ComponentMutableSuperBeanImpl : IdentifiableMutableSuperBeanImpl, IComponentMutableSuperObject {
 
-	private static long serialVersionUID = 1L;
-	private ICodelistMutableSuperObject codelistBean; 
-	private IConceptMutableSuperObject conceptSuperBean;
-	
-	public ComponentMutableSuperBeanImpl(ComponentSuperBean componentBean) {
-		super(componentBean);
+	public ComponentMutableSuperBeanImpl(IComponentSuperObject componentBean) : base(componentBean){
 		
-		if(componentBean.getCodelist(false) != null) {
-			this.codelistBean = new CodelistMutableSuperBeanImpl(componentBean.getCodelist(false));
+		if(componentBean.GetCodelist(false) != null) {
+            CodelistObject = new CodelistMutableSuperObject(componentBean.GetCodelist(false));
 		}
-		if(componentBean.getConcept() != null) {
-			this.conceptSuperBean = new ConceptMutableSuperBeanImpl(componentBean.getConcept());
+		if(componentBean.Concept != null) {
+            ConceptSuperObject = new ConceptMutableSuperBeanImpl(componentBean.Concept);
 		}
 	}
-	
+
 	public ComponentMutableSuperBeanImpl() {
 	}
-
-	@Override
-	public CodelistMutableSuperBean getCodelistBean() {
-		return codelistBean;
-	}
-
-	@Override
-	public void setCodelistBean(CodelistMutableSuperBean codelistBean) {
-		this.codelistBean = codelistBean;
-	}
-
-	@Override
-	public ConceptMutableSuperBean getConceptSuperBean() {
-		return conceptSuperBean;
-	}
-
-	@Override
-	public void setConceptSuperBean(ConceptMutableSuperBean conceptSuperBean) {
-		this.conceptSuperBean = conceptSuperBean;
-	}
+public ICodelistMutableSuperObject CodelistObject { get; set; }
+    public IConceptMutableSuperObject ConceptSuperObject { get; set; }
 }

@@ -28,78 +28,74 @@
 
 using System;
 using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 
-public class NameableMutableSuperBeanImpl : IdentifiableMutableSuperObject,INameableMutableSuperObject {
-	private static long serialVersionUID = 1L;
-	private List<TextTypeWrapperMutableBean> descriptions = new ArrayList<TextTypeWrapperMutableBean>(); 
-	private List<TextTypeWrapperMutableBean> names = new ArrayList<TextTypeWrapperMutableBean>(); 
-
+public class NameableMutableSuperBeanImpl : IdentifiableMutableSuperBeanImpl,INameableMutableSuperObject {
 	
-	public NameableMutableSuperBeanImpl(NameableSuperBean identifiable) {
-		super(identifiable);
+    public NameableMutableSuperBeanImpl(INameableSuperObject identifiable):base(identifiable) {
 		//HACK This is a hack
-		if(identifiable.getDescriptions() != null) {
-			for (Locale locale : identifiable.getDescriptions().keySet()) {
-				TextTypeWrapperMutableBean mBean = new TextTypeWrapperMutableBeanImpl();
-				mBean.setLocale(locale.getLanguage());
-				mBean.setValue(identifiable.getDescriptions().get(locale));
-				descriptions.add(mBean);
-			}
+        Descriptions = new List<ITextTypeWrapperMutableObject>();
+        Names = new List<ITextTypeWrapperMutableObject>();
+		if(identifiable.Descriptions != null) {
+
+		    foreach (var culture in identifiable.Descriptions.Keys)
+		    {
+		        var mBean = new TextTypeWrapperMutableCore();
+				mBean.Locale= culture.TwoLetterISOLanguageName;
+				mBean.Value = identifiable.Descriptions[culture];
+				Descriptions.Add(mBean);
+		    }
 		}
-		if(identifiable.getNames() != null) {
-			for (Locale locale : identifiable.getNames().keySet()) {
-				TextTypeWrapperMutableBean mBean = new TextTypeWrapperMutableBeanImpl();
-				mBean.setLocale(locale.getLanguage());
-				mBean.setValue(identifiable.getNames().get(locale));
-				names.add(mBean);
-			}
+		if(identifiable.Names != null) {
+
+		    foreach (var cultureInfo in identifiable.Names.Keys)
+		    {
+		        var mBean = new TextTypeWrapperMutableCore();
+				mBean.Locale = cultureInfo.TwoLetterISOLanguageName;
+				mBean.Value = identifiable.Names[cultureInfo];
+				Names.Add(mBean);
+		    }
 		}
 	}
 	
-	public NameableMutableSuperBeanImpl(NameableBean identifiable) {
-		super(identifiable);
-		if(identifiable.getDescription() != null) {
-			for (TextTypeWrapper currentTextType : identifiable.getDescriptions()) {
-				descriptions.add(new TextTypeWrapperMutableBeanImpl(currentTextType));
-			}
+	public NameableMutableSuperBeanImpl(INameableObject identifiable) : base(identifiable) {
+		if(identifiable.Description != null) {
+            Descriptions = new List<ITextTypeWrapperMutableObject>();
+            Names = new List<ITextTypeWrapperMutableObject>();
+
+		    foreach (var textTypeWrapper in identifiable.Descriptions)
+		    {
+		        Descriptions.Add(new TextTypeWrapperMutableCore(textTypeWrapper));
+		    }
 		}
-		if(identifiable.getName() != null) {
-			for (TextTypeWrapper currentTextType : identifiable.getNames()) {
-				names.add(new TextTypeWrapperMutableBeanImpl(currentTextType));
-			}
+		if(identifiable.Name != null) {
+		    foreach (var textTypeWrapper in identifiable.Names)
+		    {
+		        Names.Add(new TextTypeWrapperMutableCore(textTypeWrapper));
+		    }
 		}	
 	}
 	
 	public NameableMutableSuperBeanImpl() {
-		
+        Descriptions = new List<ITextTypeWrapperMutableObject>();
+        Names = new List<ITextTypeWrapperMutableObject>();
 	}
 	
-	public String getName() {
-		if(names != null && names.size() > 0) {
-			return names.get(0).getValue();
-		}
-		return null;
+	public string Name {
+	    get
+	    {
+	        if (Names != null && Names.Count > 0)
+	        {
+	            return Names[0].Value;
+	        }
+	        return null;
+	    }
 	}
 
-	@Override
-	public List<TextTypeWrapperMutableBean> getDescriptions() {
-		return descriptions;
-	}
-
-	@Override
-	public void setDescriptions(List<TextTypeWrapperMutableBean> descriptions) {
-		this.descriptions = descriptions;
-	}
-
-	@Override
-	public List<TextTypeWrapperMutableBean> getNames() {
-		return names;
-	}
-
-	@Override
-	public void setNames(List<TextTypeWrapperMutableBean> names) {
-		this.names = names;
-	}
-
+	public IList<ITextTypeWrapperMutableObject> Descriptions { get; private set; }
+    public IList<ITextTypeWrapperMutableObject> Names { get; private set; }
 }

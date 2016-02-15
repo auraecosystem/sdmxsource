@@ -39,8 +39,9 @@ public class HierarchicalCodelistSuperBeanImpl:MaintainableSuperBeanImpl,IHierar
 	
 	
 	public HierarchicalCodelistSuperBeanImpl(IHierarchicalCodelistObject hcl, 
-											 List<ICodelistObject> referencedCodelists) :base(hcl){
-        Hierarchies = new HashSet<>();
+											 List<ICodelistObject> referencedCodelists) :base(hcl)
+    {
+        //Hierarchies = new HashSet<IHierarchicalCodelistSuperObject>();
 	    foreach (var hierarchy in hcl.Hierarchies)
 	    {
 	        Hierarchies.Add(new HierarchySuperBeanImpl(hierarchy, this, referencedCodelists));
@@ -62,5 +63,5 @@ public class HierarchicalCodelistSuperBeanImpl:MaintainableSuperBeanImpl,IHierar
         }
     }
 
-    public IHierarchySuperObjectSet<IHierarchicalCodelistSuperObject> Hierarchies { get; private set; }
+    public  IHierarchySuperObjectSet<IHierarchicalCodelistSuperObject> Hierarchies { get; private set; }
 }

@@ -25,16 +25,14 @@
  * Contributors:
  * Metadata Technology - initial API and implementation
  ******************************************************************************/
-public class GroupMutableSuperBeanImpl extends IdentifiableMutableSuperBeanImpl implements GroupMutableSuperBean  {
-	private static final long serialVersionUID = 5282160962223299927L;
 
-	//	private String attachmentConstraintRef;
-//	private List<TextTypeWrapper> description;
-//	private List<DimensionSuperBean> dimension = new ArrayList<DimensionSuperBean>();
-//	private String id;
+using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+
+public class GroupMutableSuperBeanImpl : IdentifiableMutableSuperBeanImpl , IGroupMutableSuperObject  {
+	
 	//TODO implement
-	public GroupMutableSuperBeanImpl(GroupSuperBean group) {
-		super(group);
+	public GroupMutableSuperBeanImpl(IGroupSuperObject group):base(group) {
 	}
 
 	public GroupMutableSuperBeanImpl() {

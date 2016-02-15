@@ -26,76 +26,47 @@
  * Metadata Technology - initial API and implementation
  ******************************************************************************/
 
-using System;
-using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
 using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 
-public abstract class MaintainableMutableSuperBeanImpl : NameableMutableSuperObject , IMaintainableMutableSuperObject {
-	private static long serialVersionUID = 1L;
+public abstract class MaintainableMutableSuperBeanImpl : NameableMutableSuperBeanImpl, IMaintainableMutableSuperObject
+{
+    public MaintainableMutableSuperBeanImpl(IMaintainableSuperObject maintainable) : base(maintainable)
+    {
+        AgencyId = maintainable.AgencyId;
+        Version = maintainable.Version;
+        Final = maintainable.Final;
+    }
 
-	private String agencyId;
-	private String version;
-	private bool isFinal;
-	private bool isStub;
-	
-	public MaintainableMutableSuperBeanImpl(IMaintainableSuperObject maintainable) {
-		super(maintainable);
-		this.agencyId = maintainable.getAgencyId();
-		this.version = maintainable.getVersion();
-		this.isFinal = maintainable.isFinal();	
-	}
-	
-	public MaintainableMutableSuperBeanImpl(MaintainableObject maintainable) {
-		super(maintainable);
-		this.agencyId = maintainable.AgencyId;
-		this.version = maintainable.getVersion();
-		this.isFinal = maintainable.isFinal().isTrue();		
-	}
-	
-	public MaintainableMutableSuperBeanImpl() {
-	}
+    public MaintainableMutableSuperBeanImpl(IMaintainableObject maintainable) : base(maintainable)
+    {
+        AgencyId = maintainable.AgencyId;
+        Version = maintainable.Version;
+        Final = maintainable.IsFinal.IsTrue;
+    }
 
-	@Override
-	public String getAgencyId() {
-		return agencyId;
-	}
+    public MaintainableMutableSuperBeanImpl()
+    {
+    }
 
-	@Override
-	public void setAgencyId(String agencyId) {
-		this.agencyId = agencyId;
-	}
+    /// <summary>
+    ///     Gets or sets a value indicating whether this instance is stub.
+    /// </summary>
+    /// <value>
+    ///     <c>true</c> if this instance is stub; otherwise, <c>false</c>.
+    /// </value>
+    public bool IsStub { get; set; }
 
-	@Override
-	public String getVersion() {
-		return version;
-	}
+    /// <summary>
+    ///     Gets or sets a value indicating whether this <see cref="MaintainableMutableSuperBeanImpl" /> is final.
+    /// </summary>
+    /// <value>
+    ///     <c>true</c> if final; otherwise, <c>false</c>.
+    /// </value>
+    public bool Final { get; set; }
 
-	@Override
-	public void setVersion(String version) {
-		this.version = version;
-	}
-
-	@Override
-	public boolean isFinal() {
-		return isFinal;
-	}
-	
-	public boolean getFinal() {
-		return isFinal;
-	}
-
-	@Override
-	public void setFinal(boolean isFinal) {
-		this.isFinal = isFinal;
-	}
-
-	public boolean isStub() {
-		return isStub;
-	}
-
-	public void setStub(boolean isStub) {
-		this.isStub = isStub;
-	}
-
+    public string AgencyId { get; set; }
+    public bool IsFinal { get; set; }
+    public string Version { get; set; }
 }
