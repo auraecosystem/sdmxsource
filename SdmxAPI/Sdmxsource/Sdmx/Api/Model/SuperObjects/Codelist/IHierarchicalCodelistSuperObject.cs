@@ -27,6 +27,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using System.Collections.Generic;
+
 namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist
 {
     #region Using directives
@@ -50,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist
         ///     Gets the set of hierarchies that this hierarchical codelist
         ///     has reference to
         /// </summary>
-        IHierarchySuperObjectSet<IHierarchicalCodelistSuperObject> Hierarchies { get; }
+        ISet<IHierarchySuperObject<IHierarchicalCodelistSuperObject>> Hierarchies { get; }
 
         #endregion
     }

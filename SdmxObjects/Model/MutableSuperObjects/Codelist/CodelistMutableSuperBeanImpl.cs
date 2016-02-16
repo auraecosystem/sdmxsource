@@ -32,26 +32,36 @@
 using System.Collections.Generic;
 using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
-public class CodelistMutableSuperObject: MaintainableMutableSuperBeanImpl, ICodelistMutableSuperObject {
+namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
+{
+    /// <summary>
+    /// CodelistMutableSuperObject
+    /// </summary>
+    public class CodelistMutableSuperObject: MaintainableMutableSuperObject, ICodelistMutableSuperObject {
 
-	private static long serialVersionUID = 1L;
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CodelistMutableSuperObject"/> class.
+        /// </summary>
+        /// <param name="codelist">The codelist.</param>
+        public CodelistMutableSuperObject(ICodelistSuperObject codelist) :base(codelist) {
+            if(codelist.Codes != null) {
+                Codes = new List<ICodeMutableSuperObject>();
+                foreach (var codeSuperObject in codelist.Codes)
+                {
+                    Codes.Add(new CodeMutableSuperObject(this, codeSuperObject, null));
+                }
+            }
+        }
 
-	private List<ICodeMutableSuperObject> codes = new List<ICodeMutableSuperObject>();
-	
-	
-	public CodelistMutableSuperObject(ICodelistSuperObject codelist) :base(codelist) {
-		if(codelist.Codes != null) {
-		    foreach (var codeSuperObject in codelist.Codes)
-		    {
-		        codes.Add(new CodeMutableSuperBeanImpl(this, codeSuperObject, null));
-		    }
-		}
-	}
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CodelistMutableSuperObject"/> class.
+        /// </summary>
+        public CodelistMutableSuperObject()
+        {
+        }
 
-    public CodelistMutableSuperObject()
-    {
-	}
-
-	public IList<ICodeMutableSuperObject> Codes { get; private set; }
+        public IList<ICodeMutableSuperObject> Codes { get; private set; }
+    }
 }

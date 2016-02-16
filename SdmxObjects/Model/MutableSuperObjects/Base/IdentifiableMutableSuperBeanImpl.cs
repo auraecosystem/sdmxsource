@@ -33,6 +33,7 @@ using System;
 using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
 public class IdentifiableMutableSuperBeanImpl : AnnotableMutableSuperObject, IIdentifiableMutableSuperObject
 {

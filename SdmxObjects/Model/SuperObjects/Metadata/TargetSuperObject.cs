@@ -40,7 +40,10 @@ using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
  */
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 {
-    class TargetSuperObject : SuperObject, ITargetSuperObject
+    /// <summary>
+    /// TargetSuperObject
+    /// </summary>
+    public class TargetSuperObject : SuperObject, ITargetSuperObject
     {
         #region Fields
 

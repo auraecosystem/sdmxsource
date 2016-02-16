@@ -40,45 +40,50 @@ using System.Collections.Generic;
 using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
-public abstract class AnnotableMutableSuperObject : IAnnotableMutableSuperObject  {
-
+namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
+{
     /// <summary>
-    /// Initializes a new instance of the <see cref="AnnotableMutableSuperObject"/> class.
+    /// AnnotableMutableSuperObject
     /// </summary>
-    /// <param name="superBean">The super bean.</param>
-    public AnnotableMutableSuperObject(IAnnotableSuperObject superBean)
-    {
-		if(superBean.Annotations != null) {
-            Annotations = new HashSet<IAnnotationMutableSuperObject>();
-		    foreach (var annotation in superBean.Annotations)
-		    {
-                Annotations.Add(new AnnotationMutableSuperBeanImpl(annotation));
-		    }
-		}
-	}
+    public abstract class AnnotableMutableSuperObject : IAnnotableMutableSuperObject  {
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="AnnotableMutableSuperObject"/> class.
-    /// </summary>
-    /// <param name="superBean">The super bean.</param>
-	public AnnotableMutableSuperObject(IAnnotableObject superBean) {
-		if(superBean.Annotations != null) {
-            Annotations = new HashSet<IAnnotationMutableSuperObject>();
-		    foreach (var annotationSuperObject in superBean.Annotations)
-		    {
-                Annotations.Add(new AnnotationMutableSuperBeanImpl(annotationSuperObject));
-		    }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AnnotableMutableSuperObject"/> class.
+        /// </summary>
+        /// <param name="superBean">The super bean.</param>
+        public AnnotableMutableSuperObject(IAnnotableSuperObject superBean)
+        {
+            if(superBean.Annotations != null) {
+                Annotations = new HashSet<IAnnotationMutableSuperObject>();
+                foreach (var annotation in superBean.Annotations)
+                {
+                    Annotations.Add(new AnnotationMutableSuperObject(annotation));
+                }
+            }
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AnnotableMutableSuperObject"/> class.
+        /// </summary>
+        /// <param name="superBean">The super bean.</param>
+        public AnnotableMutableSuperObject(IAnnotableObject superBean) {
+            if(superBean.Annotations != null) {
+                Annotations = new HashSet<IAnnotationMutableSuperObject>();
+                foreach (var annotationSuperObject in superBean.Annotations)
+                {
+                    Annotations.Add(new AnnotationMutableSuperObject(annotationSuperObject));
+                }
 			
-		}
-	}
+            }
+        }
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="AnnotableMutableSuperObject"/> class.
-    /// </summary>
-	public AnnotableMutableSuperObject() {
-	}
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AnnotableMutableSuperObject"/> class.
+        /// </summary>
+        public AnnotableMutableSuperObject() {
+        }
 
-	public ISet<IAnnotationMutableSuperObject> Annotations { get; private set; } 
+        public ISet<IAnnotationMutableSuperObject> Annotations { get; private set; } 
+    }
 }

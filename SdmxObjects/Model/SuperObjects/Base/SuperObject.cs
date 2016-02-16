@@ -61,7 +61,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             get { return _builtFrom; }
         }
 
-        public ISet<IMaintainableObject> CompositeObjects
+        public virtual ISet<IMaintainableObject> CompositeObjects
         {
             get { return new HashSet<IMaintainableObject>(); }
         }

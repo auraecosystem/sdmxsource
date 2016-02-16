@@ -38,7 +38,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
     /// <summary>
     ///     NameableSuperBeanImpl
     /// </summary>
-    public abstract class NameableSuperBeanImpl : IdentifiableSuperBeanImpl, INameableSuperObject
+    public abstract class NameableSuperBeanImpl : IdentifiableSuperObject, INameableSuperObject
     {
         private static long serialVersionUID = 1L;
 
