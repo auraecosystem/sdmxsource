@@ -42,7 +42,10 @@ using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
 {
-    class DimensionSuperObject : ComponentSuperObject, IDimensionSuperObject
+    /// <summary>
+    /// DimensionSuperObject
+    /// </summary>
+    public class DimensionSuperObject : ComponentSuperObject, IDimensionSuperObject
     {
         #region Fields
 

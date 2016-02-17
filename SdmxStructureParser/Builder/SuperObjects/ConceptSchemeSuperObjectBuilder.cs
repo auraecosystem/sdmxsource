@@ -1,0 +1,107 @@
+/*******************************************************************************
+ * Copyright (c) 2013 Metadata Technology Ltd.
+ *  
+ * All rights reserved. This program and the accompanying materials are made 
+ * available under the terms of the GNU Lesser General Public License v 3.0 
+ * which accompanies this distribution, and is available at
+ * http://www.gnu.org/licenses/lgpl.html
+ * 
+ * This file is part of the SDMX Component Library.
+ * 
+ * The SDMX Component Library is free software: you can redistribute it and/or 
+ * modify it under the terms of the GNU Lesser General Public License as
+ * published by the Free Software Foundation, either version 3 of the License,
+ * or (at your option) any later version.
+ * 
+ * The SDMX Component Library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of 
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser 
+ * General Public License for more details.
+ * 
+ * You should have received a copy of the GNU Lesser General Public License 
+ * along with The SDMX Component Library If not, see 
+ * http://www.gnu.org/licenses/lgpl.
+ * 
+ * Contributors:
+ * Metadata Technology - initial API and implementation
+ ******************************************************************************/
+
+using System.Collections.Generic;
+using Org.Sdmxsource.Sdmx.Api.Exception;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
+using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme;
+
+namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
+{
+    /// <summary>
+    /// ConceptSchemeSuperObjectBuilder
+    /// </summary>
+    public class ConceptSchemeSuperObjectBuilder : StructureBuilder<IConceptSchemeSuperObject, IConceptSchemeObject> {
+	
+        //@Autowired
+        private CodelistSuperBeanBuilder _codelistSuperBeanBuilder;
+
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ConceptSchemeSuperObjectBuilder"/> class.
+        /// </summary>
+        /// <param name="codelistSuperBeanBuilder">The codelist super bean builder.</param>
+        public ConceptSchemeSuperObjectBuilder(CodelistSuperBeanBuilder codelistSuperBeanBuilder)
+        {
+            _codelistSuperBeanBuilder = codelistSuperBeanBuilder;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ConceptSchemeSuperObjectBuilder"/> class.
+        /// </summary>
+        public ConceptSchemeSuperObjectBuilder():this(new CodelistSuperBeanBuilder())
+        {
+        }
+
+        public IConceptSchemeSuperObject Build(IConceptSchemeObject buildFrom, 
+            ISdmxObjectRetrievalManager retrievalManager,
+            ISuperObjects existingBeans) {
+            if(existingBeans == null) {
+                existingBeans = new Util.Objects.Container.SuperObjects();
+            }
+            var superBeanRetrievalManager = new InMemorySdmxSuperObjectRetrievalManager(existingBeans);
+		
+            var codelistMap = new Dictionary<IConceptObject, ICodelistSuperObject>();
+            foreach (var conceptObject in buildFrom.Items)
+            {
+                if(conceptObject.CoreRepresentation != null && conceptObject.CoreRepresentation.Representation != null) {
+                    var codelistRef = conceptObject.CoreRepresentation.Representation;
+				
+                    var codelistSuperBean = superBeanRetrievalManager.GetCodelistSuperBean(codelistRef);
+                    if(codelistSuperBean == null) {
+                        var codelist = retrievalManager.GetIdentifiableObject<ICodelistObject>(codelistRef);
+                        codelistSuperBean = _codelistSuperBeanBuilder.Build(codelist);
+                        existingBeans.AddCodelist(codelistSuperBean);
+                        if(codelistSuperBean == null) {
+                            throw new CrossReferenceException(conceptObject.CoreRepresentation.Representation);
+                        }
+                    } 
+				
+                    codelistMap.Add(conceptObject, codelistSuperBean);
+                }
+            }
+
+            return new ConceptSchemeSuperObject(buildFrom, codelistMap);
+            }
+	
+        //Spring Controlled
+        /// <summary>
+        /// Sets the codelist super bean builder.
+        /// </summary>
+        /// <param name="codelistSuperBeanBuilder">The codelist super bean builder.</param>
+        public void SetCodelistSuperBeanBuilder(CodelistSuperBeanBuilder codelistSuperBeanBuilder) {
+            this._codelistSuperBeanBuilder = codelistSuperBeanBuilder;
+        }
+    }
+}

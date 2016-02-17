@@ -43,7 +43,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
     /// </summary>
     /// <seealso cref="MaintainableSuperObject" />
     /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure.IDataflowSuperObject" />
-    class DataflowSuperObject : MaintainableSuperObject, IDataflowSuperObject
+    public class DataflowSuperObject : MaintainableSuperObject, IDataflowSuperObject
     {
         #region Fields
 

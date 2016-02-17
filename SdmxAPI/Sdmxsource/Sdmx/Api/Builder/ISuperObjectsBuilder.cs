@@ -51,10 +51,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
         /// <param name="buildFrom">
         /// The source SDMX Object
         /// </param>
-        /// <param name="exitingObjects">
+        /// <param name="existingObjects">
         /// if any super objects exist then they should be passed in here in order to reuse - new objects will be added to this container
         /// </param>
-        /// <param name="objectRetrievalManager">The Retrieval Manager
+        /// <param name="retrievalManager">The Retrieval Manager
         /// </param>
         /// <returns>
         /// The <see cref="ISuperObjects"/> .
@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
         /// <exception cref="SdmxException">
         /// Could not build object
         /// </exception>
-        ISuperObjects Build(ISdmxObjects buildFrom, ISuperObjects exitingObjects, ISdmxObjectRetrievalManager objectRetrievalManager);
+        ISuperObjects Build(ISdmxObjects buildFrom, ISuperObjects existingObjects, ISdmxObjectRetrievalManager retrievalManager);
 
         #endregion
     }

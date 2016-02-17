@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             this._superObjects = superObjects;
             if (superObjects == null)
             {
-                this._superObjects = new SuperObjectImpl();
+                this._superObjects = new SuperObjects();
             }
         }
 

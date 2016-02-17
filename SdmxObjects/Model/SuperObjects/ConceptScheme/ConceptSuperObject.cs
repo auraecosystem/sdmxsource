@@ -36,7 +36,7 @@ using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
 {
-    class ConceptSuperObject : NameableSuperBeanImpl, IConceptSuperObject
+    public class ConceptSuperObject : NameableSuperBeanImpl, IConceptSuperObject
     {
         #region Fields
 

@@ -1,0 +1,121 @@
+/*******************************************************************************
+ * Copyright (c) 2013 Metadata Technology Ltd.
+ *  
+ * All rights reserved. This program and the accompanying materials are made 
+ * available under the terms of the GNU Lesser General Public License v 3.0 
+ * which accompanies this distribution, and is available at
+ * http://www.gnu.org/licenses/lgpl.html
+ * 
+ * This file is part of the SDMX Component Library.
+ * 
+ * The SDMX Component Library is free software: you can redistribute it and/or 
+ * modify it under the terms of the GNU Lesser General Public License as
+ * published by the Free Software Foundation, either version 3 of the License,
+ * or (at your option) any later version.
+ * 
+ * The SDMX Component Library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of 
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser 
+ * General Public License for more details.
+ * 
+ * You should have received a copy of the GNU Lesser General Public License 
+ * along with The SDMX Component Library If not, see 
+ * http://www.gnu.org/licenses/lgpl.
+ * 
+ * Contributors:
+ * Metadata Technology - initial API and implementation
+ ******************************************************************************/
+/**
+ * Build a project specific DataStructure model object from a KeyFamilyType XMLBean 
+ */
+
+using System.Collections.Generic;
+using log4net;
+using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure;
+
+namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
+{
+    /// <summary>
+    ///     DataStructureSuperObjectBuilder
+    /// </summary>
+    public class DataStructureSuperObjectBuilder : StructureBuilder<IDataStructureSuperObject, IDataStructureObject>
+    {
+        private static readonly ILog _log = LogManager.GetLogger(typeof (DataStructureSuperObjectBuilder));
+
+        //@Autowired
+        private readonly AttributeSuperObjectBuilder _attributeSuperObjectBuilder;
+        //@Autowired
+        private readonly DimensionSuperObjectBuilder _dimensionSuperObjectBuilder;
+        //@Autowired
+        private readonly PrimaryMeasureSuperObjectBuilder _primaryMeasureSuperObjectBuilder;
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="DataStructureSuperObjectBuilder" /> class.
+        /// </summary>
+        /// <param name="attributeSuperObjectBuilder">The attribute super object builder.</param>
+        /// <param name="dimensionSuperObjectBuilder">The dimension super object builder.</param>
+        /// <param name="primaryMeasureSuperObjectBuilder">The primary measure super object builder.</param>
+        public DataStructureSuperObjectBuilder(AttributeSuperObjectBuilder attributeSuperObjectBuilder,
+            DimensionSuperObjectBuilder dimensionSuperObjectBuilder,
+            PrimaryMeasureSuperObjectBuilder primaryMeasureSuperObjectBuilder)
+        {
+            _attributeSuperObjectBuilder = attributeSuperObjectBuilder;
+            _dimensionSuperObjectBuilder = dimensionSuperObjectBuilder;
+            _primaryMeasureSuperObjectBuilder = primaryMeasureSuperObjectBuilder;
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="DataStructureSuperObjectBuilder" /> class.
+        /// </summary>
+        public DataStructureSuperObjectBuilder()
+            : this(
+                new AttributeSuperObjectBuilder(), new DimensionSuperObjectBuilder(),
+                new PrimaryMeasureSuperObjectBuilder())
+        {
+        }
+
+
+        /**
+	 * Build the DataStructure from an KeyFamilyType XML Bean
+	 * @param KeyFamilyType the bean to build the DataStructure from
+	 */
+
+        public IDataStructureSuperObject Build(IDataStructureObject buildFrom,
+            ISdmxObjectRetrievalManager retrievalManager,
+            ISuperObjects existingBeans)
+        {
+            if (existingBeans == null)
+            {
+                existingBeans = new Util.Objects.Container.SuperObjects();
+            }
+            _log.Debug("Build KeyFamilySuperBean SuperBean");
+            var attributes = new List<IAttributeSuperObject>();
+            var dimensions = new List<IDimensionSuperObject>();
+
+
+            foreach (var dimension in buildFrom.GetDimensions())
+            {
+                _log.Debug("Build Dimension: " + dimension.Urn);
+                dimensions.Add(_dimensionSuperObjectBuilder.Build(dimension, retrievalManager, existingBeans));
+            }
+
+            foreach (var attribute in buildFrom.Attributes)
+            {
+                _log.Debug("Build Attribute: " + attribute.Urn);
+                attributes.Add(_attributeSuperObjectBuilder.Build(attribute, retrievalManager, existingBeans));
+            }
+            IPrimaryMeasureSuperObject primaryMeasure = null;
+            if (buildFrom.PrimaryMeasure != null)
+            {
+                _log.Debug("Build Measure: " + buildFrom.PrimaryMeasure.Urn);
+                primaryMeasure = _primaryMeasureSuperObjectBuilder.Build(buildFrom.PrimaryMeasure, retrievalManager,
+                    existingBeans);
+            }
+            return new DataStructureSuperObject(buildFrom, dimensions, attributes, primaryMeasure);
+        }
+    }
+}

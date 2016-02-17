@@ -27,6 +27,9 @@
 //     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
+
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+
 namespace Org.Sdmxsource.Sdmx.Api.Builder
 {
     #region Using directives
@@ -48,7 +51,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
     /// corresponding object (from)
     /// </typeparam>
     public interface ISuperObjectBuilder<out TOutput, in TInput>
-        where TOutput : ISuperObject where TInput : ISdmxObject
+        where TOutput : ISuperObject
+        where TInput : ISdmxObject
     {
         #region Public Methods and Operators
 

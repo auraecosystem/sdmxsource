@@ -44,7 +44,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
     /// </summary>
     /// <seealso cref="MaintainableSuperObject" />
     /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure.IDataStructureSuperObject" />
-    class DataStructureSuperObject : MaintainableSuperObject, IDataStructureSuperObject
+    public class DataStructureSuperObject : MaintainableSuperObject, IDataStructureSuperObject
     {
         #region Fields
 

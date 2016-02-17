@@ -1,5 +1,5 @@
 ﻿// -----------------------------------------------------------------------
-// <copyright file="SuperObjectImpl.cs" company="EUROSTAT">
+// <copyright file="SuperObjects.cs" company="EUROSTAT">
 //   Date Created : 2013-05-31
 //   Copyright (c) 2012, 2015 by the European Union. 
 // 
@@ -51,7 +51,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
     /// <summary>
     /// TODO
     /// </summary>
-    public class SuperObjectImpl : ISuperObjects
+    public class SuperObjects : ISuperObjects
     {
         #region Fields
 
@@ -106,17 +106,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SuperObjectImpl" /> class.
+        /// Initializes a new instance of the <see cref="SuperObjects" /> class.
         /// </summary>
-	    public SuperObjectImpl() {}
+	    public SuperObjects() {}
 	
         /// <summary>
-        /// Initializes a new instance of the <see cref="SuperObjectImpl" /> class.
+        /// Initializes a new instance of the <see cref="SuperObjects" /> class.
         /// </summary>
         /// <param name="maintainables">
         /// The maintainables.
         /// </param>
-	    public SuperObjectImpl(IEnumerable<IMaintainableSuperObject> maintainables) 
+	    public SuperObjects(IEnumerable<IMaintainableSuperObject> maintainables) 
         {
 
 		    if(maintainables != null) 
@@ -164,12 +164,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 	    }
 	    
 	    /// <summary>
-	    /// Initializes a new instance of the <see cref="SuperObjectImpl" /> class.
+	    /// Initializes a new instance of the <see cref="SuperObjects" /> class.
 	    /// </summary>
 	    /// <param name="superObjects">
 	    /// The objects base
 	    /// </param>
-	    public SuperObjectImpl(params ISuperObjects[] superObjects) 
+	    public SuperObjects(params ISuperObjects[] superObjects) 
         {
 		    foreach(ISuperObjects currentObjectBase in superObjects) 
             {

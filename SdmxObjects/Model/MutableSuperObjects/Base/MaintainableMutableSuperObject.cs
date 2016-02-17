@@ -45,7 +45,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         {
             AgencyId = maintainable.AgencyId;
             Version = maintainable.Version;
-            Final = maintainable.Final;
+            IsFinal = maintainable.Final;
         }
 
         /// <summary>
