@@ -47,8 +47,6 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".nuget", ".nuget", "{59AE50B2-E3C6-4BB9-BA48-E23D08F043D3}"
 	ProjectSection(SolutionItems) = preProject
 		.nuget\NuGet.Config = .nuget\NuGet.Config
-		.nuget\NuGet.exe = .nuget\NuGet.exe
-		.nuget\NuGet.targets = .nuget\NuGet.targets
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SdmxQueryBuilder", "SdmxQueryBuilder\SdmxQueryBuilder.csproj", "{F9407FC3-4D8E-4490-BEE7-0F055383624A}"
