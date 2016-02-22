@@ -27,7 +27,7 @@
  ******************************************************************************/
 using System;
 using System.Collections.Generic;
-
+using System.Linq;
 using Org.Sdmxsource.Sdmx.Api.Constants;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
@@ -561,15 +561,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// <returns></returns>
         private IList<IAttributeSuperObject> GetAttribute(AttributeAttachmentLevel type)
         {
-            IList<IAttributeSuperObject> returnList = new List<IAttributeSuperObject>();
-            foreach (IAttributeSuperObject currentAttribute in attributes)
-            {
-                if (currentAttribute.AttachmentLevel.Equals(type))
-                {
-                    returnList.Add(currentAttribute);
-                }
-            }
-            return returnList;
+            return attributes.Where(currentAttribute => currentAttribute.AttachmentLevel.Equals(type)).ToList();
         }
 
         #endregion

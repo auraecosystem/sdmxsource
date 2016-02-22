@@ -52,10 +52,11 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             ICode code, 
             Dictionary<ICode, List<ICode>> codeChildMap,
             ICodeSuperObject parent) :base(code, codelist){
-
-            List<ICode> childCodes = codeChildMap[code];
+            List<ICode> childCodes;
+            codeChildMap.TryGetValue(code, out childCodes);
             Children = new List<ICodeSuperObject>();
-            if(childCodes != null) {
+            if (childCodes != null)
+            {
                 foreach (var childCode in childCodes)
                 {
                     var child = new CodeSuperObject(codelist, childCode, codeChildMap, this);

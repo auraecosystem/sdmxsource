@@ -114,7 +114,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             else
             {
                 var hcl = hierarchyBean.MaintainableParent;
-                var codelistRef = getCodelistRef(hcl.CodelistRef, codeRef.CodelistAliasRef);
+                var codelistRef = GetCodelistRef(hcl.CodelistRef, codeRef.CodelistAliasRef);
                 sRef = codelistRef.CodelistReference;
             }
             var codelist = (ICodelistObject) MaintainableUtil<ICodelistObject>.ResolveReference(codelists, sRef);
@@ -122,11 +122,11 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             {
                 throw new ArgumentException("Codelist " + sRef.MaintainableUrn + " Not found");
             }
-            return getCode(codelist, sRef.ChildReference.Id);
+            return GetCode(codelist, sRef.ChildReference.Id);
         }
 
 
-        private ICode getCode(ICodelistObject codelist, string codeId)
+        private ICode GetCode(ICodelistObject codelist, string codeId)
         {
             foreach (var item in codelist.Items)
             {
@@ -138,7 +138,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             throw new ArgumentException("Code " + codeId + " Not found in codelist : " + codelist.Urn);
         }
 
-        private ICodelistRef getCodelistRef(IList<ICodelistRef> codelistRefs, string codelistaliasRef)
+        private ICodelistRef GetCodelistRef(IList<ICodelistRef> codelistRefs, string codelistaliasRef)
         {
             foreach (var codelistRef in codelistRefs)
             {

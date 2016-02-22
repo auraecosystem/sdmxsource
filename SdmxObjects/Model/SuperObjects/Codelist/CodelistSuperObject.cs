@@ -55,6 +55,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         {
             _log.Debug("Create Codelist Super Bean");
             BuiltFrom = codelist;
+            Codes = new List<ICodeSuperObject>();
             var allCodes = codelist.Items;
             if (allCodes != null)
             {
@@ -67,7 +68,8 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
                         var parent = codelist.GetCodeById(currentCode.ParentCode);
 
                         //Add the child to the parent to the key, and the child to the value
-                        var children = codeChildMap[parent];
+                        List<ICode> children;
+                        codeChildMap.TryGetValue(parent,out children);
                         if (children == null)
                         {
                             children = new List<ICode>();

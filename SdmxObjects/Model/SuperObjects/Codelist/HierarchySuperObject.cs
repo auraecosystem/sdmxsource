@@ -36,24 +36,27 @@ using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
 {
     /// <summary>
-    /// HierarchySuperObject
+    ///     HierarchySuperObject
     /// </summary>
-    public class HierarchySuperObject: ItemSuperObject<IHierarchicalCodelistSuperObject> ,IHierarchySuperObject<IHierarchicalCodelistSuperObject> {
+    public class HierarchySuperObject : ItemSuperObject<IHierarchicalCodelistSuperObject>,
+        IHierarchySuperObject<IHierarchicalCodelistSuperObject>
+    {
         private readonly List<IHierarchicalCodeSuperObject> _codeRefs = new List<IHierarchicalCodeSuperObject>();
         private readonly IHierarchy _hierarchyBean;
-	
-        public HierarchySuperObject(IHierarchy hierarchyBean, 
+
+        public HierarchySuperObject(IHierarchy hierarchyBean,
             IHierarchicalCodelistSuperObject itemScheme,
-            List<ICodelistObject> codelists) :base(hierarchyBean, itemScheme){
-            this._hierarchyBean = hierarchyBean;
+            List<ICodelistObject> codelists) : base(hierarchyBean, itemScheme)
+        {
+            _hierarchyBean = hierarchyBean;
             foreach (var hierarchicalCodeObject in hierarchyBean.HierarchicalCodeObjects)
             {
                 _codeRefs.Add(new CodeRefSuperObject(hierarchyBean, hierarchicalCodeObject, codelists));
             }
-		
-            }
+        }
 
-        public ISet<IMaintainableObject> CompositeObjects {
+        public ISet<IMaintainableObject> CompositeObjects
+        {
             get
             {
                 var returnSet = base.CompositeObjects;
@@ -69,18 +72,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
 
         public IList<IHierarchicalCodeSuperObject> Codes
         {
-            get
-            {
-                return new List<IHierarchicalCodeSuperObject>(_codeRefs);
-            }
+            get { return new List<IHierarchicalCodeSuperObject>(_codeRefs); }
         }
 
         public ILevelObject Level
         {
-            get
-            {
-                return _hierarchyBean.Level;
-            }
+            get { return _hierarchyBean.Level; }
         }
 
         public ILevelObject GetLevelAtPosition(int levelPos)

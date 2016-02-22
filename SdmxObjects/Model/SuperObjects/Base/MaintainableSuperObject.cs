@@ -44,7 +44,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             BuiltFrom = maintainable;
             AgencyId = maintainable.AgencyId;
             Version = maintainable.Version;
-            Final = maintainable.IsFinal.IsTrue;
+            Final = maintainable.IsFinal != null && maintainable.IsFinal.IsTrue;
         }
 	
         public string AgencyId { get; private set; }

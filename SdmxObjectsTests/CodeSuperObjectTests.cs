@@ -1,0 +1,36 @@
+﻿using System.Collections.Generic;
+using System.Linq;
+using NUnit.Framework;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist;
+
+namespace SdmxObjectsTests
+{
+    [TestFixture]
+    internal class CodeSuperObjectTests
+    {
+        [SetUp]
+        public virtual void SetUp()
+        {
+            code = Utils.Codelist.Items.First();
+        }
+
+        private ICode code;
+        private ICodeSuperObject codelist;
+
+        public CodeSuperObject CreateSUT()
+        {
+            return new CodeSuperObject(null, code, new Dictionary<ICode, List<ICode>>(),null);
+        }
+
+        public class When_building_the_CodelistSuperObject : CodeSuperObjectTests
+        {
+            [Test]
+            public void Should_be_able_to_create_the_object()
+            {
+                var sut = CreateSUT();
+            }
+        }
+    }
+}
