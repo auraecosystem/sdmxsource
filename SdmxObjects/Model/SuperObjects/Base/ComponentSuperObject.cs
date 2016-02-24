@@ -35,12 +35,21 @@ using Org.Sdmxsource.Util.Extensions;
 
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
 {
+    /// <summary>
+    /// ComponentSuperObject
+    /// </summary>
     public abstract class ComponentSuperObject : IdentifiableSuperObject, IComponentSuperObject
     {
         private readonly ICodelistSuperObject _codelistBean;
         private readonly IComponent _componentBean;
         private readonly IConceptSuperObject _conceptSuperBean;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ComponentSuperObject"/> class.
+        /// </summary>
+        /// <param name="componentBean">The component bean.</param>
+        /// <param name="codelistBean">The codelist bean.</param>
+        /// <param name="conceptSuperBean">The concept super bean.</param>
         public ComponentSuperObject(IComponent componentBean, ICodelistSuperObject codelistBean,
             IConceptSuperObject conceptSuperBean)
             : base(componentBean)

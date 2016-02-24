@@ -33,13 +33,10 @@ using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
 using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
-/// <summary>
-/// 
-/// </summary>
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
 {
     /// <summary>
-    /// 
+    /// DataflowSuperObject
     /// </summary>
     /// <seealso cref="MaintainableSuperObject" />
     /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure.IDataflowSuperObject" />

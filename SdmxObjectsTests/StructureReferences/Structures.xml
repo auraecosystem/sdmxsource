@@ -8,6 +8,75 @@
     <mes:Receiver id="unknown"/>
   </mes:Header>
   <mes:Structures>
+	<str:OrganisationSchemes>
+        <str:DataProviderScheme id="DATA_PROVIDERS" agencyID="ESTAT" version="1.0" isFinal="false">
+            <com:Annotations>
+                <com:Annotation id="TEST_DP_SCH"/>
+            </com:Annotations>
+            <com:Name xml:lang="en">Test DP</com:Name>
+            <str:DataProvider id="TEST1">
+                <com:Name xml:lang="en">TEST DP</com:Name>
+            </str:DataProvider>
+            <str:DataProvider id="TEST2">
+                <com:Annotations>
+                    <com:Annotation>
+                        <com:AnnotationType>TEST DP type</com:AnnotationType>
+                    </com:Annotation>
+                </com:Annotations>
+                <com:Name xml:lang="en">TEST 2 DP</com:Name>
+            </str:DataProvider>
+        </str:DataProviderScheme>
+    </str:OrganisationSchemes>
+	<Dataflows xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+      <Dataflow id="DF_WBI" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=SDMXSOURCE:DF_WBI(1.0)" agencyID="SDMXSOURCE" version="1.0">
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">World Development Indicators</Name>
+        <Structure>
+          <Ref id="WDI" version="1.0" agencyID="SDMXSOURCE" package="datastructure" class="DataStructure" xmlns="" />
+        </Structure>
+      </Dataflow>
+    </Dataflows>
+	  <str:CategorySchemes xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+      <str:CategoryScheme id="ESTAT_DATAFLOWS_SCHEME" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.CategoryScheme=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1)" agencyID="ESTAT" version="1.1" isFinal="true">
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">A category scheme of Eurostat's dataflows</Name>
+        <Description xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">A scheme to group dataflows used by Eurostat. At this version contains all STS related dataflows.</Description>
+        <str:Category id="14" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14">
+          <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">IT normalisation and collaborative infrastructure for the ESS</Name>
+          <Description xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">IT normalisation and collaborative infrastructure for the ESS</Description>
+          <str:Category id="14200" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200">
+            <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Normalisation of information systems</Name>
+            <str:Category id="SSTSRTD" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200.SSTSRTD">
+              <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Retail Trade</Name>
+            </str:Category>
+            <str:Category id="SSTSIND" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200.SSTSIND">
+              <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Industry</Name>
+            </str:Category>
+            <str:Category id="SSTSSERV" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200.SSTSSERV">
+              <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Services</Name>
+            </str:Category>
+            <str:Category id="SSTSCONS" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200.SSTSCONS">
+              <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Construction</Name>
+            </str:Category>
+            <str:Category id="CENSUS" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200.CENSUS">
+              <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Construction</Name>
+            </str:Category>
+            <str:Category id="CPI" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1).14.14200.CPI">
+              <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Construction</Name>
+            </str:Category>
+          </str:Category>
+        </str:Category>
+      </str:CategoryScheme>
+    </str:CategorySchemes>
+	<str:Categorisations xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+      <str:Categorisation id="-162397768_1905457435" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.Categorisation=ESTAT:-162397768_1905457435(1.0)" agencyID="ESTAT" version="1.0">
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">SODI - Short-term Statistics on Retail Trade</Name>
+        <str:Source>
+          <Ref id="DF_WBI" version="1.0" agencyID="SDMXSOURCE" package="datastructure" class="Dataflow" xmlns="" />
+        </str:Source>
+        <Target>
+          <Ref id="14" maintainableParentID="ESTAT_DATAFLOWS_SCHEME" maintainableParentVersion="1.1" agencyID="ESTAT" package="categoryscheme" class="Category" xmlns="" />
+        </Target>
+      </str:Categorisation>
+	  </str:Categorisations>
     <str:Codelists>
       <str:Codelist id="CL_CAS" urn="urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ESTAT:CL_CAS(1.0)" agencyID="ESTAT" version="1.0" validFrom="2008-04-01T00:00:00.000Z" validTo="2008-12-31T00:00:00.000Z" isExternalReference="false" isFinal="true" structureURL="http://need/to/change/this">
         <com:Name xml:lang="en">Current activity status code list</com:Name>
@@ -113512,6 +113581,54 @@
         </str:Code>
       </str:Codelist>
     </str:Codelists>
+	<str:HierarchicalCodelists xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
+      <str:HierarchicalCodelist id="TESTLEVELS" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCodelist=ESTAT:TESTLEVELS(1.0)" agencyID="ESTAT" version="1.0" isFinal="false">
+        <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">TESTLEVELS</Name>
+        <str:IncludedCodelist alias="CL_ADJUSTMENT@ESTAT@10">
+          <Ref id="CL_ADJUSTMENT" version="1.0" agencyID="ESTAT" package="codelist" class="Codelist" xmlns="" />
+        </str:IncludedCodelist>
+        <str:Hierarchy id="HIER1" urn="urn:sdmx:org.sdmx.infomodel.codelist.Hierarchy=ESTAT:TESTLEVELS(1.0).HIER1" leveled="true">
+          <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">HIER1</Name>
+          <Description xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">HIER1</Description>
+          <str:HierarchicalCode id="C" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ESTAT:TESTLEVELS(1.0).HIER1.C">
+            <CodelistAliasRef>CL_ADJUSTMENT@ESTAT@10</CodelistAliasRef>
+            <CodeID>
+              <Ref id="C" xmlns="" />
+            </CodeID>
+            <str:HierarchicalCode id="N" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ESTAT:TESTLEVELS(1.0).HIER1.C.N">
+              <CodelistAliasRef>CL_ADJUSTMENT@ESTAT@10</CodelistAliasRef>
+              <CodeID>
+                <Ref id="N" xmlns="" />
+              </CodeID>
+              <Level>
+                <Ref id="PEPONI.KARPOYZI" xmlns="" />
+              </Level>
+            </str:HierarchicalCode>
+            <str:HierarchicalCode id="S" urn="urn:sdmx:org.sdmx.infomodel.codelist.HierarchicalCode=ESTAT:TESTLEVELS(1.0).HIER1.C.S">
+              <CodelistAliasRef>CL_ADJUSTMENT@ESTAT@10</CodelistAliasRef>
+              <CodeID>
+                <Ref id="S" xmlns="" />
+              </CodeID>
+              <Level>
+                <Ref id="PEPONI.KARPOYZI" xmlns="" />
+              </Level>
+            </str:HierarchicalCode>
+            <Level>
+              <Ref id="PEPONI" xmlns="" />
+            </Level>
+          </str:HierarchicalCode>
+          <str:Level id="PEPONI" urn="urn:sdmx:org.sdmx.infomodel.codelist.Level=ESTAT:TESTLEVELS(1.0).HIER1.PEPONI">
+            <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">peponi</Name>
+            <str:Level id="KARPOYZI" urn="urn:sdmx:org.sdmx.infomodel.codelist.Level=ESTAT:TESTLEVELS(1.0).HIER1.PEPONI.KARPOYZI">
+              <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">Watermelon</Name>
+              <str:Level id="BANANA" urn="urn:sdmx:org.sdmx.infomodel.codelist.Level=ESTAT:TESTLEVELS(1.0).HIER1.PEPONI.KARPOYZI.BANANA">
+                <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">BANANA</Name>
+              </str:Level>
+            </str:Level>
+          </str:Level>
+        </str:Hierarchy>
+      </str:HierarchicalCodelist>
+    </str:HierarchicalCodelists>
     <str:Concepts>
       <str:ConceptScheme id="CENSUSHUB_CONCEPTS" urn="urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=ESTAT:CENSUSHUB_CONCEPTS(1.0)" agencyID="ESTAT" version="1.0" isExternalReference="false" isFinal="true" structureURL="http://need/to/change/this">
         <com:Name xml:lang="en">CensusHub domain concept scheme</com:Name>
@@ -113565,6 +113682,7 @@
         </str:Concept>
       </str:ConceptScheme>
     </str:Concepts>
+	
     <str:DataStructures>
       <str:DataStructure id="HC01" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:HC01(1.0)" agencyID="ESTAT" version="1.0" isFinal="true">
         <com:Name xml:lang="en">CensusHub Data Structure Definition hypercube 1</com:Name>
@@ -113669,6 +113787,18 @@
               </str:LocalRepresentation>
             </str:TimeDimension>
           </str:DimensionList>
+		  <str:Group id="Sibling" urn="urn:sdmx:org.sdmx.infomodel.datastructure.GroupDimensionDescriptor=ESTAT:HC01(1.0).Sibling">
+            <str:GroupDimension>
+              <str:DimensionReference>
+                <Ref id="GEO" xmlns="" />
+              </str:DimensionReference>
+            </str:GroupDimension>
+            <str:GroupDimension>
+              <str:DimensionReference>
+                <Ref id="AGE" xmlns="" />
+              </str:DimensionReference>
+            </str:GroupDimension>
+          </str:Group>
           <str:AttributeList id="AttributeDescriptor" urn="urn:sdmx:org.sdmx.infomodel.datastructure.AttributeDescriptor=ESTAT:HC01(1.0).AttributeDescriptor">
             <str:Attribute id="OBS_STATUS" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ESTAT:HC01(1.0).OBS_STATUS" assignmentStatus="Conditional">
               <str:ConceptIdentity>
@@ -113800,5 +113930,6 @@
         </str:DataStructureComponents>
       </str:DataStructure>
     </str:DataStructures>
+	
   </mes:Structures>
 </mes:Structure>

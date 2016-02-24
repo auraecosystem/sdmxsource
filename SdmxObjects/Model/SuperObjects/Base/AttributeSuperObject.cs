@@ -35,6 +35,9 @@ using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
 
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
 {
+    /// <summary>
+    /// AttributeSuperObject
+    /// </summary>
     public class AttributeSuperObject : ComponentSuperObject, IAttributeSuperObject
     {
         private readonly IAttributeObject _attributeBean;

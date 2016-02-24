@@ -95,7 +95,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
                 {
                     return null;
                 }
-                return new List<IHierarchicalCodeSuperObject>();
+                return new List<IHierarchicalCodeSuperObject>(_codeRefs);
             }
         }
 

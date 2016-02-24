@@ -36,7 +36,10 @@ using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 {
-    class MetadataSuperObject : SuperObject, IMetadataSuperObject
+    /// <summary>
+    /// MetadataSuperObject
+    /// </summary>
+    public class MetadataSuperObject : SuperObject, IMetadataSuperObject
     {
         #region Fields
 

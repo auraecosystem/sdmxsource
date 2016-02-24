@@ -41,10 +41,17 @@ using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
 {
+    /// <summary>
+    /// CategorySchemeSuperObject
+    /// </summary>
     public class CategorySchemeSuperObject: MaintainableSuperObject,ICategorySchemeSuperObject {
 
         private readonly ICategorySchemeObject builtFrom;
-	
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CategorySchemeSuperObject"/> class.
+        /// </summary>
+        /// <param name="categoryScheme">The category scheme.</param>
         public CategorySchemeSuperObject(ICategorySchemeObject categoryScheme) :base(categoryScheme) {
             this.builtFrom = categoryScheme;
             Categories = new List<ICategorySuperObject>();

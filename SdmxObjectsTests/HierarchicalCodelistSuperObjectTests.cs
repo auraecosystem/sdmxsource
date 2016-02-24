@@ -37,7 +37,11 @@ namespace SdmxObjectsTests
             public void Should_contain_the_original_HierarchicalCodelistObject()
             {
                 var sut = CreateSUT();
-                sut.Hierarchies.Should().Contain(x => x.Id == hcl.Hierarchies.FirstOrDefault().Id);
+
+                foreach (var item in hcl.Hierarchies)
+                {
+                    sut.Hierarchies.Should().Contain(x => x.Id == item.Id);
+                }
             }
         }
     }

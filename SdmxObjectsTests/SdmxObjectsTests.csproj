@@ -58,10 +58,24 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AttributeSuperObjectTests.cs" />
+    <Compile Include="CategorisationSuperObjectTests.cs" />
+    <Compile Include="CategorySchemeSuperObjectTests.cs" />
+    <Compile Include="CategorySuperObjectTests.cs" />
     <Compile Include="CodelistSuperObjectTests.cs" />
+    <Compile Include="CodeRefSuperObjectTests.cs" />
     <Compile Include="CodeSuperObjectTests.cs" />
+    <Compile Include="ConceptSchemeSuperObjectTests.cs" />
+    <Compile Include="ConceptSuperObjectTests.cs" />
+    <Compile Include="DataflowSuperObjectTests.cs" />
+    <Compile Include="DataStructureSuperObjectTests.cs" />
+    <Compile Include="DimensionSuperObjectTests.cs" />
+    <Compile Include="GroupSuperObjectTests.cs" />
     <Compile Include="HierarchicalCodelistSuperObjectTests.cs" />
+    <Compile Include="HierarchySuperObjectTests.cs" />
+    <Compile Include="PrimaryMeasureSuperObjectTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ProvisionAgreementSuperObjectTests.cs" />
     <Compile Include="TestCodelistPerformance.cs" />
     <Compile Include="TestDataQuery.cs" />
     <Compile Include="TestDSD.cs" />
@@ -101,6 +115,10 @@
     <ProjectReference Include="..\SdmxStructureParser\SdmxStructureParser.csproj">
       <Project>{E5923FA6-6095-4560-8B2C-8CA64E744DB4}</Project>
       <Name>SdmxStructureParser</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\SdmxStructureRetrieval\SdmxStructureRetrieval.csproj">
+      <Project>{61F796E4-E355-4B6B-AD00-89791BAB3900}</Project>
+      <Name>SdmxStructureRetrieval</Name>
     </ProjectReference>
     <ProjectReference Include="..\XObjects\XObjects.csproj">
       <Project>{29ff8e34-fd09-47df-8f6c-df847e4b3aab}</Project>

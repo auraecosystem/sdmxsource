@@ -35,7 +35,7 @@ using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
 {
-    class GroupSuperObject : IdentifiableSuperObject, IGroupSuperObject
+    public class GroupSuperObject : IdentifiableSuperObject, IGroupSuperObject
     {
         #region Fields
 
