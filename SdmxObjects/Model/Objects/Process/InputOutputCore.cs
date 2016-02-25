@@ -103,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// The xml type. 
         /// </param>
         public InputOutputCore(IIdentifiableObject parent, InputOutputType xmlType)
-            : base(xmlType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Computation), parent)
+            : base(xmlType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.InputOutput), parent)
         {
             this.localId = xmlType.localID;
             if (xmlType.ObjectReference != null)
