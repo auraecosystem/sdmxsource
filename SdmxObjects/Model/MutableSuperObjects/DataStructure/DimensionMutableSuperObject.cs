@@ -36,71 +36,72 @@ using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructure
 {
     /// <summary>
-    /// DimensionMutableSuperObject
+    ///     DimensionMutableSuperObject
     /// </summary>
-    public class DimensionMutableSuperObject:ComponentMutableSuperObject, IDimensionMutableSuperObject {
-
+    public class DimensionMutableSuperObject : ComponentMutableSuperObject, IDimensionMutableSuperObject
+    {
         /// <summary>
-        /// Initializes a new instance of the <see cref="DimensionMutableSuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="DimensionMutableSuperObject" /> class.
         /// </summary>
         /// <param name="dimension">The dimension.</param>
-        public DimensionMutableSuperObject(IDimensionSuperObject dimension):base(dimension) {
-            this.FrequencyDimension = dimension.FrequencyDimension;
-            this.MeasureDimension = dimension.MeasureDimension;
+        public DimensionMutableSuperObject(IDimensionSuperObject dimension) : base(dimension)
+        {
+            FrequencyDimension = dimension.FrequencyDimension;
+            MeasureDimension = dimension.MeasureDimension;
         }
 
         /// <summary>
-        /// Gets or sets a value indicating whether [frequency dimension].
+        ///     Initializes a new instance of the <see cref="DimensionMutableSuperObject" /> class.
+        /// </summary>
+        public DimensionMutableSuperObject()
+        {
+        }
+
+        /// <summary>
+        ///     Gets or sets a value indicating whether [frequency dimension].
         /// </summary>
         /// <value>
-        ///   <c>true</c> if [frequency dimension]; otherwise, <c>false</c>.
+        ///     <c>true</c> if [frequency dimension]; otherwise, <c>false</c>.
         /// </value>
         public bool FrequencyDimension { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether [measure dimension].
+        ///     Gets or sets a value indicating whether [measure dimension].
         /// </summary>
         /// <value>
-        ///   <c>true</c> if [measure dimension]; otherwise, <c>false</c>.
+        ///     <c>true</c> if [measure dimension]; otherwise, <c>false</c>.
         /// </value>
         public bool MeasureDimension { get; set; }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DimensionMutableSuperObject"/> class.
-        /// </summary>
-        public DimensionMutableSuperObject() {
-		
-        }
-
-        /// <summary>
-        /// Gets or sets a value indicating whether [count dimension].
+        ///     Gets or sets a value indicating whether [count dimension].
         /// </summary>
         /// <value>
-        ///   <c>true</c> if [count dimension]; otherwise, <c>false</c>.
+        ///     <c>true</c> if [count dimension]; otherwise, <c>false</c>.
         /// </value>
         public bool CountDimension { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether [entity dimension].
+        ///     Gets or sets a value indicating whether [entity dimension].
         /// </summary>
         /// <value>
-        ///   <c>true</c> if [entity dimension]; otherwise, <c>false</c>.
+        ///     <c>true</c> if [entity dimension]; otherwise, <c>false</c>.
         /// </value>
         public bool EntityDimension { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether [identity dimension].
+        ///     Gets or sets a value indicating whether [identity dimension].
         /// </summary>
         /// <value>
-        ///   <c>true</c> if [identity dimension]; otherwise, <c>false</c>.
+        ///     <c>true</c> if [identity dimension]; otherwise, <c>false</c>.
         /// </value>
         public bool IdentityDimension { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether [non observation time dimension].
+        ///     Gets or sets a value indicating whether [non observation time dimension].
         /// </summary>
         /// <value>
-        /// <c>true</c> if [non observation time dimension]; otherwise, <c>false</c>.
+        ///     <c>true</c> if [non observation time dimension]; otherwise, <c>false</c>.
         /// </value>
         public bool NonObservationTimeDimension { get; set; }
     }

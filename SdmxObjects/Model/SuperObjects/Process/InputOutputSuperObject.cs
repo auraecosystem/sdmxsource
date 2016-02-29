@@ -52,6 +52,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process
             Structure = structure;
         }
 
+        /// <summary>
+        /// Gets the built from.
+        /// </summary>
+        /// <value>
+        /// The built from.
+        /// </value>
         public IInputOutputObject BuiltFrom { get; private set; }
         public string LocalId { get; private set; }
         public IIdentifiableObject Structure { get; private set; }

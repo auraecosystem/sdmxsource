@@ -62,7 +62,13 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
                     Annotations.Add(annotation);
                     if (ObjectUtil.ValidString(annotation.Type))
                     {
-                        annotationByType.Add(annotation.Type, annotation);
+                        // TODO FIXME
+                        // it is possible for annotations to have the same type
+                        // so the original line of code
+                        //annotationByType.Add(annotation.Type, annotation);
+                        // throws a  "An item with the same key has already been added."
+                        //if there are annotations with the same type
+                        annotationByType[annotation.Type] = annotation;
                     }
                 }
             }

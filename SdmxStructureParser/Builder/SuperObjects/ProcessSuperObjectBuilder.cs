@@ -62,6 +62,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 	 * Build the Process from a Process XML Bean
 	 */
 
+        /// <summary>
+        /// Builds the specified build from.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <returns></returns>
         public IProcessSuperObject Build(IProcessObject buildFrom,
             IIdentifiableRetrievalManager retrievalManager)
         {

@@ -31,7 +31,7 @@
       <Dataflow id="DF_WBI" urn="urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=SDMXSOURCE:DF_WBI(1.0)" agencyID="SDMXSOURCE" version="1.0">
         <Name xml:lang="en" xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">World Development Indicators</Name>
         <Structure>
-          <Ref id="WDI" version="1.0" agencyID="SDMXSOURCE" package="datastructure" class="DataStructure" xmlns="" />
+          <Ref id="HC01" version="1.0" agencyID="ESTAT" package="datastructure" class="DataStructure" xmlns="" />
         </Structure>
       </Dataflow>
     </Dataflows>

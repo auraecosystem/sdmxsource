@@ -34,49 +34,53 @@ using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructure
 {
     /// <summary>
-    /// DataStructureMutableSuperObject
+    ///     DataStructureMutableSuperObject
     /// </summary>
-    public class DataStructureMutableSuperObject: MaintainableMutableSuperObject , IDataStructureMutableSuperObject {
-
+    public class DataStructureMutableSuperObject : MaintainableMutableSuperObject, IDataStructureMutableSuperObject
+    {
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataStructureMutableSuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="DataStructureMutableSuperObject" /> class.
         /// </summary>
         /// <param name="keyFamily">The key family.</param>
-        public DataStructureMutableSuperObject(IDataStructureSuperObject keyFamily) :base(keyFamily){
-            if(keyFamily.Dimensions != null) {
+        public DataStructureMutableSuperObject(IDataStructureSuperObject keyFamily) : base(keyFamily)
+        {
+            if (keyFamily.Dimensions != null)
+            {
                 Dimensions = new List<IDimensionMutableSuperObject>();
                 foreach (var dimensionSuperObject in keyFamily.Dimensions)
                 {
-                    this.Dimensions.Add(new DimensionMutableSuperObject(dimensionSuperObject));
+                    Dimensions.Add(new DimensionMutableSuperObject(dimensionSuperObject));
                 }
             }
-            if(keyFamily.Attributes != null) {
+            if (keyFamily.Attributes != null)
+            {
                 Attributes = new List<IAttributeMutableSuperObject>();
                 foreach (var attributeSuperObject in keyFamily.Attributes)
                 {
-                    this.Attributes.Add(new AttributeMutableSuperObject(attributeSuperObject));
-		        
+                    Attributes.Add(new AttributeMutableSuperObject(attributeSuperObject));
                 }
             }
-            if(keyFamily.Groups!= null) {
+            if (keyFamily.Groups != null)
+            {
                 Groups = new List<IGroupMutableSuperObject>();
                 foreach (var group in keyFamily.Groups)
                 {
-                    this.Groups.Add(new GroupMutableSuperObject(group));
+                    Groups.Add(new GroupMutableSuperObject(group));
                 }
             }
 
 
-            if(keyFamily.PrimaryMeasure != null) {
-                this.PrimaryMeasure = new PrimaryMeasureMutableSuperObject(keyFamily.PrimaryMeasure);
+            if (keyFamily.PrimaryMeasure != null)
+            {
+                PrimaryMeasure = new PrimaryMeasureMutableSuperObject(keyFamily.PrimaryMeasure);
             }
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataStructureMutableSuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="DataStructureMutableSuperObject" /> class.
         /// </summary>
-        public DataStructureMutableSuperObject() {
-		
+        public DataStructureMutableSuperObject()
+        {
         }
 
         public IList<IAttributeMutableSuperObject> Attributes { get; private set; }

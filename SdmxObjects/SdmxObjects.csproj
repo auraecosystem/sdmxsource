@@ -65,7 +65,7 @@
     <Compile Include="Model\MutableSuperObjects\Base\AnnotableMutableSuperBeanImpl.cs" />
     <Compile Include="Model\MutableSuperObjects\Base\AnnotationMutableSuperObject.cs" />
     <Compile Include="Model\MutableSuperObjects\Base\ComponentMutableSuperObject.cs" />
-    <Compile Include="Model\MutableSuperObjects\Base\IdentifiableMutableSuperBeanImpl.cs" />
+    <Compile Include="Model\MutableSuperObjects\Base\IdentifiableMutableObject.cs" />
     <Compile Include="Model\MutableSuperObjects\Base\ItemMutableSuperObject.cs" />
     <Compile Include="Model\MutableSuperObjects\Base\MaintainableMutableSuperObject.cs" />
     <Compile Include="Model\MutableSuperObjects\Base\NameableMutableSuperObject.cs" />

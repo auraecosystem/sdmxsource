@@ -62,6 +62,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         {
         }
 
+        /// <summary>
+        /// Builds the specified build from.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <param name="existingBeans">The existing beans.</param>
+        /// <returns></returns>
+        /// <exception cref="CrossReferenceException"></exception>
         public IDataflowSuperObject Build(IDataflowObject buildFrom,
             ISdmxObjectRetrievalManager retrievalManager,
             ISuperObjects existingBeans)

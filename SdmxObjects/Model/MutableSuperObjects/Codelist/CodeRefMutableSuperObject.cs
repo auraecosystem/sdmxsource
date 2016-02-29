@@ -32,13 +32,14 @@ using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
 using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
+using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
 {
     /// <summary>
     /// CodeRefMutableSuperObject
     /// </summary>
-    public class CodeRefMutableSuperObject:IdentifiableMutableSuperBeanImpl, ICodeRefMutableSuperObject  {
+    public class CodeRefMutableSuperObject:IdentifiableMutableObject, ICodeRefMutableSuperObject  {
         /// <summary>
         /// Initializes a new instance of the <see cref="CodeRefMutableSuperObject"/> class.
         /// </summary>

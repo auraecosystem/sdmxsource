@@ -36,35 +36,40 @@ using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
 {
     /// <summary>
-    /// HierarchyMutableSuperObject
+    ///     HierarchyMutableSuperObject
     /// </summary>
-    public class HierarchyMutableSuperObject: NameableMutableSuperObject, IHierarchyMutableSuperObject {
+    public class HierarchyMutableSuperObject : NameableMutableSuperObject, IHierarchyMutableSuperObject
+    {
         /// <summary>
-        /// Initializes a new instance of the <see cref="HierarchyMutableSuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="HierarchyMutableSuperObject" /> class.
         /// </summary>
         public HierarchyMutableSuperObject()
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="HierarchyMutableSuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="HierarchyMutableSuperObject" /> class.
         /// </summary>
         /// <param name="hSuperBean">The h super bean.</param>
-        public HierarchyMutableSuperObject(IHierarchySuperObject<IHierarchicalCodelistSuperObject> hSuperBean) :base(hSuperBean) {
+        public HierarchyMutableSuperObject(IHierarchySuperObject<IHierarchicalCodelistSuperObject> hSuperBean)
+            : base(hSuperBean)
+        {
             CodeRefs = new List<ICodeRefMutableSuperObject>();
             foreach (var hierarchicalCodeSuperObject in hSuperBean.Codes)
             {
                 CodeRefs.Add(new CodeRefMutableSuperObject(hierarchicalCodeSuperObject));
             }
-            if(hSuperBean.Level != null) {
-                this.ChildLevel = new LevelMutableCore(hSuperBean.Level);
+            if (hSuperBean.Level != null)
+            {
+                ChildLevel = new LevelMutableCore(hSuperBean.Level);
             }
-            this.FormalLevels = hSuperBean.HasFormalLevels();
+            FormalLevels = hSuperBean.HasFormalLevels();
         }
 
         public ILevelMutableObject ChildLevel { get; set; }
         public IList<ICodeRefMutableSuperObject> CodeRefs { get; private set; }
         public bool FormalLevels { get; set; }
+
         public bool HasFormalLevels()
         {
             return FormalLevels;

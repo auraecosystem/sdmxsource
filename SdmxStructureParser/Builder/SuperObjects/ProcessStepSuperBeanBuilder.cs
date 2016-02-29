@@ -58,6 +58,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         {
         }
 
+        /// <summary>
+        /// Builds the specified build from.
+        /// </summary>
+        /// <param name="buildFrom">The build from.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <returns></returns>
         public IProcessStepSuperObject Build(IProcessStepObject buildFrom,
             IIdentifiableRetrievalManager retrievalManager)
         {

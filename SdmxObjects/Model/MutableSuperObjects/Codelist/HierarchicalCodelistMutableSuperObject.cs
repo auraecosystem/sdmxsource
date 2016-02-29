@@ -34,26 +34,29 @@ using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
 {
     /// <summary>
-    /// HierarchicalCodelistMutableSuperObject
+    ///     HierarchicalCodelistMutableSuperObject
     /// </summary>
-    public class HierarchicalCodelistMutableSuperObject: MaintainableMutableSuperObject,IHierarchicalCodelistMutableSuperObject {
-
+    public class HierarchicalCodelistMutableSuperObject : MaintainableMutableSuperObject,
+        IHierarchicalCodelistMutableSuperObject
+    {
         /// <summary>
-        /// Initializes a new instance of the <see cref="HierarchicalCodelistMutableSuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="HierarchicalCodelistMutableSuperObject" /> class.
         /// </summary>
-        public HierarchicalCodelistMutableSuperObject() { }
+        public HierarchicalCodelistMutableSuperObject()
+        {
+        }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="HierarchicalCodelistMutableSuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="HierarchicalCodelistMutableSuperObject" /> class.
         /// </summary>
         /// <param name="hCodelist">The h codelist.</param>
-        public HierarchicalCodelistMutableSuperObject(IHierarchicalCodelistSuperObject hCodelist):base(hCodelist) {
+        public HierarchicalCodelistMutableSuperObject(IHierarchicalCodelistSuperObject hCodelist) : base(hCodelist)
+        {
             Hierarchies = new HashSet<IHierarchyMutableSuperObject>();
             foreach (var hierarchySuperObject in hCodelist.Hierarchies)
             {
-                this.Hierarchies.Add(new HierarchyMutableSuperObject(hierarchySuperObject));
+                Hierarchies.Add(new HierarchyMutableSuperObject(hierarchySuperObject));
             }
-        
         }
 
         public ISet<IHierarchyMutableSuperObject> Hierarchies { get; private set; }

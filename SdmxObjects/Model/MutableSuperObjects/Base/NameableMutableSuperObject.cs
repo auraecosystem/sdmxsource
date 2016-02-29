@@ -38,7 +38,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
     /// <summary>
     /// NameableMutableSuperObject
     /// </summary>
-    public class NameableMutableSuperObject : IdentifiableMutableSuperBeanImpl,INameableMutableSuperObject {
+    public class NameableMutableSuperObject : IdentifiableMutableObject,INameableMutableSuperObject {
 
         /// <summary>
         /// Initializes a new instance of the <see cref="NameableMutableSuperObject"/> class.
@@ -52,9 +52,11 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
 
                 foreach (var culture in identifiable.Descriptions.Keys)
                 {
-                    var mBean = new TextTypeWrapperMutableCore();
-                    mBean.Locale= culture.TwoLetterISOLanguageName;
-                    mBean.Value = identifiable.Descriptions[culture];
+                    var mBean = new TextTypeWrapperMutableCore
+                    {
+                        Locale = culture.TwoLetterISOLanguageName,
+                        Value = identifiable.Descriptions[culture]
+                    };
                     Descriptions.Add(mBean);
                 }
             }
@@ -62,9 +64,11 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
 
                 foreach (var cultureInfo in identifiable.Names.Keys)
                 {
-                    var mBean = new TextTypeWrapperMutableCore();
-                    mBean.Locale = cultureInfo.TwoLetterISOLanguageName;
-                    mBean.Value = identifiable.Names[cultureInfo];
+                    var mBean = new TextTypeWrapperMutableCore
+                    {
+                        Locale = cultureInfo.TwoLetterISOLanguageName,
+                        Value = identifiable.Names[cultureInfo]
+                    };
                     Names.Add(mBean);
                 }
             }

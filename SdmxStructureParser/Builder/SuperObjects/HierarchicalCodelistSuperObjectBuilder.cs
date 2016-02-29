@@ -51,11 +51,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             foreach (var identifiableObject in identifiables)
             {
                 var maint = identifiableObject.MaintainableParent;
+                
                 if (!referencedCodelists.Contains(maint))
                 {
-                    if (maint.GetType() == typeof (ICodelistObject))
+                    var codelistObject = maint as ICodelistObject;
+                    if (codelistObject != null)
                     {
-                        referencedCodelists.Add((ICodelistObject) maint);
+                        referencedCodelists.Add(codelistObject);
                     }
                 }
             }

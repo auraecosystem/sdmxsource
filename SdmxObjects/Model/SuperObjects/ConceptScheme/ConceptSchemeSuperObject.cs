@@ -87,7 +87,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
             {
                 foreach (IConceptObject currentConcept in conceptSchemeType.Items)
                 {
-                    IConceptSuperObject concept = new ConceptSuperObject(currentConcept, representations[currentConcept]);
+                    ICodelistSuperObject codelistSuperObject;
+                    representations.TryGetValue(currentConcept, out codelistSuperObject);
+                    IConceptSuperObject concept = new ConceptSuperObject(currentConcept,codelistSuperObject);
                     concepts.Add(concept);
                 }
             }

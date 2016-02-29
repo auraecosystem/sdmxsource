@@ -35,18 +35,8 @@ namespace SdmxObjectsTests
             var attributes = new List<IAttributeSuperObject>(Utils.DataStructure.Attributes.Select(x => new AttributeSuperObject(x, codelist, concept)));
             var dataStructure = new DataStructureSuperObject(Utils.DataStructure, dimensions, attributes, primaryMeasure);
             dataflow = new DataflowSuperObject(Utils.DataFlow,dataStructure);
-            var provisionAgreementMutableCore = new ProvisionAgreementMutableCore();
             dataProvider = Utils.DataProvider;
-            provisionAgreementMutableCore.DataproviderRef = new StructureReferenceImpl(dataProvider);
-            provisionAgreementMutableCore.StructureUsage = new StructureReferenceImpl(dataProvider);
-            provisionAgreementMutableCore.Id = dataStructure.Id;
-            provisionAgreementMutableCore.AgencyId = dataStructure.AgencyId;
-            provisionAgreementMutableCore.Version = dataStructure.Version;
-            provisionAgreementMutableCore.Names.Add(new TextTypeWrapperMutableCore()
-            {
-                Value = "something"
-            });
-            provisionAgreement = new ProvisionAgreementObjectCore(provisionAgreementMutableCore);
+            provisionAgreement = Utils.ProvisionAgreement;
         }
 
         /// <summary>

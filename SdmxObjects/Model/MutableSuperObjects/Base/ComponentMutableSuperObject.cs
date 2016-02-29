@@ -38,7 +38,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
     /// <summary>
     /// ComponentMutableSuperObject
     /// </summary>
-    public abstract class ComponentMutableSuperObject : IdentifiableMutableSuperBeanImpl, IComponentMutableSuperObject {
+    public abstract class ComponentMutableSuperObject : IdentifiableMutableObject, IComponentMutableSuperObject {
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ComponentMutableSuperObject"/> class.

@@ -28,13 +28,14 @@
 
 using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructure
 {
     /// <summary>
     /// GroupMutableSuperObject
     /// </summary>
-    public class GroupMutableSuperObject : IdentifiableMutableSuperBeanImpl , IGroupMutableSuperObject  {
+    public class GroupMutableSuperObject : IdentifiableMutableObject , IGroupMutableSuperObject  {
 	
         //TODO implement
         /// <summary>

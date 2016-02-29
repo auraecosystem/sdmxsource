@@ -38,7 +38,11 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
     /// AttributeMutableSuperObject
     /// </summary>
     public class AttributeMutableSuperObject: ComponentMutableSuperObject,IAttributeMutableSuperObject {
-    
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AttributeMutableSuperObject"/> class.
+        /// </summary>
+        /// <param name="attributeBean">The attribute bean.</param>
         public AttributeMutableSuperObject(IAttributeSuperObject attributeBean) : base(attributeBean) {
             //TODO Implement
             this.AssignmentStatus = attributeBean.AssignmentStatus;

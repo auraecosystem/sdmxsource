@@ -1,3 +1,5 @@
+using System.Linq;
+using FluentAssertions;
 using NUnit.Framework;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
 using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme;
@@ -30,6 +32,13 @@ namespace SdmxObjectsTests
             public void Should_be_able_to_construct_object()
             {
                 CreateSUT();
+            }
+
+            [Test]
+            public void Should_contain_the_categories_from_the_original_ICategorySchemeObject()
+            {
+                var sut = CreateSUT();
+                sut.Categories.Should().OnlyContain(y => categoryScheme.Items.ToList().Exists(x => x.Id == y.Id));
             }
         }
     }
