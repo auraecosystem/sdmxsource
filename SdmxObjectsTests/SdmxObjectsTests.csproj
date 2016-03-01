@@ -151,6 +151,10 @@
   <ItemGroup>
     <Content Include="StructureReferences\CodelistsForHierarchical.xml" />
     <Content Include="StructureReferences\HierarchicalCodelists.xml" />
+    <Content Include="StructureReferences\Metadata.xml" />
+    <Content Include="StructureReferences\Process.xml" />
+    <Content Include="StructureReferences\ProvisionAgreement.xml" />
+    <Content Include="StructureReferences\Registration.xml" />
     <Content Include="StructureReferences\Structures.xml" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
