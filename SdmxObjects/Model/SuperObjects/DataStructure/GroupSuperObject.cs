@@ -35,29 +35,28 @@ using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
 {
+    /// <summary>
+    /// GroupSuperObject
+    /// </summary>
     public class GroupSuperObject : IdentifiableSuperObject, IGroupSuperObject
     {
         #region Fields
 
-        /// <summary>
-        /// The serial version uid
-        /// </summary>
-        private static long serialVersionUID = 1L;
-
+        
         /// <summary>
         /// The attachment constraint reference
         /// </summary>
-        private ICrossReference attachmentConstraintRef;
+        private readonly ICrossReference _attachmentConstraintRef;
 
         /// <summary>
         /// The dimension
         /// </summary>
-        private IList<IDimensionSuperObject> dimension = new List<IDimensionSuperObject>();
+        private readonly IList<IDimensionSuperObject> _dimension = new List<IDimensionSuperObject>();
 
         /// <summary>
         /// The dimension map
         /// </summary>
-        private IDictionary<string, IDimensionSuperObject> dimensionMap = new Dictionary<string, IDimensionSuperObject>();
+        private readonly IDictionary<string, IDimensionSuperObject> _dimensionMap = new Dictionary<string, IDimensionSuperObject>();
 
         /// <summary>
         /// The identifier
@@ -76,12 +75,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         public GroupSuperObject(IGroup group, IDataStructureSuperObject keyFamily)
             : base(group)
         {
-            attachmentConstraintRef = group.AttachmentConstraintRef;
+            _attachmentConstraintRef = group.AttachmentConstraintRef;
             foreach (string conceptId in group.DimensionRefs)
             {
                 IDimensionSuperObject dim = keyFamily.GetDimensionById(conceptId);
-                dimension.Add(dim);
-                dimensionMap.Add(conceptId, dim);
+                _dimension.Add(dim);
+                _dimensionMap.Add(conceptId, dim);
             }
             id = group.Id;
         } 
@@ -95,7 +94,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </summary>
         public ICrossReference AttachmentConstraintRef
         {
-            get { return attachmentConstraintRef; }
+            get { return _attachmentConstraintRef; }
         }
 
         /// <summary>
@@ -103,7 +102,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </summary>
         public IList<IDimensionSuperObject> Dimensions
         {
-            get { return new List<IDimensionSuperObject>(dimension); }
+            get { return new List<IDimensionSuperObject>(_dimension); }
         }
 
         /// <summary>
@@ -130,7 +129,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </returns>
         public IDimensionSuperObject GetDimensionById(string conceptId)
         {
-            return dimensionMap[conceptId];
+            return _dimensionMap[conceptId];
         } 
 
         #endregion

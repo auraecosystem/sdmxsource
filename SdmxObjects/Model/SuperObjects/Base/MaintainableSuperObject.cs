@@ -34,7 +34,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
     /// <summary>
     /// MaintainableSuperObject
     /// </summary>
-    public abstract class MaintainableSuperObject : NameableSuperBeanImpl , IMaintainableSuperObject {
+    public abstract class MaintainableSuperObject : NameableSuperObject , IMaintainableSuperObject {
         /// <summary>
         /// Initializes a new instance of the <see cref="MaintainableSuperObject"/> class.
         /// </summary>

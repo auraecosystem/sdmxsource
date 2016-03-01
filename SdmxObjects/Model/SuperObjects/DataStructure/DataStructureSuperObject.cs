@@ -25,85 +25,30 @@
  * Contributors:
  * Metadata Technology - initial API and implementation
  ******************************************************************************/
-using System;
+
 using System.Collections.Generic;
 using System.Linq;
 using Org.Sdmxsource.Sdmx.Api.Constants;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
 using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
 {
     /// <summary>
-    /// 
     /// </summary>
     /// <seealso cref="MaintainableSuperObject" />
     /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure.IDataStructureSuperObject" />
     public class DataStructureSuperObject : MaintainableSuperObject, IDataStructureSuperObject
     {
-        #region Fields
-
-        /// <summary>
-        /// The serial version uid
-        /// </summary>
-        private static long serialVersionUID = 1L;
-
-        /// <summary>
-        /// The key family
-        /// </summary>
-        private IDataStructureObject keyFamily;
-
-        /// <summary>
-        /// The dimensions
-        /// </summary>
-        private IList<IDimensionSuperObject> dimensions;
-
-        /// <summary>
-        /// The attributes
-        /// </summary>
-        private IList<IAttributeSuperObject> attributes;
-
-        /// <summary>
-        /// The primary measure
-        /// </summary>
-        private IPrimaryMeasureSuperObject primaryMeasure;
-
-        /// <summary>
-        /// The groups
-        /// </summary>
-        private IList<IGroupSuperObject> groups = new List<IGroupSuperObject>();
-
-        /// <summary>
-        /// The concept dimension map
-        /// </summary>
-        private IDictionary<string, IDimensionSuperObject> conceptDimensionMap;
-
-        /// <summary>
-        /// The concept component map
-        /// </summary>
-        private IDictionary<string, IComponentSuperObject> conceptComponentMap = new Dictionary<string, IComponentSuperObject>();
-
-        /// <summary>
-        /// The concept codelist map
-        /// </summary>
-        private IDictionary<String, ICodelistSuperObject> conceptCodelistMap = new Dictionary<string, ICodelistSuperObject>();
-
-        /// <summary>
-        /// The referenced codelists
-        /// </summary>
-        private ISet<ICodelistSuperObject> referencedCodelists = new HashSet<ICodelistSuperObject>(); 
-
-        #endregion
-
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataStructureSuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="DataStructureSuperObject" /> class.
         /// </summary>
         /// <param name="dataStructure">The data structure.</param>
         /// <param name="dimensions">The dimensions.</param>
@@ -115,93 +60,144 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
             IPrimaryMeasureSuperObject primaryMeasure)
             : base(dataStructure)
         {
-            keyFamily = dataStructure;
-            this.dimensions = dimensions;
-            this.attributes = attributes;
-            this.primaryMeasure = primaryMeasure;
+            _keyFamily = dataStructure;
+            _dimensions = dimensions;
+            _attributes = attributes;
+            _primaryMeasure = primaryMeasure;
 
             // Create Mapping of Concept Id To Dimension that refers to that concept
-            conceptDimensionMap = new Dictionary<string, IDimensionSuperObject>();
+            _conceptDimensionMap = new Dictionary<string, IDimensionSuperObject>();
 
-            foreach (IDimensionSuperObject currentDimension in dimensions)
+            foreach (var currentDimension in dimensions)
             {
-                conceptDimensionMap.Add(currentDimension.Id, currentDimension);
-                conceptComponentMap.Add(currentDimension.Id,currentDimension);
+                _conceptDimensionMap.Add(currentDimension.Id, currentDimension);
+                _conceptComponentMap.Add(currentDimension.Id, currentDimension);
                 if (currentDimension.GetCodelist(true) != null)
                 {
-                    conceptCodelistMap.Add(currentDimension.Id,currentDimension.GetCodelist(true));
-                    referencedCodelists.Add(currentDimension.GetCodelist(true));
+                    _conceptCodelistMap.Add(currentDimension.Id, currentDimension.GetCodelist(true));
+                    _referencedCodelists.Add(currentDimension.GetCodelist(true));
                 }
             }
 
             if (attributes != null)
             {
-                foreach (IAttributeSuperObject currentBean in attributes)
+                foreach (var currentBean in attributes)
                 {
-                    conceptComponentMap.Add(currentBean.Id, currentBean);
+                    _conceptComponentMap.Add(currentBean.Id, currentBean);
                     if (currentBean.GetCodelist(true) != null)
                     {
-                        conceptCodelistMap.Add(currentBean.Id, currentBean.GetCodelist(true));
-                        referencedCodelists.Add(currentBean.GetCodelist(true));
+                        _conceptCodelistMap.Add(currentBean.Id, currentBean.GetCodelist(true));
+                        _referencedCodelists.Add(currentBean.GetCodelist(true));
                     }
                 }
             }
 
             if (primaryMeasure != null)
             {
-                conceptComponentMap.Add(primaryMeasure.Id, primaryMeasure);
+                _conceptComponentMap.Add(primaryMeasure.Id, primaryMeasure);
                 if (primaryMeasure.GetCodelist(true) != null)
                 {
-                    conceptCodelistMap.Add(primaryMeasure.Id, primaryMeasure.GetCodelist(true));
-                    referencedCodelists.Add(primaryMeasure.GetCodelist(true));
+                    _conceptCodelistMap.Add(primaryMeasure.Id, primaryMeasure.GetCodelist(true));
+                    _referencedCodelists.Add(primaryMeasure.GetCodelist(true));
                 }
             }
 
-            foreach (IGroup currentGroup in dataStructure.Groups)
+            foreach (var currentGroup in dataStructure.Groups)
             {
-                groups.Add(new GroupSuperObject(currentGroup, this));
+                _groups.Add(new GroupSuperObject(currentGroup, this));
             }
-        } 
+        }
+
+        #endregion
+
+        #region Fields
+
+        /// <summary>
+        ///     The key family
+        /// </summary>
+        private readonly IDataStructureObject _keyFamily;
+
+        /// <summary>
+        ///     The dimensions
+        /// </summary>
+        private readonly IList<IDimensionSuperObject> _dimensions;
+
+        /// <summary>
+        ///     The attributes
+        /// </summary>
+        private readonly IList<IAttributeSuperObject> _attributes;
+
+        /// <summary>
+        ///     The primary measure
+        /// </summary>
+        private readonly IPrimaryMeasureSuperObject _primaryMeasure;
+
+        /// <summary>
+        ///     The groups
+        /// </summary>
+        private readonly IList<IGroupSuperObject> _groups = new List<IGroupSuperObject>();
+
+        /// <summary>
+        ///     The concept dimension map
+        /// </summary>
+        private readonly IDictionary<string, IDimensionSuperObject> _conceptDimensionMap;
+
+        /// <summary>
+        ///     The concept component map
+        /// </summary>
+        private readonly IDictionary<string, IComponentSuperObject> _conceptComponentMap =
+            new Dictionary<string, IComponentSuperObject>();
+
+        /// <summary>
+        ///     The concept codelist map
+        /// </summary>
+        private readonly IDictionary<string, ICodelistSuperObject> _conceptCodelistMap =
+            new Dictionary<string, ICodelistSuperObject>();
+
+        /// <summary>
+        ///     The referenced codelists
+        /// </summary>
+        private readonly ISet<ICodelistSuperObject> _referencedCodelists = new HashSet<ICodelistSuperObject>();
 
         #endregion
 
         #region Public Properties
 
         /// <summary>
-        /// Gets a list of all the attributes in this DataStructure.
-        /// If there are no attributes then an empty list will be returned.
+        ///     Gets a list of all the attributes in this DataStructure.
+        ///     If there are no attributes then an empty list will be returned.
         /// </summary>
         /// <value>
-        /// list of attributes
+        ///     list of attributes
         /// </value>
         public IList<IAttributeSuperObject> Attributes
         {
-            get { return new List<IAttributeSuperObject>(attributes); }
+            get { return new List<IAttributeSuperObject>(_attributes); }
         }
 
         /// <summary>
-        /// Gets a set of all the components used within this DataStructure.
+        ///     Gets a set of all the components used within this DataStructure.
         /// </summary>
         public ISet<IComponentSuperObject> Components
         {
-            get { return new HashSet<IComponentSuperObject>(conceptComponentMap.Values); }
+            get { return new HashSet<IComponentSuperObject>(_conceptComponentMap.Values); }
         }
 
         /// <summary>
-        /// Gets the i data structure object.
+        ///     Gets the i data structure object.
         /// </summary>
         public IDataStructureObject DataStructureObject
         {
-            get { return keyFamily; }
+            get { return _keyFamily; }
         }
 
         /// <summary>
-        /// Gets a subset of the key family attributes.
-        /// Gets the attributes with Attachment Level of DataSet.
-        /// If no such attributes exist then an empty list will be returned.
+        ///     Gets a subset of the key family attributes.
+        ///     Gets the attributes with Attachment Level of DataSet.
+        ///     If no such attributes exist then an empty list will be returned.
         /// </summary>
         /// <value>
-        /// list of attributes
+        ///     list of attributes
         /// </value>
         public IList<IAttributeSuperObject> DatasetAttributes
         {
@@ -209,53 +205,53 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         }
 
         /// <summary>
-        /// Gets a list of all the dimensions in the DataStructure.
-        /// This does not include the primary measure dimension.
-        /// If there are no dimensions then an empty list will be returned.
+        ///     Gets a list of all the dimensions in the DataStructure.
+        ///     This does not include the primary measure dimension.
+        ///     If there are no dimensions then an empty list will be returned.
         /// </summary>
         /// <value>
-        /// List of dimensions
+        ///     List of dimensions
         /// </value>
         public IList<IDimensionSuperObject> Dimensions
         {
-            get { return new List<IDimensionSuperObject>(dimensions); }
+            get { return new List<IDimensionSuperObject>(_dimensions); }
         }
 
         /// <summary>
-        /// Gets a set of all the attributes attached to any group in the DataStructure.
-        /// If no such attributes exist then an empty list will be returned.
+        ///     Gets a set of all the attributes attached to any group in the DataStructure.
+        ///     If no such attributes exist then an empty list will be returned.
         /// </summary>
         /// <value>
-        /// list of attributes
+        ///     list of attributes
         /// </value>
         public ISet<IAttributeSuperObject> GroupAttributes
         {
             get
             {
-                IList<IAttributeSuperObject> allGroupAttributes = GetAttribute(AttributeAttachmentLevel.Group);
+                var allGroupAttributes = GetAttribute(AttributeAttachmentLevel.Group);
                 return new HashSet<IAttributeSuperObject>(allGroupAttributes);
             }
         }
 
         /// <summary>
-        /// Gets all the groups in the DataStructure.
-        /// If there are no groups an empty list will be returned.
+        ///     Gets all the groups in the DataStructure.
+        ///     If there are no groups an empty list will be returned.
         /// </summary>
         /// <value>
-        /// List of groups
+        ///     List of groups
         /// </value>
         public IList<IGroupSuperObject> Groups
         {
-            get { return new List<IGroupSuperObject>(groups); }
+            get { return new List<IGroupSuperObject>(_groups); }
         }
 
         /// <summary>
-        /// Gets a subset of the DataStructure attributes.
-        /// Gets the attributes with Attachment Level of Observation.
-        /// If no such attributes exist then an empty list will be returned.
+        ///     Gets a subset of the DataStructure attributes.
+        ///     Gets the attributes with Attachment Level of Observation.
+        ///     If no such attributes exist then an empty list will be returned.
         /// </summary>
         /// <value>
-        /// list of attributes
+        ///     list of attributes
         /// </value>
         public IList<IAttributeSuperObject> ObservationAttributes
         {
@@ -263,34 +259,34 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         }
 
         /// <summary>
-        /// Gets the primary measure for this DataStructure.
-        /// If there is no primary measure then null will be returned.
+        ///     Gets the primary measure for this DataStructure.
+        ///     If there is no primary measure then null will be returned.
         /// </summary>
         /// <value>
-        /// list of IPrimaryMeasureSuperObject
+        ///     list of IPrimaryMeasureSuperObject
         /// </value>
         public IPrimaryMeasureSuperObject PrimaryMeasure
         {
-            get { return primaryMeasure; }
+            get { return _primaryMeasure; }
         }
 
         /// <summary>
-        /// Gets a set of all the codelists referenced within this DataStructure.
+        ///     Gets a set of all the codelists referenced within this DataStructure.
         /// </summary>
         public ISet<ICodelistSuperObject> ReferencedCodelists
         {
-            get { return new HashSet<ICodelistSuperObject>(referencedCodelists); }
+            get { return new HashSet<ICodelistSuperObject>(_referencedCodelists); }
         }
 
         /// <summary>
-        /// Gets a set of all the concepts referenced within this DataStructure.
+        ///     Gets a set of all the concepts referenced within this DataStructure.
         /// </summary>
         public ISet<IConceptSuperObject> ReferencedConcepts
         {
             get
             {
                 ISet<IConceptSuperObject> returnConcepts = new HashSet<IConceptSuperObject>();
-                foreach (IComponentSuperObject currentComponent in conceptComponentMap.Values)
+                foreach (var currentComponent in _conceptComponentMap.Values)
                 {
                     returnConcepts.Add(currentComponent.Concept);
                 }
@@ -299,11 +295,11 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         }
 
         /// <summary>
-        /// Gets a subset of the DataStructure attributes.
-        /// Gets the attributes with Attachment Level of Series.
+        ///     Gets a subset of the DataStructure attributes.
+        ///     Gets the attributes with Attachment Level of Series.
         /// </summary>
         /// <value>
-        /// list of attributes
+        ///     list of attributes
         /// </value>
         public IList<IAttributeSuperObject> SeriesAttributes
         {
@@ -311,16 +307,16 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         }
 
         /// <summary>
-        /// Gets the time dimension from this DataStructure.
+        ///     Gets the time dimension from this DataStructure.
         /// </summary>
         /// <value>
-        /// The time dimension @object
+        ///     The time dimension @object
         /// </value>
         public IDimensionSuperObject TimeDimension
         {
             get
             {
-                foreach (IDimensionSuperObject currentDimension in dimensions)
+                foreach (var currentDimension in _dimensions)
                 {
                     if (currentDimension.TimeDimension)
                     {
@@ -332,76 +328,76 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         }
 
         /// <summary>
-        /// Gets the built from.
+        ///     Gets the built from.
         /// </summary>
         /// <value>
-        /// The built from.
+        ///     The built from.
         /// </value>
         public new IDataStructureObject BuiltFrom
         {
-            get { return keyFamily; }
+            get { return _keyFamily; }
         }
 
         /// <summary>
-        /// Gets the composite objects.
+        ///     Gets the composite objects.
         /// </summary>
         /// <value>
-        /// The composite objects.
+        ///     The composite objects.
         /// </value>
         public new ISet<IMaintainableObject> CompositeObjects
         {
             get
             {
-                ISet<IMaintainableObject> returnSet = base.CompositeObjects;
-                returnSet.Add(keyFamily);
+                var returnSet = base.CompositeObjects;
+                returnSet.Add(_keyFamily);
 
-                foreach (IDimensionSuperObject dim in dimensions)
+                foreach (var dim in _dimensions)
                 {
-                    foreach (IMaintainableObject dimOb in dim.CompositeObjects)
+                    foreach (var dimOb in dim.CompositeObjects)
                     {
                         returnSet.Add(dimOb);
                     }
                 }
 
-                foreach (IAttributeSuperObject attr in attributes)
+                foreach (var attr in _attributes)
                 {
-                    foreach (IMaintainableObject attrOb in attr.CompositeObjects)
+                    foreach (var attrOb in attr.CompositeObjects)
                     {
                         returnSet.Add(attrOb);
                     }
                 }
 
-                foreach (IGroupSuperObject grp in groups)
+                foreach (var grp in _groups)
                 {
-                    foreach (IMaintainableObject grpOb in grp.CompositeObjects)
+                    foreach (var grpOb in grp.CompositeObjects)
                     {
                         returnSet.Add(grpOb);
                     }
                 }
 
-                foreach (IMaintainableObject pmOb in primaryMeasure.CompositeObjects)
+                foreach (var pmOb in _primaryMeasure.CompositeObjects)
                 {
                     returnSet.Add(pmOb);
                 }
 
                 return returnSet;
             }
-        } 
+        }
 
         #endregion
 
         #region Public Methods and Operators
 
         /// <summary>
-        /// Gets a list of group identifiers, to which a group level attribute attaches.
+        ///     Gets a list of group identifiers, to which a group level attribute attaches.
         /// </summary>
         /// <param name="id">id of the attribute</param>
         /// <returns>
-        /// list of group identifiers
+        ///     list of group identifiers
         /// </returns>
         public string GetAttributeAttachmentGroup(string id)
         {
-            foreach (IAttributeSuperObject a in attributes)
+            foreach (var a in _attributes)
             {
                 if (a.Id.Equals(id))
                 {
@@ -412,62 +408,62 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         }
 
         /// <summary>
-        /// Gets a referenced codelist from a component with the given id.
-        /// If there are no components in the key family that have reference to the given concept
-        /// id or if the referenced component is uncoded then null will be returned.
+        ///     Gets a referenced codelist from a component with the given id.
+        ///     If there are no components in the key family that have reference to the given concept
+        ///     id or if the referenced component is uncoded then null will be returned.
         /// </summary>
         /// <param name="componentId">the id by which to refer to the codelist.</param>
         /// <returns>
-        /// the codelist referred to by the component id.
+        ///     the codelist referred to by the component id.
         /// </returns>
         public ICodelistSuperObject GetCodelistByComponentId(string componentId)
         {
-            return conceptCodelistMap[componentId];
+            return _conceptCodelistMap[componentId];
         }
 
         /// <summary>
-        /// Gets a component from an id.
-        /// If no such concept exists, null will be returned.
+        ///     Gets a component from an id.
+        ///     If no such concept exists, null will be returned.
         /// </summary>
         /// <param name="componentId">the id by which to refer to the component.</param>
         /// <returns>
-        /// the component which references the specified id.
+        ///     the component which references the specified id.
         /// </returns>
         public IComponentSuperObject GetComponentById(string componentId)
         {
-            return conceptComponentMap[componentId];
+            return _conceptComponentMap[componentId];
         }
 
         /// <summary>
-        /// Gets a dimension, that is referenced by the specified id.
-        /// If no such dimension exists for this DataStructure then null will be returned.
+        ///     Gets a dimension, that is referenced by the specified id.
+        ///     If no such dimension exists for this DataStructure then null will be returned.
         /// </summary>
         /// <param name="dimensionId">the id that the dimension has reference to</param>
         /// <returns>
-        /// the dimension which references the specified id.
+        ///     the dimension which references the specified id.
         /// </returns>
         public IDimensionSuperObject GetDimensionById(string dimensionId)
         {
-            return conceptDimensionMap[dimensionId];
+            return _conceptDimensionMap[dimensionId];
         }
 
         /// <summary>
-        /// The get dimensions.
+        ///     The get dimensions.
         /// </summary>
         /// <param name="include">The include.</param>
         /// <returns>
-        /// The <see cref="IList{T}" /> .
+        ///     The <see cref="IList{T}" /> .
         /// </returns>
         public IList<IDimensionSuperObject> GetDimensions(params SdmxStructureType[] include)
         {
-            if (dimensions != null)
+            if (_dimensions != null)
             {
                 IList<IDimensionSuperObject> returnList = new List<IDimensionSuperObject>();
-                foreach (IDimensionSuperObject dim in dimensions)
+                foreach (var dim in _dimensions)
                 {
                     if (include != null && include.Length > 0)
                     {
-                        foreach (SdmxStructureType currentType in include)
+                        foreach (var currentType in include)
                         {
                             if (currentType == dim.BuiltFrom.StructureType)
                             {
@@ -486,19 +482,19 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         }
 
         /// <summary>
-        /// Gets the group with the given id.
-        /// <p />
-        /// If no groups exist or no groups have the id, then null will be returned.
+        ///     Gets the group with the given id.
+        ///     <p />
+        ///     If no groups exist or no groups have the id, then null will be returned.
         /// </summary>
         /// <param name="id">The id.</param>
         /// <returns>
-        /// The group.
+        ///     The group.
         /// </returns>
         public IGroupSuperObject GetGroup(string id)
         {
-            if (groups != null)
+            if (_groups != null)
             {
-                foreach (IGroupSuperObject currentBean in groups)
+                foreach (var currentBean in _groups)
                 {
                     if (currentBean.Id.Equals(id))
                     {
@@ -510,39 +506,42 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         }
 
         /// <summary>
-        /// Gets a subset of the DataStructure attributes.
-        /// Gets the attributes with Attachment Level of Group, where the group id is the id given.
-        /// If no such attributes exist then an empty list will be returned.
+        ///     Gets a subset of the DataStructure attributes.
+        ///     Gets the attributes with Attachment Level of Group, where the group id is the id given.
+        ///     If no such attributes exist then an empty list will be returned.
         /// </summary>
         /// <param name="groupId">The group id of the group to return the attributes for</param>
-        /// <param name="includeDimensionGroups">If true, this will include attributes which are attached to a dimension group, which group the same dimensions as the
-        /// group with the given id</param>
+        /// <param name="includeDimensionGroups">
+        ///     If true, this will include attributes which are attached to a dimension group, which group the same dimensions as
+        ///     the
+        ///     group with the given id
+        /// </param>
         /// <returns>
-        /// list of attributes
+        ///     list of attributes
         /// </returns>
         public IList<IAttributeSuperObject> GetGroupAttributes(string groupId, bool includeDimensionGroups)
         {
             IList<IAttributeSuperObject> returnList = new List<IAttributeSuperObject>();
-            foreach (IAttributeObject attr in BuiltFrom.GetGroupAttributes(groupId, includeDimensionGroups))
+            foreach (var attr in BuiltFrom.GetGroupAttributes(groupId, includeDimensionGroups))
             {
-                returnList.Add((IAttributeSuperObject)GetComponentById(attr.Id));
+                returnList.Add((IAttributeSuperObject) GetComponentById(attr.Id));
             }
             return returnList;
         }
 
         /// <summary>
-        /// Gets the group identifier that matches the dimensions set supplied .
+        ///     Gets the group identifier that matches the dimensions set supplied .
         /// </summary>
         /// <param name="dimensions">a set containing the complete collection of dimensions to be matched with a group</param>
         /// <returns>
-        /// the identification of the group which has the same dimensions as the supplied set
+        ///     the identification of the group which has the same dimensions as the supplied set
         /// </returns>
         public string GetGroupId(ISet<string> dimensions)
         {
-            foreach (IGroupSuperObject g in groups)
+            foreach (var g in _groups)
             {
                 ISet<string> grpDims = new HashSet<string>();
-                foreach (IDimensionSuperObject d in g.Dimensions)
+                foreach (var d in g.Dimensions)
                 {
                     grpDims.Add(d.Id);
                 }
@@ -555,13 +554,13 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         }
 
         /// <summary>
-        /// Gets the attribute.
+        ///     Gets the attribute.
         /// </summary>
         /// <param name="type">The type.</param>
         /// <returns></returns>
         private IList<IAttributeSuperObject> GetAttribute(AttributeAttachmentLevel type)
         {
-            return attributes.Where(currentAttribute => currentAttribute.AttachmentLevel.Equals(type)).ToList();
+            return _attributes.Where(currentAttribute => currentAttribute.AttachmentLevel.Equals(type)).ToList();
         }
 
         #endregion

@@ -323,7 +323,7 @@
     <Compile Include="Model\SuperObjects\Base\IdentifiableSuperObject.cs" />
     <Compile Include="Model\SuperObjects\Base\ItemSuperObject.cs" />
     <Compile Include="Model\SuperObjects\Base\MaintainableSuperObject.cs" />
-    <Compile Include="Model\SuperObjects\Base\NameableSuperBeanImpl.cs" />
+    <Compile Include="Model\SuperObjects\Base\NameableSuperObject.cs" />
     <Compile Include="Model\SuperObjects\Base\SuperObject.cs" />
     <Compile Include="Model\SuperObjects\CategoryScheme\CategorisationSuperObject.cs" />
     <Compile Include="Model\SuperObjects\CategoryScheme\CategorySchemeSuperObject.cs" />

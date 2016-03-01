@@ -25,9 +25,6 @@
  * Contributors:
  * Metadata Technology - initial API and implementation
  ******************************************************************************/
-/**
- * 
- */
 
 using System.Collections.Generic;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;

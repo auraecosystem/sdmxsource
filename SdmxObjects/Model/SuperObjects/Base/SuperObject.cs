@@ -39,7 +39,6 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
     /// </summary>
     public abstract class SuperObject : ISuperObject
     {
-        private static long _serialVersionUid = -4753953853772865900L;
         private readonly ISdmxObject _builtFrom;
 
         /// <summary>

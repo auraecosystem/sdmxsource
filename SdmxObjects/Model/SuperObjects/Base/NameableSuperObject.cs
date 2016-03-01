@@ -36,18 +36,15 @@ using Org.Sdmxsource.Sdmx.Util.Objects;
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
 {
     /// <summary>
-    ///     NameableSuperBeanImpl
+    ///     NameableSuperObject
     /// </summary>
-    public abstract class NameableSuperBeanImpl : IdentifiableSuperObject, INameableSuperObject
+    public abstract class NameableSuperObject : IdentifiableSuperObject, INameableSuperObject
     {
-        private static long serialVersionUID = 1L;
-
-
         /// <summary>
-        ///     Initializes a new instance of the <see cref="NameableSuperBeanImpl" /> class.
+        ///     Initializes a new instance of the <see cref="NameableSuperObject" /> class.
         /// </summary>
         /// <param name="identifiable">The identifiable.</param>
-        public NameableSuperBeanImpl(INameableObject identifiable) : base(identifiable)
+        public NameableSuperObject(INameableObject identifiable) : base(identifiable)
         {
             Names = LocaleUtil.BuildLocalMap(identifiable.Names);
             Descriptions = LocaleUtil.BuildLocalMap(identifiable.Descriptions);

@@ -44,8 +44,6 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 {
     class MetadataReportSuperObject : SuperObject, IMetadataReportSuperObject
     {
-        private static long serialVersionUID = 212629478840566281L;
-
         #region Fields
 
         /// <summary>

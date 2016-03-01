@@ -37,9 +37,6 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
     /// </summary>
     public abstract class IdentifiableSuperObject : AnnotableSuperObject, IIdentifiableSuperObject
     {
-        private static long serialVersionUID = 1L;
-
-
         /// <summary>
         /// Initializes a new instance of the <see cref="IdentifiableSuperObject"/> class.
         /// </summary>

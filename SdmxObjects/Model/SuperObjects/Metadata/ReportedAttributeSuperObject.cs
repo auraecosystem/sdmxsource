@@ -48,11 +48,6 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         #region Fields
 
         /// <summary>
-        /// The serial version uid
-        /// </summary>
-        private static long serialVersionUID = -1884960818440120857L;
-
-        /// <summary>
         /// The reported attributes
         /// </summary>
         private IList<IReportedAttributeSuperObject> reportedAttributes = new List<IReportedAttributeSuperObject>();

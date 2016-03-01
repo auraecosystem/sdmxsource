@@ -50,11 +50,6 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         #region Fields
 
         /// <summary>
-        /// The serial version uid
-        /// </summary>
-        private static long serialVersionUID = 3931084247512860391L;
-
-        /// <summary>
         /// The identifiable reference
         /// </summary>
         private IIdentifiableObject identifiableReference;

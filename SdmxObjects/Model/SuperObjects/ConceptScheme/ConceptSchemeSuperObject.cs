@@ -46,11 +46,6 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
     {
         #region Fields
 
-        /// <summary>
-        /// The serial version uid
-        /// </summary>
-        private static long serialVersionUID = 1L;
-
 	    /// <summary>
 	    /// The concepts
 	    /// </summary>

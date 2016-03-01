@@ -39,14 +39,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
     /// <summary>
     /// ConceptSuperObject
     /// </summary>
-    public class ConceptSuperObject : NameableSuperBeanImpl, IConceptSuperObject
+    public class ConceptSuperObject : NameableSuperObject, IConceptSuperObject
     {
         #region Fields
-
-        /// <summary>
-        /// The serial version uid
-        /// </summary>
-        private static long serialVersionUID = 1L;
 
         /// <summary>
         /// The representation

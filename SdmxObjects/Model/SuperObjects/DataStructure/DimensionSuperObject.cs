@@ -48,12 +48,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
     public class DimensionSuperObject : ComponentSuperObject, IDimensionSuperObject
     {
         #region Fields
-
-        /// <summary>
-        /// The serial version uid
-        /// </summary>
-        private static long serialVersionUID = 1L;
-
+        
         /// <summary>
         /// </summary>
         private ISet<IHierarchicalCodelistSuperObject> hcls;

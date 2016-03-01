@@ -38,7 +38,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process
     /// <summary>
     /// ProcessStepSuperObject
     /// </summary>
-    public class ProcessStepSuperObject : NameableSuperBeanImpl, IProcessStepSuperObject
+    public class ProcessStepSuperObject : NameableSuperObject, IProcessStepSuperObject
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ProcessStepSuperObject"/> class.

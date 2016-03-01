@@ -44,11 +44,6 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         #region Fields
 
         /// <summary>
-        /// The serial version uid
-        /// </summary>
-        private static long serialVersionUID = 6910821802418090357L;
-
-        /// <summary>
         /// The metadata set
         /// </summary>
         private IList<IMetadataSetSuperObject> metadataSet = new List<IMetadataSetSuperObject>();

@@ -28,6 +28,7 @@
 /**
  * 
  */
+
 using Org.Sdmxsource.Sdmx.Api.Exception;
 using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
@@ -36,35 +37,16 @@ using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
 {
     /// <summary>
-    /// DataflowSuperObject
+    ///     DataflowSuperObject
     /// </summary>
     /// <seealso cref="MaintainableSuperObject" />
     /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure.IDataflowSuperObject" />
     public class DataflowSuperObject : MaintainableSuperObject, IDataflowSuperObject
     {
-        #region Fields
-
-        /// <summary>
-        /// The serial version uid
-        /// </summary>
-        private static long serialVersionUID = 1L;
-
-        /// <summary>
-        /// The data structure
-        /// </summary>
-        private IDataStructureSuperObject dataStructure;
-
-        /// <summary>
-        /// The dataflow bean
-        /// </summary>
-        private IDataflowObject dataflowBean; 
-
-        #endregion
-
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataflowSuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="DataflowSuperObject" /> class.
         /// </summary>
         /// <param name="dataflow">The dataflow.</param>
         /// <param name="keyFamily">The key family.</param>
@@ -76,31 +58,46 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
             {
                 throw new SdmxSemmanticException("DataflowSuperBeanImpl requires DataStructureSuperBean");
             }
-            this.dataStructure = keyFamily;
-            this.dataflowBean = dataflow;
-        } 
+            _dataStructure = keyFamily;
+            _dataflowBean = dataflow;
+        }
+
+        #endregion
+
+        #region Fields
+
+        /// <summary>
+        ///     The data structure
+        /// </summary>
+        private readonly IDataStructureSuperObject _dataStructure;
+
+        /// <summary>
+        ///     The dataflow bean
+        /// </summary>
+        private readonly IDataflowObject _dataflowBean;
+
         #endregion
 
         #region Public Properties
 
         /// <summary>
-        /// Gets the built from.
+        ///     Gets the built from.
         /// </summary>
         /// <value>
-        /// The built from.
+        ///     The built from.
         /// </value>
         public new IDataflowObject BuiltFrom
         {
-            get { return dataflowBean; }
+            get { return _dataflowBean; }
         }
 
         /// <summary>
-        /// Gets a Data Structure for this dataflow.
+        ///     Gets a Data Structure for this dataflow.
         /// </summary>
         public IDataStructureSuperObject DataStructure
         {
-            get { return dataStructure; }
-        } 
+            get { return _dataStructure; }
+        }
 
         #endregion
     }

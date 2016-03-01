@@ -34,16 +34,12 @@ using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
 {
+    /// <summary>
+    /// PrimaryMeasureSuperObject
+    /// </summary>
     public class PrimaryMeasureSuperObject : ComponentSuperObject, IPrimaryMeasureSuperObject
     {
-        #region Fields
-
-        /// <summary>
-        /// The serial version uid
-        /// </summary>
-        private static long serialVersionUID = 1L; 
-
-        #endregion
+       
 
         #region Constructors and Destructors
 

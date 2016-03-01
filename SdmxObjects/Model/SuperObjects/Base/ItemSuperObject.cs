@@ -35,7 +35,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
     /// ItemSuperObject
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    public abstract class ItemSuperObject<T> : NameableSuperBeanImpl , IItemSuperObject<T> where T : IMaintainableSuperObject
+    public abstract class ItemSuperObject<T> : NameableSuperObject , IItemSuperObject<T> where T : IMaintainableSuperObject
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ItemSuperObject{T}"/> class.
