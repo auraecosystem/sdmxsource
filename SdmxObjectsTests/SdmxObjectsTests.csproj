@@ -60,14 +60,18 @@
   <ItemGroup>
     <Compile Include="AttributeMutableSuperObjectTests.cs" />
     <Compile Include="AttributeSuperObjectTests.cs" />
-    <Compile Include="CategorisationSuperObjectTests.cs" />
+    <Compile Include="CategorisationSuperObjectTests.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="CategoryMutableSuperObjectTests.cs" />
     <Compile Include="CategorySchemeMutableSuperObjectTests.cs" />
     <Compile Include="CategorySchemeSuperObjectTests.cs" />
     <Compile Include="CategorySuperObjectTests.cs" />
     <Compile Include="CodelistMutableSuperObjectTests.cs" />
     <Compile Include="CodelistSuperObjectTests.cs" />
-    <Compile Include="CodeMutableSuperObjectTests.cs" />
+    <Compile Include="CodeMutableSuperObjectTests.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="CodeRefMutableSuperObjectTests.cs" />
     <Compile Include="CodeRefSuperObjectTests.cs" />
     <Compile Include="CodeSuperObjectTests.cs" />
