@@ -118,6 +118,14 @@ namespace SdmxObjectsTests
             get { return GetStructures("Process.xml").Processes.FirstOrDefault().ProcessSteps.ToList(); }
         }
 
+        public static IMetadata Metadata
+        {
+            get
+            {
+                return new MetadataObjectCore(GenericMetadata.Load("../../StructureReferences/Metadata.xml"));
+            }
+        }
+
         private static ISdmxObjects GetStructures(string fileName)
         {
             IStructureParsingManager manager = new StructureParsingManager();

@@ -51,6 +51,7 @@
     <Compile Include="Common\ActionTypeConstants.cs" />
     <Compile Include="Common\ContentConstraintTypeCodeTypeConstants.cs" />
     <Compile Include="Common\DataTypeConstants.cs" />
+    <Compile Include="Common\GenericMetadataHeaderType.cs" />
     <Compile Include="Common\MetadataTarget.cs" />
     <Compile Include="Common\PackageTypeCodelistTypeConstants.cs" />
     <Compile Include="Common\ObjectTypeCodelistTypeConstants.cs" />

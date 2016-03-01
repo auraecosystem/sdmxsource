@@ -85,6 +85,7 @@
     <Compile Include="HierarchicalCodelistSuperObjectTests.cs" />
     <Compile Include="HierarchyMutableSuperObjectTests.cs" />
     <Compile Include="HierarchySuperObjectTests.cs" />
+    <Compile Include="MetadataSuperObjectTests.cs" />
     <Compile Include="PrimaryMeasureMutableSuperObjectTests.cs" />
     <Compile Include="PrimaryMeasureSuperObjectTests.cs" />
     <Compile Include="ProcessSuperObjectTests.cs" />

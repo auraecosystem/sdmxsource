@@ -447,9 +447,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 }
             }
 
-            if (ObjectUtil.ValidCollection(headerType.Structure))
+            var dataStructureRequestTypes = headerType.GetTypedRef<GenericMetadataStructureType>();
+            if (ObjectUtil.ValidCollection(dataStructureRequestTypes))
             {
-                foreach (PayloadStructureType payloadSt in headerType.Structure)
+                foreach (var payloadSt in dataStructureRequestTypes)
                 {
                     this._structureReferences.Add(new DatasetStructureReferenceCore(payloadSt));
                 }
