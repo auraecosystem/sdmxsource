@@ -88,7 +88,7 @@
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\ConceptRefUtil.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\AgencyMetadataImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\MutableObjectsImpl.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\ObjectBaseImpl.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\SuperObjects.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\SdmxObjectsImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Container\SdmxObjectsInfoImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\DataStructureUtil.cs" />
@@ -99,6 +99,8 @@
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Reference\MaintainableRefObjectImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Reference\StructureReferenceImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\SDMXObjectUtil.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Objects\SuperObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Util\Objects\SuperObjectRefUtil.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\UrnUtil.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\ValidationUtil.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Date\DateUtil.cs" />

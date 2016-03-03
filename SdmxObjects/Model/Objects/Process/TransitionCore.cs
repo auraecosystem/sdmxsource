@@ -246,7 +246,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
                     return false;
                 }
 
-                if (!ObjectUtil.Equivalent(this.targetStep, that.TargetStep))
+                if (!ObjectUtil.Equivalent(this.TargetStep, that.TargetStep))
                 {
                     return false;
                 }
@@ -276,7 +276,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         {
             var parentProcess = (IProcessObject)this.MaintainableParent;
             this.SetTargetStep(
-                parentProcess.ProcessSteps, this.targetStep.Split(new[] { "\\." }, StringSplitOptions.None), 0);
+                parentProcess.ProcessSteps, this.targetStep.Split('.'), 0);
         }
 
         /// <summary>

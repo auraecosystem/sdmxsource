@@ -163,13 +163,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             if (id == null)
             {
-			   throw new ArgumentException("The ID may not be null");
-		    }
+                throw new ArgumentException("The ID may not be null");
+            }
 
-		    if (Char.IsDigit(id, 0))
+            if (Char.IsDigit(id, 0))
             {
-			   throw new ArgumentException("An ID may not start with a digit!");
-		    }
+                throw new ArgumentException("An ID may not start with a digit!");
+            }
 
             this._id = id;
             this._sender = new PartyCore(null, senderId, null, null);
@@ -193,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <param name="sender">Sender list
         /// </param>
         public HeaderImpl(string id, DateTime prepared, DateTime reportingBegin, DateTime reportingEnd, IList<IParty> receiver, IParty sender
-            ,bool isTest)
+            , bool isTest)
             : this(
                 null,
                 null,
@@ -350,6 +350,114 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM V2.1 SCHEMA                ////////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="HeaderImpl"/> class.
+        /// </summary>
+        /// <param name="headerType">
+        /// The header type. 
+        /// </param>
+        public HeaderImpl(GenericMetadataHeaderType headerType)
+        {
+            this._additionalAttributes = new Dictionary<string, string>();
+            this._name = new List<ITextTypeWrapper>();
+            this._source = new List<ITextTypeWrapper>();
+            this._receiver = new List<IParty>();
+            this._structureReferences = new List<IDatasetStructureReference>();
+            this._test = headerType.Test;
+            if (headerType.DataProvider != null)
+            {
+                this._dataProviderReference = RefUtil.CreateReference(headerType.DataProvider);
+            }
+
+            if (headerType.DataSetAction != null)
+            {
+                switch (headerType.DataSetAction)
+                {
+                    case ActionTypeConstants.Append:
+                        this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Append);
+                        break;
+                    case ActionTypeConstants.Replace:
+                        this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Replace);
+                        break;
+                    case ActionTypeConstants.Delete:
+                        this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Delete);
+                        break;
+                }
+            }
+
+            if (ObjectUtil.ValidCollection(headerType.DataSetID))
+            {
+                this._datasetId = headerType.DataSetID[0];
+            }
+
+            this._id = headerType.ID;
+            if (headerType.EmbargoDate != null)
+            {
+                this._embargoDate = headerType.EmbargoDate.Value;
+            }
+
+            if (headerType.Extracted != null)
+            {
+                this._extracted = headerType.Extracted;
+            }
+
+            if (ObjectUtil.ValidCollection(headerType.Name))
+            {
+                foreach (Name tt in headerType.Name)
+                {
+                    this._name.Add(new TextTypeWrapperImpl(tt, null));
+                }
+            }
+
+            var prepared = headerType.Prepared as DateTime?;
+            if (prepared != null)
+            {
+                this._prepared = prepared;
+            }
+
+            if (ObjectUtil.ValidCollection(headerType.Receiver))
+            {
+                foreach (PartyType party in headerType.Receiver)
+                {
+                    this._receiver.Add(new PartyCore(party));
+                }
+            }
+
+            if (headerType.ReportingBegin != null)
+            {
+                this._reportingBegin = DateUtil.FormatDate(headerType.ReportingBegin, true);
+            }
+
+            if (headerType.ReportingEnd != null)
+            {
+                this._reportingEnd = DateUtil.FormatDate(headerType.ReportingEnd, true);
+            }
+
+            if (headerType.Sender != null)
+            {
+                this._sender = new PartyCore(headerType.Sender);
+            }
+
+            if (ObjectUtil.ValidCollection(headerType.Source))
+            {
+                foreach (TextType textType in headerType.Source)
+                {
+                    this._source.Add(new TextTypeWrapperImpl(textType, null));
+                }
+            }
+
+            var payloadStructureTypes = headerType.GetTypedRef<GenericMetadataStructureType>();
+            if (ObjectUtil.ValidCollection(payloadStructureTypes))
+            {
+                foreach (var payloadSt in payloadStructureTypes)
+                {
+                    this._structureReferences.Add(new DatasetStructureReferenceCore(payloadSt));
+                }
+            }
+
+            this.Validate();
+        }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="HeaderImpl"/> class.

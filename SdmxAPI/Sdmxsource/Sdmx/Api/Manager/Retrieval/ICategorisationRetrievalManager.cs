@@ -34,9 +34,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Model.BaseObjects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
 
     #endregion
 
@@ -69,9 +69,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// </summary>
         /// <param name="identifiable">Identifiable Object </param>
         /// <returns>
-        /// The <see cref="ISet{ICategorisationObjectBase}"/> .
+        /// The <see cref="ISet{ICategorisationSuperObject}"/> .
         /// </returns>
-        ISet<ICategorisationObjectBase> GetCategorisationBaseObjectForCategory(IIdentifiableObject identifiable);
+        ISet<ICategorisationSuperObject> GetCategorisationSuperObjectForCategory(IIdentifiableObject identifiable);
 
         /// <summary>
         /// Gets the categorisation base objects for a given category, optionally a filter of allowable categorised
@@ -84,9 +84,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
         /// The include Types.
         /// </param>
         /// <returns>
-        /// The <see cref="ISet{ICategorisationObjectBase}"/> .
+        /// The <see cref="ISet{ICategorisationSuperObject}"/> .
         /// </returns>
-        ISet<ICategorisationObjectBase> GetCategorisationBaseObjectForCategory(ICategoryObject category, params SdmxStructureType[] includeTypes);
+        ISet<ICategorisationSuperObject> GetCategorisationSuperObjectForCategory(ICategoryObject category, params SdmxStructureType[] includeTypes);
 
         /// <summary>
         /// Gets the categorizations for category scheme.
