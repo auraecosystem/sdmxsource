@@ -45,24 +45,28 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
      * The content of this will either be a reference to an identifiable object, a
      * data key, a reference to a data set, or a report period.
      */
-    class ReferenceValueSuperObject : SuperObject, IReferenceValueSuperObject
+
+    /// <summary>
+    /// ReferenceValueSuperObject
+    /// </summary>
+    public class ReferenceValueSuperObject : SuperObject, IReferenceValueSuperObject
     {
         #region Fields
 
         /// <summary>
         /// The identifiable reference
         /// </summary>
-        private IIdentifiableObject identifiableReference;
+        private readonly IIdentifiableObject _identifiableReference;
 
         /// <summary>
         /// The content constraint reference
         /// </summary>
-        private IContentConstraintObject contentConstraintReference;
+        private readonly IContentConstraintObject _contentConstraintReference;
 
         /// <summary>
         /// The built from
         /// </summary>
-        private IReferenceValue builtFrom; 
+        private readonly IReferenceValue _builtFrom; 
 
         #endregion
 
@@ -77,14 +81,14 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             IIdentifiableRetrievalManager retrievalManager) :
             base(builtFrom)
         {
-            this.builtFrom = builtFrom;
+            this._builtFrom = builtFrom;
             if (builtFrom.IdentifiableReference != null)
             {
-                identifiableReference = retrievalManager.GetIdentifiableObject(builtFrom.IdentifiableReference);
+                _identifiableReference = retrievalManager.GetIdentifiableObject(builtFrom.IdentifiableReference);
             }
             if (builtFrom.ContentConstraintReference != null)
             {
-                contentConstraintReference =
+                _contentConstraintReference =
                     retrievalManager.GetIdentifiableObject<IContentConstraintObject>(
                         builtFrom.ContentConstraintReference);
             }
@@ -102,7 +106,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </value>
         public new IReferenceValue BuiltFrom
         {
-            get { return builtFrom; }
+            get { return _builtFrom; }
         }
 
         /// <summary>
@@ -110,7 +114,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public IContentConstraintObject ContentConstraintReference
         {
-            get { return contentConstraintReference; }
+            get { return _contentConstraintReference; }
         }
 
         /// <summary>
@@ -118,7 +122,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public bool ContentConstriantReference
         {
-            get { return builtFrom.IsContentConstriantReference; }
+            get { return _builtFrom.IsContentConstriantReference; }
         }
 
         /// <summary>
@@ -126,7 +130,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public IList<IDataKey> DataKeys
         {
-            get { return builtFrom.DataKeys; }
+            get { return _builtFrom.DataKeys; }
         }
 
         /// <summary>
@@ -134,7 +138,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public bool DatakeyReference
         {
-            get { return builtFrom.DatakeyReference; }
+            get { return _builtFrom.DatakeyReference; }
         }
 
         /// <summary>
@@ -142,7 +146,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public string DatasetId
         {
-            get { return builtFrom.DatasetId; }
+            get { return _builtFrom.DatasetId; }
         }
 
         /// <summary>
@@ -150,7 +154,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public bool DatasetReference
         {
-            get { return builtFrom.DatasetReference; }
+            get { return _builtFrom.DatasetReference; }
         }
 
         /// <summary>
@@ -158,7 +162,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public string Id
         {
-            get { return builtFrom.Id; }
+            get { return _builtFrom.Id; }
         }
 
         /// <summary>
@@ -166,7 +170,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public IIdentifiableObject IdentifiableReference
         {
-            get { return identifiableReference; }
+            get { return _identifiableReference; }
         }
 
         /// <summary>
@@ -174,7 +178,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public bool IsIdentifiableReference
         {
-            get { return builtFrom.IsIdentifiableReference; }
+            get { return _builtFrom.IsIdentifiableReference; }
         }
 
         /// <summary>
@@ -188,13 +192,13 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             get
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
-                if (identifiableReference != null)
+                if (_identifiableReference != null)
                 {
-                    returnSet.Add(identifiableReference.MaintainableParent);
+                    returnSet.Add(_identifiableReference.MaintainableParent);
                 }
-                if (contentConstraintReference != null)
+                if (_contentConstraintReference != null)
                 {
-                    returnSet.Add(contentConstraintReference);
+                    returnSet.Add(_contentConstraintReference);
                 }
                 return returnSet;
 

@@ -1,5 +1,9 @@
-﻿using NUnit.Framework;
+﻿using System.IO;
+using NUnit.Framework;
+using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+using Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing;
 using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+using Org.Sdmxsource.Sdmx.Util.Extension;
 using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata;
 
 namespace SdmxObjectsTests
@@ -10,7 +14,8 @@ namespace SdmxObjectsTests
         [SetUp]
         public virtual void SetUp()
         {
-            retMan = new IdentifiableRetrievalManagerCore(null, new InMemoryRetrievalManager(Utils.Structures));
+            var sdmxObjects = new FileInfo("../../StructureReferences/MetadataStructures.xml").GetSdmxObjects(new StructureParsingManager());
+            retMan = new InMemoryRetrievalManager(sdmxObjects);
         }
 
         private IdentifiableRetrievalManagerCore retMan;

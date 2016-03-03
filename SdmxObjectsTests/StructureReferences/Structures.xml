@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<mes:Structure xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
+<mes:Structure xmlns:mes="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message" xmlns:str="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:com="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common" xmlns:structure="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure" xmlns:common="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/common">
   <mes:Header>
     <mes:ID>REGISTRY_RESPONSE</mes:ID>
     <mes:Test>false</mes:Test>
@@ -34,6 +34,12 @@
           <Ref id="HC01" version="1.0" agencyID="ESTAT" package="datastructure" class="DataStructure" xmlns="" />
         </Structure>
       </Dataflow>
+	  <structure:Dataflow id="DEMO_TOT" agencyID="ESTAT" version="1.0">
+   			<common:Name xml:lang="en">Demography totals</common:Name>
+   			<structure:Structure>
+   				<Ref id="DEMOGRAPHY" agencyID="ESTAT" version="1.0"/>
+   			</structure:Structure>
+   		</structure:Dataflow>
     </Dataflows>
 	  <str:CategorySchemes xmlns="http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure">
       <str:CategoryScheme id="ESTAT_DATAFLOWS_SCHEME" urn="urn:sdmx:org.sdmx.infomodel.categoryscheme.CategoryScheme=ESTAT:ESTAT_DATAFLOWS_SCHEME(1.1)" agencyID="ESTAT" version="1.1" isFinal="true">
@@ -113682,7 +113688,250 @@
         </str:Concept>
       </str:ConceptScheme>
     </str:Concepts>
-	
+	<structure:MetadataStructures>
+      	<structure:MetadataStructure id="ESMS_SIMPLE" agencyID="ESTAT" version="1.0">
+      		<common:Name xml:lang="en">Simple Eurostat SDMX Metadata Structure</common:Name>
+      		<common:Description xml:lang="en">Simplified version of the Eurostat SDMX Metadata Structure</common:Description>
+      		<structure:MetadataStructureComponents>
+      			<structure:MetadataTarget id="CATEGORY_TARGET">
+      				<structure:ReportPeriodTarget>
+      					<structure:LocalRepresentation>
+      						<structure:TextFormat textType="ObservationalTimePeriod"/>
+      					</structure:LocalRepresentation>
+      				</structure:ReportPeriodTarget>
+      				<structure:IdentifiableObjectTarget id="DATA_PROVIDER" objectType="DataProvider">
+      					<structure:LocalRepresentation>
+      						<structure:TextFormat textType="IdentifiableReference"/>
+      					</structure:LocalRepresentation>
+      				</structure:IdentifiableObjectTarget>
+      				<structure:IdentifiableObjectTarget id="CATEGORY" objectType="Category">
+      					<structure:LocalRepresentation>
+      						<structure:Enumeration>
+      							<Ref agencyID="ESTAT" id="DATAFLOWS_SCHEME" version="1.0" class="CategoryScheme" package="categoryscheme"/>
+      						</structure:Enumeration>
+      					</structure:LocalRepresentation>
+      				</structure:IdentifiableObjectTarget>
+					</structure:MetadataTarget>
+      			<structure:MetadataTarget id="DATAFLOW_TARGET">
+      				<structure:ReportPeriodTarget>
+      					<structure:LocalRepresentation>
+      						<structure:TextFormat textType="ObservationalTimePeriod"/>
+      					</structure:LocalRepresentation>
+      				</structure:ReportPeriodTarget>
+      				<structure:IdentifiableObjectTarget id="DATA_PROVIDER" objectType="DataProvider">
+      					<structure:LocalRepresentation>
+      						<structure:TextFormat textType="IdentifiableReference"/>
+      					</structure:LocalRepresentation>
+      				</structure:IdentifiableObjectTarget>
+      				<structure:IdentifiableObjectTarget id="DATA_FLOW" objectType="Dataflow">
+      					<structure:LocalRepresentation>
+      						<structure:TextFormat textType="IdentifiableReference"/>
+      					</structure:LocalRepresentation>
+      				</structure:IdentifiableObjectTarget>
+					</structure:MetadataTarget>
+					<structure:ReportStructure id="ESMS_SIMPLE_REPORT">
+						<structure:MetadataAttribute id="CONTACT" isPresentational="true">
+							<structure:ConceptIdentity>
+								<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="CONTACT"/>
+							</structure:ConceptIdentity>
+							<structure:MetadataAttribute id="ORGANISATION">
+								<structure:ConceptIdentity>
+									<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="ORGANISATION"/>
+								</structure:ConceptIdentity>
+								<structure:LocalRepresentation>
+									<structure:TextFormat textType="String"/>
+								</structure:LocalRepresentation>
+							</structure:MetadataAttribute>
+							<structure:MetadataAttribute id="ORGANISATION_UNIT">
+								<structure:ConceptIdentity>
+									<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="ORGANISATION_UNIT"/>
+								</structure:ConceptIdentity>
+								<structure:LocalRepresentation>
+									<structure:TextFormat textType="String"/>
+								</structure:LocalRepresentation>
+							</structure:MetadataAttribute>
+							<structure:MetadataAttribute id="NAME" minOccurs="0">
+								<structure:ConceptIdentity>
+									<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="CONTACT_NAME"/>
+								</structure:ConceptIdentity>
+								<structure:LocalRepresentation>
+									<structure:TextFormat textType="String"/>
+								</structure:LocalRepresentation>
+							</structure:MetadataAttribute>
+							<structure:MetadataAttribute id="ADDRESS" isPresentational="true">
+								<structure:ConceptIdentity>
+									<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="ADDRESS"/>
+								</structure:ConceptIdentity>
+								<structure:MetadataAttribute id="STREET" maxOccurs="3">
+									<structure:ConceptIdentity>
+										<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="ADDRESS_STREET"/>
+									</structure:ConceptIdentity>
+									<structure:LocalRepresentation>
+										<structure:TextFormat textType="String"/>
+									</structure:LocalRepresentation>
+								</structure:MetadataAttribute>
+								<structure:MetadataAttribute id="CITY">
+									<structure:ConceptIdentity>
+										<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="ADDRESS_CITY"/>
+									</structure:ConceptIdentity>
+									<structure:LocalRepresentation>
+										<structure:TextFormat textType="String"/>
+									</structure:LocalRepresentation>
+								</structure:MetadataAttribute>
+								<structure:MetadataAttribute id="POSTAL_CODE">
+									<structure:ConceptIdentity>
+										<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="ADDRESS_POST_CODE"/>
+									</structure:ConceptIdentity>
+									<structure:LocalRepresentation>
+										<structure:TextFormat textType="String"/>
+									</structure:LocalRepresentation>
+								</structure:MetadataAttribute>
+								<structure:MetadataAttribute id="COUNTRY">
+									<structure:ConceptIdentity>
+										<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="ADDRESS_COUNTRY"/>
+									</structure:ConceptIdentity>
+									<structure:LocalRepresentation>
+										<structure:Enumeration>
+											<Ref agencyID="ESTAT" id="CL_COUNTRY" version="1.0"/>
+										</structure:Enumeration>
+									</structure:LocalRepresentation>
+								</structure:MetadataAttribute>
+							</structure:MetadataAttribute>
+							<structure:MetadataAttribute id="PHONE" minOccurs="0">
+								<structure:ConceptIdentity>
+									<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="CONTACT_PHONE"/>
+								</structure:ConceptIdentity>
+								<structure:LocalRepresentation>
+									<structure:TextFormat textType="String"/>
+								</structure:LocalRepresentation>
+							</structure:MetadataAttribute>
+							<structure:MetadataAttribute id="EMAIL">
+								<structure:ConceptIdentity>
+									<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="CONTACT_EMAIL"/>
+								</structure:ConceptIdentity>
+								<structure:LocalRepresentation>
+									<structure:TextFormat textType="String"/>
+								</structure:LocalRepresentation>
+							</structure:MetadataAttribute>
+						</structure:MetadataAttribute>
+						<structure:MetadataAttribute id="META_UPDATE" isPresentational="true">
+							<structure:ConceptIdentity>
+								<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="META_UPDATE"/>
+							</structure:ConceptIdentity>
+							<structure:MetadataAttribute id="CERTIFIED">
+								<structure:ConceptIdentity>
+									<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="META_CERTIFIED"/>
+								</structure:ConceptIdentity>
+								<structure:LocalRepresentation>
+									<structure:TextFormat textType="GregorianDay"/>
+								</structure:LocalRepresentation>								
+							</structure:MetadataAttribute>
+							<structure:MetadataAttribute id="POSTED">
+								<structure:ConceptIdentity>
+									<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="META_POSTED"/>
+								</structure:ConceptIdentity>
+								<structure:LocalRepresentation>
+									<structure:TextFormat textType="DateTime"/>
+								</structure:LocalRepresentation>
+								<structure:MetadataAttribute id="NEXT" minOccurs="0">
+									<structure:ConceptIdentity>
+										<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="NEXT_DATE"/>
+									</structure:ConceptIdentity>
+									<structure:LocalRepresentation>
+										<structure:TextFormat textType="DateTime"/>
+									</structure:LocalRepresentation>
+								</structure:MetadataAttribute>
+							</structure:MetadataAttribute>
+							<structure:MetadataAttribute id="UPDATED">
+								<structure:ConceptIdentity>
+									<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="META_LAST_UPDATE"/>
+								</structure:ConceptIdentity>
+								<structure:LocalRepresentation>
+									<structure:TextFormat textType="DateTime"/>
+								</structure:LocalRepresentation>
+								<structure:MetadataAttribute id="NEXT" minOccurs="0">
+									<structure:ConceptIdentity>
+										<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="NEXT_DATE"/>
+									</structure:ConceptIdentity>
+									<structure:LocalRepresentation>
+										<structure:TextFormat textType="DateTime"/>
+									</structure:LocalRepresentation>
+								</structure:MetadataAttribute>
+							</structure:MetadataAttribute>
+						</structure:MetadataAttribute>
+						<structure:MetadataAttribute id="STAT_PRES" isPresentational="true">
+							<structure:ConceptIdentity>
+								<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="STAT_PRES"/>
+							</structure:ConceptIdentity>
+							<structure:MetadataAttribute id="DATA_DESCR">
+								<structure:ConceptIdentity>
+									<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="DATA_DESCR"/>
+								</structure:ConceptIdentity>
+								<structure:LocalRepresentation>
+									<structure:TextFormat textType="XHTML"/>
+								</structure:LocalRepresentation>
+							</structure:MetadataAttribute>
+						</structure:MetadataAttribute>
+						<structure:MetadataTarget>
+							<Ref id="CATEGORY_TARGET"/>
+						</structure:MetadataTarget>
+						<structure:MetadataTarget>
+							<Ref id="DATAFLOW_TARGET"/>
+						</structure:MetadataTarget>
+					</structure:ReportStructure>
+					<structure:ReportStructure id="ESMS_UPDATE_REPORT">
+						<structure:MetadataAttribute id="META_UPDATE" isPresentational="true">
+							<structure:ConceptIdentity>
+								<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="META_UPDATE"/>
+							</structure:ConceptIdentity>
+							<structure:MetadataAttribute id="CERTIFIED">
+								<structure:ConceptIdentity>
+									<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="META_CERTIFIED"/>
+								</structure:ConceptIdentity>
+								<structure:LocalRepresentation>
+									<structure:TextFormat textType="GregorianDay"/>
+								</structure:LocalRepresentation>								
+							</structure:MetadataAttribute>
+							<structure:MetadataAttribute id="POSTED">
+								<structure:ConceptIdentity>
+									<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="META_POSTED"/>
+								</structure:ConceptIdentity>
+								<structure:LocalRepresentation>
+									<structure:TextFormat textType="DateTime"/>
+								</structure:LocalRepresentation>
+								<structure:MetadataAttribute id="NEXT" minOccurs="0">
+									<structure:ConceptIdentity>
+										<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="NEXT_DATE"/>
+									</structure:ConceptIdentity>
+									<structure:LocalRepresentation>
+										<structure:TextFormat textType="DateTime"/>
+									</structure:LocalRepresentation>
+								</structure:MetadataAttribute>
+							</structure:MetadataAttribute>
+							<structure:MetadataAttribute id="UPDATED">
+								<structure:ConceptIdentity>
+									<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="META_LAST_UPDATE"/>
+								</structure:ConceptIdentity>
+								<structure:LocalRepresentation>
+									<structure:TextFormat textType="DateTime"/>
+								</structure:LocalRepresentation>
+								<structure:MetadataAttribute id="NEXT" minOccurs="0">
+									<structure:ConceptIdentity>
+										<Ref agencyID="ESTAT" maintainableParentID="ESMS_CONCEPTS" maintainableParentVersion="1.0" id="NEXT_DATE"/>
+									</structure:ConceptIdentity>
+									<structure:LocalRepresentation>
+										<structure:TextFormat textType="DateTime"/>
+									</structure:LocalRepresentation>
+								</structure:MetadataAttribute>
+							</structure:MetadataAttribute>
+						</structure:MetadataAttribute>
+						<structure:MetadataTarget>
+							<Ref id="DATAFLOW_TARGET"/>
+						</structure:MetadataTarget>
+					</structure:ReportStructure>
+      		</structure:MetadataStructureComponents>
+      	</structure:MetadataStructure>
+      </structure:MetadataStructures>
     <str:DataStructures>
       <str:DataStructure id="HC01" urn="urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ESTAT:HC01(1.0)" agencyID="ESTAT" version="1.0" isFinal="true">
         <com:Name xml:lang="en">CensusHub Data Structure Definition hypercube 1</com:Name>

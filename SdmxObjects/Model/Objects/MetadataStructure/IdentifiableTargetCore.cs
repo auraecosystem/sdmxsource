@@ -109,9 +109,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             : base(
                 identifiableTargetType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.IdentifiableObjectTarget), 
-                parent)
+                parent,false)
         {
-            this.referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureType(identifiableTargetType.objectType);
+            this.referencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureTypeV21(identifiableTargetType.objectType);
             try
             {
                 this.Validate();

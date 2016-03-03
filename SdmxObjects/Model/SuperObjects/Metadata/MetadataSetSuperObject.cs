@@ -39,29 +39,32 @@ using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 {
-    class MetadataSetSuperObject : SuperObject, IMetadataSetSuperObject
+    /// <summary>
+    /// MetadataSetSuperObject
+    /// </summary>
+    public class MetadataSetSuperObject : SuperObject, IMetadataSetSuperObject
     {
         #region Fields
 
         /// <summary>
         /// The metadata structure
         /// </summary>
-        private IMetadataStructureDefinitionObject metadataStructure;
+        private readonly IMetadataStructureDefinitionObject _metadataStructure;
 
         /// <summary>
         /// The data provider
         /// </summary>
-        private IDataProvider dataProvider;
+        private readonly IDataProvider _dataProvider;
 
         /// <summary>
         /// The reports
         /// </summary>
-        private List<IMetadataReportSuperObject> reports = new List<IMetadataReportSuperObject>();
+        private readonly List<IMetadataReportSuperObject> _reports = new List<IMetadataReportSuperObject>();
 
         /// <summary>
         /// The built from
         /// </summary>
-        private IMetadataSet builtFrom;
+        private readonly IMetadataSet _builtFrom;
         
         #endregion
 
@@ -76,18 +79,18 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
                 IIdentifiableRetrievalManager retrievalManager)
             : base(builtFrom)
         {
-            this.builtFrom = builtFrom;
-            metadataStructure = retrievalManager.GetIdentifiableObject<IMetadataStructureDefinitionObject>(builtFrom.MsdReference);
+            this._builtFrom = builtFrom;
+            _metadataStructure = retrievalManager.GetIdentifiableObject<IMetadataStructureDefinitionObject>(builtFrom.MsdReference);
             if (builtFrom.DataProviderReference != null)
             {
-                dataProvider = retrievalManager.GetIdentifiableObject<IDataProvider>(builtFrom.DataProviderReference);
+                _dataProvider = retrievalManager.GetIdentifiableObject<IDataProvider>(builtFrom.DataProviderReference);
             }
             if (builtFrom.Reports != null)
             {
                 foreach (IMetadataReport currentMR in builtFrom.Reports)
                 {
-                    IReportStructure rs = GetReportStructure(currentMR, metadataStructure.ReportStructures);
-                    reports.Add(new MetadataReportSuperObject(rs, currentMR, retrievalManager));
+                    IReportStructure rs = GetReportStructure(currentMR, _metadataStructure.ReportStructures);
+                    _reports.Add(new MetadataReportSuperObject(rs, currentMR, retrievalManager));
                 }
             }
         }
@@ -108,15 +111,15 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
 
-                returnSet.Add(metadataStructure);
+                returnSet.Add(_metadataStructure);
 
-                if (dataProvider != null)
+                if (_dataProvider != null)
                 {
-                    returnSet.Add(dataProvider.MaintainableParent);
+                    returnSet.Add(_dataProvider.MaintainableParent);
                 }
-                if (reports != null)
+                if (_reports != null)
                 {
-                    foreach (IMetadataReportSuperObject report in reports)
+                    foreach (IMetadataReportSuperObject report in _reports)
                     {
                         foreach (IMaintainableObject co in report.CompositeObjects)
                         {
@@ -136,7 +139,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </value>
         public new IMetadataSet BuiltFrom
         {
-            get { return builtFrom; }
+            get { return _builtFrom; }
         }
 
         /// <summary>
@@ -144,7 +147,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public IDataProvider DataProvider
         {
-            get { return dataProvider; }
+            get { return _dataProvider; }
         }
 
         /// <summary>
@@ -153,7 +156,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public IMetadataStructureDefinitionObject MetadataStructure
         {
-            get { return metadataStructure; }
+            get { return _metadataStructure; }
         }
 
         /// <summary>
@@ -161,7 +164,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public object PublicationPeriod
         {
-            get { return builtFrom.PublicationPeriod; }
+            get { return _builtFrom.PublicationPeriod; }
         }
 
         /// <summary>
@@ -169,7 +172,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public ISdmxDate PublicationYear
         {
-            get { return builtFrom.PublicationYear; }
+            get { return _builtFrom.PublicationYear; }
         }
 
         /// <summary>
@@ -177,7 +180,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public ISdmxDate ReportingBeginDate
         {
-            get { return builtFrom.ReportingBeginDate; }
+            get { return _builtFrom.ReportingBeginDate; }
         }
 
         /// <summary>
@@ -185,12 +188,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public ISdmxDate ReportingEndDate
         {
-            get { return builtFrom.ReportingEndDate; }
+            get { return _builtFrom.ReportingEndDate; }
         }
 
         public IList<IMetadataReportSuperObject> Reports
         {
-            get { return new List<IMetadataReportSuperObject>(reports); }
+            get { return new List<IMetadataReportSuperObject>(_reports); }
         }
 
         /// <summary>
@@ -198,7 +201,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public ISdmxDate ValidFromDate
         {
-            get { return builtFrom.ValidFromDate; }
+            get { return _builtFrom.ValidFromDate; }
         }
 
         /// <summary>
@@ -206,7 +209,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public ISdmxDate ValidToDate
         {
-            get { return builtFrom.ValidToDate; }
+            get { return _builtFrom.ValidToDate; }
         }
         
         #endregion

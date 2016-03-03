@@ -6,9 +6,9 @@
     <message:Prepared>2010-11-24T08:00:00-05:00</message:Prepared>
     <message:Sender id="ESTAT"/>
     <message:Structure structureID="STR1">
-      <common:GenericMetadataStructureType>
-        <Ref agencyID="ESTAT" id="ESMS" version="1.0"/>
-      </common:GenericMetadataStructureType>
+      <common:Structure>
+        <Ref agencyID="ESTAT" id="ESMS_SIMPLE" version="1.0"/>
+      </common:Structure>
     </message:Structure>
   </message:Header>
   <message:MetadataSet structureRef="STR1">
@@ -19,12 +19,12 @@
         </metadata:ReferenceValue>
         <metadata:ReferenceValue id="CATEGORY">
           <metadata:ObjectReference>
-            <URN>urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:DATAFLOWS_SCHEME(1.0).PSC.DEM.TOT</URN>
+            <URN>urn:sdmx:org.sdmx.infomodel.categoryscheme.Category=ESTAT:DATAFLOWS_SCHEME(1.0).PSC</URN>
           </metadata:ObjectReference>
         </metadata:ReferenceValue>
         <metadata:ReferenceValue id="DATA_PROVIDER">
           <metadata:ObjectReference>
-            <URN>urn:sdmx:org.sdmx.infomodel.base.DataProvider=ESTAT:DATA_PROVIDERS(1.0).ESTAT</URN>
+            <URN>urn:sdmx:org.sdmx.infomodel.base.DataProvider=ESTAT:DATA_PROVIDERS(1.0).TEST1</URN>
           </metadata:ObjectReference>
         </metadata:ReferenceValue>
       </metadata:Target>

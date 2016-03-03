@@ -43,29 +43,32 @@ using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 {
-    internal class ReportedAttributeSuperObject : SuperObject, IReportedAttributeSuperObject
+    /// <summary>
+    /// ReportedAttributeSuperObject
+    /// </summary>
+    public class ReportedAttributeSuperObject : SuperObject, IReportedAttributeSuperObject
     {
         #region Fields
 
         /// <summary>
         /// The reported attributes
         /// </summary>
-        private IList<IReportedAttributeSuperObject> reportedAttributes = new List<IReportedAttributeSuperObject>();
+        private readonly IList<IReportedAttributeSuperObject> _reportedAttributes = new List<IReportedAttributeSuperObject>();
 
         /// <summary>
         /// The built from
         /// </summary>
-        private IReportedAttributeObject builtFrom;
+        private readonly IReportedAttributeObject _builtFrom;
 
         /// <summary>
         /// The concept
         /// </summary>
-        private IConceptObject concept;
+        private readonly IConceptObject _concept;
 
         /// <summary>
         /// The codelist
         /// </summary>
-        private ICodelistObject codelist; 
+        private readonly ICodelistObject _codelist; 
 
         #endregion
 
@@ -83,18 +86,18 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             IIdentifiableRetrievalManager retrievalManager)
             : base(builtFrom)
         {
-            this.builtFrom = builtFrom;
-            concept = retrievalManager.GetIdentifiableObject<IConceptObject>(correspondingMA.ConceptRef);
+            this._builtFrom = builtFrom;
+            _concept = retrievalManager.GetIdentifiableObject<IConceptObject>(correspondingMA.ConceptRef);
             if (correspondingMA.HasCodedRepresentation())
             {
-                codelist = retrievalManager.GetIdentifiableObject<ICodelistObject>(correspondingMA.Representation.Representation);
+                _codelist = retrievalManager.GetIdentifiableObject<ICodelistObject>(correspondingMA.Representation.Representation);
             }
             if (builtFrom.ReportedAttributes != null)
             {
                 foreach (IReportedAttributeObject currentRA in builtFrom.ReportedAttributes)
                 {
                     IMetadataAttributeObject maBean = GetMetadataAttributeForReportedAttribute(currentRA, correspondingMA.MetadataAttributes);
-                    reportedAttributes.Add(new ReportedAttributeSuperObject(maBean, currentRA, retrievalManager));
+                    _reportedAttributes.Add(new ReportedAttributeSuperObject(maBean, currentRA, retrievalManager));
                 }
             }
         }
@@ -111,7 +114,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </value>
         public new IReportedAttributeObject BuiltFrom
         {
-            get { return builtFrom; }
+            get { return _builtFrom; }
         }
 
         /// <summary>
@@ -119,7 +122,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public ICodelistObject Codelist
         {
-            get { return codelist; }
+            get { return _codelist; }
         }
 
         /// <summary>
@@ -127,7 +130,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public IConceptObject Concept
         {
-            get { return concept; }
+            get { return _concept; }
         }
 
         /// <summary>
@@ -135,7 +138,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public bool HasCodedRepresentation
         {
-            get { return this.codelist != null; }
+            get { return this._codelist != null; }
         }
 
         /// <summary>
@@ -146,7 +149,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </value>
         public bool HasSimpleValue
         {
-            get { return builtFrom.HasSimpleValue(); }
+            get { return _builtFrom.HasSimpleValue(); }
         }
 
         /// <summary>
@@ -154,7 +157,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public string Id
         {
-            get { return builtFrom.Id; }
+            get { return _builtFrom.Id; }
         }
 
         /// <summary>
@@ -162,7 +165,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public IList<ITextTypeWrapper> MetadataText
         {
-            get { return builtFrom.MetadataText; }
+            get { return _builtFrom.MetadataText; }
         }
 
         /// <summary>
@@ -170,12 +173,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public bool Presentational
         {
-            get { return builtFrom.Presentational; }
+            get { return _builtFrom.Presentational; }
         }
 
         public IList<IReportedAttributeSuperObject> ReportedAttributes
         {
-            get { return new List<IReportedAttributeSuperObject>(reportedAttributes); }
+            get { return new List<IReportedAttributeSuperObject>(_reportedAttributes); }
         }
 
         /// <summary>
@@ -183,7 +186,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public string SimpleValue
         {
-            get { return builtFrom.SimpleValue; }
+            get { return _builtFrom.SimpleValue; }
         }
 
         /// <summary>
@@ -197,17 +200,17 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             get
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
-                if (concept != null)
+                if (_concept != null)
                 {
-                    returnSet.Add(concept.MaintainableParent);
+                    returnSet.Add(_concept.MaintainableParent);
                 }
-                if (codelist != null)
+                if (_codelist != null)
                 {
-                    returnSet.Add(codelist);
+                    returnSet.Add(_codelist);
                 }
-                if (reportedAttributes != null)
+                if (_reportedAttributes != null)
                 {
-                    foreach (IReportedAttributeSuperObject reportedAttribute in reportedAttributes)
+                    foreach (IReportedAttributeSuperObject reportedAttribute in _reportedAttributes)
                     {
                         foreach (IMaintainableObject co in reportedAttribute.CompositeObjects)
                         {

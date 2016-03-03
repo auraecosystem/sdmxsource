@@ -50,12 +50,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// <summary>
         /// The reference values
         /// </summary>
-        private IList<IReferenceValueSuperObject> referenceValues = new List<IReferenceValueSuperObject>();
+        private readonly IList<IReferenceValueSuperObject> _referenceValues = new List<IReferenceValueSuperObject>();
 
         /// <summary>
         /// The built from
         /// </summary>
-        private ITarget builtFrom; 
+        private readonly ITarget _builtFrom; 
 
         #endregion
 
@@ -70,10 +70,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
                 IIdentifiableRetrievalManager retrievalManager)
             : base(builtFrom)
         {
-            this.builtFrom = builtFrom;
+            this._builtFrom = builtFrom;
             foreach (IReferenceValue rvBean in builtFrom.ReferenceValues)
             {
-                referenceValues.Add(new ReferenceValueSuperObject(rvBean, retrievalManager));
+                _referenceValues.Add(new ReferenceValueSuperObject(rvBean, retrievalManager));
             }
         } 
 
@@ -89,7 +89,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </value>
         public new ITarget BuiltFrom
         {
-            get { return builtFrom; }
+            get { return _builtFrom; }
         }
 
         /// <summary>
@@ -97,7 +97,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public string Id
         {
-            get { return builtFrom.Id; }
+            get { return _builtFrom.Id; }
         }
 
         /// <summary>
@@ -105,7 +105,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public IList<IReferenceValueSuperObject> ReferenceValues
         {
-            get { return new List<IReferenceValueSuperObject>(referenceValues); }
+            get { return new List<IReferenceValueSuperObject>(_referenceValues); }
         }
 
         /// <summary>
@@ -120,9 +120,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
 
-                if (referenceValues != null)
+                if (_referenceValues != null)
                 {
-                    foreach (IReferenceValueSuperObject referenceValue in referenceValues)
+                    foreach (IReferenceValueSuperObject referenceValue in _referenceValues)
                     {
                         foreach (IMaintainableObject co in referenceValue.CompositeObjects)
                         {

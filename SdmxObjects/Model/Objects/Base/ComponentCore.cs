@@ -154,7 +154,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 		/// The parent. 
 		/// </param>
 		protected internal ComponentCore(
-			ComponentType createdFrom, SdmxStructureType structureType, IIdentifiableObject parent)
+			ComponentType createdFrom, SdmxStructureType structureType, IIdentifiableObject parent,bool shouldValidate = true)
 			: base(createdFrom, structureType, parent)
 		{
 			var simpleDataStructureRepresentationType = createdFrom.GetTypedLocalRepresentation<SimpleDataStructureRepresentationType>();
@@ -169,7 +169,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 			}
 
 			// FUNC 2.1 put in Concept Identifity = conceptRef
-			this.ValidateComponentAttributes();
+            if (shouldValidate)
+		    {
+		        this.ValidateComponentAttributes();
+		    }
 		}
 
 		///////////////////////////////////////////////////////////////////////////////////////////////////

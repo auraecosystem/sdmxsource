@@ -42,24 +42,27 @@ using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 {
-    class MetadataReportSuperObject : SuperObject, IMetadataReportSuperObject
+    /// <summary>
+    /// MetadataReportSuperObject
+    /// </summary>
+    public class MetadataReportSuperObject : SuperObject, IMetadataReportSuperObject
     {
         #region Fields
 
         /// <summary>
         /// The target
         /// </summary>
-        private ITargetSuperObject target;
+        private readonly ITargetSuperObject _target;
 
         /// <summary>
         /// The reported attributes
         /// </summary>
-        private IList<IReportedAttributeSuperObject> reportedAttributes = new List<IReportedAttributeSuperObject>();
+        private readonly IList<IReportedAttributeSuperObject> _reportedAttributes = new List<IReportedAttributeSuperObject>();
 
         /// <summary>
         /// The built from
         /// </summary>
-        private IMetadataReport builtFrom;
+        private readonly IMetadataReport _builtFrom;
         
         #endregion
 
@@ -76,12 +79,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
                 IIdentifiableRetrievalManager retrievalManager)
             : base(builtFrom)
         {
-            this.builtFrom = builtFrom;
-            target = new TargetSuperObject(builtFrom.Target, retrievalManager);
+            this._builtFrom = builtFrom;
+            _target = new TargetSuperObject(builtFrom.Target, retrievalManager);
             foreach (IReportedAttributeObject currentRa in builtFrom.ReportedAttributes)
             {
                 IMetadataAttributeObject maBean = GetMetadataAttributeForReportedAttribute(currentRa, rs.MetadataAttributes);
-                reportedAttributes.Add(new ReportedAttributeSuperObject(maBean, currentRa, retrievalManager));
+                _reportedAttributes.Add(new ReportedAttributeSuperObject(maBean, currentRa, retrievalManager));
             }
         }
         
@@ -97,7 +100,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </value>
         public new IMetadataReport BuiltFrom
         {
-            get { return builtFrom; }
+            get { return _builtFrom; }
         }
 
         /// <summary>
@@ -105,7 +108,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public string Id
         {
-            get { return builtFrom.Id; }
+            get { return _builtFrom.Id; }
         }
 
         /// <summary>
@@ -113,7 +116,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public IList<IReportedAttributeSuperObject> ReportedAttributes
         {
-            get { return new List<IReportedAttributeSuperObject>(reportedAttributes); }
+            get { return new List<IReportedAttributeSuperObject>(_reportedAttributes); }
         }
 
         /// <summary>
@@ -121,7 +124,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public ITargetSuperObject Target
         {
-            get { return target; }
+            get { return _target; }
         }
 
         /// <summary>
@@ -135,16 +138,16 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             get
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
-                if (target != null)
+                if (_target != null)
                 {
-                    foreach (IMaintainableObject co in target.CompositeObjects)
+                    foreach (IMaintainableObject co in _target.CompositeObjects)
                     {
                         returnSet.Add(co);
                     }
                 }
-                if (reportedAttributes != null)
+                if (_reportedAttributes != null)
                 {
-                    foreach (IReportedAttributeSuperObject reportedAttributeSuperBean in reportedAttributes)
+                    foreach (IReportedAttributeSuperObject reportedAttributeSuperBean in _reportedAttributes)
                     {
                         foreach (IMaintainableObject co in reportedAttributeSuperBean.CompositeObjects)
                         {

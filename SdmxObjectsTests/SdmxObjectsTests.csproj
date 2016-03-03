@@ -89,13 +89,18 @@
     <Compile Include="HierarchicalCodelistSuperObjectTests.cs" />
     <Compile Include="HierarchyMutableSuperObjectTests.cs" />
     <Compile Include="HierarchySuperObjectTests.cs" />
+    <Compile Include="MetadataReportSuperObjectTests.cs" />
+    <Compile Include="MetadataSetSuperObjectTests.cs" />
     <Compile Include="MetadataSuperObjectTests.cs" />
     <Compile Include="PrimaryMeasureMutableSuperObjectTests.cs" />
     <Compile Include="PrimaryMeasureSuperObjectTests.cs" />
     <Compile Include="ProcessSuperObjectTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ProvisionAgreementSuperObjectTests.cs" />
+    <Compile Include="ReferenceValueSuperObjectTests.cs" />
     <Compile Include="RegistrationSuperObjectTests.cs" />
+    <Compile Include="ReportedAttributeSuperObjectTests.cs" />
+    <Compile Include="TargetSuperObjectTests.cs" />
     <Compile Include="TestCodelistPerformance.cs" />
     <Compile Include="TestDataQuery.cs" />
     <Compile Include="TestDSD.cs" />
@@ -152,6 +157,7 @@
     <Content Include="StructureReferences\CodelistsForHierarchical.xml" />
     <Content Include="StructureReferences\HierarchicalCodelists.xml" />
     <Content Include="StructureReferences\Metadata.xml" />
+    <Content Include="StructureReferences\MetadataStructures.xml" />
     <Content Include="StructureReferences\Process.xml" />
     <Content Include="StructureReferences\ProvisionAgreement.xml" />
     <Content Include="StructureReferences\Registration.xml" />

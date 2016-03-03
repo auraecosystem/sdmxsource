@@ -126,6 +126,11 @@ namespace SdmxObjectsTests
             }
         }
 
+        public static ISdmxObjects StructuresForMetadata
+        {
+            get { return GetStructures("Metadata.xml"); }
+        }
+
         private static ISdmxObjects GetStructures(string fileName)
         {
             IStructureParsingManager manager = new StructureParsingManager();

@@ -46,12 +46,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// <summary>
         /// The metadata set
         /// </summary>
-        private IList<IMetadataSetSuperObject> metadataSet = new List<IMetadataSetSuperObject>();
+        private readonly IList<IMetadataSetSuperObject> _metadataSet = new List<IMetadataSetSuperObject>();
 
         /// <summary>
         /// The built from
         /// </summary>
-        private IMetadata builtFrom;
+        private readonly IMetadata _builtFrom;
 
         #endregion
 
@@ -66,10 +66,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
                 IIdentifiableRetrievalManager retrievalManager)
             : base(builtFrom)
         {
-            this.builtFrom = builtFrom;
+            this._builtFrom = builtFrom;
             foreach (IMetadataSet currentMS in builtFrom.MetadataSet)
             {
-                metadataSet.Add(new MetadataSetSuperObject(currentMS, retrievalManager));
+                _metadataSet.Add(new MetadataSetSuperObject(currentMS, retrievalManager));
             }
         }
         
@@ -85,7 +85,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </value>
         public new IMetadata BuiltFrom
         {
-            get { return builtFrom; }
+            get { return _builtFrom; }
         }
 
         /// <summary>
@@ -93,7 +93,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         /// </summary>
         public IList<IMetadataSetSuperObject> MetadataSet
         {
-            get { return new List<IMetadataSetSuperObject>(metadataSet); }
+            get { return new List<IMetadataSetSuperObject>(_metadataSet); }
         }
 
         /// <summary>
@@ -107,9 +107,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             get
             {
                 ISet<IMaintainableObject> returnSet = base.CompositeObjects;
-                if (metadataSet != null)
+                if (_metadataSet != null)
                 {
-                    foreach (IMetadataSetSuperObject mds in metadataSet)
+                    foreach (IMetadataSetSuperObject mds in _metadataSet)
                     {
                         foreach (IMaintainableObject co in mds.CompositeObjects)
                         {
