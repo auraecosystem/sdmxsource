@@ -1,57 +1,47 @@
-/*******************************************************************************
- * Copyright (c) 2013 Metadata Technology Ltd.
- *  
- * All rights reserved. This program and the accompanying materials are made 
- * available under the terms of the GNU Lesser General Public License v 3.0 
- * which accompanies this distribution, and is available at
- * http://www.gnu.org/licenses/lgpl.html
- * 
- * This file is part of the SDMX Component Library.
- * 
- * The SDMX Component Library is free software: you can redistribute it and/or 
- * modify it under the terms of the GNU Lesser General Public License as
- * published by the Free Software Foundation, either version 3 of the License,
- * or (at your option) any later version.
- * 
- * The SDMX Component Library is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of 
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser 
- * General Public License for more details.
- * 
- * You should have received a copy of the GNU Lesser General Public License 
- * along with The SDMX Component Library If not, see 
- * http://www.gnu.org/licenses/lgpl.
- * 
- * Contributors:
- * Metadata Technology - initial API and implementation
- ******************************************************************************/
-/**
- * 
- */
-
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-using Org.Sdmxsource.Util;
-
+// -----------------------------------------------------------------------
+// <copyright file="AnnotableSuperObject.cs" company="EUROSTAT">
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
+// </copyright>
+// -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+    using Org.Sdmxsource.Util;
+
     /// <summary>
-    /// AnnotableSuperObject
+    ///     AnnotableSuperObject
     /// </summary>
     public abstract class AnnotableSuperObject : SuperObject, IAnnotableSuperObject
     {
         private readonly IDictionary<string, IAnnotationSuperObject> annotationByType =
             new Dictionary<string, IAnnotationSuperObject>();
 
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="AnnotableSuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="AnnotableSuperObject" /> class.
         /// </summary>
         /// <param name="annotableType">Type of the annotable.</param>
-        public AnnotableSuperObject(IAnnotableObject annotableType) : base(annotableType)
+        public AnnotableSuperObject(IAnnotableObject annotableType)
+            : base(annotableType)
         {
             if (annotableType != null && annotableType.Annotations != null)
             {
@@ -65,14 +55,16 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
                         // TODO FIXME
                         // it is possible for annotations to have the same type
                         // so the original line of code
-                        //annotationByType.Add(annotation.Type, annotation);
+                        // annotationByType.Add(annotation.Type, annotation);
                         // throws a  "An item with the same key has already been added."
-                        //if there are annotations with the same type
+                        // if there are annotations with the same type
                         annotationByType[annotation.Type] = annotation;
                     }
                 }
             }
         }
+
+        public ISet<IAnnotationSuperObject> Annotations { get; set; }
 
         public ISet<IAnnotationSuperObject> GetAnnotationByTitle(string title)
         {
@@ -87,6 +79,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
                     }
                 }
             }
+
             return returnSet;
         }
 
@@ -100,19 +93,16 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             ISet<IAnnotationSuperObject> returnSet = new HashSet<IAnnotationSuperObject>();
             if (HasAnnotations())
             {
-                foreach (
-                    var annotation in
-                        Annotations.Where(
-                            annotation => annotation.Url != null && annotation.Url.ToString().Equals(url.ToString())))
+                foreach (var annotation in
+                    Annotations.Where(
+                        annotation => annotation.Url != null && annotation.Url.ToString().Equals(url.ToString())))
                 {
                     returnSet.Add(annotation);
                 }
             }
+
             return returnSet;
         }
-
-        public ISet<IAnnotationSuperObject> Annotations { get; set; }
-        
 
         public bool HasAnnotations()
         {

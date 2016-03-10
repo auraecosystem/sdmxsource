@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="CategorisationObjectCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
@@ -32,7 +23,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
     using System;
     using System.Globalization;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -46,51 +37,39 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>
-    ///   The categorisation object core.
+    ///     The categorisation object core.
     /// </summary>
     [Serializable]
     public class CategorisationObjectCore : MaintainableObjectCore<ICategorisationObject, ICategorisationMutableObject>, 
                                             ICategorisationObject
     {
-        #region Static Fields
-
         /// <summary>
-        ///   The _sdmx structure.
+        ///     The _sdmx structure.
         /// </summary>
         private static readonly SdmxStructureType _sdmxStructure =
             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Categorisation);
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
-        ///   The category reference.
+        ///     The category reference.
         /// </summary>
         private readonly ICrossReference categoryReference;
 
         /// <summary>
-        ///   The structure reference.
+        ///     The structure reference.
         /// </summary>
         private readonly ICrossReference structureReference;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECT              //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategorisationObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="CategorisationObjectCore" /> class.
         /// </summary>
         /// <param name="itemMutableObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public CategorisationObjectCore(ICategorisationMutableObject itemMutableObject)
             : base(itemMutableObject)
@@ -107,13 +86,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                     this.structureReference = new CrossReferenceImpl(this, itemMutableObject.StructureReference);
                 }
             }
-            catch(SdmxSemmanticException ex) {
+            catch (SdmxSemmanticException ex)
+            {
                 throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
             catch (Exception th)
             {
                 throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
-		    }
+            }
 
             try
             {
@@ -134,10 +114,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategorisationObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="CategorisationObjectCore" /> class.
         /// </summary>
         /// <param name="cs">
-        /// The cs. 
+        ///     The cs.
         /// </param>
         public CategorisationObjectCore(CategorisationType cs)
             : base(cs, _sdmxStructure)
@@ -147,17 +127,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         }
 
         /// <summary>
-        /// 
         /// </summary>
         /// <param name="category"></param>
         /// <param name="mdf"></param>
         public CategorisationObjectCore(ICategoryObject category, MetadataflowRefType mdf)
-            : base(null, _sdmxStructure, null, null, 
-				null,
-                null, category.MaintainableParent.AgencyId, null, null,
-                null,
-                null,
-                null,
+            : base(
+                null, 
+                _sdmxStructure, 
+                null, 
+                null, 
+                null, 
+                null, 
+                category.MaintainableParent.AgencyId, 
+                null, 
+                null, 
+                null, 
+                null, 
+                null, 
                 null)
         {
             try
@@ -169,8 +155,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 }
                 else
                 {
-                    this.structureReference = new CrossReferenceImpl(this, mdf.AgencyID, mdf.MetadataflowID, mdf.Version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
+                    this.structureReference = new CrossReferenceImpl(
+                        this, 
+                        mdf.AgencyID, 
+                        mdf.MetadataflowID, 
+                        mdf.Version, 
+                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
                 }
+
                 this.categoryReference = new CrossReferenceImpl(this, category.Urn);
                 this.GenerateId();
             }
@@ -195,16 +187,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             {
                 throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
             }
-            
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategorisationObjectCore"/> class. 
-        ///   Constructs a categorisation from a category that contains a dataflow ref
+        ///     Initializes a new instance of the <see cref="CategorisationObjectCore" /> class.
+        ///     Constructs a categorisation from a category that contains a dataflow ref
         /// </summary>
-        /// <param name="category">Category object
+        /// <param name="category">
+        ///     Category object
         /// </param>
-        /// <param name="df">DataFlow object
+        /// <param name="df">
+        ///     DataFlow object
         /// </param>
         public CategorisationObjectCore(ICategoryObject category, DataflowRefType df)
             : base(
@@ -266,13 +259,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategorisationObjectCore"/> class. 
-        ///   Constructs a cateogrisation from a dataflow that contains a category ref
+        ///     Initializes a new instance of the <see cref="CategorisationObjectCore" /> class.
+        ///     Constructs a cateogrisation from a dataflow that contains a category ref
         /// </summary>
-        /// <param name="referencedFrom">Maintainable object
+        /// <param name="referencedFrom">
+        ///     Maintainable object
         /// </param>
         /// <param name="currentRef">
-        /// The current Ref. 
+        ///     The current Ref.
         /// </param>
         public CategorisationObjectCore(IMaintainableObject referencedFrom, CategoryRefType currentRef)
             : base(
@@ -321,39 +315,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategorisationObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="CategorisationObjectCore" /> class.
         /// </summary>
         /// <param name="agencyScheme">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         private CategorisationObjectCore(ICategorisationObject agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        /// Gets the Urn
-        /// </summary>
-        public sealed override Uri Urn
-        {
-            get
-            {
-                return base.Urn;
-            }
-        }
-
-        /// <summary>
-        ///   Gets the category reference.
+        ///     Gets the category reference.
         /// </summary>
         public virtual ICrossReference CategoryReference
         {
@@ -364,7 +343,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         }
 
         /// <summary>
-        ///   Gets the mutable instance.
+        ///     Gets the mutable instance.
         /// </summary>
         public override ICategorisationMutableObject MutableInstance
         {
@@ -375,7 +354,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         }
 
         /// <summary>
-        ///   Gets the structure reference.
+        ///     Gets the structure reference.
         /// </summary>
         public virtual ICrossReference StructureReference
         {
@@ -385,23 +364,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
+        /// <summary>
+        ///     Gets the Urn
+        /// </summary>
+        public override sealed Uri Urn
+        {
+            get
+            {
+                return base.Urn;
+            }
+        }
 
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
 
             if (sdmxObject.StructureType == this.StructureType)
             {
@@ -423,39 +412,40 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         }
 
         /// <summary>
-        /// The get stub.
+        ///     The get stub.
         /// </summary>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         /// <returns>
-        /// The <see cref="ICategorisationObject"/> . 
+        ///     The <see cref="ICategorisationObject" /> .
         /// </returns>
         public override ICategorisationObject GetStub(Uri actualLocation, bool isServiceUrl)
         {
             return new CategorisationObjectCore(this, actualLocation, isServiceUrl);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The validate id.
+        ///     The validate id.
         /// </summary>
         /// <param name="startWithIntAllowed">
-        /// The start with int allowed. 
+        ///     The start with int allowed.
         /// </param>
         protected internal override void ValidateId(bool startWithIntAllowed)
         {
             // Do nothing yet, not yet fully built
         }
 
+        protected override void ValidateNameableAttributes()
+        {
+            // Do nothing yet, not yet fully built
+        }
+
         /// <summary>
-        ///   The generate id.
+        ///     The generate id.
         /// </summary>
         private void GenerateId()
         {
@@ -467,7 +457,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         }
 
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
@@ -477,13 +467,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 if (this.structureReference == null)
                 {
                     throw new SdmxSemmanticException(
-                        ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "StructureReference");
+                        ExceptionCode.ObjectMissingRequiredElement, 
+                        this.StructureType, 
+                        "StructureReference");
                 }
 
                 if (this.categoryReference == null)
                 {
                     throw new SdmxSemmanticException(
-                        ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "CategoryReference");
+                        ExceptionCode.ObjectMissingRequiredElement, 
+                        this.StructureType, 
+                        "CategoryReference");
                 }
             }
 
@@ -491,11 +485,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             base.ValidateNameableAttributes();
         }
 
-        protected override void ValidateNameableAttributes()
-        {
-            //Do nothing yet, not yet fully built
-        }
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
+        ////////////BUILD FROM MUTABLE OBJECT              //////////////////////////////////////////////////
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

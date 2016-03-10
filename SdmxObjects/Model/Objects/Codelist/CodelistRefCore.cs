@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="CodelistRefCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
@@ -42,35 +33,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///   The codelist ref core.
+    ///     The codelist ref core.
     /// </summary>
     [Serializable]
     public class CodelistRefCore : SdmxStructureCore, ICodelistRef
     {
-        #region Fields
-
         /// <summary>
-        ///   The alias.
+        ///     The alias.
         /// </summary>
         private readonly string alias;
 
         /// <summary>
-        ///   The codelist reference.
+        ///     The codelist reference.
         /// </summary>
         private readonly ICrossReference codelistReference;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="CodelistRefCore"/> class.
+        ///     Initializes a new instance of the <see cref="CodelistRefCore" /> class.
         /// </summary>
         /// <param name="codelistRefMutableObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public CodelistRefCore(ICodelistRefMutableObject codelistRefMutableObject, ISdmxStructure parent)
             : base(codelistRefMutableObject, parent)
@@ -85,44 +70,52 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CodelistRefCore"/> class.
+        ///     Initializes a new instance of the <see cref="CodelistRefCore" /> class.
         /// </summary>
         /// <param name="agencyId">
-        /// The agency id. 
+        ///     The agency id.
         /// </param>
         /// <param name="maintainableId">
-        /// The maintainable id. 
+        ///     The maintainable id.
         /// </param>
         /// <param name="version">
-        /// The version. 
+        ///     The version.
         /// </param>
         /// <param name="alias0">
-        /// The alias 0. 
+        ///     The alias 0.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public CodelistRefCore(
-            string agencyId, string maintainableId, string version, string alias0, ISdmxStructure parent)
+            string agencyId, 
+            string maintainableId, 
+            string version, 
+            string alias0, 
+            ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeListRef), parent)
         {
             this.alias = alias0;
             this.codelistReference = new CrossReferenceImpl(
-                this, agencyId, maintainableId, version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList));
+                this, 
+                agencyId, 
+                maintainableId, 
+                version, 
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList));
             this.Validate();
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CodelistRefCore"/> class.
+        ///     Initializes a new instance of the <see cref="CodelistRefCore" /> class.
         /// </summary>
         /// <param name="urn">
-        /// The urn. 
+        ///     The urn.
         /// </param>
         /// <param name="alias0">
-        /// The alias 0. 
+        ///     The alias 0.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public CodelistRefCore(string urn, string alias0, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeListRef), parent)
@@ -132,18 +125,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             this.Validate();
         }
 
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="CodelistRefCore"/> class.
+        ///     Initializes a new instance of the <see cref="CodelistRefCore" /> class.
         /// </summary>
         /// <param name="urn">
-        /// The urn. 
+        ///     The urn.
         /// </param>
         /// <param name="alias0">
-        /// The alias 0. 
+        ///     The alias 0.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public CodelistRefCore(Uri urn, string alias0, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeListRef), parent)
@@ -153,13 +145,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             this.Validate();
         }
 
-
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the alias.
+        ///     Gets the alias.
         /// </summary>
         public virtual string Alias
         {
@@ -170,7 +157,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
         /// <summary>
-        ///   Gets the codelist reference.
+        ///     Gets the codelist reference.
         /// </summary>
         public virtual ICrossReference CodelistReference
         {
@@ -180,27 +167,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP VALIDATION                         //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
 
             if (sdmxObject.StructureType == this.StructureType)
             {
@@ -221,15 +203,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             return false;
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
-
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
@@ -243,11 +218,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             {
                 throw new SdmxSemmanticException(
                     "Referenced structure should be "
-                    + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList).StructureType + " but is declared as "
-                    + this.codelistReference.TargetReference.GetType());
+                    + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList).StructureType
+                    + " but is declared as " + this.codelistReference.TargetReference.GetType());
             }
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP VALIDATION                         //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="GenericDataWriterEngine.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxDataParser.
-// 
-//     SdmxDataParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxDataParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxDataParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine
@@ -55,15 +46,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
     /// </example>
     public class GenericDataWriterEngine : DataWriterEngineBase
     {
-        #region Fields
-
         /// <summary>
-        ///     The concept attribute
-        /// </summary>
-        private readonly AttributeNameTable _conceptAttribute;
-
-        /// <summary>
-        /// A flag indicating whether the writer should be closed.
+        ///     A flag indicating whether the writer should be closed.
         /// </summary>
         private readonly bool _closeXmlWriter;
 
@@ -73,14 +57,39 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         private readonly List<KeyValuePair<string, string>> _componentVals = new List<KeyValuePair<string, string>>();
 
         /// <summary>
-        /// The _dimension at observation
+        ///     The concept attribute
+        /// </summary>
+        private readonly AttributeNameTable _conceptAttribute;
+
+        /// <summary>
+        ///     The dataset annotations
+        /// </summary>
+        private IAnnotation[] _datasetAnnotations;
+
+        /// <summary>
+        ///     The _dimension at observation
         /// </summary>
         private string _dimensionAtObservation;
 
         /// <summary>
-        ///     The write observation method.
+        ///     The _disposed
         /// </summary>
-        private Action<string, string> _writeObservationMethod;
+        private bool _disposed;
+
+        /// <summary>
+        ///     The group annotations
+        /// </summary>
+        private IAnnotation[] _groupAnnotations;
+
+        /// <summary>
+        ///     The OBS annotations
+        /// </summary>
+        private IAnnotation[] _obsAnnotations;
+
+        /// <summary>
+        ///     The series annotations
+        /// </summary>
+        private IAnnotation[] _seriesAnnotations;
 
         /// <summary>
         ///     This field holds a value that indicates whether the attribute element is open.
@@ -128,36 +137,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         private int _totalSeriesWritten;
 
         /// <summary>
-        ///     The dataset annotations
+        ///     The write observation method.
         /// </summary>
-        private IAnnotation[] _datasetAnnotations;
+        private Action<string, string> _writeObservationMethod;
 
         /// <summary>
-        ///     The series annotations
-        /// </summary>
-        private IAnnotation[] _seriesAnnotations;
-
-        /// <summary>
-        ///     The group annotations
-        /// </summary>
-        private IAnnotation[] _groupAnnotations;
-
-        /// <summary>
-        ///     The OBS annotations
-        /// </summary>
-        private IAnnotation[] _obsAnnotations;
-
-        /// <summary>
-        /// The _disposed
-        /// </summary>
-        private bool _disposed;
-
-        #endregion
-
-        #region Constructors and Destructors
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="GenericDataWriterEngine" /> class.
+        ///     Initializes a new instance of the <see cref="GenericDataWriterEngine" /> class.
         /// </summary>
         /// <param name="writer">The writer.</param>
         /// <param name="schema">The schema.</param>
@@ -167,7 +152,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="GenericDataWriterEngine" /> class.
+        ///     Initializes a new instance of the <see cref="GenericDataWriterEngine" /> class.
         /// </summary>
         /// <param name="writer">The writer.</param>
         /// <param name="schema">The schema.</param>
@@ -179,13 +164,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="GenericDataWriterEngine"/> class.
+        ///     Initializes a new instance of the <see cref="GenericDataWriterEngine" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The writer.
+        ///     The writer.
         /// </param>
         /// <param name="schema">
-        /// The schema.
+        ///     The schema.
         /// </param>
         public GenericDataWriterEngine(XmlWriter writer, SdmxSchema schema)
             : base(writer, schema)
@@ -203,16 +188,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="GenericDataWriterEngine"/> class.
+        ///     Initializes a new instance of the <see cref="GenericDataWriterEngine" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The writer.
+        ///     The writer.
         /// </param>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         /// <param name="schema">
-        /// The schema.
+        ///     The schema.
         /// </param>
         public GenericDataWriterEngine(XmlWriter writer, SdmxNamespaces namespaces, SdmxSchema schema)
             : base(writer, namespaces, schema)
@@ -228,10 +213,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 this._writeObservationMethod = this.WriteObservation20;
             }
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the total groups written
@@ -266,21 +247,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
         }
 
-        #endregion
-
-        #region Properties
-
-        /// <summary>
-        ///   Gets the default namespace
-        /// </summary>
-        protected override NamespacePrefixPair DefaultNS
-        {
-            get
-            {
-                return this.Namespaces.Generic;
-            }
-        }
-
         /// <summary>
         ///     Gets DataFormatType.
         /// </summary>
@@ -289,6 +255,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             get
             {
                 return BaseDataFormatEnumType.Generic;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the default namespace
+        /// </summary>
+        protected override NamespacePrefixPair DefaultNS
+        {
+            get
+            {
+                return this.Namespaces.Generic;
             }
         }
 
@@ -303,19 +280,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Starts a dataset with the data conforming to the DSD
+        ///     Starts a dataset with the data conforming to the DSD
         /// </summary>
         /// <param name="dataflow">Optional. The dataflow can be provided to give extra information about the dataset.</param>
         /// <param name="dsd">The <see cref="IDataStructureObject" /> for which the dataset will be created</param>
         /// <param name="header">The <see cref="IHeader" /> of the dataset</param>
-        /// <param name="annotations">Any additional annotations that are attached to the dataset, can be null if no annotations exist</param>
+        /// <param name="annotations">
+        ///     Any additional annotations that are attached to the dataset, can be null if no annotations
+        ///     exist
+        /// </param>
         /// <exception cref="System.ArgumentNullException">if the <paramref name="dsd" /> is null</exception>
-        public override void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
+        public override void StartDataset(
+            IDataflowObject dataflow, 
+            IDataStructureObject dsd, 
+            IDatasetHeader header, 
+            params IAnnotation[] annotations)
         {
             base.StartDataset(dataflow, dsd, header, annotations);
             if (this.IsTwoPointOne)
@@ -334,11 +314,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Start a group with <paramref name="groupId" />
+        ///     Start a group with <paramref name="groupId" />
         /// </summary>
         /// <param name="groupId">The group id and the element name</param>
-        /// <param name="annotations">Annotations any additional annotations that are attached to the group, can be null if no annotations exist</param>
-        /// <exception cref="System.InvalidOperationException">Called after <see cref="StartSeries"/></exception>
+        /// <param name="annotations">
+        ///     Annotations any additional annotations that are attached to the group, can be null if no
+        ///     annotations exist
+        /// </param>
+        /// <exception cref="System.InvalidOperationException">Called after <see cref="StartSeries" /></exception>
         public override void StartGroup(string groupId, params IAnnotation[] annotations)
         {
             base.StartGroup(groupId, annotations);
@@ -368,9 +351,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Start a series
+        ///     Start a series
         /// </summary>
-        /// <param name="annotations">Any additional annotations that are attached to the series, can be null if no annotations exist</param>
+        /// <param name="annotations">
+        ///     Any additional annotations that are attached to the series, can be null if no annotations
+        ///     exist
+        /// </param>
         public override void StartSeries(params IAnnotation[] annotations)
         {
             base.StartSeries(annotations);
@@ -402,13 +388,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Write an <paramref name="attribute"/> and the <paramref name="valueRen"/>
+        ///     Write an <paramref name="attribute" /> and the <paramref name="valueRen" />
         /// </summary>
         /// <param name="attribute">
-        /// The attribute concept id
+        ///     The attribute concept id
         /// </param>
         /// <param name="valueRen">
-        /// The value
+        ///     The value
         /// </param>
         public override void WriteAttributeValue(string attribute, string valueRen)
         {
@@ -427,13 +413,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Write a group <paramref name="key"/> and the <paramref name="valueRen"/>
+        ///     Write a group <paramref name="key" /> and the <paramref name="valueRen" />
         /// </summary>
         /// <param name="key">
-        /// The key. i.e. the dimension
+        ///     The key. i.e. the dimension
         /// </param>
         /// <param name="valueRen">
-        /// The value
+        ///     The value
         /// </param>
         public override void WriteGroupKeyValue(string key, string valueRen)
         {
@@ -451,41 +437,54 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Writes an observation, the observation concept is assumed to be that which has been defined to be at the observation level (as declared in the start dataset method DatasetHeaderObject).
+        ///     Writes an observation, the observation concept is assumed to be that which has been defined to be at the
+        ///     observation level (as declared in the start dataset method DatasetHeaderObject).
         /// </summary>
         /// <param name="obsConceptValue">May be the observation time, or the cross section value </param>
         /// <param name="obsValue">The observation value - can be numerical</param>
-        /// <param name="annotations">Any additional annotations that are attached to the observation, can be null if no annotations exist</param>
+        /// <param name="annotations">
+        ///     Any additional annotations that are attached to the observation, can be null if no
+        ///     annotations exist
+        /// </param>
         public override void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
             if (this.IsFlat)
             {
-                throw new ArgumentNullException("Can not write observation, as no observation concept id was given, and this is writing a flat dataset. " +
-                        "Please use the method: WriteObservation(string observationConceptId, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)");
+                throw new ArgumentNullException(
+                    "Can not write observation, as no observation concept id was given, and this is writing a flat dataset. "
+                    + "Please use the method: WriteObservation(string observationConceptId, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)");
             }
 
-            string obsConcept = this.IsTwoPointOne ? this._dimensionAtObservation : ConceptRefUtil.GetConceptId(this.KeyFamily.TimeDimension.ConceptRef);
+            string obsConcept = this.IsTwoPointOne
+                                    ? this._dimensionAtObservation
+                                    : ConceptRefUtil.GetConceptId(this.KeyFamily.TimeDimension.ConceptRef);
 
             this.WriteObservation(obsConcept, obsConceptValue, obsValue, annotations);
         }
 
         /// <summary>
-        /// Writes an Observation value against the current series.
-        ///     <p/>
+        ///     Writes an Observation value against the current series.
+        ///     <p />
         ///     The current series is determined by the latest writeKeyValue call,
-        ///     If this is a cross sectional dataset, then the <paramref name="observationConceptId"/> is expected to be the cross sectional concept value - for example if this is cross sectional on Country the id may be "FR"
-        ///     If this is a time series dataset then the <paramref name="observationConceptId"/> is expected to be the observation time - for example 2006-12-12
-        ///     <p/>
+        ///     If this is a cross sectional dataset, then the <paramref name="observationConceptId" /> is expected to be the cross
+        ///     sectional concept value - for example if this is cross sectional on Country the id may be "FR"
+        ///     If this is a time series dataset then the <paramref name="observationConceptId" /> is expected to be the
+        ///     observation time - for example 2006-12-12
+        ///     <p />
         /// </summary>
         /// <param name="observationConceptId"> the observation dimension id </param>
         /// <param name="obsConceptValue"> the observation dimension value </param>
         /// <param name="primaryMeasureValue">
-        /// the observation value - can be numerical
+        ///     the observation value - can be numerical
         /// </param>
         /// <param name="annotations">The observation annotations </param>
-        public override void WriteObservation(string observationConceptId, string obsConceptValue, string primaryMeasureValue, params IAnnotation[] annotations)
+        public override void WriteObservation(
+            string observationConceptId, 
+            string obsConceptValue, 
+            string primaryMeasureValue, 
+            params IAnnotation[] annotations)
         {
-            observationConceptId = this.GetComponentId(observationConceptId); 
+            observationConceptId = this.GetComponentId(observationConceptId);
             if (observationConceptId == null)
             {
                 throw new ArgumentNullException("observationConceptId");
@@ -522,13 +521,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Write a series <paramref name="key"/> and the <paramref name="value"/>
+        ///     Write a series <paramref name="key" /> and the <paramref name="value" />
         /// </summary>
         /// <param name="key">
-        /// The key. i.e. the dimension
+        ///     The key. i.e. the dimension
         /// </param>
         /// <param name="value">
-        /// The value
+        ///     The value
         /// </param>
         public override void WriteSeriesKeyValue(string key, string value)
         {
@@ -550,14 +549,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             }
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Releases unmanaged and - optionally - managed resources.
+        ///     Releases unmanaged and - optionally - managed resources.
         /// </summary>
-        /// <param name="disposable"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
+        /// <param name="disposable">
+        ///     <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
+        ///     unmanaged resources.
+        /// </param>
         protected override void Dispose(bool disposable)
         {
             if (!this._disposed)
@@ -599,7 +597,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                 this.WriteAnnotations(ElementNameTable.AnnotationType, this._datasetAnnotations);
                 this._datasetAnnotations = null;
             }
-            
+
             base.EndDataSet();
             if (this._startedDataSet)
             {
@@ -608,10 +606,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Conditionally start the DataSet if <see cref="_startedDataSet"/> is false
+        ///     Conditionally start the DataSet if <see cref="_startedDataSet" /> is false
         /// </summary>
         /// <param name="header">
-        /// The dataset header
+        ///     The dataset header
         /// </param>
         protected override void WriteFormatDataSet(IDatasetHeader header)
         {
@@ -659,7 +657,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     this.WriteAnnotations(ElementNameTable.AnnotationType, this._groupAnnotations);
                     this._groupAnnotations = null;
                 }
-                
+
                 this.WriteEndElement();
                 this._startedGroup = false;
             }
@@ -691,7 +689,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     this.WriteAnnotations(ElementNameTable.AnnotationType, this._obsAnnotations);
                     this._obsAnnotations = null;
                 }
-                
+
                 this.WriteEndElement();
                 this._startedObservation = false;
             }
@@ -714,7 +712,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
                     this.WriteAnnotations(ElementNameTable.AnnotationType, this._seriesAnnotations);
                     this._seriesAnnotations = null;
                 }
-                
+
                 // in which case close it
                 this.WriteEndElement();
                 this._startedSeries = false;
@@ -737,12 +735,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Start a <see cref="ElementNameTable.SeriesKey"/> or a <see cref="ElementNameTable.GroupKey"/> is
-        ///     <see cref="_startedKey"/>
+        ///     Start a <see cref="ElementNameTable.SeriesKey" /> or a <see cref="ElementNameTable.GroupKey" /> is
+        ///     <see cref="_startedKey" />
         ///     is false
         /// </summary>
         /// <param name="keyTag">
-        /// The  a <see cref="ElementNameTable.SeriesKey"/> or a <see cref="ElementNameTable.GroupKey"/>
+        ///     The  a <see cref="ElementNameTable.SeriesKey" /> or a <see cref="ElementNameTable.GroupKey" />
         /// </param>
         private void StartKey(ElementNameTable keyTag)
         {
@@ -757,13 +755,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Write <see cref="ElementNameTable.Value"/> with <paramref name="concept"/> and <paramref name="value"/>
+        ///     Write <see cref="ElementNameTable.Value" /> with <paramref name="concept" /> and <paramref name="value" />
         /// </summary>
         /// <param name="concept">
-        /// The concept id
+        ///     The concept id
         /// </param>
         /// <param name="value">
-        /// The value
+        ///     The value
         /// </param>
         private void WriteConceptValue(string concept, string value)
         {
@@ -776,10 +774,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Write the SDMX 2.0 part of the observation .
+        ///     Write the SDMX 2.0 part of the observation .
         /// </summary>
         /// <param name="obsConcept">
-        /// The observation concept.
+        ///     The observation concept.
         /// </param>
         /// <param name="obsConceptValue">The observation concept value.</param>
         private void WriteObservation20(string obsConcept, string obsConceptValue)
@@ -794,27 +792,30 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
         }
 
         /// <summary>
-        /// Write the SDMX 2.1 part of the observation .
+        ///     Write the SDMX 2.1 part of the observation .
         /// </summary>
         /// <param name="obsConcept">The observation concept.</param>
         /// <param name="obsConceptValue">The observation concept value.</param>
         private void WriteObservation21(string obsConcept, string obsConceptValue)
         {
             this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.ObsDimension);
+
             //// if (this.IsCrossSectional)
             //// {
             this.WriteAttributeString(AttributeNameTable.id, obsConcept);
-            //// }
 
+            //// }
             this.WriteAttributeString(AttributeNameTable.value, obsConceptValue);
             this.WriteEndElement();
         }
 
         /// <summary>
-        /// Write the SDMX 2.1 (flat) part of the observation .
+        ///     Write the SDMX 2.1 (flat) part of the observation .
         /// </summary>
-        /// <param name="obsConcept">this.DimensionAtObservation
-        /// The observation concept.</param>
+        /// <param name="obsConcept">
+        ///     this.DimensionAtObservation
+        ///     The observation concept.
+        /// </param>
         /// <param name="obsConceptValue">The observation concept value.</param>
         private void WriteObservation21Flat(string obsConcept, string obsConceptValue)
         {
@@ -824,19 +825,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine
             this.WriteAttributeString(AttributeNameTable.id, obsConcept);
             this.WriteAttributeString(AttributeNameTable.value, obsConceptValue);
 
-            this.WriteEndElement(); //END Value
+            this.WriteEndElement(); // END Value
 
             foreach (var componentId in this._componentVals)
             {
-               this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Value);
-               this.WriteAttributeString(AttributeNameTable.id, componentId.Key);
-               this.WriteAttributeString(AttributeNameTable.value, componentId.Value);
-               this.WriteEndElement(); //END Value
+                this.WriteStartElement(this.Namespaces.Generic, ElementNameTable.Value);
+                this.WriteAttributeString(AttributeNameTable.id, componentId.Key);
+                this.WriteAttributeString(AttributeNameTable.value, componentId.Value);
+                this.WriteEndElement(); // END Value
             }
 
-            this.WriteEndElement(); //END ObsKey
+            this.WriteEndElement(); // END ObsKey
         }
-
-        #endregion
     }
 }

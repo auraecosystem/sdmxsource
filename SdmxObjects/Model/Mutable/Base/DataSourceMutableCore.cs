@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataSourceMutableCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
@@ -36,49 +27,43 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     /// <summary>
-    ///   The data source mutable core.
+    ///     The data source mutable core.
     /// </summary>
     [Serializable]
     public class DataSourceMutableCore : MutableCore, IDataSourceMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The data url.
+        ///     The data url.
         /// </summary>
         private Uri _dataUrl;
 
         /// <summary>
-        ///   The is rest datasource.
+        ///     The is rest datasource.
         /// </summary>
         private bool _isRestDatasource;
 
         /// <summary>
-        ///   The is simple datasource.
+        ///     The is simple datasource.
         /// </summary>
         private bool _isSimpleDatasource;
 
         /// <summary>
-        ///   The is web service datasource.
+        ///     The is web service datasource.
         /// </summary>
         private bool _isWebServiceDatasource;
 
         /// <summary>
-        ///   The wadl url.
+        ///     The wadl url.
         /// </summary>
         private Uri _wadlUrl;
 
         /// <summary>
-        ///   The wsdl url.
+        ///     The wsdl url.
         /// </summary>
         private Uri _wsdlUrl;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        ///   Initializes a new instance of the <see cref="DataSourceMutableCore" /> class.
+        ///     Initializes a new instance of the <see cref="DataSourceMutableCore" /> class.
         /// </summary>
         public DataSourceMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Datasource))
@@ -90,10 +75,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataSourceMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataSourceMutableCore" /> class.
         /// </summary>
         /// <param name="datasource">
-        /// The idatasource. 
+        ///     The idatasource.
         /// </param>
         public DataSourceMutableCore(IDataSource datasource)
             : base(datasource)
@@ -118,12 +103,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             this._isWebServiceDatasource = datasource.WebServiceDatasource;
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets or sets the data url.
+        ///     Gets or sets the data url.
         /// </summary>
         public virtual Uri DataUrl
         {
@@ -139,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets a value indicating whether rest datasource.
+        ///     Gets or sets a value indicating whether rest datasource.
         /// </summary>
         public virtual bool RESTDatasource
         {
@@ -155,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets a value indicating whether simple datasource.
+        ///     Gets or sets a value indicating whether simple datasource.
         /// </summary>
         public virtual bool SimpleDatasource
         {
@@ -171,7 +152,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the wadl url.
+        ///     Gets or sets the wadl url.
         /// </summary>
         public virtual Uri WADLUrl
         {
@@ -187,23 +168,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the wsdl url.
-        /// </summary>
-        public virtual Uri WSDLUrl
-        {
-            get
-            {
-                return this._wsdlUrl;
-            }
-
-            set
-            {
-                this._wsdlUrl = value;
-            }
-        }
-
-        /// <summary>
-        ///   Gets or sets a value indicating whether web service datasource.
+        ///     Gets or sets a value indicating whether web service datasource.
         /// </summary>
         public virtual bool WebServiceDatasource
         {
@@ -218,6 +183,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
         }
 
-        #endregion
+        /// <summary>
+        ///     Gets or sets the wsdl url.
+        /// </summary>
+        public virtual Uri WSDLUrl
+        {
+            get
+            {
+                return this._wsdlUrl;
+            }
+
+            set
+            {
+                this._wsdlUrl = value;
+            }
+        }
     }
 }

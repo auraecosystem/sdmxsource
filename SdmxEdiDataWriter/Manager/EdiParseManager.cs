@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="EdiParseManager.cs" company="EUROSTAT">
-//   Date Created : 2014-07-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxEdiParser.
-// 
-//     SdmxEdiParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxEdiParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxEdiParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.EdiParser.Manager
@@ -46,29 +37,23 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Manager
     /// </summary>
     public class EdiParseManager : IEdiParseManager
     {
-        #region Fields
-
         /// <summary>
-        /// The _edi parse engine.
+        ///     The _edi parse engine.
         /// </summary>
         private readonly IEdiParseEngine _ediParseEngine;
 
         /// <summary>
-        /// The _writeable data location factory.
+        ///     The EDI structure engine.
+        /// </summary>
+        private readonly IEdiStructureWriterEngine _ediStructureEngine;
+
+        /// <summary>
+        ///     The _writeable data location factory.
         /// </summary>
         private readonly IWriteableDataLocationFactory _writeableDataLocationFactory;
 
         /// <summary>
-        /// The EDI structure engine.
-        /// </summary>
-        private readonly IEdiStructureWriterEngine _ediStructureEngine;
-
-        #endregion
-
-        #region Constructors and Destructors
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="EdiParseManager"/> class.
+        ///     Initializes a new instance of the <see cref="EdiParseManager" /> class.
         /// </summary>
         public EdiParseManager()
             : this(null, null, null)
@@ -76,37 +61,36 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Manager
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="EdiParseManager"/> class.
+        ///     Initializes a new instance of the <see cref="EdiParseManager" /> class.
         /// </summary>
         /// <param name="writeableDataLocationFactory">
-        /// The writeable data location factory.
+        ///     The writeable data location factory.
         /// </param>
         /// <param name="parseEngine">
-        /// The parse engine.
+        ///     The parse engine.
         /// </param>
         /// <param name="ediStructureEngine">
-        /// The edi structure engine.
+        ///     The edi structure engine.
         /// </param>
-        public EdiParseManager(IWriteableDataLocationFactory writeableDataLocationFactory, IEdiParseEngine parseEngine, IEdiStructureWriterEngine ediStructureEngine)
+        public EdiParseManager(
+            IWriteableDataLocationFactory writeableDataLocationFactory, 
+            IEdiParseEngine parseEngine, 
+            IEdiStructureWriterEngine ediStructureEngine)
         {
             this._ediStructureEngine = ediStructureEngine;
             this._writeableDataLocationFactory = writeableDataLocationFactory ?? new WriteableDataLocationFactory();
             this._ediParseEngine = parseEngine ?? new EdiParseEngine();
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Processes an EDI message and returns a workspace containing the SDMX structures and data that were contained in the
+        ///     Processes an EDI message and returns a workspace containing the SDMX structures and data that were contained in the
         ///     message
         /// </summary>
         /// <param name="ediMessageLocation">
-        /// The EDI message location.
+        ///     The EDI message location.
         /// </param>
         /// <returns>
-        /// The <see cref="IEdiWorkspace"/>.
+        ///     The <see cref="IEdiWorkspace" />.
         /// </returns>
         public IEdiWorkspace ParseEdiMessage(IReadableDataLocation ediMessageLocation)
         {
@@ -114,13 +98,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Manager
         }
 
         /// <summary>
-        /// Writes the <paramref name="objects"/> contents out as EDI-TS to the <paramref name="output"/>
+        ///     Writes the <paramref name="objects" /> contents out as EDI-TS to the <paramref name="output" />
         /// </summary>
         /// <param name="objects">
-        /// The objects.
+        ///     The objects.
         /// </param>
         /// <param name="output">
-        /// The output.
+        ///     The output.
         /// </param>
         public void WriteToEdi(ISdmxObjects objects, Stream output)
         {
@@ -135,18 +119,14 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Manager
             this._ediStructureEngine.WriteToEDI(objects, output);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Validates all the Maintainable Artefacts in the beans container are supported by the SDMX v1.0 syntax
+        ///     Validates all the Maintainable Artefacts in the beans container are supported by the SDMX v1.0 syntax
         /// </summary>
         /// <param name="beans">
-        /// The beans.
+        ///     The beans.
         /// </param>
         /// <exception cref="SdmxNotImplementedException">
-        /// Structure not supported by SDMX-EDI
+        ///     Structure not supported by SDMX-EDI
         /// </exception>
         private static void ValidateSupport(ISdmxObjects beans)
         {
@@ -160,11 +140,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Manager
             {
                 if (!supportedStructres.Contains(maintainableBean.StructureType.EnumType))
                 {
-                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, maintainableBean.StructureType.StructureType + " is not a supported by SDMX-EDI");
+                    throw new SdmxNotImplementedException(
+                        ExceptionCode.Unsupported, 
+                        maintainableBean.StructureType.StructureType + " is not a supported by SDMX-EDI");
                 }
             }
         }
-
-        #endregion
     }
 }

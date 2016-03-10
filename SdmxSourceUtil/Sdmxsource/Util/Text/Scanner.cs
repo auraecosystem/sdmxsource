@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="Scanner.cs" company="EUROSTAT">
-//   Date Created : 2014-07-28
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxSourceUtil.
-// 
-//     SdmxSourceUtil is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxSourceUtil is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Util.Text
@@ -36,49 +27,43 @@ namespace Org.Sdmxsource.Util.Text
     using System.Text.RegularExpressions;
 
     /// <summary>
-    /// The scanner.
+    ///     The scanner.
     /// </summary>
     public class Scanner : IDisposable
     {
-        #region Fields
-
         /// <summary>
-        /// The _reader.
+        ///     The _reader.
         /// </summary>
         private readonly TextReader _reader;
 
         /// <summary>
-        /// The remainder.
+        ///     The remainder.
         /// </summary>
         private readonly StringBuilder _remainder = new StringBuilder();
 
         /// <summary>
-        /// The _tokens.
+        ///     The _tokens.
         /// </summary>
         private readonly Queue<string> _tokens = new Queue<string>();
 
         /// <summary>
-        /// The _disposed.
+        ///     The _disposed.
         /// </summary>
         private bool _disposed;
 
         /// <summary>
-        /// The _pattern.
+        ///     The _pattern.
         /// </summary>
         private Regex _pattern;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="Scanner"/> class.
+        ///     Initializes a new instance of the <see cref="Scanner" /> class.
         /// </summary>
         /// <param name="reader">
-        /// The reader.
+        ///     The reader.
         /// </param>
         /// <exception cref="System.ArgumentNullException">
-        /// <paramref name="reader"/> is null.
+        ///     <paramref name="reader" /> is null.
         /// </exception>
         public Scanner(TextReader reader)
         {
@@ -91,16 +76,16 @@ namespace Org.Sdmxsource.Util.Text
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Scanner"/> class.
+        ///     Initializes a new instance of the <see cref="Scanner" /> class.
         /// </summary>
         /// <param name="stream">
-        /// The stream.
+        ///     The stream.
         /// </param>
         /// <param name="charset">
-        /// The charset.
+        ///     The charset.
         /// </param>
         /// <exception cref="System.ArgumentNullException">
-        /// <paramref name="stream"/> is null.
+        ///     <paramref name="stream" /> is null.
         /// </exception>
         public Scanner(Stream stream, Encoding charset)
         {
@@ -111,10 +96,6 @@ namespace Org.Sdmxsource.Util.Text
 
             this._reader = new StreamReader(stream, charset ?? Encoding.UTF8, true);
         }
-
-        #endregion
-
-        #region Public Methods and Operators
 
         /// <summary>
         ///     Closes this instance.
@@ -190,13 +171,13 @@ namespace Org.Sdmxsource.Util.Text
         }
 
         /// <summary>
-        /// Uses the delimiter.
+        ///     Uses the delimiter.
         /// </summary>
         /// <param name="pattern">
-        /// The pattern.
+        ///     The pattern.
         /// </param>
         /// <returns>
-        /// This instance.
+        ///     This instance.
         /// </returns>
         public Scanner UseDelimiter(string pattern)
         {
@@ -204,15 +185,11 @@ namespace Org.Sdmxsource.Util.Text
             return this;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Releases unmanaged and - optionally - managed resources.
+        ///     Releases unmanaged and - optionally - managed resources.
         /// </summary>
         /// <param name="managed">
-        /// <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
+        ///     <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
         ///     unmanaged resources.
         /// </param>
         protected virtual void Dispose(bool managed)
@@ -229,7 +206,5 @@ namespace Org.Sdmxsource.Util.Text
 
             this._disposed = true;
         }
-
-        #endregion
     }
 }

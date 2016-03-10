@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="SdmxObjectsV21Builder.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
@@ -64,19 +55,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
     /// </summary>
     public class SdmxObjectsV21Builder : AbstractSdmxObjectsBuilder
     {
-        ///////////////////////////////////////////////////////////////////////////////////////////////
-        //////////            PROCESS 2.1  MESSAGES                        ///////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Build beans from a v2.1 Registry Document
+        ///     Build beans from a v2.1 Registry Document
         /// </summary>
         /// <param name="rid">
-        /// The rid.
+        ///     The rid.
         /// </param>
         /// <returns>
-        /// The <see cref="ISdmxObjects"/>.
+        ///     The <see cref="ISdmxObjects" />.
         /// </returns>
         public ISdmxObjects Build(RegistryInterface rid)
         {
@@ -99,10 +85,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
                             default:
                                 action = DatasetAction.GetFromEnum(DatasetActionEnumType.Append);
                                 break;
-
                         }
                     }
-                    
+
                     return this.Build(rit.SubmitStructureRequest.Structures.Content, ProcessHeader(rit.Header), action);
                 }
             }
@@ -111,13 +96,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
-        /// Build beans from a v2.1 Structure Document
+        ///     Build beans from a v2.1 Structure Document
         /// </summary>
         /// <param name="structuresDoc">
-        /// The structures Doc.
+        ///     The structures Doc.
         /// </param>
         /// <returns>
-        /// The <see cref="ISdmxObjects"/>.
+        ///     The <see cref="ISdmxObjects" />.
         /// </returns>
         public ISdmxObjects Build(Structure structuresDoc)
         {
@@ -130,18 +115,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             return new SdmxObjectsImpl();
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Process the header.
+        ///     Process the header.
         /// </summary>
         /// <param name="baseHeaderType">
-        /// The base header type.
+        ///     The base header type.
         /// </param>
         /// <returns>
-        /// The <see cref="IHeader"/>.
+        ///     The <see cref="IHeader" />.
         /// </returns>
         private static IHeader ProcessHeader(BaseHeaderType baseHeaderType)
         {
@@ -149,16 +130,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
-        /// Build SDMX objects from v2.1 structures
+        ///     Build SDMX objects from v2.1 structures
         /// </summary>
         /// <param name="structures">
-        /// The structures
+        ///     The structures
         /// </param>
         /// <param name="header">
-        /// The header.
+        ///     The header.
         /// </param>
         /// <returns>
-        /// beans container of all beans built
+        ///     beans container of all beans built
         /// </returns>
         private ISdmxObjects Build(StructuresType structures, IHeader header, DatasetAction action)
         {
@@ -186,13 +167,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         ///////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Creates categorisations based on the input categorisation schemes
+        ///     Creates categorisations based on the input categorisation schemes
         /// </summary>
         /// <param name="categorisations">
-        /// - if null will not add anything to the beans container
+        ///     - if null will not add anything to the beans container
         /// </param>
         /// <param name="beans">
-        /// - to add categorisations to
+        ///     - to add categorisations to
         /// </param>
         private void ProcessCategorisations(CategorisationsType categorisations, ISdmxObjects beans)
         {
@@ -221,13 +202,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
-        /// Creates category schemes based on the input category schemes
+        ///     Creates category schemes based on the input category schemes
         /// </summary>
         /// <param name="catSchemes">
-        /// - if null will not add anything to the beans container
+        ///     - if null will not add anything to the beans container
         /// </param>
         /// <param name="beans">
-        /// - to add category schemes to
+        ///     - to add category schemes to
         /// </param>
         private void ProcessCategorySchemes(CategorySchemesType catSchemes, ISdmxObjects beans)
         {
@@ -256,13 +237,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
-        /// Creates Codelist based on the input Codelist schemes
+        ///     Creates Codelist based on the input Codelist schemes
         /// </summary>
         /// <param name="codelists">
-        /// - if null will not add anything to the beans container
+        ///     - if null will not add anything to the beans container
         /// </param>
         /// <param name="beans">
-        /// - to add codelist to
+        ///     - to add codelist to
         /// </param>
         private void ProcessCodelists(CodelistsType codelists, ISdmxObjects beans)
         {
@@ -290,13 +271,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
-        /// Creates ConceptSchemes based on the input Concepts
+        ///     Creates ConceptSchemes based on the input Concepts
         /// </summary>
         /// <param name="concepts">
-        /// - if null will not add anything to the beans container
+        ///     - if null will not add anything to the beans container
         /// </param>
         /// <param name="beans">
-        /// - to add concepts to
+        ///     - to add concepts to
         /// </param>
         private void ProcessConcepts(ConceptsType concepts, ISdmxObjects beans)
         {
@@ -324,13 +305,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
-        /// Creates Constraints based on the input Constraints
+        ///     Creates Constraints based on the input Constraints
         /// </summary>
         /// <param name="constraints">
-        /// - if null will not add anything to the beans container
+        ///     - if null will not add anything to the beans container
         /// </param>
         /// <param name="beans">
-        /// - to add concepts to
+        ///     - to add concepts to
         /// </param>
         private void ProcessConstraints(ConstraintsType constraints, ISdmxObjects beans)
         {
@@ -376,47 +357,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
-        /// Creates DataStructures based on the input DataStructures
-        /// </summary>
-        /// <param name="keyfamilies">
-        /// - if null will not add anything to the beans container
-        /// </param>
-        /// <param name="beans">
-        /// - to add concepts to
-        /// </param>
-        private void ProcessDataStructures(DataStructuresType keyfamilies, ISdmxObjects beans)
-        {
-            var urns = new HashSet<Uri>();
-            if (keyfamilies != null && keyfamilies.DataStructure != null)
-            {
-                /* foreach */
-                foreach (DataStructureType currentType in keyfamilies.DataStructure)
-                {
-                    try
-                    {
-                        this.AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType));
-                    }
-                    catch (Exception th)
-                    {
-                        throw new MaintainableObjectException(
-                            th, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), 
-                            currentType.agencyID, 
-                            currentType.id, 
-                            currentType.version);
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// Creates dataflows and categorisations based on the input dataflows
+        ///     Creates dataflows and categorisations based on the input dataflows
         /// </summary>
         /// <param name="dataflowsType">
-        /// - if null will not add anything to the beans container
+        ///     - if null will not add anything to the beans container
         /// </param>
         /// <param name="beans">
-        /// - to add dataflows to beans
+        ///     - to add dataflows to beans
         /// </param>
         private void ProcessDataflows(DataflowsType dataflowsType, ISdmxObjects beans)
         {
@@ -445,13 +392,47 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
-        /// Creates HierarchicalCodelists based on the input HierarchicalCodelist schemes
+        ///     Creates DataStructures based on the input DataStructures
         /// </summary>
-        /// <param name="hcodelists">
-        /// - if null will not add anything to the beans container
+        /// <param name="keyfamilies">
+        ///     - if null will not add anything to the beans container
         /// </param>
         /// <param name="beans">
-        /// - to add hierarchical codelists to
+        ///     - to add concepts to
+        /// </param>
+        private void ProcessDataStructures(DataStructuresType keyfamilies, ISdmxObjects beans)
+        {
+            var urns = new HashSet<Uri>();
+            if (keyfamilies != null && keyfamilies.DataStructure != null)
+            {
+                /* foreach */
+                foreach (DataStructureType currentType in keyfamilies.DataStructure)
+                {
+                    try
+                    {
+                        this.AddIfNotDuplicateURN(beans, urns, new DataStructureObjectCore(currentType));
+                    }
+                    catch (Exception th)
+                    {
+                        throw new MaintainableObjectException(
+                            th, 
+                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), 
+                            currentType.agencyID, 
+                            currentType.id, 
+                            currentType.version);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        ///     Creates HierarchicalCodelists based on the input HierarchicalCodelist schemes
+        /// </summary>
+        /// <param name="hcodelists">
+        ///     - if null will not add anything to the beans container
+        /// </param>
+        /// <param name="beans">
+        ///     - to add hierarchical codelists to
         /// </param>
         private void ProcessHierarchicalCodelists(HierarchicalCodelistsType hcodelists, ISdmxObjects beans)
         {
@@ -479,13 +460,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
-        /// Creates metadataflows on the input metadataflows
+        ///     Creates metadataflows on the input metadataflows
         /// </summary>
         /// <param name="mdfType">
-        /// - if null will not add anything to the beans container
+        ///     - if null will not add anything to the beans container
         /// </param>
         /// <param name="beans">
-        /// - to add metadataflow to beans
+        ///     - to add metadataflow to beans
         /// </param>
         private void ProcessMetadataFlows(MetadataflowsType mdfType, ISdmxObjects beans)
         {
@@ -514,13 +495,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
-        /// Creates MetadataStructures based on the input MetadataStructures
+        ///     Creates MetadataStructures based on the input MetadataStructures
         /// </summary>
         /// <param name="metadataStructures">
-        /// - if null will not add anything to the beans container
+        ///     - if null will not add anything to the beans container
         /// </param>
         /// <param name="beans">
-        /// - to add concepts to
+        ///     - to add concepts to
         /// </param>
         private void ProcessMetadataStructures(MetadataStructuresType metadataStructures, ISdmxObjects beans)
         {
@@ -548,13 +529,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
-        /// Creates organisation schemes and agencies based on the input organisation schemes
+        ///     Creates organisation schemes and agencies based on the input organisation schemes
         /// </summary>
         /// <param name="orgSchemesType">
-        /// - if null will not add anything to the beans container
+        ///     - if null will not add anything to the beans container
         /// </param>
         /// <param name="beans">
-        /// - to add organisation schemes and agencies to
+        ///     - to add organisation schemes and agencies to
         /// </param>
         private void ProcessOrganisationSchemes(OrganisationSchemesType orgSchemesType, ISdmxObjects beans)
         {
@@ -648,13 +629,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
-        /// Creates Processes based on the input Processes
+        ///     Creates Processes based on the input Processes
         /// </summary>
         /// <param name="processes">
-        /// - if null will not add anything to the beans container
+        ///     - if null will not add anything to the beans container
         /// </param>
         /// <param name="beans">
-        /// - to add concepts to
+        ///     - to add concepts to
         /// </param>
         private void ProcessProcesses(ProcessesType processes, ISdmxObjects beans)
         {
@@ -682,16 +663,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
-        /// Process the provisions.
+        ///     Process the provisions.
         /// </summary>
         /// <param name="provisions">
-        /// The provisions.
+        ///     The provisions.
         /// </param>
         /// <param name="beans">
-        /// The beans.
+        ///     The beans.
         /// </param>
         /// <exception cref="MaintainableObjectException">
-        /// Duplicate URN
+        ///     Duplicate URN
         /// </exception>
         private void ProcessProvisions(ProvisionAgreementsType provisions, ISdmxObjects beans)
         {
@@ -719,13 +700,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
-        /// Creates ReportingTaxonomies based on the input ReportingTaxonomies
+        ///     Creates ReportingTaxonomies based on the input ReportingTaxonomies
         /// </summary>
         /// <param name="reportingTaxonomies">
-        /// - if null will not add anything to the beans container
+        ///     - if null will not add anything to the beans container
         /// </param>
         /// <param name="beans">
-        /// - to add concepts to
+        ///     - to add concepts to
         /// </param>
         private void ProcessReportingTaxonomies(ReportingTaxonomiesType reportingTaxonomies, ISdmxObjects beans)
         {
@@ -753,13 +734,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
         }
 
         /// <summary>
-        /// Creates StructureSets based on the input StructureSets
+        ///     Creates StructureSets based on the input StructureSets
         /// </summary>
         /// <param name="structureSets">
-        /// - if null will not add anything to the beans container
+        ///     - if null will not add anything to the beans container
         /// </param>
         /// <param name="beans">
-        /// - to add concepts to
+        ///     - to add concepts to
         /// </param>
         private void ProcessStructureSets(StructureSetsType structureSets, ISdmxObjects beans)
         {
@@ -786,6 +767,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SdmxObjects
             }
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////
+        //////////            PROCESS 2.1  MESSAGES                        ///////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

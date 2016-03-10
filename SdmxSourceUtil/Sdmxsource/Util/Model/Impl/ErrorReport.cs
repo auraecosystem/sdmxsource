@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="ErrorReport.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxSourceUtil.
-// 
-//     SdmxSourceUtil is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxSourceUtil is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Util.Model.Impl
@@ -39,57 +30,44 @@ namespace Org.Sdmxsource.Util.Model.Impl
 
     #endregion
 
-
     /// <summary>
-    /// The error report.
+    ///     The error report.
     /// </summary>
     [Serializable]
     public class ErrorReport
     {
-        // TODO private static readonly SerializeUtil<List<String>> su = new SerializeUtil<List<String>>();
-        #region Constants
-
         /// <summary>
-        /// The chun k_ size.
+        ///     The chun k_ size.
         /// </summary>
         private const int ChunkSize = 1024;
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
-        /// The error message.
+        ///     The error message.
         /// </summary>
         private readonly List<string> errorMessage;
 
         /// <summary>
-        /// The error messages as byte array.
+        ///     The error messages as byte array.
         /// </summary>
         private IList<byte[]> errorMessagesAsByteArray;
 
         /// <summary>
-        /// The error type.
+        ///     The error type.
         /// </summary>
         private string errorType;
 
         /// <summary>
-        /// The id.
+        ///     The exception.
+        /// </summary>
+        private readonly Exception ex;
+
+        /// <summary>
+        ///     The id.
         /// </summary>
         private int id;
 
         /// <summary>
-        /// The exception.
-        /// </summary>
-        private Exception ex;
-
-        #endregion
-
-        // DEFAULT CONSTRUCTOR
-        #region Constructors and Destructors
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ErrorReport"/> class.
+        ///     Initializes a new instance of the <see cref="ErrorReport" /> class.
         /// </summary>
         public ErrorReport()
         {
@@ -98,10 +76,10 @@ namespace Org.Sdmxsource.Util.Model.Impl
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ErrorReport"/> class.
+        ///     Initializes a new instance of the <see cref="ErrorReport" /> class.
         /// </summary>
         /// <param name="e">
-        /// The e.
+        ///     The e.
         /// </param>
         private ErrorReport(Exception e)
         {
@@ -116,10 +94,10 @@ namespace Org.Sdmxsource.Util.Model.Impl
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ErrorReport"/> class.
+        ///     Initializes a new instance of the <see cref="ErrorReport" /> class.
         /// </summary>
         /// <param name="msg">
-        /// The msg.
+        ///     The msg.
         /// </param>
         private ErrorReport(string msg)
         {
@@ -133,13 +111,13 @@ namespace Org.Sdmxsource.Util.Model.Impl
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ErrorReport"/> class.
+        ///     Initializes a new instance of the <see cref="ErrorReport" /> class.
         /// </summary>
         /// <param name="msg">
-        /// The msg.
+        ///     The msg.
         /// </param>
         /// <param name="e">
-        /// The e.
+        ///     The e.
         /// </param>
         private ErrorReport(string msg, Exception e)
         {
@@ -153,12 +131,8 @@ namespace Org.Sdmxsource.Util.Model.Impl
             // TODO         CHUNK_SIZE);
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        /// Gets the error message.
+        ///     Gets the error message.
         /// </summary>
         public IList<string> ErrorMessage
         {
@@ -169,7 +143,7 @@ namespace Org.Sdmxsource.Util.Model.Impl
         }
 
         /// <summary>
-        /// Gets or sets the error type.
+        ///     Gets or sets the error type.
         /// </summary>
         public string ErrorType
         {
@@ -185,7 +159,18 @@ namespace Org.Sdmxsource.Util.Model.Impl
         }
 
         /// <summary>
-        /// Gets or sets the id.
+        ///     Gets the exception.
+        /// </summary>
+        public Exception Exception
+        {
+            get
+            {
+                return this.ex;
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the id.
         /// </summary>
         public int Id
         {
@@ -201,18 +186,7 @@ namespace Org.Sdmxsource.Util.Model.Impl
         }
 
         /// <summary>
-        /// Gets the exception.
-        /// </summary>
-        public Exception Exception
-        {
-            get
-            {
-                return this.ex;
-            }
-        }
-
-        /// <summary>
-        /// Gets or sets the serialized error message.
+        ///     Gets or sets the serialized error message.
         /// </summary>
         public IList<byte[]> SerializedErrorMessage
         {
@@ -233,8 +207,8 @@ namespace Org.Sdmxsource.Util.Model.Impl
         }
 
         /// <summary>
-        /// Gets a santized error message so that all illegal characters are replaced by valid characters.
-        /// NOTE. XmlWriter already does this! DO NOT USE with XmlWriter
+        ///     Gets a santized error message so that all illegal characters are replaced by valid characters.
+        ///     NOTE. XmlWriter already does this! DO NOT USE with XmlWriter
         /// </summary>
         public string StringForHtml
         {
@@ -253,18 +227,14 @@ namespace Org.Sdmxsource.Util.Model.Impl
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="e">
-        /// The e.
+        ///     The e.
         /// </param>
         /// <returns>
-        /// The <see cref="ErrorReport"/>.
+        ///     The <see cref="ErrorReport" />.
         /// </returns>
         public static ErrorReport Build(Exception e)
         {
@@ -273,13 +243,13 @@ namespace Org.Sdmxsource.Util.Model.Impl
         }
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="msg">
-        /// The msg.
+        ///     The msg.
         /// </param>
         /// <returns>
-        /// The <see cref="ErrorReport"/>.
+        ///     The <see cref="ErrorReport" />.
         /// </returns>
         public static ErrorReport Build(string msg)
         {
@@ -288,13 +258,13 @@ namespace Org.Sdmxsource.Util.Model.Impl
         }
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="msg">
-        /// The msgs.
+        ///     The msgs.
         /// </param>
         /// <returns>
-        /// The <see cref="ErrorReport"/>.
+        ///     The <see cref="ErrorReport" />.
         /// </returns>
         public static ErrorReport Build(IList<string> msg)
         {
@@ -309,16 +279,16 @@ namespace Org.Sdmxsource.Util.Model.Impl
         }
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="msg">
-        /// The msg.
+        ///     The msg.
         /// </param>
         /// <param name="e">
-        /// The e.
+        ///     The e.
         /// </param>
         /// <returns>
-        /// The <see cref="ErrorReport"/>.
+        ///     The <see cref="ErrorReport" />.
         /// </returns>
         public static ErrorReport Build(string msg, Exception e)
         {
@@ -327,10 +297,10 @@ namespace Org.Sdmxsource.Util.Model.Impl
         }
 
         /// <summary>
-        /// The to string.
+        ///     The to string.
         /// </summary>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public override string ToString()
         {
@@ -344,15 +314,11 @@ namespace Org.Sdmxsource.Util.Model.Impl
             return sb.ToString();
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The add error message.
+        ///     The add error message.
         /// </summary>
         /// <param name="e">
-        /// The e.
+        ///     The e.
         /// </param>
         private void AddErrorMessage(Exception e)
         {
@@ -372,16 +338,15 @@ namespace Org.Sdmxsource.Util.Model.Impl
                     }
                 }
 
-
                 this.AddErrorMessage(e.InnerException);
             }
         }
 
         /// <summary>
-        /// The add error message.
+        ///     The add error message.
         /// </summary>
         /// <param name="msg">
-        /// The msg.
+        ///     The msg.
         /// </param>
         private void AddErrorMessage(string msg)
         {
@@ -389,13 +354,13 @@ namespace Org.Sdmxsource.Util.Model.Impl
         }
 
         /// <summary>
-        /// The add error message.
+        ///     The add error message.
         /// </summary>
         /// <param name="msg">
-        /// The msg.
+        ///     The msg.
         /// </param>
         /// <param name="e">
-        /// The e.
+        ///     The e.
         /// </param>
         private void AddErrorMessage(string msg, Exception e)
         {
@@ -406,6 +371,7 @@ namespace Org.Sdmxsource.Util.Model.Impl
             }
         }
 
-        #endregion
+        // DEFAULT CONSTRUCTOR
+        // TODO private static readonly SerializeUtil<List<String>> su = new SerializeUtil<List<String>>();
     }
 }

@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="SdmxObjectsImpl.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxSourceUtil.
-// 
-//     SdmxSourceUtil is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxSourceUtil is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
@@ -57,15 +48,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 
     #endregion
 
-
     /// <summary>
     ///     The sdmx objects impl.
     /// </summary>
     [Serializable]
     public class SdmxObjectsImpl : ISdmxObjects
     {
-        #region Fields
-
         /// <summary>
         ///     The _agency schemes.
         /// </summary>
@@ -107,6 +95,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         private readonly ISet<IDataConsumerScheme> _dataConsumerSchemes;
 
         /// <summary>
+        ///     The _dataflows.
+        /// </summary>
+        private readonly ISet<IDataflowObject> _dataflows;
+
+        /// <summary>
         ///     The _data provider schemes.
         /// </summary>
         private readonly ISet<IDataProviderScheme> _dataProviderSchemes;
@@ -117,24 +110,24 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         private readonly ISet<IDataStructureObject> _dataStructures;
 
         /// <summary>
-        ///     The _dataflows.
-        /// </summary>
-        private readonly ISet<IDataflowObject> _dataflows;
-
-        /// <summary>
         ///     The _hcls.
         /// </summary>
         private readonly ISet<IHierarchicalCodelistObject> _hcls;
 
         /// <summary>
-        ///     The _metadata structures.
+        ///     The _id
         /// </summary>
-        private readonly ISet<IMetadataStructureDefinitionObject> _metadataStructures;
+        private readonly string _id = Guid.NewGuid().ToString();
 
         /// <summary>
         ///     The _metadataflows.
         /// </summary>
         private readonly ISet<IMetadataFlow> _metadataflows;
+
+        /// <summary>
+        ///     The _metadata structures.
+        /// </summary>
+        private readonly ISet<IMetadataStructureDefinitionObject> _metadataStructures;
 
         /// <summary>
         ///     The _organisation unit schemes.
@@ -182,18 +175,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         private IHeader _header;
 
         /// <summary>
-        /// The _id
-        /// </summary>
-        private readonly string _id = Guid.NewGuid().ToString();
-
-        #endregion
-
-        //////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////CONSTRUCTORS                           //////////////////////////////////////////////////
-        //////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
-        /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxObjectsImpl" /> class.
         /// </summary>
         public SdmxObjectsImpl()
@@ -223,10 +204,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxObjectsImpl"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxObjectsImpl" /> class.
         /// </summary>
         /// <param name="action">
-        /// The action.
+        ///     The action.
         /// </param>
         public SdmxObjectsImpl(DatasetAction action)
             : this()
@@ -235,10 +216,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxObjectsImpl"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxObjectsImpl" /> class.
         /// </summary>
         /// <param name="header">
-        /// The header.
+        ///     The header.
         /// </param>
         public SdmxObjectsImpl(IHeader header)
             : this()
@@ -247,7 +228,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// 
         /// </summary>
         /// <param name="header"></param>
         /// <param name="action"></param>
@@ -259,13 +239,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxObjectsImpl"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxObjectsImpl" /> class.
         /// </summary>
         /// <param name="header">
-        /// The header.
+        ///     The header.
         /// </param>
         /// <param name="maintainables">
-        /// The maintainables.
+        ///     The maintainables.
         /// </param>
         public SdmxObjectsImpl(IHeader header, IEnumerable<IMaintainableObject> maintainables)
             : this()
@@ -281,10 +261,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxObjectsImpl"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxObjectsImpl" /> class.
         /// </summary>
         /// <param name="beans">
-        /// The identifiableObjectCollection.
+        ///     The identifiableObjectCollection.
         /// </param>
         public SdmxObjectsImpl(params ISdmxObjects[] beans)
             : this()
@@ -296,7 +276,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxObjectsImpl"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxObjectsImpl" /> class.
         /// </summary>
         /// <param name="maintainableObjects">The maintainable objects.</param>
         public SdmxObjectsImpl(params IMaintainableObject[] maintainableObjects)
@@ -310,13 +290,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 }
             }
         }
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////METHODS                                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
 
         /// <summary>
         ///     Gets and sets the action.
@@ -467,6 +440,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        ///     Gets the dataflows.
+        /// </summary>
+        public ISet<IDataflowObject> Dataflows
+        {
+            get
+            {
+                return new RetrunSetCreator<IDataflowObject>().CreateReturnSet(this._dataflows);
+            }
+        }
+
+        /// <summary>
         ///     Gets the data provider schemes.
         /// </summary>
         public ISet<IDataProviderScheme> DataProviderSchemes
@@ -489,13 +473,211 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        ///     Gets the dataflows.
+        ///     Gets a value indicating whether there are agency schemes in this container
         /// </summary>
-        public ISet<IDataflowObject> Dataflows
+        public bool HasAgenciesSchemes
         {
             get
             {
-                return new RetrunSetCreator<IDataflowObject>().CreateReturnSet(this._dataflows);
+                return ObjectUtil.ValidCollection(_agencySchemes);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether there are attachment constraints in this container
+        /// </summary>
+        public bool HasAttachmentConstraints
+        {
+            get
+            {
+                return ObjectUtil.ValidCollection(_attachmentConstraints);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether there are categorisations in this container
+        /// </summary>
+        public bool HasCategorisations
+        {
+            get
+            {
+                return ObjectUtil.ValidCollection(_categorisation);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether there are category schemes in this container
+        /// </summary>
+        public bool HasCategorySchemes
+        {
+            get
+            {
+                return ObjectUtil.ValidCollection(_categorySchemes);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether there are codelists in this container
+        /// </summary>
+        public bool HasCodelists
+        {
+            get
+            {
+                return ObjectUtil.ValidCollection(_codelists);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether there are concept schemes in this container
+        /// </summary>
+        public bool HasConceptSchemes
+        {
+            get
+            {
+                return ObjectUtil.ValidCollection(_conceptSchemes);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether there are content constraints in this container
+        /// </summary>
+        public bool HasContentConstraintBeans
+        {
+            get
+            {
+                return ObjectUtil.ValidCollection(_contentConstraints);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether there are data consumer schemes in this container
+        /// </summary>
+        public bool HasDataConsumerSchemes
+        {
+            get
+            {
+                return ObjectUtil.ValidCollection(_dataConsumerSchemes);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether there are dataflows in this container
+        /// </summary>
+        public bool HasDataflows
+        {
+            get
+            {
+                return ObjectUtil.ValidCollection(_dataflows);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether there are data provider schemes in this container
+        /// </summary>
+        public bool HasDataProviderSchemes
+        {
+            get
+            {
+                return ObjectUtil.ValidCollection(_dataProviderSchemes);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether there are data structures in this container
+        /// </summary>
+        public bool HasDataStructures
+        {
+            get
+            {
+                return ObjectUtil.ValidCollection(_dataStructures);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether there are codelists in this container
+        /// </summary>
+        public bool HasHierarchicalCodelists
+        {
+            get
+            {
+                return ObjectUtil.ValidCollection(_hcls);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether there are metadataflows in this container
+        /// </summary>
+        public bool HasMetadataflows
+        {
+            get
+            {
+                return ObjectUtil.ValidCollection(_metadataflows);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether there are metadata structures in this container
+        /// </summary>
+        public bool HasMetadataStructures
+        {
+            get
+            {
+                return ObjectUtil.ValidCollection(_metadataStructures);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether there are organisation unit schemes in this container
+        /// </summary>
+        public bool HasOrganisationUnitSchemes
+        {
+            get
+            {
+                return ObjectUtil.ValidCollection(_organisationUnitSchemes);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether there are processes in this container
+        /// </summary>
+        public bool HasProcesses
+        {
+            get
+            {
+                return ObjectUtil.ValidCollection(_processes);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether there are provision agreements in this container
+        /// </summary>
+        public bool HasProvisionAgreements
+        {
+            get
+            {
+                return ObjectUtil.ValidCollection(_provisionAgreement);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether there are reporting taxonomies in this container
+        /// </summary>
+        public bool HasReportingTaxonomys
+        {
+            get
+            {
+                return ObjectUtil.ValidCollection(_reportingTaxonomy);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether there are structure sets in this container
+        /// </summary>
+        public bool HasStructureSets
+        {
+            get
+            {
+                return ObjectUtil.ValidCollection(_structureSet);
             }
         }
 
@@ -527,13 +709,24 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Get the Id
+        ///     Get the Id
         /// </summary>
         public string Id
         {
             get
             {
                 return this._id;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the metadataflows.
+        /// </summary>
+        public ISet<IMetadataFlow> Metadataflows
+        {
+            get
+            {
+                return new RetrunSetCreator<IMetadataFlow>().CreateReturnSet(this._metadataflows);
             }
         }
 
@@ -546,17 +739,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 return
                     new RetrunSetCreator<IMetadataStructureDefinitionObject>().CreateReturnSet(this._metadataStructures);
-            }
-        }
-
-        /// <summary>
-        ///     Gets the metadataflows.
-        /// </summary>
-        public ISet<IMetadataFlow> Metadataflows
-        {
-            get
-            {
-                return new RetrunSetCreator<IMetadataFlow>().CreateReturnSet(this._metadataflows);
             }
         }
 
@@ -682,15 +864,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The add agency scheme.
+        ///     The add agency scheme.
         /// </summary>
         /// <param name="obj">
-        /// The obj.
+        ///     The obj.
         /// </param>
         public void AddAgencyScheme(IAgencyScheme obj)
         {
@@ -702,10 +880,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add attachment constraint.
+        ///     The add attachment constraint.
         /// </summary>
         /// <param name="attachmentConstraint">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void AddAttachmentConstraint(IAttachmentConstraintObject attachmentConstraint)
         {
@@ -717,10 +895,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add categorisation.
+        ///     The add categorisation.
         /// </summary>
         /// <param name="categorisation">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void AddCategorisation(ICategorisationObject categorisation)
         {
@@ -732,10 +910,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add category scheme.
+        ///     The add category scheme.
         /// </summary>
         /// <param name="categoryScheme">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void AddCategoryScheme(ICategorySchemeObject categoryScheme)
         {
@@ -747,10 +925,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add codelist.
+        ///     The add codelist.
         /// </summary>
         /// <param name="codelist">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void AddCodelist(ICodelistObject codelist)
         {
@@ -762,10 +940,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add concept scheme.
+        ///     The add concept scheme.
         /// </summary>
         /// <param name="conceptScheme">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void AddConceptScheme(IConceptSchemeObject conceptScheme)
         {
@@ -777,10 +955,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add content constraint contentConstraint.
+        ///     The add content constraint contentConstraint.
         /// </summary>
         /// <param name="contentConstraint">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void AddContentConstraintObject(IContentConstraintObject contentConstraint)
         {
@@ -792,10 +970,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add data consumer scheme.
+        ///     The add data consumer scheme.
         /// </summary>
         /// <param name="dataConsumerScheme">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void AddDataConsumerScheme(IDataConsumerScheme dataConsumerScheme)
         {
@@ -807,40 +985,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add data provider scheme.
-        /// </summary>
-        /// <param name="dataProviderScheme">
-        /// The agencyScheme.
-        /// </param>
-        public void AddDataProviderScheme(IDataProviderScheme dataProviderScheme)
-        {
-            if (dataProviderScheme != null)
-            {
-                this._dataProviderSchemes.Remove(dataProviderScheme);
-                this._dataProviderSchemes.Add(dataProviderScheme);
-            }
-        }
-
-        /// <summary>
-        /// The add data structure.
-        /// </summary>
-        /// <param name="dataStructure">
-        /// The agencyScheme.
-        /// </param>
-        public void AddDataStructure(IDataStructureObject dataStructure)
-        {
-            if (dataStructure != null)
-            {
-                this._dataStructures.Remove(dataStructure);
-                this._dataStructures.Add(dataStructure);
-            }
-        }
-
-        /// <summary>
-        /// The add dataflow.
+        ///     The add dataflow.
         /// </summary>
         /// <param name="dataflow">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void AddDataflow(IDataflowObject dataflow)
         {
@@ -852,10 +1000,40 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add hierarchical codelist.
+        ///     The add data provider scheme.
+        /// </summary>
+        /// <param name="dataProviderScheme">
+        ///     The agencyScheme.
+        /// </param>
+        public void AddDataProviderScheme(IDataProviderScheme dataProviderScheme)
+        {
+            if (dataProviderScheme != null)
+            {
+                this._dataProviderSchemes.Remove(dataProviderScheme);
+                this._dataProviderSchemes.Add(dataProviderScheme);
+            }
+        }
+
+        /// <summary>
+        ///     The add data structure.
+        /// </summary>
+        /// <param name="dataStructure">
+        ///     The agencyScheme.
+        /// </param>
+        public void AddDataStructure(IDataStructureObject dataStructure)
+        {
+            if (dataStructure != null)
+            {
+                this._dataStructures.Remove(dataStructure);
+                this._dataStructures.Add(dataStructure);
+            }
+        }
+
+        /// <summary>
+        ///     The add hierarchical codelist.
         /// </summary>
         /// <param name="hierarchicalCodelist">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void AddHierarchicalCodelist(IHierarchicalCodelistObject hierarchicalCodelist)
         {
@@ -867,13 +1045,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add identifiable.
+        ///     The add identifiable.
         /// </summary>
         /// <param name="identifiableObject">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         /// <exception cref="ArgumentException">
-        /// Throws ArgumentException
+        ///     Throws ArgumentException
         /// </exception>
         public void AddIdentifiable(IIdentifiableObject identifiableObject)
         {
@@ -1040,13 +1218,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add identifiables.
+        ///     The add identifiables.
         /// </summary>
         /// <param name="identifiableObjectCollection">
-        /// The identifiableObjectCollection.
+        ///     The identifiableObjectCollection.
         /// </param>
         /// <typeparam name="T">
-        /// Generic type param
+        ///     Generic type param
         /// </typeparam>
         public void AddIdentifiables<T>(ICollection<T> identifiableObjectCollection) where T : IIdentifiableObject
         {
@@ -1057,10 +1235,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add metadata flow.
+        ///     The add metadata flow.
         /// </summary>
         /// <param name="metadataFlow">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void AddMetadataFlow(IMetadataFlow metadataFlow)
         {
@@ -1072,10 +1250,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add metadata structure.
+        ///     The add metadata structure.
         /// </summary>
         /// <param name="metadataStructureDefinition">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void AddMetadataStructure(IMetadataStructureDefinitionObject metadataStructureDefinition)
         {
@@ -1087,10 +1265,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add organisation unit scheme.
+        ///     The add organisation unit scheme.
         /// </summary>
         /// <param name="organisationUnitScheme">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void AddOrganisationUnitScheme(IOrganisationUnitSchemeObject organisationUnitScheme)
         {
@@ -1102,10 +1280,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add process.
+        ///     The add process.
         /// </summary>
         /// <param name="process">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void AddProcess(IProcessObject process)
         {
@@ -1117,10 +1295,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add provision agreement.
+        ///     The add provision agreement.
         /// </summary>
         /// <param name="bean">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void AddProvisionAgreement(IProvisionAgreementObject bean)
         {
@@ -1132,10 +1310,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add registration.
+        ///     The add registration.
         /// </summary>
         /// <param name="registration">
-        /// The registration.
+        ///     The registration.
         /// </param>
         public void AddRegistration(IRegistrationObject registration)
         {
@@ -1147,10 +1325,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add reporting taxonomy.
+        ///     The add reporting taxonomy.
         /// </summary>
         /// <param name="reportingTaxonomy">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void AddReportingTaxonomy(IReportingTaxonomyObject reportingTaxonomy)
         {
@@ -1162,10 +1340,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add structure set.
+        ///     The add structure set.
         /// </summary>
         /// <param name="structureSet">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void AddStructureSet(IStructureSetObject structureSet)
         {
@@ -1177,10 +1355,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add subscription.
+        ///     The add subscription.
         /// </summary>
         /// <param name="subscription">
-        /// The subscription.
+        ///     The subscription.
         /// </param>
         public void AddSubscription(ISubscriptionObject subscription)
         {
@@ -1192,13 +1370,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the agencies.
+        ///     Gets the agencies.
         /// </summary>
         /// <param name="maintainableRefObject">
-        /// The <see cref="IMaintainableRefObject"/>..
+        ///     The <see cref="IMaintainableRefObject" />..
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IAgency> GetAgencies(IMaintainableRefObject maintainableRefObject)
         {
@@ -1206,13 +1384,36 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the agencies schemes.
+        ///     Gets the agency schemes in this container that are maintained by the given agency, returns null if no agencies
+        ///     exist
         /// </summary>
-        /// <param name="xref">
-        /// The <see cref="IMaintainableRefObject"/>..
+        /// <param name="agencyId">
+        ///     The agency Id.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     The <see cref="IAgencyScheme" />; otherwise null if no agencies exist.
+        /// </returns>
+        public IAgencyScheme GetAgenciesScheme(string agencyId)
+        {
+            foreach (IAgencyScheme acyScheme in _agencySchemes)
+            {
+                if (acyScheme.AgencyId.Equals(agencyId))
+                {
+                    return acyScheme;
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        ///     Gets the agencies schemes.
+        /// </summary>
+        /// <param name="xref">
+        ///     The <see cref="IMaintainableRefObject" />..
+        /// </param>
+        /// <returns>
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IAgencyScheme> GetAgenciesSchemes(IMaintainableRefObject xref)
         {
@@ -1220,13 +1421,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the all maintainables.
+        ///     Gets the all maintainables.
         /// </summary>
         /// <param name="exclude">
-        /// The exclude.
+        ///     The exclude.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IMaintainableObject> GetAllMaintainables(params SdmxStructureEnumType[] exclude)
         {
@@ -1237,8 +1438,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 
             foreach (var structureType in SdmxStructureType.MaintainableStructureTypes)
             {
-                if (!enumValues.Contains(structureType.EnumType)
-                    && structureType.IsMaintainable
+                if (!enumValues.Contains(structureType.EnumType) && structureType.IsMaintainable
                     && structureType.EnumType != SdmxStructureEnumType.MetadataSet)
                 {
                     returnSet.AddAll(this.GetMaintainables(structureType.EnumType));
@@ -1249,13 +1449,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the attachment constraints.
+        ///     Gets the attachment constraints.
         /// </summary>
         /// <param name="agencyId">
-        /// The agency id.
+        ///     The agency id.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IAttachmentConstraintObject> GetAttachmentConstraints(string agencyId)
         {
@@ -1263,29 +1463,30 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the attachment constraints.
+        ///     Gets the attachment constraints.
         /// </summary>
         /// <param name="xref">
-        /// The <see cref="IMaintainableRefObject"/>..
+        ///     The <see cref="IMaintainableRefObject" />..
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IAttachmentConstraintObject> GetAttachmentConstraints(IMaintainableRefObject xref)
         {
             return
                 new Filter<IAttachmentConstraintObject>(SdmxStructureEnumType.AttachmentConstraint).FilterSet(
-                    this._attachmentConstraints, xref);
+                    this._attachmentConstraints, 
+                    xref);
         }
 
         /// <summary>
-        /// Gets the categorisations.
+        ///     Gets the categorisations.
         /// </summary>
         /// <param name="agencyId">
-        /// The agency id.
+        ///     The agency id.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<ICategorisationObject> GetCategorisations(string agencyId)
         {
@@ -1293,29 +1494,30 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the categorisations.
+        ///     Gets the categorisations.
         /// </summary>
         /// <param name="xref">
-        /// The <see cref="IMaintainableRefObject"/>..
+        ///     The <see cref="IMaintainableRefObject" />..
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<ICategorisationObject> GetCategorisations(IMaintainableRefObject xref)
         {
             return
                 new Filter<ICategorisationObject>(SdmxStructureEnumType.Categorisation).FilterSet(
-                    this._categorisation, xref);
+                    this._categorisation, 
+                    xref);
         }
 
         /// <summary>
-        /// Gets the category schemes.
+        ///     Gets the category schemes.
         /// </summary>
         /// <param name="agencyId">
-        /// The agency id.
+        ///     The agency id.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<ICategorySchemeObject> GetCategorySchemes(string agencyId)
         {
@@ -1323,29 +1525,30 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the category schemes.
+        ///     Gets the category schemes.
         /// </summary>
         /// <param name="xref">
-        /// The <see cref="IMaintainableRefObject"/>..
+        ///     The <see cref="IMaintainableRefObject" />..
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<ICategorySchemeObject> GetCategorySchemes(IMaintainableRefObject xref)
         {
             return
                 new Filter<ICategorySchemeObject>(SdmxStructureEnumType.CategoryScheme).FilterSet(
-                    this._categorySchemes, xref);
+                    this._categorySchemes, 
+                    xref);
         }
 
         /// <summary>
-        /// Gets the codelists.
+        ///     Gets the codelists.
         /// </summary>
         /// <param name="agencyId">
-        /// The agency id.
+        ///     The agency id.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<ICodelistObject> GetCodelists(string agencyId)
         {
@@ -1353,13 +1556,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the codelists.
+        ///     Gets the codelists.
         /// </summary>
         /// <param name="xref">
-        /// The <see cref="IMaintainableRefObject"/>..
+        ///     The <see cref="IMaintainableRefObject" />..
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<ICodelistObject> GetCodelists(IMaintainableRefObject xref)
         {
@@ -1367,13 +1570,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the concept schemes.
+        ///     Gets the concept schemes.
         /// </summary>
         /// <param name="agencyId">
-        /// The agency id.
+        ///     The agency id.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IConceptSchemeObject> GetConceptSchemes(string agencyId)
         {
@@ -1381,28 +1584,29 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the concept schemes.
+        ///     Gets the concept schemes.
         /// </summary>
         /// <param name="xref">
-        /// The <see cref="IMaintainableRefObject"/>.
+        ///     The <see cref="IMaintainableRefObject" />.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IConceptSchemeObject> GetConceptSchemes(IMaintainableRefObject xref)
         {
             return new Filter<IConceptSchemeObject>(SdmxStructureEnumType.ConceptScheme).FilterSet(
-                this._conceptSchemes, xref);
+                this._conceptSchemes, 
+                xref);
         }
 
         /// <summary>
-        /// Gets the content constraint objects.
+        ///     Gets the content constraint objects.
         /// </summary>
         /// <param name="agencyId">
-        /// The agency id.
+        ///     The agency id.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IContentConstraintObject> GetContentConstraintObjects(string agencyId)
         {
@@ -1410,89 +1614,70 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the content constraint objects.
+        ///     Gets the content constraint objects.
         /// </summary>
         /// <param name="maintainableRefObject">
-        /// The <see cref="IMaintainableRefObject"/>..
+        ///     The <see cref="IMaintainableRefObject" />..
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IContentConstraintObject> GetContentConstraintObjects(IMaintainableRefObject maintainableRefObject)
         {
             return
                 new Filter<IContentConstraintObject>(SdmxStructureEnumType.ContentConstraint).FilterSet(
-                    this._contentConstraints, maintainableRefObject);
+                    this._contentConstraints, 
+                    maintainableRefObject);
         }
 
         /// <summary>
-        /// Gets the data consumer schemes.
+        ///     Gets all the data consumer scheme in this container that is maintained by the given agency, returns null if no data
+        ///     consumer scheme exists
         /// </summary>
-        /// <param name="maintainableRefObject">
-        /// The <see cref="IMaintainableRefObject"/>..
+        /// <param name="agencyId">
+        ///     The agency Id.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     The <see cref="IDataConsumerScheme" /> .
+        /// </returns>
+        public IDataConsumerScheme GetDataConsumerScheme(string agencyId)
+        {
+            foreach (IDataConsumerScheme scheme in _dataConsumerSchemes)
+            {
+                if (scheme.AgencyId.Equals(agencyId))
+                {
+                    return scheme;
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        ///     Gets the data consumer schemes.
+        /// </summary>
+        /// <param name="maintainableRefObject">
+        ///     The <see cref="IMaintainableRefObject" />..
+        /// </param>
+        /// <returns>
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IDataConsumerScheme> GetDataConsumerSchemes(IMaintainableRefObject maintainableRefObject)
         {
             return
                 new Filter<IDataConsumerScheme>(SdmxStructureEnumType.DataConsumerScheme).FilterSet(
-                    this._dataConsumerSchemes, maintainableRefObject);
+                    this._dataConsumerSchemes, 
+                    maintainableRefObject);
         }
 
         /// <summary>
-        /// Gets the data provider schemes.
-        /// </summary>
-        /// <param name="maintainableRefObject">
-        /// The <see cref="IMaintainableRefObject"/>..
-        /// </param>
-        /// <returns>
-        /// A copy of the set of requested objects
-        /// </returns>
-        public ISet<IDataProviderScheme> GetDataProviderSchemes(IMaintainableRefObject maintainableRefObject)
-        {
-            return
-                new Filter<IDataProviderScheme>(SdmxStructureEnumType.DataProviderScheme).FilterSet(
-                    this._dataProviderSchemes, maintainableRefObject);
-        }
-
-        /// <summary>
-        /// Gets the data structures.
+        ///     Gets the dataflows.
         /// </summary>
         /// <param name="agencyId">
-        /// The agency id.
+        ///     The agency id.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
-        /// </returns>
-        public ISet<IDataStructureObject> GetDataStructures(string agencyId)
-        {
-            return new AgencyFilter<IDataStructureObject>().FilterSet(agencyId, this._dataStructures);
-        }
-
-        /// <summary>
-        /// Gets the data structures.
-        /// </summary>
-        /// <param name="maintainableRefObject">
-        /// The <see cref="IMaintainableRefObject"/>..
-        /// </param>
-        /// <returns>
-        /// A copy of the set of requested objects
-        /// </returns>
-        public ISet<IDataStructureObject> GetDataStructures(IMaintainableRefObject maintainableRefObject)
-        {
-            return new Filter<IDataStructureObject>(SdmxStructureEnumType.Dsd).FilterSet(this._dataStructures, maintainableRefObject);
-        }
-
-        /// <summary>
-        /// Gets the dataflows.
-        /// </summary>
-        /// <param name="agencyId">
-        /// The agency id.
-        /// </param>
-        /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IDataflowObject> GetDataflows(string agencyId)
         {
@@ -1500,27 +1685,99 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the dataflows.
+        ///     Gets the dataflows.
         /// </summary>
         /// <param name="maintainableRefObject">
-        /// The <see cref="IMaintainableRefObject"/>..
+        ///     The <see cref="IMaintainableRefObject" />..
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IDataflowObject> GetDataflows(IMaintainableRefObject maintainableRefObject)
         {
-            return new Filter<IDataflowObject>(SdmxStructureEnumType.Dataflow).FilterSet(this._dataflows, maintainableRefObject);
+            return new Filter<IDataflowObject>(SdmxStructureEnumType.Dataflow).FilterSet(
+                this._dataflows, 
+                maintainableRefObject);
         }
 
         /// <summary>
-        /// Gets the hierarchical codelists.
+        ///     Returns the data provider scheme in this container that are maintained by the given agency, returns an empty set if
+        ///     no data provider scheme exist
         /// </summary>
         /// <param name="agencyId">
-        /// The agency id.
+        ///     The agency Id.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     The <see cref="IDataProviderScheme" /> .
+        /// </returns>
+        public IDataProviderScheme GetDataProviderScheme(string agencyId)
+        {
+            foreach (IDataProviderScheme scheme in _dataProviderSchemes)
+            {
+                if (scheme.AgencyId.Equals(agencyId))
+                {
+                    return scheme;
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        ///     Gets the data provider schemes.
+        /// </summary>
+        /// <param name="maintainableRefObject">
+        ///     The <see cref="IMaintainableRefObject" />..
+        /// </param>
+        /// <returns>
+        ///     A copy of the set of requested objects
+        /// </returns>
+        public ISet<IDataProviderScheme> GetDataProviderSchemes(IMaintainableRefObject maintainableRefObject)
+        {
+            return
+                new Filter<IDataProviderScheme>(SdmxStructureEnumType.DataProviderScheme).FilterSet(
+                    this._dataProviderSchemes, 
+                    maintainableRefObject);
+        }
+
+        /// <summary>
+        ///     Gets the data structures.
+        /// </summary>
+        /// <param name="agencyId">
+        ///     The agency id.
+        /// </param>
+        /// <returns>
+        ///     A copy of the set of requested objects
+        /// </returns>
+        public ISet<IDataStructureObject> GetDataStructures(string agencyId)
+        {
+            return new AgencyFilter<IDataStructureObject>().FilterSet(agencyId, this._dataStructures);
+        }
+
+        /// <summary>
+        ///     Gets the data structures.
+        /// </summary>
+        /// <param name="maintainableRefObject">
+        ///     The <see cref="IMaintainableRefObject" />..
+        /// </param>
+        /// <returns>
+        ///     A copy of the set of requested objects
+        /// </returns>
+        public ISet<IDataStructureObject> GetDataStructures(IMaintainableRefObject maintainableRefObject)
+        {
+            return new Filter<IDataStructureObject>(SdmxStructureEnumType.Dsd).FilterSet(
+                this._dataStructures, 
+                maintainableRefObject);
+        }
+
+        /// <summary>
+        ///     Gets the hierarchical codelists.
+        /// </summary>
+        /// <param name="agencyId">
+        ///     The agency id.
+        /// </param>
+        /// <returns>
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IHierarchicalCodelistObject> GetHierarchicalCodelists(string agencyId)
         {
@@ -1528,29 +1785,30 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the hierarchical codelists.
+        ///     Gets the hierarchical codelists.
         /// </summary>
         /// <param name="xref">
-        /// The <see cref="IMaintainableRefObject"/>..
+        ///     The <see cref="IMaintainableRefObject" />..
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IHierarchicalCodelistObject> GetHierarchicalCodelists(IMaintainableRefObject xref)
         {
             return
                 new Filter<IHierarchicalCodelistObject>(SdmxStructureEnumType.HierarchicalCodelist).FilterSet(
-                    this._hcls, xref);
+                    this._hcls, 
+                    xref);
         }
 
         /// <summary>
-        /// Gets the maintainables.
+        ///     Gets the maintainables.
         /// </summary>
         /// <param name="agency">
-        /// The agency.
+        ///     The agency.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IMaintainableObject> GetMaintainables(IAgency agency)
         {
@@ -1580,16 +1838,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the maintainables.
+        ///     Gets the maintainables.
         /// </summary>
         /// <param name="structureType">
-        /// The structure type.
+        ///     The structure type.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         /// <exception cref="SdmxNotImplementedException">
-        /// <paramref name="structureType"/> is not supported
+        ///     <paramref name="structureType" /> is not supported
         /// </exception>
         public ISet<IMaintainableObject> GetMaintainables(SdmxStructureEnumType structureType)
         {
@@ -1724,50 +1982,22 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     }
 
                 default:
-                    throw new SdmxNotImplementedException(ExceptionCode.ReferenceErrorUnsupportedQueryForStructure, structureType);
+                    throw new SdmxNotImplementedException(
+                        ExceptionCode.ReferenceErrorUnsupportedQueryForStructure, 
+                        structureType);
             }
 
             return returnSet;
         }
 
         /// <summary>
-        /// Gets the metadata structures.
+        ///     Gets the metadataflows.
         /// </summary>
         /// <param name="agencyId">
-        /// The agency id.
+        ///     The agency id.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
-        /// </returns>
-        public ISet<IMetadataStructureDefinitionObject> GetMetadataStructures(string agencyId)
-        {
-            return new AgencyFilter<IMetadataStructureDefinitionObject>().FilterSet(agencyId, this._metadataStructures);
-        }
-
-        /// <summary>
-        /// Gets the metadata structures.
-        /// </summary>
-        /// <param name="maintainableRefObject">
-        /// The <see cref="IMaintainableRefObject"/>..
-        /// </param>
-        /// <returns>
-        /// A copy of the set of requested objects
-        /// </returns>
-        public ISet<IMetadataStructureDefinitionObject> GetMetadataStructures(IMaintainableRefObject maintainableRefObject)
-        {
-            return
-                new Filter<IMetadataStructureDefinitionObject>(SdmxStructureEnumType.Msd).FilterSet(
-                    this._metadataStructures, maintainableRefObject);
-        }
-
-        /// <summary>
-        /// Gets the metadataflows.
-        /// </summary>
-        /// <param name="agencyId">
-        /// The agency id.
-        /// </param>
-        /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IMetadataFlow> GetMetadataflows(string agencyId)
         {
@@ -1775,13 +2005,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the metadataflows.
+        ///     Gets the metadataflows.
         /// </summary>
         /// <param name="xref">
-        /// The <see cref="IMaintainableRefObject"/>..
+        ///     The <see cref="IMaintainableRefObject" />..
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IMetadataFlow> GetMetadataflows(IMaintainableRefObject xref)
         {
@@ -1789,13 +2019,45 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the organisation unit schemes.
+        ///     Gets the metadata structures.
         /// </summary>
         /// <param name="agencyId">
-        /// The agency id.
+        ///     The agency id.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
+        /// </returns>
+        public ISet<IMetadataStructureDefinitionObject> GetMetadataStructures(string agencyId)
+        {
+            return new AgencyFilter<IMetadataStructureDefinitionObject>().FilterSet(agencyId, this._metadataStructures);
+        }
+
+        /// <summary>
+        ///     Gets the metadata structures.
+        /// </summary>
+        /// <param name="maintainableRefObject">
+        ///     The <see cref="IMaintainableRefObject" />..
+        /// </param>
+        /// <returns>
+        ///     A copy of the set of requested objects
+        /// </returns>
+        public ISet<IMetadataStructureDefinitionObject> GetMetadataStructures(
+            IMaintainableRefObject maintainableRefObject)
+        {
+            return
+                new Filter<IMetadataStructureDefinitionObject>(SdmxStructureEnumType.Msd).FilterSet(
+                    this._metadataStructures, 
+                    maintainableRefObject);
+        }
+
+        /// <summary>
+        ///     Gets the organisation unit schemes.
+        /// </summary>
+        /// <param name="agencyId">
+        ///     The agency id.
+        /// </param>
+        /// <returns>
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IOrganisationUnitSchemeObject> GetOrganisationUnitSchemes(string agencyId)
         {
@@ -1803,29 +2065,30 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the organisation unit schemes.
+        ///     Gets the organisation unit schemes.
         /// </summary>
         /// <param name="xref">
-        /// The <see cref="IMaintainableRefObject"/>..
+        ///     The <see cref="IMaintainableRefObject" />..
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IOrganisationUnitSchemeObject> GetOrganisationUnitSchemes(IMaintainableRefObject xref)
         {
             return
                 new Filter<IOrganisationUnitSchemeObject>(SdmxStructureEnumType.OrganisationUnitScheme).FilterSet(
-                    this._organisationUnitSchemes, xref);
+                    this._organisationUnitSchemes, 
+                    xref);
         }
 
         /// <summary>
-        /// Gets the processes.
+        ///     Gets the processes.
         /// </summary>
         /// <param name="agencyId">
-        /// The agency id.
+        ///     The agency id.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IProcessObject> GetProcesses(string agencyId)
         {
@@ -1833,13 +2096,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the processes.
+        ///     Gets the processes.
         /// </summary>
         /// <param name="xref">
-        /// The <see cref="IMaintainableRefObject"/>..
+        ///     The <see cref="IMaintainableRefObject" />..
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IProcessObject> GetProcesses(IMaintainableRefObject xref)
         {
@@ -1847,13 +2110,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the provision agreements.
+        ///     Gets the provision agreements.
         /// </summary>
         /// <param name="agencyId">
-        /// The agency id.
+        ///     The agency id.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IProvisionAgreementObject> GetProvisionAgreements(string agencyId)
         {
@@ -1861,29 +2124,30 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the provision agreements.
+        ///     Gets the provision agreements.
         /// </summary>
         /// <param name="xref">
-        /// The <see cref="IMaintainableRefObject"/>..
+        ///     The <see cref="IMaintainableRefObject" />..
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IProvisionAgreementObject> GetProvisionAgreements(IMaintainableRefObject xref)
         {
             return
                 new Filter<IProvisionAgreementObject>(SdmxStructureEnumType.ProvisionAgreement).FilterSet(
-                    this._provisionAgreement, xref);
+                    this._provisionAgreement, 
+                    xref);
         }
 
         /// <summary>
-        /// Gets the registrations.
+        ///     Gets the registrations.
         /// </summary>
         /// <param name="agencyId">
-        /// The agency id.
+        ///     The agency id.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IRegistrationObject> GetRegistrations(string agencyId)
         {
@@ -1891,28 +2155,29 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the registrations.
+        ///     Gets the registrations.
         /// </summary>
         /// <param name="xref">
-        /// The <see cref="IMaintainableRefObject"/>..
+        ///     The <see cref="IMaintainableRefObject" />..
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IRegistrationObject> GetRegistrations(IMaintainableRefObject xref)
         {
             return new Filter<IRegistrationObject>(SdmxStructureEnumType.Registration).FilterSet(
-                this._registrations, xref);
+                this._registrations, 
+                xref);
         }
 
         /// <summary>
-        /// Gets the reporting taxonomys.
+        ///     Gets the reporting taxonomys.
         /// </summary>
         /// <param name="agencyId">
-        /// The agency id.
+        ///     The agency id.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IReportingTaxonomyObject> GetReportingTaxonomys(string agencyId)
         {
@@ -1920,29 +2185,30 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the reporting taxonomys.
+        ///     Gets the reporting taxonomys.
         /// </summary>
         /// <param name="xref">
-        /// The <see cref="IMaintainableRefObject"/>..
+        ///     The <see cref="IMaintainableRefObject" />..
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IReportingTaxonomyObject> GetReportingTaxonomys(IMaintainableRefObject xref)
         {
             return
                 new Filter<IReportingTaxonomyObject>(SdmxStructureEnumType.ReportingTaxonomy).FilterSet(
-                    this._reportingTaxonomy, xref);
+                    this._reportingTaxonomy, 
+                    xref);
         }
 
         /// <summary>
-        /// Gets the structure sets.
+        ///     Gets the structure sets.
         /// </summary>
         /// <param name="agencyId">
-        /// The agency id.
+        ///     The agency id.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IStructureSetObject> GetStructureSets(string agencyId)
         {
@@ -1950,28 +2216,29 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the structure sets.
+        ///     Gets the structure sets.
         /// </summary>
         /// <param name="xref">
-        /// The <see cref="IMaintainableRefObject"/>..
+        ///     The <see cref="IMaintainableRefObject" />..
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<IStructureSetObject> GetStructureSets(IMaintainableRefObject xref)
         {
             return new Filter<IStructureSetObject>(SdmxStructureEnumType.StructureSet).FilterSet(
-                this._structureSet, xref);
+                this._structureSet, 
+                xref);
         }
 
         /// <summary>
-        /// Gets the subscriptions.
+        ///     Gets the subscriptions.
         /// </summary>
         /// <param name="agencyId">
-        /// The agency id.
+        ///     The agency id.
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<ISubscriptionObject> GetSubscriptions(string agencyId)
         {
@@ -1979,18 +2246,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the subscriptions.
+        ///     Gets the subscriptions.
         /// </summary>
         /// <param name="xref">
-        /// The <see cref="IMaintainableRefObject"/>..
+        ///     The <see cref="IMaintainableRefObject" />..
         /// </param>
         /// <returns>
-        /// A copy of the set of requested objects
+        ///     A copy of the set of requested objects
         /// </returns>
         public ISet<ISubscriptionObject> GetSubscriptions(IMaintainableRefObject xref)
         {
             return new Filter<ISubscriptionObject>(SdmxStructureEnumType.Subscription).FilterSet(
-                this._subscriptions, xref);
+                this._subscriptions, 
+                xref);
         }
 
         /// <summary>
@@ -2012,8 +2280,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public bool HasStructures()
         {
-            return this.GetAllMaintainables(SdmxStructureEnumType.Registration, SdmxStructureEnumType.Subscription).Count
-                   > 0;
+            return
+                this.GetAllMaintainables(SdmxStructureEnumType.Registration, SdmxStructureEnumType.Subscription).Count
+                > 0;
         }
 
         /// <summary>
@@ -2028,10 +2297,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The merge.
+        ///     The merge.
         /// </summary>
         /// <param name="sdmxObjects">
-        /// The sdmx objects.
+        ///     The sdmx objects.
         /// </param>
         public void Merge(ISdmxObjects sdmxObjects)
         {
@@ -2070,10 +2339,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove agency scheme.
+        ///     The remove agency scheme.
         /// </summary>
         /// <param name="agencyScheme">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void RemoveAgencyScheme(IAgencyScheme agencyScheme)
         {
@@ -2081,10 +2350,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove attachment constraint contentConstraint.
+        ///     The remove attachment constraint contentConstraint.
         /// </summary>
         /// <param name="attachmentConstraint">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void RemoveAttachmentConstraintObject(IAttachmentConstraintObject attachmentConstraint)
         {
@@ -2092,10 +2361,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove categorisation.
+        ///     The remove categorisation.
         /// </summary>
         /// <param name="categorisation">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void RemoveCategorisation(ICategorisationObject categorisation)
         {
@@ -2103,10 +2372,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove category scheme.
+        ///     The remove category scheme.
         /// </summary>
         /// <param name="categoryScheme">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void RemoveCategoryScheme(ICategorySchemeObject categoryScheme)
         {
@@ -2114,10 +2383,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove codelist.
+        ///     The remove codelist.
         /// </summary>
         /// <param name="codelistObject">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void RemoveCodelist(ICodelistObject codelistObject)
         {
@@ -2125,10 +2394,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove concept scheme.
+        ///     The remove concept scheme.
         /// </summary>
         /// <param name="conceptScheme">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void RemoveConceptScheme(IConceptSchemeObject conceptScheme)
         {
@@ -2136,10 +2405,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove content constraint contentConstraint.
+        ///     The remove content constraint contentConstraint.
         /// </summary>
         /// <param name="contentConstraint">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void RemoveContentConstraintObject(IContentConstraintObject contentConstraint)
         {
@@ -2147,10 +2416,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove data consumer scheme.
+        ///     The remove data consumer scheme.
         /// </summary>
         /// <param name="dataConsumerScheme">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void RemoveDataConsumerScheme(IDataConsumerScheme dataConsumerScheme)
         {
@@ -2158,32 +2427,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove data provider scheme.
-        /// </summary>
-        /// <param name="dataProviderScheme">
-        /// The agencyScheme.
-        /// </param>
-        public void RemoveDataProviderScheme(IDataProviderScheme dataProviderScheme)
-        {
-            this._dataProviderSchemes.Remove(dataProviderScheme);
-        }
-
-        /// <summary>
-        /// The remove data structure.
-        /// </summary>
-        /// <param name="dataStructureObject">
-        /// The agencyScheme.
-        /// </param>
-        public void RemoveDataStructure(IDataStructureObject dataStructureObject)
-        {
-            this._dataStructures.Remove(dataStructureObject);
-        }
-
-        /// <summary>
-        /// The remove dataflow.
+        ///     The remove dataflow.
         /// </summary>
         /// <param name="dataflowObject">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void RemoveDataflow(IDataflowObject dataflowObject)
         {
@@ -2191,10 +2438,32 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove hierarchical codelist.
+        ///     The remove data provider scheme.
+        /// </summary>
+        /// <param name="dataProviderScheme">
+        ///     The agencyScheme.
+        /// </param>
+        public void RemoveDataProviderScheme(IDataProviderScheme dataProviderScheme)
+        {
+            this._dataProviderSchemes.Remove(dataProviderScheme);
+        }
+
+        /// <summary>
+        ///     The remove data structure.
+        /// </summary>
+        /// <param name="dataStructureObject">
+        ///     The agencyScheme.
+        /// </param>
+        public void RemoveDataStructure(IDataStructureObject dataStructureObject)
+        {
+            this._dataStructures.Remove(dataStructureObject);
+        }
+
+        /// <summary>
+        ///     The remove hierarchical codelist.
         /// </summary>
         /// <param name="hierarchicalCodelistObject">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void RemoveHierarchicalCodelist(IHierarchicalCodelistObject hierarchicalCodelistObject)
         {
@@ -2202,10 +2471,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove maintainable.
+        ///     The remove maintainable.
         /// </summary>
         /// <param name="maintainableObject">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void RemoveMaintainable(IMaintainableObject maintainableObject)
         {
@@ -2357,10 +2626,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove metadata flow.
+        ///     The remove metadata flow.
         /// </summary>
         /// <param name="metadataFlow">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void RemoveMetadataFlow(IMetadataFlow metadataFlow)
         {
@@ -2368,10 +2637,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove metadata structure.
+        ///     The remove metadata structure.
         /// </summary>
         /// <param name="metadataStructureDefinition">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void RemoveMetadataStructure(IMetadataStructureDefinitionObject metadataStructureDefinition)
         {
@@ -2379,10 +2648,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove organisation unit scheme.
+        ///     The remove organisation unit scheme.
         /// </summary>
         /// <param name="organisationUnitScheme">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void RemoveOrganisationUnitScheme(IOrganisationUnitSchemeObject organisationUnitScheme)
         {
@@ -2390,10 +2659,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove process.
+        ///     The remove process.
         /// </summary>
         /// <param name="process">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void RemoveProcess(IProcessObject process)
         {
@@ -2401,10 +2670,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove provision agreement.
+        ///     The remove provision agreement.
         /// </summary>
         /// <param name="provisionAgreement">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void RemoveProvisionAgreement(IProvisionAgreementObject provisionAgreement)
         {
@@ -2412,10 +2681,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove registration.
+        ///     The remove registration.
         /// </summary>
         /// <param name="registration">
-        /// The registration.
+        ///     The registration.
         /// </param>
         public void RemoveRegistration(IRegistrationObject registration)
         {
@@ -2423,10 +2692,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove reporting taxonomy.
+        ///     The remove reporting taxonomy.
         /// </summary>
         /// <param name="reportingTaxonomy">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void RemoveReportingTaxonomy(IReportingTaxonomyObject reportingTaxonomy)
         {
@@ -2434,10 +2703,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove structure set.
+        ///     The remove structure set.
         /// </summary>
         /// <param name="structureSet">
-        /// The agencyScheme.
+        ///     The agencyScheme.
         /// </param>
         public void RemoveStructureSet(IStructureSetObject structureSet)
         {
@@ -2445,37 +2714,35 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove subscription.
+        ///     The remove subscription.
         /// </summary>
         /// <param name="subscription">
-        /// The subscription.
+        ///     The subscription.
         /// </param>
         public void RemoveSubscription(ISubscriptionObject subscription)
         {
             this._subscriptions.Remove(subscription);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The add agency maintained structures to set.
+        ///     The add agency maintained structures to set.
         /// </summary>
         /// <param name="toAdd">
-        /// The to add.
+        ///     The to add.
         /// </param>
         /// <param name="agency">
-        /// The agency.
+        ///     The agency.
         /// </param>
         /// <param name="walkSet">
-        /// The walk set.
+        ///     The walk set.
         /// </param>
         /// <typeparam name="T">
-        /// Generic type param
+        ///     Generic type param
         /// </typeparam>
         private static void AddAgencyMaintainedStructuresToSet<T>(
-            ISet<IMaintainableObject> toAdd, IAgency agency, IEnumerable<T> walkSet) where T : IMaintainableObject
+            ISet<IMaintainableObject> toAdd, 
+            IAgency agency, 
+            IEnumerable<T> walkSet) where T : IMaintainableObject
         {
             string agencyId = agency.Id;
 
@@ -2488,30 +2755,26 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             }
         }
 
-        #endregion
-
         /// <summary>
-        /// The agency filter.
+        ///     The agency filter.
         /// </summary>
         /// <typeparam name="T">
-        /// Generic type param
+        ///     Generic type param
         /// </typeparam>
         private class AgencyFilter<T>
             where T : IMaintainableObject
         {
-            #region Public Methods and Operators
-
             /// <summary>
-            /// The filter set.
+            ///     The filter set.
             /// </summary>
             /// <param name="agencyId">
-            /// The agency id.
+            ///     The agency id.
             /// </param>
             /// <param name="walkSet">
-            /// The walk set.
+            ///     The walk set.
             /// </param>
             /// <returns>
-            /// A copy of the set of requested objects
+            ///     A copy of the set of requested objects
             /// </returns>
             public ISet<T> FilterSet(string agencyId, IEnumerable<T> walkSet)
             {
@@ -2527,56 +2790,44 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 
                 return returnSet;
             }
-
-            #endregion
         }
 
         /// <summary>
-        /// The filter.
+        ///     The filter.
         /// </summary>
         /// <typeparam name="T">
-        /// Generic type param
+        ///     Generic type param
         /// </typeparam>
         private class Filter<T>
             where T : IMaintainableObject
         {
-            #region Fields
-
             /// <summary>
             ///     The _structure type.
             /// </summary>
             private readonly SdmxStructureEnumType _structureType;
 
-            #endregion
-
-            #region Constructors and Destructors
-
             /// <summary>
-            /// Initializes a new instance of the <see cref="Filter{T}"/> class.
+            ///     Initializes a new instance of the <see cref="Filter{T}" /> class.
             /// </summary>
             /// <param name="structureType">
-            /// The structure type.
+            ///     The structure type.
             /// </param>
             public Filter(SdmxStructureEnumType structureType)
             {
                 this._structureType = structureType;
             }
 
-            #endregion
-
-            #region Public Methods and Operators
-
             /// <summary>
-            /// The filter set.
+            ///     The filter set.
             /// </summary>
             /// <param name="input">
-            /// The input.
+            ///     The input.
             /// </param>
             /// <param name="maintainableRefObject">
-            /// The <see cref="IMaintainableRefObject"/>..
+            ///     The <see cref="IMaintainableRefObject" />..
             /// </param>
             /// <returns>
-            /// A copy of the set of requested objects
+            ///     A copy of the set of requested objects
             /// </returns>
             public ISet<T> FilterSet(IEnumerable<T> input, IMaintainableRefObject maintainableRefObject)
             {
@@ -2588,7 +2839,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 }
 
                 IStructureReference structureReference = new StructureReferenceImpl(
-                    maintainableRefObject, this._structureType);
+                    maintainableRefObject, 
+                    this._structureType);
 
                 foreach (T currentInput in input)
                 {
@@ -2600,29 +2852,25 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 
                 return returnSet;
             }
-
-            #endregion
         }
 
         /// <summary>
-        /// The retrun set creator.
+        ///     The retrun set creator.
         /// </summary>
         /// <typeparam name="T">
-        /// Generic type param
+        ///     Generic type param
         /// </typeparam>
         private class RetrunSetCreator<T>
             where T : IMaintainableObject
         {
-            #region Public Methods and Operators
-
             /// <summary>
-            /// The create return set.
+            ///     The create return set.
             /// </summary>
             /// <param name="immutableSet">
-            /// The immutable set.
+            ///     The immutable set.
             /// </param>
             /// <returns>
-            /// A copy of the set of requested objects
+            ///     A copy of the set of requested objects
             /// </returns>
             public ISet<T> CreateReturnSet(IEnumerable<T> immutableSet)
             {
@@ -2630,217 +2878,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 returnSet.AddAll(immutableSet);
                 return returnSet;
             }
-
-            #endregion
         }
 
-        /// <summary>
-        /// Gets a value indicating whether there are attachment constraints in this container
-        /// </summary>
-        public bool HasAttachmentConstraints
-        {
-            get { return ObjectUtil.ValidCollection(_attachmentConstraints); }
-        }
+        //////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////CONSTRUCTORS                           //////////////////////////////////////////////////
 
-        /// <summary>
-        /// Gets a value indicating whether there are agency schemes in this container
-        /// </summary>
-        public bool HasAgenciesSchemes
-        {
-            get { return ObjectUtil.ValidCollection(_agencySchemes); }
-        }
+        //////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////METHODS                                 //////////////////////////////////////////////////
 
-        /// <summary>
-        /// Gets a value indicating whether there are content constraints in this container
-        /// </summary>
-        public bool HasContentConstraintBeans
-        {
-            get { return ObjectUtil.ValidCollection(_contentConstraints); }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether there are organisation unit schemes in this container
-        /// </summary>
-        public bool HasOrganisationUnitSchemes
-        {
-            get { return ObjectUtil.ValidCollection(_organisationUnitSchemes); }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether there are data consumer schemes in this container
-        /// </summary>
-        public bool HasDataConsumerSchemes
-        {
-            get { return ObjectUtil.ValidCollection(_dataConsumerSchemes); }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether there are dataflows in this container
-        /// </summary>
-        public bool HasDataflows
-        {
-            get { return ObjectUtil.ValidCollection(_dataflows); }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether there are data provider schemes in this container
-        /// </summary>
-        public bool HasDataProviderSchemes
-        {
-            get { return ObjectUtil.ValidCollection(_dataProviderSchemes); }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether there are metadataflows in this container
-        /// </summary>
-        public bool HasMetadataflows
-        {
-            get { return ObjectUtil.ValidCollection(_metadataflows); }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether there are category schemes in this container
-        /// </summary>
-        public bool HasCategorySchemes
-        {
-            get { return ObjectUtil.ValidCollection(_categorySchemes); }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether there are codelists in this container
-        /// </summary>
-        public bool HasCodelists
-        {
-            get { return ObjectUtil.ValidCollection(_codelists); }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether there are codelists in this container
-        /// </summary>
-        public bool HasHierarchicalCodelists
-        {
-            get { return ObjectUtil.ValidCollection(_hcls); }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether there are categorisations in this container
-        /// </summary>
-        public bool HasCategorisations
-        {
-            get { return ObjectUtil.ValidCollection(_categorisation); }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether there are concept schemes in this container
-        /// </summary>
-        public bool HasConceptSchemes
-        {
-            get { return ObjectUtil.ValidCollection(_conceptSchemes); }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether there are metadata structures in this container
-        /// </summary>
-        public bool HasMetadataStructures
-        {
-            get { return ObjectUtil.ValidCollection(_metadataStructures); }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether there are data structures in this container
-        /// </summary>
-        public bool HasDataStructures
-        {
-            get { return ObjectUtil.ValidCollection(_dataStructures); }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether there are reporting taxonomies in this container
-        /// </summary>
-        public bool HasReportingTaxonomys
-        {
-            get { return ObjectUtil.ValidCollection(_reportingTaxonomy); }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether there are structure sets in this container
-        /// </summary>
-        public bool HasStructureSets
-        {
-            get { return ObjectUtil.ValidCollection(_structureSet); }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether there are processes in this container
-        /// </summary>
-        public bool HasProcesses
-        {
-            get { return ObjectUtil.ValidCollection(_processes); }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether there are provision agreements in this container
-        /// </summary>
-        public bool HasProvisionAgreements
-        {
-            get { return ObjectUtil.ValidCollection(_provisionAgreement); }
-        }
-
-        /// <summary>
-        /// Gets the agency schemes in this container that are maintained by the given agency, returns null if no agencies exist
-        /// </summary>
-        /// <param name="agencyId">
-        /// The agency Id.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IAgencyScheme"/>; otherwise null if no agencies exist.
-        /// </returns>
-        public IAgencyScheme GetAgenciesScheme(string agencyId)
-        {
-            foreach (IAgencyScheme acyScheme in _agencySchemes)
-            {
-                if (acyScheme.AgencyId.Equals(agencyId))
-                    return acyScheme;
-            }
-            return null;
-        }
-
-        /// <summary>
-        /// Gets all the data consumer scheme in this container that is maintained by the given agency, returns null if no data consumer scheme exists
-        /// </summary>
-        /// <param name="agencyId">
-        /// The agency Id.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IDataConsumerScheme"/> .
-        /// </returns>
-        public IDataConsumerScheme GetDataConsumerScheme(string agencyId)
-        {
-            foreach (IDataConsumerScheme scheme in _dataConsumerSchemes)
-            {
-                if (scheme.AgencyId.Equals(agencyId))
-                    return scheme;
-            }
-            return null;
-        }
-
-        /// <summary>
-        /// Returns the data provider scheme in this container that are maintained by the given agency, returns an empty set if no data provider scheme exist
-        /// </summary>
-        /// <param name="agencyId">
-        /// The agency Id.
-        /// </param>
-        /// <returns>
-        /// The <see cref="IDataProviderScheme"/> .
-        /// </returns>
-        public IDataProviderScheme GetDataProviderScheme(string agencyId)
-        {
-            foreach (IDataProviderScheme scheme in _dataProviderSchemes)
-            {
-                if (scheme.AgencyId.Equals(agencyId))
-                    return scheme;
-            }
-            return null;
-        }
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

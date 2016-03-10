@@ -1,38 +1,27 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="IDataQueryFluentBuilder.cs" company="EUROSTAT">
-//   Date Created : 2013-03-28
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Builder
 {
     using System;
     using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
@@ -41,106 +30,107 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 
     /// <summary>
-    /// TODO: Update summary.
+    ///     TODO: Update summary.
     /// </summary>
     public interface IDataQueryFluentBuilder
     {
         /// <summary>
+        ///     Materialize the object construction
+        /// </summary>
+        /// <returns>Returns a new instance of DataQuery</returns>
+        IDataQuery Build();
+
+        /// <summary>
         /// Initialize the object to create a new DataQuery instance
         /// </summary>
-        /// <param name="dataStructure"></param>
-        /// <param name="dataflow"></param>
-        /// <returns></returns>
+        /// <param name="dataStructure">The data structure.</param>
+        /// <param name="dataflow">The dataflow.</param>
+        /// <returns>The data query fluent builder</returns>
         IDataQueryFluentBuilder Initialize(IDataStructureObject dataStructure, IDataflowObject dataflow);
-
-        /// <summary>
-        /// Add Last Upated parameter
-        /// </summary>
-        /// <param name="lastUpdated"></param>
-        /// <returns></returns>
-        IDataQueryFluentBuilder WithLastUpdated(ISdmxDate lastUpdated);
-
-        /// <summary>
-        /// Add Data Query Detail
-        /// </summary>
-        /// <param name="dataQueryDetail"></param>
-        /// <returns></returns>
-        IDataQueryFluentBuilder WithDataQueryDetail(DataQueryDetail dataQueryDetail);
 
         /// <summary>
         /// Add Data Providers
         /// </summary>
-        /// <param name="dataProviders"></param>
-        /// <returns></returns>
+        /// <param name="dataProviders">The data providers.</param>
+        /// <returns>The data query fluent builder</returns>
         IDataQueryFluentBuilder WithDataProviders(ISet<IDataProvider> dataProviders);
+
+        /// <summary>
+        /// Add Data Query Detail
+        /// </summary>
+        /// <param name="dataQueryDetail">The data query detail.</param>
+        /// <returns>The data query fluent builder</returns>
+        IDataQueryFluentBuilder WithDataQueryDetail(DataQueryDetail dataQueryDetail);
+
+        /// <summary>
+        /// Add Data Query Selection Group
+        /// </summary>
+        /// <param name="dataQuerySelectionGroups">The data query selection groups.</param>
+        /// <returns>The data query fluent builder</returns>
+        IDataQueryFluentBuilder WithDataQuerySelectionGroup(
+            ICollection<IDataQuerySelectionGroup> dataQuerySelectionGroups);
+
+        /// <summary>
+        /// Add Data Query Selections
+        /// </summary>
+        /// <param name="dataQuerySelections">The data query selections.</param>
+        /// <returns>The data query fluent builder</returns>
+        IDataQueryFluentBuilder WithDataQuerySelections(ISet<IDataQuerySelection> dataQuerySelections);
 
         /// <summary>
         /// Add Date From
         /// </summary>
-        /// <param name="dateFrom"></param>
-        /// <returns></returns>
+        /// <param name="dateFrom">The date from.</param>
+        /// <returns>The data query fluent builder</returns>
         IDataQueryFluentBuilder WithDateFrom(DateTime dateFrom);
 
         /// <summary>
         /// Add Date To
         /// </summary>
-        /// <param name="dateTo"></param>
-        /// <returns></returns>
+        /// <param name="dateTo">The date to.</param>
+        /// <returns>The data query fluent builder</returns>
         IDataQueryFluentBuilder WithDateTo(DateTime dateTo);
-
-        /// <summary>
-        /// Add Max Observations
-        /// </summary>
-        /// <param name="maxObs"></param>
-        /// <returns></returns>
-        IDataQueryFluentBuilder WithMaxObservations(int maxObs);
-
-        /// <summary>
-        /// Add Ordrer Asc
-        /// </summary>
-        /// <param name="orderAsc"></param>
-        /// <returns></returns>
-        IDataQueryFluentBuilder WithOrderAsc(bool orderAsc);
-
-        /// <summary>
-        /// Add First N Obs
-        /// </summary>
-        /// <param name="firstNObs"></param>
-        /// <returns></returns>
-        IDataQueryFluentBuilder WithFirstNObs(int firstNObs);
-
-        /// <summary>
-        /// Add Last N Obs
-        /// </summary>
-        /// <param name="lastNObs"></param>
-        /// <returns></returns>
-        IDataQueryFluentBuilder WithLastNObs(int lastNObs);
 
         /// <summary>
         /// Add Dimension Observation At
         /// </summary>
-        /// <param name="dimensionAtObservation"></param>
-        /// <returns></returns>
+        /// <param name="dimensionAtObservation">The dimension at observation.</param>
+        /// <returns>The data query fluent builder</returns>
         IDataQueryFluentBuilder WithDimensionAtObservation(string dimensionAtObservation);
 
         /// <summary>
-        /// Add Data Query Selections
+        /// Add First N Observations
         /// </summary>
-        /// <param name="dataQuerySelections"></param>
-        /// <returns></returns>
-        IDataQueryFluentBuilder WithDataQuerySelections(ISet<IDataQuerySelection> dataQuerySelections);
+        /// <param name="firstNObs">The first n observations</param>
+        /// <returns>The data query fluent builder</returns>
+        IDataQueryFluentBuilder WithFirstNObs(int firstNObs);
 
         /// <summary>
-        /// Add Data Query Selection Group
+        /// Add Last N Observations
         /// </summary>
-        /// <param name="dataQuerySelectionGroups"></param>
-        /// <returns></returns>
-        IDataQueryFluentBuilder WithDataQuerySelectionGroup(ICollection<IDataQuerySelectionGroup> dataQuerySelectionGroups);
+        /// <param name="lastNObs">The last n observations</param>
+        /// <returns>The data query fluent builder</returns>
+        IDataQueryFluentBuilder WithLastNObs(int lastNObs);
 
         /// <summary>
-        /// Materialize the object construction
+        /// Add Last Updated parameter
         /// </summary>
-        /// <returns>Returns a new instance of DataQuery</returns>
-        IDataQuery Build();
+        /// <param name="lastUpdated">The last updated.</param>
+        /// <returns>The data query fluent builder</returns>
+        IDataQueryFluentBuilder WithLastUpdated(ISdmxDate lastUpdated);
+
+        /// <summary>
+        /// Add Max Observations
+        /// </summary>
+        /// <param name="maxObs">The maximum observations</param>
+        /// <returns>The data query fluent builder</returns>
+        IDataQueryFluentBuilder WithMaxObservations(int maxObs);
+
+        /// <summary>
+        /// Add Order Ascending
+        /// </summary>
+        /// <param name="orderAsc">if set to <c>true</c> [order ascending].</param>
+        /// <returns>The data query fluent builder</returns>
+        IDataQueryFluentBuilder WithOrderAsc(bool orderAsc);
     }
 }

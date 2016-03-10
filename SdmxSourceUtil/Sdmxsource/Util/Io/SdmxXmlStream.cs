@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="SdmxXmlStream.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxSourceUtil.
-// 
-//     SdmxSourceUtil is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxSourceUtil is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Util.Io
@@ -32,7 +23,6 @@ namespace Org.Sdmxsource.Util.Io
     using System;
     using System.Collections.Generic;
     using System.IO;
-    using System.Linq;
     using System.Xml;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -41,66 +31,66 @@ namespace Org.Sdmxsource.Util.Io
     using Org.Sdmxsource.XmlHelper;
 
     /// <summary>
-    /// Implementation of <see cref="ISdmxXmlStream"/> for XML streaming and carrying SDMX-ML message information. Note <see cref="IReadableDataLocation.InputStream"/> and <see cref="IWriteableDataLocation.OutputStream"/> are not implemented.
+    ///     Implementation of <see cref="ISdmxXmlStream" /> for XML streaming and carrying SDMX-ML message information. Note
+    ///     <see cref="IReadableDataLocation.InputStream" /> and <see cref="IWriteableDataLocation.OutputStream" /> are not
+    ///     implemented.
     /// </summary>
     /// <example>
     ///     A sample implementation in C# of <see cref="SdmxXmlStream" />.
     ///     <code source="..\ReUsingExamples\Structure\ReUsingStructureParsingManagerFast.cs" lang="cs" />
-    /// </example> 
+    /// </example>
     public class SdmxXmlStream : BaseReadableDataLocation, IWriteableDataLocation, ISdmxXmlStream
     {
-        #region Fields
-
         /// <summary>
-        /// The _message type.
+        ///     The _message type.
         /// </summary>
         private readonly MessageEnumType _messageType;
 
         /// <summary>
-        /// The _reader.
+        ///     The _reader.
         /// </summary>
         private readonly XmlReader _reader;
 
         /// <summary>
-        /// The _registry type.
+        ///     The _registry type.
         /// </summary>
         private readonly RegistryMessageEnumType _registryType;
 
         /// <summary>
-        /// The _schema enum type.
+        ///     The _schema enum type.
         /// </summary>
         private readonly SdmxSchemaEnumType _sdmxVersion;
 
         /// <summary>
-        /// The _writer.
+        ///     The _writer.
         /// </summary>
         private readonly XmlWriter _writer;
 
         /// <summary>
-        /// The _query message type
+        ///     The _query message type
         /// </summary>
-        private IList<QueryMessageEnumType> _queryMessageTypes;
-
-        #endregion
-
-        #region Constructors and Destructors
+        private readonly IList<QueryMessageEnumType> _queryMessageTypes;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxXmlStream"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxXmlStream" /> class.
         /// </summary>
         /// <param name="reader">
-        /// The reader.
+        ///     The reader.
         /// </param>
         /// <param name="messageType">
-        /// The message type.
+        ///     The message type.
         /// </param>
         /// <param name="sdmxVersion">
-        /// The schema enum type.
+        ///     The schema enum type.
         /// </param>
         /// <param name="registryType">
-        /// The registry type.
+        ///     The registry type.
         /// </param>
-        public SdmxXmlStream(XmlReader reader, MessageEnumType messageType, SdmxSchemaEnumType sdmxVersion, RegistryMessageEnumType registryType)
+        public SdmxXmlStream(
+            XmlReader reader, 
+            MessageEnumType messageType, 
+            SdmxSchemaEnumType sdmxVersion, 
+            RegistryMessageEnumType registryType)
         {
             if (!SdmxSchema.GetFromEnum(sdmxVersion).IsXmlFormat())
             {
@@ -114,21 +104,25 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxXmlStream"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxXmlStream" /> class.
         /// </summary>
         /// <param name="node">
-        /// The node.
+        ///     The node.
         /// </param>
         /// <param name="messageType">
-        /// The message type.
+        ///     The message type.
         /// </param>
         /// <param name="sdmxVersion">
-        /// The schema enum type.
+        ///     The schema enum type.
         /// </param>
         /// <param name="registryType">
-        /// The registry type.
+        ///     The registry type.
         /// </param>
-        public SdmxXmlStream(XmlNode node, MessageEnumType messageType, SdmxSchemaEnumType sdmxVersion, RegistryMessageEnumType registryType)
+        public SdmxXmlStream(
+            XmlNode node, 
+            MessageEnumType messageType, 
+            SdmxSchemaEnumType sdmxVersion, 
+            RegistryMessageEnumType registryType)
         {
             if (!SdmxSchema.GetFromEnum(sdmxVersion).IsXmlFormat())
             {
@@ -143,10 +137,10 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxXmlStream"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxXmlStream" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The writer.
+        ///     The writer.
         /// </param>
         public SdmxXmlStream(XmlWriter writer)
         {
@@ -154,13 +148,13 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxXmlStream"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxXmlStream" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The writer.
+        ///     The writer.
         /// </param>
         /// <param name="prettify">
-        /// Prettify output.
+        ///     Prettify output.
         /// </param>
         public SdmxXmlStream(IWriteableDataLocation writer, bool prettify)
         {
@@ -184,10 +178,10 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxXmlStream"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxXmlStream" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The writer.
+        ///     The writer.
         /// </param>
         /// <param name="prettify">Prettify output</param>
         public SdmxXmlStream(Stream writer, bool prettify)
@@ -204,13 +198,13 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxXmlStream"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxXmlStream" /> class.
         /// </summary>
         /// <param name="readableDataLocation">
-        /// The readable data location.
+        ///     The readable data location.
         /// </param>
         /// <exception cref="ArgumentException">
-        /// Input not an SDMX-ML file
+        ///     Input not an SDMX-ML file
         /// </exception>
         public SdmxXmlStream(IReadableDataLocation readableDataLocation)
         {
@@ -232,23 +226,21 @@ namespace Org.Sdmxsource.Util.Io
                 }
 
                 this._messageType = SdmxMessageUtil.GetMessageType(readableDataLocation);
-                this._registryType = this._messageType != MessageEnumType.RegistryInterface ? RegistryMessageEnumType.Null : SdmxMessageUtil.GetRegistryMessageType(readableDataLocation);
+                this._registryType = this._messageType != MessageEnumType.RegistryInterface
+                                         ? RegistryMessageEnumType.Null
+                                         : SdmxMessageUtil.GetRegistryMessageType(readableDataLocation);
                 if (this._messageType == MessageEnumType.Query)
                 {
                     this._queryMessageTypes = SdmxMessageUtil.GetQueryMessageTypes(readableDataLocation);
                 }
-            
+
                 this._reader = XMLParser.CreateSdmxMlReader(readableDataLocation.InputStream, this._sdmxVersion);
                 this.AddDisposable(this._reader);
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        /// Gets a value indicating whether has reader.
+        ///     Gets a value indicating whether has reader.
         /// </summary>
         public bool HasReader
         {
@@ -259,7 +251,7 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Gets a value indicating whether has writer.
+        ///     Gets a value indicating whether has writer.
         /// </summary>
         public bool HasWriter
         {
@@ -270,21 +262,22 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Gets the input stream.
+        ///     Gets the input stream.
         /// </summary>
         /// <exception cref="NotSupportedException">
-        /// This implementation does not support a re-Readable Stream. Use Reader instead.
+        ///     This implementation does not support a re-Readable Stream. Use Reader instead.
         /// </exception>
         public override Stream InputStream
         {
             get
             {
-                throw new NotSupportedException("This implementation does not support a re-Readable Stream. Use Reader instead.");
+                throw new NotSupportedException(
+                    "This implementation does not support a re-Readable Stream. Use Reader instead.");
             }
         }
 
         /// <summary>
-        /// Gets the message type.
+        ///     Gets the message type.
         /// </summary>
         public MessageEnumType MessageType
         {
@@ -306,7 +299,7 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Gets the reader.
+        ///     Gets the reader.
         /// </summary>
         public XmlReader Reader
         {
@@ -317,7 +310,7 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Gets the registry type.
+        ///     Gets the registry type.
         /// </summary>
         public RegistryMessageEnumType RegistryType
         {
@@ -328,7 +321,7 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Gets the schema enum type.
+        ///     Gets the schema enum type.
         /// </summary>
         public SdmxSchemaEnumType SdmxVersion
         {
@@ -339,7 +332,7 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Gets the writer.
+        ///     Gets the writer.
         /// </summary>
         public XmlWriter Writer
         {
@@ -349,12 +342,8 @@ namespace Org.Sdmxsource.Util.Io
             }
         }
 
-        #endregion
-
-        #region Explicit Interface Properties
-
         /// <summary>
-        /// Gets the input stream.
+        ///     Gets the input stream.
         /// </summary>
         Stream IReadableDataLocation.InputStream
         {
@@ -365,19 +354,18 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Gets the output stream.
+        ///     Gets the output stream.
         /// </summary>
         /// <exception cref="NotSupportedException">
-        /// This implementation does not support a re-Readable Stream. Use Writer instead.
+        ///     This implementation does not support a re-Readable Stream. Use Writer instead.
         /// </exception>
         Stream IWriteableDataLocation.OutputStream
         {
             get
             {
-                throw new NotSupportedException("This implementation does not support a re-Readable Stream. Use Writer instead.");
+                throw new NotSupportedException(
+                    "This implementation does not support a re-Readable Stream. Use Writer instead.");
             }
         }
-
-        #endregion
     }
 }

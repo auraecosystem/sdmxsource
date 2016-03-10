@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="SchemaValidationException.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxSourceUtil.
-// 
-//     SdmxSourceUtil is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxSourceUtil is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Exception
@@ -39,100 +30,75 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
 
     #endregion
 
-
     /// <summary>
-    /// The schema validation exception.
+    ///     The schema validation exception.
     /// </summary>
     [Serializable]
     public class SchemaValidationException : SdmxSyntaxException
     {
-        #region Constants
-
         /// <summary>
-        /// The serial version1 uid.
+        ///     The serial version1 uid.
         /// </summary>
         private const long SerialVersionUid = 1L;
 
-        #endregion
-
-        #region Fields
-
         private readonly IList<string> _validationErrors = new List<string>();
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="SchemaValidationException"/> class.
+        ///     Initializes a new instance of the <see cref="SchemaValidationException" /> class.
         /// </summary>
         /// <param name="args">
-        /// The args.
+        ///     The args.
         /// </param>
         public SchemaValidationException(Exception args)
             : base(args)
         {
         }
 
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="SchemaValidationException"/> class.
+        ///     Initializes a new instance of the <see cref="SchemaValidationException" /> class.
         /// </summary>
         /// <param name="errors">
-        /// The errors
+        ///     The errors
         /// </param>
         public SchemaValidationException(IList<string> errors)
             : base(MergeErrors(errors))
         {
-		    foreach(string currentError in errors) 
+            foreach (string currentError in errors)
             {
-			    _validationErrors.Add(currentError);
-		    }
-	    }
-
-        #endregion
-
-
-        #region Public Methods and Operators
+                _validationErrors.Add(currentError);
+            }
+        }
 
         /// <summary>
-        /// Return the Validation error IList
+        ///     Return the Validation error IList
         /// </summary>
         /// <returns>
-        /// The IList of string
+        ///     The IList of string
         /// </returns>
         public IList<string> GetValidationErrors()
         {
             return new List<string>(this._validationErrors);
         }
 
-        #endregion
-
-
-        #region Methods
-
         /// <summary>
-        /// Return a string based on error list parameters
+        ///     Return a string based on error list parameters
         /// </summary>
         /// <param name="errors">
-        /// The list of errors
+        ///     The list of errors
         /// </param>
         /// <returns>
-        /// The error string
+        ///     The error string
         /// </returns>
-        private static string MergeErrors(IList<string> errors) {
-		    var sb = new StringBuilder();
+        private static string MergeErrors(IList<string> errors)
+        {
+            var sb = new StringBuilder();
 
-		    foreach(string currentError in errors) 
+            foreach (string currentError in errors)
             {
-			    sb.Append(currentError);
-		    }
+                sb.Append(currentError);
+            }
 
-		    return sb.ToString();
-	    }
-
-
-        #endregion
-
+            return sb.ToString();
+        }
     }
 }

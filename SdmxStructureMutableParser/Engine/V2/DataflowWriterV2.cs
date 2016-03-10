@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataflowWriterV2.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureMutableParser.
-// 
-//     SdmxStructureMutableParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureMutableParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureMutableParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
@@ -52,13 +43,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataflowWriterV2"/> class.
+        ///     Initializes a new instance of the <see cref="DataflowWriterV2" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The writer.
+        ///     The writer.
         /// </param>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         public DataflowWriterV2(XmlWriter writer, SdmxNamespaces namespaces)
             : base(writer, namespaces)
@@ -70,10 +61,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         #region Public Methods and Operators
 
         /// <summary>
-        /// Write.the specified <paramref name="structure"/>
+        ///     Write.the specified <paramref name="structure" />
         /// </summary>
         /// <param name="structure">
-        /// The structure.
+        ///     The structure.
         /// </param>
         public void Write(IMutableObjects structure)
         {
@@ -85,15 +76,15 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         #region Methods
 
         /// <summary>
-        /// Builds the categorisation dictionary where dataflow <see cref="IMaintainableRefObject"/> are keys and lists of
-        ///     <see cref="ICategorisationMutableObject"/>
+        ///     Builds the categorisation dictionary where dataflow <see cref="IMaintainableRefObject" /> are keys and lists of
+        ///     <see cref="ICategorisationMutableObject" />
         ///     the value.
         /// </summary>
         /// <param name="categorisations">
-        /// The categorisations.
+        ///     The categorisations.
         /// </param>
         /// <returns>
-        /// The categorisation dictionary
+        ///     The categorisation dictionary
         /// </returns>
         private static IDictionaryOfLists<IMaintainableRefObject, ICategorisationMutableObject> BuildCategorisationMap(
             IEnumerable<ICategorisationMutableObject> categorisations)
@@ -123,10 +114,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write the CategoryID element from the given CategoryIDBean object
+        ///     Write the CategoryID element from the given CategoryIDBean object
         /// </summary>
         /// <param name="categoryID">
-        /// The CategoryIDBean object to write
+        ///     The CategoryIDBean object to write
         /// </param>
         private void WriteCategoryID(IIdentifiableRefObject categoryID)
         {
@@ -149,10 +140,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write the CategoryRef element from the given CategoryRefBean object
+        ///     Write the CategoryRef element from the given CategoryRefBean object
         /// </summary>
         /// <param name="categoryRef">
-        /// The CategoryRefBean object to write
+        ///     The CategoryRefBean object to write
         /// </param>
         private void WriteCategoryRef(IStructureReference categoryRef)
         {
@@ -160,24 +151,34 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             IIdentifiableRefObject category = categoryRef.ChildReference;
             this.WriteStartElement(this.DefaultPrefix, ElementNameTable.CategoryRef);
             this.TryToWriteElement(this.DefaultPrefix, ElementNameTable.URN, categoryRef.TargetUrn);
-            this.TryToWriteElement(this.DefaultPrefix, ElementNameTable.CategorySchemeID, categorySchemeRef.MaintainableId);
-            this.TryToWriteElement(this.DefaultPrefix, ElementNameTable.CategorySchemeAgencyID, categorySchemeRef.AgencyId);
-            this.TryToWriteElement(this.DefaultPrefix, ElementNameTable.CategorySchemeVersion, categorySchemeRef.Version);
+            this.TryToWriteElement(
+                this.DefaultPrefix, 
+                ElementNameTable.CategorySchemeID, 
+                categorySchemeRef.MaintainableId);
+            this.TryToWriteElement(
+                this.DefaultPrefix, 
+                ElementNameTable.CategorySchemeAgencyID, 
+                categorySchemeRef.AgencyId);
+            this.TryToWriteElement(
+                this.DefaultPrefix, 
+                ElementNameTable.CategorySchemeVersion, 
+                categorySchemeRef.Version);
             this.WriteCategoryID(category);
             this.WriteEndElement();
         }
 
         /// <summary>
-        /// Write dataflows
+        ///     Write dataflows
         /// </summary>
         /// <param name="dataflows">
-        /// The dataflows to write
+        ///     The dataflows to write
         /// </param>
         /// <param name="categorisations">
-        /// The categorisations.
+        ///     The categorisations.
         /// </param>
         private void WriteDataflows(
-            IEnumerable<IDataflowMutableObject> dataflows, IEnumerable<ICategorisationMutableObject> categorisations)
+            IEnumerable<IDataflowMutableObject> dataflows, 
+            IEnumerable<ICategorisationMutableObject> categorisations)
         {
             IDictionaryOfLists<IMaintainableRefObject, ICategorisationMutableObject> categorisationMap =
                 BuildCategorisationMap(categorisations);
@@ -213,10 +214,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write the KeyFamilyRef element from the given KeyFamilyRefBean object
+        ///     Write the KeyFamilyRef element from the given KeyFamilyRefBean object
         /// </summary>
         /// <param name="keyfamilyRef">
-        /// The KeyFamilyRefBean object to write
+        ///     The KeyFamilyRefBean object to write
         /// </param>
         private void WriteKeyFamilyRef(IStructureReference keyfamilyRef)
         {

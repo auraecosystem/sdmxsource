@@ -1,38 +1,29 @@
 // -----------------------------------------------------------------------
 // <copyright file="StructureXmlBuilder.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
     using System.Collections.Generic;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -51,15 +42,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
     using Xml.Schema.Linq;
 
-    using StructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.message.StructureType;
+    using StructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.StructureType;
 
     /// <summary>
     ///     The structure xml bean builder.
     /// </summary>
     public class StructureXmlBuilder : IBuilder<Structure, ISdmxObjects>
     {
-        #region Fields
-
         /// <summary>
         ///     The category scheme xml bean builder.
         /// </summary>
@@ -81,14 +70,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         private readonly ConceptXmlBuilder _conceptXmlBuilder = new ConceptXmlBuilder();
 
         /// <summary>
-        ///     The data structure xml bean builder.
-        /// </summary>
-        private readonly DataStructureXmlBuilder _dataStructureXmlBuilder = new DataStructureXmlBuilder();
-
-        /// <summary>
         ///     The dataflow xml bean builder.
         /// </summary>
         private readonly DataflowXmlBuilder _dataflowXmlBuilder = new DataflowXmlBuilder();
+
+        /// <summary>
+        ///     The data structure xml bean builder.
+        /// </summary>
+        private readonly DataStructureXmlBuilder _dataStructureXmlBuilder = new DataStructureXmlBuilder();
 
         /// <summary>
         ///     The hierarchical codelist xml bean builder.
@@ -97,15 +86,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             new HierarchicalCodelistXmlBuilder();
 
         /// <summary>
+        ///     The metadataflow xml bean builder.
+        /// </summary>
+        private readonly MetadataflowXmlBuilder _metadataflowXmlBuilder = new MetadataflowXmlBuilder();
+
+        /// <summary>
         ///     The metadata structure definition xml beans builder.
         /// </summary>
         private readonly MetadataStructureDefinitionXmlsBuilder _metadataStructureDefinitionXmlsBuilder =
             new MetadataStructureDefinitionXmlsBuilder();
-
-        /// <summary>
-        ///     The metadataflow xml bean builder.
-        /// </summary>
-        private readonly MetadataflowXmlBuilder _metadataflowXmlBuilder = new MetadataflowXmlBuilder();
 
         /// <summary>
         ///     The organisation scheme xml bean builder.
@@ -132,18 +121,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </summary>
         private readonly StructureSetXmlBuilder _structureSetXmlBuilder = new StructureSetXmlBuilder();
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Build <see cref="Structure"/> from <paramref name="buildFrom"/>.
+        ///     Build <see cref="Structure" /> from <paramref name="buildFrom" />.
         /// </summary>
         /// <param name="buildFrom">
-        /// The source SDMX Object.
+        ///     The source SDMX Object.
         /// </param>
         /// <returns>
-        /// The <see cref="Structure"/> from <paramref name="buildFrom"/> .
+        ///     The <see cref="Structure" /> from <paramref name="buildFrom" /> .
         /// </returns>
         public virtual Structure Build(ISdmxObjects buildFrom)
         {
@@ -303,7 +288,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             if (organisationUnitSchemeObjects.Count > 0)
             {
                 throw new SdmxNotImplementedException(
-                    ExceptionCode.Unsupported,
+                    ExceptionCode.Unsupported, 
                     SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme).StructureType);
             }
 
@@ -403,30 +388,32 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             if (attachmentConstraintObjects.Count > 0)
             {
                 throw new SdmxNotImplementedException(
-                    ExceptionCode.Unsupported, "Attachment Constraint at SMDX v2.0 - please use SDMX v2.1");
+                    ExceptionCode.Unsupported, 
+                    "Attachment Constraint at SMDX v2.0 - please use SDMX v2.1");
             }
 
             ISet<IContentConstraintObject> contentConstraintObjects = buildFrom.ContentConstraintObjects;
             if (contentConstraintObjects.Count > 0)
             {
                 throw new SdmxNotImplementedException(
-                    ExceptionCode.Unsupported, "Content Constraint at SMDX v2.0 - please use SDMX v2.1");
+                    ExceptionCode.Unsupported, 
+                    "Content Constraint at SMDX v2.0 - please use SDMX v2.1");
             }
 
             return doc;
         }
 
         /// <summary>
-        /// Build the XMLObject if Dataflow will return DataflowType
+        ///     Build the XMLObject if Dataflow will return DataflowType
         /// </summary>
         /// <param name="bean">
-        /// - the Bean to build the type for
+        ///     - the Bean to build the type for
         /// </param>
         /// <param name="categorisations">
-        /// - optional (for v2 only if Maintainable is Dataflow, Metadataflow or Category)
+        ///     - optional (for v2 only if Maintainable is Dataflow, Metadataflow or Category)
         /// </param>
         /// <returns>
-        /// The <see cref="XTypedElement"/>.
+        ///     The <see cref="XTypedElement" />.
         /// </returns>
         public XTypedElement Build(IMaintainableObject bean, ISet<ICategorisationObject> categorisations)
         {
@@ -461,16 +448,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="bean">
-        /// The bean.
+        ///     The bean.
         /// </param>
         /// <param name="categorisations">
-        /// The categorisations.
+        ///     The categorisations.
         /// </param>
         /// <returns>
-        /// The <see cref="CategorySchemeType"/>.
+        ///     The <see cref="CategorySchemeType" />.
         /// </returns>
         public CategorySchemeType Build(ICategorySchemeObject bean, ISet<ICategorisationObject> categorisations)
         {
@@ -478,13 +465,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="bean">
-        /// The bean.
+        ///     The bean.
         /// </param>
         /// <returns>
-        /// The <see cref="CodeListType"/>.
+        ///     The <see cref="CodeListType" />.
         /// </returns>
         public CodeListType Build(ICodelistObject bean)
         {
@@ -492,13 +479,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="bean">
-        /// The bean.
+        ///     The bean.
         /// </param>
         /// <returns>
-        /// The <see cref="ConceptSchemeType"/>.
+        ///     The <see cref="ConceptSchemeType" />.
         /// </returns>
         public ConceptSchemeType Build(IConceptSchemeObject bean)
         {
@@ -506,13 +493,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="bean">
-        /// The bean.
+        ///     The bean.
         /// </param>
         /// <returns>
-        /// The <see cref="ConceptType"/>.
+        ///     The <see cref="ConceptType" />.
         /// </returns>
         public ConceptType Build(IConceptObject bean)
         {
@@ -520,16 +507,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="bean">
-        /// The bean.
+        ///     The bean.
         /// </param>
         /// <param name="categorisations">
-        /// The categorisations.
+        ///     The categorisations.
         /// </param>
         /// <returns>
-        /// The <see cref="DataflowType"/>.
+        ///     The <see cref="DataflowType" />.
         /// </returns>
         public DataflowType Build(IDataflowObject bean, ISet<ICategorisationObject> categorisations)
         {
@@ -537,13 +524,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="bean">
-        /// The bean.
+        ///     The bean.
         /// </param>
         /// <returns>
-        /// The <see cref="HierarchicalCodelistType"/>.
+        ///     The <see cref="HierarchicalCodelistType" />.
         /// </returns>
         public HierarchicalCodelistType Build(IHierarchicalCodelistObject bean)
         {
@@ -551,13 +538,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="bean">
-        /// The bean.
+        ///     The bean.
         /// </param>
         /// <returns>
-        /// The <see cref="KeyFamilyType"/>.
+        ///     The <see cref="KeyFamilyType" />.
         /// </returns>
         public KeyFamilyType Build(IDataStructureObject bean)
         {
@@ -565,16 +552,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="bean">
-        /// The bean.
+        ///     The bean.
         /// </param>
         /// <param name="categorisations">
-        /// The categorisations.
+        ///     The categorisations.
         /// </param>
         /// <returns>
-        /// The <see cref="MetadataflowType"/>.
+        ///     The <see cref="MetadataflowType" />.
         /// </returns>
         public MetadataflowType Build(IMetadataFlow bean, ISet<ICategorisationObject> categorisations)
         {
@@ -582,13 +569,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="bean">
-        /// The bean.
+        ///     The bean.
         /// </param>
         /// <returns>
-        /// The <see cref="MetadataStructureDefinitionType"/>.
+        ///     The <see cref="MetadataStructureDefinitionType" />.
         /// </returns>
         public MetadataStructureDefinitionType Build(IMetadataStructureDefinitionObject bean)
         {
@@ -596,13 +583,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="bean">
-        /// The bean.
+        ///     The bean.
         /// </param>
         /// <returns>
-        /// The <see cref="ProcessType"/>.
+        ///     The <see cref="ProcessType" />.
         /// </returns>
         public ProcessType Build(IProcessObject bean)
         {
@@ -610,13 +597,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="bean">
-        /// The bean.
+        ///     The bean.
         /// </param>
         /// <returns>
-        /// The <see cref="ReportingTaxonomyType"/>.
+        ///     The <see cref="ReportingTaxonomyType" />.
         /// </returns>
         public ReportingTaxonomyType Build(IReportingTaxonomyObject bean)
         {
@@ -624,37 +611,34 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="bean">
-        /// The bean.
+        ///     The bean.
         /// </param>
         /// <returns>
-        /// The <see cref="StructureSetType"/>.
+        ///     The <see cref="StructureSetType" />.
         /// </returns>
         public StructureSetType Build(IStructureSetObject bean)
         {
             return this._structureSetXmlBuilder.Build(bean);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Gets the categorisations.
+        ///     Gets the categorisations.
         /// </summary>
         /// <param name="maintainable">
-        /// The maintainable.
+        ///     The maintainable.
         /// </param>
         /// <param name="categorisations">
-        /// The categorisations.
+        ///     The categorisations.
         /// </param>
         /// <returns>
-        /// the set of categorisations
+        ///     the set of categorisations
         /// </returns>
         private static ISet<ICategorisationObject> GetCategorisations(
-            IMaintainableObject maintainable, IEnumerable<ICategorisationObject> categorisations)
+            IMaintainableObject maintainable, 
+            IEnumerable<ICategorisationObject> categorisations)
         {
             ISet<ICategorisationObject> returnSet = new HashSet<ICategorisationObject>();
             if (maintainable.IsExternalReference.IsTrue)
@@ -681,7 +665,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             return returnSet;
         }
-
-        #endregion
     }
 }

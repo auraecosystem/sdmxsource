@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="ExceptionCode.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
@@ -41,7 +32,365 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     [Serializable]
     public class ExceptionCode
     {
-        #region Static Fields
+        /// <summary>
+        ///     The _ can not resolve parent.
+        /// </summary>
+        private static ExceptionCode _cannotResolveParent = new ExceptionCode("705");
+
+        /// <summary>
+        ///     The _ code ref contains urn and codelist alias.
+        /// </summary>
+        private static ExceptionCode _codeRefConstainsUrnAndCodelistAlias = new ExceptionCode("713");
+
+        /// <summary>
+        ///     The _ code ref missing code id.
+        /// </summary>
+        private static ExceptionCode _codeRefMissingCodeId = new ExceptionCode("711");
+
+        /// <summary>
+        ///     The _ code ref missing code reference.
+        /// </summary>
+        private static ExceptionCode _codeRefMissingCodeReference = new ExceptionCode("712");
+
+        /// <summary>
+        ///     The _ code ref referenced twice.
+        /// </summary>
+        private static ExceptionCode _codeRefReferencedTwice = new ExceptionCode("715");
+
+        /// <summary>
+        ///     The _ database SQL query error.
+        /// </summary>
+        private static ExceptionCode _databaseSqlQueryError = new ExceptionCode("501");
+
+        /// <summary>
+        ///     The _ dataset group missing attribute.
+        /// </summary>
+        private static ExceptionCode _datasetGroupMissingAttribute = new ExceptionCode("908");
+
+        /// <summary>
+        ///     The _ dataset group undefined.
+        /// </summary>
+        private static ExceptionCode _datasetGroupUndefined = new ExceptionCode("913");
+
+        /// <summary>
+        ///     The _ dataset group undefined attribute.
+        /// </summary>
+        private static ExceptionCode _datasetGroupUndefinedAttribute = new ExceptionCode("909");
+
+        /// <summary>
+        ///     The _ dataset invalid group.
+        /// </summary>
+        private static ExceptionCode _datasetInvalidGroup = new ExceptionCode("912");
+
+        /// <summary>
+        ///     The _ dataset invalid series key.
+        /// </summary>
+        private static ExceptionCode _datasetInvalidSeriesKey = new ExceptionCode("904");
+
+        /// <summary>
+        ///     The _ dataset missing group key concept.
+        /// </summary>
+        private static ExceptionCode _datasetMissingGroupKeyConcept = new ExceptionCode("914");
+
+        /// <summary>
+        ///     The _ dataset missing value for dimension.
+        /// </summary>
+        private static ExceptionCode _datasetMissingValueForDimension = new ExceptionCode("901");
+
+        /// <summary>
+        ///     The _ dataset observation missing attribute.
+        /// </summary>
+        private static ExceptionCode _datasetObsMissingAttribute = new ExceptionCode("910");
+
+        /// <summary>
+        ///     The _ dataset observation undefined attribute.
+        /// </summary>
+        private static ExceptionCode _datasetObsUndefinedAttribute = new ExceptionCode("911");
+
+        /// <summary>
+        ///     The _ dataset series key order incorrect.
+        /// </summary>
+        private static ExceptionCode _datasetSeriesKeyOrderIncorrect = new ExceptionCode("918");
+
+        /// <summary>
+        ///     The _ dataset series missing attribute.
+        /// </summary>
+        private static ExceptionCode _datasetSeriesMissingAttribute = new ExceptionCode("906");
+
+        /// <summary>
+        ///     The _ dataset series undefined attribute.
+        /// </summary>
+        private static ExceptionCode _datasetSeriesUndefinedAttribute = new ExceptionCode("907");
+
+        /// <summary>
+        ///     The _ dataset undefined dimension.
+        /// </summary>
+        private static ExceptionCode _datasetUndefinedDimension = new ExceptionCode("905");
+
+        /// <summary>
+        ///     The _ dataset undefined group key concept.
+        /// </summary>
+        private static ExceptionCode _datasetUndefinedGroupKeyConcept = new ExceptionCode("915");
+
+        /// <summary>
+        ///     The _ dataset unknown node.
+        /// </summary>
+        private static ExceptionCode _datasetUnknownNode = new ExceptionCode("916");
+
+        /// <summary>
+        ///     The _ java io exception.
+        /// </summary>
+        private static ExceptionCode _dotNetIOException = new ExceptionCode("305");
+
+        /// <summary>
+        ///     The DSD missing measure dimension.
+        /// </summary>
+        private static ExceptionCode _dsdMissingMeasureDimension = new ExceptionCode("903");
+
+        /// <summary>
+        ///     The DSD missing time dimension.
+        /// </summary>
+        private static ExceptionCode _dsdMissingTimeDimension = new ExceptionCode("902");
+
+        /// <summary>
+        ///     The _ duplicate alias.
+        /// </summary>
+        private static ExceptionCode _duplicateAlias = new ExceptionCode("709");
+
+        /// <summary>
+        ///     The _ duplicate code ref.
+        /// </summary>
+        private static ExceptionCode _duplicateCodeRef = new ExceptionCode("710");
+
+        /// <summary>
+        ///     The _ duplicate concept.
+        /// </summary>
+        private static ExceptionCode _duplicateConcept = new ExceptionCode("702");
+
+        /// <summary>
+        ///     The _ duplicate language.
+        /// </summary>
+        private static ExceptionCode _duplicateLanguage = new ExceptionCode("708");
+
+        /// <summary>
+        ///     The _ duplicate organisation role id.
+        /// </summary>
+        private static ExceptionCode _duplicateOrganisationRoleId = new ExceptionCode("720");
+
+        /// <summary>
+        ///     The _ duplicate reference.
+        /// </summary>
+        private static ExceptionCode _duplicateReference = new ExceptionCode("718");
+
+        /// <summary>
+        ///     The _ duplicate urn.
+        /// </summary>
+        private static ExceptionCode _duplicateUrn = new ExceptionCode("010");
+
+        /// <summary>
+        ///     The _ edi parse exception dim missing codelist.
+        /// </summary>
+        private static ExceptionCode _ediParseExceptionDimMissingCodelist = new ExceptionCode("801");
+
+        /// <summary>
+        ///     The _ email invalid format.
+        /// </summary>
+        private static ExceptionCode _emailInvalidFormat = new ExceptionCode("403");
+
+        /// <summary>
+        ///     The _ end date before start date.
+        /// </summary>
+        private static ExceptionCode _endDateBeforeStartDate = new ExceptionCode("402");
+
+        /// <summary>
+        ///     The _ external structure missing uri.
+        /// </summary>
+        private static ExceptionCode _externalStructureMissingUri = new ExceptionCode("721");
+
+        /// <summary>
+        ///     The _ external structure not found at uri.
+        /// </summary>
+        private static ExceptionCode _externalStructureNotFoundAtUri = new ExceptionCode("722");
+
+        /// <summary>
+        ///     The _ fail validation.
+        /// </summary>
+        private static ExceptionCode _failValidation = new ExceptionCode("701");
+
+        /// <summary>
+        ///     The _ group cannot reference time dimension.
+        /// </summary>
+        private static ExceptionCode _groupCannotReferenceTimeDimension = new ExceptionCode("723");
+
+        /// <summary>
+        ///     The HCL duplicate code reference.
+        /// </summary>
+        private static ExceptionCode _hclDuplicateCodeReference = new ExceptionCode("714");
+
+        /// <summary>
+        ///     The _ identifier component rep scheme no type.
+        /// </summary>
+        private static ExceptionCode _identifierComponentRepSchemeNoType = new ExceptionCode("1202");
+
+        /// <summary>
+        ///     The _ identifier expected external or type.
+        /// </summary>
+        private static ExceptionCode _identifierExpectedExternalOrType = new ExceptionCode("1205");
+
+        /// <summary>
+        ///     The _ identifier unknown scheme type.
+        /// </summary>
+        private static ExceptionCode _identifierUnknownRepSchType = new ExceptionCode("1203");
+
+        /// <summary>
+        ///     The _ identifier unsupported scheme type.
+        /// </summary>
+        private static ExceptionCode _identifierUnsupportedRepSchType = new ExceptionCode("1204");
+
+        /// <summary>
+        ///     The _ invalid date format.
+        /// </summary>
+        private static ExceptionCode _invalidDateFormat = new ExceptionCode("404");
+
+        /// <summary>
+        ///     The _ java collection empty.
+        /// </summary>
+        private static ExceptionCode _javaCollectionEmpty = new ExceptionCode("303");
+
+        /// <summary>
+        ///     The _ java property not found.
+        /// </summary>
+        private static ExceptionCode _javaPropertyNotFound = new ExceptionCode("304");
+
+        /// <summary>
+        ///     The _ java unexpected argument.
+        /// </summary>
+        private static ExceptionCode _javaUnexpectedArgument = new ExceptionCode("302");
+
+        /// <summary>
+        ///     The _ key family duplicate group id.
+        /// </summary>
+        private static ExceptionCode _keyFamilyDuplicateGroupId = new ExceptionCode("716");
+
+        /// <summary>
+        ///     The _ key family group attribute missing group id.
+        /// </summary>
+        private static ExceptionCode _keyFamilyGroupAttributeMissingGroupId = new ExceptionCode("703");
+
+        /// <summary>
+        ///     The _ key family XS measure reference incorrect dimension type.
+        /// </summary>
+        private static ExceptionCode _keyFamilyXsMeasureReferenceIncorrectDimensionType = new ExceptionCode("704");
+
+        /// <summary>
+        ///     The _ key family XS measure reference uncoded dimension.
+        /// </summary>
+        private static ExceptionCode _keyFamilyXsMeasureReferenceUncodedDimension = new ExceptionCode("717");
+
+        /// <summary>
+        ///     The _ maintainable reference incomplete.
+        /// </summary>
+        private static ExceptionCode _maintainableRefIncomplete = new ExceptionCode("707");
+
+        /// <summary>
+        ///     The _ object incomplete reference.
+        /// </summary>
+        private static ExceptionCode _objectIncompleteReference = new ExceptionCode("1206");
+
+        /// <summary>
+        ///     The _ object missing required attribute.
+        /// </summary>
+        private static ExceptionCode _objectMissingRequiredAttribute = new ExceptionCode("1208");
+
+        /// <summary>
+        ///     The _ object missing required element.
+        /// </summary>
+        private static ExceptionCode _objectMissingRequiredElement = new ExceptionCode("1209");
+
+        /// <summary>
+        ///     The _ object mutually exclusive.
+        /// </summary>
+        private static ExceptionCode _objectMutuallyExclusive = new ExceptionCode("1210");
+
+        /// <summary>
+        ///     The _ java required object null.
+        /// </summary>
+        private static ExceptionCode _objectNull = new ExceptionCode("301");
+
+        /// <summary>
+        ///     The _ object partial reference.
+        /// </summary>
+        private static ExceptionCode _objectPartialReference = new ExceptionCode("1201");
+
+        /// <summary>
+        ///     The _ object structure construction error.
+        /// </summary>
+        private static ExceptionCode _objectStructureConstructionError = new ExceptionCode("1207");
+
+        /// <summary>
+        ///     The _ parent recursive loop.
+        /// </summary>
+        private static ExceptionCode _parentRecursiveLoop = new ExceptionCode("706");
+
+        /// <summary>
+        ///     The _ parse error not sdmx.
+        /// </summary>
+        private static ExceptionCode _parseErrorNotSdmx = new ExceptionCode("804");
+
+        /// <summary>
+        ///     The _ parse error not xml.
+        /// </summary>
+        private static ExceptionCode _parseErrorNotXml = new ExceptionCode("803");
+
+        /// <summary>
+        ///     The _ parse error not xml or edi.
+        /// </summary>
+        private static ExceptionCode _parseErrorNotXmlOrEdi = new ExceptionCode("802");
+
+        /// <summary>
+        ///     The _ partial target id duplicates full target id.
+        /// </summary>
+        private static ExceptionCode _partialTargetIdDuplicatesFullTargetId = new ExceptionCode("719");
+
+        /// <summary>
+        ///     The _ query selection illegal and agency id.
+        /// </summary>
+        private static ExceptionCode _querySelectionIllegalAndAgencyId = new ExceptionCode("1007");
+
+        /// <summary>
+        ///     The _ query selection illegal and codes in same dimension.
+        /// </summary>
+        private static ExceptionCode _querySelectionIllegalAndCodesInSameDimension = new ExceptionCode("1003");
+
+        /// <summary>
+        ///     The _ query selection illegal and key family.
+        /// </summary>
+        private static ExceptionCode _querySelectionIllegalAndKeyfamily = new ExceptionCode("1004");
+
+        /// <summary>
+        ///     The _ query selection illegal operator.
+        /// </summary>
+        private static ExceptionCode _querySelectionIllegalOperator = new ExceptionCode("1008");
+
+        /// <summary>
+        ///     The _ query selection missing concept.
+        /// </summary>
+        private static ExceptionCode _querySelectionMissingConcept = new ExceptionCode("1001");
+
+        /// <summary>
+        ///     The _ query selection missing concept value.
+        /// </summary>
+        private static ExceptionCode _querySelectionMissingConceptValue = new ExceptionCode("1002");
+
+        /// <summary>
+        ///     The _ query selection multiple date from.
+        /// </summary>
+        private static ExceptionCode _querySelectionMultipleDateFrom = new ExceptionCode("1005");
+
+        /// <summary>
+        ///     The _ query selection multiple date to.
+        /// </summary>
+        private static ExceptionCode _querySelectionMultipleDateTo = new ExceptionCode("1006");
 
         /// <summary>
         ///     The _ reference error.
@@ -94,7 +443,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private static ExceptionCode _registryAttemptToDeleteFinalStructure = new ExceptionCode("1102");
 
         /// <summary>
-        ///     The _ registry attempt to delete non existant structure.
+        ///     The _ registry attempt to delete non existing structure.
         /// </summary>
         private static ExceptionCode _registryAttemptToDeleteNonExistantStructure = new ExceptionCode("1111");
 
@@ -129,7 +478,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private static ExceptionCode _registryInsertionDeletesCrossReferencedStructure = new ExceptionCode("1104");
 
         /// <summary>
-        ///     The _ registry metadataflow must reference dsd.
+        ///     The _ registry meta data flow must reference DSD.
         /// </summary>
         private static ExceptionCode _registryMetadataflowMustReferenceDsd = new ExceptionCode("1112");
 
@@ -149,12 +498,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private static ExceptionCode _registrySubscriptionNotificationExists = new ExceptionCode("1108");
 
         /// <summary>
+        ///     The _ report structure invalid identifier reference.
+        /// </summary>
+        private static ExceptionCode _reportStructureInvalidIdentifierReference = new ExceptionCode("724");
+
+        /// <summary>
         ///     The _ security account inactive.
         /// </summary>
         private static ExceptionCode _securityAccountInactive = new ExceptionCode("109");
 
         /// <summary>
-        ///     The _ security auth level registry owner required.
+        ///     The _ security authorization level registry owner required.
         /// </summary>
         private static ExceptionCode _securityAuthLevelRegistryOwnerRequired = new ExceptionCode("103");
 
@@ -189,12 +543,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private static ExceptionCode _securitySessionLimitReached = new ExceptionCode("107");
 
         /// <summary>
-        ///     The _ security unauthorised.
+        ///     The _ security unauthorized.
         /// </summary>
         private static ExceptionCode _securityUnauthorised = new ExceptionCode("102");
 
         /// <summary>
-        ///     The _ security unauthorised reference.
+        ///     The _ security unauthorized reference.
         /// </summary>
         private static ExceptionCode _securityUnauthorisedReference = new ExceptionCode("101");
 
@@ -269,7 +623,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private static ExceptionCode _structureUrnMalformedMissingPrefix = new ExceptionCode("002");
 
         /// <summary>
-        ///     The _ structure urn malformed unkown prefix.
+        ///     The _ structure URN malformed unknown prefix.
         /// </summary>
         private static ExceptionCode _structureUrnMalformedUnknownPrefix = new ExceptionCode("003");
 
@@ -281,10 +635,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The _ unsupported.
         /// </summary>
-        private static ExceptionCode _uNSUPPORTED = new ExceptionCode("405");
+        private static ExceptionCode _unsupported = new ExceptionCode("405");
 
         /// <summary>
-        ///     The _ unsupported datatype.
+        ///     The _ unsupported data type.
         /// </summary>
         private static ExceptionCode _unsupportedDataType = new ExceptionCode("917");
 
@@ -294,7 +648,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private static ExceptionCode _unsupportedTransform = new ExceptionCode("406");
 
         /// <summary>
-        ///     The _ ustructure urn malformed part version infomation supplied.
+        ///     The structure urn malformed part version information supplied.
         /// </summary>
         private static ExceptionCode _ustructureUrnMalformedPartVersionInfomationSupplied = new ExceptionCode("004");
 
@@ -359,492 +713,19 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         private static ExceptionCode _xmlParseException = new ExceptionCode("800");
 
         /// <summary>
-        ///     The _ object incomplete reference.
-        /// </summary>
-        private static ExceptionCode _objectIncompleteReference = new ExceptionCode("1206");
-
-        /// <summary>
-        ///     The _ object missing required attribute.
-        /// </summary>
-        private static ExceptionCode _objectMissingRequiredAttribute = new ExceptionCode("1208");
-
-        /// <summary>
-        ///     The _ object missing required element.
-        /// </summary>
-        private static ExceptionCode _objectMissingRequiredElement = new ExceptionCode("1209");
-
-        /// <summary>
-        ///     The _ object mutually exclusive.
-        /// </summary>
-        private static ExceptionCode _objectMutuallyExclusive = new ExceptionCode("1210");
-
-        /// <summary>
-        ///     The _ object partial reference.
-        /// </summary>
-        private static ExceptionCode _objectPartialReference = new ExceptionCode("1201");
-
-        /// <summary>
-        ///     The _ object structure construcution error.
-        /// </summary>
-        private static ExceptionCode _objectStructureConstructionError = new ExceptionCode("1207");
-
-        /// <summary>
-        ///     The _ can not resolve parent.
-        /// </summary>
-        private static ExceptionCode _cannotResolveParent = new ExceptionCode("705");
-
-        /// <summary>
-        ///     The _ code ref constains urn and codelist alias.
-        /// </summary>
-        private static ExceptionCode _codeRefConstainsUrnAndCodelistAlias = new ExceptionCode("713");
-
-        /// <summary>
-        ///     The _ code ref missing code id.
-        /// </summary>
-        private static ExceptionCode _codeRefMissingCodeId = new ExceptionCode("711");
-
-        /// <summary>
-        ///     The _ code ref missing code reference.
-        /// </summary>
-        private static ExceptionCode _codeRefMissingCodeReference = new ExceptionCode("712");
-
-        /// <summary>
-        ///     The _ code ref referenced twice.
-        /// </summary>
-        private static ExceptionCode _codeRefReferencedTwice = new ExceptionCode("715");
-
-        /// <summary>
-        ///     The _ database sql query error.
-        /// </summary>
-        private static ExceptionCode _databaseSqlQueryError = new ExceptionCode("501");
-
-        /// <summary>
-        ///     The _ dataset group missing attribute.
-        /// </summary>
-        private static ExceptionCode _datasetGroupMissingAttribute = new ExceptionCode("908");
-
-        /// <summary>
-        ///     The _ dataset group undefined.
-        /// </summary>
-        private static ExceptionCode _datasetGroupUndefined = new ExceptionCode("913");
-
-        /// <summary>
-        ///     The _ dataset group undefined attribute.
-        /// </summary>
-        private static ExceptionCode _datasetGroupUndefinedAttribute = new ExceptionCode("909");
-
-        /// <summary>
-        ///     The _ dataset invalid group.
-        /// </summary>
-        private static ExceptionCode _datasetInvalidGroup = new ExceptionCode("912");
-
-        /// <summary>
-        ///     The _ dataset invalid series key.
-        /// </summary>
-        private static ExceptionCode _datasetInvalidSeriesKey = new ExceptionCode("904");
-
-        /// <summary>
-        ///     The _ dataset missing group key concept.
-        /// </summary>
-        private static ExceptionCode _datasetMissingGroupKeyConcept = new ExceptionCode("914");
-
-        /// <summary>
-        ///     The _ dataset missing value for dimension.
-        /// </summary>
-        private static ExceptionCode _datasetMissingValueForDimension = new ExceptionCode("901");
-
-        /// <summary>
-        ///     The _ dataset obs missing attribute.
-        /// </summary>
-        private static ExceptionCode _datasetObsMissingAttribute = new ExceptionCode("910");
-
-        /// <summary>
-        ///     The _ dataset obs undefined attribute.
-        /// </summary>
-        private static ExceptionCode _datasetObsUndefinedAttribute = new ExceptionCode("911");
-
-        /// <summary>
-        ///     The _ dataset series key order incorrect.
-        /// </summary>
-        private static ExceptionCode _datasetSeriesKeyOrderIncorrect = new ExceptionCode("918");
-
-        /// <summary>
-        ///     The _ dataset series missing attribute.
-        /// </summary>
-        private static ExceptionCode _datasetSeriesMissingAttribute = new ExceptionCode("906");
-
-        /// <summary>
-        ///     The _ dataset series undefined attribute.
-        /// </summary>
-        private static ExceptionCode _datasetSeriesUndefinedAttribute = new ExceptionCode("907");
-
-        /// <summary>
-        ///     The _ dataset undefined dimension.
-        /// </summary>
-        private static ExceptionCode _datasetUndefinedDimension = new ExceptionCode("905");
-
-        /// <summary>
-        ///     The _ dataset undefined group key concept.
-        /// </summary>
-        private static ExceptionCode _datasetUndefinedGroupKeyConcept = new ExceptionCode("915");
-
-        /// <summary>
-        ///     The _ dataset unknown node.
-        /// </summary>
-        private static ExceptionCode _datasetUnknownNode = new ExceptionCode("916");
-
-        /// <summary>
-        ///     The _ dsd missing measure dimension.
-        /// </summary>
-        private static ExceptionCode _dsdMissingMeasureDimension = new ExceptionCode("903");
-
-        /// <summary>
-        ///     The _ dsd missing time dimension.
-        /// </summary>
-        private static ExceptionCode _dsdMissingTimeDimension = new ExceptionCode("902");
-
-        /// <summary>
-        ///     The _ duplicate alias.
-        /// </summary>
-        private static ExceptionCode _duplicateAlias = new ExceptionCode("709");
-
-        /// <summary>
-        ///     The _ duplicate code ref.
-        /// </summary>
-        private static ExceptionCode _duplicateCodeRef = new ExceptionCode("710");
-
-        /// <summary>
-        ///     The _ duplicate concept.
-        /// </summary>
-        private static ExceptionCode _duplicateConcept = new ExceptionCode("702");
-
-        /// <summary>
-        ///     The _ duplicate language.
-        /// </summary>
-        private static ExceptionCode _duplicateLanguage = new ExceptionCode("708");
-
-        /// <summary>
-        ///     The _ duplicate organisation role id.
-        /// </summary>
-        private static ExceptionCode _duplicateOrganisationRoleId = new ExceptionCode("720");
-
-        /// <summary>
-        ///     The _ duplicate referance.
-        /// </summary>
-        private static ExceptionCode _duplicateReference = new ExceptionCode("718");
-
-        /// <summary>
-        ///     The _ duplicate urn.
-        /// </summary>
-        private static ExceptionCode _duplicateUrn = new ExceptionCode("010");
-
-        /// <summary>
-        ///     The _ edi parse exception dim missing codelist.
-        /// </summary>
-        private static ExceptionCode _ediParseExceptionDimMissingCodelist = new ExceptionCode("801");
-
-        /// <summary>
-        ///     The _ email invalid format.
-        /// </summary>
-        private static ExceptionCode _emailInvalidFormat = new ExceptionCode("403");
-
-        /// <summary>
-        ///     The _ end date before start date.
-        /// </summary>
-        private static ExceptionCode _endDateBeforeStartDate = new ExceptionCode("402");
-
-        /// <summary>
-        ///     The _ external structure missing uri.
-        /// </summary>
-        private static ExceptionCode _externalStructureMissingUri = new ExceptionCode("721");
-
-        /// <summary>
-        ///     The _ external structure not found at uri.
-        /// </summary>
-        private static ExceptionCode _externalStructureNotFoundAtUri = new ExceptionCode("722");
-
-        /// <summary>
-        ///     The _ fail validation.
-        /// </summary>
-        private static ExceptionCode _failValidation = new ExceptionCode("701");
-
-        /// <summary>
-        ///     The _ group cannot reference time dimension.
-        /// </summary>
-        private static ExceptionCode _groupCannotReferenceTimeDimension = new ExceptionCode("723");
-
-        /// <summary>
-        ///     The _ hcl duplicate code reference.
-        /// </summary>
-        private static ExceptionCode _hclDuplicateCodeReference = new ExceptionCode("714");
-
-        /// <summary>
-        ///     The _ identifier component rep scheme no type.
-        /// </summary>
-        private static ExceptionCode _identifierComponentRepSchemeNoType = new ExceptionCode("1202");
-
-        /// <summary>
-        ///     The _ identifier expected external or type.
-        /// </summary>
-        private static ExceptionCode _identifierExpectedExternalOrType = new ExceptionCode("1205");
-
-        /// <summary>
-        ///     The _ identifier unknown rep sch type.
-        /// </summary>
-        private static ExceptionCode _identifierUnknownRepSchType = new ExceptionCode("1203");
-
-        /// <summary>
-        ///     The _ identifier unsupported rep sch type.
-        /// </summary>
-        private static ExceptionCode _identifierUnsupportedRepSchType = new ExceptionCode("1204");
-
-        /// <summary>
-        ///     The _ invalid date format.
-        /// </summary>
-        private static ExceptionCode _invalidDateFormat = new ExceptionCode("404");
-
-        /// <summary>
-        ///     The _ java collection empty.
-        /// </summary>
-        private static ExceptionCode _javaCollectionEmpty = new ExceptionCode("303");
-
-        /// <summary>
-        ///     The _ java io exception.
-        /// </summary>
-        private static ExceptionCode _dotNetIOException = new ExceptionCode("305");
-
-        /// <summary>
-        ///     The _ java property not found.
-        /// </summary>
-        private static ExceptionCode _javaPropertyNotFound = new ExceptionCode("304");
-
-        /// <summary>
-        ///     The _ java required object null.
-        /// </summary>
-        private static ExceptionCode _objectNull = new ExceptionCode("301");
-
-        /// <summary>
-        ///     The _ java unexpected argument.
-        /// </summary>
-        private static ExceptionCode _javaUnexpectedArgument = new ExceptionCode("302");
-
-        /// <summary>
-        ///     The _ key family duplicate group id.
-        /// </summary>
-        private static ExceptionCode _keyFamilyDuplicateGroupId = new ExceptionCode("716");
-
-        /// <summary>
-        ///     The _ key family group attribute missing group id.
-        /// </summary>
-        private static ExceptionCode _keyFamilyGroupAttributeMissingGroupId = new ExceptionCode("703");
-
-        /// <summary>
-        ///     The _ key family xs measure reference incorrect dimension type.
-        /// </summary>
-        private static ExceptionCode _keyFamilyXsMeasureReferenceIncorrectDimensionType = new ExceptionCode("704");
-
-        /// <summary>
-        ///     The _ key family xs measure reference uncoded dimension.
-        /// </summary>
-        private static ExceptionCode _keyFamilyXsMeasureReferenceUncodedDimension = new ExceptionCode("717");
-
-        /// <summary>
-        ///     The _ maintinable ref incomplete.
-        /// </summary>
-        private static ExceptionCode _maintainableRefIncomplete = new ExceptionCode("707");
-
-        /// <summary>
-        ///     The _ parent recursive loop.
-        /// </summary>
-        private static ExceptionCode _parentRecursiveLoop = new ExceptionCode("706");
-
-        /// <summary>
-        ///     The _ parse error not sdmx.
-        /// </summary>
-        private static ExceptionCode _parseErrorNotSdmx = new ExceptionCode("804");
-
-        /// <summary>
-        ///     The _ parse error not xml.
-        /// </summary>
-        private static ExceptionCode _parseErrorNotXml = new ExceptionCode("803");
-
-        /// <summary>
-        ///     The _ parse error not xml or edi.
-        /// </summary>
-        private static ExceptionCode _parseErrorNotXmlOrEdi = new ExceptionCode("802");
-
-        /// <summary>
-        ///     The _ partial target id duplicates full target id.
-        /// </summary>
-        private static ExceptionCode _partialTargetIdDuplicatesFullTargetId = new ExceptionCode("719");
-
-        /// <summary>
-        ///     The _ query selection illegal and agency id.
-        /// </summary>
-        private static ExceptionCode _querySelectionIllegalAndAgencyId = new ExceptionCode("1007");
-
-        /// <summary>
-        ///     The _ query selection illegal operator.
-        /// </summary>
-        private static ExceptionCode _querySelectionIllegalOperator = new ExceptionCode("1008");
-
-        /// <summary>
-        ///     The _ query selection illegal and codes in same dimension.
-        /// </summary>
-        private static ExceptionCode _querySelectionIllegalAndCodesInSameDimension = new ExceptionCode("1003");
-
-        /// <summary>
-        ///     The _ query selection illegal and key family.
-        /// </summary>
-        private static ExceptionCode _querySelectionIllegalAndKeyfamily = new ExceptionCode("1004");
-
-        /// <summary>
-        ///     The _ query selection missing concept.
-        /// </summary>
-        private static ExceptionCode _querySelectionMissingConcept = new ExceptionCode("1001");
-
-        /// <summary>
-        ///     The _ query selection missing concept value.
-        /// </summary>
-        private static ExceptionCode _querySelectionMissingConceptValue = new ExceptionCode("1002");
-
-        /// <summary>
-        ///     The _ query selection multiple date from.
-        /// </summary>
-        private static ExceptionCode _querySelectionMultipleDateFrom = new ExceptionCode("1005");
-
-        /// <summary>
-        ///     The _ query selection multiple date to.
-        /// </summary>
-        private static ExceptionCode _querySelectionMultipleDateTo = new ExceptionCode("1006");
-
-        /// <summary>
-        ///     The _ report structure invalid identifier reference.
-        /// </summary>
-        private static ExceptionCode _reportStructureInvalidIdentifierReference = new ExceptionCode("724");
-
-        #endregion
-
-        #region Fields
-
-        /// <summary>
         ///     The code.
         /// </summary>
         private readonly string code;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="ExceptionCode"/> class.
+        ///     Initializes a new instance of the <see cref="ExceptionCode" /> class.
         /// </summary>
         /// <param name="code_0">
-        /// The code_0.
+        ///     The code_0.
         /// </param>
         private ExceptionCode(string code_0)
         {
             this.code = code_0;
-        }
-
-        #endregion
-
-        #region Public Properties
-
-        /// <summary>
-        ///     Gets or sets the object incomplete reference.
-        /// </summary>
-        public static ExceptionCode ObjectIncompleteReference
-        {
-            get
-            {
-                return _objectIncompleteReference;
-            }
-
-            set
-            {
-                _objectIncompleteReference = value;
-            }
-        }
-
-        /// <summary>
-        ///     Gets or sets the object missing required attribute.
-        /// </summary>
-        public static ExceptionCode ObjectMissingRequiredAttribute
-        {
-            get
-            {
-                return _objectMissingRequiredAttribute;
-            }
-
-            set
-            {
-                _objectMissingRequiredAttribute = value;
-            }
-        }
-
-        /// <summary>
-        ///     Gets or sets the object missing required element.
-        /// </summary>
-        public static ExceptionCode ObjectMissingRequiredElement
-        {
-            get
-            {
-                return _objectMissingRequiredElement;
-            }
-
-            set
-            {
-                _objectMissingRequiredElement = value;
-            }
-        }
-
-        /// <summary>
-        ///     Gets or sets the object mutually exclusive.
-        /// </summary>
-        public static ExceptionCode ObjectMutuallyExclusive
-        {
-            get
-            {
-                return _objectMutuallyExclusive;
-            }
-
-            set
-            {
-                _objectMutuallyExclusive = value;
-            }
-        }
-
-        /// <summary>
-        ///     Gets or sets the object partial reference.
-        /// </summary>
-        public static ExceptionCode ObjectPartialReference
-        {
-            get
-            {
-                return _objectPartialReference;
-            }
-
-            set
-            {
-                _objectPartialReference = value;
-            }
-        }
-
-        /// <summary>
-        ///     Gets or sets the object structure construcution error.
-        /// </summary>
-        public static ExceptionCode ObjectStructureConstructionError
-        {
-            get
-            {
-                return _objectStructureConstructionError;
-            }
-
-            set
-            {
-                _objectStructureConstructionError = value;
-            }
         }
 
         /// <summary>
@@ -864,7 +745,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the code ref constains urn and codelist alias.
+        ///     Gets or sets the code ref contains urn and codelist alias.
         /// </summary>
         public static ExceptionCode CodeRefConstainsUrnAndCodelistAlias
         {
@@ -928,7 +809,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the database sql query error.
+        ///     Gets or sets the database SQL query error.
         /// </summary>
         public static ExceptionCode DatabaseSqlQueryError
         {
@@ -1056,7 +937,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the dataset obs missing attribute.
+        ///     Gets or sets the dataset observation missing attribute.
         /// </summary>
         public static ExceptionCode DatasetObsMissingAttribute
         {
@@ -1072,7 +953,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the dataset obs undefined attribute.
+        ///     Gets or sets the dataset observation undefined attribute.
         /// </summary>
         public static ExceptionCode DatasetObsUndefinedAttribute
         {
@@ -1184,7 +1065,23 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the dsd missing measure dimension.
+        ///     Gets or sets the .NET IO exception.
+        /// </summary>
+        public static ExceptionCode DotNetIOException
+        {
+            get
+            {
+                return _dotNetIOException;
+            }
+
+            set
+            {
+                _dotNetIOException = value;
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the DSD missing measure dimension.
         /// </summary>
         public static ExceptionCode DsdMissingMeasureDimension
         {
@@ -1200,7 +1097,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the dsd missing time dimension.
+        ///     Gets or sets the DSD missing time dimension.
         /// </summary>
         public static ExceptionCode DsdMissingTimeDimension
         {
@@ -1296,7 +1193,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the duplicate referance.
+        ///     Gets or sets the duplicate reference.
         /// </summary>
         public static ExceptionCode DuplicateReference
         {
@@ -1440,7 +1337,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the hcl duplicate code reference.
+        ///     Gets or sets the HCL duplicate code reference.
         /// </summary>
         public static ExceptionCode HclDuplicateCodeReference
         {
@@ -1488,7 +1385,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the identifier unknown rep sch type.
+        ///     Gets or sets the identifier unknown rep scheme type.
         /// </summary>
         public static ExceptionCode IdentifierUnknownRepSchType
         {
@@ -1504,7 +1401,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the identifier unsupported rep sch type.
+        ///     Gets or sets the identifier unsupported rep scheme type.
         /// </summary>
         public static ExceptionCode IdentifierUnsupportedRepSchType
         {
@@ -1552,22 +1449,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the .NET IO exception.
-        /// </summary>
-        public static ExceptionCode DotNetIOException
-        {
-            get
-            {
-                return _dotNetIOException;
-            }
-
-            set
-            {
-                _dotNetIOException = value;
-            }
-        }
-
-        /// <summary>
         ///     Gets or sets the java property not found.
         /// </summary>
         public static ExceptionCode JavaPropertyNotFound
@@ -1580,22 +1461,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             set
             {
                 _javaPropertyNotFound = value;
-            }
-        }
-
-        /// <summary>
-        ///     Gets or sets the java required object null.
-        /// </summary>
-        public static ExceptionCode ObjectNull
-        {
-            get
-            {
-                return _objectNull;
-            }
-
-            set
-            {
-                _objectNull = value;
             }
         }
 
@@ -1632,7 +1497,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the key family group attribute missing groupid.
+        ///     Gets or sets the key family group attribute missing group ID.
         /// </summary>
         public static ExceptionCode KeyFamilyGroupAttributeMissingGroupId
         {
@@ -1648,7 +1513,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the key family xs measure reference incorrect dimension type.
+        ///     Gets or sets the key family XS measure reference incorrect dimension type.
         /// </summary>
         public static ExceptionCode KeyFamilyXsMeasureReferenceIncorrectDimensionType
         {
@@ -1664,7 +1529,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the key family xs measure reference uncoded dimension.
+        ///     Gets or sets the key family XS measure reference uncoded dimension.
         /// </summary>
         public static ExceptionCode KeyFamilyXsMeasureReferenceUncodedDimension
         {
@@ -1680,7 +1545,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the maintinable ref incomplete.
+        ///     Gets or sets the maintainable ref incomplete.
         /// </summary>
         public static ExceptionCode MaintainableRefIncomplete
         {
@@ -1692,6 +1557,118 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             set
             {
                 _maintainableRefIncomplete = value;
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the object incomplete reference.
+        /// </summary>
+        public static ExceptionCode ObjectIncompleteReference
+        {
+            get
+            {
+                return _objectIncompleteReference;
+            }
+
+            set
+            {
+                _objectIncompleteReference = value;
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the object missing required attribute.
+        /// </summary>
+        public static ExceptionCode ObjectMissingRequiredAttribute
+        {
+            get
+            {
+                return _objectMissingRequiredAttribute;
+            }
+
+            set
+            {
+                _objectMissingRequiredAttribute = value;
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the object missing required element.
+        /// </summary>
+        public static ExceptionCode ObjectMissingRequiredElement
+        {
+            get
+            {
+                return _objectMissingRequiredElement;
+            }
+
+            set
+            {
+                _objectMissingRequiredElement = value;
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the object mutually exclusive.
+        /// </summary>
+        public static ExceptionCode ObjectMutuallyExclusive
+        {
+            get
+            {
+                return _objectMutuallyExclusive;
+            }
+
+            set
+            {
+                _objectMutuallyExclusive = value;
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the java required object null.
+        /// </summary>
+        public static ExceptionCode ObjectNull
+        {
+            get
+            {
+                return _objectNull;
+            }
+
+            set
+            {
+                _objectNull = value;
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the object partial reference.
+        /// </summary>
+        public static ExceptionCode ObjectPartialReference
+        {
+            get
+            {
+                return _objectPartialReference;
+            }
+
+            set
+            {
+                _objectPartialReference = value;
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the object structure construction error.
+        /// </summary>
+        public static ExceptionCode ObjectStructureConstructionError
+        {
+            get
+            {
+                return _objectStructureConstructionError;
+            }
+
+            set
+            {
+                _objectStructureConstructionError = value;
             }
         }
 
@@ -1792,22 +1769,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the query selection illegal operator.
-        /// </summary>
-        public static ExceptionCode QuerySelectionIllegalOperator
-        {
-            get
-            {
-                return _querySelectionIllegalOperator;
-            }
-
-            set
-            {
-                _querySelectionIllegalOperator = value;
-            }
-        }
-
-        /// <summary>
         ///     Gets or sets the query selection illegal and codes in same dimension.
         /// </summary>
         public static ExceptionCode QuerySelectionIllegalAndCodesInSameDimension
@@ -1824,7 +1785,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the query selection illegal and keyfamily.
+        ///     Gets or sets the query selection illegal and key family.
         /// </summary>
         public static ExceptionCode QuerySelectionIllegalAndKeyfamily
         {
@@ -1836,6 +1797,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             set
             {
                 _querySelectionIllegalAndKeyfamily = value;
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the query selection illegal operator.
+        /// </summary>
+        public static ExceptionCode QuerySelectionIllegalOperator
+        {
+            get
+            {
+                return _querySelectionIllegalOperator;
+            }
+
+            set
+            {
+                _querySelectionIllegalOperator = value;
             }
         }
 
@@ -2064,7 +2041,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the registry attempt to delete non existant structure.
+        ///     Gets or sets the registry attempt to delete non existent structure.
         /// </summary>
         public static ExceptionCode RegistryAttemptToDeleteNonExistantStructure
         {
@@ -2128,7 +2105,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the registry dataflow must reference dsd.
+        ///     Gets or sets the registry dataflow must reference DSD.
         /// </summary>
         public static ExceptionCode RegistryDataflowMustReferenceDsd
         {
@@ -2144,7 +2121,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the registry datasource can not be reached.
+        ///     Gets or sets the registry data source can not be reached.
         /// </summary>
         public static ExceptionCode RegistryDatasourceCannotBeReached
         {
@@ -2176,7 +2153,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the registry metadataflow must reference dsd.
+        ///     Gets or sets the registry metadataflow must reference DSD.
         /// </summary>
         public static ExceptionCode RegistryMetadataflowMustReferenceDsd
         {
@@ -2272,7 +2249,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the security auth level registry owner required.
+        ///     Gets or sets the security authorization level registry owner required.
         /// </summary>
         public static ExceptionCode SecurityAuthLevelRegistryOwnerRequired
         {
@@ -2384,7 +2361,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the security unauthorised.
+        ///     Gets or sets the security unauthorized.
         /// </summary>
         public static ExceptionCode SecurityUnauthorised
         {
@@ -2400,7 +2377,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the security unauthorised reference.
+        ///     Gets or sets the security unauthorized reference.
         /// </summary>
         public static ExceptionCode SecurityUnauthorisedReference
         {
@@ -2640,7 +2617,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the structure urn malformed unkown prefix.
+        ///     Gets or sets the structure urn malformed unknown prefix.
         /// </summary>
         public static ExceptionCode StructureUrnMalformedUnknownPrefix
         {
@@ -2678,17 +2655,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return _uNSUPPORTED;
+                return _unsupported;
             }
 
             set
             {
-                _uNSUPPORTED = value;
+                _unsupported = value;
             }
         }
 
         /// <summary>
-        ///     Gets or sets the unsupported datatype.
+        ///     Gets or sets the unsupported data type.
         /// </summary>
         public static ExceptionCode UnsupportedDataType
         {
@@ -2720,7 +2697,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets or sets the ustructure urn malformed part version infomation supplied.
+        ///     Gets or sets the structure urn malformed part version information supplied.
         /// </summary>
         public static ExceptionCode UstructureUrnMalformedPartVersionInfomationSupplied
         {
@@ -2938,18 +2915,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The equals.
+        ///     The equals.
         /// </summary>
         /// <param name="obj">
-        /// The obj.
+        ///     The object.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> .
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool Equals(object obj)
         {
@@ -2983,7 +2956,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             return "Exception Code " + this.code;
         }
-
-        #endregion
     }
 }

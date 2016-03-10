@@ -1,35 +1,23 @@
 // -----------------------------------------------------------------------
 // <copyright file="StructureWorkspace.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
-
-using Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects;
-
 namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
 {
     using System;
@@ -48,6 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
+    using Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects;
     using Org.Sdmxsource.Sdmx.Structureparser.Manager;
     using Org.Sdmxsource.Sdmx.StructureRetrieval.Engine;
     using Org.Sdmxsource.Sdmx.Util.Objects;
@@ -60,8 +49,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
     /// </summary>
     public class StructureWorkspace : IStructureWorkspace
     {
-        #region Fields
-
         /// <summary>
         ///     The header.TODO
         /// </summary>
@@ -88,14 +75,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         private readonly bool _retrieveCrossRefefences;
 
         /// <summary>
+        ///     The structure writing manager.
+        /// </summary>
+        private readonly IStructureWriterManager _structureWritingManager = new StructureWriterManager();
+
+        private readonly SuperObjectsBuilder superBeansBuilder = new SuperObjectsBuilder();
+
+        /// <summary>
         ///     The all sdmxObjects.
         /// </summary>
         private ISdmxObjects _allSdmxObjects;
-
-        /// <summary>
-        ///     The sdmxObjects.
-        /// </summary>
-        private ISdmxObjects _sdmxObjects;
 
         /// <summary>
         ///     The cross referenced sdmxObjects.
@@ -103,21 +92,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         private IDictionaryOfSets<IIdentifiableObject, IIdentifiableObject> _crossReferencedObjects;
 
         /// <summary>
-        ///     The structure writing manager.
+        ///     The sdmxObjects.
         /// </summary>
-        private readonly IStructureWriterManager _structureWritingManager = new StructureWriterManager();
+        private ISdmxObjects _sdmxObjects;
 
         private ISuperObjects _superObjects;
-        private readonly SuperObjectsBuilder superBeansBuilder = new SuperObjectsBuilder();
-        #endregion
-
-        #region Constructors and Destructors
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureWorkspace"/> class.
+        ///     Initializes a new instance of the <see cref="StructureWorkspace" /> class.
         /// </summary>
         /// <param name="sdmxObjects">
-        /// The SDMX Objects
+        ///     The SDMX Objects
         /// </param>
         public StructureWorkspace(ISdmxObjects sdmxObjects)
             : this(sdmxObjects, null, false, false, 0)
@@ -125,33 +110,35 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureWorkspace"/> class.
+        ///     Initializes a new instance of the <see cref="StructureWorkspace" /> class.
         ///     Creates a workspace, gets all cross referenced objects using the retrieval manager (if it is not null)
         /// </summary>
         /// <param name="sdmxObjects">
-        /// - the sdmxObjects to populate the workspace with
+        ///     - the sdmxObjects to populate the workspace with
         /// </param>
         /// <param name="retrievalManager">
-        /// - this will be used to retrieve all the cross references if it is not null
+        ///     - this will be used to retrieve all the cross references if it is not null
         /// </param>
         /// <param name="retrieveCrossReferences">
-        /// The retrieve Cross References.
+        ///     The retrieve Cross References.
         /// </param>
         /// <param name="retrieveAgencies">
-        /// - this will also retrieve all the agencies if true
+        ///     - this will also retrieve all the agencies if true
         /// </param>
         /// <param name="resolutionDepth4">
-        /// The resolution Depth.
+        ///     The resolution Depth.
         /// </param>
         public StructureWorkspace(
-            ISdmxObjects sdmxObjects,
-            IIdentifiableRetrievalManager retrievalManager,
-            bool retrieveCrossReferences,
-            bool retrieveAgencies,
+            ISdmxObjects sdmxObjects, 
+            IIdentifiableRetrievalManager retrievalManager, 
+            bool retrieveCrossReferences, 
+            bool retrieveAgencies, 
             int resolutionDepth4)
         {
             if (sdmxObjects == null)
+            {
                 throw new ArgumentException("Cannot instantiate a StructureWorkspace with beans as a null reference.");
+            }
 
             this._sdmxObjects = sdmxObjects;
             this._retrievalManager = retrievalManager;
@@ -162,29 +149,28 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureWorkspace"/> class.
+        ///     Initializes a new instance of the <see cref="StructureWorkspace" /> class.
         ///     Creates a workspace
         /// </summary>
         /// <param name="sdmxObjects">
-        /// The SDMX Objects
+        ///     The SDMX Objects
         /// </param>
         /// <param name="crossReferencedBeans1">
-        /// The cross Referenced Objects .
+        ///     The cross Referenced Objects .
         /// </param>
         private StructureWorkspace(
-            ISdmxObjects sdmxObjects, IDictionaryOfSets<IIdentifiableObject, IIdentifiableObject> crossReferencedBeans1)
+            ISdmxObjects sdmxObjects, 
+            IDictionaryOfSets<IIdentifiableObject, IIdentifiableObject> crossReferencedBeans1)
         {
             if (sdmxObjects == null)
+            {
                 throw new ArgumentException("Cannot instantiate a StructureWorkspace with beans as a null reference.");
+            }
 
             this._sdmxObjects = sdmxObjects;
             this._crossReferencedObjects = crossReferencedBeans1;
             this.Init();
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the cross references, if it is null then the references were never resolved as there was no retrieval
@@ -224,22 +210,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
                 {
                     _superObjects = superBeansBuilder.Build(_allSdmxObjects);
                 }
+
                 return _superObjects;
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Gets structure sdmxObjects.
+        ///     Gets structure sdmxObjects.
         /// </summary>
         /// <param name="includeCrossReferences">
-        /// The include cross references.
+        ///     The include cross references.
         /// </param>
         /// <returns>
-        /// The <see cref="ISdmxObjects"/>.
+        ///     The <see cref="ISdmxObjects" />.
         /// </returns>
         public virtual ISdmxObjects GetStructureObjects(bool includeCrossReferences)
         {
@@ -252,18 +235,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         }
 
         /// <summary>
-        /// Get subset workspace from <paramref name="query"/>
+        ///     Get subset workspace from <paramref name="query" />
         /// </summary>
         /// <param name="query">
-        /// The query.
+        ///     The query.
         /// </param>
         /// <returns>
-        /// The <see cref="IStructureWorkspace"/>.
+        ///     The <see cref="IStructureWorkspace" />.
         /// </returns>
         public virtual IStructureWorkspace GetSubsetWorkspace(params IStructureReference[] query)
         {
             ISet<IMaintainableObject> maintainablesSubset = new HashSet<IMaintainableObject>();
-            IDictionaryOfSets<IIdentifiableObject, IIdentifiableObject> crossReferencedSubset = new DictionaryOfSets<IIdentifiableObject, IIdentifiableObject>();
+            IDictionaryOfSets<IIdentifiableObject, IIdentifiableObject> crossReferencedSubset =
+                new DictionaryOfSets<IIdentifiableObject, IIdentifiableObject>();
 
             for (int i = 0; i < query.Length; i++)
             {
@@ -292,10 +276,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         }
 
         /// <summary>
-        /// The merge workspace.
+        ///     The merge workspace.
         /// </summary>
         /// <param name="workspace">
-        /// The workspace.
+        ///     The workspace.
         /// </param>
         public virtual void MergeWorkspace(IStructureWorkspace workspace)
         {
@@ -307,7 +291,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
             if (localCrossReferencedBeans != null)
             {
                 /* foreach */
-                foreach (KeyValuePair<IIdentifiableObject, ISet<IIdentifiableObject>> currentKey in localCrossReferencedBeans)
+                foreach (
+                    KeyValuePair<IIdentifiableObject, ISet<IIdentifiableObject>> currentKey in localCrossReferencedBeans
+                    )
                 {
                     ISet<IIdentifiableObject> currentSet;
                     if (!this._crossReferencedObjects.TryGetValue(currentKey.Key, out currentSet))
@@ -322,16 +308,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
         }
 
         /// <summary>
-        /// The write structures.
+        ///     The write structures.
         /// </summary>
         /// <param name="structureType">
-        /// The structure type.
+        ///     The structure type.
         /// </param>
         /// <param name="outputStream">
-        /// The output Stream.
+        ///     The output Stream.
         /// </param>
         /// <param name="includeCrossReferences">
-        /// The include cross references.
+        ///     The include cross references.
         /// </param>
         public virtual void WriteStructures(SdmxSchema structureType, Stream outputStream, bool includeCrossReferences)
         {
@@ -358,17 +344,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
             StructureOutputFormat output = StructureOutputFormat.GetFromEnum(outputFormat);
             if (includeCrossReferences)
             {
-                this._structureWritingManager.WriteStructures(this._allSdmxObjects, new SdmxStructureFormat(output), outputStream);
+                this._structureWritingManager.WriteStructures(
+                    this._allSdmxObjects, 
+                    new SdmxStructureFormat(output), 
+                    outputStream);
             }
             else
             {
-                this._structureWritingManager.WriteStructures(this._sdmxObjects, new SdmxStructureFormat(output), outputStream);
+                this._structureWritingManager.WriteStructures(
+                    this._sdmxObjects, 
+                    new SdmxStructureFormat(output), 
+                    outputStream);
             }
         }
-
-        #endregion
-
-        #region Methods
 
         /// <summary>
         ///     Initialize the instance.
@@ -384,7 +372,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
             {
                 ICrossReferenceResolverEngine crossRefResolver = new CrossReferenceResolverEngineCore();
                 this._crossReferencedObjects = crossRefResolver.ResolveReferences(
-                    this._sdmxObjects, this._retrieveAgencies, this._resolutionDepth, this._retrievalManager);
+                    this._sdmxObjects, 
+                    this._retrieveAgencies, 
+                    this._resolutionDepth, 
+                    this._retrievalManager);
             }
 
             this._allSdmxObjects = new SdmxObjectsImpl(this._sdmxObjects);
@@ -401,7 +392,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Workspace
                 }
             }
         }
-
-        #endregion
     }
 }

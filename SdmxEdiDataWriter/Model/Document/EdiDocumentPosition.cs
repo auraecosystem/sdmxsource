@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="EdiDocumentPosition.cs" company="EUROSTAT">
-//   Date Created : 2014-07-28
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxEdiParser.
-// 
-//     SdmxEdiParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxEdiParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxEdiParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
@@ -37,122 +28,116 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
 
     /// <summary>
-    /// The EDI document position.
+    ///     The EDI document position.
     /// </summary>
     public class EdiDocumentPosition : IEdiDocumentPosition
     {
-        #region Fields
-
         /// <summary>
-        /// The dataset action.
+        ///     The dataset action.
         /// </summary>
         private readonly DatasetAction _datasetAction;
 
         /// <summary>
-        /// The dataset attributes.
+        ///     The dataset attributes.
         /// </summary>
         private readonly IList<IKeyValue> _datasetAttributes;
 
         /// <summary>
-        /// The dataset id.
+        ///     The dataset id.
         /// </summary>
         private readonly string _datasetId;
 
         /// <summary>
-        /// The dataset preparation.
+        ///     The dataset preparation.
         /// </summary>
         private readonly DateTime _datasetPreparation;
 
         /// <summary>
-        /// The end line.
+        ///     The end line.
         /// </summary>
         private readonly int _endLine;
 
         /// <summary>
-        /// The is structure.
+        ///     The is structure.
         /// </summary>
         private readonly bool _isStructure;
 
         /// <summary>
-        /// The key family identifier.
+        ///     The key family identifier.
         /// </summary>
         private readonly string _keyFamilyIdentifier;
 
         /// <summary>
-        /// The message agency.
+        ///     The message agency.
         /// </summary>
         private readonly string _messageAgency;
 
         /// <summary>
-        /// The missing value.
+        ///     The missing value.
         /// </summary>
         private readonly string _missingValue;
 
         /// <summary>
-        /// The receiving agency.
+        ///     The receiving agency.
         /// </summary>
         private readonly string _recievingAgency;
 
         /// <summary>
-        /// The reporting period.
+        ///     The reporting period.
         /// </summary>
         private readonly DateTime _reportingPeriod;
 
         /// <summary>
-        /// The sending agency.
+        ///     The sending agency.
         /// </summary>
         private readonly IParty _sendingAgency;
 
         /// <summary>
-        /// The start line.
+        ///     The start line.
         /// </summary>
         private readonly int _startLine;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="EdiDocumentPosition"/> class.
+        ///     Initializes a new instance of the <see cref="EdiDocumentPosition" /> class.
         /// </summary>
         /// <param name="startLine">
-        /// The start line.
+        ///     The start line.
         /// </param>
         /// <param name="endLine">
-        /// The end line.
+        ///     The end line.
         /// </param>
         /// <param name="isStructure">
-        /// The is structure.
+        ///     The is structure.
         /// </param>
         /// <param name="datasetId">
-        /// The dataset id.
+        ///     The dataset id.
         /// </param>
         /// <param name="messageAgency">
-        /// The message agency.
+        ///     The message agency.
         /// </param>
         /// <param name="sendingAgency">
-        /// The sending agency.
+        ///     The sending agency.
         /// </param>
         /// <param name="recievingAgency">
-        /// The receiving agency.
+        ///     The receiving agency.
         /// </param>
         /// <param name="datasetAction">
-        /// The dataset action.
+        ///     The dataset action.
         /// </param>
         /// <param name="keyFamilyIdentifier">
-        /// The key family identifier.
+        ///     The key family identifier.
         /// </param>
         /// <param name="missingValue">
-        /// The missing value.
+        ///     The missing value.
         /// </param>
         /// <param name="datasetPreparation">
-        /// The dataset preparation.
+        ///     The dataset preparation.
         /// </param>
         /// <param name="reportingPeriod">
-        /// The reporting period.
+        ///     The reporting period.
         /// </param>
         /// <param name="datasetAttributes">
-        /// The dataset attributes.
+        ///     The dataset attributes.
         /// </param>
         public EdiDocumentPosition(
             int startLine, 
@@ -182,24 +167,6 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
             this._datasetPreparation = datasetPreparation;
             this._reportingPeriod = reportingPeriod;
             this._datasetAttributes = datasetAttributes;
-        }
-
-        #endregion
-
-        #region Public Properties
-
-        /// <summary>
-        ///     Gets the data structure identifier.
-        /// </summary>
-        /// <value>
-        ///     The data structure identifier.
-        /// </value>
-        public string DataStructureIdentifier
-        {
-            get
-            {
-                return this._keyFamilyIdentifier;
-            }
         }
 
         /// <summary>
@@ -239,6 +206,20 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
             get
             {
                 return this._datasetId;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the data structure identifier.
+        /// </summary>
+        /// <value>
+        ///     The data structure identifier.
+        /// </value>
+        public string DataStructureIdentifier
+        {
+            get
+            {
+                return this._keyFamilyIdentifier;
             }
         }
 
@@ -381,7 +362,5 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Document
                 return this._startLine;
             }
         }
-
-        #endregion
     }
 }

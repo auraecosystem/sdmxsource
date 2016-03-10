@@ -1,53 +1,43 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="SdmxErrorWriterFactory.cs" company="EUROSTAT">
-//   Date Created : 2013-06-06
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
-
-using Org.Sdmxsource.Sdmx.Api.Engine;
-using Org.Sdmxsource.Sdmx.Api.Factory;
-using Org.Sdmxsource.Sdmx.Api.Model;
-using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing;
-using Org.Sdmxsource.Sdmx.Structureparser.Model;
-
 namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
 {
+    using Org.Sdmxsource.Sdmx.Api.Engine;
+    using Org.Sdmxsource.Sdmx.Api.Factory;
+    using Org.Sdmxsource.Sdmx.Api.Model;
+    using Org.Sdmxsource.Sdmx.Structureparser.Engine.Writing;
+    using Org.Sdmxsource.Sdmx.Structureparser.Model;
+
     /// <summary>
-    /// The SDMX error writer factory.
+    ///     The SDMX error writer factory.
     /// </summary>
     public class SdmxErrorWriterFactory : IErrorWriterFactory
     {
         /// <summary>
-        /// The error writer engine.
+        ///     The error writer engine.
         /// </summary>
         private readonly ErrorWriterEngineV21 _errorWriterEngine;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxErrorWriterFactory"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxErrorWriterFactory" /> class.
         /// </summary>
         public SdmxErrorWriterFactory()
             : this(null)
@@ -55,10 +45,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxErrorWriterFactory"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxErrorWriterFactory" /> class.
         /// </summary>
         /// <param name="errorWriterEngine">
-        /// The error writer engine.
+        ///     The error writer engine.
         /// </param>
         public SdmxErrorWriterFactory(ErrorWriterEngineV21 errorWriterEngine)
         {
@@ -66,21 +56,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
         }
 
         /// <summary>
-        /// Returns an error writer in the format specified.  Returns null if the format is unknown by the implementation
+        ///     Returns an error writer in the format specified.  Returns null if the format is unknown by the implementation
         /// </summary>
         /// <param name="format">
-        /// The format
+        ///     The format
         /// </param>
         /// <returns>
-        /// Engine, or null if the format is unknown to this factory
+        ///     Engine, or null if the format is unknown to this factory
         /// </returns>
         public IErrorWriterEngine GetErrorWriterEngine(IErrorFormat format)
         {
-            if (format is SdmxErrorFormat) 
+            if (format is SdmxErrorFormat)
             {
-			    return this._errorWriterEngine;
-		    }
-		    return null;
+                return this._errorWriterEngine;
+            }
+
+            return null;
         }
     }
 }

@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="GroupCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
@@ -45,38 +36,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///   The group core.
+    ///     The group core.
     /// </summary>
     [Serializable]
     public class GroupCore : IdentifiableCore, IGroup
     {
-        #region Fields
-
         /// <summary>
-        ///   The attachment constraint ref.
+        ///     The attachment constraint ref.
         /// </summary>
         private readonly ICrossReference attachmentConstraintRef;
 
         /// <summary>
-        ///   The dimension ref.
+        ///     The dimension ref.
         /// </summary>
         private readonly IList<string> dimensionRef;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS              //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="GroupCore"/> class.
+        ///     Initializes a new instance of the <see cref="GroupCore" /> class.
         /// </summary>
         /// <param name="itemMutableObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public GroupCore(IGroupMutableObject itemMutableObject, ISdmxStructure parent)
             : base(itemMutableObject, parent)
@@ -100,13 +82,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="GroupCore"/> class.
+        ///     Initializes a new instance of the <see cref="GroupCore" /> class.
         /// </summary>
         /// <param name="group">
-        /// The group. 
+        ///     The group.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public GroupCore(GroupType group, ISdmxStructure parent)
             : base(group, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), parent)
@@ -134,15 +116,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="GroupCore"/> class.
+        ///     Initializes a new instance of the <see cref="GroupCore" /> class.
         /// </summary>
         /// <param name="group">
-        /// The group. 
+        ///     The group.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
-        public GroupCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.GroupType group, ISdmxStructure parent)
+        public GroupCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.GroupType group, ISdmxStructure parent)
             : base(
                 group, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), 
@@ -169,15 +151,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="GroupCore"/> class.
+        ///     Initializes a new instance of the <see cref="GroupCore" /> class.
         /// </summary>
         /// <param name="group">
-        /// The group. 
+        ///     The group.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
-        public GroupCore(Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.GroupType group, ISdmxStructure parent)
+        public GroupCore(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.GroupType group, ISdmxStructure parent)
             : base(
                 group, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Group), 
@@ -195,12 +177,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             this.ValidateGroupAttributes();
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the attachment constraint ref.
+        ///     Gets the attachment constraint ref.
         /// </summary>
         public virtual ICrossReference AttachmentConstraintRef
         {
@@ -211,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   Gets the dimension ref.
+        ///     Gets the dimension ref.
         /// </summary>
         public virtual IList<string> DimensionRefs
         {
@@ -221,26 +199,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IGroup)sdmxObject;
@@ -260,15 +235,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             return false;
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
-
         /// <summary>
-        ///   The validate group attributes.
+        ///     The validate group attributes.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void ValidateGroupAttributes()
@@ -276,16 +244,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             if (this.attachmentConstraintRef == null && (this.dimensionRef == null || this.dimensionRef.Count == 0))
             {
                 throw new SdmxSemmanticException(
-                    ExceptionCode.ObjectMissingRequiredElement, "Group", "DimensionRefs/AttachmentConstraintRef");
+                    ExceptionCode.ObjectMissingRequiredElement, 
+                    "Group", 
+                    "DimensionRefs/AttachmentConstraintRef");
             }
 
             if (this.attachmentConstraintRef != null && this.dimensionRef.Count > 0)
             {
                 throw new SdmxSemmanticException(
-                    ExceptionCode.ObjectMutuallyExclusive, "DimensionRefs", "AttachmentConstraintRef", "Group");
+                    ExceptionCode.ObjectMutuallyExclusive, 
+                    "DimensionRefs", 
+                    "AttachmentConstraintRef", 
+                    "Group");
             }
         }
 
-        #endregion
+        ////////////BUILD FROM MUTABLE OBJECTS              //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

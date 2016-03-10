@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="OrganisationSchemeMapAssembler.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assemblers
@@ -42,26 +33,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
     public class OrganisationSchemeMapAssembler : AbstractItemSchemeMapAssembler, 
                                                   IAssembler<OrganisationSchemeMapType, IOrganisationSchemeMapObject>
     {
-        #region Static Fields
-
         /// <summary>
         ///     The sdmx structure type.
         /// </summary>
         private static readonly SdmxStructureType _sdmxStructureType =
             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationSchemeMap);
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The assemble.
+        ///     The assemble.
         /// </summary>
         /// <param name="assembleInto">
-        /// The assemble into.
+        ///     The assemble into.
         /// </param>
         /// <param name="assembleFrom">
-        /// The assemble from.
+        ///     The assemble from.
         /// </param>
         public virtual void Assemble(OrganisationSchemeMapType assembleInto, IOrganisationSchemeMapObject assembleFrom)
         {
@@ -69,19 +54,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             this.AssembleSchemeMap(assembleInto, assembleFrom);
         }
 
-        #endregion
-
-        //// <OrganisationSchemeReferenceType, OrganisationSchemeRefType, LocalOrganisationReferenceType, LocalOrganisationRefType>
-        #region Methods
-
         /// <summary>
-        /// Create the item ref.
+        ///     Create the item ref.
         /// </summary>
         /// <param name="itemReferenceType">
-        /// The item reference
+        ///     The item reference
         /// </param>
         /// <returns>
-        /// The <see cref="LocalItemRefBaseType"/>.
+        ///     The <see cref="LocalItemRefBaseType" />.
         /// </returns>
         protected internal override LocalItemRefBaseType CreateItemRef(LocalItemReferenceType itemReferenceType)
         {
@@ -91,13 +71,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         }
 
         /// <summary>
-        /// The create new map.
+        ///     The create new map.
         /// </summary>
         /// <param name="assembleInto">
-        /// The assemble into.
+        ///     The assemble into.
         /// </param>
         /// <returns>
-        /// The <see cref="ItemAssociationType"/>.
+        ///     The <see cref="ItemAssociationType" />.
         /// </returns>
         protected internal override ItemAssociationType CreateNewMap(ItemSchemeMapType assembleInto)
         {
@@ -107,13 +87,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         }
 
         /// <summary>
-        /// Create the source item reference.
+        ///     Create the source item reference.
         /// </summary>
         /// <param name="itemAssociation">
-        /// The item association.
+        ///     The item association.
         /// </param>
         /// <returns>
-        /// The <see cref="LocalItemReferenceType"/>.
+        ///     The <see cref="LocalItemReferenceType" />.
         /// </returns>
         protected internal override LocalItemReferenceType CreateSourceItemReference(
             ItemAssociationType itemAssociation)
@@ -124,13 +104,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         }
 
         /// <summary>
-        /// Create the target item reference.
+        ///     Create the target item reference.
         /// </summary>
         /// <param name="itemAssociation">
-        /// The item association.
+        ///     The item association.
         /// </param>
         /// <returns>
-        /// The <see cref="LocalItemReferenceType"/>.
+        ///     The <see cref="LocalItemReferenceType" />.
         /// </returns>
         protected internal override LocalItemReferenceType CreateTargetItemReference(
             ItemAssociationType itemAssociation)
@@ -152,13 +132,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         }
 
         /// <summary>
-        /// Create the ref. base type
+        ///     Create the ref. base type
         /// </summary>
         /// <param name="assembleInto">
-        /// The assemble into.
+        ///     The assemble into.
         /// </param>
         /// <returns>
-        /// The <see cref="ItemSchemeRefBaseType"/>.
+        ///     The <see cref="ItemSchemeRefBaseType" />.
         /// </returns>
         protected override ItemSchemeRefBaseType CreateRef(ItemSchemeReferenceBaseType assembleInto)
         {
@@ -168,13 +148,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         }
 
         /// <summary>
-        /// Create the source reference.
+        ///     Create the source reference.
         /// </summary>
         /// <param name="assembleInto">
-        /// The assemble into.
+        ///     The assemble into.
         /// </param>
         /// <returns>
-        /// The <see cref="ItemSchemeReferenceBaseType"/>.
+        ///     The <see cref="ItemSchemeReferenceBaseType" />.
         /// </returns>
         protected override ItemSchemeReferenceBaseType CreateSourceReference(ItemSchemeMapType assembleInto)
         {
@@ -184,13 +164,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
         }
 
         /// <summary>
-        /// Create the target reference.
+        ///     Create the target reference.
         /// </summary>
         /// <param name="assembleInto">
-        /// The assemble into.
+        ///     The assemble into.
         /// </param>
         /// <returns>
-        /// The <see cref="ItemSchemeReferenceBaseType"/>.
+        ///     The <see cref="ItemSchemeReferenceBaseType" />.
         /// </returns>
         protected override ItemSchemeReferenceBaseType CreateTargetReference(ItemSchemeMapType assembleInto)
         {
@@ -199,6 +179,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21.Assem
             return referenceType;
         }
 
-        #endregion
+        //// <OrganisationSchemeReferenceType, OrganisationSchemeRefType, LocalOrganisationReferenceType, LocalOrganisationRefType>
     }
 }

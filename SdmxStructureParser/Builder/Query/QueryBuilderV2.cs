@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="QueryBuilderV2.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
@@ -32,35 +23,30 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
     using System;
     using System.Collections.Generic;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.query;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
-    using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
 
-    using QueryMessageType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.message.QueryMessageType;
+    using QueryMessageType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.QueryMessageType;
 
     /// <summary>
     ///     Singleton factory pattern to build Version 2 reference beans from query types
     /// </summary>
     public class QueryBuilderV2
     {
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Build a list of structure references
+        ///     Build a list of structure references
         /// </summary>
         /// <param name="queryStructureRequests">
-        /// given structure request query containing lists of references for each structure type.
+        ///     given structure request query containing lists of references for each structure type.
         /// </param>
         /// <returns>
-        /// list of structure references
+        ///     list of structure references
         /// </returns>
         public IList<IStructureReference> Build(QueryStructureRequestType queryStructureRequests)
         {
@@ -81,7 +67,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     string version = agencyRefType.OrganisationSchemeAgencyID;
                     reutrnList.Add(
                         new StructureReferenceImpl(
-                            agencyId, maintId, version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency)));
+                            agencyId, 
+                            maintId, 
+                            version, 
+                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency)));
                 }
             }
 
@@ -159,7 +148,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     }
                 }
             }
-            
+
             if (queryStructureRequests.DataflowRef != null)
             {
                 foreach (DataflowRefType refType14 in queryStructureRequests.DataflowRef)
@@ -412,44 +401,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /// <summary>
-        /// Build dataflow query. Override to alter the default behavior
-        /// </summary>
-        /// <param name="refType">
-        /// The Dataflow reference (SDMX v2.0 
-        /// </param>
-        /// <returns>
-        /// The <see cref="IStructureReference"/>.
-        /// </returns>
-        protected virtual IStructureReference BuildDataflowQuery(DataflowRefType refType)
-        {
-            var urn = refType.URN;
-
-            StructureReferenceImpl structureReferenceImpl;
-
-            if (ObjectUtil.ValidString(urn))
-            {
-                structureReferenceImpl = new StructureReferenceImpl(urn);
-            }
-            else
-            {
-                string agencyID = refType.AgencyID;
-                string dataflowID = refType.DataflowID;
-                string version = refType.Version;
-                structureReferenceImpl = new StructureReferenceImpl(agencyID, dataflowID, version, SdmxStructureEnumType.Dataflow);
-            }
-
-            return structureReferenceImpl;
-        }
-
-        /// <summary>
-        /// Build a provision agreement reference bean
+        ///     Build a provision agreement reference bean
         ///     If only dataProviderRef is supplied then this is used and the flow type is assumed to be a dataflow
         /// </summary>
         /// <param name="queryRegistrationRequestType">
-        /// given registration request query containing references to its beans
+        ///     given registration request query containing references to its beans
         /// </param>
         /// <returns>
-        /// provision agreement reference bean of query reference, which ever of provision agreement, dataflow, data provider or metadataflow is given, in that order.
+        ///     provision agreement reference bean of query reference, which ever of provision agreement, dataflow, data provider
+        ///     or metadataflow is given, in that order.
         /// </returns>
         public IStructureReference Build(QueryRegistrationRequestType queryRegistrationRequestType)
         {
@@ -470,7 +430,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 string version = dataProviderRef.Version;
                 string id = dataProviderRef.DataProviderID;
                 return new StructureReferenceImpl(
-                    agencyId, maintId, version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider), id);
+                    agencyId, 
+                    maintId, 
+                    version, 
+                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider), 
+                    id);
             }
 
             if (provRef != null)
@@ -495,7 +459,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 string maintId1 = dataflowRef.DataflowID;
                 string version2 = dataflowRef.Version;
                 return new StructureReferenceImpl(
-                    agencyId0, maintId1, version2, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
+                    agencyId0, 
+                    maintId1, 
+                    version2, 
+                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
             }
 
             if (metadataflowRef != null)
@@ -509,20 +476,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 string maintId4 = metadataflowRef.MetadataflowID;
                 string version5 = metadataflowRef.Version;
                 return new StructureReferenceImpl(
-                    agencyId3, maintId4, version5, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
+                    agencyId3, 
+                    maintId4, 
+                    version5, 
+                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
             }
 
             return null;
         }
 
         /// <summary>
-        /// Build a provision agreement reference bean
+        ///     Build a provision agreement reference bean
         /// </summary>
         /// <param name="queryProvisionRequestType">
-        /// given provision request query containing references to its beans
+        ///     given provision request query containing references to its beans
         /// </param>
         /// <returns>
-        /// provision agreement reference bean of query reference, which ever of provision agreement, dataflow, metadataflow and data provider is given, in that order.
+        ///     provision agreement reference bean of query reference, which ever of provision agreement, dataflow, metadataflow
+        ///     and data provider is given, in that order.
         /// </returns>
         public IStructureReference Build(QueryProvisioningRequestType queryProvisionRequestType)
         {
@@ -543,7 +514,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 string version = dataProviderRef.Version;
                 string id = dataProviderRef.DataProviderID;
                 return new StructureReferenceImpl(
-                    agencyId, maintId, version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider), id);
+                    agencyId, 
+                    maintId, 
+                    version, 
+                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider), 
+                    id);
             }
 
             if (provRef != null)
@@ -565,7 +540,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 string maintId1 = dataflowRef.DataflowID;
                 string version2 = dataflowRef.Version;
                 return new StructureReferenceImpl(
-                    agencyId0, maintId1, version2, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
+                    agencyId0, 
+                    maintId1, 
+                    version2, 
+                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
             }
 
             if (metadataflowRef != null)
@@ -579,7 +557,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 string maintId4 = metadataflowRef.MetadataflowID;
                 string version5 = metadataflowRef.Version;
                 return new StructureReferenceImpl(
-                    agencyId3, maintId4, version5, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
+                    agencyId3, 
+                    maintId4, 
+                    version5, 
+                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
             }
 
             throw new SdmxNotImplementedException(
@@ -588,13 +569,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /// <summary>
-        /// Build a list of structure references
+        ///     Build a list of structure references
         /// </summary>
         /// <param name="queryMessage">
-        /// given message query containing lists of references for each structure type.
+        ///     given message query containing lists of references for each structure type.
         /// </param>
         /// <returns>
-        /// list of structure references
+        ///     list of structure references
         /// </returns>
         public IList<IStructureReference> Build(QueryMessageType queryMessage)
         {
@@ -642,7 +623,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         string version3 = structQuery0.Version;
                         SdmxStructureType structType4 = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList);
                         IStructureReference refBean5 = new StructureReferenceImpl(
-                            agencyId1, maintId2, version3, structType4);
+                            agencyId1, 
+                            maintId2, 
+                            version3, 
+                            structType4);
                         reutrnList.Add(refBean5);
                         if (structQuery0.Or != null)
                         {
@@ -667,7 +651,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         SdmxStructureType structType10 =
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme);
                         IStructureReference refBean11 = new StructureReferenceImpl(
-                            agencyId7, maintId8, version9, structType10);
+                            agencyId7, 
+                            maintId8, 
+                            version9, 
+                            structType10);
                         reutrnList.Add(refBean11);
                     }
                 }
@@ -681,8 +668,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         string conceptId = structQuery12.Concept;
                         SdmxStructureType structType14 = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept);
                         IStructureReference refBean15 = new StructureReferenceImpl(
-                            agencyId13,
-                            ConceptSchemeObject.DefaultSchemeId,
+                            agencyId13, 
+                            ConceptSchemeObject.DefaultSchemeId, 
                             ConceptSchemeObject.DefaultSchemeVersion, 
                             structType14, 
                             conceptId);
@@ -709,7 +696,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         string version19 = structQuery16.Version;
                         SdmxStructureType structType20 = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow);
                         IStructureReference refBean21 = new StructureReferenceImpl(
-                            agencyId17, maintId18, version19, structType20);
+                            agencyId17, 
+                            maintId18, 
+                            version19, 
+                            structType20);
                         reutrnList.Add(refBean21);
                     }
                 }
@@ -735,7 +725,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         SdmxStructureType structType26 =
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist);
                         IStructureReference refBean27 = new StructureReferenceImpl(
-                            agencyId23, maintId24, version25, structType26);
+                            agencyId23, 
+                            maintId24, 
+                            version25, 
+                            structType26);
                         reutrnList.Add(refBean27);
                     }
                 }
@@ -750,7 +743,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         string version31 = structQuery28.Version;
                         SdmxStructureType structType32 = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd);
                         IStructureReference refBean33 = new StructureReferenceImpl(
-                            agencyId29, maintId30, version31, structType32);
+                            agencyId29, 
+                            maintId30, 
+                            version31, 
+                            structType32);
                         reutrnList.Add(refBean33);
 
                         if (structQuery28.Or != null)
@@ -765,7 +761,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
 
                         if (structQuery28.Dimension != null)
                         {
-                            throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "KeyFamilyWhere/Dimensions");
+                            throw new SdmxNotImplementedException(
+                                ExceptionCode.Unsupported, 
+                                "KeyFamilyWhere/Dimensions");
                         }
 
                         if (structQuery28.Attribute != null)
@@ -801,7 +799,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         SdmxStructureType structType38 =
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow);
                         IStructureReference refBean39 = new StructureReferenceImpl(
-                            agencyId35, maintId36, version37, structType38);
+                            agencyId35, 
+                            maintId36, 
+                            version37, 
+                            structType38);
                         reutrnList.Add(refBean39);
                     }
                 }
@@ -822,7 +823,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         SdmxStructureType structType44 =
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme);
                         IStructureReference refBean45 = new StructureReferenceImpl(
-                            agencyId41, maintId42, version43, structType44);
+                            agencyId41, 
+                            maintId42, 
+                            version43, 
+                            structType44);
                         reutrnList.Add(refBean45);
                     }
                 }
@@ -837,7 +841,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         string version49 = structQuery46.Version;
                         SdmxStructureType structType50 = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process);
                         IStructureReference refBean51 = new StructureReferenceImpl(
-                            agencyId47, maintId48, version49, structType50);
+                            agencyId47, 
+                            maintId48, 
+                            version49, 
+                            structType50);
                         reutrnList.Add(refBean51);
                     }
                 }
@@ -853,7 +860,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         SdmxStructureType structType56 =
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureSet);
                         IStructureReference refBean57 = new StructureReferenceImpl(
-                            agencyId53, maintId54, version55, structType56);
+                            agencyId53, 
+                            maintId54, 
+                            version55, 
+                            structType56);
                         reutrnList.Add(refBean57);
                     }
                 }
@@ -869,7 +879,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         SdmxStructureType structType62 =
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingTaxonomy);
                         IStructureReference refBean63 = new StructureReferenceImpl(
-                            agencyId59, maintId60, version61, structType62);
+                            agencyId59, 
+                            maintId60, 
+                            version61, 
+                            structType62);
                         reutrnList.Add(refBean63);
                     }
                 }
@@ -878,6 +891,38 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             return reutrnList;
         }
 
-        #endregion
+        /// <summary>
+        ///     Build dataflow query. Override to alter the default behavior
+        /// </summary>
+        /// <param name="refType">
+        ///     The Dataflow reference (SDMX v2.0
+        /// </param>
+        /// <returns>
+        ///     The <see cref="IStructureReference" />.
+        /// </returns>
+        protected virtual IStructureReference BuildDataflowQuery(DataflowRefType refType)
+        {
+            var urn = refType.URN;
+
+            StructureReferenceImpl structureReferenceImpl;
+
+            if (ObjectUtil.ValidString(urn))
+            {
+                structureReferenceImpl = new StructureReferenceImpl(urn);
+            }
+            else
+            {
+                string agencyID = refType.AgencyID;
+                string dataflowID = refType.DataflowID;
+                string version = refType.Version;
+                structureReferenceImpl = new StructureReferenceImpl(
+                    agencyID, 
+                    dataflowID, 
+                    version, 
+                    SdmxStructureEnumType.Dataflow);
+            }
+
+            return structureReferenceImpl;
+        }
     }
 }

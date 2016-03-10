@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="LocaleUtil.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxSourceUtil.
-// 
-//     SdmxSourceUtil is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxSourceUtil is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Objects
@@ -42,17 +33,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
     //// TODO Not used anywhere. Do we need this ?
     public class LocaleUtil
     {
-        // TODO should this be user defined?
-        #region Static Fields
-
         /// <summary>
         ///     The default locales.
         /// </summary>
         private static IList<CultureInfo> _defaultLocales = new List<CultureInfo> { CultureInfo.GetCultureInfo("en") };
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the default locales.
@@ -65,18 +49,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The build local map.
+        ///     The build local map.
         /// </summary>
         /// <param name="textTypes">
-        /// The text types.
+        ///     The text types.
         /// </param>
         /// <returns>
-        /// The local map
+        ///     The local map
         /// </returns>
         public static IDictionary<CultureInfo, string> BuildLocalMap(IList<ITextTypeWrapper> textTypes)
         {
@@ -100,16 +80,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// The get string by default locale.
+        ///     The get string by default locale.
         /// </summary>
         /// <param name="localToStringMap">
-        /// The local to string map.
+        ///     The local to string map.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         /// <exception cref="ArgumentException">
-        /// Throws ArgumentException
+        ///     Throws ArgumentException
         /// </exception>
         public static string GetStringByDefaultLocale(IDictionary<CultureInfo, string> localToStringMap)
         {
@@ -135,16 +115,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// The set default locale.
+        ///     The set default locale.
         /// </summary>
         /// <param name="defaultLocales0">
-        /// The default locales_0.
+        ///     The default locales_0.
         /// </param>
         public void SetDefaultLocale(IList<CultureInfo> defaultLocales0)
         {
             _defaultLocales = defaultLocales0;
         }
 
-        #endregion
+        // TODO should this be user defined?
     }
 }

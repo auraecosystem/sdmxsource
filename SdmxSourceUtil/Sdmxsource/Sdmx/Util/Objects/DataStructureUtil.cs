@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataStructureUtil.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxSourceUtil.
-// 
-//     SdmxSourceUtil is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxSourceUtil is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Objects
@@ -44,48 +35,54 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
     /// </summary>
     public static class DataStructureUtil
     {
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Convert measure representation from SDMX v2.0 to SDMX v2.1 and <see cref="ICrossSectionalDataStructureObject"/>.
+        ///     Convert measure representation from SDMX v2.0 to SDMX v2.1 and <see cref="ICrossSectionalDataStructureObject" />.
         /// </summary>
         /// <param name="crossSectionalDataStructure">
-        /// The cross sectional data structure.
+        ///     The cross sectional data structure.
         /// </param>
         /// <exception cref="ArgumentNullException">
-        /// <paramref name="crossSectionalDataStructure"/> is null
+        ///     <paramref name="crossSectionalDataStructure" /> is null
         /// </exception>
         /// <remarks>
-        /// HACK HORIBLE HACK 
-        /// in 2.0 measure dimensions have a codelist based representation. On 2.1 have concept scheme based representation.
+        ///     HACK HORIBLE HACK
+        ///     in 2.0 measure dimensions have a codelist based representation. On 2.1 have concept scheme based representation.
         /// </remarks>
-        public static void ConvertMeasureRepresentation(ICrossSectionalDataStructureMutableObject crossSectionalDataStructure)
+        public static void ConvertMeasureRepresentation(
+            ICrossSectionalDataStructureMutableObject crossSectionalDataStructure)
         {
             if (crossSectionalDataStructure == null)
             {
                 throw new ArgumentNullException("crossSectionalDataStructure");
             }
 
-            IDimensionMutableObject measureDim = crossSectionalDataStructure.Dimensions.FirstOrDefault(o => o.MeasureDimension);
+            IDimensionMutableObject measureDim =
+                crossSectionalDataStructure.Dimensions.FirstOrDefault(o => o.MeasureDimension);
             if (measureDim != null && crossSectionalDataStructure.CrossSectionalMeasures.Count > 0)
             {
-                IStructureReference crossSectionalMeasureConceptRef = crossSectionalDataStructure.CrossSectionalMeasures[0].ConceptRef;
-                IDictionary<string, IStructureReference> measureDimensionCodelistMapping = crossSectionalDataStructure.MeasureDimensionCodelistMapping;
-                IStructureReference cocneptSchemeRef = new StructureReferenceImpl(
-                    crossSectionalMeasureConceptRef.MaintainableReference, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme));
-                measureDimensionCodelistMapping.Add(measureDim.Id ?? measureDim.ConceptRef.ChildReference.Id, measureDim.Representation.Representation);
+                IStructureReference crossSectionalMeasureConceptRef =
+                    crossSectionalDataStructure.CrossSectionalMeasures[0].ConceptRef;
+                IDictionary<string, IStructureReference> measureDimensionCodelistMapping =
+                    crossSectionalDataStructure.MeasureDimensionCodelistMapping;
+                IStructureReference cocneptSchemeRef =
+                    new StructureReferenceImpl(
+                        crossSectionalMeasureConceptRef.MaintainableReference, 
+                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme));
+                measureDimensionCodelistMapping.Add(
+                    measureDim.Id ?? measureDim.ConceptRef.ChildReference.Id, 
+                    measureDim.Representation.Representation);
                 measureDim.Representation.Representation = cocneptSchemeRef;
             }
         }
 
         /// <summary>
-        /// Returns the concepts of all the dimensions and attributes that are not attached at the observation level.
+        ///     Returns the concepts of all the dimensions and attributes that are not attached at the observation level.
         /// </summary>
         /// <param name="dataStructureObject">
-        /// The data structure object
+        ///     The data structure object
         /// </param>
         /// <returns>
-        /// The concepts of all the dimensions and attributes that are not attached at the observation level.
+        ///     The concepts of all the dimensions and attributes that are not attached at the observation level.
         /// </returns>
         public static IList<string> GetGroupAttribtueConcepts(IDataStructureObject dataStructureObject)
         {
@@ -99,13 +96,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Returns the group id, along with a list of concepts that belong to the group key.
+        ///     Returns the group id, along with a list of concepts that belong to the group key.
         /// </summary>
         /// <param name="dataStructureObject">
-        /// The data structure object.
+        ///     The data structure object.
         /// </param>
         /// <returns>
-        /// The group id, along with a list of concepts that belong to the group key.
+        ///     The group id, along with a list of concepts that belong to the group key.
         /// </returns>
         public static IDictionary<string, IList<string>> GetGroupConcepts(IDataStructureObject dataStructureObject)
         {
@@ -122,13 +119,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Gets the measure concept.
+        ///     Gets the measure concept.
         /// </summary>
         /// <param name="dataStructureObject">
-        /// The data structure object.
+        ///     The data structure object.
         /// </param>
         /// <returns>
-        /// The measure concept.
+        ///     The measure concept.
         /// </returns>
         public static string GetMeasureConcept(IDataStructureObject dataStructureObject)
         {
@@ -136,16 +133,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Returns the observation concepts including the measure concept,
+        ///     Returns the observation concepts including the measure concept,
         ///     and all the attribute concepts that are attached to the observation.
         ///     The measure concept is always the first concept in the list, the others are added in the order they appear
         ///     in the DataStructureObject.
         /// </summary>
         /// <param name="dataStructureObject">
-        /// The data structure object.
+        ///     The data structure object.
         /// </param>
         /// <returns>
-        /// The observation concepts.
+        ///     The observation concepts.
         /// </returns>
         public static IList<string> GetObservationConcepts(IDataStructureObject dataStructureObject)
         {
@@ -170,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Returns the concept id's belonging to each series attributes in the order they appear in the DataStructureObject,
+        ///     Returns the concept id's belonging to each series attributes in the order they appear in the DataStructureObject,
         ///     followed by the concept id's belonging to each group attributes in the order of the groups,
         ///     and attributes within each group.
         ///     A concept id will not be added to the list twice, so if a concept id appears in a series attribute
@@ -178,10 +175,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         ///     attribute, the second occurrence will not be added.
         /// </summary>
         /// <param name="dataStructureObject">
-        /// The data structure object.
+        ///     The data structure object.
         /// </param>
         /// <returns>
-        /// The concept id's.
+        ///     The concept id's.
         /// </returns>
         public static IList<string> GetSeriesAndGroupAttributeConcepts(IDataStructureObject dataStructureObject)
         {
@@ -206,13 +203,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Returns the concepts of all the dimensions and attributes that are not attached at the observation level.
+        ///     Returns the concepts of all the dimensions and attributes that are not attached at the observation level.
         /// </summary>
         /// <param name="dataStructureObject">
-        /// The data structure object.
+        ///     The data structure object.
         /// </param>
         /// <returns>
-        /// The concepts of all the dimensions and attributes that are not attached at the observation level.
+        ///     The concepts of all the dimensions and attributes that are not attached at the observation level.
         /// </returns>
         public static IList<string> GetSeriesAttribtueConcepts(IDataStructureObject dataStructureObject)
         {
@@ -227,18 +224,22 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Returns the series key concepts.
+        ///     Returns the series key concepts.
         /// </summary>
         /// <param name="dataStructureObject">
-        /// The data structure object.
+        ///     The data structure object.
         /// </param>
         /// <returns>
-        /// The series key concepts.
+        ///     The series key concepts.
         /// </returns>
         public static IList<string> GetSeriesKeyConcepts(IDataStructureObject dataStructureObject)
         {
             IList<string> keyConcepts = new List<string>();
-            foreach (IDimension currentDimension in dataStructureObject.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension))
+            foreach (
+                IDimension currentDimension in
+                    dataStructureObject.GetDimensions(
+                        SdmxStructureEnumType.Dimension, 
+                        SdmxStructureEnumType.MeasureDimension))
             {
                 keyConcepts.Add(currentDimension.Id);
             }
@@ -247,13 +248,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Gets the time concept.
+        ///     Gets the time concept.
         /// </summary>
         /// <param name="dataStructureObject">
-        /// The data structure object.
+        ///     The data structure object.
         /// </param>
         /// <returns>
-        /// The time concept.
+        ///     The time concept.
         /// </returns>
         public static string GetTimeConcept(IDataStructureObject dataStructureObject)
         {
@@ -264,7 +265,5 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
 
             return null;
         }
-
-        #endregion
     }
 }

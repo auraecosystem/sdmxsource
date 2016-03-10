@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="SubmitProvisionResponseBuilderV2.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2
@@ -32,8 +23,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     using System;
     using System.Collections.Generic;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
@@ -44,17 +35,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     /// </summary>
     public class SubmitProvisionResponseBuilderV2 : AbstractResponseBuilder
     {
-        #region Static Fields
-
         /// <summary>
         ///     The instance.
         /// </summary>
         private static readonly SubmitProvisionResponseBuilderV2 _instance = new SubmitProvisionResponseBuilderV2();
-
-        #endregion
-
-        // PRIVATE CONSTRUCTOR
-        #region Constructors and Destructors
 
         /// <summary>
         ///     Prevents a default instance of the <see cref="SubmitProvisionResponseBuilderV2" /> class from being created.
@@ -62,10 +46,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         private SubmitProvisionResponseBuilderV2()
         {
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the instance.
@@ -78,18 +58,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The build error response.
+        ///     The build error response.
         /// </summary>
         /// <param name="exception">
-        /// The exception.
+        ///     The exception.
         /// </param>
         /// <returns>
-        /// The <see cref="RegistryInterface"/>.
+        ///     The <see cref="RegistryInterface" />.
         /// </returns>
         public RegistryInterface BuildErrorResponse(Exception exception)
         {
@@ -107,13 +83,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// The build response.
+        ///     The build response.
         /// </summary>
         /// <param name="response">
-        /// The response.
+        ///     The response.
         /// </param>
         /// <returns>
-        /// The <see cref="RegistryInterface"/>.
+        ///     The <see cref="RegistryInterface" />.
         /// </returns>
         public RegistryInterface BuildResponse(ICollection<IProvisionAgreementObject> response)
         {
@@ -132,21 +108,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             return responseType;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The process response.
+        ///     The process response.
         /// </summary>
         /// <param name="returnType">
-        /// The return type.
+        ///     The return type.
         /// </param>
         /// <param name="provisionAgreement">
-        /// The provision agreement.
+        ///     The provision agreement.
         /// </param>
         private void ProcessResponse(
-            SubmitProvisioningResponseType returnType, IProvisionAgreementObject provisionAgreement)
+            SubmitProvisioningResponseType returnType, 
+            IProvisionAgreementObject provisionAgreement)
         {
             var statusType = new ProvisioningStatusType();
             returnType.ProvisioningStatus.Add(statusType);
@@ -218,6 +191,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             }
         }
 
-        #endregion
+        // PRIVATE CONSTRUCTOR
     }
 }

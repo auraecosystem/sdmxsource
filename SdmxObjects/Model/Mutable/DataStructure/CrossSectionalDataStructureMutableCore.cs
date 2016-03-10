@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="CrossSectionalDataStructureMutableCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
@@ -42,55 +33,50 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
     using Org.Sdmxsource.Util.Collections;
 
     /// <summary>
-    ///   The cross sectional data structure mutable core.
+    ///     The cross sectional data structure mutable core.
     /// </summary>
     [Serializable]
     public class CrossSectionalDataStructureMutableCore : DataStructureMutableCore, 
                                                           ICrossSectionalDataStructureMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The attribute to measure map.
+        ///     The attribute to measure map.
         /// </summary>
         private readonly IDictionaryOfLists<string, string> _attributeToMeasureMap;
 
         /// <summary>
-        ///   The cross sectional attach data set.
+        ///     The cross sectional attach data set.
         /// </summary>
         private readonly IList<string> _crossSectionalAttachDataSet;
 
         /// <summary>
-        ///   The cross sectional attach group.
+        ///     The cross sectional attach group.
         /// </summary>
         private readonly IList<string> _crossSectionalAttachGroup;
 
         /// <summary>
-        ///   The cross sectional attach observation.
+        ///     The cross sectional attach observation.
         /// </summary>
         private readonly IList<string> _crossSectionalAttachObservation;
 
         /// <summary>
-        ///   The cross sectional attach section.
+        ///     The cross sectional attach section.
         /// </summary>
         private readonly IList<string> _crossSectionalAttachSection;
 
         /// <summary>
-        ///   The cross sectional measures.
+        ///     The cross sectional measures.
         /// </summary>
         private readonly IList<ICrossSectionalMeasureMutableObject> _crossSectionalMeasures;
 
         /// <summary>
-        ///   The measure codelist mapping.
+        ///     The measure codelist mapping.
         /// </summary>
-        private readonly IDictionary<string, IStructureReference> _measureCodelistMapping = new Dictionary<string, IStructureReference>(StringComparer.Ordinal);
-
-        #endregion
-
-        #region Constructors and Destructors
+        private readonly IDictionary<string, IStructureReference> _measureCodelistMapping =
+            new Dictionary<string, IStructureReference>(StringComparer.Ordinal);
 
         /// <summary>
-        ///   Initializes a new instance of the <see cref="CrossSectionalDataStructureMutableCore" /> class.
+        ///     Initializes a new instance of the <see cref="CrossSectionalDataStructureMutableCore" /> class.
         /// </summary>
         public CrossSectionalDataStructureMutableCore()
         {
@@ -99,14 +85,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             this._crossSectionalAttachGroup = new List<string>();
             this._crossSectionalAttachSection = new List<string>();
             this._crossSectionalAttachObservation = new List<string>();
-            this._attributeToMeasureMap = new DictionaryOfLists<string, string>(StringComparer.Ordinal); 
+            this._attributeToMeasureMap = new DictionaryOfLists<string, string>(StringComparer.Ordinal);
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CrossSectionalDataStructureMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="CrossSectionalDataStructureMutableCore" /> class.
         /// </summary>
         /// <param name="objTarget">
-        /// The obj target. 
+        ///     The obj target.
         /// </param>
         public CrossSectionalDataStructureMutableCore(ICrossSectionalDataStructureObject objTarget)
             : base(objTarget)
@@ -146,16 +132,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 {
                     this._measureCodelistMapping[dimension.Id] = codelistForMeasureDimension.CreateMutableInstance();
                 }
-                
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the attribute to measure map.
+        ///     Gets the attribute to measure map.
         /// </summary>
         public IDictionaryOfLists<string, string> AttributeToMeasureMap
         {
@@ -166,7 +147,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        ///   Gets the cross sectional attach data set.
+        ///     Gets the cross sectional attach data set.
         /// </summary>
         public IList<string> CrossSectionalAttachDataSet
         {
@@ -177,7 +158,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        ///   Gets the cross sectional attach group.
+        ///     Gets the cross sectional attach group.
         /// </summary>
         public IList<string> CrossSectionalAttachGroup
         {
@@ -188,7 +169,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        ///   Gets the cross sectional attach observation.
+        ///     Gets the cross sectional attach observation.
         /// </summary>
         public IList<string> CrossSectionalAttachObservation
         {
@@ -199,7 +180,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        ///   Gets the cross sectional attach section.
+        ///     Gets the cross sectional attach section.
         /// </summary>
         public IList<string> CrossSectionalAttachSection
         {
@@ -210,7 +191,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        ///   Gets the cross sectional measures.
+        ///     Gets the cross sectional measures.
         /// </summary>
         public IList<ICrossSectionalMeasureMutableObject> CrossSectionalMeasures
         {
@@ -220,20 +201,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             }
         }
 
-
         /// <summary>
-        ///   Gets the immutable instance.
-        /// </summary>
-        ICrossSectionalDataStructureObject ICrossSectionalDataStructureMutableObject.ImmutableInstance
-        {
-            get
-            {
-                return new CrossSectionalDataStructureObjectCore(this);
-            }
-        }
-
-        /// <summary>
-        ///   Gets the immutable instance.
+        ///     Gets the immutable instance.
         /// </summary>
         public override IDataStructureObject ImmutableInstance
         {
@@ -244,7 +213,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        ///   Gets the measure dimension codelist mapping.
+        ///     Gets the measure dimension codelist mapping.
         /// </summary>
         public IDictionary<string, IStructureReference> MeasureDimensionCodelistMapping
         {
@@ -254,15 +223,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
+        /// <summary>
+        ///     Gets the immutable instance.
+        /// </summary>
+        ICrossSectionalDataStructureObject ICrossSectionalDataStructureMutableObject.ImmutableInstance
+        {
+            get
+            {
+                return new CrossSectionalDataStructureObjectCore(this);
+            }
+        }
 
         /// <summary>
-        /// Add component reference to  cross sectional attach data set.
+        ///     Add component reference to  cross sectional attach data set.
         /// </summary>
         /// <param name="dimensionReference">
-        /// The dimension reference. 
+        ///     The dimension reference.
         /// </param>
         public void AddCrossSectionalAttachDataSet(string dimensionReference)
         {
@@ -270,10 +246,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        /// Add component reference to  cross sectional attach group.
+        ///     Add component reference to  cross sectional attach group.
         /// </summary>
         /// <param name="dimensionReference">
-        /// The dimension reference. 
+        ///     The dimension reference.
         /// </param>
         public void AddCrossSectionalAttachGroup(string dimensionReference)
         {
@@ -281,10 +257,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        /// Add component reference to  cross sectional attach observation.
+        ///     Add component reference to  cross sectional attach observation.
         /// </summary>
         /// <param name="dimensionReference">
-        /// The dimension reference. 
+        ///     The dimension reference.
         /// </param>
         public void AddCrossSectionalAttachObservation(string dimensionReference)
         {
@@ -292,10 +268,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        /// Add component reference to  cross sectional attach section.
+        ///     Add component reference to  cross sectional attach section.
         /// </summary>
         /// <param name="dimensionReference">
-        /// The dimension reference. 
+        ///     The dimension reference.
         /// </param>
         public void AddCrossSectionalAttachSection(string dimensionReference)
         {
@@ -303,28 +279,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        /// Add component reference to  cross sectional measures.
+        ///     Add component reference to  cross sectional measures.
         /// </summary>
         /// <param name="crossSectionalMeasure">
-        /// The cross sectional measure. 
+        ///     The cross sectional measure.
         /// </param>
         public void AddCrossSectionalMeasures(ICrossSectionalMeasureMutableObject crossSectionalMeasure)
         {
             this._crossSectionalMeasures.Add(crossSectionalMeasure);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The populate list.
+        ///     The populate list.
         /// </summary>
         /// <param name="toPopulateList">
-        /// The to populate list. 
+        ///     The to populate list.
         /// </param>
         /// <param name="components">
-        /// The components. 
+        ///     The components.
         /// </param>
         private static void PopulateList(ICollection<string> toPopulateList, IEnumerable<IComponent> components)
         {
@@ -333,7 +305,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
                 toPopulateList.Add(currentComponent.Id);
             }
         }
-
-        #endregion
     }
 }

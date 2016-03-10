@@ -1,37 +1,27 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataStructureXmlBuilder.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 {
     using System.Collections.Generic;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.query;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -43,9 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     using Org.Sdmxsource.Sdmx.Util.Objects.Annotation;
     using Org.Sdmxsource.Util;
 
-    using AttributeType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.AttributeType;
     using DimensionList = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.DimensionList;
-    using DimensionType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.DimensionType;
     using MeasureList = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.MeasureList;
     using PrimaryMeasure = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.PrimaryMeasure;
 
@@ -53,15 +41,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     ///     The data structure XML bean builder.
     /// </summary>
     /// <remarks>
-    /// In this implementation the coded representation Time dimension is replaced with an annotation.
-    /// It is a convention requested by Eurostat to allow coded TimeDimensions. 
-    /// See <c>CITnet</c> JIRA ticket SDMXRI-22:
-    /// <a href="https://webgate.ec.europa.eu/CITnet/jira/browse/SDMXRI-22">SDMXRI-22</a>
-    /// Also the original ticket in AGILIS JIRA: <a href="http://www.agilis-sa.gr:8070/browse/SODIHD-1209">SODIHD-1209</a>
+    ///     In this implementation the coded representation Time dimension is replaced with an annotation.
+    ///     It is a convention requested by Eurostat to allow coded TimeDimensions.
+    ///     See <c>CITnet</c> JIRA ticket SDMXRI-22:
+    ///     <a href="https://webgate.ec.europa.eu/CITnet/jira/browse/SDMXRI-22">SDMXRI-22</a>
+    ///     Also the original ticket in AGILIS JIRA: <a href="http://www.agilis-sa.gr:8070/browse/SODIHD-1209">SODIHD-1209</a>
     /// </remarks>
     public class DataStructureXmlBuilder : MaintainableAssembler, IBuilder<DataStructureType, IDataStructureObject>
     {
-        #region Fields
+        /// <summary>
+        ///     The annotation builder
+        /// </summary>
+        private static readonly IAnnotationBuilder<IMaintainableRefObject> _annotationBuilder =
+            new CodedTimeDimensionAnnotationBuilder<AnnotationMutableCore>();
 
         /// <summary>
         ///     The attribute xml assembler.
@@ -94,22 +86,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         private readonly TimeDimensionXmlAssembler _timeDimensionXmlAssembler = new TimeDimensionXmlAssembler();
 
         /// <summary>
-        /// The annotation builder
-        /// </summary>
-        private static readonly IAnnotationBuilder<IMaintainableRefObject> _annotationBuilder = new CodedTimeDimensionAnnotationBuilder<AnnotationMutableCore>();
-
-        #endregion
-
-        #region Public Methods and Operators
-
-        /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="buildFrom">
-        /// The build from.
+        ///     The build from.
         /// </param>
         /// <returns>
-        /// The <see cref="DataStructureType"/>.
+        ///     The <see cref="DataStructureType" />.
         /// </returns>
         public virtual DataStructureType Build(IDataStructureObject buildFrom)
         {
@@ -176,12 +159,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             return builtObj;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Adds the default time dimension text format.
+        ///     Adds the default time dimension text format.
         /// </summary>
         /// <param name="buildFrom">The build from.</param>
         /// <returns>The <see cref="IDataStructureObject" />.</returns>
@@ -209,7 +188,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
                 if (timeDimension.Representation.TextFormat.TextType == null)
                 {
-                    timeDimension.Representation.TextFormat.TextType = TextType.GetFromEnum(TextEnumType.ObservationalTimePeriod);
+                    timeDimension.Representation.TextFormat.TextType =
+                        TextType.GetFromEnum(TextEnumType.ObservationalTimePeriod);
                 }
             }
 
@@ -217,21 +197,25 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        /// Normalizes the specified <paramref name="buildFrom" /> for SDMX V21.
+        ///     Normalizes the specified <paramref name="buildFrom" /> for SDMX V21.
         /// </summary>
         /// <param name="buildFrom">The original DSD.</param>
         /// <returns>
-        /// The <see cref="IDataStructureObject" />
+        ///     The <see cref="IDataStructureObject" />
         /// </returns>
         /// <remarks>
-        /// In this implementation the coded representation Time dimension is replaced with an annotation.
-        /// Convention requested by Eurostat to allow coded TimeDimensions. 
-        /// See <c>CITnet</c> JIRA ticket SDMXRI-22:
-        /// <a href="https://webgate.ec.europa.eu/CITnet/jira/browse/SDMXRI-22">SDMXRI-22</a>
-        /// Also the original ticket in AGILIS JIRA: <a href="http://www.agilis-sa.gr:8070/browse/SODIHD-1209">SODIHD-1209</a>
-        /// Also read the documentation at <c> sdmx_maintenance, 2013, QTM 2013 budget Framework Contract 60402.2012.001-2012.112 LOT2, 2013.433-SC000030-FC112Lot2-SDMX_tools_corrective_and_evolutive_maintenance-QTM, QTM-2, Deliverables </c>
-        /// CIRCABC link: <a href="https://circabc.europa.eu/w/browse/91272b61-b03a-431f-ae91-75db31e324cf">CIRCABC</a>
-        /// This is part of QTM-4/2014. 
+        ///     In this implementation the coded representation Time dimension is replaced with an annotation.
+        ///     Convention requested by Eurostat to allow coded TimeDimensions.
+        ///     See <c>CITnet</c> JIRA ticket SDMXRI-22:
+        ///     <a href="https://webgate.ec.europa.eu/CITnet/jira/browse/SDMXRI-22">SDMXRI-22</a>
+        ///     Also the original ticket in AGILIS JIRA: <a href="http://www.agilis-sa.gr:8070/browse/SODIHD-1209">SODIHD-1209</a>
+        ///     Also read the documentation at
+        ///     <c>
+        ///         sdmx_maintenance, 2013, QTM 2013 budget Framework Contract 60402.2012.001-2012.112 LOT2,
+        ///         2013.433-SC000030-FC112Lot2-SDMX_tools_corrective_and_evolutive_maintenance-QTM, QTM-2, Deliverables
+        ///     </c>
+        ///     CIRCABC link: <a href="https://circabc.europa.eu/w/browse/91272b61-b03a-431f-ae91-75db31e324cf">CIRCABC</a>
+        ///     This is part of QTM-4/2014.
         /// </remarks>
         private static IDataStructureObject NormalizeForSdmxV21(IDataStructureObject buildFrom)
         {
@@ -255,13 +239,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        /// The process attribute list.
+        ///     The process attribute list.
         /// </summary>
         /// <param name="attributeListType">
-        /// The attribute list type.
+        ///     The attribute list type.
         /// </param>
         /// <param name="attributeList">
-        /// The attribute list.
+        ///     The attribute list.
         /// </param>
         private void ProcessAttributeList(AttributeListType attributeListType, IAttributeList attributeList)
         {
@@ -279,13 +263,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        /// The process dimension list.
+        ///     The process dimension list.
         /// </summary>
         /// <param name="dimensionListType">
-        /// The dimension list type.
+        ///     The dimension list type.
         /// </param>
         /// <param name="dimensionList">
-        /// The dimension list.
+        ///     The dimension list.
         /// </param>
         private void ProcessDimensionList(DimensionListType dimensionListType, IDimensionList dimensionList)
         {
@@ -318,13 +302,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        /// The process measure list.
+        ///     The process measure list.
         /// </summary>
         /// <param name="measureListType">
-        /// The measure list type.
+        ///     The measure list type.
         /// </param>
         /// <param name="measureList">
-        /// The measure list.
+        ///     The measure list.
         /// </param>
         private void ProcessMeasureList(MeasureListType measureListType, IMeasureList measureList)
         {
@@ -336,7 +320,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 this._primaryMeasureXmlAssembler.Assemble(content, measureList.PrimaryMeasure);
             }
         }
-
-        #endregion
     }
 }

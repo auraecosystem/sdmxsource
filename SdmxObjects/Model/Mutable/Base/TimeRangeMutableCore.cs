@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="TimeRangeMutableCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
@@ -40,54 +31,46 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     using Org.Sdmxsource.Sdmx.Util.Date;
 
     /// <summary>
-    ///   The time range mutable core.
+    ///     The time range mutable core.
     /// </summary>
     [Serializable]
     public class TimeRangeMutableCore : MutableCore, ITimeRangeMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The end date.
-        /// </summary>
-        private DateTime? endDate;
-
-        /// <summary>
-        ///   The is end inclusive.
-        /// </summary>
-        private bool isEndInclusive;
-
-        /// <summary>
-        ///   The is range.
+        ///     The is range.
         /// </summary>
         private bool _isIsRange;
 
         /// <summary>
-        ///   The is start inclusive.
+        ///     The end date.
+        /// </summary>
+        private DateTime? endDate;
+
+        /// <summary>
+        ///     The is end inclusive.
+        /// </summary>
+        private bool isEndInclusive;
+
+        /// <summary>
+        ///     The is start inclusive.
         /// </summary>
         private bool isStartInclusive;
 
         /// <summary>
-        ///   The start date.
+        ///     The start date.
         /// </summary>
         private DateTime? startDate;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM IMMUTABLE OBJECT                 //////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
-        public TimeRangeMutableCore() :
-            base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TimeRange))
-        { }
+        public TimeRangeMutableCore()
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TimeRange))
+        {
+        }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="TimeRangeMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="TimeRangeMutableCore" /> class.
         /// </summary>
         /// <param name="immutable">
-        /// The immutable. 
+        ///     The immutable.
         /// </param>
         public TimeRangeMutableCore(ITimeRange immutable)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TimeRange))
@@ -112,10 +95,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="TimeRangeMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="TimeRangeMutableCore" /> class.
         /// </summary>
         /// <param name="type">
-        /// The type. 
+        ///     The type.
         /// </param>
         public TimeRangeMutableCore(TimeRangeValueType type)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TimeRange))
@@ -153,15 +136,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             this.Validate();
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATE                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets or sets the end date.
+        ///     Gets or sets the end date.
         /// </summary>
         public virtual DateTime? EndDate
         {
@@ -182,7 +158,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets a value indicating whether is end inclusive.
+        ///     Gets or sets a value indicating whether is end inclusive.
         /// </summary>
         public virtual bool IsEndInclusive
         {
@@ -198,23 +174,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets a value indicating whether is start inclusive.
-        /// </summary>
-        public virtual bool IsStartInclusive
-        {
-            get
-            {
-                return this.isStartInclusive;
-            }
-
-            set
-            {
-                this.isStartInclusive = value;
-            }
-        }
-
-        /// <summary>
-        ///   Gets or sets a value indicating whether range.
+        ///     Gets or sets a value indicating whether range.
         /// </summary>
         public virtual bool IsRange
         {
@@ -230,7 +190,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the start date.
+        ///     Gets or sets a value indicating whether is start inclusive.
+        /// </summary>
+        public virtual bool IsStartInclusive
+        {
+            get
+            {
+                return this.isStartInclusive;
+            }
+
+            set
+            {
+                this.isStartInclusive = value;
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the start date.
         /// </summary>
         public virtual DateTime? StartDate
         {
@@ -250,30 +226,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The create immutable instance.
+        ///     The create immutable instance.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <returns>
-        /// The <see cref="ITimeRange"/> . 
+        ///     The <see cref="ITimeRange" /> .
         /// </returns>
         public virtual ITimeRange CreateImmutableInstance(ISdmxStructure parent)
         {
             return new TimeRangeCore(this, parent);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
@@ -304,6 +272,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM IMMUTABLE OBJECT                 //////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATE                 //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

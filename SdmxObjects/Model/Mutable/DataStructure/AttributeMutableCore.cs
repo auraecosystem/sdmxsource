@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="AttributeMutableCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
@@ -39,49 +30,43 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 
     /// <summary>
-    ///   The attribute mutable core.
+    ///     The attribute mutable core.
     /// </summary>
     [Serializable]
     public class AttributeMutableCore : ComponentMutableCore, IAttributeMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The concept roles.
+        ///     The concept roles.
         /// </summary>
         private readonly IList<IStructureReference> _conceptRoles;
 
         /// <summary>
-        ///   The dimension reference.
+        ///     The dimension reference.
         /// </summary>
         private readonly IList<string> _dimensionReferences;
 
         /// <summary>
-        ///   The assignment status.
+        ///     The assignment status.
         /// </summary>
         private string _assignmentStatus;
 
         /// <summary>
-        ///   The attachment group.
+        ///     The attachment group.
         /// </summary>
         private string _attachmentGroup;
 
         /// <summary>
-        ///   The attachment level.
+        ///     The attachment level.
         /// </summary>
         private AttributeAttachmentLevel _attachmentLevel;
 
         /// <summary>
-        ///   The primary measure reference.
+        ///     The primary measure reference.
         /// </summary>
         private string _primaryMeasureReference;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        ///   Initializes a new instance of the <see cref="AttributeMutableCore" /> class.
+        ///     Initializes a new instance of the <see cref="AttributeMutableCore" /> class.
         /// </summary>
         public AttributeMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataAttribute))
@@ -91,10 +76,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="AttributeMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="AttributeMutableCore" /> class.
         /// </summary>
         /// <param name="objTarget">
-        /// The agencySchemeMutable target. 
+        ///     The agencySchemeMutable target.
         /// </param>
         public AttributeMutableCore(IAttributeObject objTarget)
             : base(objTarget)
@@ -115,12 +100,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets or sets the assignment status.
+        ///     Gets or sets the assignment status.
         /// </summary>
         public string AssignmentStatus
         {
@@ -136,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        ///   Gets or sets the attachment group.
+        ///     Gets or sets the attachment group.
         /// </summary>
         public string AttachmentGroup
         {
@@ -152,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        ///   Gets or sets the attachment level.
+        ///     Gets or sets the attachment level.
         /// </summary>
         public AttributeAttachmentLevel AttachmentLevel
         {
@@ -168,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        ///   Gets the concept roles.
+        ///     Gets the concept roles.
         /// </summary>
         public IList<IStructureReference> ConceptRoles
         {
@@ -179,7 +160,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        ///   Gets the dimension reference.
+        ///     Gets the dimension reference.
         /// </summary>
         public IList<string> DimensionReferences
         {
@@ -190,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        ///   Gets or sets the primary measure reference.
+        ///     Gets or sets the primary measure reference.
         /// </summary>
         public string PrimaryMeasureReference
         {
@@ -209,7 +190,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         {
             _conceptRoles.Add(structureReference);
         }
-
-        #endregion
     }
 }

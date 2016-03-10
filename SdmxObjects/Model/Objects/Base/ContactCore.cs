@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="ContactCore.cs" company="EUROSTAT">
-//   Date Created : 2013-03-11
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
@@ -39,7 +30,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
 
     using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType;
@@ -47,35 +37,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     #endregion
 
     /// <summary>
-    ///   TODO: Update summary.
+    ///     TODO: Update summary.
     /// </summary>
     public class ContactCore : SdmxObjectCore, IContact
     {
-        private readonly string id;
-
-        private readonly IList<ITextTypeWrapper> name = new List<ITextTypeWrapper>();
-
-        private readonly IList<ITextTypeWrapper> role = new List<ITextTypeWrapper>();
-
         private readonly IList<ITextTypeWrapper> departments = new List<ITextTypeWrapper>();
 
         private readonly IList<string> email = new List<string>();
 
         private readonly IList<string> fax = new List<string>();
 
+        private readonly string id;
+
+        private readonly IList<ITextTypeWrapper> name = new List<ITextTypeWrapper>();
+
+        private readonly IList<ITextTypeWrapper> role = new List<ITextTypeWrapper>();
+
         private readonly IList<string> telephone = new List<string>();
 
         private readonly IList<string> uri = new List<string>();
 
         private readonly IList<string> x400 = new List<string>();
-
-        public string Id
-        {
-            get
-            {
-                return id;
-            }
-        }
 
         public ContactCore(IContactMutableObject mutableBean)
             : this(mutableBean, null)
@@ -94,32 +76,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 this.email = new List<string>(mutableBean.Email);
             }
+
             if (mutableBean.Telephone != null)
             {
                 this.telephone = new List<string>(mutableBean.Telephone);
             }
+
             if (mutableBean.Fax != null)
             {
                 this.fax = new List<string>(mutableBean.Fax);
             }
+
             if (mutableBean.Uri != null)
             {
                 this.uri = new List<string>(mutableBean.Uri);
             }
+
             if (mutableBean.X400 != null)
             {
                 this.x400 = new List<string>(mutableBean.X400);
-            }
-        }
-
-        private void CopyTextTypes(IList<ITextTypeWrapper> copyTo, IList<ITextTypeWrapperMutableObject> mutable)
-        {
-            if (mutable != null)
-            {
-                foreach (ITextTypeWrapperMutableObject currentTextType in mutable)
-                {
-                    copyTo.Add(new TextTypeWrapperImpl(currentTextType, this));
-                }
             }
         }
 
@@ -127,13 +102,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ////////////BUILD FROM ATTRIBUTES			   ////////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         public ContactCore(
-            IList<ITextTypeWrapper> name,
-            IList<ITextTypeWrapper> role,
-            IList<ITextTypeWrapper> departments,
-            IList<string> email,
-            IList<string> fax,
-            IList<string> telephone,
-            IList<string> uri,
+            IList<ITextTypeWrapper> name, 
+            IList<ITextTypeWrapper> role, 
+            IList<ITextTypeWrapper> departments, 
+            IList<string> email, 
+            IList<string> fax, 
+            IList<string> telephone, 
+            IList<string> uri, 
             IList<string> x400)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Contact), null)
         {
@@ -141,30 +116,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 this.name = new List<ITextTypeWrapper>(name);
             }
+
             if (role != null)
             {
                 this.role = new List<ITextTypeWrapper>(role);
             }
+
             if (departments != null)
             {
                 this.departments = new List<ITextTypeWrapper>(departments);
             }
+
             if (email != null)
             {
                 this.email = new List<string>(email);
             }
+
             if (fax != null)
             {
                 this.fax = new List<string>(fax);
             }
+
             if (telephone != null)
             {
                 this.telephone = new List<string>(telephone);
             }
+
             if (uri != null)
             {
                 this.uri = new List<string>(uri);
             }
+
             if (x400 != null)
             {
                 this.x400 = new List<string>(x400);
@@ -184,14 +166,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     departments.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                 }
             }
+
             if (ObjectUtil.ValidCollection(contactType.Email))
             {
                 email = new List<string>(contactType.Email);
             }
+
             if (ObjectUtil.ValidCollection(contactType.Fax))
             {
                 fax = new List<string>(contactType.Fax);
             }
+
             if (ObjectUtil.ValidCollection(contactType.Name))
             {
                 foreach (Name tt in contactType.Name)
@@ -199,6 +184,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     name.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                 }
             }
+
             if (ObjectUtil.ValidCollection(contactType.Role))
             {
                 foreach (TextType tt in contactType.Role)
@@ -206,14 +192,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     role.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                 }
             }
+
             if (ObjectUtil.ValidCollection(contactType.Telephone))
             {
                 telephone = new List<string>(contactType.Telephone);
             }
+
             if (ObjectUtil.ValidCollection(contactType.URI))
             {
                 uri = new List<string>(contactType.URI.Select(x => x.ToString()).ToList());
             }
+
             if (ObjectUtil.ValidCollection(contactType.X400))
             {
                 x400 = new List<string>(contactType.X400);
@@ -233,14 +222,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     departments.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                 }
             }
+
             if (ObjectUtil.ValidCollection(contactType.Email))
             {
                 email = new List<string>(contactType.Email);
             }
+
             if (ObjectUtil.ValidCollection(contactType.Fax))
             {
                 fax = new List<string>(contactType.Fax);
             }
+
             if (ObjectUtil.ValidCollection(contactType.Name))
             {
                 foreach (Name tt in contactType.Name)
@@ -248,6 +240,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     name.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                 }
             }
+
             if (ObjectUtil.ValidCollection(contactType.Role))
             {
                 foreach (TextType tt in contactType.Role)
@@ -255,14 +248,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     role.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                 }
             }
+
             if (ObjectUtil.ValidCollection(contactType.Telephone))
             {
                 telephone = new List<string>(contactType.Telephone);
             }
+
             if (ObjectUtil.ValidCollection(contactType.URI))
             {
                 uri = new List<string>(contactType.URI.Select(x => x.ToString()).ToList());
             }
+
             if (ObjectUtil.ValidCollection(contactType.X400))
             {
                 x400 = new List<string>(contactType.X400);
@@ -272,58 +268,65 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM V2.0 SCHEMA			///////////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-        public ContactCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.message.ContactType contactType)
+        public ContactCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.ContactType contactType)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Contact), null)
         {
             if (ObjectUtil.ValidCollection(contactType.Department))
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType tt in contactType.Department)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType tt in contactType.Department)
                 {
-                   // Only add departments that are non-null
+                    // Only add departments that are non-null
                     if (ObjectUtil.ValidString(tt.TypedValue))
                     {
                         departments.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                     }
                 }
             }
+
             if (ObjectUtil.ValidCollection(contactType.Email))
             {
                 email = new List<string>(contactType.Email);
             }
+
             if (ObjectUtil.ValidCollection(contactType.Fax))
             {
                 fax = new List<string>(contactType.Fax);
             }
+
             if (ObjectUtil.ValidCollection(contactType.Name))
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType tt in contactType.Name)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType tt in contactType.Name)
                 {
-                   // Only add names that are non-null
-			  	   if (ObjectUtil.ValidString(tt.TypedValue))
-                   {
-                      name.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
-                   }
+                    // Only add names that are non-null
+                    if (ObjectUtil.ValidString(tt.TypedValue))
+                    {
+                        name.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
+                    }
                 }
             }
+
             if (ObjectUtil.ValidCollection(contactType.Role))
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType tt in contactType.Role)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType tt in contactType.Role)
                 {
                     // Only add roles that are non-null 
                     if (ObjectUtil.ValidString(tt.TypedValue))
                     {
-                      role.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
+                        role.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                     }
                 }
             }
+
             if (ObjectUtil.ValidCollection(contactType.Telephone))
             {
                 telephone = new List<string>(contactType.Telephone);
             }
+
             if (ObjectUtil.ValidCollection(contactType.URI))
             {
                 uri = new List<string>(contactType.URI.Select(x => x.ToString()).ToList());
             }
+
             if (ObjectUtil.ValidCollection(contactType.X400))
             {
                 x400 = new List<string>(contactType.X400);
@@ -338,87 +341,60 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             if (ObjectUtil.ValidCollection(contactType.Department))
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType tt in contactType.Department)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType tt in contactType.Department)
                 {
                     departments.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                 }
             }
+
             if (ObjectUtil.ValidCollection(contactType.Email))
             {
                 email = new List<string>(contactType.Email);
             }
+
             if (ObjectUtil.ValidCollection(contactType.Fax))
             {
                 fax = new List<string>(contactType.Fax);
             }
+
             if (ObjectUtil.ValidCollection(contactType.Name))
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType tt in contactType.Name)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType tt in contactType.Name)
                 {
                     name.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                 }
             }
+
             if (ObjectUtil.ValidCollection(contactType.Role))
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType tt in contactType.Role)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType tt in contactType.Role)
                 {
                     role.Add(new TextTypeWrapperImpl(tt.lang, tt.TypedValue, null));
                 }
             }
+
             if (ObjectUtil.ValidCollection(contactType.Telephone))
             {
                 telephone = new List<string>(contactType.Telephone);
             }
+
             if (ObjectUtil.ValidCollection(contactType.URI))
             {
                 uri = new List<string>(contactType.URI.Select(x => x.ToString()).ToList());
             }
+
             if (ObjectUtil.ValidCollection(contactType.X400))
             {
                 x400 = new List<string>(contactType.X400);
             }
         }
 
-        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
+        public IList<ITextTypeWrapper> Departments
         {
-            var contact = sdmxObject as IContact;
-            if (contact != null)
+            get
             {
-                if (!base.Equivalent(contact.Departments, this.departments, includeFinalProperties))
-                {
-                    return false;
-                }
-                if (!base.Equivalent(contact.Name, this.name, includeFinalProperties))
-                {
-                    return false;
-                }
-                if (!base.Equivalent(contact.Role, this.role, includeFinalProperties))
-                {
-                    return false;
-                }
-                if (!ObjectUtil.Equivalent(contact.Email, this.email))
-                {
-                    return false;
-                }
-                if (!ObjectUtil.Equivalent(contact.Fax, this.fax))
-                {
-                    return false;
-                }
-                if (!ObjectUtil.Equivalent(contact.Uri, this.uri))
-                {
-                    return false;
-                }
-                if (!ObjectUtil.Equivalent(contact.X400, this.x400))
-                {
-                    return false;
-                }
-                if (!ObjectUtil.Equivalent(contact.Telephone, this.telephone))
-                {
-                    return false;
-                }
-                return true;
+                return new List<ITextTypeWrapper>(departments);
             }
-            return false;
         }
 
         public IList<string> Email
@@ -426,6 +402,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             get
             {
                 return new List<string>(email);
+            }
+        }
+
+        public IList<string> Fax
+        {
+            get
+            {
+                return new List<string>(fax);
+            }
+        }
+
+        public string Id
+        {
+            get
+            {
+                return id;
             }
         }
 
@@ -442,19 +434,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             get
             {
                 return new List<ITextTypeWrapper>(role);
-            }
-        }
-
-        public IList<ITextTypeWrapper> Departments
-        {
-            get { return new List<ITextTypeWrapper>(departments); }
-        }
-
-        public IList<string> Fax
-        {
-            get
-            {
-                return new List<string>(fax);
             }
         }
 
@@ -481,21 +460,79 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return new List<string>(x400);
             }
         }
-        #region Methods
 
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-       ////////////COMPOSITES				 //////////////////////////////////////////////////
-       ///////////////////////////////////////////////////////////////////////////////////////////////////	
-
-	    protected override ISet<ISdmxObject> GetCompositesInternal()
+        public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-		  ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
-	      base.AddToCompositeSet(name, composites);
-	      base.AddToCompositeSet(role, composites);
-	      base.AddToCompositeSet(departments, composites);
-	      return composites;
-	    }
+            var contact = sdmxObject as IContact;
+            if (contact != null)
+            {
+                if (!this.Equivalent(contact.Departments, this.departments, includeFinalProperties))
+                {
+                    return false;
+                }
 
-        #endregion
+                if (!this.Equivalent(contact.Name, this.name, includeFinalProperties))
+                {
+                    return false;
+                }
+
+                if (!this.Equivalent(contact.Role, this.role, includeFinalProperties))
+                {
+                    return false;
+                }
+
+                if (!ObjectUtil.Equivalent(contact.Email, this.email))
+                {
+                    return false;
+                }
+
+                if (!ObjectUtil.Equivalent(contact.Fax, this.fax))
+                {
+                    return false;
+                }
+
+                if (!ObjectUtil.Equivalent(contact.Uri, this.uri))
+                {
+                    return false;
+                }
+
+                if (!ObjectUtil.Equivalent(contact.X400, this.x400))
+                {
+                    return false;
+                }
+
+                if (!ObjectUtil.Equivalent(contact.Telephone, this.telephone))
+                {
+                    return false;
+                }
+
+                return true;
+            }
+
+            return false;
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES				 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////	
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
+            this.AddToCompositeSet(name, composites);
+            this.AddToCompositeSet(role, composites);
+            this.AddToCompositeSet(departments, composites);
+            return composites;
+        }
+
+        private void CopyTextTypes(IList<ITextTypeWrapper> copyTo, IList<ITextTypeWrapperMutableObject> mutable)
+        {
+            if (mutable != null)
+            {
+                foreach (ITextTypeWrapperMutableObject currentTextType in mutable)
+                {
+                    copyTo.Add(new TextTypeWrapperImpl(currentTextType, this));
+                }
+            }
+        }
     }
 }

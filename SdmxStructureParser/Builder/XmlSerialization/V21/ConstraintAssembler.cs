@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="ConstraintAssembler.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
@@ -43,16 +34,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     /// </summary>
     public class ConstraintAssembler : MaintainableAssembler, IAssembler<ConstraintType, IConstraintObject>
     {
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The assemble.
+        ///     The assemble.
         /// </summary>
         /// <param name="assembleInto">
-        /// The assemble into.
+        ///     The assemble into.
         /// </param>
         /// <param name="assembleFrom">
-        /// The assemble from.
+        ///     The assemble from.
         /// </param>
         public virtual void Assemble(ConstraintType assembleInto, IConstraintObject assembleFrom)
         {
@@ -104,25 +93,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                     metadataType = new MetadataKeySetType();
                     assembleInto.MetadataKeySet.Add(metadataType);
                 }
+
                 BuildDataKeySet(metadataType, assembleFrom.ExcludedMetadataKeys, false);
             }
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Build <paramref name="outputKeySetType"/> from <paramref name="input"/>.
+        ///     Build <paramref name="outputKeySetType" /> from <paramref name="input" />.
         /// </summary>
         /// <param name="outputKeySetType">
-        /// The output key set type.
+        ///     The output key set type.
         /// </param>
         /// <param name="input">
-        /// The input.
+        ///     The input.
         /// </param>
         /// <param name="included">
-        /// The included.
+        ///     The included.
         /// </param>
         private static void BuildDataKeySet(KeySetType outputKeySetType, IConstraintDataKeySet input, bool included)
         {
@@ -147,13 +133,95 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        /// Build constraint attachment.
+        ///     Adds constraint attachment.
         /// </summary>
         /// <param name="type">
-        /// The type.
+        ///     The constraint attachment type.
+        /// </param>
+        /// <param name="attachedTo">
+        ///     The type of the destination to attach to.
+        /// </param>
+        /// <param name="attachment">
+        ///     The attachment.
+        /// </param>
+        private void AddAttachment(
+            ConstraintAttachmentType type, 
+            SdmxStructureEnumType attachedTo, 
+            ICrossReference attachment)
+        {
+            switch (attachedTo)
+            {
+                case SdmxStructureEnumType.DataProvider:
+                    {
+                        var dataStructure = new DataProviderReferenceType();
+                        type.DataProvider = dataStructure;
+                        var refBaseType = new DataProviderRefType();
+                        dataStructure.SetTypedRef(refBaseType);
+                        this.SetReference(refBaseType, attachment);
+                    }
+
+                    break;
+                case SdmxStructureEnumType.Dsd:
+                    {
+                        var dataStructure = new DataStructureReferenceType();
+                        type.DataStructure.Add(dataStructure);
+                        var refBaseType = new DataStructureRefType();
+                        dataStructure.SetTypedRef(refBaseType);
+                        this.SetReference(refBaseType, attachment);
+                    }
+
+                    break;
+                case SdmxStructureEnumType.Msd:
+                    {
+                        var dataStructure = new MetadataStructureReferenceType();
+                        type.MetadataStructure.Add(dataStructure);
+                        var refBaseType = new MetadataStructureRefType();
+                        dataStructure.SetTypedRef(refBaseType);
+                        this.SetReference(refBaseType, attachment);
+                    }
+
+                    break;
+                case SdmxStructureEnumType.Dataflow:
+                    {
+                        var dataStructure = new DataflowReferenceType();
+                        type.Dataflow.Add(dataStructure);
+                        var refBaseType = new DataflowRefType();
+                        dataStructure.SetTypedRef(refBaseType);
+                        this.SetReference(refBaseType, attachment);
+                    }
+
+                    break;
+                case SdmxStructureEnumType.MetadataFlow:
+                    {
+                        var dataStructure = new MetadataflowReferenceType();
+                        type.Metadataflow.Add(dataStructure);
+                        var refBaseType = new MetadataflowRefType();
+                        dataStructure.SetTypedRef(refBaseType);
+                        this.SetReference(refBaseType, attachment);
+                    }
+
+                    break;
+                case SdmxStructureEnumType.ProvisionAgreement:
+                    {
+                        var dataStructure = new ProvisionAgreementReferenceType();
+                        type.ProvisionAgreement.Add(dataStructure);
+                        var refBaseType = new ProvisionAgreementRefType();
+                        dataStructure.SetTypedRef(refBaseType);
+                        this.SetReference(refBaseType, attachment);
+                    }
+
+                    break;
+            }
+        }
+
+        /// <summary>
+        ///     Build constraint attachment.
+        /// </summary>
+        /// <param name="type">
+        ///     The type.
         /// </param>
         /// <param name="bean">
-        /// The bean.
+        ///     The bean.
         /// </param>
         private void BuildConstraintAttachment(ConstraintAttachmentType type, IConstraintAttachment bean)
         {
@@ -262,89 +330,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                     default:
                         continue;
                 }
+
                 AddAttachment(type, attached, attachment);
             }
         }
-
-        /// <summary>
-        /// Adds constraint attachment.
-        /// </summary>
-        /// <param name="type">
-        /// The constraint attachment type.
-        /// </param>
-        /// <param name="attachedTo">
-        /// The type of the destination to attach to.
-        /// </param>
-        /// <param name="attachment">
-        /// The attachment.
-        /// </param>
-        private void AddAttachment(ConstraintAttachmentType type, SdmxStructureEnumType attachedTo, ICrossReference attachment)
-        {
-            switch (attachedTo)
-            {
-                case SdmxStructureEnumType.DataProvider:
-                    {
-                        var dataStructure = new DataProviderReferenceType();
-                        type.DataProvider = dataStructure;
-                        var refBaseType = new DataProviderRefType();
-                        dataStructure.SetTypedRef(refBaseType);
-                        this.SetReference(refBaseType, attachment);
-                    }
-
-                    break;
-                case SdmxStructureEnumType.Dsd:
-                    {
-                        var dataStructure = new DataStructureReferenceType();
-                        type.DataStructure.Add(dataStructure);
-                        var refBaseType = new DataStructureRefType();
-                        dataStructure.SetTypedRef(refBaseType);
-                        this.SetReference(refBaseType, attachment);
-                    }
-
-                    break;
-                case SdmxStructureEnumType.Msd:
-                    {
-                        var dataStructure = new MetadataStructureReferenceType();
-                        type.MetadataStructure.Add(dataStructure);
-                        var refBaseType = new MetadataStructureRefType();
-                        dataStructure.SetTypedRef(refBaseType);
-                        this.SetReference(refBaseType, attachment);
-                    }
-
-                    break;
-                case SdmxStructureEnumType.Dataflow:
-                    {
-                        var dataStructure = new DataflowReferenceType();
-                        type.Dataflow.Add(dataStructure);
-                        var refBaseType = new DataflowRefType();
-                        dataStructure.SetTypedRef(refBaseType);
-                        this.SetReference(refBaseType, attachment);
-                    }
-
-                    break;
-                case SdmxStructureEnumType.MetadataFlow:
-                    {
-                        var dataStructure = new MetadataflowReferenceType();
-                        type.Metadataflow.Add(dataStructure);
-                        var refBaseType = new MetadataflowRefType();
-                        dataStructure.SetTypedRef(refBaseType);
-                        this.SetReference(refBaseType, attachment);
-                    }
-
-                    break;
-                case SdmxStructureEnumType.ProvisionAgreement:
-                    {
-                        var dataStructure = new ProvisionAgreementReferenceType();
-                        type.ProvisionAgreement.Add(dataStructure);
-                        var refBaseType = new ProvisionAgreementRefType();
-                        dataStructure.SetTypedRef(refBaseType);
-                        this.SetReference(refBaseType, attachment);
-                    }
-
-                    break;
-            }
-        }
-
-        #endregion
     }
 }

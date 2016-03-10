@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="LevelMutableCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
@@ -38,29 +29,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 
     /// <summary>
-    ///   The level mutable core.
+    ///     The level mutable core.
     /// </summary>
     [Serializable]
     public class LevelMutableCore : NameableMutableCore, ILevelMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The child level.
+        ///     The child level.
         /// </summary>
         private ILevelMutableObject childLevel;
 
         /// <summary>
-        ///   The coding format.
+        ///     The coding format.
         /// </summary>
         private ITextFormatMutableObject codingFormat;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        ///   Initializes a new instance of the <see cref="LevelMutableCore" /> class.
+        ///     Initializes a new instance of the <see cref="LevelMutableCore" /> class.
         /// </summary>
         public LevelMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Level))
@@ -68,10 +53,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="LevelMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="LevelMutableCore" /> class.
         /// </summary>
         /// <param name="level">
-        /// The level. 
+        ///     The level.
         /// </param>
         public LevelMutableCore(ILevelObject level)
             : base(level)
@@ -87,12 +72,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets or sets the child level.
+        ///     Gets or sets the child level.
         /// </summary>
         public virtual ILevelMutableObject ChildLevel
         {
@@ -108,7 +89,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         }
 
         /// <summary>
-        ///   Gets or sets the coding format.
+        ///     Gets or sets the coding format.
         /// </summary>
         public virtual ITextFormatMutableObject CodingFormat
         {
@@ -122,7 +103,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
                 this.codingFormat = value;
             }
         }
-
-        #endregion
     }
 }

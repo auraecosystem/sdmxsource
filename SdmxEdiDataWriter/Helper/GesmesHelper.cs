@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="GesmesHelper.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxEdiParser.
-// 
-//     SdmxEdiParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxEdiParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxEdiParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxEdiDataWriter.Helper
@@ -34,7 +25,6 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
     using System.IO;
     using System.Text;
 
-    using Estat.Sri.SdmxEdiDataWriter.Constants;
     using Estat.Sri.SdmxXmlConstants;
 
     using Org.Sdmxsource.Sdmx.EdiParser.Constants;
@@ -45,8 +35,6 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
     /// </summary>
     internal static class GesmesHelper
     {
-        #region Public Properties
-
         /// <summary>
         ///     Gets a new random temporary path of a directory under <see cref="Path.GetTempPath" />
         /// </summary>
@@ -64,33 +52,26 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
             }
         }
 
-        #endregion
-
-        /*
         /// <summary>
-        /// This field stores the regular expression used to "convert" the sdmx-ml period to gesmes/ts
-        /// </summary>
-        private static readonly Regex _removeExtraCharactersFromPeriod = new Regex("[WQTB\\-]");
-*/
-        #region Public Methods and Operators
-
-        /// <summary>
-        /// Write a ARR segment to the specified <paramref name="arr"/> buffer
+        ///     Write a ARR segment to the specified <paramref name="arr" /> buffer
         /// </summary>
         /// <param name="arr">
-        /// The Buffer
+        ///     The Buffer
         /// </param>
         /// <param name="lastDimensionPosition">
-        /// The last dimension position. Use -1 for non attribute usage. Else enter the last dimension position. See SDMX-EDI ARR segment (attribute section) description
+        ///     The last dimension position. Use -1 for non attribute usage. Else enter the last dimension position. See SDMX-EDI
+        ///     ARR segment (attribute section) description
         /// </param>
         /// <param name="arrayCellData">
-        /// The ARR segment body. It will not escape it
+        ///     The ARR segment body. It will not escape it
         /// </param>
         /// <returns>
-        /// The <see cref="StringBuilder"/> provided at <paramref name="arr"/>
+        ///     The <see cref="StringBuilder" /> provided at <paramref name="arr" />
         /// </returns>
         public static StringBuilder ArrSegment(
-            StringBuilder arr, int lastDimensionPosition, params string[] arrayCellData)
+            StringBuilder arr, 
+            int lastDimensionPosition, 
+            params string[] arrayCellData)
         {
             string lastPos = lastDimensionPosition > -1
                                  ? lastDimensionPosition.ToString(CultureInfo.InvariantCulture)
@@ -99,24 +80,23 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
             if (arrayCellData.Length > 0)
             {
                 arr.Append(EdiConstants.Plus)
-                   .Append(
-                       string.Join(EdiConstants.Colon.ToString(CultureInfo.InvariantCulture), arrayCellData));
+                    .Append(string.Join(EdiConstants.Colon.ToString(CultureInfo.InvariantCulture), arrayCellData));
             }
 
             return EndSegment(arr);
         }
 
         /// <summary>
-        /// Write a ARR segment to the specified <paramref name="arr"/> buffer
+        ///     Write a ARR segment to the specified <paramref name="arr" /> buffer
         /// </summary>
         /// <param name="arr">
-        /// The Buffer
+        ///     The Buffer
         /// </param>
         /// <param name="arrayCellData">
-        /// The ARR segment body. It will not escape it
+        ///     The ARR segment body. It will not escape it
         /// </param>
         /// <returns>
-        /// The <see cref="StringBuilder"/> provided at <paramref name="arr"/>
+        ///     The <see cref="StringBuilder" /> provided at <paramref name="arr" />
         /// </returns>
         public static StringBuilder ArrSegment(StringBuilder arr, params string[] arrayCellData)
         {
@@ -124,13 +104,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         }
 
         /// <summary>
-        /// Write a ARR segment to new buffer
+        ///     Write a ARR segment to new buffer
         /// </summary>
         /// <param name="arrayCellData">
-        /// The ARR segment body. It will not escape it
+        ///     The ARR segment body. It will not escape it
         /// </param>
         /// <returns>
-        /// The new buffer
+        ///     The new buffer
         /// </returns>
         public static StringBuilder ArrSegment(params string[] arrayCellData)
         {
@@ -138,19 +118,19 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         }
 
         /// <summary>
-        /// Append to <paramref name="buffer"/> the IDE+Z10+.. and CDV+ segments
+        ///     Append to <paramref name="buffer" /> the IDE+Z10+.. and CDV+ segments
         /// </summary>
         /// <param name="buffer">
-        /// The buffer.
+        ///     The buffer.
         /// </param>
         /// <param name="name">
-        /// The name.
+        ///     The name.
         /// </param>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <returns>
-        /// The number of segments added
+        ///     The number of segments added
         /// </returns>
         public static int CodedAttribute(StringBuilder buffer, string name, string value)
         {
@@ -166,26 +146,28 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         }
 
         /// <summary>
-        /// Method that escapes EDIFACT special characters with a question mark.
+        ///     Method that escapes EDIFACT special characters with a question mark.
         /// </summary>
         /// <param name="text">
-        /// The input text
+        ///     The input text
         /// </param>
         /// <returns>
-        /// The input text with all colons, question marks, single quotes and plus signs prefixed with a question mark
+        ///     The input text with all colons, question marks, single quotes and plus signs prefixed with a question mark
         /// </returns>
         public static string EdiEscape(string text)
         {
             // NOTE GesmesConstants.EscapeChar must be first!!!
             var specialChars = new[]
                                    {
-                                       EdiConstants.EscapeChar, EdiConstants.Colon, 
-                                       EdiConstants.EndTag, EdiConstants.Plus
+                                       EdiConstants.EscapeChar, EdiConstants.Colon, EdiConstants.EndTag, EdiConstants.Plus
                                    };
             foreach (var specialChar in specialChars)
             {
                 string replacement = string.Format(
-                    CultureInfo.InvariantCulture, "{0}{1}", EdiConstants.EscapeChar, specialChar);
+                    CultureInfo.InvariantCulture, 
+                    "{0}{1}", 
+                    EdiConstants.EscapeChar, 
+                    specialChar);
                 text = text.Replace(specialChar, replacement);
             }
 
@@ -193,14 +175,14 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         }
 
         /// <summary>
-        /// End segment and append a line
+        ///     End segment and append a line
         /// </summary>
         /// <param name="segment">
-        /// The Buffer
+        ///     The Buffer
         /// </param>
         /// <returns>
-        /// <paramref name="segment"/>
-        ///     The <see cref="StringBuilder"/> provided at <paramref name="segment"/>
+        ///     <paramref name="segment" />
+        ///     The <see cref="StringBuilder" /> provided at <paramref name="segment" />
         /// </returns>
         public static StringBuilder EndSegment(StringBuilder segment)
         {
@@ -208,16 +190,16 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         }
 
         /// <summary>
-        /// Getter that returns the GESMES/TS correct observation value. E.g. if it is null or empty then return a
-        ///     <see cref="EdiConstants.MissingVal"/>
+        ///     Getter that returns the GESMES/TS correct observation value. E.g. if it is null or empty then return a
+        ///     <see cref="EdiConstants.MissingVal" />
         ///     character
         ///     else the observation value as it is
         /// </summary>
         /// <param name="p">
-        /// The observation value
+        ///     The observation value
         /// </param>
         /// <returns>
-        /// The observation value or "-"
+        ///     The observation value or "-"
         /// </returns>
         public static string GetObsValue(string p)
         {
@@ -225,18 +207,18 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         }
 
         /// <summary>
-        /// Getter that returns the GESMES/TS correct observation value. E.g. if it is null or empty then return the
-        ///     <paramref name="defaultObs"/>
+        ///     Getter that returns the GESMES/TS correct observation value. E.g. if it is null or empty then return the
+        ///     <paramref name="defaultObs" />
         ///     else the observation value as it is
         /// </summary>
         /// <param name="p">
-        /// The observation value
+        ///     The observation value
         /// </param>
         /// <param name="defaultObs">
-        /// The default observation
+        ///     The default observation
         /// </param>
         /// <returns>
-        /// The observation value or <paramref name="defaultObs"/>
+        ///     The observation value or <paramref name="defaultObs" />
         /// </returns>
         public static string GetObsValue(string p, string defaultObs)
         {
@@ -244,13 +226,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         }
 
         /// <summary>
-        /// Method that converts the given the SDMX-ML period to GESMES/TS
+        ///     Method that converts the given the SDMX-ML period to GESMES/TS
         /// </summary>
         /// <param name="timeDimensionValue">
-        /// The SDMX-ML time, the value of the time dimension
+        ///     The SDMX-ML time, the value of the time dimension
         /// </param>
         /// <returns>
-        /// The GESMES compatible period
+        ///     The GESMES compatible period
         /// </returns>
         public static string GetPeriodValue(string timeDimensionValue)
         {
@@ -292,13 +274,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         }
 
         /// <summary>
-        /// Get the code (number) as string of the specified <paramref name="periodCode"/>
+        ///     Get the code (number) as string of the specified <paramref name="periodCode" />
         /// </summary>
         /// <param name="periodCode">
-        /// The <see cref="EdiTimeFormat"/>
+        ///     The <see cref="EdiTimeFormat" />
         /// </param>
         /// <returns>
-        /// The code (number) as string of the specified <paramref name="periodCode"/>
+        ///     The code (number) as string of the specified <paramref name="periodCode" />
         /// </returns>
         public static string GetTimeFormatCode(EdiTimeFormat periodCode)
         {
@@ -306,13 +288,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         }
 
         /// <summary>
-        /// Get the code (number) as string of the specified <paramref name="periodCode"/>
+        ///     Get the code (number) as string of the specified <paramref name="periodCode" />
         /// </summary>
         /// <param name="periodCode">
-        /// The <see cref="EdiTimeFormat"/>
+        ///     The <see cref="EdiTimeFormat" />
         /// </param>
         /// <returns>
-        /// The code (number) as string of the specified <paramref name="periodCode"/>
+        ///     The code (number) as string of the specified <paramref name="periodCode" />
         /// </returns>
         public static string GetTimeFormatCode(int periodCode)
         {
@@ -320,19 +302,19 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         }
 
         /// <summary>
-        /// Append to <paramref name="buffer"/> the IDE+Z.. segment
+        ///     Append to <paramref name="buffer" /> the IDE+Z.. segment
         /// </summary>
         /// <param name="buffer">
-        /// The buffer.
+        ///     The buffer.
         /// </param>
         /// <param name="type">
-        /// The type.
+        ///     The type.
         /// </param>
         /// <param name="name">
-        /// The name.
+        ///     The name.
         /// </param>
         /// <returns>
-        /// The number of segments added
+        ///     The number of segments added
         /// </returns>
         public static int IdeAttributeSegment(StringBuilder buffer, string type, string name)
         {
@@ -342,16 +324,16 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         }
 
         /// <summary>
-        /// Start a segment and write it to the <paramref name="segment"/> buffer
+        ///     Start a segment and write it to the <paramref name="segment" /> buffer
         /// </summary>
         /// <param name="segment">
-        /// The Buffer
+        ///     The Buffer
         /// </param>
         /// <param name="tag">
-        /// The segment tag
+        ///     The segment tag
         /// </param>
         /// <returns>
-        /// The <see cref="StringBuilder"/> provided with <paramref name="segment"/>
+        ///     The <see cref="StringBuilder" /> provided with <paramref name="segment" />
         /// </returns>
         public static StringBuilder StartSegment(StringBuilder segment, string tag)
         {
@@ -359,16 +341,16 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         }
 
         /// <summary>
-        /// Method that removes from text, the characters that exceeds the max size
+        ///     Method that removes from text, the characters that exceeds the max size
         /// </summary>
         /// <param name="text">
-        /// The input text
+        ///     The input text
         /// </param>
         /// <param name="maxSize">
-        /// The maximum size
+        ///     The maximum size
         /// </param>
         /// <returns>
-        /// The text with max length = max size
+        ///     The text with max length = max size
         /// </returns>
         public static string TrimExtraText(string text, int maxSize)
         {
@@ -381,19 +363,19 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
         }
 
         /// <summary>
-        /// Append to <paramref name="buffer"/> the IDE+Z11+.. and FTX+ segments
+        ///     Append to <paramref name="buffer" /> the IDE+Z11+.. and FTX+ segments
         /// </summary>
         /// <param name="buffer">
-        /// The buffer.
+        ///     The buffer.
         /// </param>
         /// <param name="name">
-        /// The name.
+        ///     The name.
         /// </param>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <returns>
-        /// The number of segments added
+        ///     The number of segments added
         /// </returns>
         public static int UncodedAttribute(StringBuilder buffer, string name, string value)
         {
@@ -416,7 +398,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
                     string componentValue =
                         EdiEscape(
                             ftxValue.Substring(
-                                component, Math.Min(EdiConstants.MaxFtxComponent, ftxValue.Length - component)));
+                                component, 
+                                Math.Min(EdiConstants.MaxFtxComponent, ftxValue.Length - component)));
                     buffer.AppendFormat(EdiConstants.ComponentColonFormat, componentValue);
                 }
 
@@ -428,27 +411,29 @@ namespace Estat.Sri.SdmxEdiDataWriter.Helper
             return segmentCount;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Write a ARR segment to new buffer
+        ///     Write a ARR segment to new buffer
         /// </summary>
         /// <param name="lastDimensionPosition">
-        /// The last dimension position. Use -1 for non attribute usage. Else enter the last dimension position. See SDMX-EDI ARR segment (attribute section) description
+        ///     The last dimension position. Use -1 for non attribute usage. Else enter the last dimension position. See SDMX-EDI
+        ///     ARR segment (attribute section) description
         /// </param>
         /// <param name="arrayCellData">
-        /// The ARR segment body. It will not escape it
+        ///     The ARR segment body. It will not escape it
         /// </param>
         /// <returns>
-        /// The new buffer
+        ///     The new buffer
         /// </returns>
         private static StringBuilder ArrSegment(int lastDimensionPosition, params string[] arrayCellData)
         {
             return ArrSegment(new StringBuilder(), lastDimensionPosition, arrayCellData);
         }
 
-        #endregion
+        /*
+        /// <summary>
+        /// This field stores the regular expression used to "convert" the sdmx-ml period to gesmes/ts
+        /// </summary>
+        private static readonly Regex _removeExtraCharactersFromPeriod = new Regex("[WQTB\\-]");
+*/
     }
 }

@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="CategoryMapCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
@@ -32,7 +23,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using System;
     using System.Collections.Generic;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
@@ -44,42 +35,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using CategoryMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.CategoryMapType;
 
     /// <summary>
-    ///   The category map core.
+    ///     The category map core.
     /// </summary>
     [Serializable]
     public class CategoryMapCore : SdmxStructureCore, ICategoryMap
     {
-        #region Fields
-
         /// <summary>
-        ///   The alias.
+        ///     The alias.
         /// </summary>
         private readonly string alias;
 
         /// <summary>
-        ///   The source id.
+        ///     The source id.
         /// </summary>
         private readonly IList<string> sourceId;
 
         /// <summary>
-        ///   The target id.
+        ///     The target id.
         /// </summary>
         private readonly IList<string> targetId;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategoryMapCore"/> class.
+        ///     Initializes a new instance of the <see cref="CategoryMapCore" /> class.
         /// </summary>
-        /// <param name="categoryMapMutable"> Category Map object
+        /// <param name="categoryMapMutable">
+        ///     Category Map object
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         protected internal CategoryMapCore(ICategoryMapMutableObject categoryMapMutable, ISdmxStructure parent)
             : base(categoryMapMutable, parent)
@@ -105,13 +88,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategoryMapCore"/> class.
+        ///     Initializes a new instance of the <see cref="CategoryMapCore" /> class.
         /// </summary>
         /// <param name="catType">
-        /// The cat type. 
+        ///     The cat type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         protected internal CategoryMapCore(CategoryMapType catType, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryMap), parent)
@@ -128,16 +111,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategoryMapCore"/> class.
+        ///     Initializes a new instance of the <see cref="CategoryMapCore" /> class.
         /// </summary>
         /// <param name="catType">
-        /// The cat type. 
+        ///     The cat type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         protected internal CategoryMapCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.CategoryMapType catType, ISdmxStructure parent)
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategoryMapType catType, 
+            ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryMap), parent)
         {
             this.sourceId = new List<string>();
@@ -148,12 +132,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             this.Validate();
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the alias.
+        ///     Gets the alias.
         /// </summary>
         public virtual string Alias
         {
@@ -164,7 +144,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         }
 
         /// <summary>
-        ///   Gets the source id.
+        ///     Gets the source id.
         /// </summary>
         public virtual IList<string> SourceId
         {
@@ -175,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         }
 
         /// <summary>
-        ///   Gets the target id.
+        ///     Gets the target id.
         /// </summary>
         public virtual IList<string> TargetId
         {
@@ -185,23 +165,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ICategoryMap)sdmxObject;
@@ -226,39 +206,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             return false;
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
-
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void Validate()
         {
             if (this.sourceId == null)
             {
-                throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredElement, "CategoryMap", "CategoryID");
+                throw new SdmxSemmanticException(
+                    ExceptionCode.ObjectMissingRequiredElement, 
+                    "CategoryMap", 
+                    "CategoryID");
             }
 
             if (this.targetId == null)
             {
                 throw new SdmxSemmanticException(
-                    ExceptionCode.ObjectMissingRequiredElement, "CategoryMap", "TargetCategoryID");
+                    ExceptionCode.ObjectMissingRequiredElement, 
+                    "CategoryMap", 
+                    "TargetCategoryID");
             }
         }
 
         /// <summary>
-        /// The populate category id list.
+        ///     The populate category id list.
         /// </summary>
         /// <param name="catIdList">
-        /// The cat id list. 
+        ///     The cat id list.
         /// </param>
         /// <param name="currentIdType">
-        /// The current id type. 
+        ///     The current id type.
         /// </param>
         private static void PopulateCategoryIdList(ICollection<string> catIdList, CategoryIDType currentIdType)
         {
@@ -270,6 +248,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

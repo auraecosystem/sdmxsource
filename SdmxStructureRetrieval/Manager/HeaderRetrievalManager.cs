@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="HeaderRetrievalManager.cs" company="EUROSTAT">
-//   Date Created : 2014-03-25
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureRetrieval.
-// 
-//     SdmxStructureRetrieval is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureRetrieval is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureRetrieval.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
@@ -43,21 +34,30 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
         private string _senderId = "unknown";
 
         /// <summary>
-        /// Gets and sets the sender id.
-        /// </summary>
-        public string SenderId
-        {
-            get { return _senderId; }
-            set { _senderId = value; }
-        }
-
-        /// <summary>
         ///     Gets the header object
         /// </summary>
         public IHeader Header
         {
-            get { return new HeaderImpl("IDREF" + Guid.NewGuid().ToString(), _senderId); }
+            get
+            {
+                return new HeaderImpl("IDREF" + Guid.NewGuid(), _senderId);
+            }
         }
 
+        /// <summary>
+        ///     Gets and sets the sender id.
+        /// </summary>
+        public string SenderId
+        {
+            get
+            {
+                return _senderId;
+            }
+
+            set
+            {
+                _senderId = value;
+            }
+        }
     }
 }

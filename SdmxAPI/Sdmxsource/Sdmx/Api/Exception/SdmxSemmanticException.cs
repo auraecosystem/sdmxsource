@@ -1,35 +1,25 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="SdmxSemmanticException.cs" company="EUROSTAT">
-//   Date Created : 2013-05-10
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Exception
 {
-
     #region Using Directives
 
     using System;
@@ -40,21 +30,20 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     #endregion
 
     /// <summary>
-    /// Access exception is a specialised form of SdmxException which 
-    /// has a fixed Sdmx Exception type of SdmxErrorCodeEnumType.SemanticError
+    ///     Access exception is a specialized form of SdmxException which
+    ///     has a fixed Sdmx Exception type of SemanticError
     /// </summary>
     [Serializable]
     public class SdmxSemmanticException : SdmxException
     {
         /// <summary>
-        /// The SDMX error code
+        ///     The SDMX error code
         /// </summary>
-        private static readonly SdmxErrorCode _sdmxErrorCode = SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SemanticError);
-
-        #region Constructors and Destructors
+        private static readonly SdmxErrorCode _sdmxErrorCode =
+            SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SemanticError);
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxSemmanticException"/> class. 
+        ///     Initializes a new instance of the <see cref="SdmxSemmanticException" /> class.
         /// </summary>
         public SdmxSemmanticException()
             : base(_sdmxErrorCode.ErrorString, _sdmxErrorCode)
@@ -62,14 +51,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxSemmanticException"/> class. 
-        /// Creates Exception from an exception and an error Message
+        ///     Initializes a new instance of the <see cref="SdmxSemmanticException" /> class.
+        ///     Creates Exception from an exception and an error Message
         /// </summary>
         /// <param name="errorMessage">
-        /// The error message
+        ///     The error message
         /// </param>
         /// <param name="exception">
-        /// The exception
+        ///     The exception
         /// </param>
         public SdmxSemmanticException(string errorMessage, Exception exception)
             : base(exception, _sdmxErrorCode, errorMessage)
@@ -77,32 +66,32 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxSemmanticException"/> class. 
-        /// Creates Exception from an exception, an exception code and some arguments
+        ///     Initializes a new instance of the <see cref="SdmxSemmanticException" /> class.
+        ///     Creates Exception from an exception, an exception code and some arguments
         /// </summary>
         /// <param name="exception">
-        /// The exception
+        ///     The exception
         /// </param>
         /// <param name="code">
-        /// The exception code
+        ///     The exception code
         /// </param>
         /// <param name="args">
-        /// The arguments
+        ///     The arguments
         /// </param>
-        public SdmxSemmanticException(Exception exception, ExceptionCode code, params object [] args)
+        public SdmxSemmanticException(Exception exception, ExceptionCode code, params object[] args)
             : base(exception, _sdmxErrorCode, code, args)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxSemmanticException"/> class. 
-        /// Creates Exception from an exception code and some arguments
+        ///     Initializes a new instance of the <see cref="SdmxSemmanticException" /> class.
+        ///     Creates Exception from an exception code and some arguments
         /// </summary>
         /// <param name="code">
-        /// The exception code
+        ///     The exception code
         /// </param>
         /// <param name="args">
-        /// The arguments
+        ///     The arguments
         /// </param>
         public SdmxSemmanticException(ExceptionCode code, params object[] args)
             : base(null, _sdmxErrorCode, code, args)
@@ -110,38 +99,37 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxSemmanticException"/> class. 
-        /// Creates Exception from an error Message
+        ///     Initializes a new instance of the <see cref="SdmxSemmanticException" /> class.
+        ///     Creates Exception from an error Message
         /// </summary>
         /// <param name="errorMessage">
-        /// The error message
+        ///     The error message
         /// </param>
         public SdmxSemmanticException(string errorMessage)
             : base(errorMessage, _sdmxErrorCode)
         {
         }
 
-        #endregion
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxSemmanticException"/> class. 
+        ///     Initializes a new instance of the <see cref="SdmxSemmanticException" /> class.
         /// </summary>
         /// <param name="info">
-        /// The <see cref="T:System.Runtime.Serialization.SerializationInfo"/> that holds the serialized object data about the exception being thrown. 
+        ///     The <see cref="T:System.Runtime.Serialization.SerializationInfo" /> that holds the serialized object data about the
+        ///     exception being thrown.
         /// </param>
         /// <param name="context">
-        /// The <see cref="T:System.Runtime.Serialization.StreamingContext"/> that contains contextual information about the source or destination. 
+        ///     The <see cref="T:System.Runtime.Serialization.StreamingContext" /> that contains contextual information about the
+        ///     source or destination.
         /// </param>
         /// <exception cref="T:System.ArgumentNullException">
-        /// The <paramref name="info"/> parameter is null. 
+        ///     The <paramref name="info" /> parameter is null.
         /// </exception>
         /// <exception cref="T:System.Runtime.Serialization.SerializationException">
-        /// The class name is null or <see cref="P:System.Exception.HResult"/> is zero (0). 
+        ///     The class name is null or <see cref="P:System.Exception.HResult" /> is zero (0).
         /// </exception>
         protected SdmxSemmanticException(SerializationInfo info, StreamingContext context)
             : base(info, context)
         {
         }
-
     }
 }

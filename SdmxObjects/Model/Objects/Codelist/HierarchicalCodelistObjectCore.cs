@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="HierarchicalCodelistObjectCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
@@ -33,7 +24,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     using System.Collections.Generic;
     using System.Linq;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -45,50 +36,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
-    using HierarchicalCodelistType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.HierarchicalCodelistType;
-    using HierarchyType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.HierarchyType;
-
     /// <summary>
-    ///   The hierarchical codelist object core.
+    ///     The hierarchical codelist object core.
     /// </summary>
     [Serializable]
     public class HierarchicalCodelistObjectCore :
         MaintainableObjectCore<IHierarchicalCodelistObject, IHierarchicalCodelistMutableObject>, 
         IHierarchicalCodelistObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The codelist ref.
+        ///     The codelist ref.
         /// </summary>
         private readonly IList<ICodelistRef> _codelistRef;
 
         /// <summary>
-        ///   The hierarchies.
+        ///     The hierarchies.
         /// </summary>
         private readonly IList<IHierarchy> _hierarchies;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="HierarchicalCodelistObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="HierarchicalCodelistObjectCore" /> class.
         /// </summary>
         /// <param name="itemMutableObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public HierarchicalCodelistObjectCore(IHierarchicalCodelistMutableObject itemMutableObject)
             : base(itemMutableObject)
@@ -141,15 +117,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="HierarchicalCodelistObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="HierarchicalCodelistObjectCore" /> class.
         /// </summary>
         /// <param name="hierarchicalCodelist">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public HierarchicalCodelistObjectCore(HierarchicalCodelistType hierarchicalCodelist)
             : base(hierarchicalCodelist, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist))
@@ -163,17 +140,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 {
                     foreach (IncludedCodelistReferenceType currentRef in hierarchicalCodelist.IncludedCodelist)
                     {
-                        var codelistRefType = currentRef.GetTypedRef<Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.CodelistRefType>();
+                        var codelistRefType = currentRef.GetTypedRef<CodelistRefType>();
                         if (codelistRefType == null)
                         {
-                            this._codelistRef.Add(new CodelistRefCore(currentRef.URN.FirstOrDefault(), currentRef.alias, this));
+                            this._codelistRef.Add(
+                                new CodelistRefCore(currentRef.URN.FirstOrDefault(), currentRef.alias, this));
                         }
                         else
                         {
                             this._codelistRef.Add(
                                 new CodelistRefCore(
-                                    codelistRefType.agencyID,
-                                    codelistRefType.id,
+                                    codelistRefType.agencyID, 
+                                    codelistRefType.id, 
                                     codelistRefType.version, 
                                     currentRef.alias, 
                                     this));
@@ -217,18 +195,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="HierarchicalCodelistObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="HierarchicalCodelistObjectCore" /> class.
         /// </summary>
         /// <param name="hierarchicalCodelist">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         public HierarchicalCodelistObjectCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.HierarchicalCodelistType hierarchicalCodelist)
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.HierarchicalCodelistType hierarchicalCodelist)
             : base(
                 hierarchicalCodelist, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist), 
@@ -250,18 +229,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             {
                 if (hierarchicalCodelist.CodelistRef != null)
                 {
-                    foreach (CodelistRefType currentRef in hierarchicalCodelist.CodelistRef)
+                    foreach (
+                        Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CodelistRefType currentRef in
+                            hierarchicalCodelist.CodelistRef)
                     {
                         if (currentRef.URN != null)
                         {
                             try
                             {
-                                this._codelistRef.Add(
-                                    new CodelistRefCore(currentRef.URN, currentRef.Alias, this));
+                                this._codelistRef.Add(new CodelistRefCore(currentRef.URN, currentRef.Alias, this));
                             }
                             catch (Exception th)
                             {
-                                throw new SdmxSemmanticException("IsError while trying to parse CodelistRef for " + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist), th);
+                                throw new SdmxSemmanticException(
+                                    "IsError while trying to parse CodelistRef for "
+                                    + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist), 
+                                    th);
                             }
                         }
                         else
@@ -278,7 +261,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                             }
                             catch (Exception th0)
                             {
-                                throw new SdmxSemmanticException("IsError while trying to parse CodelistRef for " + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist), th0);
+                                throw new SdmxSemmanticException(
+                                    "IsError while trying to parse CodelistRef for "
+                                    + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist), 
+                                    th0);
                             }
                         }
                     }
@@ -286,7 +272,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 
                 if (hierarchicalCodelist.Hierarchy != null)
                 {
-                    foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.HierarchyType currentHierarchy in
+                    foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.HierarchyType currentHierarchy in
                         hierarchicalCodelist.Hierarchy)
                     {
                         this._hierarchies.Add(new HierarchyCore(this, currentHierarchy));
@@ -317,41 +303,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="HierarchicalCodelistObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="HierarchicalCodelistObjectCore" /> class.
         /// </summary>
         /// <param name="agencyScheme">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
-        private HierarchicalCodelistObjectCore(IHierarchicalCodelistObject agencyScheme, Uri actualLocation, bool isServiceUrl)
+        private HierarchicalCodelistObjectCore(
+            IHierarchicalCodelistObject agencyScheme, 
+            Uri actualLocation, 
+            bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
             this._hierarchies = new List<IHierarchy>();
             this._codelistRef = new List<ICodelistRef>();
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        /// Gets the Urn
-        /// </summary>
-        public sealed override Uri Urn
-        {
-            get
-            {
-                return base.Urn;
-            }
-        }
-
-        /// <summary>
-        ///   Gets the codelist ref.
+        ///     Gets the codelist ref.
         /// </summary>
         public virtual IList<ICodelistRef> CodelistRef
         {
@@ -362,7 +336,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
         /// <summary>
-        ///   Gets the hierarchies.
+        ///     Gets the hierarchies.
         /// </summary>
         public virtual IList<IHierarchy> Hierarchies
         {
@@ -373,7 +347,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
         /// <summary>
-        ///   Gets the mutable instance.
+        ///     Gets the mutable instance.
         /// </summary>
         public override IHierarchicalCodelistMutableObject MutableInstance
         {
@@ -383,26 +357,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Methods and Operators
+        /// <summary>
+        ///     Gets the Urn
+        /// </summary>
+        public override sealed Uri Urn
+        {
+            get
+            {
+                return base.Urn;
+            }
+        }
 
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
 
             if (sdmxObject.StructureType == this.StructureType)
             {
@@ -432,28 +413,39 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// The get stub.
+        ///     The get stub.
         /// </summary>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         /// <returns>
-        /// The <see cref="IHierarchicalCodelistObject"/> . 
+        ///     The <see cref="IHierarchicalCodelistObject" /> .
         /// </returns>
         public override IHierarchicalCodelistObject GetStub(Uri actualLocation, bool isServiceUrl)
         {
             return new HierarchicalCodelistObjectCore(this, actualLocation, isServiceUrl);
         }
 
-        #endregion
-
-        #region Methods
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES				 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///   The validate.
+        ///     The get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this._hierarchies, composites);
+            this.AddToCompositeSet(this._codelistRef, composites);
+            return composites;
+        }
+
+        /// <summary>
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
@@ -505,21 +497,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
         }
 
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-       ////////////COMPOSITES				 //////////////////////////////////////////////////
-      ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
 
-      /// <summary>
-      ///   The get composites internal.
-      /// </summary>
-     protected override ISet<ISdmxObject> GetCompositesInternal() 
-     {
-    	ISet<ISdmxObject> composites = base.GetCompositesInternal();
-        base.AddToCompositeSet(this._hierarchies, composites);
-        base.AddToCompositeSet(this._codelistRef, composites);
-        return composites;
-     }
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="MetadataAttributeObjectCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
@@ -41,56 +32,49 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
 
-    using UsageStatusTypeConstants = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.UsageStatusTypeConstants;
+    using UsageStatusTypeConstants = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.UsageStatusTypeConstants;
 
     /// <summary>
-    ///   The metadata attributeObject core.
+    ///     The metadata attributeObject core.
     /// </summary>
     [Serializable]
     public class MetadataAttributeObjectCore : ComponentCore, IMetadataAttributeObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The metadata attributes.
+        ///     The metadata attributes.
         /// </summary>
         private readonly IList<IMetadataAttributeObject> metadataAttributes;
 
         /// <summary>
-        ///   The presentational.
+        ///     The presentational.
         /// </summary>
         private readonly TertiaryBool presentational;
 
         /// <summary>
-        ///   The max occurs.
+        ///     The max occurs.
         /// </summary>
         private int? maxOccurs;
 
         /// <summary>
-        ///   The min occurs.
+        ///     The min occurs.
         /// </summary>
         private int? minOccurs;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="MetadataAttributeObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="MetadataAttributeObjectCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="itemMutableObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
-        public MetadataAttributeObjectCore(IIdentifiableObject parent, IMetadataAttributeMutableObject itemMutableObject)
+        public MetadataAttributeObjectCore(
+            IIdentifiableObject parent, 
+            IMetadataAttributeMutableObject itemMutableObject)
             : base(itemMutableObject, parent)
         {
             this.metadataAttributes = new List<IMetadataAttributeObject>();
@@ -137,24 +121,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MetadataAttributeObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="MetadataAttributeObjectCore" /> class.
         /// </summary>
         /// <param name="metadataAttribute">
-        /// The metadata attributeObject. 
+        ///     The metadata attributeObject.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public MetadataAttributeObjectCore(MetadataAttributeType metadataAttribute, IIdentifiableObject parent)
             : base(metadataAttribute, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataAttribute), parent)
         {
             this.metadataAttributes = new List<IMetadataAttributeObject>();
             this.presentational = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
-            this.minOccurs = (metadataAttribute.minOccurs < int.MaxValue) ? decimal.ToInt32(metadataAttribute.minOccurs) : (int?)null;
-           
+            this.minOccurs = (metadataAttribute.minOccurs < int.MaxValue)
+                                 ? decimal.ToInt32(metadataAttribute.minOccurs)
+                                 : (int?)null;
+
             if (metadataAttribute.maxOccurs != null)
             {
                 long res;
@@ -196,27 +182,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MetadataAttributeObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="MetadataAttributeObjectCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="metadataAttribute">
-        /// The metadata attributeObject. 
+        ///     The metadata attributeObject.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public MetadataAttributeObjectCore(
             IIdentifiableObject parent, 
-            Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.MetadataAttributeType metadataAttribute)
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.MetadataAttributeType metadataAttribute)
             : base(
                 metadataAttribute, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataAttribute), 
                 metadataAttribute.Annotations, 
                 metadataAttribute.TextFormat, 
                 metadataAttribute.representationSchemeAgency, 
-                metadataAttribute.representationScheme,
+                metadataAttribute.representationScheme, 
                 metadataAttribute.RepresentationSchemeVersionEstat, 
                 metadataAttribute.conceptSchemeAgency, 
                 metadataAttribute.conceptSchemeRef, 
@@ -243,7 +229,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 
             if (metadataAttribute.MetadataAttribute != null)
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.MetadataAttributeType currentMa in
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.MetadataAttributeType currentMa in
                     metadataAttribute.MetadataAttribute)
                 {
                     this.metadataAttributes.Add(new MetadataAttributeObjectCore(this, currentMa));
@@ -260,12 +246,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the max occurs.
+        ///     Gets the max occurs.
         /// </summary>
         public virtual int? MaxOccurs
         {
@@ -280,7 +262,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///   Gets the metadata attributes.
+        ///     Gets the metadata attributes.
         /// </summary>
         public virtual IList<IMetadataAttributeObject> MetadataAttributes
         {
@@ -291,7 +273,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         }
 
         /// <summary>
-        ///   Gets the min occurs.
+        ///     Gets the min occurs.
         /// </summary>
         public virtual int? MinOccurs
         {
@@ -307,7 +289,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         }
 
         /// <summary>
-        ///   Gets the presentational.
+        ///     Gets the presentational.
         /// </summary>
         public virtual TertiaryBool Presentational
         {
@@ -317,19 +299,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
@@ -362,15 +340,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             return false;
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
-
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void Validate()
@@ -403,55 +374,64 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     throw new SdmxSemmanticException(
                         "Max Occurs '" + this.maxOccurs + "' can not be a lower value then Min Occurs '"
                         + this.minOccurs
-                        +
-                        "'.  Please note the abscence of Max Occurs defaults to value of 1 - specify the value as 'unbounded' is this is not the case.");
+                        + "'.  Please note the abscence of Max Occurs defaults to value of 1 - specify the value as 'unbounded' is this is not the case.");
                 }
             }
         }
 
-      ///////////////////////////////////////////////////////////////////////////////////////////////////
-      ////////////COMPOSITES		                     //////////////////////////////////////////////////
-      ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES		                     //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
 
-      /// <summary>
-      ///   The get composites internal.
-      /// </summary>
-      protected override ISet<ISdmxObject> GetCompositesInternal()
-      {
-    	  ISet<ISdmxObject> composites = base.GetCompositesInternal();
-          base.AddToCompositeSet(this.metadataAttributes, composites);
-          return composites;
-      }
+        /// <summary>
+        ///     The get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this.metadataAttributes, composites);
+            return composites;
+        }
 
-      /// <summary>
-      /// Returns concept scheme version. It tries to detect various conventions
-      /// </summary>
-      /// <param name="attributeType">
-      /// The attribute Type.
-      /// </param>
-      /// <returns>
-      /// The concept scheme version; otherwise null
-      /// </returns>
-      private static string GetConceptSchemeVersion(Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.MetadataAttributeType attributeType)
-      {
-          if (!string.IsNullOrWhiteSpace(attributeType.conceptVersion))
-          {
-              return attributeType.conceptVersion;
-          }
+        /// <summary>
+        ///     Returns concept scheme version. It tries to detect various conventions
+        /// </summary>
+        /// <param name="attributeType">
+        ///     The attribute Type.
+        /// </param>
+        /// <returns>
+        ///     The concept scheme version; otherwise null
+        /// </returns>
+        private static string GetConceptSchemeVersion(
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.MetadataAttributeType attributeType)
+        {
+            if (!string.IsNullOrWhiteSpace(attributeType.conceptVersion))
+            {
+                return attributeType.conceptVersion;
+            }
 
-          if (!string.IsNullOrWhiteSpace(attributeType.ConceptSchemeVersionEstat))
-          {
-              return attributeType.ConceptSchemeVersionEstat;
-          }
+            if (!string.IsNullOrWhiteSpace(attributeType.ConceptSchemeVersionEstat))
+            {
+                return attributeType.ConceptSchemeVersionEstat;
+            }
 
-          var extDimension = attributeType as Org.Sdmx.Resources.SdmxMl.Schemas.V20.extension.structure.MetadataAttributeType;
-          if (extDimension != null && !string.IsNullOrWhiteSpace(extDimension.conceptSchemeVersion))
-          {
-              return extDimension.conceptSchemeVersion;
-          }
+            var extDimension =
+                attributeType as Org.Sdmx.Resources.SdmxMl.Schemas.V20.extension.structure.MetadataAttributeType;
+            if (extDimension != null && !string.IsNullOrWhiteSpace(extDimension.conceptSchemeVersion))
+            {
+                return extDimension.conceptSchemeVersion;
+            }
 
-          return null;
-      }
-        #endregion
+            return null;
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
+        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

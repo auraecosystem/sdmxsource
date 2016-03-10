@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="StructureReaderBaseV20.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureMutableParser.
-// 
-//     SdmxStructureMutableParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureMutableParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureMutableParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
@@ -52,8 +43,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     /// </summary>
     public abstract class StructureReaderBaseV20 : Reader, IMutableReader
     {
-        #region Fields
-
         /// <summary>
         ///     The element actions.
         /// </summary>
@@ -79,24 +68,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </summary>
         private string _text;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureReaderBaseV20"/> class.
+        ///     Initializes a new instance of the <see cref="StructureReaderBaseV20" /> class.
         /// </summary>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         protected StructureReaderBaseV20(SdmxNamespaces namespaces)
             : base(namespaces, SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwo))
         {
         }
-
-        #endregion
-
-        #region Properties
 
         /// <summary>
         ///     Gets the current XmlLang scope
@@ -147,28 +128,24 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Parses the reader opened against the stream containing the contents of a SDMX-ML Structure message or
+        ///     Parses the reader opened against the stream containing the contents of a SDMX-ML Structure message or
         ///     RegistryInterface structure contents and populates the given IMutableObjects object.
         /// </summary>
         /// <exception cref="System.ArgumentNullException">
-        /// textReader is null
+        ///     textReader is null
         /// </exception>
         /// <exception cref="ParseException">
-        /// SDMX structure message parsing error
+        ///     SDMX structure message parsing error
         /// </exception>
         /// <param name="reader">
-        /// The xml reader opened against the stream containing the structure contents
+        ///     The xml reader opened against the stream containing the structure contents
         /// </param>
         /// <param name="structure">
-        /// The IMutableObjects object to populate
+        ///     The IMutableObjects object to populate
         /// </param>
         /// <returns>
-        /// The <paramref name="structure"/>
+        ///     The <paramref name="structure" />
         /// </returns>
         public IMutableObjects Read(XmlReader reader, IMutableObjects structure)
         {
@@ -187,38 +164,37 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             return structure;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Create a reference from <paramref name="mutable"/> and optionally from <paramref name="items"/>
+        ///     Create a reference from <paramref name="mutable" /> and optionally from <paramref name="items" />
         /// </summary>
         /// <param name="mutable">
-        /// The mutable.
+        ///     The mutable.
         /// </param>
         /// <param name="itemType">
-        /// The item Type.
+        ///     The item Type.
         /// </param>
         /// <param name="items">
-        /// The items.
+        ///     The items.
         /// </param>
         /// <returns>
-        /// The <see cref="IStructureReference"/> from <paramref name="mutable"/>.
+        ///     The <see cref="IStructureReference" /> from <paramref name="mutable" />.
         /// </returns>
-        protected static IStructureReference CreateReference(IMaintainableMutableObject mutable, SdmxStructureEnumType itemType, params string[] items)
+        protected static IStructureReference CreateReference(
+            IMaintainableMutableObject mutable, 
+            SdmxStructureEnumType itemType, 
+            params string[] items)
         {
             return new StructureReferenceImpl(mutable.AgencyId, mutable.Id, mutable.Version, itemType, items);
         }
 
         /// <summary>
-        /// Create a reference from <paramref name="mutable"/>.
+        ///     Create a reference from <paramref name="mutable" />.
         /// </summary>
         /// <param name="mutable">
-        /// The mutable.
+        ///     The mutable.
         /// </param>
         /// <returns>
-        /// The <see cref="IStructureReference"/> from <paramref name="mutable"/>.
+        ///     The <see cref="IStructureReference" /> from <paramref name="mutable" />.
         /// </returns>
         protected static IStructureReference CreateReference(IMaintainableMutableObject mutable)
         {
@@ -226,35 +202,45 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Does nothing
+        ///     Does nothing
         /// </summary>
         /// <typeparam name="T">
-        /// The type of the <paramref name="noused"/>
+        ///     The type of the <paramref name="noused" />
         /// </typeparam>
         /// <param name="noused">
-        /// The parameter is not used.
+        ///     The parameter is not used.
         /// </param>
         /// <param name="ignore">
-        /// The parameter is not used.
+        ///     The parameter is not used.
         /// </param>
         protected static void DoNothing<T>(T noused, object ignore)
         {
         }
 
         /// <summary>
-        /// Does nothing
+        ///     Does nothing
+        /// </summary>
+        /// <param name="ignore">
+        ///     This parameter is not used.
+        /// </param>
+        protected static void DoNothing(object ignore)
+        {
+        }
+
+        /// <summary>
+        ///     Does nothing
         /// </summary>
         /// <typeparam name="T">
-        /// The type of the <paramref name="noused"/>
+        ///     The type of the <paramref name="noused" />
         /// </typeparam>
         /// <param name="noused">
-        /// The parameter is not used.
+        ///     The parameter is not used.
         /// </param>
         /// <param name="ignore">
-        /// The parameter is not used.
+        ///     The parameter is not used.
         /// </param>
         /// <returns>
-        /// The <see cref="ElementActions.Empty"/>.
+        ///     The <see cref="ElementActions.Empty" />.
         /// </returns>
         protected static ElementActions DoNothingComplex<T>(T noused, object ignore)
         {
@@ -262,23 +248,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Does nothing
+        ///     Does nothing
         /// </summary>
         /// <param name="ignore">
-        /// This parameter is not used.
-        /// </param>
-        protected static void DoNothing(object ignore)
-        {
-        }
-
-        /// <summary>
-        /// Does nothing
-        /// </summary>
-        /// <param name="ignore">
-        /// This parameter is not used.
+        ///     This parameter is not used.
         /// </param>
         /// <returns>
-        /// The <see cref="ElementActions.Empty"/>.
+        ///     The <see cref="ElementActions.Empty" />.
         /// </returns>
         protected static ElementActions DoNothingComplex(object ignore)
         {
@@ -286,64 +262,102 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the TextFormat element
+        ///     Handles the TextFormat element
         /// </summary>
         /// <param name="attributes">
-        /// The dictionary contains the attributes of the element
+        ///     The dictionary contains the attributes of the element
         /// </param>
         /// <returns>
-        /// The created ITextFormatMutableObject
+        ///     The created ITextFormatMutableObject
         /// </returns>
         protected static ITextFormatMutableObject HandleTextFormat(IDictionary<string, string> attributes)
         {
             var textFormat = new TextFormatMutableCore();
 
-            TextEnumType textType = Helper.TrySetEnumFromAttribute(attributes, AttributeNameTable.textType, TextEnumType.Null);
+            TextEnumType textType = Helper.TrySetEnumFromAttribute(
+                attributes, 
+                AttributeNameTable.textType, 
+                TextEnumType.Null);
             if (textType != TextEnumType.Null)
             {
                 textFormat.TextType = TextType.GetFromEnum(textType);
             }
 
-            textFormat.Sequence = Helper.TrySetFromAttribute(attributes, AttributeNameTable.isSequence, textFormat.Sequence);
-            textFormat.MinLength = Helper.TrySetFromAttribute(attributes, AttributeNameTable.minLength, textFormat.MinLength);
-            textFormat.MaxLength = Helper.TrySetFromAttribute(attributes, AttributeNameTable.maxLength, textFormat.MaxLength);
-            textFormat.StartValue = Helper.TrySetFromAttribute(attributes, AttributeNameTable.startValue, textFormat.StartValue);
-            textFormat.EndValue = Helper.TrySetFromAttribute(attributes, AttributeNameTable.endValue, textFormat.EndValue);
-            textFormat.TimeInterval = Helper.TrySetFromAttribute(attributes, AttributeNameTable.timeInterval, textFormat.TimeInterval);
-            textFormat.Interval = Helper.TrySetFromAttribute(attributes, AttributeNameTable.interval, textFormat.Interval);
-            textFormat.Decimals = Helper.TrySetFromAttribute(attributes, AttributeNameTable.decimals, textFormat.Decimals);
+            textFormat.Sequence = Helper.TrySetFromAttribute(
+                attributes, 
+                AttributeNameTable.isSequence, 
+                textFormat.Sequence);
+            textFormat.MinLength = Helper.TrySetFromAttribute(
+                attributes, 
+                AttributeNameTable.minLength, 
+                textFormat.MinLength);
+            textFormat.MaxLength = Helper.TrySetFromAttribute(
+                attributes, 
+                AttributeNameTable.maxLength, 
+                textFormat.MaxLength);
+            textFormat.StartValue = Helper.TrySetFromAttribute(
+                attributes, 
+                AttributeNameTable.startValue, 
+                textFormat.StartValue);
+            textFormat.EndValue = Helper.TrySetFromAttribute(
+                attributes, 
+                AttributeNameTable.endValue, 
+                textFormat.EndValue);
+            textFormat.TimeInterval = Helper.TrySetFromAttribute(
+                attributes, 
+                AttributeNameTable.timeInterval, 
+                textFormat.TimeInterval);
+            textFormat.Interval = Helper.TrySetFromAttribute(
+                attributes, 
+                AttributeNameTable.interval, 
+                textFormat.Interval);
+            textFormat.Decimals = Helper.TrySetFromAttribute(
+                attributes, 
+                AttributeNameTable.decimals, 
+                textFormat.Decimals);
             textFormat.Pattern = Helper.TrySetFromAttribute(attributes, AttributeNameTable.pattern, textFormat.Pattern);
             return textFormat;
         }
 
         /// <summary>
-        /// Populates the properties of the given IMaintainableMutableObject object from the given xml attributes dictionary
+        ///     Populates the properties of the given IMaintainableMutableObject object from the given xml attributes dictionary
         /// </summary>
         /// <param name="artefact">
-        /// The given IMaintainableMutableObject object
+        ///     The given IMaintainableMutableObject object
         /// </param>
         /// <param name="attributes">
-        /// The dictionary contains the attributes of the element
+        ///     The dictionary contains the attributes of the element
         /// </param>
-        protected static void ParseAttributes(IMaintainableMutableObject artefact, IDictionary<string, string> attributes)
+        protected static void ParseAttributes(
+            IMaintainableMutableObject artefact, 
+            IDictionary<string, string> attributes)
         {
             ParseAttributes((INameableMutableObject)artefact, attributes);
             artefact.Version = Helper.TrySetFromAttribute(attributes, AttributeNameTable.version, artefact.Version);
-            artefact.StartDate = Helper.TrySetFromAttribute(attributes, AttributeNameTable.validFrom, artefact.StartDate);
+            artefact.StartDate = Helper.TrySetFromAttribute(
+                attributes, 
+                AttributeNameTable.validFrom, 
+                artefact.StartDate);
             artefact.EndDate = Helper.TrySetFromAttribute(attributes, AttributeNameTable.validTo, artefact.EndDate);
             artefact.AgencyId = Helper.TrySetFromAttribute(attributes, AttributeNameTable.agencyID, artefact.AgencyId);
-            artefact.FinalStructure = Helper.TrySetFromAttribute(attributes, AttributeNameTable.isFinal, artefact.FinalStructure);
-            artefact.ExternalReference = Helper.TrySetFromAttribute(attributes, AttributeNameTable.isExternalReference, artefact.ExternalReference);
+            artefact.FinalStructure = Helper.TrySetFromAttribute(
+                attributes, 
+                AttributeNameTable.isFinal, 
+                artefact.FinalStructure);
+            artefact.ExternalReference = Helper.TrySetFromAttribute(
+                attributes, 
+                AttributeNameTable.isExternalReference, 
+                artefact.ExternalReference);
         }
 
         /// <summary>
-        /// Populates the properties of the given IItemMutableObject object from the given xml attributes dictionary
+        ///     Populates the properties of the given IItemMutableObject object from the given xml attributes dictionary
         /// </summary>
         /// <param name="artefact">
-        /// The given IItemMutableObject object
+        ///     The given IItemMutableObject object
         /// </param>
         /// <param name="attributes">
-        /// The dictionary contains the attributes of the element
+        ///     The dictionary contains the attributes of the element
         /// </param>
         protected static void ParseAttributes(IItemMutableObject artefact, IDictionary<string, string> attributes)
         {
@@ -351,15 +365,17 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Populates the properties of the given IIdentifiableMutableObject object from the given xml attributes dictionary
+        ///     Populates the properties of the given IIdentifiableMutableObject object from the given xml attributes dictionary
         /// </summary>
         /// <param name="artefact">
-        /// The given IIdentifiableMutableObject object
+        ///     The given IIdentifiableMutableObject object
         /// </param>
         /// <param name="attributes">
-        /// The dictionary contains the attributes of the element
+        ///     The dictionary contains the attributes of the element
         /// </param>
-        protected static void ParseAttributes(IIdentifiableMutableObject artefact, IDictionary<string, string> attributes)
+        protected static void ParseAttributes(
+            IIdentifiableMutableObject artefact, 
+            IDictionary<string, string> attributes)
         {
             string name = NameTableCache.GetAttributeName(AttributeNameTable.id);
             string value;
@@ -374,111 +390,73 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Adds a <see cref="ElementActions"/> to the stack which is executed at <see cref="ReadContents"/>
-        ///     for a <see cref="INameableMutableObject"/> with default actions.
+        ///     Parses the component concept attributes.
         /// </summary>
-        /// <param name="parent">
-        /// The parent.
-        /// </param>
-        /// <typeparam name="T">
-        /// The type of <paramref name="parent"/>
-        /// </typeparam>
-        /// <returns>
-        /// The <see cref="ElementActions"/>.
-        /// </returns>
-        protected ElementActions AddNameableAction<T>(T parent) where T : INameableMutableObject
+        /// <param name="component">The component.</param>
+        /// <param name="attributes">The attributes.</param>
+        /// <returns>The concept Reference</returns>
+        protected static string ParseComponentConceptAttributes(
+            IComponentMutableObject component, 
+            IDictionary<string, string> attributes)
         {
-            return this.BuildElementActions<INameableMutableObject>(parent, this.HandleAnnotableChildElements, this.HandleNameableTextChildElement);
-        }
+            // concepts attributes
+            string conceptRef = Helper.TrySetFromAttribute(attributes, AttributeNameTable.conceptRef, string.Empty);
 
-        /// <summary>
-        /// Adds a <see cref="ElementActions"/> to the stack which is executed at <see cref="ReadContents"/>
-        ///     for a <see cref="INameableMutableObject"/> with default actions together with <paramref name="action"/>.
-        /// </summary>
-        /// <param name="parent">
-        /// The parent.
-        /// </param>
-        /// <param name="action">
-        /// The action.
-        /// </param>
-        /// <typeparam name="T">
-        /// The type of <paramref name="parent"/>
-        /// </typeparam>
-        /// <returns>
-        /// The <see cref="ElementActions"/>.
-        /// </returns>
-        protected ElementActions AddNameableAction<T>(T parent, Func<T, object, ElementActions> action) where T : INameableMutableObject
-        {
-            if (action == null)
+            string conceptSchemeAgency = Helper.TrySetFromAttribute(
+                attributes, 
+                AttributeNameTable.conceptSchemeAgency, 
+                string.Empty);
+            string conceptSchemeVersion = Helper.TrySetFromAttribute(
+                attributes, 
+                AttributeNameTable.conceptSchemeVersion, 
+                string.Empty);
+            if (string.IsNullOrWhiteSpace(conceptSchemeVersion))
             {
-                throw new ArgumentNullException("action");
+                conceptSchemeVersion = Helper.TrySetFromAttribute(
+                    attributes, 
+                    AttributeNameTable.conceptVersion, 
+                    string.Empty);
             }
 
-            Func<object, ElementActions> complexAction = BuildAction(parent, this.HandleAnnotableChildElements, action);
-            Action<object> simpleAction = BuildSimpleAction(parent, this.HandleNameableTextChildElement);
-            var elementActions = new ElementActions(complexAction, simpleAction);
-            return elementActions;
+            string conceptSchemeRef = Helper.TrySetFromAttribute(
+                attributes, 
+                AttributeNameTable.conceptSchemeRef, 
+                string.Empty);
+
+            component.ConceptRef = new StructureReferenceImpl(
+                conceptSchemeAgency, 
+                conceptSchemeRef, 
+                conceptSchemeVersion, 
+                SdmxStructureEnumType.Concept, 
+                conceptRef);
+
+            return conceptRef;
         }
 
         /// <summary>
-        /// Adds a <see cref="ElementActions"/> to the stack which is executed at <see cref="ReadContents"/>
-        ///     for a <see cref="INameableMutableObject"/> with default actions together with <paramref name="action"/> and
-        ///     <paramref name="textAction"/>
+        ///     Adds a <see cref="ElementActions" /> to the stack which is executed at <see cref="ReadContents" />
+        ///     for a <see cref="INameableMutableObject" /> with default actions together with <paramref name="action" /> and
+        ///     <paramref name="textAction" />
         /// </summary>
         /// <param name="parent">
-        /// The parent.
+        ///     The parent.
         /// </param>
         /// <param name="action">
-        /// The action.
+        ///     The action.
         /// </param>
         /// <param name="textAction">
-        /// The simple element action
+        ///     The simple element action
         /// </param>
         /// <typeparam name="T">
-        /// The type of <paramref name="parent"/>
+        ///     The type of <paramref name="parent" />
         /// </typeparam>
         /// <returns>
-        /// The <see cref="ElementActions"/>.
+        ///     The <see cref="ElementActions" />.
         /// </returns>
-        protected ElementActions AddNameableAction<T>(T parent, Func<T, object, ElementActions> action, Action<T, object> textAction) where T : INameableMutableObject
-        {
-            if (action == null)
-            {
-                throw new ArgumentNullException("action");
-            }
-
-            if (textAction == null)
-            {
-                throw new ArgumentNullException("textAction");
-            }
-
-            Func<object, ElementActions> complexAction = BuildAction(parent, this.HandleAnnotableChildElements, action);
-            Action<object> simpleAction = BuildFuncAction(parent, this.HandleCommonTextChildElement, textAction);
-            var elementActions = new ElementActions(complexAction, simpleAction);
-            return elementActions;
-        }
-
-        /// <summary>
-        /// Adds a <see cref="ElementActions"/> to the stack which is executed at <see cref="ReadContents"/>
-        ///     for a <see cref="INameableMutableObject"/> with default actions together with <paramref name="action"/> and
-        ///     <paramref name="textAction"/>
-        /// </summary>
-        /// <param name="parent">
-        /// The parent.
-        /// </param>
-        /// <param name="action">
-        /// The action.
-        /// </param>
-        /// <param name="textAction">
-        /// The simple element action
-        /// </param>
-        /// <typeparam name="T">
-        /// The type of <paramref name="parent"/>
-        /// </typeparam>
-        /// <returns>
-        /// The <see cref="ElementActions"/>.
-        /// </returns>
-        protected ElementActions AddAnnotableAction<T>(T parent, Func<T, object, ElementActions> action, Action<T, object> textAction) where T : IAnnotableMutableObject
+        protected ElementActions AddAnnotableAction<T>(
+            T parent, 
+            Func<T, object, ElementActions> action, 
+            Action<T, object> textAction) where T : IAnnotableMutableObject
         {
             if (action == null)
             {
@@ -497,27 +475,122 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Adds a <see cref="ElementActions"/> to the stack which is executed at <see cref="ReadContents"/>
-        ///     for a <see cref="IReferenceInfo"/> with default actions together with <paramref name="action"/> and
-        ///     <paramref name="textAction"/>
+        ///     Adds a <see cref="ElementActions" /> to the stack which is executed at <see cref="ReadContents" />
+        ///     for a <see cref="INameableMutableObject" /> with default actions.
+        /// </summary>
+        /// <param name="parent">
+        ///     The parent.
+        /// </param>
+        /// <typeparam name="T">
+        ///     The type of <paramref name="parent" />
+        /// </typeparam>
+        /// <returns>
+        ///     The <see cref="ElementActions" />.
+        /// </returns>
+        protected ElementActions AddNameableAction<T>(T parent) where T : INameableMutableObject
+        {
+            return this.BuildElementActions<INameableMutableObject>(
+                parent, 
+                this.HandleAnnotableChildElements, 
+                this.HandleNameableTextChildElement);
+        }
+
+        /// <summary>
+        ///     Adds a <see cref="ElementActions" /> to the stack which is executed at <see cref="ReadContents" />
+        ///     for a <see cref="INameableMutableObject" /> with default actions together with <paramref name="action" />.
+        /// </summary>
+        /// <param name="parent">
+        ///     The parent.
+        /// </param>
+        /// <param name="action">
+        ///     The action.
+        /// </param>
+        /// <typeparam name="T">
+        ///     The type of <paramref name="parent" />
+        /// </typeparam>
+        /// <returns>
+        ///     The <see cref="ElementActions" />.
+        /// </returns>
+        protected ElementActions AddNameableAction<T>(T parent, Func<T, object, ElementActions> action)
+            where T : INameableMutableObject
+        {
+            if (action == null)
+            {
+                throw new ArgumentNullException("action");
+            }
+
+            Func<object, ElementActions> complexAction = BuildAction(parent, this.HandleAnnotableChildElements, action);
+            Action<object> simpleAction = BuildSimpleAction(parent, this.HandleNameableTextChildElement);
+            var elementActions = new ElementActions(complexAction, simpleAction);
+            return elementActions;
+        }
+
+        /// <summary>
+        ///     Adds a <see cref="ElementActions" /> to the stack which is executed at <see cref="ReadContents" />
+        ///     for a <see cref="INameableMutableObject" /> with default actions together with <paramref name="action" /> and
+        ///     <paramref name="textAction" />
+        /// </summary>
+        /// <param name="parent">
+        ///     The parent.
+        /// </param>
+        /// <param name="action">
+        ///     The action.
+        /// </param>
+        /// <param name="textAction">
+        ///     The simple element action
+        /// </param>
+        /// <typeparam name="T">
+        ///     The type of <paramref name="parent" />
+        /// </typeparam>
+        /// <returns>
+        ///     The <see cref="ElementActions" />.
+        /// </returns>
+        protected ElementActions AddNameableAction<T>(
+            T parent, 
+            Func<T, object, ElementActions> action, 
+            Action<T, object> textAction) where T : INameableMutableObject
+        {
+            if (action == null)
+            {
+                throw new ArgumentNullException("action");
+            }
+
+            if (textAction == null)
+            {
+                throw new ArgumentNullException("textAction");
+            }
+
+            Func<object, ElementActions> complexAction = BuildAction(parent, this.HandleAnnotableChildElements, action);
+            Action<object> simpleAction = BuildFuncAction(parent, this.HandleCommonTextChildElement, textAction);
+            var elementActions = new ElementActions(complexAction, simpleAction);
+            return elementActions;
+        }
+
+        /// <summary>
+        ///     Adds a <see cref="ElementActions" /> to the stack which is executed at <see cref="ReadContents" />
+        ///     for a <see cref="IReferenceInfo" /> with default actions together with <paramref name="action" /> and
+        ///     <paramref name="textAction" />
         ///     .
         /// </summary>
         /// <param name="parent">
-        /// The parent.
+        ///     The parent.
         /// </param>
         /// <param name="action">
-        /// The action.
+        ///     The action.
         /// </param>
         /// <param name="textAction">
-        /// The simple element action
+        ///     The simple element action
         /// </param>
         /// <typeparam name="T">
-        /// The type of <paramref name="parent"/>
+        ///     The type of <paramref name="parent" />
         /// </typeparam>
         /// <returns>
-        /// The <see cref="ElementActions"/>.
+        ///     The <see cref="ElementActions" />.
         /// </returns>
-        protected ElementActions AddReferenceAction<T>(T parent, Func<T, object, ElementActions> action, Action<T, object> textAction) where T : IReferenceInfo
+        protected ElementActions AddReferenceAction<T>(
+            T parent, 
+            Func<T, object, ElementActions> action, 
+            Action<T, object> textAction) where T : IReferenceInfo
         {
             if (action == null)
             {
@@ -536,20 +609,20 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Adds a <see cref="ElementActions"/> to the stack which is executed at <see cref="ReadContents"/>
+        ///     Adds a <see cref="ElementActions" /> to the stack which is executed at <see cref="ReadContents" />
         ///     with no complex action.
         /// </summary>
         /// <param name="parent">
-        /// The parent.
+        ///     The parent.
         /// </param>
         /// <param name="action">
-        /// The simple action.
+        ///     The simple action.
         /// </param>
         /// <typeparam name="T">
-        /// The type of <paramref name="parent"/>
+        ///     The type of <paramref name="parent" />
         /// </typeparam>
         /// <returns>
-        /// The <see cref="ElementActions"/>.
+        ///     The <see cref="ElementActions" />.
         /// </returns>
         protected ElementActions AddSimpleAction<T>(T parent, Action<T, object> action)
         {
@@ -563,24 +636,27 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Builds a <see cref="ElementActions"/> which is added to the stack and executed at <see cref="ReadContents"/>
+        ///     Builds a <see cref="ElementActions" /> which is added to the stack and executed at <see cref="ReadContents" />
         /// </summary>
         /// <param name="parent">
-        /// The parent.
+        ///     The parent.
         /// </param>
         /// <param name="action">
-        /// The action for complex elements.
+        ///     The action for complex elements.
         /// </param>
         /// <param name="simpleAction">
-        /// The action for simple elements, meaning with text
+        ///     The action for simple elements, meaning with text
         /// </param>
         /// <typeparam name="T">
-        /// The type of <paramref name="parent"/>
+        ///     The type of <paramref name="parent" />
         /// </typeparam>
         /// <returns>
-        /// The <see cref="ElementActions"/>.
+        ///     The <see cref="ElementActions" />.
         /// </returns>
-        protected ElementActions BuildElementActions<T>(T parent, Func<T, object, ElementActions> action, Action<T, object> simpleAction)
+        protected ElementActions BuildElementActions<T>(
+            T parent, 
+            Func<T, object, ElementActions> action, 
+            Action<T, object> simpleAction)
         {
             if (action == null)
             {
@@ -596,21 +672,22 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the <see cref="IAnnotableMutableObject"/> type elements child elements
+        ///     Handles the <see cref="IAnnotableMutableObject" /> type elements child elements
         /// </summary>
         /// <typeparam name="T">
-        /// The type of <paramref name="parent"/>
+        ///     The type of <paramref name="parent" />
         /// </typeparam>
         /// <param name="parent">
-        /// The parent <see cref="IAnnotableMutableObject"/> object
+        ///     The parent <see cref="IAnnotableMutableObject" /> object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The <see cref="ElementActions"/>.
+        ///     The <see cref="ElementActions" />.
         /// </returns>
-        protected ElementActions HandleAnnotableChildElements<T>(T parent, object localName) where T : IAnnotableMutableObject
+        protected ElementActions HandleAnnotableChildElements<T>(T parent, object localName)
+            where T : IAnnotableMutableObject
         {
             if (NameTableCache.IsElement(localName, ElementNameTable.Annotations))
             {
@@ -621,16 +698,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handle the child elements of <paramref name="parent"/>
+        ///     Handle the child elements of <paramref name="parent" />
         /// </summary>
         /// <param name="parent">
-        /// The parent
+        ///     The parent
         /// </param>
         /// <param name="localName">
-        /// The element tag local name.
+        ///     The element tag local name.
         /// </param>
         /// <returns>
-        /// The <see cref="ElementActions"/>.
+        ///     The <see cref="ElementActions" />.
         /// </returns>
         protected ElementActions HandleChildElements(ICollection<IAnnotationMutableObject> parent, object localName)
         {
@@ -645,19 +722,19 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handle the common text elements for IIdentifiableMutableObject based objects
+        ///     Handle the common text elements for IIdentifiableMutableObject based objects
         /// </summary>
         /// <typeparam name="T">
-        /// The type of <paramref name="artefact"/>
+        ///     The type of <paramref name="artefact" />
         /// </typeparam>
         /// <param name="artefact">
-        /// The parent <see cref="INameableMutableObject"/>
+        ///     The parent <see cref="INameableMutableObject" />
         /// </param>
         /// <param name="localName">
-        /// The local name of the XML tag
+        ///     The local name of the XML tag
         /// </param>
         /// <returns>
-        /// The handle common text child element.
+        ///     The handle common text child element.
         /// </returns>
         protected bool HandleCommonTextChildElement<T>(T artefact, object localName) where T : INameableMutableObject
         {
@@ -677,26 +754,26 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// When override handles end element.
+        ///     When override handles end element.
         /// </summary>
         /// <param name="localname">
-        /// The element local name.
+        ///     The element local name.
         /// </param>
         protected virtual void HandleEndElement(object localname)
         {
         }
 
         /// <summary>
-        /// Handle the common text elements for IIdentifiableMutableObject based objects
+        ///     Handle the common text elements for IIdentifiableMutableObject based objects
         /// </summary>
         /// <typeparam name="T">
-        /// The type of <paramref name="artefact"/>
+        ///     The type of <paramref name="artefact" />
         /// </typeparam>
         /// <param name="artefact">
-        /// The parent <see cref="INameableMutableObject"/>
+        ///     The parent <see cref="INameableMutableObject" />
         /// </param>
         /// <param name="localName">
-        /// The local name of the XML tag
+        ///     The local name of the XML tag
         /// </param>
         protected void HandleNameableTextChildElement<T>(T artefact, object localName) where T : INameableMutableObject
         {
@@ -704,19 +781,19 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the Ref type element child elements
+        ///     Handles the Ref type element child elements
         /// </summary>
         /// <typeparam name="T">
-        /// The type of <paramref name="parent"/>
+        ///     The type of <paramref name="parent" />
         /// </typeparam>
         /// <param name="parent">
-        /// The parent RefBean object
+        ///     The parent RefBean object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The handle common text child element.
+        ///     The handle common text child element.
         /// </returns>
         protected bool HandleReferenceTextChildElement<T>(T parent, object localName) where T : IReferenceInfo
         {
@@ -736,13 +813,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// The handle text child element.
+        ///     The handle text child element.
         /// </summary>
         /// <param name="annotation">
-        /// The annotation.
+        ///     The annotation.
         /// </param>
         /// <param name="localName">
-        /// The local name.
+        ///     The local name.
         /// </param>
         protected void HandleTextChildElement(IAnnotationMutableObject annotation, object localName)
         {
@@ -765,31 +842,31 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handle top level elements.
+        ///     Handle top level elements.
         /// </summary>
         /// <param name="parent">
-        /// The parent.
+        ///     The parent.
         /// </param>
         /// <param name="localName">
-        /// The local name.
+        ///     The local name.
         /// </param>
         /// <returns>
-        /// The <see cref="ElementActions"/>.
+        ///     The <see cref="ElementActions" />.
         /// </returns>
         protected abstract ElementActions HandleTopLevel(IMutableObjects parent, object localName);
 
         /// <summary>
-        /// Handles the Structure top level elements
+        ///     Handles the Structure top level elements
         ///     This includes ConceptSchemes, Codelists, Dataflows, CategorySchemes and KeyFamilies
         /// </summary>
         /// <param name="parent">
-        /// The parent <see cref="IMutableObjects"/>
+        ///     The parent <see cref="IMutableObjects" />
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The created SDMX model entity object corresponding to the current xml element or null if there is none
+        ///     The created SDMX model entity object corresponding to the current xml element or null if there is none
         /// </returns>
         protected object HandleTopLevelBase(IMutableObjects parent, object localName)
         {
@@ -831,13 +908,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Read the the contents of a structure message and populate the <paramref name="rootObject"/>
+        ///     Read the the contents of a structure message and populate the <paramref name="rootObject" />
         /// </summary>
         /// <param name="reader">
-        /// The xml reader of the structure message
+        ///     The xml reader of the structure message
         /// </param>
         /// <param name="rootObject">
-        /// The root object
+        ///     The root object
         /// </param>
         protected virtual void ReadContents(XmlReader reader, Func<object, ElementActions> rootObject)
         {
@@ -874,7 +951,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                                 var elementActions = this._elementActions.Peek();
 
                                 // if it returns null we use ElementActions.Empty
-                                ElementActions actions = elementActions.ExecuteComplexAction(localName) ?? elementActions;
+                                ElementActions actions = elementActions.ExecuteComplexAction(localName)
+                                                         ?? elementActions;
                                 if (!isEmpty)
                                 {
                                     this._elementActions.Push(actions);
@@ -899,7 +977,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                                 {
                                     currentActions.ExecuteSimpleAction(localName);
                                 }
-                                
+
                                 this.HandleEndElement(localName);
                             }
 
@@ -919,19 +997,19 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Builds an action.
+        ///     Builds an action.
         /// </summary>
         /// <param name="parent">
-        /// The parent.
+        ///     The parent.
         /// </param>
         /// <param name="action">
-        /// The action.
+        ///     The action.
         /// </param>
         /// <typeparam name="T">
-        /// The type of <paramref name="parent"/>.
+        ///     The type of <paramref name="parent" />.
         /// </typeparam>
         /// <returns>
-        /// The <see cref="Action"/>.
+        ///     The <see cref="Action" />.
         /// </returns>
         private static Func<object, ElementActions> BuildAction<T>(T parent, Func<T, object, ElementActions> action)
         {
@@ -939,24 +1017,27 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Builds an action.
+        ///     Builds an action.
         /// </summary>
         /// <param name="parent">
-        /// The parent.
+        ///     The parent.
         /// </param>
         /// <param name="baseAction">
-        /// The base action.
+        ///     The base action.
         /// </param>
         /// <param name="action">
-        /// The action.
+        ///     The action.
         /// </param>
         /// <typeparam name="T">
-        /// The type of <paramref name="parent"/>.
+        ///     The type of <paramref name="parent" />.
         /// </typeparam>
         /// <returns>
-        /// The <see cref="Action"/>.
+        ///     The <see cref="Action" />.
         /// </returns>
-        private static Func<object, ElementActions> BuildAction<T>(T parent, Func<T, object, ElementActions> baseAction, Func<T, object, ElementActions> action)
+        private static Func<object, ElementActions> BuildAction<T>(
+            T parent, 
+            Func<T, object, ElementActions> baseAction, 
+            Func<T, object, ElementActions> action)
         {
             return localName =>
                 {
@@ -966,24 +1047,27 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Builds an action.
+        ///     Builds an action.
         /// </summary>
         /// <param name="parent">
-        /// The parent.
+        ///     The parent.
         /// </param>
         /// <param name="baseAction">
-        /// The base action. A function that returns true if it matches an element; otherwise false
+        ///     The base action. A function that returns true if it matches an element; otherwise false
         /// </param>
         /// <param name="action">
-        /// The action.
+        ///     The action.
         /// </param>
         /// <typeparam name="T">
-        /// The type of <paramref name="parent"/>.
+        ///     The type of <paramref name="parent" />.
         /// </typeparam>
         /// <returns>
-        /// The <see cref="Action"/>.
+        ///     The <see cref="Action" />.
         /// </returns>
-        private static Action<object> BuildFuncAction<T>(T parent, Func<T, object, bool> baseAction, Action<T, object> action)
+        private static Action<object> BuildFuncAction<T>(
+            T parent, 
+            Func<T, object, bool> baseAction, 
+            Action<T, object> action)
         {
             return localName =>
                 {
@@ -995,42 +1079,34 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Builds an action.
+        ///     Builds an action.
         /// </summary>
         /// <param name="parent">
-        /// The parent.
+        ///     The parent.
         /// </param>
         /// <param name="action">
-        /// The action.
+        ///     The action.
         /// </param>
         /// <typeparam name="T">
-        /// The type of <paramref name="parent"/>.
+        ///     The type of <paramref name="parent" />.
         /// </typeparam>
         /// <returns>
-        /// The <see cref="Action"/>.
+        ///     The <see cref="Action" />.
         /// </returns>
         private static Action<object> BuildSimpleAction<T>(T parent, Action<T, object> action)
         {
             return localName => action(parent, localName);
         }
 
-        #endregion
-
         /// <summary>
         ///     The element actions.
         /// </summary>
         protected class ElementActions
         {
-            #region Static Fields
-
             /// <summary>
             ///     Empty <see cref="ElementActions" />
             /// </summary>
             private static readonly ElementActions _empty = new ElementActions(null, null);
-
-            #endregion
-
-            #region Fields
 
             /// <summary>
             ///     The _complex action.
@@ -1042,28 +1118,20 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             /// </summary>
             private readonly Action<object> _simpleAction;
 
-            #endregion
-
-            #region Constructors and Destructors
-
             /// <summary>
-            /// Initializes a new instance of the <see cref="ElementActions"/> class.
+            ///     Initializes a new instance of the <see cref="ElementActions" /> class.
             /// </summary>
             /// <param name="complexAction">
-            /// The complex action.
+            ///     The complex action.
             /// </param>
             /// <param name="simpleAction">
-            /// The simple action.
+            ///     The simple action.
             /// </param>
             public ElementActions(Func<object, ElementActions> complexAction, Action<object> simpleAction)
             {
                 this._complexAction = complexAction;
                 this._simpleAction = simpleAction;
             }
-
-            #endregion
-
-            #region Public Properties
 
             /// <summary>
             ///     Gets the empty <see cref="ElementActions" />
@@ -1076,16 +1144,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 }
             }
 
-            #endregion
-
             /// <summary>
-            /// The execute complex action.
+            ///     The execute complex action.
             /// </summary>
             /// <param name="localName">
-            /// The local name.
+            ///     The local name.
             /// </param>
             /// <returns>
-            /// The <see cref="ElementActions"/>.
+            ///     The <see cref="ElementActions" />.
             /// </returns>
             public ElementActions ExecuteComplexAction(object localName)
             {
@@ -1099,10 +1165,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
 
             /// <summary>
-            /// The execute simple action.
+            ///     The execute simple action.
             /// </summary>
             /// <param name="localName">
-            /// The local name.
+            ///     The local name.
             /// </param>
             public void ExecuteSimpleAction(object localName)
             {
@@ -1111,31 +1177,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                     this._simpleAction(localName);
                 }
             }
-        }
-
-        /// <summary>
-        /// Parses the component concept attributes.
-        /// </summary>
-        /// <param name="component">The component.</param>
-        /// <param name="attributes">The attributes.</param>
-        /// <returns>The concept Reference</returns>
-        protected static string ParseComponentConceptAttributes(IComponentMutableObject component, IDictionary<string, string> attributes)
-        {
-            // concepts attributes
-            string conceptRef = Helper.TrySetFromAttribute(attributes, AttributeNameTable.conceptRef, string.Empty);
-
-            string conceptSchemeAgency = Helper.TrySetFromAttribute(attributes, AttributeNameTable.conceptSchemeAgency, string.Empty);
-            string conceptSchemeVersion = Helper.TrySetFromAttribute(attributes, AttributeNameTable.conceptSchemeVersion, string.Empty);
-            if (string.IsNullOrWhiteSpace(conceptSchemeVersion))
-            {
-                conceptSchemeVersion = Helper.TrySetFromAttribute(attributes, AttributeNameTable.conceptVersion, string.Empty);
-            }
-
-            string conceptSchemeRef = Helper.TrySetFromAttribute(attributes, AttributeNameTable.conceptSchemeRef, string.Empty);
-
-            component.ConceptRef = new StructureReferenceImpl(conceptSchemeAgency, conceptSchemeRef, conceptSchemeVersion, SdmxStructureEnumType.Concept, conceptRef);
-
-            return conceptRef;
         }
     }
 }

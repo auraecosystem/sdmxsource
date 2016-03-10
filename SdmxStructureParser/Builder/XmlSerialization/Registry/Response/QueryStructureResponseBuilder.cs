@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="QueryStructureResponseBuilder.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response
@@ -36,7 +27,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2;
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V21;
-    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21;
+    using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V1;
 
     using Xml.Schema.Linq;
 
@@ -45,8 +36,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     /// </summary>
     public class QueryStructureResponseBuilder : XmlObjectBuilder, IQueryStructureResponseBuilder
     {
-        #region Fields
-
         /// <summary>
         ///     The error response builder 21.
         /// </summary>
@@ -59,15 +48,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             new QueryStructureResponseBuilderV2();
 
         /// <summary>
-        ///     The structure v 21 builder.
-        /// </summary>
-        private readonly StructureXmlBuilder _structV21Builder = new StructureXmlBuilder();
-
-        /// <summary>
         ///     The structure 1 builder.
         /// </summary>
-        private readonly XmlSerialization.V1.StructureXmlBuilder _structv1Builder =
-            new XmlSerialization.V1.StructureXmlBuilder();
+        private readonly StructureXmlBuilder _structv1Builder = new StructureXmlBuilder();
+
+        /// <summary>
+        ///     The structure v 21 builder.
+        /// </summary>
+        private readonly XmlSerialization.V21.StructureXmlBuilder _structV21Builder =
+            new XmlSerialization.V21.StructureXmlBuilder();
 
         /// <summary>
         ///     The structure v2 builder.
@@ -75,21 +64,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         private readonly XmlSerialization.V2.StructureXmlBuilder _structv2Builder =
             new XmlSerialization.V2.StructureXmlBuilder();
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Returns an error response based on the exception
+        ///     Returns an error response based on the exception
         /// </summary>
         /// <param name="exception">
-        /// - the error
+        ///     - the error
         /// </param>
         /// <param name="schemaVersion">
-        /// - the version of the schema to output the response in
+        ///     - the version of the schema to output the response in
         /// </param>
         /// <returns>
-        /// The <see cref="XTypedElement"/>.
+        ///     The <see cref="XTypedElement" />.
         /// </returns>
         public virtual XTypedElement BuildErrorResponse(Exception exception, SdmxSchemaEnumType schemaVersion)
         {
@@ -105,27 +90,30 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }
-            base.WriteSchemaLocation(response, schemaVersion);
+
+            this.WriteSchemaLocation(response, schemaVersion);
             return response;
         }
 
         /// <summary>
-        /// Builds a success response along with the query results
+        ///     Builds a success response along with the query results
         /// </summary>
         /// <param name="beans">
-        /// - the beans that were successfully returned from the query
+        ///     - the beans that were successfully returned from the query
         /// </param>
         /// <param name="schemaVersion">
-        /// - the version of the schema to output the response in
+        ///     - the version of the schema to output the response in
         /// </param>
         /// <param name="returnAsStructureMessage">
-        /// returns a structure message if true, otherwise returns as a query structure response
+        ///     returns a structure message if true, otherwise returns as a query structure response
         /// </param>
         /// <returns>
-        /// The <see cref="XTypedElement"/>.
+        ///     The <see cref="XTypedElement" />.
         /// </returns>
         public virtual XTypedElement BuildSuccessResponse(
-            ISdmxObjects beans, SdmxSchemaEnumType schemaVersion, bool returnAsStructureMessage)
+            ISdmxObjects beans, 
+            SdmxSchemaEnumType schemaVersion, 
+            bool returnAsStructureMessage)
         {
             XTypedElement response = null;
             switch (schemaVersion)
@@ -147,6 +135,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                     {
                         response = this._queryStructureResponseBuilderV2.BuildSuccessResponse(beans);
                     }
+
                     break;
                 case SdmxSchemaEnumType.VersionOne:
                     response = this._structv1Builder.Build(beans);
@@ -154,10 +143,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 default:
                     throw new SdmxNotImplementedException(ExceptionCode.Unsupported, schemaVersion);
             }
-            base.WriteSchemaLocation(response, schemaVersion);
+
+            this.WriteSchemaLocation(response, schemaVersion);
             return response;
         }
-
-        #endregion
     }
 }

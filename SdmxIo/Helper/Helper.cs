@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="Helper.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxParseBase.
-// 
-//     SdmxParseBase is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxParseBase is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxParseBase.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxParseBase.Helper
@@ -35,7 +26,7 @@ namespace Estat.Sri.SdmxParseBase.Helper
 
     using Estat.Sri.SdmxXmlConstants;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
@@ -45,19 +36,17 @@ namespace Estat.Sri.SdmxParseBase.Helper
     /// </summary>
     public static class Helper
     {
-        #region Public Methods and Operators
-
         /// <summary>
-        /// This internal method is used to generate a dummy header in case no header was already provided
+        ///     This internal method is used to generate a dummy header in case no header was already provided
         /// </summary>
         /// <param name="id">
-        /// The dataflow identifier used to populate the header identifier property <see cref="IHeader.Id"/>
+        ///     The dataflow identifier used to populate the header identifier property <see cref="IHeader.Id" />
         /// </param>
         /// <param name="senderId">
-        /// The sender ID to use
+        ///     The sender ID to use
         /// </param>
         /// <returns>
-        /// This method return the newly created <see cref="IHeader"/>
+        ///     This method return the newly created <see cref="IHeader" />
         /// </returns>
         public static IHeader BuildSimpleHeaderObject(string id, string senderId)
         {
@@ -69,16 +58,16 @@ namespace Estat.Sri.SdmxParseBase.Helper
         }
 
         /// <summary>
-        /// Gets the attachment level v 2.
+        ///     Gets the attachment level v 2.
         /// </summary>
         /// <param name="attachmentLevel">
-        /// The attachment level.
+        ///     The attachment level.
         /// </param>
         /// <returns>
-        /// The attachment level as string
+        ///     The attachment level as string
         /// </returns>
         /// <exception cref="ArgumentException">
-        /// Unknown attachment level
+        ///     Unknown attachment level
         /// </exception>
         public static string GetAttachmentLevelV2(AttributeAttachmentLevel attachmentLevel)
         {
@@ -98,19 +87,19 @@ namespace Estat.Sri.SdmxParseBase.Helper
         }
 
         /// <summary>
-        /// Merge two arrays of type <typeparamref name="T"/>
+        ///     Merge two arrays of type <typeparamref name="T" />
         /// </summary>
         /// <typeparam name="T">
-        /// The type
+        ///     The type
         /// </typeparam>
         /// <param name="arrayOne">
-        /// The first array
+        ///     The first array
         /// </param>
         /// <param name="arrayTwo">
-        /// The second array
+        ///     The second array
         /// </param>
         /// <returns>
-        /// a new array [ <paramref name="arrayOne"/> , <paramref name="arrayTwo"/> ]
+        ///     a new array [ <paramref name="arrayOne" /> , <paramref name="arrayTwo" /> ]
         /// </returns>
         public static T[] MergeArray<T>(T[] arrayOne, T[] arrayTwo)
         {
@@ -121,54 +110,58 @@ namespace Estat.Sri.SdmxParseBase.Helper
         }
 
         /// <summary>
-        /// Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of given property.
+        ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
+        ///     given property.
         /// </summary>
         /// <typeparam name="T">
-        /// The Enumeration type
+        ///     The enumeration type
         /// </typeparam>
         /// <param name="attributes">
-        /// A dictionary with attribute (name, value) pairs
+        ///     A dictionary with attribute (name, value) pairs
         /// </param>
         /// <param name="attribute">
-        /// The attribute name we need to get the value from
+        ///     The attribute name we need to get the value from
         /// </param>
         /// <param name="property">
-        /// The default value in case the attribute is not in the dictionary
+        ///     The default value in case the attribute is not in the dictionary
         /// </param>
         /// <exception cref="ArgumentException">
-        /// <typeparamref name="T"/>
+        ///     <typeparamref name="T" />
         ///     is not an Enumeration
         /// </exception>
         /// <returns>
-        /// The value of the attribute if any, else the value of the property
+        ///     The value of the attribute if any, else the value of the property
         /// </returns>
         public static T TrySetEnumFromAttribute<T>(
-            IDictionary<string, string> attributes, AttributeNameTable attribute, T property) where T : struct
+            IDictionary<string, string> attributes, 
+            AttributeNameTable attribute, 
+            T property) where T : struct
         {
             return TrySetEnumFromAttribute(attributes, NameTableCache.GetAttributeName(attribute), property);
         }
 
         /// <summary>
-        /// Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of given property.
+        ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
+        ///     given property.
         /// </summary>
         /// <typeparam name="T">
-        /// The Enumeration type
+        ///     The enumeration type
         /// </typeparam>
         /// <param name="attributes">
-        /// A dictionary with attribute (name, value) pairs
+        ///     A dictionary with attribute (name, value) pairs
         /// </param>
         /// <param name="attribute">
-        /// The attribute name we need to get the value from
+        ///     The attribute name we need to get the value from
         /// </param>
         /// <param name="property">
-        /// The default value in case the attribute is not in the dictionary
+        ///     The default value in case the attribute is not in the dictionary
         /// </param>
         /// <exception cref="ArgumentException">
-        /// <typeparamref name="T"/>
+        ///     <typeparamref name="T" />
         ///     is not an Enumeration
         /// </exception>
         /// <returns>
-        /// The value of the attribute if any, else the value of the property
+        ///     The value of the attribute if any, else the value of the property
         /// </returns>
         public static T TrySetEnumFromAttribute<T>(IDictionary<string, string> attributes, string attribute, T property)
             where T : struct
@@ -190,22 +183,25 @@ namespace Estat.Sri.SdmxParseBase.Helper
         }
 
         /// <summary>
-        /// Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of given property.
+        ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
+        ///     given property.
         /// </summary>
         /// <param name="attributes">
-        /// A dictionary with attribute (name, value) pairs
+        ///     A dictionary with attribute (name, value) pairs
         /// </param>
         /// <param name="attribute">
-        /// The attribute name we need to get the value from
+        ///     The attribute name we need to get the value from
         /// </param>
         /// <param name="property">
-        /// The default value in case the attribute is not in the dictionary
+        ///     The default value in case the attribute is not in the dictionary
         /// </param>
         /// <returns>
-        /// The value of the attribute if any, else the value of the property
+        ///     The value of the attribute if any, else the value of the property
         /// </returns>
         public static string TrySetFromAttribute(
-            IDictionary<string, string> attributes, string attribute, string property)
+            IDictionary<string, string> attributes, 
+            string attribute, 
+            string property)
         {
             string ret;
             if (!attributes.TryGetValue(attribute, out ret))
@@ -217,19 +213,20 @@ namespace Estat.Sri.SdmxParseBase.Helper
         }
 
         /// <summary>
-        /// Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of given property.
+        ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
+        ///     given property.
         /// </summary>
         /// <param name="attributes">
-        /// A dictionary with attribute (name, value) pairs
+        ///     A dictionary with attribute (name, value) pairs
         /// </param>
         /// <param name="attribute">
-        /// The attribute name we need to get the value from
+        ///     The attribute name we need to get the value from
         /// </param>
         /// <param name="property">
-        /// The default value in case the attribute is not in the dictionary
+        ///     The default value in case the attribute is not in the dictionary
         /// </param>
         /// <returns>
-        /// The value of the attribute if any, else the value of the property
+        ///     The value of the attribute if any, else the value of the property
         /// </returns>
         public static Uri TrySetFromAttribute(IDictionary<string, string> attributes, string attribute, Uri property)
         {
@@ -244,22 +241,25 @@ namespace Estat.Sri.SdmxParseBase.Helper
         }
 
         /// <summary>
-        /// Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of given property.
+        ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
+        ///     given property.
         /// </summary>
         /// <param name="attributes">
-        /// A dictionary with attribute (name, value) pairs
+        ///     A dictionary with attribute (name, value) pairs
         /// </param>
         /// <param name="attribute">
-        /// The attribute name we need to get the value from
+        ///     The attribute name we need to get the value from
         /// </param>
         /// <param name="property">
-        /// The default value in case the attribute is not in the dictionary
+        ///     The default value in case the attribute is not in the dictionary
         /// </param>
         /// <returns>
-        /// The value of the attribute if any, else the value of the property
+        ///     The value of the attribute if any, else the value of the property
         /// </returns>
         public static TertiaryBool TrySetFromAttribute(
-            IDictionary<string, string> attributes, string attribute, TertiaryBool property)
+            IDictionary<string, string> attributes, 
+            string attribute, 
+            TertiaryBool property)
         {
             string xmlBoolVal;
             if (attributes.TryGetValue(attribute, out xmlBoolVal))
@@ -271,19 +271,20 @@ namespace Estat.Sri.SdmxParseBase.Helper
         }
 
         /// <summary>
-        /// Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of given property.
+        ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
+        ///     given property.
         /// </summary>
         /// <param name="attributes">
-        /// A dictionary with attribute (name, value) pairs
+        ///     A dictionary with attribute (name, value) pairs
         /// </param>
         /// <param name="attribute">
-        /// The attribute name we need to get the value from
+        ///     The attribute name we need to get the value from
         /// </param>
         /// <param name="property">
-        /// The default value in case the attribute is not in the dictionary
+        ///     The default value in case the attribute is not in the dictionary
         /// </param>
         /// <returns>
-        /// The value of the attribute if any, else the value of the property
+        ///     The value of the attribute if any, else the value of the property
         /// </returns>
         public static bool TrySetFromAttribute(IDictionary<string, string> attributes, string attribute, bool property)
         {
@@ -297,106 +298,121 @@ namespace Estat.Sri.SdmxParseBase.Helper
         }
 
         /// <summary>
-        /// Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of given property.
+        ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
+        ///     given property.
         /// </summary>
         /// <param name="attributes">
-        /// A dictionary with attribute (name, value) pairs
+        ///     A dictionary with attribute (name, value) pairs
         /// </param>
         /// <param name="attribute">
-        /// The attribute name we need to get the value from
+        ///     The attribute name we need to get the value from
         /// </param>
         /// <param name="property">
-        /// The default value in case the attribute is not in the dictionary
+        ///     The default value in case the attribute is not in the dictionary
         /// </param>
         /// <returns>
-        /// The value of the attribute if any, else the value of the property
+        ///     The value of the attribute if any, else the value of the property
         /// </returns>
         public static string TrySetFromAttribute(
-            IDictionary<string, string> attributes, AttributeNameTable attribute, string property)
+            IDictionary<string, string> attributes, 
+            AttributeNameTable attribute, 
+            string property)
         {
             return TrySetFromAttribute(attributes, NameTableCache.GetAttributeName(attribute), property);
         }
 
         /// <summary>
-        /// Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of given property.
+        ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
+        ///     given property.
         /// </summary>
         /// <param name="attributes">
-        /// A dictionary with attribute (name, value) pairs
+        ///     A dictionary with attribute (name, value) pairs
         /// </param>
         /// <param name="attribute">
-        /// The attribute name we need to get the value from
+        ///     The attribute name we need to get the value from
         /// </param>
         /// <param name="property">
-        /// The default value in case the attribute is not in the dictionary
+        ///     The default value in case the attribute is not in the dictionary
         /// </param>
         /// <returns>
-        /// The value of the attribute if any, else the value of the property
+        ///     The value of the attribute if any, else the value of the property
         /// </returns>
         public static Uri TrySetFromAttribute(
-            IDictionary<string, string> attributes, AttributeNameTable attribute, Uri property)
+            IDictionary<string, string> attributes, 
+            AttributeNameTable attribute, 
+            Uri property)
         {
             return TrySetFromAttribute(attributes, NameTableCache.GetAttributeName(attribute), property);
         }
 
         /// <summary>
-        /// Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of given property.
+        ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
+        ///     given property.
         /// </summary>
         /// <param name="attributes">
-        /// A dictionary with attribute (name, value) pairs
+        ///     A dictionary with attribute (name, value) pairs
         /// </param>
         /// <param name="attribute">
-        /// The attribute name we need to get the value from
+        ///     The attribute name we need to get the value from
         /// </param>
         /// <param name="property">
-        /// The default value in case the attribute is not in the dictionary
+        ///     The default value in case the attribute is not in the dictionary
         /// </param>
         /// <returns>
-        /// The value of the attribute if any, else the value of the property
+        ///     The value of the attribute if any, else the value of the property
         /// </returns>
         public static bool TrySetFromAttribute(
-            IDictionary<string, string> attributes, AttributeNameTable attribute, bool property)
+            IDictionary<string, string> attributes, 
+            AttributeNameTable attribute, 
+            bool property)
         {
             return TrySetFromAttribute(attributes, NameTableCache.GetAttributeName(attribute), property);
         }
 
         /// <summary>
-        /// Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of given property.
+        ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
+        ///     given property.
         /// </summary>
         /// <param name="attributes">
-        /// A dictionary with attribute (name, value) pairs
+        ///     A dictionary with attribute (name, value) pairs
         /// </param>
         /// <param name="attribute">
-        /// The attribute name we need to get the value from
+        ///     The attribute name we need to get the value from
         /// </param>
         /// <param name="property">
-        /// The default value in case the attribute is not in the dictionary
+        ///     The default value in case the attribute is not in the dictionary
         /// </param>
         /// <returns>
-        /// The value of the attribute if any, else the value of the property
+        ///     The value of the attribute if any, else the value of the property
         /// </returns>
         public static TertiaryBool TrySetFromAttribute(
-            IDictionary<string, string> attributes, AttributeNameTable attribute, TertiaryBool property)
+            IDictionary<string, string> attributes, 
+            AttributeNameTable attribute, 
+            TertiaryBool property)
         {
             return TrySetFromAttribute(attributes, NameTableCache.GetAttributeName(attribute), property);
         }
 
         /// <summary>
-        /// Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of given property.
+        ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
+        ///     given property.
         /// </summary>
         /// <param name="attributes">
-        /// A dictionary with attribute (name, value) pairs
+        ///     A dictionary with attribute (name, value) pairs
         /// </param>
         /// <param name="attribute">
-        /// The attribute name we need to get the value from
+        ///     The attribute name we need to get the value from
         /// </param>
         /// <param name="property">
-        /// The default value in case the attribute is not in the dictionary
+        ///     The default value in case the attribute is not in the dictionary
         /// </param>
         /// <returns>
-        /// The value of the attribute if any, else the value of the property
+        ///     The value of the attribute if any, else the value of the property
         /// </returns>
         public static long? TrySetFromAttribute(
-            IDictionary<string, string> attributes, AttributeNameTable attribute, long? property)
+            IDictionary<string, string> attributes, 
+            AttributeNameTable attribute, 
+            long? property)
         {
             string name = NameTableCache.GetAttributeName(attribute);
             string xmlIntVal;
@@ -410,22 +426,25 @@ namespace Estat.Sri.SdmxParseBase.Helper
         }
 
         /// <summary>
-        /// Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of given property.
+        ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
+        ///     given property.
         /// </summary>
         /// <param name="attributes">
-        /// A dictionary with attribute (name, value) pairs
+        ///     A dictionary with attribute (name, value) pairs
         /// </param>
         /// <param name="attribute">
-        /// The attribute name we need to get the value from
+        ///     The attribute name we need to get the value from
         /// </param>
         /// <param name="property">
-        /// The default value in case the attribute is not in the dictionary
+        ///     The default value in case the attribute is not in the dictionary
         /// </param>
         /// <returns>
-        /// The value of the attribute if any, else the value of the property
+        ///     The value of the attribute if any, else the value of the property
         /// </returns>
         public static decimal? TrySetFromAttribute(
-            IDictionary<string, string> attributes, AttributeNameTable attribute, decimal? property)
+            IDictionary<string, string> attributes, 
+            AttributeNameTable attribute, 
+            decimal? property)
         {
             string name = NameTableCache.GetAttributeName(attribute);
             string xmlIntVal;
@@ -439,103 +458,116 @@ namespace Estat.Sri.SdmxParseBase.Helper
         }
 
         /// <summary>
-        /// Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of given property.
+        ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
+        ///     given property.
         /// </summary>
         /// <param name="attributes">
-        /// A dictionary with attribute (name, value) pairs
+        ///     A dictionary with attribute (name, value) pairs
         /// </param>
         /// <param name="attribute">
-        /// The attribute name we need to get the value from
+        ///     The attribute name we need to get the value from
         /// </param>
         /// <param name="property">
-        /// The default value in case the attribute is not in the dictionary
+        ///     The default value in case the attribute is not in the dictionary
         /// </param>
         /// <returns>
-        /// The value of the attribute if any, else the value of the property
+        ///     The value of the attribute if any, else the value of the property
         /// </returns>
         public static int TrySetFromAttribute(
-            IDictionary<string, string> attributes, AttributeNameTable attribute, int property)
+            IDictionary<string, string> attributes, 
+            AttributeNameTable attribute, 
+            int property)
         {
             return TrySetFromAttribute(attributes, NameTableCache.GetAttributeName(attribute), property);
         }
 
         /// <summary>
-        /// Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of given property.
+        ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
+        ///     given property.
         /// </summary>
         /// <param name="attributes">
-        /// A dictionary with attribute (name, value) pairs
+        ///     A dictionary with attribute (name, value) pairs
         /// </param>
         /// <param name="attribute">
-        /// The attribute name we need to get the value from
+        ///     The attribute name we need to get the value from
         /// </param>
         /// <param name="property">
-        /// The default value in case the attribute is not in the dictionary
+        ///     The default value in case the attribute is not in the dictionary
         /// </param>
         /// <returns>
-        /// The value of the attribute if any, else the value of the property
+        ///     The value of the attribute if any, else the value of the property
         /// </returns>
         public static DateTime TrySetFromAttribute(
-            IDictionary<string, string> attributes, AttributeNameTable attribute, DateTime property)
+            IDictionary<string, string> attributes, 
+            AttributeNameTable attribute, 
+            DateTime property)
         {
             return TrySetFromAttribute(attributes, NameTableCache.GetAttributeName(attribute), property);
         }
 
         /// <summary>
-        /// Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of given property.
+        ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
+        ///     given property.
         /// </summary>
         /// <param name="attributes">
-        /// A dictionary with attribute (name, value) pairs
+        ///     A dictionary with attribute (name, value) pairs
         /// </param>
         /// <param name="attribute">
-        /// The attribute name we need to get the value from
+        ///     The attribute name we need to get the value from
         /// </param>
         /// <param name="property">
-        /// The default value in case the attribute is not in the dictionary
+        ///     The default value in case the attribute is not in the dictionary
         /// </param>
         /// <returns>
-        /// The value of the attribute if any, else the value of the property
+        ///     The value of the attribute if any, else the value of the property
         /// </returns>
         public static DateTime? TrySetFromAttribute(
-            IDictionary<string, string> attributes, AttributeNameTable attribute, DateTime? property)
+            IDictionary<string, string> attributes, 
+            AttributeNameTable attribute, 
+            DateTime? property)
         {
             return TrySetFromAttribute(attributes, NameTableCache.GetAttributeName(attribute), property);
         }
 
         /// <summary>
-        /// Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of given property.
+        ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
+        ///     given property.
         /// </summary>
         /// <param name="attributes">
-        /// A dictionary with attribute (name, value) pairs
+        ///     A dictionary with attribute (name, value) pairs
         /// </param>
         /// <param name="attribute">
-        /// The attribute name we need to get the value from
+        ///     The attribute name we need to get the value from
         /// </param>
         /// <param name="property">
-        /// The default value in case the attribute is not in the dictionary
+        ///     The default value in case the attribute is not in the dictionary
         /// </param>
         /// <returns>
-        /// The value of the attribute if any, else the value of the property
+        ///     The value of the attribute if any, else the value of the property
         /// </returns>
         public static double TrySetFromAttribute(
-            IDictionary<string, string> attributes, AttributeNameTable attribute, double property)
+            IDictionary<string, string> attributes, 
+            AttributeNameTable attribute, 
+            double property)
         {
             return TrySetFromAttribute(attributes, NameTableCache.GetAttributeName(attribute), property);
         }
 
         /// <summary>
-        /// Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of given property.
+        ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
+        ///     given property.
         /// </summary>
         /// <param name="attributes">
-        /// A dictionary with attribute (name, value) pairs
+        ///     A dictionary with attribute (name, value) pairs
         /// </param>
         /// <param name="attribute">
-        /// The attribute name we need to get the value from
+        ///     The attribute name we need to get the value from
         /// </param>
         /// <param name="property">
-        /// The default value in case the attribute is not in the dictionary
+        ///     The default value in case the attribute is not in the dictionary
         /// </param>
         /// <returns>
-        /// The value of the attribute if any, else the value of the property
+        ///     The value of the attribute if any, else the value of the property
         /// </returns>
         public static int TrySetFromAttribute(IDictionary<string, string> attributes, string attribute, int property)
         {
@@ -550,22 +582,25 @@ namespace Estat.Sri.SdmxParseBase.Helper
         }
 
         /// <summary>
-        /// Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of given property.
+        ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
+        ///     given property.
         /// </summary>
         /// <param name="attributes">
-        /// A dictionary with attribute (name, value) pairs
+        ///     A dictionary with attribute (name, value) pairs
         /// </param>
         /// <param name="attribute">
-        /// The attribute name we need to get the value from
+        ///     The attribute name we need to get the value from
         /// </param>
         /// <param name="property">
-        /// The default value in case the attribute is not in the dictionary
+        ///     The default value in case the attribute is not in the dictionary
         /// </param>
         /// <returns>
-        /// The value of the attribute if any, else the value of the property
+        ///     The value of the attribute if any, else the value of the property
         /// </returns>
         public static DateTime TrySetFromAttribute(
-            IDictionary<string, string> attributes, string attribute, DateTime property)
+            IDictionary<string, string> attributes, 
+            string attribute, 
+            DateTime property)
         {
             string xmlIntVal;
             DateTime n;
@@ -578,22 +613,25 @@ namespace Estat.Sri.SdmxParseBase.Helper
         }
 
         /// <summary>
-        /// Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of given property.
+        ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
+        ///     given property.
         /// </summary>
         /// <param name="attributes">
-        /// A dictionary with attribute (name, value) pairs
+        ///     A dictionary with attribute (name, value) pairs
         /// </param>
         /// <param name="attribute">
-        /// The attribute name we need to get the value from
+        ///     The attribute name we need to get the value from
         /// </param>
         /// <param name="property">
-        /// The default value in case the attribute is not in the dictionary
+        ///     The default value in case the attribute is not in the dictionary
         /// </param>
         /// <returns>
-        /// The value of the attribute if any, else the value of the property
+        ///     The value of the attribute if any, else the value of the property
         /// </returns>
         public static DateTime? TrySetFromAttribute(
-            IDictionary<string, string> attributes, string attribute, DateTime? property)
+            IDictionary<string, string> attributes, 
+            string attribute, 
+            DateTime? property)
         {
             string xmlIntVal;
             DateTime n;
@@ -606,22 +644,25 @@ namespace Estat.Sri.SdmxParseBase.Helper
         }
 
         /// <summary>
-        /// Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of given property.
+        ///     Try to get the value from the given attribute (name,value) dictionary if any. Else return the existing value of
+        ///     given property.
         /// </summary>
         /// <param name="attributes">
-        /// A dictionary with attribute (name, value) pairs
+        ///     A dictionary with attribute (name, value) pairs
         /// </param>
         /// <param name="attribute">
-        /// The attribute name we need to get the value from
+        ///     The attribute name we need to get the value from
         /// </param>
         /// <param name="property">
-        /// The default value in case the attribute is not in the dictionary
+        ///     The default value in case the attribute is not in the dictionary
         /// </param>
         /// <returns>
-        /// The value of the attribute if any, else the value of the property
+        ///     The value of the attribute if any, else the value of the property
         /// </returns>
         public static double TrySetFromAttribute(
-            IDictionary<string, string> attributes, string attribute, double property)
+            IDictionary<string, string> attributes, 
+            string attribute, 
+            double property)
         {
             string xmlDoubleVal;
             double d;
@@ -635,13 +676,13 @@ namespace Estat.Sri.SdmxParseBase.Helper
         }
 
         /// <summary>
-        /// Try set Uri from text, only if the text contains a valid Uri
+        ///     Try set Uri from text, only if the text contains a valid Uri
         /// </summary>
         /// <param name="text">
-        /// THe uri
+        ///     THe uri
         /// </param>
         /// <returns>
-        /// The Uri if <paramref name="text"/> contains a valid <see cref="Uri"/> else <c>null</c>
+        ///     The Uri if <paramref name="text" /> contains a valid <see cref="Uri" /> else <c>null</c>
         /// </returns>
         public static Uri TrySetUri(string text)
         {
@@ -654,24 +695,19 @@ namespace Estat.Sri.SdmxParseBase.Helper
             return uri;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Check if the given <paramref name="xmlBoolValue"/> is "true" or "1". Else if it is null, empty or some other value return false.
+        ///     Check if the given <paramref name="xmlBoolValue" /> is "true" or "1". Else if it is null, empty or some other value
+        ///     return false.
         /// </summary>
         /// <param name="xmlBoolValue">
-        /// The <c>xs:bool</c> type value
+        ///     The <c>xs:bool</c> type value
         /// </param>
         /// <returns>
-        /// true if <paramref name="xmlBoolValue"/> is "true" or "1". Else false
+        ///     true if <paramref name="xmlBoolValue" /> is "true" or "1". Else false
         /// </returns>
         internal static bool IsTrue(string xmlBoolValue)
         {
             return !string.IsNullOrEmpty(xmlBoolValue) && XmlConvert.ToBoolean(xmlBoolValue);
         }
-
-        #endregion
     }
 }

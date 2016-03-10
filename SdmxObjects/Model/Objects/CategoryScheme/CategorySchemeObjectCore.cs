@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="CategorySchemeObjectCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
@@ -42,45 +33,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
-    using CategoryType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.CategoryType;
+    using CategoryType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategoryType;
 
     /// <summary>
-    ///   The category scheme object core.
+    ///     The category scheme object core.
     /// </summary>
     [Serializable]
     public class CategorySchemeObjectCore :
-        ItemSchemeObjectCore<ICategoryObject, ICategorySchemeObject, ICategorySchemeMutableObject, ICategoryMutableObject>, 
+        ItemSchemeObjectCore
+            <ICategoryObject, ICategorySchemeObject, ICategorySchemeMutableObject, ICategoryMutableObject>, 
         ICategorySchemeObject
     {
-        #region Static Fields
-
         /// <summary>
-        ///   The _sdmx structure.
+        ///     The _sdmx structure.
         /// </summary>
         private static readonly SdmxStructureType _sdmxStructure =
             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme);
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategorySchemeObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="CategorySchemeObjectCore" /> class.
         /// </summary>
         /// <param name="categoryScheme">
-        /// The category scheme. 
+        ///     The category scheme.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public CategorySchemeObjectCore(ICategorySchemeMutableObject categoryScheme)
             : base(categoryScheme)
@@ -123,15 +103,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategorySchemeObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="CategorySchemeObjectCore" /> class.
         /// </summary>
         /// <param name="categoryScheme">
-        /// The category scheme. 
+        ///     The category scheme.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public CategorySchemeObjectCore(CategorySchemeType categoryScheme)
             : base(categoryScheme, _sdmxStructure)
@@ -172,18 +153,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategorySchemeObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="CategorySchemeObjectCore" /> class.
         /// </summary>
         /// <param name="categoryScheme">
-        /// The category scheme. 
+        ///     The category scheme.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public CategorySchemeObjectCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.CategorySchemeType categoryScheme)
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategorySchemeType categoryScheme)
             : base(
                 categoryScheme, 
                 _sdmxStructure, 
@@ -230,31 +212,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategorySchemeObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="CategorySchemeObjectCore" /> class.
         /// </summary>
         /// <param name="agencyScheme">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         private CategorySchemeObjectCore(ICategorySchemeObject agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP VALIDATION                         //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the mutable instance.
+        ///     Gets the mutable instance.
         /// </summary>
         public override ICategorySchemeMutableObject MutableInstance
         {
@@ -265,9 +240,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         }
 
         /// <summary>
-        /// Gets the Urn
+        ///     Gets the Urn
         /// </summary>
-        public sealed override Uri Urn
+        public override sealed Uri Urn
         {
             get
             {
@@ -275,12 +250,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
         }
 
-        #endregion
-
-        #region Explicit Interface Properties
-
         /// <summary>
-        ///   Gets the mutable instance.
+        ///     Gets the mutable instance.
         /// </summary>
         IMaintainableMutableObject IMaintainableObject.MutableInstance
         {
@@ -290,23 +261,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
 
             if (sdmxObject.StructureType == this.StructureType)
             {
@@ -317,13 +287,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         }
 
         /// <summary>
-        /// The get category.
+        ///     The get category.
         /// </summary>
         /// <param name="id">
-        /// The id. 
+        ///     The id.
         /// </param>
         /// <returns>
-        /// The <see cref="ICategoryObject"/> . 
+        ///     The <see cref="ICategoryObject" /> .
         /// </returns>
         public virtual ICategoryObject GetCategory(params string[] id)
         {
@@ -331,31 +301,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         }
 
         /// <summary>
-        /// The get stub.
+        ///     The get stub.
         /// </summary>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         /// <returns>
-        /// The <see cref="ICategorySchemeObject"/> . 
+        ///     The <see cref="ICategorySchemeObject" /> .
         /// </returns>
         public override ICategorySchemeObject GetStub(Uri actualLocation, bool isServiceUrl)
         {
             return new CategorySchemeObjectCore(this, actualLocation, isServiceUrl);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The validate id.
+        ///     The validate id.
         /// </summary>
         /// <param name="startWithIntAllowed">
-        /// The start with int allowed. 
+        ///     The start with int allowed.
         /// </param>
         protected internal override void ValidateId(bool startWithIntAllowed)
         {
@@ -363,16 +329,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         }
 
         /// <summary>
-        /// The get category.
+        ///     The get category.
         /// </summary>
         /// <param name="id">
-        /// The id. 
+        ///     The id.
         /// </param>
         /// <param name="categories">
-        /// The categories. 
+        ///     The categories.
         /// </param>
         /// <returns>
-        /// The <see cref="ICategoryObject"/> . 
+        ///     The <see cref="ICategoryObject" /> .
         /// </returns>
         private ICategoryObject GetCategory(string id, IEnumerable<ICategoryObject> categories)
         {
@@ -388,19 +354,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         }
 
         /// <summary>
-        /// The get category.
+        ///     The get category.
         /// </summary>
         /// <param name="categories">
-        /// The categories. 
+        ///     The categories.
         /// </param>
         /// <param name="ids">
-        /// The ids. 
+        ///     The ids.
         /// </param>
         /// <param name="position">
-        /// The position. 
+        ///     The position.
         /// </param>
         /// <returns>
-        /// The <see cref="ICategoryObject"/> . 
+        ///     The <see cref="ICategoryObject" /> .
         /// </returns>
         private ICategoryObject GetCategory(IEnumerable<ICategoryObject> categories, string[] ids, int position)
         {
@@ -422,7 +388,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         }
 
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
@@ -442,6 +408,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP VALIDATION                         //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

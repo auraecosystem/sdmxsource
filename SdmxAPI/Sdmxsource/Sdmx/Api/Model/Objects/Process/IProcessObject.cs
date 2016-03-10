@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="IProcessObject.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Process
@@ -44,8 +35,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Process
     /// </summary>
     public interface IProcessObject : IMaintainableObject
     {
-        #region Public Properties
-
         /// <summary>
         ///     Gets a representation of itself in a @object which can be modified, modifications to the mutable @object
         ///     are not reflected in the instance of the IMaintainableObject.
@@ -61,27 +50,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Process
         /// <value> </value>
         IList<IProcessStepObject> ProcessSteps { get; }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Gets a stub reference of itself.
-        ///     <p/>
+        ///     Gets a stub reference of itself.
+        ///     <p />
         ///     A stub @object only contains Maintainable and Identifiable Attributes, not the composite Objects that are
         ///     contained within the Maintainable
         /// </summary>
         /// <returns>
-        /// The <see cref="IProcessObject"/> .
+        ///     The <see cref="IProcessObject" /> .
         /// </returns>
         /// <param name="actualLocation">
-        /// the Uri indicating where the full structure can be returned from
+        ///     the Uri indicating where the full structure can be returned from
         /// </param>
         /// <param name="isServiceUrl">
-        /// if true this Uri will be present on the serviceURL attribute, otherwise it will be treated as a structureURL attribute
+        ///     if true this Uri will be present on the serviceURL attribute, otherwise it will be treated as a structureURL
+        ///     attribute
         /// </param>
         new IProcessObject GetStub(Uri actualLocation, bool isServiceUrl);
-
-        #endregion
     }
 }

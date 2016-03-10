@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="IdentifiableRefObjetcImpl.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxSourceUtil.
-// 
-//     SdmxSourceUtil is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxSourceUtil is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
@@ -43,66 +34,59 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
     #endregion
 
     /// <summary>
-    /// The identifiable ref objetc impl.
+    ///     The identifiable ref objetc impl.
     /// </summary>
     [Serializable]
     public class IdentifiableRefObjetcImpl : IIdentifiableRefObject
     {
-        #region Fields
-
         /// <summary>
-        /// The structure type.
-        /// </summary>
-        private readonly SdmxStructureType _structureEnumType;
-
-        /// <summary>
-        /// The _maintainable parent.
+        ///     The _maintainable parent.
         /// </summary>
         private readonly IStructureReference _maintainableParent;
 
         /// <summary>
-        /// The _parent reference.
+        ///     The _parent reference.
         /// </summary>
         private readonly IIdentifiableRefObject _parentReference;
 
         /// <summary>
-        /// The _child reference.
+        ///     The structure type.
+        /// </summary>
+        private readonly SdmxStructureType _structureEnumType;
+
+        /// <summary>
+        ///     The _child reference.
         /// </summary>
         private IIdentifiableRefObject _childReference;
 
         /// <summary>
-        /// The _id.
+        ///     The _id.
         /// </summary>
         private string _id;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////CONSTRUCTORS                          //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="IdentifiableRefObjetcImpl"/> class.
+        ///     Initializes a new instance of the <see cref="IdentifiableRefObjetcImpl" /> class.
         /// </summary>
         public IdentifiableRefObjetcImpl()
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="IdentifiableRefObjetcImpl"/> class.
+        ///     Initializes a new instance of the <see cref="IdentifiableRefObjetcImpl" /> class.
         /// </summary>
         /// <param name="maintainableParent">
-        /// The maintainable parent.
+        ///     The maintainable parent.
         /// </param>
         /// <param name="id">
-        /// The id.
+        ///     The id.
         /// </param>
         /// <param name="targetStructureEnumType">
-        /// The target structure enum type.
+        ///     The target structure enum type.
         /// </param>
         public IdentifiableRefObjetcImpl(
-            IStructureReference maintainableParent, string id, SdmxStructureType targetStructureEnumType)
+            IStructureReference maintainableParent, 
+            string id, 
+            SdmxStructureType targetStructureEnumType)
         {
             this._structureEnumType = targetStructureEnumType;
             this._maintainableParent = maintainableParent;
@@ -112,19 +96,21 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="IdentifiableRefObjetcImpl"/> class.
+        ///     Initializes a new instance of the <see cref="IdentifiableRefObjetcImpl" /> class.
         /// </summary>
         /// <param name="maintainableParent">
-        /// The maintainable parent.
+        ///     The maintainable parent.
         /// </param>
         /// <param name="idArr">
-        /// The id arr.
+        ///     The id arr.
         /// </param>
         /// <param name="targetStructureEnumType">
-        /// The target structure enum type.
+        ///     The target structure enum type.
         /// </param>
         public IdentifiableRefObjetcImpl(
-            IStructureReference maintainableParent, IList<string> idArr, SdmxStructureType targetStructureEnumType)
+            IStructureReference maintainableParent, 
+            IList<string> idArr, 
+            SdmxStructureType targetStructureEnumType)
         {
             this._structureEnumType = SetStructureType(targetStructureEnumType, 0);
             this._maintainableParent = maintainableParent;
@@ -133,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             {
                 if (!idArr[0].Equals(this._structureEnumType.FixedId))
                 {
-                    //Change the id array by inserting a new fixed id
+                    // Change the id array by inserting a new fixed id
                     string[] tempArray = new string[idArr.Count + 1];
                     tempArray[0] = this._structureEnumType.FixedId;
 
@@ -156,19 +142,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="IdentifiableRefObjetcImpl"/> class.
+        ///     Initializes a new instance of the <see cref="IdentifiableRefObjetcImpl" /> class.
         /// </summary>
         /// <param name="parentReference">
-        /// The parent reference.
+        ///     The parent reference.
         /// </param>
         /// <param name="id">
-        /// The id.
+        ///     The id.
         /// </param>
         /// <param name="currentDepth">
-        /// The current depth.
+        ///     The current depth.
         /// </param>
         /// <param name="targetStructureEnumType">
-        /// The target structure enum type.
+        ///     The target structure enum type.
         /// </param>
         private IdentifiableRefObjetcImpl(
             IIdentifiableRefObject parentReference, 
@@ -188,42 +174,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             Validate();
         }
 
-        ///// <summary>
-        ///// Initializes a new instance of the <see cref="IdentifiableRefObjetcImpl"/> class.
-        ///// </summary>
-        ///// <param name="maintainableParent">
-        ///// The maintainable parent.
-        ///// </param>
-        ///// <param name="ids">
-        ///// The ids.
-        ///// </param>
-        ///// <param name="targetStructureEnumType">
-        ///// The target structure enum type.
-        ///// </param>
-        //public IdentifiableRefObjetcImpl(IStructureReference maintainableParent,
-        //    ICollection<string> ids, SdmxStructureType targetStructureEnumType)
-        //{
-        //    SetStructureType(targetStructureEnumType, 0);
-        //    this._maintainableParent = maintainableParent;
-        //    var idArr = new string[ids.Count];
-        //    ids.CopyTo(idArr, 0);
-        //    this._id = idArr[0];
-        //    if (idArr.Length > 1)
-        //    {
-        //        this._childReference = new IdentifiableRefObjetcImpl(this, idArr, 1,
-        //                targetStructureEnumType);
-        //    }
-
-        //    Validate();
-        //}
-
-        #endregion
-
-        
-        #region Public Properties
-
         /// <summary>
-        /// Gets or sets the child reference.
+        ///     Gets or sets the child reference.
         /// </summary>
         public IIdentifiableRefObject ChildReference
         {
@@ -239,7 +191,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
-        /// Gets or sets the id.
+        ///     Gets or sets the id.
         /// </summary>
         public string Id
         {
@@ -255,7 +207,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
-        /// Gets the parent identifiable reference.
+        ///     Gets the parent identifiable reference.
         /// </summary>
         public IIdentifiableRefObject ParentIdentifiableReference
         {
@@ -266,7 +218,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
-        /// Gets the parent maintainable referece.
+        ///     Gets the parent maintainable referece.
         /// </summary>
         public IStructureReference ParentMaintainableReferece
         {
@@ -282,7 +234,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
-        /// Gets the structure enum type.
+        ///     Gets the structure enum type.
         /// </summary>
         public SdmxStructureType StructureEnumType
         {
@@ -292,18 +244,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The equals.
+        ///     The equals.
         /// </summary>
         /// <param name="obj">
-        /// The obj.
+        ///     The obj.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/>.
+        ///     The <see cref="bool" />.
         /// </returns>
         public override bool Equals(object obj)
         {
@@ -327,10 +275,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
-        /// Serves as a hash function for a particular type. 
+        ///     Serves as a hash function for a particular type.
         /// </summary>
         /// <returns>
-        /// A hash code for the current <see cref="IdentifiableRefObjetcImpl"/>.
+        ///     A hash code for the current <see cref="IdentifiableRefObjetcImpl" />.
         /// </returns>
         /// <filterpriority>2</filterpriority>
         public override int GetHashCode()
@@ -339,13 +287,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
-        /// The get match.
+        ///     The get match.
         /// </summary>
         /// <param name="reference">
-        /// The reference.
+        ///     The reference.
         /// </param>
         /// <returns>
-        /// The <see cref="IIdentifiableObject"/>.
+        ///     The <see cref="IIdentifiableObject" />.
         /// </returns>
         public IIdentifiableObject GetMatch(IIdentifiableObject reference)
         {
@@ -380,10 +328,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
-        /// The to string.
+        ///     The to string.
         /// </summary>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public override string ToString()
         {
@@ -396,21 +344,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             return this.Id + concatString;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The set structure type.
+        ///     The set structure type.
         /// </summary>
         /// <param name="targetStructureEnumType">
-        /// The target structure enum type.
+        ///     The target structure enum type.
         /// </param>
         /// <param name="currentDepth">
-        /// The current depth.
+        ///     The current depth.
         /// </param>
         /// <returns>
-        /// The <see cref="SdmxStructureType"/>.
+        ///     The <see cref="SdmxStructureType" />.
         /// </returns>
         private static SdmxStructureType SetStructureType(SdmxStructureType targetStructureEnumType, int currentDepth)
         {
@@ -440,9 +384,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////VALIDATION                             //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-        
+
         /// <summary>
-        /// The validate.
+        ///     The validate.
         /// </summary>
         private void Validate()
         {
@@ -450,11 +394,45 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             {
                 if (!this._id.Equals(this._structureEnumType.FixedId))
                 {
-                    throw new SdmxSemmanticException(this._structureEnumType.StructureType + " has a fixed id of '" + this._structureEnumType.FixedId + "'.  Identifiable reference can not set this to '" + this._id + "'");
+                    throw new SdmxSemmanticException(
+                        this._structureEnumType.StructureType + " has a fixed id of '" + this._structureEnumType.FixedId
+                        + "'.  Identifiable reference can not set this to '" + this._id + "'");
                 }
             }
         }
 
-        #endregion
+        ///// </param>
+        ///// The maintainable parent.
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////CONSTRUCTORS                          //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///// <param name="maintainableParent">
+        ///// </summary>
+        ///// Initializes a new instance of the <see cref="IdentifiableRefObjetcImpl"/> class.
+
+        ///// <summary>
+        ///// <param name="ids">
+        ///// The ids.
+        ///// </param>
+        ///// <param name="targetStructureEnumType">
+        ///// The target structure enum type.
+        ///// </param>
+        // public IdentifiableRefObjetcImpl(IStructureReference maintainableParent,
+        // ICollection<string> ids, SdmxStructureType targetStructureEnumType)
+        // {
+        // SetStructureType(targetStructureEnumType, 0);
+        // this._maintainableParent = maintainableParent;
+        // var idArr = new string[ids.Count];
+        // ids.CopyTo(idArr, 0);
+        // this._id = idArr[0];
+        // if (idArr.Length > 1)
+        // {
+        // this._childReference = new IdentifiableRefObjetcImpl(this, idArr, 1,
+        // targetStructureEnumType);
+        // }
+
+        // Validate();
+        // }
     }
 }

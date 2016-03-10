@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="UrnUtil.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxSourceUtil.
-// 
-//     SdmxSourceUtil is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxSourceUtil is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Objects
@@ -42,32 +33,27 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
 
     #endregion
 
-
     /// <summary>
-    /// The urn util.
+    ///     The urn util.
     /// </summary>
     public class UrnUtil
     {
-        #region Static Fields
-
         /// <summary>
-        /// The log.
+        ///     The log.
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(UrnUtil));
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Returns the type of identifiable object that this urn represents
+        ///     Returns the type of identifiable object that this urn represents
         /// </summary>
-        /// <param name="urn">The Uri
+        /// <param name="urn">
+        ///     The Uri
         /// </param>
         /// <returns>
-        /// The <see cref="SdmxStructureType"/>.
+        ///     The <see cref="SdmxStructureType" />.
         /// </returns>
-        /// <exception cref="SdmxSemmanticException">Throws SdmxSemmanticException
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException
         /// </exception>
         public static SdmxStructureType GetIdentifiableType(string urn)
         {
@@ -77,12 +63,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Gets the Uri components
+        ///     Gets the Uri components
         /// </summary>
-        /// <param name="urn">The Uri
+        /// <param name="urn">
+        ///     The Uri
         /// </param>
         /// <returns>
-        /// The uri components
+        ///     The uri components
         /// </returns>
         public static string[] GetUrnComponents(string urn)
         {
@@ -93,17 +80,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                 if (agencies.Length == 1)
                 {
                     // This is an agency belonging to the default scheme
-                    return new[]
-                        {
-                           AgencyScheme.DefaultScheme, AgencyScheme.FixedId, agencies[0] 
-                        };
+                    return new[] { AgencyScheme.DefaultScheme, AgencyScheme.FixedId, agencies[0] };
                 }
 
                 return new[]
-                    {
-                        mainUrn.Substring(0, mainUrn.LastIndexOf('.')), AgencyScheme.FixedId, 
-                        agencies[agencies.Length - 1]
-                    };
+                           {
+                               mainUrn.Substring(0, mainUrn.LastIndexOf('.')), AgencyScheme.FixedId, 
+                               agencies[agencies.Length - 1]
+                           };
             }
 
             string urnVersionsRemoved = RemoveVersionsFromUrn(mainUrn);
@@ -131,13 +115,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// The get urn postfix.
+        ///     The get urn postfix.
         /// </summary>
         /// <param name="urn">
-        /// The urn.
+        ///     The urn.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string GetUrnPostfix(string urn)
         {
@@ -167,38 +151,39 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         ////}
 
         /// <summary>
-        /// Returns the urn postfix.
+        ///     Returns the urn postfix.
         /// </summary>
         /// <param name="agencyId">
-        /// The agency id.
+        ///     The agency id.
         /// </param>
         /// <param name="maintid">
-        /// The maintainable id
+        ///     The maintainable id
         /// </param>
         /// <param name="version">
-        /// The version.
+        ///     The version.
         /// </param>
         /// <param name="id">
-        /// The id.
+        ///     The id.
         /// </param>
         /// <returns>
-        /// The URN postifix which consists <paramref name="agencyId"/>:<paramref name="maintid"/>(<paramref name="version"/>)[.<paramref name="id"/>...]
+        ///     The URN postifix which consists <paramref name="agencyId" />:<paramref name="maintid" />(
+        ///     <paramref name="version" />)[.<paramref name="id" />...]
         /// </returns>
         public static string GetUrnPostfix(string agencyId, string maintid, string version, params string[] id)
         {
             string idPost = id != null && id.Length > 0 ? "." + string.Join(".", id) : string.Empty;
-            
+
             return string.Format(CultureInfo.InvariantCulture, "{0}:{1}({2}){3}", agencyId, maintid, version, idPost);
         }
 
         /// <summary>
-        /// The get urn prefix.
+        ///     The get urn prefix.
         /// </summary>
         /// <param name="urn">
-        /// The urn.
+        ///     The urn.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string GetUrnPrefix(string urn)
         {
@@ -207,13 +192,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// The get version from urn.
+        ///     The get version from urn.
         /// </summary>
         /// <param name="urn">
-        /// The urn.
+        ///     The urn.
         /// </param>
         /// <returns>
-        /// The version from <paramref name="urn"/> else null;
+        ///     The version from <paramref name="urn" /> else null;
         /// </returns>
         public static string GetVersionFromUrn(string urn)
         {
@@ -257,20 +242,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             ////    version = version.Replace(")", string.Empty);
             ////    return version;
             ////}
-
             return null;
         }
 
         /// <summary>
-        /// The validate urn.
+        ///     The validate urn.
         /// </summary>
         /// <param name="urn">
-        /// The urn.
+        ///     The urn.
         /// </param>
         /// <param name="structureEnumType">
-        /// The _structure enum type.
+        ///     The _structure enum type.
         /// </param>
-        /// <exception cref="SdmxSemmanticException">Throws SdmxSemmanticException
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException
         /// </exception>
         public static void ValidateURN(string urn, SdmxStructureType structureEnumType)
         {
@@ -285,7 +270,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             if (targetEnumType != structureEnumType)
             {
                 throw new SdmxSemmanticException(
-                    ExceptionCode.StructureUrnUnexpectedPrefix, urn, structureEnumType.UrnPrefix);
+                    ExceptionCode.StructureUrnUnexpectedPrefix, 
+                    urn, 
+                    structureEnumType.UrnPrefix);
             }
 
             string[] components = GetUrnComponents(urn);
@@ -310,7 +297,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             }
             else if (structureEnumType.IsIdentifiable)
             {
-                if (components == null || (components.Length <= 2 && !(components.Length == 1 && structureEnumType.EnumType == SdmxStructureEnumType.Agency)))
+                if (components == null
+                    || (components.Length <= 2
+                        && !(components.Length == 1 && structureEnumType.EnumType == SdmxStructureEnumType.Agency)))
                 {
                     throw new SdmxSemmanticException(ExceptionCode.StructureUrnMalformed, urn);
                 }
@@ -332,18 +321,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             }
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The remove versions from urn.
+        ///     The remove versions from urn.
         /// </summary>
         /// <param name="urn">
-        /// The urn.
+        ///     The urn.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         private static string RemoveVersionsFromUrn(string urn)
         {
@@ -379,19 +364,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Split <paramref name="urn"/> on '='
+        ///     Split <paramref name="urn" /> on '='
         /// </summary>
         /// <param name="urn">
-        /// The urn.
+        ///     The urn.
         /// </param>
         /// <returns>
-        /// The array with left and right parts of <paramref name="urn"/>
+        ///     The array with left and right parts of <paramref name="urn" />
         /// </returns>
         private static string[] SplitUrn(string urn)
         {
             return urn.Split('=');
         }
-
-        #endregion
     }
 }

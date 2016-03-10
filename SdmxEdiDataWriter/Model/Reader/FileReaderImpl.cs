@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="FileReaderImpl.cs" company="EUROSTAT">
-//   Date Created : 2014-07-28
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxEdiParser.
-// 
-//     SdmxEdiParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxEdiParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxEdiParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
@@ -44,16 +35,10 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
     /// </summary>
     public class FileReaderImpl : IFileReader
     {
-        #region Static Fields
-
         /// <summary>
         ///     The log.
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(FileReaderImpl));
-
-        #endregion
-
-        #region Fields
 
         /// <summary>
         ///     The character set.
@@ -105,18 +90,14 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         /// </summary>
         private Scanner _scanner;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="FileReaderImpl"/> class.
+        ///     Initializes a new instance of the <see cref="FileReaderImpl" /> class.
         /// </summary>
         /// <param name="dataFile">
-        /// The data file.
+        ///     The data file.
         /// </param>
         /// <param name="endOfLineTag">
-        /// The end of line tag.
+        ///     The end of line tag.
         /// </param>
         public FileReaderImpl(IReadableDataLocation dataFile, string endOfLineTag)
         {
@@ -126,16 +107,16 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="FileReaderImpl"/> class.
+        ///     Initializes a new instance of the <see cref="FileReaderImpl" /> class.
         /// </summary>
         /// <param name="dataFile">
-        /// The data file.
+        ///     The data file.
         /// </param>
         /// <param name="endOfLineTag">
-        /// The end of line tag.
+        ///     The end of line tag.
         /// </param>
         /// <param name="charset">
-        /// The charset.
+        ///     The charset.
         /// </param>
         public FileReaderImpl(IReadableDataLocation dataFile, string endOfLineTag, Encoding charset)
         {
@@ -146,19 +127,19 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="FileReaderImpl"/> class.
+        ///     Initializes a new instance of the <see cref="FileReaderImpl" /> class.
         /// </summary>
         /// <param name="dataFile">
-        /// The data file.
+        ///     The data file.
         /// </param>
         /// <param name="endOfLineTag">
-        /// The end of line tag.
+        ///     The end of line tag.
         /// </param>
         /// <param name="startindex">
-        /// The start index.
+        ///     The start index.
         /// </param>
         /// <param name="endIndex">
-        /// The end index.
+        ///     The end index.
         /// </param>
         public FileReaderImpl(IReadableDataLocation dataFile, string endOfLineTag, int startindex, int endIndex)
         {
@@ -170,24 +151,29 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="FileReaderImpl"/> class.
+        ///     Initializes a new instance of the <see cref="FileReaderImpl" /> class.
         /// </summary>
         /// <param name="dataFile">
-        /// The data file.
+        ///     The data file.
         /// </param>
         /// <param name="endOfLineTag">
-        /// The end of line tag.
+        ///     The end of line tag.
         /// </param>
         /// <param name="startindex">
-        /// The start index.
+        ///     The start index.
         /// </param>
         /// <param name="endIndex">
-        /// The end index.
+        ///     The end index.
         /// </param>
         /// <param name="charset">
-        /// The character set.
+        ///     The character set.
         /// </param>
-        public FileReaderImpl(IReadableDataLocation dataFile, string endOfLineTag, int startindex, int endIndex, Encoding charset)
+        public FileReaderImpl(
+            IReadableDataLocation dataFile, 
+            string endOfLineTag, 
+            int startindex, 
+            int endIndex, 
+            Encoding charset)
         {
             this._dataFile = dataFile;
             this._endOfLineTag = endOfLineTag;
@@ -196,10 +182,6 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
             this._charset = charset;
             this.ResetReader();
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets or sets the current line.  minus the prefix, if the prefix is unknown then an exception is thrown
@@ -280,10 +262,6 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
             }
         }
 
-        #endregion
-
-        #region Properties
-
         /// <summary>
         ///     Gets or sets a value indicating whether [back line].
         /// </summary>
@@ -341,10 +319,6 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
         ///     Closes this instance. Close the reader and any resources associated with the reader
         /// </summary>
@@ -354,10 +328,10 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         }
 
         /// <summary>
-        /// Copies the EDI file to the specified <paramref name="output"/>
+        ///     Copies the EDI file to the specified <paramref name="output" />
         /// </summary>
         /// <param name="output">
-        /// The output.
+        ///     The output.
         /// </param>
         public void CopyToStream(Stream output)
         {
@@ -433,15 +407,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
             }
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Releases unmanaged and - optionally - managed resources.
+        ///     Releases unmanaged and - optionally - managed resources.
         /// </summary>
         /// <param name="managed">
-        /// <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
+        ///     <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
         ///     unmanaged resources.
         /// </param>
         protected virtual void Dispose(bool managed)
@@ -466,11 +436,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         {
             if (this._currentLine != null)
             {
-                this._currentLine = this._currentLine.Replace("\\u000A", string.Empty); // Removes all new-line characters 
-                this._currentLine = this._currentLine.Replace("\\u000D", string.Empty); // Removes all carriage-return characters
+                this._currentLine = this._currentLine.Replace("\\u000A", string.Empty);
+
+                    // Removes all new-line characters 
+                this._currentLine = this._currentLine.Replace("\\u000D", string.Empty);
+
+                    // Removes all carriage-return characters
             }
         }
-
-        #endregion
     }
 }

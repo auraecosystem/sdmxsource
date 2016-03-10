@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="ConstraintObjectCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
@@ -48,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     #endregion
 
     /// <summary>
-    ///   The constraint object core.
+    ///     The constraint object core.
     /// </summary>
     /// <typeparam name="T"> Generic type param of type IMaintainableObject </typeparam>
     /// <typeparam name="K"> Generic type param of type IMaintainableMutableObject </typeparam>
@@ -56,33 +47,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     public abstract class ConstraintObjectCore<T, K> : MaintainableObjectCore<T, K>, IConstraintObject
         where T : IMaintainableObject where K : IMaintainableMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The _constraint attachment.
+        ///     The _constraint attachment.
         /// </summary>
         private readonly IConstraintAttachment _constraintAttachment;
 
+        private readonly IConstraintDataKeySet _excludedMetadataKeys;
+
+        private readonly IConstraintDataKeySet _includedMetadataKeys;
+
         /// <summary>
-        ///   The _excluded series keys.
+        ///     The _excluded series keys.
         /// </summary>
         private IConstraintDataKeySet _excludedSeriesKeys;
 
         /// <summary>
-        ///   The _included series keys.
+        ///     The _included series keys.
         /// </summary>
         private IConstraintDataKeySet _includedSeriesKeys;
 
-        private readonly IConstraintDataKeySet _includedMetadataKeys;
-
-        private readonly IConstraintDataKeySet _excludedMetadataKeys;
-
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        ///   Initializes a new instance of the <see cref="ConstraintObjectCore{T,K}" /> class.
+        ///     Initializes a new instance of the <see cref="ConstraintObjectCore{T,K}" /> class.
         /// </summary>
         /// <param name="agencyScheme"> The agencySchemeMutable. </param>
         /// <param name="actualLocation"> The actual location. </param>
@@ -93,7 +78,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   Initializes a new instance of the <see cref="ConstraintObjectCore{T,K}" /> class.
+        ///     Initializes a new instance of the <see cref="ConstraintObjectCore{T,K}" /> class.
         /// </summary>
         /// <param name="itemMutableObject"> The agencySchemeMutable. </param>
         protected ConstraintObjectCore(IConstraintMutableObject itemMutableObject)
@@ -141,13 +126,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConstraintObjectCore{T,K}" /> class.
+        ///     Initializes a new instance of the <see cref="ConstraintObjectCore{T,K}" /> class.
         /// </summary>
         /// <param name="createdFrom">The created from.</param>
         /// <param name="structureType">The structure type.</param>
         /// <param name="constraintAttachmentType">Type of the constraint attachment.</param>
         /// <exception cref="SdmxNotImplementedException">Throws Unsupported Exception.</exception>
-        protected ConstraintObjectCore(ConstraintType createdFrom, SdmxStructureType structureType, ConstraintAttachmentType constraintAttachmentType)
+        protected ConstraintObjectCore(
+            ConstraintType createdFrom, 
+            SdmxStructureType structureType, 
+            ConstraintAttachmentType constraintAttachmentType)
             : base(createdFrom, structureType)
         {
             if (ObjectUtil.ValidCollection(createdFrom.DataKeySet))
@@ -194,8 +182,158 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             this.Validate();
         }
 
+        /// <summary>
+        ///     Gets the constraint attachment.
+        /// </summary>
+        public virtual IConstraintAttachment ConstraintAttachment
+        {
+            get
+            {
+                return this._constraintAttachment;
+            }
+        }
+
+        public IConstraintDataKeySet ExcludedMetadataKeys
+        {
+            get
+            {
+                return _excludedMetadataKeys;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the excluded series keys.
+        /// </summary>
+        public virtual IConstraintDataKeySet ExcludedSeriesKeys
+        {
+            get
+            {
+                return this._excludedSeriesKeys;
+            }
+        }
+
+        public IConstraintDataKeySet IncludedMetadataKeys
+        {
+            get
+            {
+                return _includedMetadataKeys;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the included series keys.
+        /// </summary>
+        public virtual IConstraintDataKeySet IncludedSeriesKeys
+        {
+            get
+            {
+                return this._includedSeriesKeys;
+            }
+        }
+
+        /// <summary>
+        ///     The deep equals internal.
+        /// </summary>
+        /// <param name="constraintObject"> The agencySchemeMutable. </param>
+        /// <param name="includeFinalProperties"> </param>
+        /// <returns> The <see cref="bool" /> . </returns>
+        protected internal bool DeepEqualsInternal(IConstraintObject constraintObject, bool includeFinalProperties)
+        {
+            if (constraintObject == null)
+            {
+                return false;
+            }
+
+            if (constraintObject.StructureType == this.StructureType)
+            {
+                IConstraintObject that = constraintObject;
+                if (!this.Equivalent(this._includedSeriesKeys, that.IncludedSeriesKeys, includeFinalProperties))
+                {
+                    return false;
+                }
+
+                if (!this.Equivalent(this._excludedSeriesKeys, that.ExcludedSeriesKeys, includeFinalProperties))
+                {
+                    return false;
+                }
+
+                if (!this.Equivalent(this._constraintAttachment, that.ConstraintAttachment, includeFinalProperties))
+                {
+                    return false;
+                }
+
+                return this.DeepEqualsInternal(that, includeFinalProperties);
+            }
+
+            return false;
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES				 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        /// <summary>
+        ///     The get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this._includedSeriesKeys, composites);
+            this.AddToCompositeSet(this._excludedSeriesKeys, composites);
+            this.AddToCompositeSet(this._includedMetadataKeys, composites);
+            this.AddToCompositeSet(this._excludedMetadataKeys, composites);
+            this.AddToCompositeSet(this._constraintAttachment, composites);
+            return composites;
+        }
+
+        private void PopulateKeySets(
+            IList<DataKeySetType> allKeys, 
+            DataKeySetType includedKeySet, 
+            DataKeySetType excludedKeySet)
+        {
+            foreach (DataKeySetType currentDataKeySet in allKeys)
+            {
+                if (currentDataKeySet.isIncluded)
+                {
+                    // INCLUDED
+                    foreach (DistinctKeyType currentKey in currentDataKeySet.Key)
+                    {
+                        if (!currentKey.include)
+                        {
+                            // EXCLUDED (isInclude=false)
+                            excludedKeySet.Key.Add(currentKey);
+                        }
+                        else
+                        {
+                            // INCLUDED
+                            includedKeySet.Key.Add(currentKey);
+                        }
+                    }
+                }
+                else
+                {
+                    // EXCLUDED
+                    foreach (DistinctKeyType currentKey in currentDataKeySet.Key)
+                    {
+                        if (!currentKey.include)
+                        {
+                            // INCLUDED (include=false on an already excluded list)
+                            includedKeySet.Key.Add(currentKey);
+                        }
+                        else
+                        {
+                            // EXCLUDED
+                            excludedKeySet.Key.Add(currentKey);
+                        }
+                    }
+                }
+            }
+        }
+
         private void PopulateMetadataKeySets(
-            IList<MetadataKeySetType> allKeys, DataKeySetType includedKeySet, DataKeySetType excludedKeySet)
+            IList<MetadataKeySetType> allKeys, 
+            DataKeySetType includedKeySet, 
+            DataKeySetType excludedKeySet)
         {
             foreach (MetadataKeySetType currentDataKeySet in allKeys)
             {
@@ -230,172 +368,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
-        private void PopulateKeySets(
-            IList<DataKeySetType> allKeys, DataKeySetType includedKeySet, DataKeySetType excludedKeySet)
-        {
-            foreach (DataKeySetType currentDataKeySet in allKeys)
-            {
-                if (currentDataKeySet.isIncluded)
-                   //INCLUDED
-                {
-                    foreach (DistinctKeyType currentKey in currentDataKeySet.Key)
-                    {
-                        if (!currentKey.include)
-                        {
-                            //EXCLUDED (isInclude=false)
-                            excludedKeySet.Key.Add(currentKey);
-                        }
-                        else
-                        {
-                            //INCLUDED
-                            includedKeySet.Key.Add(currentKey);
-                        }
-                    }
-                }
-                else
-                {
-                    //EXCLUDED
-                    foreach (DistinctKeyType currentKey in currentDataKeySet.Key)
-                    {
-                        if (!currentKey.include)
-                        {
-                            //INCLUDED (include=false on an already excluded list)
-                            includedKeySet.Key.Add(currentKey);
-                        }
-                        else
-                        {
-                            //EXCLUDED
-                            excludedKeySet.Key.Add(currentKey);
-                        }
-                    }
-                }
-            }
-        }
-
         private void Validate()
         {
             if (_includedSeriesKeys != null && !ObjectUtil.ValidCollection(_includedSeriesKeys.ConstrainedDataKeys))
             {
                 this._includedSeriesKeys = null;
             }
+
             if (_excludedSeriesKeys != null && !ObjectUtil.ValidCollection(_excludedSeriesKeys.ConstrainedDataKeys))
             {
                 this._excludedSeriesKeys = null;
             }
         }
-
-        #endregion
-
-        #region Public Properties
-
-        /// <summary>
-        ///   Gets the constraint attachment.
-        /// </summary>
-        public virtual IConstraintAttachment ConstraintAttachment
-        {
-            get
-            {
-                return this._constraintAttachment;
-            }
-        }
-
-        /// <summary>
-        ///   Gets the excluded series keys.
-        /// </summary>
-        public virtual IConstraintDataKeySet ExcludedSeriesKeys
-        {
-            get
-            {
-                return this._excludedSeriesKeys;
-            }
-        }
-
-        /// <summary>
-        ///   Gets the included series keys.
-        /// </summary>
-        public virtual IConstraintDataKeySet IncludedSeriesKeys
-        {
-            get
-            {
-                return this._includedSeriesKeys;
-            }
-        }
-
-        public IConstraintDataKeySet IncludedMetadataKeys
-        {
-            get
-            {
-                return _includedMetadataKeys;
-            }
-        }
-
-        public IConstraintDataKeySet ExcludedMetadataKeys
-        {
-            get
-            {
-                return _excludedMetadataKeys;
-            }
-        }
-
-        #endregion
-
-        #region Methods
-
-        /// <summary>
-        ///   The deep equals internal.
-        /// </summary>
-        /// <param name="constraintObject"> The agencySchemeMutable. </param>
-        /// <param name="includeFinalProperties"> </param>
-        /// <returns> The <see cref="bool" /> . </returns>
-        protected internal bool DeepEqualsInternal(IConstraintObject constraintObject, bool includeFinalProperties)
-        {
-            if (constraintObject == null)
-            {
-                return false;
-            }
-
-            if (constraintObject.StructureType == this.StructureType)
-            {
-                IConstraintObject that = constraintObject;
-                if (!this.Equivalent(this._includedSeriesKeys, that.IncludedSeriesKeys, includeFinalProperties))
-                {
-                    return false;
-                }
-
-                if (!this.Equivalent(this._excludedSeriesKeys, that.ExcludedSeriesKeys, includeFinalProperties))
-                {
-                    return false;
-                }
-
-                if (!this.Equivalent(this._constraintAttachment, that.ConstraintAttachment, includeFinalProperties))
-                {
-                    return false;
-                }
-
-                return base.DeepEqualsInternal(that, includeFinalProperties);
-            }
-
-            return false;
-        }
-
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-	   ////////////COMPOSITES				 //////////////////////////////////////////////////
-	   ///////////////////////////////////////////////////////////////////////////////////////////////////
-
-       /// <summary>
-       ///   The get composites internal.
-       /// </summary>
-       protected override ISet<ISdmxObject> GetCompositesInternal() 
-       {
-		   ISet<ISdmxObject> composites = base.GetCompositesInternal();
-		   base.AddToCompositeSet(this._includedSeriesKeys, composites);
-		   base.AddToCompositeSet(this._excludedSeriesKeys, composites);
-		   base.AddToCompositeSet(this._includedMetadataKeys, composites);
-		   base.AddToCompositeSet(this._excludedMetadataKeys, composites);
-		   base.AddToCompositeSet(this._constraintAttachment, composites);
-		   return composites;
-	   }
-
-       #endregion
     }
 }

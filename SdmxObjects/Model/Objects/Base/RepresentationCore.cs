@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="RepresentationCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
@@ -44,51 +35,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
 
-    using TextFormatType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.TextFormatType;
+    using TextFormatType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.TextFormatType;
 
     /// <summary>
-    ///   The representation core.
+    ///     The representation core.
     /// </summary>
     [Serializable]
     public class RepresentationCore : SdmxStructureCore, IRepresentation
     {
-        #region Static Fields
-
         /// <summary>
-        ///   The _local representation.
+        ///     The _local representation.
         /// </summary>
         private static readonly SdmxStructureType _localRepresentation =
             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.LocalRepresentation);
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
-        ///   The representation ref.
+        ///     The representation ref.
         /// </summary>
         private readonly ICrossReference representation;
 
         /// <summary>
-        ///   The text format.
+        ///     The text format.
         /// </summary>
         private readonly ITextFormat textFormat;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="RepresentationCore"/> class.
+        ///     Initializes a new instance of the <see cref="RepresentationCore" /> class.
         /// </summary>
         /// <param name="representationMutableObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public RepresentationCore(IRepresentationMutableObject representationMutableObject, IIdentifiableObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.LocalRepresentation), parent)
@@ -111,13 +89,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RepresentationCore"/> class.
+        ///     Initializes a new instance of the <see cref="RepresentationCore" /> class.
         /// </summary>
         /// <param name="conceptRepresentation">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public RepresentationCore(ConceptRepresentation conceptRepresentation, IIdentifiableObject parent)
             : base(_localRepresentation, parent)
@@ -140,13 +118,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RepresentationCore"/> class.
+        ///     Initializes a new instance of the <see cref="RepresentationCore" /> class.
         /// </summary>
         /// <param name="representationType">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public RepresentationCore(RepresentationType representationType, IIdentifiableObject parent)
             : base(_localRepresentation, parent)
@@ -183,22 +161,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RepresentationCore"/> class.
+        ///     Initializes a new instance of the <see cref="RepresentationCore" /> class.
         /// </summary>
         /// <param name="textFormat0">
-        /// The text format 0. 
+        ///     The text format 0.
         /// </param>
         /// <param name="codelistAgency">
-        /// The codelist agency. 
+        ///     The codelist agency.
         /// </param>
         /// <param name="codelistId">
-        /// The codelist id. 
+        ///     The codelist id.
         /// </param>
         /// <param name="codelistVersion">
-        /// The codelist version. 
+        ///     The codelist version.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public RepresentationCore(
             TextFormatType textFormat0, 
@@ -233,7 +211,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
 
                 this.representation = new CrossReferenceImpl(
-                    this, codelistAgency, codelistId, codelistVersion, structureType);
+                    this, 
+                    codelistAgency, 
+                    codelistId, 
+                    codelistVersion, 
+                    structureType);
             }
 
             this.Validate();
@@ -244,13 +226,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RepresentationCore"/> class.
+        ///     Initializes a new instance of the <see cref="RepresentationCore" /> class.
         /// </summary>
         /// <param name="codelistId">
-        /// The codelist id. 
+        ///     The codelist id.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         protected internal RepresentationCore(string codelistId, IIdentifiableObject parent)
             : base(_localRepresentation, parent)
@@ -268,12 +250,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this.Validate();
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the representation ref.
+        ///     Gets the representation ref.
         /// </summary>
         public virtual ICrossReference Representation
         {
@@ -284,7 +262,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the text format.
+        ///     Gets the text format.
         /// </summary>
         public virtual ITextFormat TextFormat
         {
@@ -294,26 +272,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if(sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
 
             if (sdmxObject.StructureType == this.StructureType)
             {
@@ -335,15 +309,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return false;
         }
 
-        #endregion
-
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                           //////////////////////////////////////////////////
+        ////////////COMPOSITES				 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
 
         /// <summary>
-        ///   The validate.
+        ///     The get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(textFormat, composites);
+            return composites;
+        }
+
+        /// <summary>
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
@@ -354,20 +335,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-       ////////////COMPOSITES				 //////////////////////////////////////////////////
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
 
-        /// <summary>
-        ///   The get composites internal.
-        /// </summary>
-        protected  override ISet<ISdmxObject> GetCompositesInternal() 
-        {
-	    	ISet<ISdmxObject> composites = base.GetCompositesInternal();
-		    base.AddToCompositeSet(textFormat, composites);
-		    return composites;
-	    }
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                           //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

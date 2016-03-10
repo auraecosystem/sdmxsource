@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="ConceptSchemeMapCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
@@ -42,33 +33,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     using ConceptMap = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.ConceptMap;
-    using ConceptMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.ConceptMapType;
+    using ConceptMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ConceptMapType;
 
     /// <summary>
-    ///   The concept scheme map core.
+    ///     The concept scheme map core.
     /// </summary>
     [Serializable]
     public class ConceptSchemeMapCore : ItemSchemeMapCore, IConceptSchemeMapObject
     {
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConceptSchemeMapCore"/> class.
+        ///     Initializes a new instance of the <see cref="ConceptSchemeMapCore" /> class.
         /// </summary>
         /// <param name="conceptSchemeMapMutableObject">
-        /// The icon. 
+        ///     The icon.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
-        public ConceptSchemeMapCore(IConceptSchemeMapMutableObject conceptSchemeMapMutableObject, IStructureSetObject parent)
-            : base(conceptSchemeMapMutableObject, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptSchemeMap), parent)
+        public ConceptSchemeMapCore(
+            IConceptSchemeMapMutableObject conceptSchemeMapMutableObject, 
+            IStructureSetObject parent)
+            : base(
+                conceptSchemeMapMutableObject, 
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptSchemeMap), 
+                parent)
         {
             try
             {
@@ -85,16 +76,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConceptSchemeMapCore"/> class.
+        ///     Initializes a new instance of the <see cref="ConceptSchemeMapCore" /> class.
         /// </summary>
         /// <param name="conMapType">
-        /// The con map type. 
+        ///     The con map type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public ConceptSchemeMapCore(ConceptSchemeMapType conMapType, IStructureSetObject parent)
             : base(conMapType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptSchemeMap), parent)
@@ -106,7 +97,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 foreach (ConceptMap conMap in conMapType.ItemAssociation)
                 {
-                    IItemMap item = new ItemMapCore(conMap.Source.GetTypedRef<LocalConceptRefType>().id, conMap.Target.GetTypedRef<LocalConceptRefType>().id, this);
+                    IItemMap item = new ItemMapCore(
+                        conMap.Source.GetTypedRef<LocalConceptRefType>().id, 
+                        conMap.Target.GetTypedRef<LocalConceptRefType>().id, 
+                        this);
                     this.AddInternalItem(item);
                 }
             }
@@ -126,19 +120,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConceptSchemeMapCore"/> class.
+        ///     Initializes a new instance of the <see cref="ConceptSchemeMapCore" /> class.
         /// </summary>
         /// <param name="conceptObject">
-        /// The concept object. 
+        ///     The concept object.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public ConceptSchemeMapCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.ConceptSchemeMapType conceptObject, 
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ConceptSchemeMapType conceptObject, 
             IStructureSetObject parent)
             : base(
                 conceptObject, 
@@ -204,26 +198,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP VALIDATION                         //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 return this.DeepEqualsNameable((IConceptSchemeMapObject)sdmxObject, includeFinalProperties);
@@ -232,15 +223,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             return false;
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
-
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void Validate()
@@ -248,22 +232,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             if (this.SourceRef == null)
             {
                 throw new SdmxSemmanticException(
-                    ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "ConceptSchemeRef");
+                    ExceptionCode.ObjectMissingRequiredElement, 
+                    this.StructureType, 
+                    "ConceptSchemeRef");
             }
 
             if (this.TargetRef == null)
             {
                 throw new SdmxSemmanticException(
-                    ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "TargetConceptSchemeSchemeRef");
+                    ExceptionCode.ObjectMissingRequiredElement, 
+                    this.StructureType, 
+                    "TargetConceptSchemeSchemeRef");
             }
 
             if (this.Items == null)
             {
                 throw new SdmxSemmanticException(
-                    ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "conceptMap");
+                    ExceptionCode.ObjectMissingRequiredElement, 
+                    this.StructureType, 
+                    "conceptMap");
             }
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP VALIDATION                         //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="AbstractResponseBuilder.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
@@ -43,39 +34,33 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
     using Org.Sdmxsource.XmlHelper;
 
     /// <summary>
-    /// The abstract response builder.
+    ///     The abstract response builder.
     /// </summary>
     /// <typeparam name="T">
-    /// The response type
+    ///     The response type
     /// </typeparam>
     public abstract class AbstractResponseBuilder<T> : IBuilder<IList<T>, IReadableDataLocation>
     {
-        #region Properties
-
         /// <summary>
         ///     Gets the expected message type.
         /// </summary>
         internal abstract RegistryMessageType ExpectedMessageType { get; }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Build from <paramref name="buildFrom"/> the list of <typeparamref name="T"/>
+        ///     Build from <paramref name="buildFrom" /> the list of <typeparamref name="T" />
         /// </summary>
         /// <param name="buildFrom">
-        /// The data location.
+        ///     The data location.
         /// </param>
         /// <returns>
-        /// list of <typeparamref name="T"/> from <paramref name="buildFrom"/>
+        ///     list of <typeparamref name="T" /> from <paramref name="buildFrom" />
         /// </returns>
         /// <exception cref="BuilderException">
-        /// <paramref name="buildFrom"/>
+        ///     <paramref name="buildFrom" />
         ///     Not XML or parsing error
         /// </exception>
         /// <exception cref="UnsupportedException">
-        /// Unsupported SDMX version
+        ///     Unsupported SDMX version
         /// </exception>
         public virtual IList<T> Build(IReadableDataLocation buildFrom)
         {
@@ -96,7 +81,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
             if (message != this.ExpectedMessageType.EnumType)
             {
                 string type = RegistryMessageType.GetFromEnum(message).RegistryType;
-                throw new SdmxSemmanticException("Expected '" + this.ExpectedMessageType.RegistryType + "' message, got " + type);
+                throw new SdmxSemmanticException(
+                    "Expected '" + this.ExpectedMessageType.RegistryType + "' message, got " + type);
             }
 
             switch (schemaVersion)
@@ -120,21 +106,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
             throw new SdmxNotImplementedException(schemaVersion);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Build <typeparamref name="T"/> list from the specified <paramref name="registryInterface"/>
+        ///     Build <typeparamref name="T" /> list from the specified <paramref name="registryInterface" />
         /// </summary>
         /// <param name="registryInterface">
-        /// The registry Interface message
+        ///     The registry Interface message
         /// </param>
         /// <returns>
-        /// The <typeparamref name="T"/> list from the specified <paramref name="registryInterface"/>
+        ///     The <typeparamref name="T" /> list from the specified <paramref name="registryInterface" />
         /// </returns>
         internal abstract IList<T> BuildInternal(RegistryInterface registryInterface);
-
-        #endregion
     }
 }

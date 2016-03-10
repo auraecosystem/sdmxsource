@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="AbstractDataReaderEngine.cs" company="EUROSTAT">
-//   Date Created : 2014-05-16
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxDataParser.
-// 
-//     SdmxDataParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxDataParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxDataParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
@@ -54,8 +45,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     [Serializable]
     public abstract class AbstractDataReaderEngine : IDataReaderEngine
     {
-        #region Fields
-
         /// <summary>
         ///     The default dataflow.
         /// </summary>
@@ -141,33 +130,33 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </summary>
         private int _obsIndex = -1;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="AbstractDataReaderEngine"/> class.
+        ///     Initializes a new instance of the <see cref="AbstractDataReaderEngine" /> class.
         /// </summary>
         /// <param name="dataLocation">
-        /// The data Location.
+        ///     The data Location.
         /// </param>
         /// <param name="objectRetrieval">
-        /// The SDMX Object Retrieval. giving the ability to retrieve DSDs for the datasets this
+        ///     The SDMX Object Retrieval. giving the ability to retrieve DSDs for the datasets this
         ///     reader engine is reading.  This can be null if there is only one relevant DSD - in which case the
-        ///     <paramref name="defaultDsd"/> should be provided.
+        ///     <paramref name="defaultDsd" /> should be provided.
         /// </param>
         /// <param name="defaultDataflow">
-        /// The default Dataflow. (Optional)
+        ///     The default Dataflow. (Optional)
         /// </param>
         /// <param name="defaultDsd">
-        /// The default DSD. The default DSD to use if the <paramref name="objectRetrieval"/> is null, or
+        ///     The default DSD. The default DSD to use if the <paramref name="objectRetrieval" /> is null, or
         ///     if the bean retrieval does not return the DSD for the given dataset.
         /// </param>
         /// <exception cref="System.ArgumentException">
-        /// AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a
+        ///     AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a
         ///     IDataStructureObject to be able to interpret the structures
         /// </exception>
-        protected AbstractDataReaderEngine(IReadableDataLocation dataLocation, ISdmxObjectRetrievalManager objectRetrieval, IDataflowObject defaultDataflow, IDataStructureObject defaultDsd)
+        protected AbstractDataReaderEngine(
+            IReadableDataLocation dataLocation, 
+            ISdmxObjectRetrievalManager objectRetrieval, 
+            IDataflowObject defaultDataflow, 
+            IDataStructureObject defaultDsd)
         {
             this._dataLocation = dataLocation;
             this._objectRetrieval = objectRetrieval;
@@ -175,13 +164,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             this._defaultDsd = defaultDsd;
             if (objectRetrieval == null && defaultDsd == null)
             {
-                throw new ArgumentException("AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a IDataStructureObject to be able to interpret the structures");
+                throw new ArgumentException(
+                    "AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a IDataStructureObject to be able to interpret the structures");
             }
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the cross section concept.
@@ -272,21 +258,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        ///     Gets the data structure definition that this reader engine is currently reading data for
-        ///     <p />
-        ///     Note this will return null unless there has been a call to moveNextDataset(), this KeyFamily returned by this
-        ///     method call may change when reading a new dataset
-        /// </summary>
-        /// <value> </value>
-        public IDataStructureObject DataStructure
-        {
-            get
-            {
-                return this._currentDsd;
-            }
-        }
-
-        /// <summary>
         ///     Gets the dataflow that this reader engine is currently reading data for.
         ///     This is not guaranteed to return a DataflowBean, as it may be unknown or not applicable, in this case null will be
         ///     returned
@@ -322,6 +293,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
+        ///     Gets the data structure definition that this reader engine is currently reading data for
+        ///     <p />
+        ///     Note this will return null unless there has been a call to moveNextDataset(), this KeyFamily returned by this
+        ///     method call may change when reading a new dataset
+        /// </summary>
+        /// <value> </value>
+        public IDataStructureObject DataStructure
+        {
+            get
+            {
+                return this._currentDsd;
+            }
+        }
+
+        /// <summary>
         ///     Gets or sets the header of the data source that this reader engine is reading data for.  The header is related to
         ///     the
         ///     message and not an individual dataset
@@ -347,8 +333,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         {
             get
             {
-                return this.CrossSectionConcept.Equals(DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.Time).Value)
-                       || this.CrossSectionConcept.Equals(DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value);
+                return
+                    this.CrossSectionConcept.Equals(
+                        DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.Time).Value)
+                    || this.CrossSectionConcept.Equals(
+                        DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value);
             }
         }
 
@@ -398,10 +387,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 return this._currentProvisionAgreement;
             }
         }
-
-        #endregion
-
-        #region Properties
 
         /// <summary>
         ///     Gets the current dataflow internal.
@@ -587,23 +572,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
         ///     Closes the reader engine, and releases all resources.
         /// </summary>
         public void Close()
         {
-            this.Dispose();   
+            this.Dispose();
         }
 
         /// <summary>
-        /// Copies the entire dataset that the reader is reading, to the output stream (irrespective of current position)
+        ///     Copies the entire dataset that the reader is reading, to the output stream (irrespective of current position)
         /// </summary>
         /// <param name="outputStream">
-        /// output stream to copy data to
+        ///     output stream to copy data to
         /// </param>
         public void CopyToOutputStream(Stream outputStream)
         {
@@ -664,7 +645,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 this.MoveNextDataset();
             }
 
-            this._currentKey = null; // Set the current key to null, this is so when the user reads the observation it can generate it on demand 
+            this._currentKey = null;
+
+                // Set the current key to null, this is so when the user reads the observation it can generate it on demand 
 
             // If there is no more information left at all, then we return false
             if (!this._hasNext)
@@ -717,24 +700,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             this._currentKey = null;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Creates the <see cref="IKeyable"/> with the current dataflow and DSD.
+        ///     Creates the <see cref="IKeyable" /> with the current dataflow and DSD.
         /// </summary>
         /// <param name="keyValues">
-        /// The key values.
+        ///     The key values.
         /// </param>
         /// <param name="attributes">
-        /// The attributes.
+        ///     The attributes.
         /// </param>
         /// <param name="timeFormat">
-        /// The time format.
+        ///     The time format.
         /// </param>
         /// <returns>
-        /// The <see cref="IKeyable"/>.
+        ///     The <see cref="IKeyable" />.
         /// </returns>
         protected IKeyable CreateKeyable(IList<IKeyValue> keyValues, IList<IKeyValue> attributes, TimeFormat timeFormat)
         {
@@ -742,19 +721,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Creates the <see cref="IKeyable"/> with the current dataflow and DSD.
+        ///     Creates the <see cref="IKeyable" /> with the current dataflow and DSD.
         /// </summary>
         /// <param name="keyValues">
-        /// The key values.
+        ///     The key values.
         /// </param>
         /// <param name="attributes">
-        /// The attributes.
+        ///     The attributes.
         /// </param>
         /// <param name="id">
-        /// The unique identifier.
+        ///     The unique identifier.
         /// </param>
         /// <returns>
-        /// The <see cref="IKeyable"/>.
+        ///     The <see cref="IKeyable" />.
         /// </returns>
         protected IKeyable CreateKeyable(IList<IKeyValue> keyValues, IList<IKeyValue> attributes, string id)
         {
@@ -762,33 +741,44 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Creates the <see cref="IKeyable"/> with the current dataflow and DSD.
+        ///     Creates the <see cref="IKeyable" /> with the current dataflow and DSD.
         /// </summary>
         /// <param name="keyValues">
-        /// The key values.
+        ///     The key values.
         /// </param>
         /// <param name="attributes">
-        /// The attributes.
+        ///     The attributes.
         /// </param>
         /// <param name="timeFormat">
-        /// The time format.
+        ///     The time format.
         /// </param>
         /// <param name="timeValue">
-        /// The time value.
+        ///     The time value.
         /// </param>
         /// <returns>
-        /// The <see cref="IKeyable"/>.
+        ///     The <see cref="IKeyable" />.
         /// </returns>
-        protected IKeyable CreateKeyable(IList<IKeyValue> keyValues, IList<IKeyValue> attributes, TimeFormat timeFormat, string timeValue)
+        protected IKeyable CreateKeyable(
+            IList<IKeyValue> keyValues, 
+            IList<IKeyValue> attributes, 
+            TimeFormat timeFormat, 
+            string timeValue)
         {
-            return new KeyableImpl(this._currentDataflow, this._currentDsd, keyValues, attributes, timeFormat, this.CrossSectionConcept, timeValue);
+            return new KeyableImpl(
+                this._currentDataflow, 
+                this._currentDsd, 
+                keyValues, 
+                attributes, 
+                timeFormat, 
+                this.CrossSectionConcept, 
+                timeValue);
         }
 
         /// <summary>
-        /// Releases unmanaged and - optionally - managed resources.
+        ///     Releases unmanaged and - optionally - managed resources.
         /// </summary>
         /// <param name="managed">
-        /// <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
+        ///     <c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only
         ///     unmanaged resources.
         /// </param>
         protected virtual void Dispose(bool managed)
@@ -836,10 +826,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         protected abstract bool MoveNextObservationInternal();
 
         /// <summary>
-        /// Sets the current DSD.
+        ///     Sets the current DSD.
         /// </summary>
         /// <param name="currentDsd">
-        /// The current DSD.
+        ///     The current DSD.
         /// </param>
         protected virtual void SetCurrentDsd(IDataStructureObject currentDsd)
         {
@@ -848,7 +838,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             // If the current dataset header does not reference a DSD then amend it
             if (this._datasetHeader.DataStructureReference == null)
             {
-                IDatasetStructureReference datasetStructureReference = new DatasetStructureReferenceCore(currentDsd.AsReference);
+                IDatasetStructureReference datasetStructureReference =
+                    new DatasetStructureReferenceCore(currentDsd.AsReference);
                 this._datasetHeader = this._datasetHeader.ModifyDataStructureReference(datasetStructureReference);
             }
         }
@@ -880,7 +871,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             if (this._datasetHeader != null)
             {
                 datasetStructureReference = this._datasetHeader.DataStructureReference;
-                if (datasetStructureReference == null && this._headerObject != null && this._headerObject.Structures.Count == 1)
+                if (datasetStructureReference == null && this._headerObject != null
+                    && this._headerObject.Structures.Count == 1)
                 {
                     datasetStructureReference = this._headerObject.Structures[0];
                 }
@@ -909,10 +901,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     case SdmxStructureEnumType.Dataflow:
                         if (this.ObjectRetrieval != null)
                         {
-                            this._currentDataflow = this.ObjectRetrieval.GetMaintainableObject<IDataflowObject>(structureReference.MaintainableReference);
+                            this._currentDataflow =
+                                this.ObjectRetrieval.GetMaintainableObject<IDataflowObject>(
+                                    structureReference.MaintainableReference);
                             if (this._currentDataflow == null)
                             {
-                                throw new SdmxNoResultsException("Could not read dataset, the data set references dataflow '" + errorString + "' which could not be resolved");
+                                throw new SdmxNoResultsException(
+                                    "Could not read dataset, the data set references dataflow '" + errorString
+                                    + "' which could not be resolved");
                             }
 
                             this.SetCurrentDsd(this._currentDataflow.DataStructureRef.MaintainableReference);
@@ -928,16 +924,24 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     case SdmxStructureEnumType.ProvisionAgreement:
                         if (this.ObjectRetrieval != null)
                         {
-                            this._currentProvisionAgreement = this.ObjectRetrieval.GetMaintainableObject<IProvisionAgreementObject>(structureReference.MaintainableReference);
+                            this._currentProvisionAgreement =
+                                this.ObjectRetrieval.GetMaintainableObject<IProvisionAgreementObject>(
+                                    structureReference.MaintainableReference);
                             if (this._currentProvisionAgreement == null)
                             {
-                                throw new SdmxNoResultsException("Could not read dataset, the data set references provision '" + errorString + "' which could not be resolved");
+                                throw new SdmxNoResultsException(
+                                    "Could not read dataset, the data set references provision '" + errorString
+                                    + "' which could not be resolved");
                             }
 
-                            this._currentDataflow = this.ObjectRetrieval.GetMaintainableObject<IDataflowObject>(this._currentProvisionAgreement.StructureUseage.MaintainableReference);
+                            this._currentDataflow =
+                                this.ObjectRetrieval.GetMaintainableObject<IDataflowObject>(
+                                    this._currentProvisionAgreement.StructureUseage.MaintainableReference);
                             if (this._currentDataflow == null)
                             {
-                                throw new SdmxNoResultsException("Could not read dataset, the data set references dataflow '" + errorString + "' which could not be resolved");
+                                throw new SdmxNoResultsException(
+                                    "Could not read dataset, the data set references dataflow '" + errorString
+                                    + "' which could not be resolved");
                             }
 
                             this.SetCurrentDsd(this._currentDataflow.DataStructureRef.MaintainableReference);
@@ -945,17 +949,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
                         break;
                     default:
-                        throw new SdmxNotImplementedException("Can not write dataset for structure of type: " + structureReference);
+                        throw new SdmxNotImplementedException(
+                            "Can not write dataset for structure of type: " + structureReference);
                 }
 
                 if (this._currentDsd == null)
                 {
-                    throw new SdmxNoResultsException("Can not read dataset, the data set references the DSD '" + errorString + "' which could not be resolved");
+                    throw new SdmxNoResultsException(
+                        "Can not read dataset, the data set references the DSD '" + errorString
+                        + "' which could not be resolved");
                 }
             }
             else if (this._defaultDsd == null)
             {
-                throw new SdmxNoResultsException("Can not read dataset, the data set does no reference any data structures, and there was no default data structure definition provided");
+                throw new SdmxNoResultsException(
+                    "Can not read dataset, the data set does no reference any data structures, and there was no default data structure definition provided");
             }
             else
             {
@@ -971,10 +979,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Sets the current dataflow.
+        ///     Sets the current dataflow.
         /// </summary>
         /// <param name="currentDataflow">
-        /// The current dataflow.
+        ///     The current dataflow.
         /// </param>
         private void SetCurrentDataflow(IDataflowObject currentDataflow)
         {
@@ -983,11 +991,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             // If the current dataset header does not reference a Dataflow then amend it
             if (this._datasetHeader == null)
             {
-                this._datasetHeader = new DatasetHeaderCore(Guid.NewGuid().ToString(), DatasetActionEnumType.Information, new DatasetStructureReferenceCore(currentDataflow.AsReference));
+                this._datasetHeader = new DatasetHeaderCore(
+                    Guid.NewGuid().ToString(), 
+                    DatasetActionEnumType.Information, 
+                    new DatasetStructureReferenceCore(currentDataflow.AsReference));
             }
             else if (this._datasetHeader.DataProviderReference == null)
             {
-                IDatasetStructureReference datasetStructureReference = new DatasetStructureReferenceCore(currentDataflow.AsReference);
+                IDatasetStructureReference datasetStructureReference =
+                    new DatasetStructureReferenceCore(currentDataflow.AsReference);
                 this._datasetHeader = this._datasetHeader.ModifyDataStructureReference(datasetStructureReference);
             }
 
@@ -997,18 +1009,20 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
             else if (this.ObjectRetrieval != null)
             {
-                this.SetCurrentDsd(this.ObjectRetrieval.GetMaintainableObject<IDataStructureObject>(currentDataflow.DataStructureRef.MaintainableReference));
+                this.SetCurrentDsd(
+                    this.ObjectRetrieval.GetMaintainableObject<IDataStructureObject>(
+                        currentDataflow.DataStructureRef.MaintainableReference));
             }
         }
 
         /// <summary>
-        /// Sets the current DSD.
+        ///     Sets the current DSD.
         /// </summary>
         /// <param name="dsdRef">
-        /// The DSD preference.
+        ///     The DSD preference.
         /// </param>
         /// <exception cref="SdmxNoResultsException">
-        /// Can not read dataset, the data set references the DSD which could
+        ///     Can not read dataset, the data set references the DSD which could
         ///     not be resolved
         /// </exception>
         private void SetCurrentDsd(IMaintainableRefObject dsdRef)
@@ -1016,12 +1030,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             var dsd = this.ObjectRetrieval.GetMaintainableObject<IDataStructureObject>(dsdRef);
             if (dsd == null)
             {
-                throw new SdmxNoResultsException("Can not read dataset, the data set references the DSD '" + dsdRef + "' which could not be resolved");
+                throw new SdmxNoResultsException(
+                    "Can not read dataset, the data set references the DSD '" + dsdRef + "' which could not be resolved");
             }
 
             this.SetCurrentDsd(dsd);
         }
-
-        #endregion
     }
 }

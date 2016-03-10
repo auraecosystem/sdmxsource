@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="EdiReader.cs" company="EUROSTAT">
-//   Date Created : 2014-07-28
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxEdiParser.
-// 
-//     SdmxEdiParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxEdiParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxEdiParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
@@ -40,55 +31,47 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
     using Org.Sdmxsource.Sdmx.EdiParser.Util;
 
     /// <summary>
-    /// The EDI reader.
+    ///     The EDI reader.
     /// </summary>
     public class EdiReader : FileReaderImpl, IEdiReader
     {
-        #region Static Fields
-
         /// <summary>
-        /// The unreserved dash.
+        ///     The unreserved dash.
         /// </summary>
         private static readonly Regex _unreservedDash = new Regex(EdiConstants.EndOfLineRegEx, RegexOptions.Compiled);
 
         /// <summary>
-        /// The unreserved plus.
+        ///     The unreserved plus.
         /// </summary>
         private static readonly Regex _unreservedPlus = new Regex("(?<!\\?)\\+", RegexOptions.Compiled);
 
         /// <summary>
-        /// The unreserved question mark.
+        ///     The unreserved question mark.
         /// </summary>
-        private static readonly Regex _unreservedQuestionMark = new Regex("(?<!\\?)\\?(?![\\+\\.'\\?:])", RegexOptions.Compiled);
-
-        #endregion
-
-        #region Fields
+        private static readonly Regex _unreservedQuestionMark = new Regex(
+            "(?<!\\?)\\?(?![\\+\\.'\\?:])", 
+            RegexOptions.Compiled);
 
         /// <summary>
-        /// The end of file reached.
+        ///     The end of file reached.
         /// </summary>
         private bool _endOfFileReached;
 
         /// <summary>
-        /// The line type.
+        ///     The line type.
         /// </summary>
         private EdiPrefix _lineType;
 
         /// <summary>
-        /// The TMP store.
+        ///     The TMP store.
         /// </summary>
         private IList<string> _tmpStore;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="EdiReader"/> class.
+        ///     Initializes a new instance of the <see cref="EdiReader" /> class.
         /// </summary>
         /// <param name="dataFile">
-        /// The data file.
+        ///     The data file.
         /// </param>
         public EdiReader(IReadableDataLocation dataFile)
             : base(dataFile, EdiConstants.EndOfLineRegEx, EdiConstants.CharsetEncoding)
@@ -97,25 +80,21 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="EdiReader"/> class.
+        ///     Initializes a new instance of the <see cref="EdiReader" /> class.
         /// </summary>
         /// <param name="dataFile">
-        /// The data file.
+        ///     The data file.
         /// </param>
         /// <param name="startindex">
-        /// The start-index.
+        ///     The start-index.
         /// </param>
         /// <param name="endIndex">
-        /// The end index.
+        ///     The end index.
         /// </param>
         public EdiReader(IReadableDataLocation dataFile, int startindex, int endIndex)
             : base(dataFile, EdiConstants.EndOfLineRegEx, startindex, endIndex, EdiConstants.CharsetEncoding)
         {
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the type of the line.
@@ -130,10 +109,6 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
                 return this._lineType;
             }
         }
-
-        #endregion
-
-        #region Public Methods and Operators
 
         /// <summary>
         ///     Moves the file pointer to the next line.
@@ -224,7 +199,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
                         // foo?? goes into temporary store
                         // bar becomes the next bit to evaluate
                         this._tmpStore.Add(evaluationString.Substring(0, idx));
-                        evaluationString = evaluationString.Substring(idx + 1); // The +1 here ensures that the ' character is not included
+                        evaluationString = evaluationString.Substring(idx + 1);
+
+                            // The +1 here ensures that the ' character is not included
                         idx = evaluationString.IndexOf(EdiConstants.EndTag, StringComparison.Ordinal);
                     }
                     else
@@ -271,7 +248,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
             string inputString = this.CurrentLine;
             if (_unreservedPlus.IsMatch(inputString))
             {
-                throw new SdmxSyntaxException("Error processing line '" + this.CurrentLine + "' Reserved character '+' must be escaped by escape character '?'");
+                throw new SdmxSyntaxException(
+                    "Error processing line '" + this.CurrentLine
+                    + "' Reserved character '+' must be escaped by escape character '?'");
             }
 
             if (_unreservedDash.IsMatch(inputString))
@@ -286,7 +265,5 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Model.Reader
 
             return EDIUtil.EdiToString(inputString);
         }
-
-        #endregion
     }
 }

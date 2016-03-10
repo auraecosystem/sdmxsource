@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="SdmxErrorCode.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
@@ -43,47 +34,47 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Null value; Can be used to check if the value is not set;
         /// </summary>
-        Null = 0,
+        Null = 0, 
 
         /// <summary>
         ///     The no results found.
         /// </summary>
-        NoResultsFound,
+        NoResultsFound, 
 
         /// <summary>
-        ///     The unauthorised.
+        ///     The unauthorized.
         /// </summary>
-        Unauthorised,
+        Unauthorised, 
 
         /// <summary>
         ///     The response too large.
         /// </summary>
-        ResponseTooLarge,
+        ResponseTooLarge, 
 
         /// <summary>
         ///     The syntax error.
         /// </summary>
-        SyntaxError,
+        SyntaxError, 
 
         /// <summary>
         ///     The semantic error.
         /// </summary>
-        SemanticError,
+        SemanticError, 
 
         /// <summary>
         ///     The internal server error.
         /// </summary>
-        InternalServerError,
+        InternalServerError, 
 
         /// <summary>
         ///     The not implemented.
         /// </summary>
-        NotImplemented,
+        NotImplemented, 
 
         /// <summary>
         ///     The service unavailable.
         /// </summary>
-        ServiceUnavailable,
+        ServiceUnavailable, 
 
         /// <summary>
         ///     The response size exceeds service limit.
@@ -96,8 +87,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     /// </summary>
     public class SdmxErrorCode : BaseConstantType<SdmxErrorCodeEnumType>
     {
-        #region Static Fields
-
         /// <summary>
         ///     The _instances.
         /// </summary>
@@ -180,10 +169,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     }
                 };
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
         ///     The _client error code.
         /// </summary>
@@ -199,36 +184,32 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </summary>
         private readonly int _httpRestErrorCode;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxErrorCode"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxErrorCode" /> class.
         /// </summary>
         /// <param name="enumType">
-        /// The enum type.
+        ///     The enumeration type.
         /// </param>
         /// <param name="clientErrorCode">
-        /// The client error code.
+        ///     The client error code.
         /// </param>
         /// <param name="errorString">
-        /// The error string.
+        ///     The error string.
         /// </param>
         /// <param name="httpRestErrorCode">
-        /// The httpRestError code.
+        ///     The httpRestError code.
         /// </param>
-        private SdmxErrorCode(SdmxErrorCodeEnumType enumType, int clientErrorCode, string errorString, int httpRestErrorCode)
+        private SdmxErrorCode(
+            SdmxErrorCodeEnumType enumType, 
+            int clientErrorCode, 
+            string errorString, 
+            int httpRestErrorCode)
             : base(enumType)
         {
             this._clientErrorCode = clientErrorCode;
             this._errorString = errorString;
             this._httpRestErrorCode = httpRestErrorCode;
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the values.
@@ -264,7 +245,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Gets the httpRestError code.
+        ///     Gets the httpRestError code.
         /// </summary>
         public int HttpRestErrorCode
         {
@@ -274,18 +255,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Gets the instance of <see cref="SdmxErrorCode"/> mapped to <paramref name="enumType"/>
+        ///     Gets the instance of <see cref="SdmxErrorCode" /> mapped to <paramref name="enumType" />
         /// </summary>
         /// <param name="enumType">
-        /// The <c>enum</c> type
+        ///     The <c>enum</c> type
         /// </param>
         /// <returns>
-        /// the instance of <see cref="SdmxErrorCode"/> mapped to <paramref name="enumType"/>
+        ///     the instance of <see cref="SdmxErrorCode" /> mapped to <paramref name="enumType" />
         /// </returns>
         public static SdmxErrorCode GetFromEnum(SdmxErrorCodeEnumType enumType)
         {
@@ -299,26 +276,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Gets the instance of <see cref="SdmxErrorCode"/> mapped to <paramref name="code"/>
+        ///     Gets the instance of <see cref="SdmxErrorCode" /> mapped to <paramref name="code" />
         /// </summary>
         /// <param name="code">
-        /// The <c>ClientErrorCode</c> type
+        ///     The <c>ClientErrorCode</c> type
         /// </param>
         /// <returns>
-        /// the instance of <see cref="SdmxErrorCode"/> mapped to <paramref name="code"/>
+        ///     the instance of <see cref="SdmxErrorCode" /> mapped to <paramref name="code" />
         /// </returns>
-        public static SdmxErrorCode ParseClientCode(int code) 
+        public static SdmxErrorCode ParseClientCode(int code)
         {
             foreach (SdmxErrorCode currentCode in Values)
             {
-			    if(currentCode.ClientErrorCode == code) {
-				    return currentCode;
-			    }
-		    }
-		    return null;
-	    }
+                if (currentCode.ClientErrorCode == code)
+                {
+                    return currentCode;
+                }
+            }
 
-        #endregion
-        	
+            return null;
+        }
     }
 }

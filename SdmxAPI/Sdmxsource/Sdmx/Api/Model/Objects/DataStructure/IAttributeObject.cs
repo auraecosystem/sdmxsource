@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
-// <copyright file="IAttribute.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+// <copyright file="IAttributeObject.cs" company="EUROSTAT">
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
@@ -40,14 +31,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
     #endregion
 
     /// <summary>
-    ///     Attribute describes the definition of a data attribute, which is defined as a characteristic of an object or entity.
+    ///     Attribute describes the definition of a data attribute, which is defined as a characteristic of an object or
+    ///     entity.
     ///     <p />
     ///     This is an immutable Object - this Object can not be modified
     /// </summary>
     public interface IAttributeObject : IComponent
     {
-        #region Public Properties
-
         /// <summary>
         ///     Gets the assignmentStatus attribute indicates whether a
         ///     value must be provided for the attribute when sending documentation along with the data.
@@ -57,19 +47,23 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
 
         /// <summary>
         ///     Gets the AttachmentGroup value;
-        ///     ATTRIBUTE_ATTACHMENT_LEVEL is GROUP then returns a reference to the Group id that this attribute is attached to.  Returns
+        ///     ATTRIBUTE_ATTACHMENT_LEVEL is GROUP then returns a reference to the Group id that this attribute is attached to.
+        ///     Returns
         ///     null if ATTRIBUTE_ATTACHMENT_LEVEL is not GROUP
         /// </summary>
         /// <value> </value>
         string AttachmentGroup { get; }
 
         /// <summary>
-        ///     Gets the ATTRIBUTE_ATTACHMENT_LEVEL attribute indicating the level to which the attribute is attached in time-series formats
-        ///     (generic, compact, utility data formats).
-        ///     Attributes with an attachment level of Group are only available if the data is organised in groups,
-        ///     and should be used appropriately, as the values may not be communicated if the data is not grouped.
+        /// Gets the ATTRIBUTE_ATTACHMENT_LEVEL attribute indicating the level to which the attribute is attached in
+        /// time-series formats
+        /// (generic, compact, utility data formats).
+        /// Attributes with an attachment level of Group are only available if the data is organized in groups,
+        /// and should be used appropriately, as the values may not be communicated if the data is not grouped.
         /// </summary>
-        /// <value> </value>
+        /// <value>
+        /// The attachment level.
+        /// </value>
         AttributeAttachmentLevel AttachmentLevel { get; }
 
         /// <summary>
@@ -82,7 +76,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
         IList<ICrossReference> ConceptRoles { get; }
 
         /// <summary>
-        ///     Gets the list of dimension ids that this attribute references, this is only relevant if ATTRIBUTE_ATTACHMENT_LEVEL is
+        ///     Gets the list of dimension ids that this attribute references, this is only relevant if ATTRIBUTE_ATTACHMENT_LEVEL
+        ///     is
         ///     DIMENSION_GROUP.  The returned list is a copy of the underlying list
         ///     <p />
         ///     Gets an empty list if this attribute does not reference any dimensions
@@ -98,18 +93,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure
 
         /// <summary>
         ///     Gets the PrimaryMeasureReference value
-        ///     ATTRIBUTE_ATTACHMENT_LEVEL is OBSERVATION then returns a reference to the Primary Measure id that this attribute is attached to.  Returns
+        ///     ATTRIBUTE_ATTACHMENT_LEVEL is OBSERVATION then returns a reference to the Primary Measure id that this attribute is
+        ///     attached to.  Returns
         ///     null if ATTRIBUTE_ATTACHMENT_LEVEL is not GROUP
         /// </summary>
         /// <value> </value>
         string PrimaryMeasureReference { get; }
 
         /// <summary>
-        ///      Gets a value indicating whether this Id = TIME_FORMAT
+        ///     Gets a value indicating whether this Id = TIME_FORMAT
         /// </summary>
         /// <value> </value>
         bool TimeFormat { get; }
-
-        #endregion
     }
 }

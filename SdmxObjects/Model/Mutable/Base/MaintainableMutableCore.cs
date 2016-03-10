@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="MaintainableMutableCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
@@ -40,70 +31,65 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    /// The maintainable mutable core.
+    ///     The maintainable mutable core.
     /// </summary>
-    /// <typeparam name="T">Generic type param of IMaintainableObject type
+    /// <typeparam name="T">
+    ///     Generic type param of IMaintainableObject type
     /// </typeparam>
     [Serializable]
     public abstract class MaintainableMutableCore<T> : NameableMutableCore, IMaintainableMutableObject
         where T : IMaintainableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The _agency id.
+        ///     The _agency id.
         /// </summary>
         private string _agencyId;
 
         /// <summary>
-        ///   The _end date.
+        ///     The _end date.
         /// </summary>
         private DateTime? _endDate;
 
         /// <summary>
-        ///   The _is external reference.
+        ///     The _is external reference.
         /// </summary>
         private TertiaryBool _isExternalReference;
 
         /// <summary>
-        ///   The _is final structure.
+        ///     The _is final structure.
         /// </summary>
         private TertiaryBool _isFinalStructure;
 
         /// <summary>
-        ///   The _is stub.
+        ///     The _is stub.
         /// </summary>
         private bool _isStub;
 
         /// <summary>
-        ///   The _service url.
+        ///     The _service url.
         /// </summary>
         private Uri _serviceUrl;
 
         /// <summary>
-        ///   The _start date.
+        ///     The _start date.
         /// </summary>
         private DateTime? _startDate;
 
         /// <summary>
-        ///   The _structure url.
+        ///     The _structure url.
         /// </summary>
         private Uri _structureUrl;
 
         /// <summary>
-        ///   The _version.
+        ///     The _version.
         /// </summary>
         private string _version;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="MaintainableMutableCore{T}"/> class.
+        ///     Initializes a new instance of the <see cref="MaintainableMutableCore{T}" /> class.
         /// </summary>
         /// <param name="structureType">
-        /// The structure type. 
+        ///     The structure type.
         /// </param>
         protected MaintainableMutableCore(SdmxStructureType structureType)
             : base(structureType)
@@ -111,15 +97,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MaintainableMutableCore{T}"/> class.
+        ///     Initializes a new instance of the <see cref="MaintainableMutableCore{T}" /> class.
         /// </summary>
         /// <param name="objTarget">
-        /// The obj target. 
+        ///     The obj target.
         /// </param>
         protected MaintainableMutableCore(IMaintainableObject objTarget)
             : base(objTarget)
         {
-
             this._agencyId = objTarget.AgencyId;
             if (objTarget.StartDate != null)
             {
@@ -146,12 +131,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             this._isExternalReference = objTarget.IsExternalReference;
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets or sets the agency id.
+        ///     Gets or sets the agency id.
         /// </summary>
         public virtual string AgencyId
         {
@@ -167,7 +148,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the end date.
+        ///     Gets or sets the end date.
         /// </summary>
         public virtual DateTime? EndDate
         {
@@ -183,7 +164,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the external reference.
+        ///     Gets or sets the external reference.
         /// </summary>
         public virtual TertiaryBool ExternalReference
         {
@@ -199,7 +180,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the final structure.
+        ///     Gets or sets the final structure.
         /// </summary>
         public virtual TertiaryBool FinalStructure
         {
@@ -215,12 +196,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets ImmutableInstance
+        ///     Gets ImmutableInstance
         /// </summary>
         public abstract T ImmutableInstance { get; }
 
         /// <summary>
-        ///   Gets or sets the service url.
+        ///     Gets or sets the service url.
         /// </summary>
         public virtual Uri ServiceURL
         {
@@ -236,7 +217,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the start date.
+        ///     Gets or sets the start date.
         /// </summary>
         public virtual DateTime? StartDate
         {
@@ -252,7 +233,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the structure url.
+        ///     Gets or sets the structure url.
         /// </summary>
         public virtual Uri StructureURL
         {
@@ -268,7 +249,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets a value indicating whether stub.
+        ///     Gets or sets a value indicating whether stub.
         /// </summary>
         public virtual bool Stub
         {
@@ -284,7 +265,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the version.
+        ///     Gets or sets the version.
         /// </summary>
         /// ///
         /// <exception cref="ArgumentException">Throws ArgumentException.</exception>
@@ -311,13 +292,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
         }
 
-        #endregion
-
-        // TODO Test this method orders a list index 0 higher version then a list with index 1
-        #region Explicit Interface Properties
-
         /// <summary>
-        ///   Gets the immutable instance.
+        ///     Gets the immutable instance.
         /// </summary>
         IMaintainableObject IMaintainableMutableObject.ImmutableInstance
         {
@@ -327,33 +303,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The compare to.
+        ///     The compare to.
         /// </summary>
         /// <param name="maintainableObject">
-        /// The maintainable dataStructureObject. 
+        ///     The maintainable dataStructureObject.
         /// </param>
         /// <returns>
-        /// The <see cref="int"/> . 
+        ///     The <see cref="int" /> .
         /// </returns>
         public int CompareTo(IMaintainableObject maintainableObject)
         {
             return VersionableUtil.IsHigherVersion(this._version, maintainableObject.Version) ? -1 : +1;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The build maintainable attributes.
+        ///     The build maintainable attributes.
         /// </summary>
         /// <param name="reader">
-        /// The reader. 
+        ///     The reader.
         /// </param>
         protected internal void BuildMaintainableAttributes(ISdmxReader reader)
         {
@@ -383,6 +351,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
         }
 
-        #endregion
+        // TODO Test this method orders a list index 0 higher version then a list with index 1
     }
 }

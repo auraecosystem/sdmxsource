@@ -107,14 +107,14 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\SdmxConstants.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\SdmxErrorCode.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\SdmxSchema.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Constants\SdmxStructureEnumType.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\SdmxStructureType.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\Severity.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\StructureOutputFormat.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\StructureQueryDetail.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\StructureReferenceDetail.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\StructureType.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\SubscriptionEnumType.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Constants\SubscriptionType.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Constants\SubscriptionBeanConstants.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\TargetType.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\TertiaryBool.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Constants\TextFormat.cs" />
@@ -285,7 +285,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\IMetadataReport.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\IMetadataSet.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\IReferenceValue.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\IReportedAttribute.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\IReportedAttributeObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\ITarget.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\Mutable\IMetadataSetMutableObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Metadata\Mutable\IReportedAttributeMutableObject.cs" />
@@ -428,7 +428,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IDataSource.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IHierarchicalItemObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IIdentifiableObject.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IOrganisationSchemeObject.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IOrganisationScheme.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\ISdmxStructure.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IItemObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Base\IMaintainableObject.cs" />
@@ -457,7 +457,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\Codelist\ILevelObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\ConceptScheme\IConceptObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\ConceptScheme\IConceptSchemeObject.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\DataStructure\IAttribute.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\DataStructure\IAttributeObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\DataStructure\IAttributeList.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\DataStructure\ICrossSectionalDataStructureObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\DataStructure\ICrossSectionalMeasure.cs" />
@@ -490,7 +490,7 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\MetadataStructure\IDataSetTarget.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\MetadataStructure\IIdentifiableTarget.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\MetadataStructure\IKeyDescriptorValuesTarget.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\MetadataStructure\IMetadataAttribute.cs" />
+    <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\MetadataStructure\IMetadataAttributeObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\MetadataStructure\IMetadataFlow.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\MetadataStructure\IMetadataStructureDefinitionObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Model\Objects\MetadataStructure\IMetadataTarget.cs" />

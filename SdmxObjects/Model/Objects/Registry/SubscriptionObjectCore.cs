@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="SubscriptionObjectCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
@@ -55,69 +46,52 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using SubscriptionType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.SubscriptionType;
 
     /// <summary>
-    ///   The subscription object core.
+    ///     The subscription object core.
     /// </summary>
     [Serializable]
     public class SubscriptionObjectCore : MaintainableObjectCore<ISubscriptionObject, ISubscriptionMutableObject>, 
                                           ISubscriptionObject
     {
-        #region Static Fields
-
         /// <summary>
-        ///   The log.
+        ///     The log.
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(SubscriptionObjectCore));
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
-        ///   The _mail to.
-        /// </summary>
-        private readonly IList<string> _mailTo;
-
-        /// <summary>
-        ///   The _owner.
-        /// </summary>
-        private readonly ICrossReference _owner;
-
-        /// <summary>
-        ///   The _references.
-        /// </summary>
-        private readonly IList<IStructureReference> _references;
-
-        /// <summary>
-        ///   The _http post to.
+        ///     The _http post to.
         /// </summary>
         private readonly IList<string> _httpPostTo;
 
         /// <summary>
-        /// The urn.
+        ///     The _mail to.
+        /// </summary>
+        private readonly IList<string> _mailTo;
+
+        /// <summary>
+        ///     The _owner.
+        /// </summary>
+        private readonly ICrossReference _owner;
+
+        /// <summary>
+        ///     The _references.
+        /// </summary>
+        private readonly IList<IStructureReference> _references;
+
+        /// <summary>
+        ///     The urn.
         /// </summary>
         private readonly Uri _urn;
 
         /// <summary>
-        ///   The _subscription type.
+        ///     The _subscription type.
         /// </summary>
         private SubscriptionEnumType _subscriptionType;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="SubscriptionObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="SubscriptionObjectCore" /> class.
         /// </summary>
         /// <param name="mutable">
-        /// The mutable. 
+        ///     The mutable.
         /// </param>
         public SubscriptionObjectCore(ISubscriptionMutableObject mutable)
             : base(mutable)
@@ -151,7 +125,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             this._subscriptionType = mutable.SubscriptionType;
             this.Validate();
-            this._urn = new Uri(base.Urn, "." + this._owner.ChildReference.Id + "." + this._owner.TargetReference.UrnClass);
+            this._urn = new Uri(
+                base.Urn, 
+                "." + this._owner.ChildReference.Id + "." + this._owner.TargetReference.UrnClass);
             if (_log.IsDebugEnabled)
             {
                 _log.DebugFormat("subscription Built {0}", this._urn);
@@ -163,10 +139,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SubscriptionObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="SubscriptionObjectCore" /> class.
         /// </summary>
         /// <param name="subscription">
-        /// The subscription. 
+        ///     The subscription.
         /// </param>
         public SubscriptionObjectCore(SubscriptionType subscription)
             : base(
@@ -198,7 +174,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 if (subscription.ValidityPeriod.StartDate != default(DateTime))
                 {
                     this.StartDate = new SdmxDateCore(
-                        subscription.ValidityPeriod.StartDate, TimeFormatEnumType.DateTime);
+                        subscription.ValidityPeriod.StartDate, 
+                        TimeFormatEnumType.DateTime);
                 }
 
                 if (subscription.ValidityPeriod.EndDate != default(DateTime))
@@ -249,7 +226,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                         {
                             this._references.Add(
                                 new StructureReferenceImpl(
-                                    null, null, null, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any)));
+                                    null, 
+                                    null, 
+                                    null, 
+                                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any)));
                         }
                         else
                         {
@@ -311,7 +291,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                         agencies, 
                         SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist));
                     this.AddEventSubscriptions(
-                        repositoryEvent.KeyFamily, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd));
+                        repositoryEvent.KeyFamily, 
+                        agencies, 
+                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd));
                     this.AddEventSubscriptions(
                         repositoryEvent.Metadataflow, 
                         agencies, 
@@ -325,7 +307,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                         agencies, 
                         SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme));
                     this.AddEventSubscriptions(
-                        repositoryEvent.Process, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process));
+                        repositoryEvent.Process, 
+                        agencies, 
+                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process));
                     this.AddEventSubscriptions(
                         repositoryEvent.ProvisionAgreement, 
                         agencies, 
@@ -356,7 +340,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                         repositoryEvent2.DataflowReference, 
                         SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
                     this.AddEventSubscriptions(
-                        repositoryEvent2.KeyFamilyReference, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd));
+                        repositoryEvent2.KeyFamilyReference, 
+                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd));
                     this.AddEventSubscriptions(repositoryEvent2.ProvisionAgreement);
                     this.AddEventSubscriptions(repositoryEvent2.Category);
                     this.AddEventSubscriptions(repositoryEvent2.DataProvider);
@@ -387,7 +372,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
 
             this.Validate();
-            this._urn = new Uri(base.Urn, "." + this._owner.ChildReference.Id + "." + this._owner.TargetReference.UrnClass);
+            this._urn = new Uri(
+                base.Urn, 
+                "." + this._owner.ChildReference.Id + "." + this._owner.TargetReference.UrnClass);
             if (_log.IsDebugEnabled)
             {
                 _log.DebugFormat("subscription Built {0}", this._urn);
@@ -395,16 +382,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SubscriptionObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="SubscriptionObjectCore" /> class.
         /// </summary>
         /// <param name="agencyScheme">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         private SubscriptionObjectCore(IMaintainableObject agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
@@ -415,12 +402,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             _urn = new Uri(base.Urn, "." + this._owner.ChildReference.Id + "." + this._owner.TargetReference.UrnClass);
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the agency id.
+        ///     Gets the agency id.
         /// </summary>
         public override string AgencyId
         {
@@ -428,18 +411,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 if (this._owner.TargetReference == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency))
                 {
-                    if(_owner.MaintainableReference.AgencyId.Equals(AgencyScheme.DefaultScheme))
+                    if (_owner.MaintainableReference.AgencyId.Equals(AgencyScheme.DefaultScheme))
+                    {
                         return this._owner.ChildReference.Id;
+                    }
 
-                    return this._owner.IdentifiableIds.Aggregate(this._owner.MaintainableReference.AgencyId, (current, currentIdentId) => current + ("." + currentIdentId));
+                    return this._owner.IdentifiableIds.Aggregate(
+                        this._owner.MaintainableReference.AgencyId, 
+                        (current, currentIdentId) => current + ("." + currentIdentId));
                 }
-              
+
                 return this._owner.MaintainableReference.AgencyId;
             }
         }
 
         /// <summary>
-        ///   Gets the http post to.
+        ///     Gets the http post to.
         /// </summary>
         public virtual IList<string> HTTPPostTo
         {
@@ -450,7 +437,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   Gets the mail to.
+        ///     Gets the mail to.
         /// </summary>
         public virtual IList<string> MailTo
         {
@@ -461,7 +448,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   Gets the mutable instance.
+        ///     Gets the mutable instance.
         /// </summary>
         public override ISubscriptionMutableObject MutableInstance
         {
@@ -472,7 +459,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   Gets the owner.
+        ///     Gets the owner.
         /// </summary>
         public virtual ICrossReference Owner
         {
@@ -483,7 +470,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   Gets the references.
+        ///     Gets the references.
         /// </summary>
         public virtual IList<IStructureReference> References
         {
@@ -494,7 +481,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   Gets or sets the subscription type.
+        ///     Gets or sets the subscription type.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         public virtual SubscriptionEnumType SubscriptionType
@@ -517,7 +504,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   Gets the urn.
+        ///     Gets the urn.
         /// </summary>
         public override Uri Urn
         {
@@ -530,23 +517,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         /// ///
         /// <exception cref="SdmxNotImplementedException">
-        /// Throws Unsupported Exception.
+        ///     Throws Unsupported Exception.
         /// </exception>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
@@ -558,28 +541,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// The get stub.
+        ///     The get stub.
         /// </summary>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         /// <returns>
-        /// The <see cref="ISubscriptionObject"/> . 
+        ///     The <see cref="ISubscriptionObject" /> .
         /// </returns>
         public override ISubscriptionObject GetStub(Uri actualLocation, bool isServiceUrl)
         {
             return new SubscriptionObjectCore(this, actualLocation, isServiceUrl);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        ///   The validate agency id.
+        ///     The validate agency id.
         /// </summary>
         protected internal override void ValidateAgencyId()
         {
@@ -587,13 +566,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        /// The get sub agency id.
+        ///     The get sub agency id.
         /// </summary>
         /// <param name="subscription">
-        /// The subscription. 
+        ///     The subscription.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/> . 
+        ///     The <see cref="string" /> .
         /// </returns>
         private static string GetSubAgencyId(SubscriptionType subscription)
         {
@@ -601,13 +580,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        /// The get sub id.
+        ///     The get sub id.
         /// </summary>
         /// <param name="subscription">
-        /// The subscription. 
+        ///     The subscription.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/> . 
+        ///     The <see cref="string" /> .
         /// </returns>
         private static string GetSubId(SubscriptionType subscription)
         {
@@ -620,19 +599,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        /// The add event subscriptions.
+        ///     The add event subscriptions.
         /// </summary>
         /// <param name="events">
-        /// The events. 
+        ///     The events.
         /// </param>
         /// <param name="agencyIds">
-        /// The agency ids. 
+        ///     The agency ids.
         /// </param>
         /// <param name="structureType">
-        /// The structure type. 
+        ///     The structure type.
         /// </param>
         private void AddEventSubscriptions(
-            IEnumerable<VersionableObjectEventType> events, ICollection<string> agencyIds, SdmxStructureType structureType)
+            IEnumerable<VersionableObjectEventType> events, 
+            ICollection<string> agencyIds, 
+            SdmxStructureType structureType)
         {
             foreach (VersionableObjectEventType vot in events)
             {
@@ -671,13 +652,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        /// The add event subscriptions.
+        ///     The add event subscriptions.
         /// </summary>
         /// <param name="events">
-        /// The events. 
+        ///     The events.
         /// </param>
         /// <param name="structureType">
-        /// The structure type. 
+        ///     The structure type.
         /// </param>
         private void AddEventSubscriptions(IEnumerable<MaintainableEventType> events, SdmxStructureType structureType)
         {
@@ -701,12 +682,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        /// The add event subscriptions.
+        ///     The add event subscriptions.
         /// </summary>
         /// <param name="events">
-        /// The events. 
+        ///     The events.
         /// </param>
-        /// <typeparam name="T">Generic type param of type ReferenceType
+        /// <typeparam name="T">
+        ///     Generic type param of type ReferenceType
         /// </typeparam>
         private void AddEventSubscriptions<T>(IEnumerable<T> events) where T : ReferenceType
         {
@@ -721,7 +703,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
@@ -793,6 +775,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             base.ValidateAgencyId();
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
+        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

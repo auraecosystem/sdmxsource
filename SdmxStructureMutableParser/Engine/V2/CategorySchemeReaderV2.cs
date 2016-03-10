@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="CategorySchemeReaderV2.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureMutableParser.
-// 
-//     SdmxStructureMutableParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureMutableParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureMutableParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
@@ -48,8 +39,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     /// </summary>
     internal class CategorySchemeReaderV2 : StructureReaderBaseV20
     {
-        #region Fields
-
         /// <summary>
         ///     The current category scheme
         /// </summary>
@@ -60,30 +49,22 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </summary>
         private IReferenceInfo _currentDataflowReference;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategorySchemeReaderV2"/> class.
+        ///     Initializes a new instance of the <see cref="CategorySchemeReaderV2" /> class.
         /// </summary>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         public CategorySchemeReaderV2(SdmxNamespaces namespaces)
             : base(namespaces)
         {
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Handle end element.
+        ///     Handle end element.
         /// </summary>
         /// <param name="localname">
-        /// The element local name.
+        ///     The element local name.
         /// </param>
         protected override void HandleEndElement(object localname)
         {
@@ -91,7 +72,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             {
                 if (this._currentDataflowReference != null)
                 {
-                    IStructureReference categoryReference = CreateReference(this._currentCategoryScheme, SdmxStructureEnumType.Category, this._currentDataflowReference.ReferenceFrom.Id);
+                    IStructureReference categoryReference = CreateReference(
+                        this._currentCategoryScheme, 
+                        SdmxStructureEnumType.Category, 
+                        this._currentDataflowReference.ReferenceFrom.Id);
                     IStructureReference dataflowReference = this._currentDataflowReference.CreateReference();
                     var categorisation = new CategorisationMutableCore
                                              {
@@ -99,7 +83,11 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                                                  StructureReference = dataflowReference, 
                                                  AgencyId = this._currentCategoryScheme.AgencyId
                                              };
-                    categorisation.Id = string.Format(CultureInfo.InvariantCulture, "{0}_{1}", categorisation.CategoryReference.GetHashCode(), categorisation.StructureReference.GetHashCode());
+                    categorisation.Id = string.Format(
+                        CultureInfo.InvariantCulture, 
+                        "{0}_{1}", 
+                        categorisation.CategoryReference.GetHashCode(), 
+                        categorisation.StructureReference.GetHashCode());
 
                     if (this._currentDataflowReference.ReferenceFrom.Names.Count > 0)
                     {
@@ -122,17 +110,17 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the Structure top level elements
+        ///     Handles the Structure top level elements
         ///     This includes Codelist
         /// </summary>
         /// <param name="parent">
-        /// The parent <see cref="IMutableObjects"/>
+        ///     The parent <see cref="IMutableObjects" />
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
         protected override ElementActions HandleTopLevel(IMutableObjects parent, object localName)
         {
@@ -150,13 +138,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the Category element
+        ///     Handles the Category element
         /// </summary>
         /// <param name="attributes">
-        /// The dictionary contains the attributes of the element
+        ///     The dictionary contains the attributes of the element
         /// </param>
         /// <returns>
-        /// The created ICategoryMutableObject
+        ///     The created ICategoryMutableObject
         /// </returns>
         private static ICategoryMutableObject HandleCategory(IDictionary<string, string> attributes)
         {
@@ -166,16 +154,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the Category element child elements
+        ///     Handles the Category element child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent category of this category element
+        ///     The parent category of this category element
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
         private ElementActions HandleChildElements(ICategoryMutableObject parent, object localName)
         {
@@ -192,21 +180,21 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 this._currentDataflowReference = reference;
                 actions = this.AddSimpleAction(reference, this.HandleTextChildElement);
             }
-            
+
             return actions;
         }
 
         /// <summary>
-        /// Handles the CategoryScheme element child elements
+        ///     Handles the CategoryScheme element child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent ICategorySchemeMutableObject object
+        ///     The parent ICategorySchemeMutableObject object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
         private ElementActions HandleChildElements(ICategorySchemeMutableObject parent, object localName)
         {
@@ -222,13 +210,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the DataflowRef element child elements
+        ///     Handles the DataflowRef element child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent DataflowRefBean object
+        ///     The parent DataflowRefBean object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         private void HandleTextChildElement(IReferenceInfo parent, object localName)
         {
@@ -247,17 +235,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
         }
 
-        #endregion
+        ////    this.AddHandleText<INameableMutableObject>(
+        ////    this.AddHandleText<IAnnotationMutableObject>(this.HandleTextChildElement);
+        ////    this.AddHandleText<IReferenceInfo>(this.HandleTextChildElement);
+        ////    // add element text handlers
+        ////{
+        ////private void InitializeTypeSwitch()
+        /////// </summary>
+        ///////     Initialize handlers based on parent type for Elements and element text
 
         /////// <summary>
-        ///////     Initialize handlers based on parent type for Elements and element text
-        /////// </summary>
-        ////private void InitializeTypeSwitch()
-        ////{
-        ////    // add element text handlers
-        ////    this.AddHandleText<IReferenceInfo>(this.HandleTextChildElement);
-        ////    this.AddHandleText<IAnnotationMutableObject>(this.HandleTextChildElement);
-        ////    this.AddHandleText<INameableMutableObject>(
         ////        (parent, localName) => this.HandleCommonTextChildElement(parent, localName));
 
         ////    // add element handlers

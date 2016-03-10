@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="DataQueryBuilderRest.cs" company="EUROSTAT">
-//   Date Created : 2013-05-17
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxQueryBuilder.
-// 
-//     SdmxQueryBuilder is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxQueryBuilder is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxQueryBuilder.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
@@ -45,18 +36,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
     #endregion
 
     /// <summary>
-    /// TODO
+    ///     TODO
     /// </summary>
     public class DataQueryBuilderRest : IDataQueryBuilder<string>
     {
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Get a string based DataQuery
+        ///     Get a string based DataQuery
         /// </summary>
         /// <param name="dataQuery">
-        /// The data query
+        ///     The data query
         /// </param>
         /// <returns></returns>
         public string BuildDataQuery(IDataQuery dataQuery)
@@ -99,10 +87,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
                 {
                     dateFrom = dataQuerySelectionGroup.DateFrom.Date;
                 }
+
                 if (dataQuerySelectionGroup.DateTo != null)
                 {
                     dateTo = dataQuerySelectionGroup.DateTo.Date;
                 }
+
                 foreach (IDataQuerySelection currentSelection in dataQuerySelectionGroup.Selections)
                 {
                     selections.Add(currentSelection.ComponentId, currentSelection.Values);
@@ -115,7 +105,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             }
             else
             {
-                string concatPeriod = "";
+                string concatPeriod = string.Empty;
 
                 foreach (IDimension dim in keyFamily.GetDimensions(SdmxStructureEnumType.Dimension))
                 {
@@ -123,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
                     string conceptId = dim.Id;
                     if (selections.ContainsKey(conceptId))
                     {
-                        string concatPlus = "";
+                        string concatPlus = string.Empty;
 
                         foreach (string currentSelection in selections[conceptId])
                         {
@@ -132,6 +122,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
                             concatPlus = "+";
                         }
                     }
+
                     concatPeriod = ".";
                 }
             }
@@ -151,6 +142,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
                     {
                         providerAgency = currentProvider.MaintainableParent.AgencyId;
                     }
+
                     if (providerId != null && !providerId.Equals(currentProvider.Id))
                     {
                         providerId = "ALL";
@@ -178,61 +170,64 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
                 sb.Append("/ALL/");
             }
 
-
-
             bool firstAppend = true;
             if (dataQuery.FirstNObservations != null && dataQuery.FirstNObservations != 0)
             {
                 AppendParam(firstAppend, "firstNObservations", dataQuery.FirstNObservations, sb);
                 firstAppend = false;
             }
+
             if (dataQuery.LastNObservations != null && dataQuery.LastNObservations != 0)
             {
                 AppendParam(firstAppend, "lastNObservations", dataQuery.LastNObservations, sb);
                 firstAppend = false;
             }
+
             if (dataQuery.DataQueryDetail != null)
             {
                 AppendParam(firstAppend, "detail", dataQuery.DataQueryDetail.RestParam, sb);
                 firstAppend = false;
             }
+
             if (dateFrom != null)
             {
-                AppendParam(firstAppend, "startPeriod", DateUtil.FormatDate(dateFrom.Value, TimeFormatEnumType.Date), sb);
+                AppendParam(
+                    firstAppend, 
+                    "startPeriod", 
+                    DateUtil.FormatDate(dateFrom.Value, TimeFormatEnumType.Date), 
+                    sb);
                 firstAppend = false;
             }
+
             if (dateTo != null)
             {
                 AppendParam(firstAppend, "endPeriod", DateUtil.FormatDate(dateTo.Value, TimeFormatEnumType.Date), sb);
                 firstAppend = false;
             }
+
             if (dataQuery.DimensionAtObservation != null)
             {
                 AppendParam(firstAppend, "dimensionAtObservation", dataQuery.DimensionAtObservation, sb);
                 firstAppend = false;
             }
+
             return sb.ToString();
         }
 
-        #endregion
-
-
-        #region Methods
-
         /// <summary>
-        /// Append param and value to stringbuilder
+        ///     Append param and value to stringbuilder
         /// </summary>
         /// <param name="firstAppend">
-        /// The first append
+        ///     The first append
         /// </param>
         /// <param name="param">
-        /// The param
+        ///     The param
         /// </param>
         /// <param name="value">
-        /// The value
+        ///     The value
         /// </param>
         /// <param name="sb">
-        /// The stringbuilder
+        ///     The stringbuilder
         /// </param>
         private void AppendParam(bool firstAppend, string param, object value, StringBuilder sb)
         {
@@ -244,10 +239,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             {
                 sb.Append("&");
             }
+
             sb.Append(param + "=" + value);
         }
-
-        #endregion
-
     }
 }

@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="CubeRegionMutableCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
@@ -32,7 +23,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
     using System;
     using System.Collections.Generic;
     using System.Linq;
-    using System.Linq.Expressions;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
@@ -42,29 +32,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///   The cube region mutable core.
+    ///     The cube region mutable core.
     /// </summary>
     [Serializable]
     public class CubeRegionMutableCore : MutableCore, ICubeRegionMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The _attribute values.
+        ///     The _attribute values.
         /// </summary>
-        private IList<IKeyValuesMutable> _attributeValues;
+        private readonly IList<IKeyValuesMutable> _attributeValues;
 
         /// <summary>
-        ///   The _key values.
+        ///     The _key values.
         /// </summary>
-        private IList<IKeyValuesMutable> _keyValues;
-
-        #endregion
-
-        #region Constructors and Destructors
+        private readonly IList<IKeyValuesMutable> _keyValues;
 
         /// <summary>
-        ///   Initializes a new instance of the <see cref="CubeRegionMutableCore" /> class.
+        ///     Initializes a new instance of the <see cref="CubeRegionMutableCore" /> class.
         /// </summary>
         public CubeRegionMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CubeRegion))
@@ -78,10 +62,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CubeRegionMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="CubeRegionMutableCore" /> class.
         /// </summary>
         /// <param name="immutable">
-        /// The immutable. 
+        ///     The immutable.
         /// </param>
         public CubeRegionMutableCore(ICubeRegion immutable)
             : base(immutable)
@@ -105,12 +89,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the attribute values.
+        ///     Gets the attribute values.
         /// </summary>
         public virtual IList<IKeyValuesMutable> AttributeValues
         {
@@ -121,7 +101,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         }
 
         /// <summary>
-        ///   Gets the key values.
+        ///     Gets the key values.
         /// </summary>
         public virtual IList<IKeyValuesMutable> KeyValues
         {
@@ -131,15 +111,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The add attribute value.
+        ///     The add attribute value.
         /// </summary>
         /// <param name="attvalue">
-        /// The attvalue. 
+        ///     The attvalue.
         /// </param>
         public virtual void AddAttributeValue(IKeyValuesMutable attvalue)
         {
@@ -147,40 +123,43 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         }
 
         /// <summary>
-        /// The add key value.
+        ///     The add key value.
         /// </summary>
         /// <param name="keyvalue">
-        /// The keyvalue. 
+        ///     The keyvalue.
         /// </param>
         public virtual void AddKeyValue(IKeyValuesMutable inputValue)
         {
-            	if (inputValue == null) {
-			return;
-		}
-		
-		IKeyValuesMutable foundKvm = null;
-		foreach (IKeyValuesMutable kvm in _keyValues) {
-			if (kvm.Id != null && kvm.Id.Equals(inputValue.Id)) {
-				foundKvm = kvm;
-				break;
-			}
-		}
-		
-		if (foundKvm == null) {
-			// This id doesn't already exist so just add the KeyValuesMutable
-			this._keyValues.Add(inputValue);
-		} else {
-			// A KeyValuesMutable with this id does already exist so merge the inputVlaue
+            if (inputValue == null)
+            {
+                return;
+            }
 
-		   
+            IKeyValuesMutable foundKvm = null;
+            foreach (IKeyValuesMutable kvm in _keyValues)
+            {
+                if (kvm.Id != null && kvm.Id.Equals(inputValue.Id))
+                {
+                    foundKvm = kvm;
+                    break;
+                }
+            }
 
-		    var q = (from x in inputValue.KeyValues select x).Distinct();
-		    foreach (var itm in q)
-		    {
-		        foundKvm.AddValue(itm);
-		    }
-		    
-		    /*foreach (String val in inputValue.KeyValues) {
+            if (foundKvm == null)
+            {
+                // This id doesn't already exist so just add the KeyValuesMutable
+                this._keyValues.Add(inputValue);
+            }
+            else
+            {
+                // A KeyValuesMutable with this id does already exist so merge the inputVlaue
+                var q = (from x in inputValue.KeyValues select x).Distinct();
+                foreach (var itm in q)
+                {
+                    foundKvm.AddValue(itm);
+                }
+
+                /*foreach (String val in inputValue.KeyValues) {
 				
                     foreach (String str in foundKvm.KeyValues) {
                         if (str.Equals(val))
@@ -191,23 +170,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
                     foundKvm.AddValue(val);
                 }
             }*/
-		}
+            }
         }
 
         /// <summary>
-        /// The create mutable instance.
+        ///     The create mutable instance.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <returns>
-        /// The <see cref="ICubeRegion"/> . 
+        ///     The <see cref="ICubeRegion" /> .
         /// </returns>
         public ICubeRegion CreateMutableInstance(IContentConstraintObject parent)
         {
             return new CubeRegionCore(this, parent);
         }
-
-        #endregion
     }
 }

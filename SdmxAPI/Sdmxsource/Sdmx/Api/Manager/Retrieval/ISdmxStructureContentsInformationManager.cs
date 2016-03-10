@@ -1,63 +1,52 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="ISdmxStructureContentsInformationManager.cs" company="EUROSTAT">
-//   Date Created : 2013-02-20
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
 {
     using System;
     using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 
     /// <summary>
-    /// Provides meta information about the contents of a structure source
+    ///     Provides meta information about the contents of a structure source
     /// </summary>
     public interface ISdmxStructureContentsInformationManager
     {
         /// <summary>
-        /// Returns a count of maintainable structures for the given structure type and agency.
+        ///     Gets a List of AgencyMetadata objects containing information about the Agencies in the system
+        /// </summary>
+        IList<IAgencyMetadata> AllAgencies { get; }
+
+        /// <summary>
+        ///     Gets a list of all available languages available at this structure source
+        /// </summary>
+        IList<string> AllLanguages { get; }
+
+        /// <summary>
+        ///     Returns a count of maintainable structures for the given structure type and agency.
         /// </summary>
         /// <param name="agencyId">The agency to count the structures for</param>
         /// <param name="structureType">The maintainable structure type</param>
         /// <returns>A count of the number of maintainables for the given structure type and agency.</returns>
-        int GetCountOfMaintainables(String agencyId, SdmxStructureType structureType);
-
-        /// <summary>
-        /// Gets a list of all available languages available at this structure source
-        /// </summary>
-        IList<string> AllLanguages { get; }
-        
-        /// <summary>
-        /// Gets a List of AgencyMetadata objects containing information about the Agencies in the system
-        /// </summary>
-        IList<IAgencyMetadata> AllAgencies { get; }
+        int GetCountOfMaintainables(string agencyId, SdmxStructureType structureType);
     }
 }

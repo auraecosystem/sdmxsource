@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="ItemSchemeObjectCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
@@ -33,28 +24,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using System.Collections.Generic;
     using System.Xml.Serialization;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.common;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType;
+    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
 
     /// <summary>
-    /// The item scheme dataStructureObject core.
+    ///     The item scheme dataStructureObject core.
     /// </summary>
     /// <typeparam name="TItem">
-    /// Generic type parm - IItemObject 
+    ///     Generic type parm - IItemObject
     /// </typeparam>
     /// <typeparam name="TMaint">
-    /// Generic type parm -IMaintainableObject 
+    ///     Generic type parm -IMaintainableObject
     /// </typeparam>
     /// <typeparam name="TMaintMutable">
-    /// Generic type parm - IMaintainableMutableObject 
+    ///     Generic type parm - IMaintainableMutableObject
     /// </typeparam>
     /// <typeparam name="TItemMutable">
-    /// Generic type parm - IItemMutableObject 
+    ///     Generic type parm - IItemMutableObject
     /// </typeparam>
     [Serializable]
     public abstract class ItemSchemeObjectCore<TItem, TMaint, TMaintMutable, TItemMutable> :
@@ -65,38 +56,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         where TMaintMutable : IMaintainableMutableObject
         where TItemMutable : IItemMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The _is partial.
+        ///     The _is partial.
         /// </summary>
         private readonly bool _isPartial;
 
         /// <summary>
-        ///   The items.
+        ///     The items.
         /// </summary>
-        private IList<TItem> items = new List<TItem>();
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-        #region Constructors and Destructors
+        private readonly IList<TItem> items = new List<TItem>();
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}"/> class.
+        ///     Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        ///     class.
         /// </summary>
         /// <param name="agencyScheme">
-        /// The dataStructureObject. 
+        ///     The dataStructureObject.
         /// </param>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
-        protected internal ItemSchemeObjectCore(IItemSchemeObject<TItem> agencyScheme, Uri actualLocation, bool isServiceUrl)
+        protected internal ItemSchemeObjectCore(
+            IItemSchemeObject<TItem> agencyScheme, 
+            Uri actualLocation, 
+            bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
             this._isPartial = agencyScheme.Partial;
@@ -119,10 +105,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /* @SuppressWarnings("rawtypes")*/
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}"/> class.
+        ///     Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        ///     class.
         /// </summary>
         /// <param name="itemMutableObject">
-        /// The dataStructureObject. 
+        ///     The dataStructureObject.
         /// </param>
         protected internal ItemSchemeObjectCore(IItemSchemeMutableObject<TItemMutable> itemMutableObject)
             : base(itemMutableObject)
@@ -135,13 +122,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}"/> class.
+        ///     Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        ///     class.
         /// </summary>
         /// <param name="createdFrom">
-        /// The created from. 
+        ///     The created from.
         /// </param>
         /// <param name="structureType">
-        /// The structure type. 
+        ///     The structure type.
         /// </param>
         protected internal ItemSchemeObjectCore(ItemSchemeType createdFrom, SdmxStructureType structureType)
             : base(createdFrom, structureType)
@@ -154,46 +142,47 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}"/> class.
+        ///     Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        ///     class.
         /// </summary>
         /// <param name="createdFrom">
-        /// The created from. 
+        ///     The created from.
         /// </param>
         /// <param name="structureType">
-        /// The structure type. 
+        ///     The structure type.
         /// </param>
         /// <param name="endDate">
-        /// The end date. 
+        ///     The end date.
         /// </param>
         /// <param name="startDate">
-        /// The start date. 
+        ///     The start date.
         /// </param>
         /// <param name="version">
-        /// The version. 
+        ///     The version.
         /// </param>
         /// <param name="isFinal">
-        /// The is final. 
+        ///     The is final.
         /// </param>
         /// <param name="agencyId">
-        /// The agency id. 
+        ///     The agency id.
         /// </param>
         /// <param name="id">
-        /// The id. 
+        ///     The id.
         /// </param>
         /// <param name="uri">
-        /// The uri. 
+        ///     The uri.
         /// </param>
         /// <param name="name">
-        /// The name. 
+        ///     The name.
         /// </param>
         /// <param name="description">
-        /// The description. 
+        ///     The description.
         /// </param>
         /// <param name="isExternalReference">
-        /// The is external reference. 
+        ///     The is external reference.
         /// </param>
         /// <param name="annotationsType">
-        /// The annotations type. 
+        ///     The annotations type.
         /// </param>
         protected internal ItemSchemeObjectCore(
             IXmlSerializable createdFrom, 
@@ -232,34 +221,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}"/> class.
+        ///     Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        ///     class.
         /// </summary>
         /// <param name="createdFrom">
-        /// The created from. 
+        ///     The created from.
         /// </param>
         /// <param name="structureType">
-        /// The structure type. 
+        ///     The structure type.
         /// </param>
         /// <param name="version">
-        /// The version. 
+        ///     The version.
         /// </param>
         /// <param name="agencyId">
-        /// The agency id. 
+        ///     The agency id.
         /// </param>
         /// <param name="id">
-        /// The id. 
+        ///     The id.
         /// </param>
         /// <param name="uri">
-        /// The uri. 
+        ///     The uri.
         /// </param>
         /// <param name="name">
-        /// The name. 
+        ///     The name.
         /// </param>
         /// <param name="isExternalReference">
-        /// The is external reference. 
+        ///     The is external reference.
         /// </param>
         /// <param name="annotationsType">
-        /// The annotations type. 
+        ///     The annotations type.
         /// </param>
         protected internal ItemSchemeObjectCore(
             IXmlSerializable createdFrom, 
@@ -268,23 +258,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             string agencyId, 
             string id, 
             Uri uri, 
-            IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType> name, 
+            IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType> name, 
             TertiaryBool isExternalReference, 
-            Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType annotationsType)
+            Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType annotationsType)
             : base(createdFrom, structureType, version, agencyId, id, uri, name, isExternalReference, annotationsType)
         {
             this.items = new List<TItem>();
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the items.
+        ///     Gets the items.
         /// </summary>
         public IList<TItem> Items
         {
@@ -300,7 +283,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets a value indicating whether partial.
+        ///     Gets a value indicating whether partial.
         /// </summary>
         public virtual bool Partial
         {
@@ -310,13 +293,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        #endregion
-
-        // public  MutableInstance { get; }
-        #region Explicit Interface Properties
-
         /// <summary>
-        ///   Gets the mutable instance.
+        ///     Gets the mutable instance.
         /// </summary>
         IMaintainableMutableObject IMaintainableObject.MutableInstance
         {
@@ -326,34 +304,60 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        #endregion
-
-        #region Methods
-
-        /// <summary>
-        /// Add item.to <see cref="Items"/>
-        /// </summary>
-        /// <param name="item">
-        /// The item.
-        /// </param>
-        protected void AddInternalItem(TItem item)
+        public virtual IItemSchemeObject<TItem> FilterItems(ICollection<string> filterIds, bool isKeepSet)
         {
-            this.items.Add(item);
+            IItemSchemeMutableObject<IItemMutableObject> mutableScheme =
+                (IItemSchemeMutableObject<IItemMutableObject>)MutableInstance;
+
+            ICollection<string> removeSet = null;
+            if (isKeepSet)
+            {
+                ISet<string> itemsInScheme = new HashSet<string>();
+                foreach (TItem item in Items)
+                {
+                    itemsInScheme.Add(item.Id);
+                }
+
+                itemsInScheme.ExceptWith(filterIds);
+
+                if (itemsInScheme.Count == 0)
+                {
+                    return this;
+                }
+
+                removeSet = itemsInScheme;
+            }
+            else
+            {
+                removeSet = filterIds;
+            }
+
+            foreach (string currentRemoveId in removeSet)
+            {
+                mutableScheme.RemoveItem(currentRemoveId);
+            }
+
+            return (IItemSchemeObject<TItem>)mutableScheme.ImmutableInstance;
         }
 
         /// <summary>
-        /// The deep equals internal.
+        ///     The deep equals internal.
         /// </summary>
         /// <param name="itemSchemeObject">
-        /// The dataStructureObject. 
+        ///     The dataStructureObject.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
-        protected internal bool DeepEqualsInternal(IItemSchemeObject<TItem> itemSchemeObject, bool includeFinalProperties)
+        protected internal bool DeepEqualsInternal(
+            IItemSchemeObject<TItem> itemSchemeObject, 
+            bool includeFinalProperties)
         {
-            if(itemSchemeObject == null) return false;
+            if (itemSchemeObject == null)
+            {
+                return false;
+            }
 
             if (!this.Equivalent(itemSchemeObject.Items, this.Items, includeFinalProperties))
             {
@@ -365,59 +369,45 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 return false;
             }
 
-            return base.DeepEqualsInternal(itemSchemeObject, includeFinalProperties);
+            return this.DeepEqualsInternal(itemSchemeObject, includeFinalProperties);
+        }
+
+        /// <summary>
+        ///     Add item.to <see cref="Items" />
+        /// </summary>
+        /// <param name="item">
+        ///     The item.
+        /// </param>
+        protected void AddInternalItem(TItem item)
+        {
+            this.items.Add(item);
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-	    ////////////COMPOSITES								 //////////////////////////////////////////////////
-	    ///////////////////////////////////////////////////////////////////////////////////////////////////	
-        
+        ////////////COMPOSITES								 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////	
+
         /// <summary>
-        /// Get composites internal.
+        ///     Get composites internal.
         /// </summary>
         //// NOTE In Java it is public. It is probably a bug in Java. Do not make this method "public new" else it will break a lot of things. 
         //// It should be an "override" method.
-        protected override ISet<ISdmxObject> GetCompositesInternal() 
+        protected override ISet<ISdmxObject> GetCompositesInternal()
         {
-		  ISet<ISdmxObject> composites = base.GetCompositesInternal();
-		  base.AddToCompositeSet(items, composites);
-		  return composites;
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(items, composites);
+            return composites;
         }
 
-        
-	    public virtual IItemSchemeObject<TItem> FilterItems(ICollection<string> filterIds, bool isKeepSet) 
-        {
-            IItemSchemeMutableObject<IItemMutableObject> mutableScheme = (IItemSchemeMutableObject<IItemMutableObject>) MutableInstance;
-		
-	    	ICollection<string> removeSet = null;
-		    if(isKeepSet) 
-            {
-			   ISet<string> itemsInScheme = new HashSet<string>();
-			   foreach(TItem item in Items)
-               {
-				  itemsInScheme.Add(item.Id);
-			   }
-		   
-			   itemsInScheme.ExceptWith(filterIds);
+        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
 
-			   if(itemsInScheme.Count == 0)
-               {
-				  return this;
-			   }
-			     removeSet =  itemsInScheme;
-		    }
-            else 
-            {
-			     removeSet = filterIds;
-	  	    }
-		    foreach(string currentRemoveId in removeSet)
-            {
-		      	mutableScheme.RemoveItem(currentRemoveId);
-		    }
-		   
-            return (IItemSchemeObject<TItem>) mutableScheme.ImmutableInstance;
-	    }
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        // public  MutableInstance { get; }
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
     }
 }

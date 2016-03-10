@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="StaxUtil.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxSourceUtil.
-// 
-//     SdmxSourceUtil is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxSourceUtil is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Xml
@@ -36,42 +27,43 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
     using Org.Sdmxsource.Sdmx.Util.Date;
 
     /// <summary>
-    /// The stax util.
+    ///     The stax util.
     /// </summary>
     public class StaxUtil
     {
-        #region Constants
-
         /// <summary>
-        /// The xml ns.
+        ///     The xml ns.
         /// </summary>
         private const string XmlNS = "http://www.w3.org/XML/1998/namespace";
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Copies the current node, namespaces and all attributes.  Does not copy text if deepCopy is false.
+        ///     Copies the current node, namespaces and all attributes.  Does not copy text if deepCopy is false.
         /// </summary>
-        /// <param name="parser">The Xml reader
+        /// <param name="parser">
+        ///     The Xml reader
         /// </param>
         /// <param name="deepCopy">
-        /// - copies all the children of the current node, copies all text 
+        ///     - copies all the children of the current node, copies all text
         /// </param>
         /// <param name="includeCurrentNode">
-        /// - if false will skip the current node and copy all children (only relevent if a deep copy - if false on a shallow copy, nothing will be copied) 
+        ///     - if false will skip the current node and copy all children (only relevent if a deep copy - if false on a shallow
+        ///     copy, nothing will be copied)
         /// </param>
         /// <param name="includeNamespaces">
-        /// The include Namespaces.
+        ///     The include Namespaces.
         /// </param>
         /// <param name="writers">
-        /// The writers.
+        ///     The writers.
         /// </param>
         /// <exception cref="XmlException">
-        /// - if the parser is not at position XMLStreamConstants.START_ELEMENT
+        ///     - if the parser is not at position XMLStreamConstants.START_ELEMENT
         /// </exception>
-        public static void CopyNode(XmlReader parser, bool deepCopy, bool includeCurrentNode, bool includeNamespaces, params XmlWriter[] writers)
+        public static void CopyNode(
+            XmlReader parser, 
+            bool deepCopy, 
+            bool includeCurrentNode, 
+            bool includeNamespaces, 
+            params XmlWriter[] writers)
         {
             throw new NotImplementedException("Need to check if we need this.");
 
@@ -142,21 +134,23 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
         }
 
         /// <summary>
-        /// Checks if the XML in the first input stream is the same as the XML in the second input stream, throws an exception if they differ
+        ///     Checks if the XML in the first input stream is the same as the XML in the second input stream, throws an exception
+        ///     if they differ
         /// </summary>
         /// <param name="xmlOne">
-        /// The xml inputStream 
+        ///     The xml inputStream
         /// </param>
         /// <param name="xmlTwo">
-        /// The second xml inputStream 
+        ///     The second xml inputStream
         /// </param>
         /// <param name="ignoreAttrValue">
-        /// if specified any attributes with this value will not be tested against the other stream 
+        ///     if specified any attributes with this value will not be tested against the other stream
         /// </param>
         /// <param name="ignoreNodes">
-        /// an optional list of nodes which shouldn't be compared. 
+        ///     an optional list of nodes which shouldn't be compared.
         /// </param>
-        /// <exception cref="System.Exception">Throws Exception
+        /// <exception cref="System.Exception">
+        ///     Throws Exception
         /// </exception>
         public static void IsSameXml(Stream xmlOne, Stream xmlTwo, string ignoreAttrValue, params string[] ignoreNodes)
         {
@@ -364,19 +358,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
         }
 
         /// <summary>
-        /// The jump to node.
+        ///     The jump to node.
         /// </summary>
         /// <param name="parser">
-        /// The parser.
+        ///     The parser.
         /// </param>
         /// <param name="findNodeName">
-        /// The find node name.
+        ///     The find node name.
         /// </param>
         /// <param name="doNotProcessPastNodeName">
-        /// The do not process past node name.
+        ///     The do not process past node name.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/>.
+        ///     The <see cref="bool" />.
         /// </returns>
         public static bool JumpToNode(XmlReader parser, string findNodeName, string doNotProcessPastNodeName)
         {
@@ -411,13 +405,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
         }
 
         /// <summary>
-        /// Returns the current node, all attributes and children as a string.
-        /// This just calls <see cref="XmlReader.ReadOuterXml"/>. Use <see cref="XmlReader.ReadOuterXml"/> instead.
+        ///     Returns the current node, all attributes and children as a string.
+        ///     This just calls <see cref="XmlReader.ReadOuterXml" />. Use <see cref="XmlReader.ReadOuterXml" /> instead.
         /// </summary>
-        /// <param name="parser">The xml reader
+        /// <param name="parser">
+        ///     The xml reader
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         /// <exception cref="XmlException">The XML was not well-formed, or an error occurred while parsing the XML.</exception>
         [Obsolete("This just calls XmlReader.ReadOuterXml(). Use XmlReader.ReadOuterXml() instead.")]
@@ -427,10 +422,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
         }
 
         /// <summary>
-        /// Moves the parser position forward to the point after this node and all children of this node
-        /// This just calls <see cref="XmlReader.Skip"/>. Use <see cref="XmlReader.Skip"/> instead.
+        ///     Moves the parser position forward to the point after this node and all children of this node
+        ///     This just calls <see cref="XmlReader.Skip" />. Use <see cref="XmlReader.Skip" /> instead.
         /// </summary>
-        /// <param name="parser">The Xml Reader
+        /// <param name="parser">
+        ///     The Xml Reader
         /// </param>
         [Obsolete("This just calls XmlReader.Skip(). Use XmlReader.Skip() instead.")]
         public static void SkipNode(XmlReader parser)
@@ -439,15 +435,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
         }
 
         /// <summary>
-        /// Moves the parser position forward to the next instance of the end node given name
+        ///     Moves the parser position forward to the next instance of the end node given name
         /// </summary>
-        /// <param name="parser">The Xml Reader
+        /// <param name="parser">
+        ///     The Xml Reader
         /// </param>
         /// <param name="nodeName">
-        /// The node Name.
+        ///     The node Name.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/>.
+        ///     The <see cref="bool" />.
         /// </returns>
         public static bool SkipToEndNode(XmlReader parser, string nodeName)
         {
@@ -479,15 +476,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
         }
 
         /// <summary>
-        /// Moves the parser position forward to the next instance of the node with the given name
+        ///     Moves the parser position forward to the next instance of the node with the given name
         /// </summary>
-        /// <param name="parser">The xml reader
+        /// <param name="parser">
+        ///     The xml reader
         /// </param>
         /// <param name="nodeName">
-        /// The node Name.
+        ///     The node Name.
         /// </param>
         /// <returns>
-        /// True if the <paramref name="nodeName"/> was found; otherwise false
+        ///     True if the <paramref name="nodeName" /> was found; otherwise false
         /// </returns>
         public static bool SkipToNode(XmlReader parser, string nodeName)
         {
@@ -509,16 +507,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
         }
 
         /// <summary>
-        /// The write header.
+        ///     The write header.
         /// </summary>
         /// <param name="writer">
-        /// The writer.
+        ///     The writer.
         /// </param>
         /// <param name="id">
-        /// The id.
+        ///     The id.
         /// </param>
         /// <param name="senderId">
-        /// The sender id.
+        ///     The sender id.
         /// </param>
         public static void WriteHeader(XmlWriter writer, string id, string senderId)
         {
@@ -547,7 +545,5 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
             // END HEADER
             writer.WriteEndElement();
         }
-
-        #endregion
     }
 }

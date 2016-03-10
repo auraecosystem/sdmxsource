@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="KeyableImpl.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
@@ -41,117 +32,114 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     using Org.Sdmxsource.Sdmx.Util.Date;
 
     /// <summary>
-    ///   The keyable impl.
+    ///     The keyable impl.
     /// </summary>
     public class KeyableImpl : IKeyable
     {
-        #region Fields
-
-        private IDataStructureObject _dataStructure;
-        private IDataflowObject _dataflow;
+        /// <summary>
+        ///     The _annotations.
+        /// </summary>
+        private readonly IList<IAnnotation> _annotations;
 
         /// <summary>
-        ///   The _attribute map.
+        ///     The _attribute map.
         /// </summary>
         private readonly IDictionary<string, IKeyValue> _attributeMap;
 
         /// <summary>
-        ///   The _attributes.
+        ///     The _attributes.
         /// </summary>
         private readonly IList<IKeyValue> _attributes;
 
         /// <summary>
-        ///   The _cross section concept.
+        ///     The _cross section concept.
         /// </summary>
         private readonly string _crossSectionConcept;
 
         /// <summary>
-        ///   The _group name.
+        ///     The _group name.
         /// </summary>
         private readonly string _groupName;
 
         /// <summary>
-        ///   The _is time series.
+        ///     The _is time series.
         /// </summary>
         private readonly bool _isTimeSeries;
 
         /// <summary>
-        ///   The _key.
+        ///     The _key.
         /// </summary>
         private readonly IList<IKeyValue> _key;
 
         /// <summary>
-        ///   The _key map.
+        ///     The _key map.
         /// </summary>
         private readonly IDictionary<string, string> _keyMap;
 
         /// <summary>
-        ///   The _annotations.
-        /// </summary>
-        private  readonly IList<IAnnotation> _annotations ;
-
-        /// <summary>
-        ///   The _obs time.
+        ///     The _obs time.
         /// </summary>
         private readonly string _obsTime;
 
         /// <summary>
-        ///   The _series.
+        ///     The _series.
         /// </summary>
         private readonly bool _series;
 
         /// <summary>
-        ///   The _time format.
+        ///     The _time format.
         /// </summary>
         private readonly TimeFormat _timeFormat;
 
+        private readonly IDataflowObject _dataflow;
+
+        private readonly IDataStructureObject _dataStructure;
+
         /// <summary>
-        ///   The _date.
+        ///     The _date.
         /// </summary>
         private DateTime? _date;
 
         /// <summary>
-        ///   The _shot code.
+        ///     The _shot code.
         /// </summary>
         private string _shotCode;
 
         /// <summary>
-        ///   The _unique id.
+        ///     The _unique id.
         /// </summary>
         private string _uniqueId; // Generated on equals/hashcode
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="KeyableImpl"/> class.
+        ///     Initializes a new instance of the <see cref="KeyableImpl" /> class.
         /// </summary>
         /// <param name="key">
-        /// The key 0. 
+        ///     The key 0.
         /// </param>
         /// <param name="attributes">
-        /// The attributes 1. 
+        ///     The attributes 1.
         /// </param>
         /// <param name="timeFormat">
-        /// The time format 2. 
+        ///     The time format 2.
         /// </param>
         /// <param name="crossSectionConcept">
-        /// The cross section concept 3. 
+        ///     The cross section concept 3.
         /// </param>
         /// <param name="obsTime">
-        /// The obs time 4. 
+        ///     The obs time 4.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public KeyableImpl(
-            IDataflowObject dataflowObject,
-            IDataStructureObject dataStructureObject,
-            IList<IKeyValue> key, IList<IKeyValue> attributes,
-            TimeFormat timeFormat,
-            string crossSectionConcept,
-            string obsTime, params IAnnotation[] annotations)
+            IDataflowObject dataflowObject, 
+            IDataStructureObject dataStructureObject, 
+            IList<IKeyValue> key, 
+            IList<IKeyValue> attributes, 
+            TimeFormat timeFormat, 
+            string crossSectionConcept, 
+            string obsTime, 
+            params IAnnotation[] annotations)
             : this(dataflowObject, dataStructureObject, key, attributes, null, timeFormat, annotations)
         {
             this._isTimeSeries = false;
@@ -164,58 +152,70 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="KeyableImpl"/> class.
+        ///     Initializes a new instance of the <see cref="KeyableImpl" /> class.
         /// </summary>
         /// <param name="key">
-        /// The key 0. 
+        ///     The key 0.
         /// </param>
         /// <param name="attributes">
-        /// The attributes 1. 
+        ///     The attributes 1.
         /// </param>
         /// <param name="timeFormat">
-        /// The time format 2. 
+        ///     The time format 2.
         /// </param>
-        public KeyableImpl(IDataflowObject dataflowObject,
-            IDataStructureObject dataStructureObject, IList<IKeyValue> key, IList<IKeyValue> attributes, TimeFormat timeFormat
-            ,params IAnnotation[] annotations)
+        public KeyableImpl(
+            IDataflowObject dataflowObject, 
+            IDataStructureObject dataStructureObject, 
+            IList<IKeyValue> key, 
+            IList<IKeyValue> attributes, 
+            TimeFormat timeFormat, 
+            params IAnnotation[] annotations)
             : this(dataflowObject, dataStructureObject, key, attributes, null, timeFormat, annotations)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="KeyableImpl"/> class.
+        ///     Initializes a new instance of the <see cref="KeyableImpl" /> class.
         /// </summary>
         /// <param name="key">
-        /// The key 0. 
+        ///     The key 0.
         /// </param>
         /// <param name="attributes">
-        /// The attributes 1. 
+        ///     The attributes 1.
         /// </param>
         /// <param name="groupName">
-        /// The group name 2. 
+        ///     The group name 2.
         /// </param>
-        public KeyableImpl(IDataflowObject dataflowObject,
-            IDataStructureObject dataStructureObject, IList<IKeyValue> key, IList<IKeyValue> attributes, string groupName
-            ,params IAnnotation[] annotations)
+        public KeyableImpl(
+            IDataflowObject dataflowObject, 
+            IDataStructureObject dataStructureObject, 
+            IList<IKeyValue> key, 
+            IList<IKeyValue> attributes, 
+            string groupName, 
+            params IAnnotation[] annotations)
             : this(dataflowObject, dataStructureObject, key, attributes, groupName, default(TimeFormat), annotations)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="KeyableImpl" /> class.
+        ///     Initializes a new instance of the <see cref="KeyableImpl" /> class.
         /// </summary>
         /// <param name="dataflowObject">The dataflow object.</param>
         /// <param name="dataStructureObject">The data structure object.</param>
         /// <param name="key">The key .</param>
         /// <param name="attributes">The attributes.</param>
         /// <exception cref="System.ArgumentException">Data Structure can not be null</exception>
-        public KeyableImpl(IDataflowObject dataflowObject, IDataStructureObject dataStructureObject, IList<IKeyValue> key, IList<IKeyValue> attributes)
-            : this(dataflowObject, dataStructureObject, key, attributes: attributes, groupName: null, timeFormat: null)
+        public KeyableImpl(
+            IDataflowObject dataflowObject, 
+            IDataStructureObject dataStructureObject, 
+            IList<IKeyValue> key, 
+            IList<IKeyValue> attributes)
+            : this(dataflowObject, dataStructureObject, key, attributes, null, timeFormat: null)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="KeyableImpl" /> class.
+        ///     Initializes a new instance of the <see cref="KeyableImpl" /> class.
         /// </summary>
         /// <param name="dataflowObject">The dataflow object.</param>
         /// <param name="dataStructureObject">The data structure object.</param>
@@ -225,10 +225,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// <param name="timeFormat">The time format .</param>
         /// <param name="annotations">The annotations.</param>
         /// <exception cref="System.ArgumentException">Data Structure can not be null</exception>
-        public KeyableImpl(IDataflowObject dataflowObject,
-            IDataStructureObject dataStructureObject,
-            IList<IKeyValue> key, IList<IKeyValue> attributes, string groupName, TimeFormat timeFormat
-            ,params IAnnotation[] annotations)
+        public KeyableImpl(
+            IDataflowObject dataflowObject, 
+            IDataStructureObject dataStructureObject, 
+            IList<IKeyValue> key, 
+            IList<IKeyValue> attributes, 
+            string groupName, 
+            TimeFormat timeFormat, 
+            params IAnnotation[] annotations)
         {
             this._dataStructure = dataStructureObject;
             this._dataflow = dataflowObject;
@@ -265,24 +269,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 }
             }
 
-            if(annotations != null)
+            if (annotations != null)
             {
-			   foreach(IAnnotation currentAnnotation in annotations) 
-               {
-				  this._annotations.Add(currentAnnotation);
-			   }
-		    }
+                foreach (IAnnotation currentAnnotation in annotations)
+                {
+                    this._annotations.Add(currentAnnotation);
+                }
+            }
 
             this._groupName = groupName;
             this._timeFormat = timeFormat;
         }
 
-        #endregion
-
-        #region Public Properties
+        /// <summary>
+        ///     Gets a value indicating annotations.
+        /// </summary>
+        public virtual IList<IAnnotation> Annotations
+        {
+            get
+            {
+                return new List<IAnnotation>(_annotations);
+            }
+        }
 
         /// <summary>
-        ///   Gets the attributes.
+        ///     Gets the attributes.
         /// </summary>
         public virtual IList<IKeyValue> Attributes
         {
@@ -293,21 +304,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        ///   Gets a value indicating annotations.
+        ///     Gets the cross section concept.
         /// </summary>
-        public virtual IList<IAnnotation> Annotations
+        public virtual string CrossSectionConcept
         {
             get
             {
-                return new List<IAnnotation>(_annotations);
-            }
-        }
-
-        public virtual IDataStructureObject DataStructure
-        {
-            get
-            {
-                return _dataStructure;
+                return this._crossSectionConcept;
             }
         }
 
@@ -319,19 +322,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             }
         }
 
-        /// <summary>
-        ///   Gets the cross section concept.
-        /// </summary>
-        public virtual string CrossSectionConcept
+        public virtual IDataStructureObject DataStructure
         {
             get
             {
-                return this._crossSectionConcept;
+                return _dataStructure;
             }
         }
 
         /// <summary>
-        ///   Gets the group name.
+        ///     Gets the group name.
         /// </summary>
         public virtual string GroupName
         {
@@ -342,7 +342,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        ///   Gets the key.
+        ///     Gets the key.
         /// </summary>
         public virtual IList<IKeyValue> Key
         {
@@ -353,7 +353,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        ///   Gets the obs as time date.
+        ///     Gets the obs as time date.
         /// </summary>
         public virtual DateTime? ObsAsTimeDate
         {
@@ -369,7 +369,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        ///   Gets the obs time.
+        ///     Gets the obs time.
         /// </summary>
         public virtual string ObsTime
         {
@@ -380,7 +380,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        ///   Gets a value indicating whether series.
+        ///     Gets a value indicating whether series.
         /// </summary>
         public virtual bool Series
         {
@@ -391,7 +391,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        ///   Gets the short code.
+        ///     Gets the short code.
         /// </summary>
         public virtual string ShortCode
         {
@@ -407,7 +407,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        ///   Gets the time format.
+        ///     Gets the time format.
         /// </summary>
         public virtual TimeFormat TimeFormat
         {
@@ -418,7 +418,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        ///   Gets a value indicating whether time series.
+        ///     Gets a value indicating whether time series.
         /// </summary>
         public virtual bool TimeSeries
         {
@@ -428,19 +428,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             }
         }
 
-      
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The equals.
+        ///     The equals.
         /// </summary>
         /// <param name="obj">
-        /// The obj. 
+        ///     The obj.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool Equals(object obj)
         {
@@ -469,13 +464,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        /// The get attribute.
+        ///     The get attribute.
         /// </summary>
         /// <param name="concept">
-        /// The concept. 
+        ///     The concept.
         /// </param>
         /// <returns>
-        /// The <see cref="IKeyValue"/> . 
+        ///     The <see cref="IKeyValue" /> .
         /// </returns>
         public virtual IKeyValue GetAttribute(string concept)
         {
@@ -483,7 +478,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        ///   The get hash code.
+        ///     The get hash code.
         /// </summary>
         /// <returns> The <see cref="int" /> . </returns>
         public override int GetHashCode()
@@ -497,13 +492,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        /// The get key value.
+        ///     The get key value.
         /// </summary>
         /// <param name="dimensionId">
-        /// The dimension id. 
+        ///     The dimension id.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/> . 
+        ///     The <see cref="string" /> .
         /// </returns>
         public virtual string GetKeyValue(string dimensionId)
         {
@@ -517,7 +512,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        ///   The to string.
+        ///     The to string.
         /// </summary>
         /// <returns> The <see cref="string" /> . </returns>
         public override string ToString()
@@ -552,12 +547,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             return sb.ToString();
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        ///   The generate unique id.
+        ///     The generate unique id.
         /// </summary>
         private void GenerateUniqueId()
         {
@@ -585,7 +576,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 
             this._uniqueId = sb.ToString();
         }
-
-        #endregion
     }
 }

@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataQueryBuilderV2.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
@@ -50,22 +41,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
     /// </summary>
     public class DataQueryBuilderV2
     {
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Build data query from the specified <paramref name="queryType"/>
+        ///     Build data query from the specified <paramref name="queryType" />
         /// </summary>
         /// <param name="queryType">
-        /// The query type.
+        ///     The query type.
         /// </param>
         /// <param name="structureRetrievalManager">
-        /// The structure retrieval manager.
+        ///     The structure retrieval manager.
         /// </param>
         /// <returns>
-        /// The data query from the specified <paramref name="queryType"/>
+        ///     The data query from the specified <paramref name="queryType" />
         /// </returns>
         public IList<IDataQuery> BuildDataQuery(
-            QueryType queryType, ISdmxObjectRetrievalManager structureRetrievalManager)
+            QueryType queryType, 
+            ISdmxObjectRetrievalManager structureRetrievalManager)
         {
             IList<IDataQuery> returnList = new List<IDataQuery>();
 
@@ -91,58 +81,57 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /// <summary>
-        /// Build data query from the specified <paramref name="dataWhereType"/>
+        ///     Build data query from the specified <paramref name="dataWhereType" />
         /// </summary>
         /// <param name="dataWhereType">
-        /// The data where type.
+        ///     The data where type.
         /// </param>
         /// <param name="structureRetrievalManager">
-        /// The structure retrieval manager.
+        ///     The structure retrieval manager.
         /// </param>
         /// <returns>
-        /// The data query from the specified <paramref name="dataWhereType"/>
+        ///     The data query from the specified <paramref name="dataWhereType" />
         /// </returns>
         public IDataQuery BuildDataQuery(
-            DataWhereType dataWhereType, ISdmxObjectRetrievalManager structureRetrievalManager)
+            DataWhereType dataWhereType, 
+            ISdmxObjectRetrievalManager structureRetrievalManager)
         {
             return new DataQueryProcessor().BuildDataQuery(dataWhereType, structureRetrievalManager);
         }
 
         /// <summary>
-        /// Build data query from the specified <paramref name="dataWhereType"/>
+        ///     Build data query from the specified <paramref name="dataWhereType" />
         /// </summary>
         /// <param name="dataWhereType">
-        /// The data where type.
+        ///     The data where type.
         /// </param>
         /// <param name="structureRetrievalManager">
-        /// The structure retrieval manager.
+        ///     The structure retrieval manager.
         /// </param>
         /// <param name="defaultLimit"> The default limit</param>
         /// <returns>
-        /// The data query from the specified <paramref name="dataWhereType"/>
+        ///     The data query from the specified <paramref name="dataWhereType" />
         /// </returns>
         public IDataQuery BuildDataQuery(
-            DataWhereType dataWhereType, ISdmxObjectRetrievalManager structureRetrievalManager, int defaultLimit)
+            DataWhereType dataWhereType, 
+            ISdmxObjectRetrievalManager structureRetrievalManager, 
+            int defaultLimit)
         {
             return new DataQueryProcessor(defaultLimit).BuildDataQuery(dataWhereType, structureRetrievalManager);
         }
-
-        #endregion
 
         /// <summary>
         ///     The data query processor.
         /// </summary>
         private class DataQueryProcessor
         {
-            #region Fields
-
             /// <summary>
             ///     The data query selection groups.
             /// </summary>
             private readonly ISet<IDataQuerySelectionGroup> _dataQuerySelectionGroups;
 
             /// <summary>
-            /// The default limit
+            ///     The default limit
             /// </summary>
             private readonly int _defaultLimit = -1;
 
@@ -166,10 +155,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             /// </summary>
             private string _version;
 
-            #endregion
-
-            #region Constructors and Destructors
-
             /// <summary>
             ///     Initializes a new instance of the <see cref="DataQueryProcessor" /> class.
             /// </summary>
@@ -179,10 +164,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             }
 
             /// <summary>
-            /// Initializes a new instance of the <see cref="DataQueryProcessor"/> class.
+            ///     Initializes a new instance of the <see cref="DataQueryProcessor" /> class.
             /// </summary>
             /// <param name="defaultLimit">
-            /// The default Limit.
+            ///     The default Limit.
             /// </param>
             public DataQueryProcessor(int defaultLimit)
                 : this()
@@ -190,24 +175,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 this._defaultLimit = defaultLimit;
             }
 
-            #endregion
-
-            #region Public Methods and Operators
-
             /// <summary>
-            /// Builds a data query from <paramref name="dataWhereType"/>
+            ///     Builds a data query from <paramref name="dataWhereType" />
             /// </summary>
             /// <param name="dataWhereType">
-            /// The data Where Type.
+            ///     The data Where Type.
             /// </param>
             /// <param name="structureRetrievalManager">
-            /// The structure Retrieval Manager.
+            ///     The structure Retrieval Manager.
             /// </param>
             /// <returns>
-            /// The <see cref="IDataQuery"/>.
+            ///     The <see cref="IDataQuery" />.
             /// </returns>
             public IDataQuery BuildDataQuery(
-                DataWhereType dataWhereType, ISdmxObjectRetrievalManager structureRetrievalManager)
+                DataWhereType dataWhereType, 
+                ISdmxObjectRetrievalManager structureRetrievalManager)
             {
                 if (structureRetrievalManager == null)
                 {
@@ -218,7 +200,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 this.ProcessAnd(dataWhereType.And);
 
                 IMaintainableRefObject flowRef = new MaintainableRefObjectImpl(
-                    this._agencyId, this._dataflowId, this._version);
+                    this._agencyId, 
+                    this._dataflowId, 
+                    this._version);
                 IDataflowObject dataflow = structureRetrievalManager.GetMaintainableObject<IDataflowObject>(flowRef);
                 if (dataflow == null)
                 {
@@ -226,7 +210,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 }
 
                 IMaintainableRefObject dsdRef = dataflow.DataStructureRef.MaintainableReference;
-                IDataStructureObject dataStructureBean = structureRetrievalManager.GetMaintainableObject<IDataStructureObject>(dsdRef);
+                IDataStructureObject dataStructureBean =
+                    structureRetrievalManager.GetMaintainableObject<IDataStructureObject>(dsdRef);
                 if (dataStructureBean == null)
                 {
                     throw new SdmxNoResultsException("Data Structure not found: " + dsdRef);
@@ -235,35 +220,68 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 // TODO check if DSD is v2.0 compatible
                 if (!dataStructureBean.IsCompatible(SdmxSchema.GetFromEnum(SdmxSchemaEnumType.VersionTwo)))
                 {
-                    throw new SdmxSemmanticException("DataStructure used for this dataflow is not SDMX v2.0 compatible.");
+                    throw new SdmxSemmanticException(
+                        "DataStructure used for this dataflow is not SDMX v2.0 compatible.");
                 }
 
-                var convertedDataQuerySelectionGroups = ConvertConceptIdToComponentId(this._dataQuerySelectionGroups, dataStructureBean);
+                var convertedDataQuerySelectionGroups = ConvertConceptIdToComponentId(
+                    this._dataQuerySelectionGroups, 
+                    dataStructureBean);
 
                 // FUNC Data Provider
                 return new DataQueryImpl(
-                    dataStructureBean,
-                    null,
-                    null,
-                    this._defaultLimit /* was null TODO */,
-                    true,
-                    null,
-                    dataflow,
-                    null,
+                    dataStructureBean, 
+                    null, 
+                    null, 
+                    this._defaultLimit /* was null TODO */, 
+                    true, 
+                    null, 
+                    dataflow, 
+                    null, 
                     convertedDataQuerySelectionGroups);
             }
 
-            #endregion
+            /// <summary>
+            ///     Adds a selection value, either into an existing DataQuerySelection with the given concept, or a new
+            ///     DataQuerySelection if none exist with the given concept.
+            /// </summary>
+            /// <param name="selections">
+            ///     The selections
+            /// </param>
+            /// <param name="conceptId">
+            ///     The concept id
+            /// </param>
+            /// <param name="valueren">
+            ///     The value
+            /// </param>
+            private static void AddComponentSelection(
+                ISet<IDataQuerySelection> selections, 
+                string conceptId, 
+                string valueren)
+            {
+                /* foreach */
+                foreach (IDataQuerySelection selection in selections)
+                {
+                    if (selection.ComponentId.Equals(conceptId))
+                    {
+                        ((DataQueryDimensionSelectionImpl)selection).AddValue(valueren);
+                        return;
+                    }
+                }
 
-            #region Methods
+                IDataQuerySelection newSelection = new DataQueryDimensionSelectionImpl(conceptId, valueren);
+                selections.Add(newSelection);
+            }
 
             /// <summary>
-            /// Converts the concept identifier to component identifier.
+            ///     Converts the concept identifier to component identifier.
             /// </summary>
             /// <param name="dataQuerySelectionGroups">The data query selection groups.</param>
             /// <param name="dataStructureBean">The data structure bean.</param>
             /// <returns>The selections groups with concept i</returns>
-            private static ISet<IDataQuerySelectionGroup> ConvertConceptIdToComponentId(IEnumerable<IDataQuerySelectionGroup> dataQuerySelectionGroups, IDataStructureObject dataStructureBean)
+            private static ISet<IDataQuerySelectionGroup> ConvertConceptIdToComponentId(
+                IEnumerable<IDataQuerySelectionGroup> dataQuerySelectionGroups, 
+                IDataStructureObject dataStructureBean)
             {
                 // build
                 IDictionary<string, string> idDictionary = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -285,7 +303,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         string componentId;
                         if (idDictionary.TryGetValue(dataQuerySelection.ComponentId, out componentId))
                         {
-                            IDataQuerySelection newSelection = dataQuerySelection.HasMultipleValues ? new DataQueryDimensionSelectionImpl(componentId, dataQuerySelection.Values) : new DataQueryDimensionSelectionImpl(componentId, dataQuerySelection.Value);
+                            IDataQuerySelection newSelection = dataQuerySelection.HasMultipleValues
+                                                                   ? new DataQueryDimensionSelectionImpl(
+                                                                         componentId, 
+                                                                         dataQuerySelection.Values)
+                                                                   : new DataQueryDimensionSelectionImpl(
+                                                                         componentId, 
+                                                                         dataQuerySelection.Value);
                             selections.Add(newSelection);
                         }
                         else
@@ -294,56 +318,32 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                         }
                     }
 
-                    newDataQuerySelectionGroups.Add(new DataQuerySelectionGroupImpl(selections, dataQuerySelectionGroup.DateFrom, dataQuerySelectionGroup.DateTo));
+                    newDataQuerySelectionGroups.Add(
+                        new DataQuerySelectionGroupImpl(
+                            selections, 
+                            dataQuerySelectionGroup.DateFrom, 
+                            dataQuerySelectionGroup.DateTo));
                 }
 
                 return newDataQuerySelectionGroups;
             }
 
-
             /// <summary>
-            /// Adds a selection value, either into an existing DataQuerySelection with the given concept, or a new DataQuerySelection if none exist with the given concept.
+            ///     Add to <see cref="_dataQuerySelectionGroups" /> if selections exist.
             /// </summary>
             /// <param name="selections">
-            /// The selections
-            /// </param>
-            /// <param name="conceptId">
-            /// The concept id
-            /// </param>
-            /// <param name="valueren">
-            /// The value
-            /// </param>
-            private static void AddComponentSelection(
-                ISet<IDataQuerySelection> selections, string conceptId, string valueren)
-            {
-                /* foreach */
-                foreach (IDataQuerySelection selection in selections)
-                {
-                    if (selection.ComponentId.Equals(conceptId))
-                    {
-                        ((DataQueryDimensionSelectionImpl)selection).AddValue(valueren);
-                        return;
-                    }
-                }
-
-                IDataQuerySelection newSelection = new DataQueryDimensionSelectionImpl(conceptId, valueren);
-                selections.Add(newSelection);
-            }
-
-            /// <summary>
-            /// Add to <see cref="_dataQuerySelectionGroups"/> if selections exist.
-            /// </summary>
-            /// <param name="selections">
-            /// The selections.
+            ///     The selections.
             /// </param>
             /// <param name="dateFrom">
-            /// The date from.
+            ///     The date from.
             /// </param>
             /// <param name="dateTo">
-            /// The date to.
+            ///     The date to.
             /// </param>
             private void AddGroupIfSelectionsExist(
-                ISet<IDataQuerySelection> selections, ISdmxDate dateFrom, ISdmxDate dateTo)
+                ISet<IDataQuerySelection> selections, 
+                ISdmxDate dateFrom, 
+                ISdmxDate dateTo)
             {
                 if (ObjectUtil.ValidCollection(selections) || dateFrom != null || dateTo != null)
                 {
@@ -352,21 +352,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             }
 
             /// <summary>
-            /// The process and.
+            ///     The process and.
             /// </summary>
             /// <param name="andType">
-            /// The and type.
+            ///     The and type.
             /// </param>
             /// <exception cref="SdmxNotImplementedException">
-            /// DataWhere.And followed by AND is not supported
+            ///     DataWhere.And followed by AND is not supported
             ///     -or-
             ///     Multiple Time selection on DataWhere.And not supported
             /// </exception>
             /// <exception cref="SdmxSemmanticException">
-            /// Query Selection Illegal And Codes In Same Dimensions
+            ///     Query Selection Illegal And Codes In Same Dimensions
             /// </exception>
             /// <exception cref="SdmxSemmanticException">
-            /// Multiple Data Structure Ids not supported on DataWhere
+            ///     Multiple Data Structure Ids not supported on DataWhere
             /// </exception>
             private void ProcessAnd(AndType andType)
             {
@@ -393,7 +393,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                                 if (selection.ComponentId.Equals(currentDimension.id))
                                 {
                                     throw new SdmxSemmanticException(
-                                        ExceptionCode.QuerySelectionIllegalAndCodesInSameDimension, currentDimension.id);
+                                        ExceptionCode.QuerySelectionIllegalAndCodesInSameDimension, 
+                                        currentDimension.id);
                                 }
                             }
 
@@ -413,7 +414,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                                 if (selection.ComponentId.Equals(currentDimension.id))
                                 {
                                     throw new SdmxSemmanticException(
-                                        ExceptionCode.QuerySelectionIllegalAndCodesInSameDimension, currentDimension.id);
+                                        ExceptionCode.QuerySelectionIllegalAndCodesInSameDimension, 
+                                        currentDimension.id);
                                 }
                             }
 
@@ -425,7 +427,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     {
                         if (andType.Time.Count > 1)
                         {
-                            throw new SdmxNotImplementedException("Multiple Time selection on DataWhere.And not supported");
+                            throw new SdmxNotImplementedException(
+                                "Multiple Time selection on DataWhere.And not supported");
                         }
 
                         /* foreach */
@@ -475,7 +478,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     {
                         if (andType.Dataflow.Count > 1)
                         {
-                            throw new SdmxNotImplementedException("Multiple Dataflow Ids not supported in an AND operation");
+                            throw new SdmxNotImplementedException(
+                                "Multiple Dataflow Ids not supported in an AND operation");
                         }
 
                         if (this._dataflowId != null && !andType.Dataflow[0].Equals(this._dataflowId))
@@ -494,10 +498,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             }
 
             /// <summary>
-            /// The process and.
+            ///     The process and.
             /// </summary>
             /// <param name="andTypes">
-            /// The and types.
+            ///     The and types.
             /// </param>
             private void ProcessAnd(IEnumerable<AndType> andTypes)
             {
@@ -511,10 +515,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             }
 
             /// <summary>
-            /// Process the <paramref name="dataWhereType"/>.
+            ///     Process the <paramref name="dataWhereType" />.
             /// </summary>
             /// <param name="dataWhereType">
-            /// The data where type.
+            ///     The data where type.
             /// </param>
             private void ProcessDataWhere(DataWhereType dataWhereType)
             {
@@ -536,7 +540,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 if (dataWhereType.Dimension != null)
                 {
                     IDataQuerySelection newSelection = new DataQueryDimensionSelectionImpl(
-                        dataWhereType.Dimension.id, dataWhereType.Dimension.TypedValue);
+                        dataWhereType.Dimension.id, 
+                        dataWhereType.Dimension.TypedValue);
 
                     selections.Add(newSelection);
                 }
@@ -544,7 +549,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 if (dataWhereType.Attribute != null)
                 {
                     IDataQuerySelection newSelection0 = new DataQueryDimensionSelectionImpl(
-                        dataWhereType.Attribute.id, dataWhereType.Attribute.TypedValue);
+                        dataWhereType.Attribute.id, 
+                        dataWhereType.Attribute.TypedValue);
 
                     selections.Add(newSelection0);
                 }
@@ -554,13 +560,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             }
 
             /// <summary>
-            /// The process or.
+            ///     The process or.
             /// </summary>
             /// <param name="orTypes">
-            /// The or types.
+            ///     The or types.
             /// </param>
             /// <param name="selections">
-            /// The selections.
+            ///     The selections.
             /// </param>
             private void ProcessOr(IEnumerable<OrType> orTypes, ISet<IDataQuerySelection> selections)
             {
@@ -574,16 +580,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             }
 
             /// <summary>
-            /// The process or.
+            ///     The process or.
             /// </summary>
             /// <param name="orType">
-            /// The or type.
+            ///     The or type.
             /// </param>
             /// <param name="selections">
-            /// The selections.
+            ///     The selections.
             /// </param>
             /// <exception cref="SdmxNotImplementedException">
-            /// Key Family not supported in the IDataQuery.Or, please put in IDataQuery.And
+            ///     Key Family not supported in the IDataQuery.Or, please put in IDataQuery.And
             ///     -or-
             ///     Dataflow not supported in the IDataQuery.Or, please put in IDataQuery.And
             /// </exception>
@@ -622,8 +628,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                     this.ProcessAnd(orType.And);
                 }
             }
-
-            #endregion
         }
 
         /// <summary>
@@ -631,8 +635,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// </summary>
         private class Time
         {
-            #region Fields
-
             /// <summary>
             ///     The date from.
             /// </summary>
@@ -643,18 +645,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             /// </summary>
             internal readonly ISdmxDate DateTo;
 
-            #endregion
-
-            #region Constructors and Destructors
-
             /// <summary>
-            /// Initializes a new instance of the <see cref="Time"/> class.
+            ///     Initializes a new instance of the <see cref="Time" /> class.
             /// </summary>
             /// <param name="timeType">
-            /// The time type.
+            ///     The time type.
             /// </param>
             /// <exception cref="SdmxSemmanticException">
-            /// Query Selection Multiple Date From/To
+            ///     Query Selection Multiple Date From/To
             /// </exception>
             public Time(TimeType timeType)
             {
@@ -697,25 +695,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
                 }
             }
 
-            #endregion
-
-            #region Methods
-
             /// <summary>
-            /// Parse <paramref name="obj"/> <c>ToString()</c> method and return it as <see cref="ISdmxDate"/>
+            ///     Parse <paramref name="obj" /> <c>ToString()</c> method and return it as <see cref="ISdmxDate" />
             /// </summary>
             /// <param name="obj">
-            /// The input object.
+            ///     The input object.
             /// </param>
             /// <returns>
-            /// The <see cref="ISdmxDate"/>.
+            ///     The <see cref="ISdmxDate" />.
             /// </returns>
             private static ISdmxDate ParseDate(object obj)
             {
                 return new SdmxDateCore(obj.ToString());
             }
-
-            #endregion
         }
     }
 }

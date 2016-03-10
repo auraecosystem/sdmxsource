@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="QueryBuilder.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
@@ -32,18 +23,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V10.message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex;
 
+    using QueryRegistrationRequestType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.QueryRegistrationRequestType;
+
     /// <summary>
-    ///     Builds query structure objects from SDMX query messages, this includes structure queries, registration queries and provision queries
+    ///     Builds query structure objects from SDMX query messages, this includes structure queries, registration queries and
+    ///     provision queries
     /// </summary>
     public class QueryBuilder : IQueryBuilder
     {
-        #region Fields
-
         /// <summary>
         ///     The query bean builder v 1.
         /// </summary>
@@ -59,28 +51,29 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         /// </summary>
         private readonly QueryBuilderV21 _queryBuilderV21 = new QueryBuilderV21();
 
-        #endregion
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="QueryBuilder"/> class.
+        ///     Initializes a new instance of the <see cref="QueryBuilder" /> class.
         /// </summary>
         public QueryBuilder()
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="QueryBuilder"/> class.
+        ///     Initializes a new instance of the <see cref="QueryBuilder" /> class.
         /// </summary>
         /// <param name="queryBuilderV1">
-        /// The query builder for SDMX v1.0. Use <c>null</c> to use the default.
+        ///     The query builder for SDMX v1.0. Use <c>null</c> to use the default.
         /// </param>
         /// <param name="queryBuilderV2">
-        /// The query builder for SDMX v2.0. Use <c>null</c> to use the default.
+        ///     The query builder for SDMX v2.0. Use <c>null</c> to use the default.
         /// </param>
         /// <param name="queryBuilderV21">
-        /// The query builder for SDMX v2.1. Use <c>null</c> to use the default.
+        ///     The query builder for SDMX v2.1. Use <c>null</c> to use the default.
         /// </param>
-        public QueryBuilder(QueryBuilderV1 queryBuilderV1, QueryBuilderV2 queryBuilderV2, QueryBuilderV21 queryBuilderV21)
+        public QueryBuilder(
+            QueryBuilderV1 queryBuilderV1, 
+            QueryBuilderV2 queryBuilderV2, 
+            QueryBuilderV21 queryBuilderV21)
         {
             if (queryBuilderV1 != null)
             {
@@ -98,16 +91,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
             }
         }
 
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Builds a list of structure references from a version 2.0 registry query structure request message
+        ///     Builds a list of structure references from a version 2.0 registry query structure request message
         /// </summary>
         /// <param name="queryStructureRequests">
-        /// The Query Structure Request (SDMX Registry Interface v2.0)
+        ///     The Query Structure Request (SDMX Registry Interface v2.0)
         /// </param>
         /// <returns>
-        /// list of structure references
+        ///     list of structure references
         /// </returns>
         public virtual IList<IStructureReference> Build(QueryStructureRequestType queryStructureRequests)
         {
@@ -115,42 +106,43 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /// <summary>
-        /// Builds a list of provision references from a version 2.0 registry query registration request message
+        ///     Builds a list of provision references from a version 2.0 registry query registration request message
         ///     If only dataProviderRef is supplied then this is used and the flow type is assumed to be a dataflow
         /// </summary>
         /// <param name="queryRegistrationRequestType">
-        /// The query Registration Request Type.
+        ///     The query Registration Request Type.
         /// </param>
         /// <returns>
-        /// provision references
+        ///     provision references
         /// </returns>
-        public virtual IStructureReference Build(Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry.QueryRegistrationRequestType queryRegistrationRequestType)
+        public virtual IStructureReference Build(QueryRegistrationRequestType queryRegistrationRequestType)
         {
             return this._queryBuilderV2.Build(queryRegistrationRequestType);
         }
 
         /// <summary>
-        /// The build.
+        ///     The build.
         /// </summary>
         /// <param name="queryRegistrationRequestType">
-        /// The query registration request type.
+        ///     The query registration request type.
         /// </param>
         /// <returns>
-        /// The <see cref="IStructureReference"/>.
+        ///     The <see cref="IStructureReference" />.
         /// </returns>
-        public virtual IStructureReference Build(Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.QueryRegistrationRequestType queryRegistrationRequestType)
+        public virtual IStructureReference Build(
+            Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.QueryRegistrationRequestType queryRegistrationRequestType)
         {
             return this._queryBuilderV21.Build(queryRegistrationRequestType);
         }
 
         /// <summary>
-        /// Builds a list of provision references from a version 2.0 registry query provision request message
+        ///     Builds a list of provision references from a version 2.0 registry query provision request message
         /// </summary>
         /// <param name="queryProvisionRequestType">
-        /// The query Provision Request Type.
+        ///     The query Provision Request Type.
         /// </param>
         /// <returns>
-        /// provision references
+        ///     provision references
         /// </returns>
         public virtual IStructureReference Build(QueryProvisioningRequestType queryProvisionRequestType)
         {
@@ -158,13 +150,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /// <summary>
-        /// Builds a list of structure references from a version 1.0 query message
+        ///     Builds a list of structure references from a version 1.0 query message
         /// </summary>
         /// <param name="queryMessage">
-        /// The query message SDMX v1.0
+        ///     The query message SDMX v1.0
         /// </param>
         /// <returns>
-        /// list of structure references
+        ///     list of structure references
         /// </returns>
         public virtual IList<IStructureReference> Build(QueryMessageType queryMessage)
         {
@@ -172,20 +164,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         }
 
         /// <summary>
-        /// Builds a list of structure references from a version 2.0 query message
+        ///     Builds a list of structure references from a version 2.0 query message
         /// </summary>
         /// <param name="queryMessage">
-        /// The query message SDMX v2.0
+        ///     The query message SDMX v2.0
         /// </param>
         /// <returns>
-        /// list of structure references
+        ///     list of structure references
         /// </returns>
         public virtual IList<IStructureReference> Build(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V20.message.QueryMessageType queryMessage)
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.QueryMessageType queryMessage)
         {
             return this._queryBuilderV2.Build(queryMessage);
         }
-
 
         public virtual IComplexStructureQuery Build(CodelistQueryType codelistQueryMessage)
         {
@@ -266,7 +257,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Query
         {
             return _queryBuilderV21.Build(structuresQueryMessage);
         }
-
-        #endregion
     }
 }

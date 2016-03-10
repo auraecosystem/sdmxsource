@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="ExternalReferenceManager.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
@@ -51,8 +42,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
     /// </summary>
     public class ExternalReferenceManager : IExternalReferenceManager
     {
-        #region Static Fields
-
         /// <summary>
         ///     The log.
         /// </summary>
@@ -64,20 +53,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         private static readonly ResolutionSettings _retriervalSettings =
             new ResolutionSettings(ResolveExternalSetting.DoNotResolve, ResolveCrossReferences.DoNotResolve, 0);
 
-        #endregion
-
-        #region Fields
+        private IReadableDataLocationFactory _readableDataLocationFactory;
 
         /// <summary>
         ///     The structure parsing manager.
         /// </summary>
         private IStructureParsingManager _structureParsingManager;
 
-        private IReadableDataLocationFactory _readableDataLocationFactory;
-
-        #endregion
-
-        #region Public Properties
+        /// <summary>
+        /// </summary>
+        public IReadableDataLocationFactory ReadableDataLocationFactory
+        {
+            set
+            {
+                this._readableDataLocationFactory = value;
+            }
+        }
 
         /// <summary>
         ///     Sets the structure parsing manager.
@@ -91,41 +82,28 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         }
 
         /// <summary>
-        /// 
-        /// </summary>
-        public IReadableDataLocationFactory ReadableDataLocationFactory
-        {
-            set
-            {
-                this._readableDataLocationFactory = value;
-            }
-        }
-
-        #endregion
-
-        #region Public Methods and Operators
-
-        /// <summary>
-        /// Resolves external references, where the 'externalReference' attribute is set to 'true'.
+        ///     Resolves external references, where the 'externalReference' attribute is set to 'true'.
         ///     The external reference locations are expected to be given by a URI, and the URI is expected to point to the
         ///     location of a valid SDMX document containing the referenced structure.
-        ///     <p/>
+        ///     <p />
         ///     External references can be of a different version to those that created the input StructureBeans.
         /// </summary>
         /// <param name="structures">
-        /// containing structures which may have the external reference attribute set to `true`
+        ///     containing structures which may have the external reference attribute set to `true`
         /// </param>
         /// <param name="isSubstitute">
-        /// if set to true, this will substitute the external reference sdmxObjects for the real sdmxObjects
+        ///     if set to true, this will substitute the external reference sdmxObjects for the real sdmxObjects
         /// </param>
         /// <param name="isLienient">
-        /// The is Lenient.
+        ///     The is Lenient.
         /// </param>
         /// <returns>
-        /// a StructureBeans containing only the externally referenced sdmxObjects
+        ///     a StructureBeans containing only the externally referenced sdmxObjects
         /// </returns>
         public virtual ISdmxObjects ResolveExternalReferences(
-            ISdmxObjects structures, bool isSubstitute, bool isLienient)
+            ISdmxObjects structures, 
+            bool isSubstitute, 
+            bool isLienient)
         {
             _log.Debug("Check for External References, Substititue=" + isSubstitute + " Lienient=" + isLienient);
             ISdmxObjects returnBeans = new SdmxObjectsImpl();
@@ -140,7 +118,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             {
                 if (_log.IsDebugEnabled)
                 {
-                    _log.Debug("substititing " + returnBeans.GetAllMaintainables().Count + " externally resolved sdmxObjects");
+                    _log.Debug(
+                        "substititing " + returnBeans.GetAllMaintainables().Count + " externally resolved sdmxObjects");
                 }
 
                 structures.Merge(returnBeans);
@@ -149,21 +128,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             return returnBeans;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Add exception.
+        ///     Add exception.
         /// </summary>
         /// <param name="maintBean">
-        /// The maintainable sdmxObject
+        ///     The maintainable sdmxObject
         /// </param>
         /// <param name="isLenient">
-        /// Lenient.behavior against exception
+        ///     Lenient.behavior against exception
         /// </param>
         /// <exception cref="ReferenceException">
-        /// External Structure Not Found A tUri
+        ///     External Structure Not Found A tUri
         /// </exception>
         private static void AddException(IMaintainableObject maintBean, bool isLenient)
         {
@@ -184,19 +159,24 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
             {
                 if (maintBean.StructureUrl == null)
                 {
-                    throw new SdmxSemmanticException(ExceptionCode.ExternalStructureNotFoundAtUri, maintBean.Urn, "NOT SET");
+                    throw new SdmxSemmanticException(
+                        ExceptionCode.ExternalStructureNotFoundAtUri, 
+                        maintBean.Urn, 
+                        "NOT SET");
                 }
 
                 throw new SdmxSemmanticException(
-                    ExceptionCode.ExternalStructureNotFoundAtUri, maintBean.Urn, maintBean.StructureUrl);
+                    ExceptionCode.ExternalStructureNotFoundAtUri, 
+                    maintBean.Urn, 
+                    maintBean.StructureUrl);
             }
         }
 
         /// <summary>
-        /// Add exception message
+        ///     Add exception message
         /// </summary>
         /// <param name="message">
-        /// The exception message.
+        ///     The exception message.
         /// </param>
         private static void AddException(string message)
         {
@@ -204,16 +184,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         }
 
         /// <summary>
-        /// Resolve SDMX objects.
+        ///     Resolve SDMX objects.
         /// </summary>
         /// <param name="maintBean">
-        /// The maintainable SDMX objects.
+        ///     The maintainable SDMX objects.
         /// </param>
         /// <param name="isLenient">
-        /// Set to true for lenient behavior towards exceptions
+        ///     Set to true for lenient behavior towards exceptions
         /// </param>
         /// <returns>
-        /// The <see cref="ISdmxObjects"/>.
+        ///     The <see cref="ISdmxObjects" />.
         /// </returns>
         private ISdmxObjects Resolve(IMaintainableObject maintBean, bool isLenient)
         {
@@ -231,9 +211,12 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                 }
                 else
                 {
-                    IReadableDataLocation dataLocation = _readableDataLocationFactory.GetReadableDataLocation(urlLocation);
+                    IReadableDataLocation dataLocation =
+                        _readableDataLocationFactory.GetReadableDataLocation(urlLocation);
                     IStructureWorkspace sw = this._structureParsingManager.ParseStructures(
-                        dataLocation, _retriervalSettings, null);
+                        dataLocation, 
+                        _retriervalSettings, 
+                        null);
                     return sw.GetStructureObjects(false);
                 }
             }
@@ -264,19 +247,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
         }
 
         /// <summary>
-        /// Resolve SDMX objects.
+        ///     Resolve SDMX objects.
         /// </summary>
         /// <param name="maintainableObjects">
-        /// The maintainable SDMX objects.
+        ///     The maintainable SDMX objects.
         /// </param>
         /// <param name="returnBeans">
-        /// The return sdmxObjects.
+        ///     The return sdmxObjects.
         /// </param>
         /// <param name="isLenient">
-        /// Set to true for lenient behavior towards exceptions
+        ///     Set to true for lenient behavior towards exceptions
         /// </param>
         /// <typeparam name="T0">
-        /// The type of <paramref name="maintainableObjects"/>
+        ///     The type of <paramref name="maintainableObjects" />
         /// </typeparam>
         private void ResolveBeans<T0>(IEnumerable<T0> maintainableObjects, ISdmxObjects returnBeans, bool isLenient)
             where T0 : IMaintainableObject
@@ -292,7 +275,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                     if (retrievedStructures != null)
                     {
                         IMaintainableObject resolvedReference =
-                            MaintainableUtil<T0>.ResolveReference(retrievedStructures.Codelists, currentBean.AsReference.MaintainableReference);
+                            MaintainableUtil<T0>.ResolveReference(
+                                retrievedStructures.Codelists, 
+                                currentBean.AsReference.MaintainableReference);
                         if (resolvedReference == null)
                         {
                             if (_log.IsDebugEnabled)
@@ -318,7 +303,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager
                 }
             }
         }
-
-        #endregion
     }
 }

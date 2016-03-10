@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="MutableObjectsImpl.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxSourceUtil.
-// 
-//     SdmxSourceUtil is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxSourceUtil is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
@@ -49,14 +40,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 
     #endregion
 
-
     /// <summary>
     ///     The mutable objects impl.
     /// </summary>
     public class MutableObjectsImpl : IMutableObjects
     {
-        #region Fields
-
         /// <summary>
         ///     The _agency scheme.
         /// </summary>
@@ -96,6 +84,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         private readonly ISet<IDataConsumerSchemeMutableObject> _dataConsumerScheme;
 
         /// <summary>
+        ///     The _dataflows.
+        /// </summary>
+        private readonly ISet<IDataflowMutableObject> _dataflows;
+
+        /// <summary>
         ///     The _data provider scheme.
         /// </summary>
         private readonly ISet<IDataProviderSchemeMutableObject> _dataProviderScheme;
@@ -106,24 +99,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         private readonly ISet<IDataStructureMutableObject> _dataStructures;
 
         /// <summary>
-        ///     The _dataflows.
-        /// </summary>
-        private readonly ISet<IDataflowMutableObject> _dataflows;
-
-        /// <summary>
         ///     The _hcls.
         /// </summary>
         private readonly ISet<IHierarchicalCodelistMutableObject> _hcls;
 
         /// <summary>
-        ///     The _metadata structures.
-        /// </summary>
-        private readonly ISet<IMetadataStructureDefinitionMutableObject> _metadataStructures;
-
-        /// <summary>
         ///     The _metadataflows.
         /// </summary>
         private readonly ISet<IMetadataFlowMutableObject> _metadataflows;
+
+        /// <summary>
+        ///     The _metadata structures.
+        /// </summary>
+        private readonly ISet<IMetadataStructureDefinitionMutableObject> _metadataStructures;
 
         /// <summary>
         ///     The _organisation unit scheme.
@@ -160,10 +148,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </summary>
         private readonly ISet<ISubscriptionMutableObject> _subscriptions;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
         ///     Initializes a new instance of the <see cref="MutableObjectsImpl" /> class.
         /// </summary>
@@ -192,10 +176,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MutableObjectsImpl"/> class.
+        ///     Initializes a new instance of the <see cref="MutableObjectsImpl" /> class.
         /// </summary>
         /// <param name="maintainables">
-        /// The maintainables.
+        ///     The maintainables.
         /// </param>
         public MutableObjectsImpl(IEnumerable<IMaintainableMutableObject> maintainables)
         {
@@ -228,10 +212,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 }
             }
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the agency scheme mutable objects.
@@ -347,6 +327,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        ///     Gets the dataflows.
+        /// </summary>
+        public ISet<IDataflowMutableObject> Dataflows
+        {
+            get
+            {
+                return this._dataflows;
+            }
+        }
+
+        /// <summary>
         ///     Gets the data provider scheme mutable objects.
         /// </summary>
         public ISet<IDataProviderSchemeMutableObject> DataProviderSchemeMutableObjects
@@ -365,17 +356,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             get
             {
                 return this._dataStructures;
-            }
-        }
-
-        /// <summary>
-        ///     Gets the dataflows.
-        /// </summary>
-        public ISet<IDataflowMutableObject> Dataflows
-        {
-            get
-            {
-                return this._dataflows;
             }
         }
 
@@ -408,17 +388,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        ///     Gets the metadata structures.
-        /// </summary>
-        public ISet<IMetadataStructureDefinitionMutableObject> MetadataStructures
-        {
-            get
-            {
-                return this._metadataStructures;
-            }
-        }
-
-        /// <summary>
         ///     Gets the metadataflows.
         /// </summary>
         public ISet<IMetadataFlowMutableObject> Metadataflows
@@ -426,6 +395,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             get
             {
                 return this._metadataflows;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the metadata structures.
+        /// </summary>
+        public ISet<IMetadataStructureDefinitionMutableObject> MetadataStructures
+        {
+            get
+            {
+                return this._metadataStructures;
             }
         }
 
@@ -506,16 +486,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             }
         }
 
-        #endregion
-
-        // ADDERS
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The add agency scheme.
+        ///     The add agency scheme.
         /// </summary>
         /// <param name="agencySchemeMutableObject">
-        /// The agencySchemeMutableObject.
+        ///     The agencySchemeMutableObject.
         /// </param>
         public void AddAgencyScheme(IAgencySchemeMutableObject agencySchemeMutableObject)
         {
@@ -537,10 +512,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         */
 
         /// <summary>
-        /// The add categorisation.
+        ///     The add categorisation.
         /// </summary>
         /// <param name="categorisationMutableObject">
-        /// The agencySchemeMutableObject.
+        ///     The agencySchemeMutableObject.
         /// </param>
         public void AddCategorisation(ICategorisationMutableObject categorisationMutableObject)
         {
@@ -552,10 +527,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add category scheme.
+        ///     The add category scheme.
         /// </summary>
         /// <param name="categorySchemeMutableObject">
-        /// The agencySchemeMutableObject.
+        ///     The agencySchemeMutableObject.
         /// </param>
         public void AddCategoryScheme(ICategorySchemeMutableObject categorySchemeMutableObject)
         {
@@ -567,10 +542,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add codelist.
+        ///     The add codelist.
         /// </summary>
         /// <param name="codelistMutableObject">
-        /// The agencySchemeMutableObject.
+        ///     The agencySchemeMutableObject.
         /// </param>
         public void AddCodelist(ICodelistMutableObject codelistMutableObject)
         {
@@ -582,10 +557,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add concept scheme.
+        ///     The add concept scheme.
         /// </summary>
         /// <param name="conceptSchemeMutableObject">
-        /// The agencySchemeMutableObject.
+        ///     The agencySchemeMutableObject.
         /// </param>
         public void AddConceptScheme(IConceptSchemeMutableObject conceptSchemeMutableObject)
         {
@@ -597,10 +572,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add content constraint.
+        ///     The add content constraint.
         /// </summary>
         /// <param name="contentConstraintMutableObject">
-        /// The agencySchemeMutableObject.
+        ///     The agencySchemeMutableObject.
         /// </param>
         public void AddContentConstraint(IContentConstraintMutableObject contentConstraintMutableObject)
         {
@@ -612,10 +587,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add data consumer scheme.
+        ///     The add data consumer scheme.
         /// </summary>
         /// <param name="dataConsumerSchemeMutableObject">
-        /// The agencySchemeMutableObject.
+        ///     The agencySchemeMutableObject.
         /// </param>
         public void AddDataConsumerScheme(IDataConsumerSchemeMutableObject dataConsumerSchemeMutableObject)
         {
@@ -627,40 +602,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add data provider scheme.
-        /// </summary>
-        /// <param name="dataProviderSchemeMutableObject">
-        /// The agencySchemeMutableObject.
-        /// </param>
-        public void AddDataProviderScheme(IDataProviderSchemeMutableObject dataProviderSchemeMutableObject)
-        {
-            if (dataProviderSchemeMutableObject != null)
-            {
-                this._dataProviderScheme.Remove(dataProviderSchemeMutableObject);
-                this._dataProviderScheme.Add(dataProviderSchemeMutableObject);
-            }
-        }
-
-        /// <summary>
-        /// The add data structure.
-        /// </summary>
-        /// <param name="dataStructureMutableObject">
-        /// The agencySchemeMutableObject.
-        /// </param>
-        public void AddDataStructure(IDataStructureMutableObject dataStructureMutableObject)
-        {
-            if (dataStructureMutableObject != null)
-            {
-                this._dataStructures.Remove(dataStructureMutableObject);
-                this._dataStructures.Add(dataStructureMutableObject);
-            }
-        }
-
-        /// <summary>
-        /// The add dataflow.
+        ///     The add dataflow.
         /// </summary>
         /// <param name="dataflowMutableObject">
-        /// The agencySchemeMutableObject.
+        ///     The agencySchemeMutableObject.
         /// </param>
         public void AddDataflow(IDataflowMutableObject dataflowMutableObject)
         {
@@ -672,10 +617,40 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add hierarchical codelist.
+        ///     The add data provider scheme.
+        /// </summary>
+        /// <param name="dataProviderSchemeMutableObject">
+        ///     The agencySchemeMutableObject.
+        /// </param>
+        public void AddDataProviderScheme(IDataProviderSchemeMutableObject dataProviderSchemeMutableObject)
+        {
+            if (dataProviderSchemeMutableObject != null)
+            {
+                this._dataProviderScheme.Remove(dataProviderSchemeMutableObject);
+                this._dataProviderScheme.Add(dataProviderSchemeMutableObject);
+            }
+        }
+
+        /// <summary>
+        ///     The add data structure.
+        /// </summary>
+        /// <param name="dataStructureMutableObject">
+        ///     The agencySchemeMutableObject.
+        /// </param>
+        public void AddDataStructure(IDataStructureMutableObject dataStructureMutableObject)
+        {
+            if (dataStructureMutableObject != null)
+            {
+                this._dataStructures.Remove(dataStructureMutableObject);
+                this._dataStructures.Add(dataStructureMutableObject);
+            }
+        }
+
+        /// <summary>
+        ///     The add hierarchical codelist.
         /// </summary>
         /// <param name="hierarchicalCodelistMutableObject">
-        /// The agencySchemeMutableObject.
+        ///     The agencySchemeMutableObject.
         /// </param>
         public void AddHierarchicalCodelist(IHierarchicalCodelistMutableObject hierarchicalCodelistMutableObject)
         {
@@ -687,10 +662,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add identifiable.
+        ///     The add identifiable.
         /// </summary>
         /// <param name="identifiableMutableObject">
-        /// The agencySchemeMutableObject.
+        ///     The agencySchemeMutableObject.
         /// </param>
         public void AddIdentifiable(IIdentifiableMutableObject identifiableMutableObject)
         {
@@ -790,7 +765,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 return;
             }
 
-            var metadataStructureDefinitionMutableObject = identifiableMutableObject as IMetadataStructureDefinitionMutableObject;
+            var metadataStructureDefinitionMutableObject =
+                identifiableMutableObject as IMetadataStructureDefinitionMutableObject;
             if (metadataStructureDefinitionMutableObject != null)
             {
                 this.AddMetadataStructure(metadataStructureDefinitionMutableObject);
@@ -839,13 +815,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add identifiables.
+        ///     The add identifiables.
         /// </summary>
         /// <param name="collection">
-        /// The collection.
+        ///     The collection.
         /// </param>
         /// <typeparam name="T">
-        /// Generic type param
+        ///     Generic type param
         /// </typeparam>
         public void AddIdentifiables<T>(ICollection<T> collection) where T : IIdentifiableMutableObject
         {
@@ -856,10 +832,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add metadata flow.
+        ///     The add metadata flow.
         /// </summary>
         /// <param name="metadataFlowMutableObject">
-        /// The metadata flow mutable object.
+        ///     The metadata flow mutable object.
         /// </param>
         public void AddMetadataFlow(IMetadataFlowMutableObject metadataFlowMutableObject)
         {
@@ -871,12 +847,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add metadata structure.
+        ///     The add metadata structure.
         /// </summary>
         /// <param name="metadataStructureDefinitionMutableObject">
-        /// The metadata structure definition mutable object.
+        ///     The metadata structure definition mutable object.
         /// </param>
-        public void AddMetadataStructure(IMetadataStructureDefinitionMutableObject metadataStructureDefinitionMutableObject)
+        public void AddMetadataStructure(
+            IMetadataStructureDefinitionMutableObject metadataStructureDefinitionMutableObject)
         {
             if (metadataStructureDefinitionMutableObject != null)
             {
@@ -886,10 +863,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add organisation unit scheme.
+        ///     The add organisation unit scheme.
         /// </summary>
         /// <param name="organisationUnitSchemeMutableObject">
-        /// The organisation unit scheme mutable object.
+        ///     The organisation unit scheme mutable object.
         /// </param>
         public void AddOrganisationUnitScheme(IOrganisationUnitSchemeMutableObject organisationUnitSchemeMutableObject)
         {
@@ -901,10 +878,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add process.
+        ///     The add process.
         /// </summary>
         /// <param name="processMutableObject">
-        /// The process mutable object.
+        ///     The process mutable object.
         /// </param>
         public void AddProcess(IProcessMutableObject processMutableObject)
         {
@@ -916,10 +893,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add provision.
+        ///     The add provision.
         /// </summary>
         /// <param name="provisionAgreementMutableObject">
-        /// The provision agreement mutable object.
+        ///     The provision agreement mutable object.
         /// </param>
         public void AddProvision(IProvisionAgreementMutableObject provisionAgreementMutableObject)
         {
@@ -931,10 +908,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add registration.
+        ///     The add registration.
         /// </summary>
         /// <param name="registrationMutableObject">
-        /// The registration mutable object.
+        ///     The registration mutable object.
         /// </param>
         public void AddRegistration(IRegistrationMutableObject registrationMutableObject)
         {
@@ -946,10 +923,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add reporting taxonomy.
+        ///     The add reporting taxonomy.
         /// </summary>
         /// <param name="reportingTaxonomyMutableObject">
-        /// The reporting taxonomy mutable object.
+        ///     The reporting taxonomy mutable object.
         /// </param>
         public void AddReportingTaxonomy(IReportingTaxonomyMutableObject reportingTaxonomyMutableObject)
         {
@@ -961,10 +938,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add structure set.
+        ///     The add structure set.
         /// </summary>
         /// <param name="structureSetMutableObject">
-        /// The structure set mutable object.
+        ///     The structure set mutable object.
         /// </param>
         public void AddStructureSet(IStructureSetMutableObject structureSetMutableObject)
         {
@@ -976,10 +953,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The add subscription.
+        ///     The add subscription.
         /// </summary>
         /// <param name="subscriptionMutableObject">
-        /// The subscription mutable object.
+        ///     The subscription mutable object.
         /// </param>
         public void AddSubscription(ISubscriptionMutableObject subscriptionMutableObject)
         {
@@ -991,12 +968,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets all the maintainables of a given type
+        ///     Gets all the maintainables of a given type
         /// </summary>
-        /// <param name="structureType">Structure type
+        /// <param name="structureType">
+        ///     Structure type
         /// </param>
         /// <returns>
-        /// The <see cref="ISet{T}"/> .
+        ///     The <see cref="ISet{T}" /> .
         /// </returns>
         public ISet<IMaintainableMutableObject> GetMaintainables(SdmxStructureType structureType)
         {
@@ -1044,17 +1022,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 case SdmxStructureEnumType.Subscription:
                     return new HashSet<IMaintainableMutableObject>(this._subscriptions);
                 default:
-                    throw new ArgumentException("Can not return structure type:" + sdmxStructureEnumType, "structureType");
+                    throw new ArgumentException(
+                        "Can not return structure type:" + sdmxStructureEnumType, 
+                        "structureType");
             }
         }
 
         // REMOVERS
 
         /// <summary>
-        /// The remove agency scheme mutable objects.
+        ///     The remove agency scheme mutable objects.
         /// </summary>
         /// <param name="agencySchemeMutableObject">
-        /// The agency scheme mutable object.
+        ///     The agency scheme mutable object.
         /// </param>
         public void RemoveAgencySchemeMutableObjects(IAgencySchemeMutableObject agencySchemeMutableObject)
         {
@@ -1062,10 +1042,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove categorisation.
+        ///     The remove categorisation.
         /// </summary>
         /// <param name="categorisationMutableObject">
-        /// The categorisation mutable object.
+        ///     The categorisation mutable object.
         /// </param>
         public void RemoveCategorisation(ICategorisationMutableObject categorisationMutableObject)
         {
@@ -1073,10 +1053,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove category scheme.
+        ///     The remove category scheme.
         /// </summary>
         /// <param name="categorySchemeMutableObject">
-        /// The category scheme mutable object.
+        ///     The category scheme mutable object.
         /// </param>
         public void RemoveCategoryScheme(ICategorySchemeMutableObject categorySchemeMutableObject)
         {
@@ -1084,10 +1064,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove codelist.
+        ///     The remove codelist.
         /// </summary>
         /// <param name="codelistMutableObject">
-        /// The codelist mutable object.
+        ///     The codelist mutable object.
         /// </param>
         public void RemoveCodelist(ICodelistMutableObject codelistMutableObject)
         {
@@ -1095,10 +1075,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove concept scheme.
+        ///     The remove concept scheme.
         /// </summary>
         /// <param name="conceptSchemeMutableObject">
-        /// The concept scheme mutable object.
+        ///     The concept scheme mutable object.
         /// </param>
         public void RemoveConceptScheme(IConceptSchemeMutableObject conceptSchemeMutableObject)
         {
@@ -1106,10 +1086,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove content constraint.
+        ///     The remove content constraint.
         /// </summary>
         /// <param name="contentConstraintMutableObject">
-        /// The content constraint mutable object.
+        ///     The content constraint mutable object.
         /// </param>
         public void RemoveContentConstraint(IContentConstraintMutableObject contentConstraintMutableObject)
         {
@@ -1117,43 +1097,22 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove data consumber scheme mutable objects.
+        ///     The remove data consumber scheme mutable objects.
         /// </summary>
         /// <param name="dataConsumerSchemeMutableObject">
-        /// The data consumer scheme mutable object.
+        ///     The data consumer scheme mutable object.
         /// </param>
-        public void RemoveDataConsumberSchemeMutableObjects(IDataConsumerSchemeMutableObject dataConsumerSchemeMutableObject)
+        public void RemoveDataConsumberSchemeMutableObjects(
+            IDataConsumerSchemeMutableObject dataConsumerSchemeMutableObject)
         {
             this._dataConsumerScheme.Remove(dataConsumerSchemeMutableObject);
         }
 
         /// <summary>
-        /// The remove data provider scheme mutable objects.
-        /// </summary>
-        /// <param name="dataProviderSchemeMutableObject">
-        /// The data provider scheme mutable object.
-        /// </param>
-        public void RemoveDataProviderSchemeMutableObjects(IDataProviderSchemeMutableObject dataProviderSchemeMutableObject)
-        {
-            this._dataProviderScheme.Remove(dataProviderSchemeMutableObject);
-        }
-
-        /// <summary>
-        /// The remove data structure.
-        /// </summary>
-        /// <param name="dataStructureMutableObject">
-        /// The data structure mutable object.
-        /// </param>
-        public void RemoveDataStructure(IDataStructureMutableObject dataStructureMutableObject)
-        {
-            this._dataStructures.Remove(dataStructureMutableObject);
-        }
-
-        /// <summary>
-        /// The remove dataflow.
+        ///     The remove dataflow.
         /// </summary>
         /// <param name="dataflowMutableObject">
-        /// The dataflow mutable object.
+        ///     The dataflow mutable object.
         /// </param>
         public void RemoveDataflow(IDataflowMutableObject dataflowMutableObject)
         {
@@ -1161,10 +1120,33 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove hierarchical codelist.
+        ///     The remove data provider scheme mutable objects.
+        /// </summary>
+        /// <param name="dataProviderSchemeMutableObject">
+        ///     The data provider scheme mutable object.
+        /// </param>
+        public void RemoveDataProviderSchemeMutableObjects(
+            IDataProviderSchemeMutableObject dataProviderSchemeMutableObject)
+        {
+            this._dataProviderScheme.Remove(dataProviderSchemeMutableObject);
+        }
+
+        /// <summary>
+        ///     The remove data structure.
+        /// </summary>
+        /// <param name="dataStructureMutableObject">
+        ///     The data structure mutable object.
+        /// </param>
+        public void RemoveDataStructure(IDataStructureMutableObject dataStructureMutableObject)
+        {
+            this._dataStructures.Remove(dataStructureMutableObject);
+        }
+
+        /// <summary>
+        ///     The remove hierarchical codelist.
         /// </summary>
         /// <param name="hierarchicalCodelistMutableObject">
-        /// The hierarchical codelist mutable object.
+        ///     The hierarchical codelist mutable object.
         /// </param>
         public void RemoveHierarchicalCodelist(IHierarchicalCodelistMutableObject hierarchicalCodelistMutableObject)
         {
@@ -1172,10 +1154,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove metadata flow.
+        ///     The remove metadata flow.
         /// </summary>
         /// <param name="metadataFlowMutableObject">
-        /// The metadata flow mutable object.
+        ///     The metadata flow mutable object.
         /// </param>
         public void RemoveMetadataFlow(IMetadataFlowMutableObject metadataFlowMutableObject)
         {
@@ -1183,32 +1165,34 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove metadata structure.
+        ///     The remove metadata structure.
         /// </summary>
         /// <param name="metadataStructureDefinitionMutableObject">
-        /// The metadata structure definition mutable object.
+        ///     The metadata structure definition mutable object.
         /// </param>
-        public void RemoveMetadataStructure(IMetadataStructureDefinitionMutableObject metadataStructureDefinitionMutableObject)
+        public void RemoveMetadataStructure(
+            IMetadataStructureDefinitionMutableObject metadataStructureDefinitionMutableObject)
         {
             this._metadataStructures.Remove(metadataStructureDefinitionMutableObject);
         }
 
         /// <summary>
-        /// The remove organisation unit scheme.
+        ///     The remove organisation unit scheme.
         /// </summary>
         /// <param name="organisationUnitSchemeMutableObject">
-        /// The organisation unit scheme mutable object.
+        ///     The organisation unit scheme mutable object.
         /// </param>
-        public void RemoveOrganisationUnitScheme(IOrganisationUnitSchemeMutableObject organisationUnitSchemeMutableObject)
+        public void RemoveOrganisationUnitScheme(
+            IOrganisationUnitSchemeMutableObject organisationUnitSchemeMutableObject)
         {
             this._organisationUnitScheme.Remove(organisationUnitSchemeMutableObject);
         }
 
         /// <summary>
-        /// The remove process.
+        ///     The remove process.
         /// </summary>
         /// <param name="processMutableObject">
-        /// The process mutable object.
+        ///     The process mutable object.
         /// </param>
         public void RemoveProcess(IProcessMutableObject processMutableObject)
         {
@@ -1216,10 +1200,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove provision.
+        ///     The remove provision.
         /// </summary>
         /// <param name="provisionAgreementMutableObject">
-        /// The provision agreement mutable object.
+        ///     The provision agreement mutable object.
         /// </param>
         public void RemoveProvision(IProvisionAgreementMutableObject provisionAgreementMutableObject)
         {
@@ -1227,10 +1211,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove registration.
+        ///     The remove registration.
         /// </summary>
         /// <param name="registrationMutableObject">
-        /// The registration mutable object.
+        ///     The registration mutable object.
         /// </param>
         public void RemoveRegistration(IRegistrationMutableObject registrationMutableObject)
         {
@@ -1238,10 +1222,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove reporting taxonomy.
+        ///     The remove reporting taxonomy.
         /// </summary>
         /// <param name="reportingTaxonomyMutableObject">
-        /// The reporting taxonomy mutable object.
+        ///     The reporting taxonomy mutable object.
         /// </param>
         public void RemoveReportingTaxonomy(IReportingTaxonomyMutableObject reportingTaxonomyMutableObject)
         {
@@ -1249,10 +1233,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove structure set.
+        ///     The remove structure set.
         /// </summary>
         /// <param name="structureSetMutableObject">
-        /// The structure set mutable object.
+        ///     The structure set mutable object.
         /// </param>
         public void RemoveStructureSet(IStructureSetMutableObject structureSetMutableObject)
         {
@@ -1260,16 +1244,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// The remove subscription.
+        ///     The remove subscription.
         /// </summary>
         /// <param name="subscriptionMutableObject">
-        /// The subscription mutable object.
+        ///     The subscription mutable object.
         /// </param>
         public void RemoveSubscription(ISubscriptionMutableObject subscriptionMutableObject)
         {
             this._subscriptions.Remove(subscriptionMutableObject);
         }
 
-        #endregion
+        // ADDERS
     }
 }

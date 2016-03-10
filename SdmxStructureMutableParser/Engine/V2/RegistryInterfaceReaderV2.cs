@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="RegistryInterfaceReaderV2.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureMutableParser.
-// 
-//     SdmxStructureMutableParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureMutableParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureMutableParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
@@ -44,8 +35,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     /// </summary>
     public class RegistryInterfaceReaderV2 : RegistryInterfaceReaderBaseV2
     {
-        #region Constructors and Destructors
-
         /// <summary>
         ///     Initializes a new instance of the <see cref="RegistryInterfaceReaderV2" /> class.
         /// </summary>
@@ -55,36 +44,32 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RegistryInterfaceReaderV2"/> class.
+        ///     Initializes a new instance of the <see cref="RegistryInterfaceReaderV2" /> class.
         /// </summary>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         public RegistryInterfaceReaderV2(SdmxNamespaces namespaces)
             : base(namespaces)
         {
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Parses the reader opened against the stream containing the SDMX-ML Structure message
+        ///     Parses the reader opened against the stream containing the SDMX-ML Structure message
         ///     and returns a a IMutableObjects object. Internally, this method uses a XmlReader.
         ///     This is the central method of the class
         /// </summary>
         /// <exception cref="System.ArgumentNullException">
-        /// <paramref name="reader"/> is null
+        ///     <paramref name="reader" /> is null
         /// </exception>
         /// <exception cref="ParseException">
-        /// SDMX structure message parsing error
+        ///     SDMX structure message parsing error
         /// </exception>
         /// <param name="reader">
-        /// The text reader opened against the stream for the SDMX-ML Query
+        ///     The text reader opened against the stream for the SDMX-ML Query
         /// </param>
         /// <returns>
-        /// The IRegistryInfo object
+        ///     The IRegistryInfo object
         /// </returns>
         public IRegistryInfo Read(XmlReader reader)
         {
@@ -100,18 +85,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             return registryInfo;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Read contents from <paramref name="reader"/> to <paramref name="registry"/>.
+        ///     Read contents from <paramref name="reader" /> to <paramref name="registry" />.
         /// </summary>
         /// <param name="reader">
-        /// The reader.
+        ///     The reader.
         /// </param>
         /// <param name="registry">
-        /// The registry.
+        ///     The registry.
         /// </param>
         protected override void ReadContents(XmlReader reader, IRegistryInfo registry)
         {
@@ -120,7 +101,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             {
                 switch (reader.NodeType)
                 {
-                        // Start Element
+                    // Start Element
                     case XmlNodeType.Element:
                         object localName = reader.LocalName;
                         if (NameTableCache.IsElement(localName, ElementNameTable.RegistryInterface)
@@ -154,17 +135,17 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         // }
 
         /// <summary>
-        /// Handles the Registry Interface top level elements
+        ///     Handles the Registry Interface top level elements
         ///     This includes
         /// </summary>
         /// <param name="parent">
-        /// The parent <see cref="IRegistryInfo"/>
+        ///     The parent <see cref="IRegistryInfo" />
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// Always null
+        ///     Always null
         /// </returns>
         private ElementActions HandleTopLevel(IRegistryInfo parent, object localName)
         {
@@ -176,7 +157,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                     AttributeNameTable.resolveReferences, 
                     parent.QueryStructureRequest.ResolveReferences);
                 parent.QueryStructureRequest.ReturnDetails = Helper.TrySetFromAttribute(
-                    this.Attributes, AttributeNameTable.returnDetails, parent.QueryStructureRequest.ReturnDetails);
+                    this.Attributes, 
+                    AttributeNameTable.returnDetails, 
+                    parent.QueryStructureRequest.ReturnDetails);
                 var requestReaderV2 = new QueryStructureRequestReaderV2(this.Namespaces);
                 requestReaderV2.Read(parent, this.Reader);
             }
@@ -190,13 +173,12 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             return null;
         }
 
-        #endregion
+        ////{
+        ////private void InitializeTypeSwitch()
+        /////// </summary>
+        ///////     The initialize type switch.
 
         /////// <summary>
-        ///////     The initialize type switch.
-        /////// </summary>
-        ////private void InitializeTypeSwitch()
-        ////{
         ////    // add text only element handlers
         ////    this.AddHandleText<INameableMutableObject>(
         ////        (parent, localName) => this.HandleCommonTextChildElement(parent, localName));

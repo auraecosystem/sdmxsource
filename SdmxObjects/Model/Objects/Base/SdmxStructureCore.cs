@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="SdmxStructureCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
@@ -37,38 +28,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     /// <summary>
-    ///   The sdmx object structure core.
+    ///     The sdmx object structure core.
     /// </summary>
     [Serializable]
     public abstract class SdmxStructureCore : SdmxObjectCore, ISdmxStructure
     {
-        #region Fields
-
         /// <summary>
-        ///   The _parent.
+        ///     The _parent.
         /// </summary>
         private readonly ISdmxStructure _parent;
 
         /// <summary>
-        ///   The identifiable composites.
+        ///     The identifiable composites.
         /// </summary>
         private ISet<IIdentifiableObject> _identifiableComposites;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxStructureCore"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxStructureCore" /> class.
         /// </summary>
         /// <param name="structureType">
-        /// The structure type. 
+        ///     The structure type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         protected internal SdmxStructureCore(SdmxStructureType structureType, ISdmxStructure parent)
             : base(structureType, parent)
@@ -78,10 +60,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxStructureCore"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxStructureCore" /> class.
         /// </summary>
         /// <param name="agencyScheme">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         protected internal SdmxStructureCore(ISdmxStructure agencyScheme)
             : base(agencyScheme)
@@ -95,13 +77,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxStructureCore"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxStructureCore" /> class.
         /// </summary>
         /// <param name="mutableObject">
-        /// The mutable object. 
+        ///     The mutable object.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         protected SdmxStructureCore(IMutableObject mutableObject, ISdmxStructure parent)
             : base(mutableObject, parent)
@@ -109,19 +91,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._parent = parent;
         }
 
-        #endregion
-
-        ////public override SdmxStructureType StructureType {
-        ////  get {
-        ////        return this.StructureType;
-        ////    }
-        ////}
-
-        // $$$ ovveride _
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the identifiable composites.
+        ///     Gets the identifiable composites.
         /// </summary>
         public ISet<IIdentifiableObject> IdentifiableComposites
         {
@@ -136,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                         if (currentComposite.StructureType.IsIdentifiable
                             && !currentComposite.StructureType.IsMaintainable)
                         {
-                            this._identifiableComposites.Add((IIdentifiableObject) currentComposite);
+                            this._identifiableComposites.Add((IIdentifiableObject)currentComposite);
                         }
                     }
                 }
@@ -146,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the identifiable parent.
+        ///     Gets the identifiable parent.
         /// </summary>
         public virtual IIdentifiableObject IdentifiableParent
         {
@@ -157,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     if (currentParent.StructureType.IsIdentifiable)
                     {
-                        return (IIdentifiableObject) currentParent;
+                        return (IIdentifiableObject)currentParent;
                     }
 
                     currentParent = currentParent.Parent;
@@ -168,7 +139,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the maintainable parent.
+        ///     Gets the maintainable parent.
         /// </summary>
         public IMaintainableObject MaintainableParent
         {
@@ -191,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the parent.
+        ///     Gets the parent.
         /// </summary>
         public new ISdmxStructure Parent
         {
@@ -201,22 +172,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        #endregion
-
-        #region Methods
-
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////COMPOSITES								 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////	
 
         /// <summary>
-        ///   The get composites internal.
+        ///     The get composites internal.
         /// </summary>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             return new HashSet<ISdmxObject>();
         }
 
-        #endregion
+        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////        return this.StructureType;
+        ////  get {
+
+        ////public override SdmxStructureType StructureType {
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
+        ////    }
+        ////}
+
+        // $$$ ovveride _
     }
 }

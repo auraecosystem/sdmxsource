@@ -1,64 +1,67 @@
-/*******************************************************************************
- * Copyright (c) 2013 Metadata Technology Ltd.
- *  
- * All rights reserved. This program and the accompanying materials are made 
- * available under the terms of the GNU Lesser General Public License v 3.0 
- * which accompanies this distribution, and is available at
- * http://www.gnu.org/licenses/lgpl.html
- * 
- * This file is part of the SDMX Component Library.
- * 
- * The SDMX Component Library is free software: you can redistribute it and/or 
- * modify it under the terms of the GNU Lesser General Public License as
- * published by the Free Software Foundation, either version 3 of the License,
- * or (at your option) any later version.
- * 
- * The SDMX Component Library is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of 
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser 
- * General Public License for more details.
- * 
- * You should have received a copy of the GNU Lesser General Public License 
- * along with The SDMX Component Library If not, see 
- * http://www.gnu.org/licenses/lgpl.
- * 
- * Contributors:
- * Metadata Technology - initial API and implementation
- ******************************************************************************/
-
-using log4net;
-using Org.Sdmxsource.Sdmx.Api.Builder;
-using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
-using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
-using Org.Sdmxsource.Util.Io;
-
+// -----------------------------------------------------------------------
+// <copyright file="SuperObjectsBuilder.cs" company="EUROSTAT">
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
+// </copyright>
+// -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
 {
+    using log4net;
+
+    using Org.Sdmxsource.Sdmx.Api.Builder;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
+    using Org.Sdmxsource.Sdmx.StructureRetrieval.Manager;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
+    using Org.Sdmxsource.Util.Io;
+
     /// <summary>
     ///     SuperObjectsBuilder
     /// </summary>
     public class SuperObjectsBuilder : ISuperObjectsBuilder
     {
-        private static readonly ILog _log = LogManager.GetLogger(typeof (FileUtil));
-        //@Autowired
+        private static readonly ILog _log = LogManager.GetLogger(typeof(FileUtil));
+
+        // @Autowired
         private readonly CategorySchemeSuperBeanBuilder _categorySchemeSuperBeanBuilder;
-        //@Autowired
+
+        // @Autowired
         private readonly CodelistSuperBeanBuilder _codelistSuperBeanBuilder;
-        //@Autowired
+
+        // @Autowired
         private readonly ConceptSchemeSuperObjectBuilder _conceptSchemeSuperObjectBuilder;
-        //@Autowired
+
+        // @Autowired
         private readonly DataflowSuperObjectBuilder _dataflowSuperObjectBuilder;
-        //@Autowired
+
+        // @Autowired
         private readonly DataStructureSuperObjectBuilder _dataStructureSuperObjectBuilder;
-        //@Autowired
+
+        // @Autowired
         private readonly HierarchicalCodelistSuperObjectBuilder _hierarchicalCodelistSuperObjectBuilder;
-        //@Autowired
+
+        // @Autowired
         private readonly ProcessSuperObjectBuilder _processSuperObjectBuilder;
-        //@Autowired
+
+        // @Autowired
         private readonly ProvisionSuperObjectBuilder _provisionSuperObjectBuilder;
-        //@Autowired
+
+        // @Autowired
         private readonly RegistrationSuperObjectBuilder _registrationSuperObjectBuilder;
 
         /// <summary>
@@ -73,13 +76,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// <param name="provisionSuperObjectBuilder">The provision super object builder.</param>
         /// <param name="processSuperObjectBuilder">The process super object builder.</param>
         /// <param name="registrationSuperObjectBuilder">The registration super object builder.</param>
-        public SuperObjectsBuilder(CategorySchemeSuperBeanBuilder categorySchemeSuperBeanBuilder,
-            CodelistSuperBeanBuilder codelistSuperBeanBuilder,
-            ConceptSchemeSuperObjectBuilder conceptSchemeSuperObjectBuilder,
-            DataflowSuperObjectBuilder dataflowSuperObjectBuilder,
-            DataStructureSuperObjectBuilder dataStructureSuperObjectBuilder,
-            HierarchicalCodelistSuperObjectBuilder hierarchicalCodelistSuperObjectBuilder,
-            ProvisionSuperObjectBuilder provisionSuperObjectBuilder, ProcessSuperObjectBuilder processSuperObjectBuilder,
+        public SuperObjectsBuilder(
+            CategorySchemeSuperBeanBuilder categorySchemeSuperBeanBuilder, 
+            CodelistSuperBeanBuilder codelistSuperBeanBuilder, 
+            ConceptSchemeSuperObjectBuilder conceptSchemeSuperObjectBuilder, 
+            DataflowSuperObjectBuilder dataflowSuperObjectBuilder, 
+            DataStructureSuperObjectBuilder dataStructureSuperObjectBuilder, 
+            HierarchicalCodelistSuperObjectBuilder hierarchicalCodelistSuperObjectBuilder, 
+            ProvisionSuperObjectBuilder provisionSuperObjectBuilder, 
+            ProcessSuperObjectBuilder processSuperObjectBuilder, 
             RegistrationSuperObjectBuilder registrationSuperObjectBuilder)
         {
             _categorySchemeSuperBeanBuilder = categorySchemeSuperBeanBuilder;
@@ -98,29 +103,35 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
         /// </summary>
         public SuperObjectsBuilder()
             : this(
-                new CategorySchemeSuperBeanBuilder(), new CodelistSuperBeanBuilder(),
-                new ConceptSchemeSuperObjectBuilder(), new DataflowSuperObjectBuilder(),
-                new DataStructureSuperObjectBuilder(), new HierarchicalCodelistSuperObjectBuilder(),
-                new ProvisionSuperObjectBuilder(), new ProcessSuperObjectBuilder(), new RegistrationSuperObjectBuilder()
-                )
+                new CategorySchemeSuperBeanBuilder(), 
+                new CodelistSuperBeanBuilder(), 
+                new ConceptSchemeSuperObjectBuilder(), 
+                new DataflowSuperObjectBuilder(), 
+                new DataStructureSuperObjectBuilder(), 
+                new HierarchicalCodelistSuperObjectBuilder(), 
+                new ProvisionSuperObjectBuilder(), 
+                new ProcessSuperObjectBuilder(), 
+                new RegistrationSuperObjectBuilder())
         {
         }
-
 
         public ISuperObjects Build(ISdmxObjects buildFrom)
         {
             return Build(buildFrom, null, new InMemoryRetrievalManager(buildFrom));
         }
 
-        public ISuperObjects Build(ISdmxObjects buildFrom, ISuperObjects existingObjects,
+        public ISuperObjects Build(
+            ISdmxObjects buildFrom, 
+            ISuperObjects existingObjects, 
             ISdmxObjectRetrievalManager retrievalManager)
         {
             _log.Debug("Build Superbeans: Create LocalRetrievalManager");
 
             if (existingObjects == null)
             {
-                existingObjects = new Util.Objects.Container.SuperObjects();
+                existingObjects = new SuperObjects();
             }
+
             foreach (var categoryScheme in buildFrom.CategorySchemes)
             {
                 _log.Debug("Build SuperBean: " + categoryScheme.Urn);
@@ -133,30 +144,26 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
                 existingObjects.AddCodelist(_codelistSuperBeanBuilder.Build(codelistObject));
             }
 
-
             foreach (var conceptSchemeObject in buildFrom.ConceptSchemes)
             {
                 _log.Debug("Build SuperBean: " + conceptSchemeObject.Urn);
-                existingObjects.AddConceptScheme(_conceptSchemeSuperObjectBuilder.Build(conceptSchemeObject,
-                    retrievalManager,
-                    existingObjects));
+                existingObjects.AddConceptScheme(
+                    _conceptSchemeSuperObjectBuilder.Build(conceptSchemeObject, retrievalManager, existingObjects));
             }
 
             foreach (var dataflowObject in buildFrom.Dataflows)
             {
                 _log.Debug("Build SuperBean: " + dataflowObject.Urn);
-                existingObjects.AddDataflow(_dataflowSuperObjectBuilder.Build(dataflowObject, retrievalManager,
-                    existingObjects));
+                existingObjects.AddDataflow(
+                    _dataflowSuperObjectBuilder.Build(dataflowObject, retrievalManager, existingObjects));
             }
-
 
             foreach (var dataStructureObject in buildFrom.DataStructures)
             {
                 _log.Debug("Build SuperBean: " + dataStructureObject.Urn);
-                existingObjects.AddDataStructure(_dataStructureSuperObjectBuilder.Build(dataStructureObject,
-                    retrievalManager, existingObjects));
+                existingObjects.AddDataStructure(
+                    _dataStructureSuperObjectBuilder.Build(dataStructureObject, retrievalManager, existingObjects));
             }
-
 
             foreach (var hierarchicalCodelistObject in buildFrom.HierarchicalCodelists)
             {
@@ -168,8 +175,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             foreach (var provisionAgreementObject in buildFrom.ProvisionAgreements)
             {
                 _log.Debug("Build SuperBean: " + provisionAgreementObject.Urn);
-                existingObjects.AddProvision(_provisionSuperObjectBuilder.Build(provisionAgreementObject,
-                    retrievalManager, existingObjects));
+                existingObjects.AddProvision(
+                    _provisionSuperObjectBuilder.Build(provisionAgreementObject, retrievalManager, existingObjects));
             }
 
             foreach (var processObject in buildFrom.Processes)
@@ -181,8 +188,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.SuperObjects
             foreach (var registration in buildFrom.Registrations)
             {
                 _log.Debug("Build SuperBean: " + registration.Urn);
-                existingObjects.AddRegistration(_registrationSuperObjectBuilder.Build(registration, retrievalManager,
-                    existingObjects));
+                existingObjects.AddRegistration(
+                    _registrationSuperObjectBuilder.Build(registration, retrievalManager, existingObjects));
             }
 
             return existingObjects;

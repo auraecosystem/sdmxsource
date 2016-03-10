@@ -1,37 +1,27 @@
 // -----------------------------------------------------------------------
 // <copyright file="IStructureWorkspace.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model
 {
     #region Using directives
 
-    using System.Collections.Generic;
     using System.IO;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -45,15 +35,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
     #endregion
 
     /// <summary>
-    ///     The structure workspace is built from an input source of SdmxObjects, the workspace provides means to retrieve the contained sdmxObjects,
+    ///     The structure workspace is built from an input source of SdmxObjects, the workspace provides means to retrieve the
+    ///     contained sdmxObjects,
     ///     output the contained sdmxObjects in different flavors and also provide a simple mechanism for retrieving subsets.
-    ///     The structure workspace has the concept of what it was created with, and can supply, if given enough information the artifacts that
+    ///     The structure workspace has the concept of what it was created with, and can supply, if given enough information
+    ///     the artifacts that
     ///     the workspace artifacts cross reference.
     /// </summary>
     public interface IStructureWorkspace
     {
-        #region Public Properties
-
         /// <summary>
         ///     Gets a map containing identifiable keys against a set of identifiable objects that the
         ///     identifiable key cross references
@@ -74,49 +64,44 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
         /// <value> </value>
         ISuperObjects SuperObjects { get; }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Gets structure sdmxObjects, if include cross references is set to true then it will also include
+        ///     Gets structure sdmxObjects, if include cross references is set to true then it will also include
         ///     any cross referenced sdmxObjects - if there were no cross references supplied, then an exception will
         ///     be thrown
         /// </summary>
         /// <param name="includeCrossReferences">Cross reference. </param>
         /// <returns>
-        /// The <see cref="ISdmxObjects"/> .
+        ///     The <see cref="ISdmxObjects" /> .
         /// </returns>
         ISdmxObjects GetStructureObjects(bool includeCrossReferences);
 
         /// <summary>
-        /// Gets a subset of the workspace, based on the query objects.
+        ///     Gets a subset of the workspace, based on the query objects.
         /// </summary>
         /// <param name="query">The query </param>
         /// <returns>
-        /// The <see cref="IStructureWorkspace"/> . </returns>
+        ///     The <see cref="IStructureWorkspace" /> .
+        /// </returns>
         IStructureWorkspace GetSubsetWorkspace(params IStructureReference[] query);
 
         /// <summary>
-        /// Merges a structure workspace into the current workspace. It will not overwrite duplicates.
+        ///     Merges a structure workspace into the current workspace. It will not overwrite duplicates.
         /// </summary>
         /// <param name="workspace">The workspace. </param>
         void MergeWorkspace(IStructureWorkspace workspace);
 
         /// <summary>
-        /// Writes all of the structures in the workspace to the specified OutputStream as a SDMX Structure document
+        ///     Writes all of the structures in the workspace to the specified OutputStream as a SDMX Structure document
         /// </summary>
         /// <param name="structureType">
-        /// The structureType 
+        ///     The structureType
         /// </param>
         /// <param name="outputStream">
-        /// The stream.
+        ///     The stream.
         /// </param>
         /// <param name="includeCrossReferences">
-        /// The include Cross References.
+        ///     The include Cross References.
         /// </param>
         void WriteStructures(SdmxSchema structureType, Stream outputStream, bool includeCrossReferences);
-
-        #endregion
     }
 }

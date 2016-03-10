@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="MetadataStructureReaderV2.cs" company="EUROSTAT">
-//   Date Created : 2014-12-19
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureMutableParser.
-// 
-//     SdmxStructureMutableParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureMutableParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureMutableParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
@@ -47,15 +38,15 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    /// Class MetadataStructureReaderV2.
+    ///     Class MetadataStructureReaderV2.
     /// </summary>
     public class MetadataStructureReaderV2 : StructureReaderBaseV20
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="MetadataStructureReaderV2"/> class. 
+        ///     Initializes a new instance of the <see cref="MetadataStructureReaderV2" /> class.
         /// </summary>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         public MetadataStructureReaderV2(SdmxNamespaces namespaces)
             : base(namespaces)
@@ -63,16 +54,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handle top level elements.
+        ///     Handle top level elements.
         /// </summary>
         /// <param name="parent">
-        /// The parent.
+        ///     The parent.
         /// </param>
         /// <param name="localName">
-        /// The local name.
+        ///     The local name.
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
         protected override ElementActions HandleTopLevel(IMutableObjects parent, object localName)
         {
@@ -89,15 +80,17 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Populates the properties of the given IComponentMutableObject object from the given xml attributes dictionary
+        ///     Populates the properties of the given IComponentMutableObject object from the given xml attributes dictionary
         /// </summary>
         /// <param name="component">
-        /// The given IComponentMutableObject object
+        ///     The given IComponentMutableObject object
         /// </param>
         /// <param name="attributes">
-        /// The dictionary contains the attributes of the element
+        ///     The dictionary contains the attributes of the element
         /// </param>
-        private static void ParseAttributes(IMetadataAttributeMutableObject component, IDictionary<string, string> attributes)
+        private static void ParseAttributes(
+            IMetadataAttributeMutableObject component, 
+            IDictionary<string, string> attributes)
         {
             ParseComponentConceptAttributes(component, attributes);
 
@@ -114,27 +107,40 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
 
             // code list attributes
-            string codelist = Helper.TrySetFromAttribute(attributes, AttributeNameTable.representationScheme, string.Empty);
+            string codelist = Helper.TrySetFromAttribute(
+                attributes, 
+                AttributeNameTable.representationScheme, 
+                string.Empty);
             if (!string.IsNullOrEmpty(codelist))
             {
                 component.Representation = new RepresentationMutableCore();
-                string codelistVersion = Helper.TrySetFromAttribute(attributes, AttributeNameTable.representationSchemeVersion, string.Empty);
-                string codelistAgency = Helper.TrySetFromAttribute(attributes, AttributeNameTable.representationSchemeAgency, string.Empty);
-                component.Representation.Representation = new StructureReferenceImpl(codelistAgency, codelist, codelistVersion, SdmxStructureEnumType.CodeList);
+                string codelistVersion = Helper.TrySetFromAttribute(
+                    attributes, 
+                    AttributeNameTable.representationSchemeVersion, 
+                    string.Empty);
+                string codelistAgency = Helper.TrySetFromAttribute(
+                    attributes, 
+                    AttributeNameTable.representationSchemeAgency, 
+                    string.Empty);
+                component.Representation.Representation = new StructureReferenceImpl(
+                    codelistAgency, 
+                    codelist, 
+                    codelistVersion, 
+                    SdmxStructureEnumType.CodeList);
             }
         }
 
         /// <summary>
-        /// Handles the CodeList element child elements
+        ///     Handles the CodeList element child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent ICodelistMutableObject object
+        ///     The parent ICodelistMutableObject object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
         private ElementActions HandleChildElements(MetadataStructureDefinitionMutableCore parent, object localName)
         {
@@ -170,23 +176,27 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 ParseAttributes(partialTarget, this.Attributes);
                 if (!ObjectUtil.ValidCollection(parent.MetadataTargets))
                 {
-                    throw new SdmxSyntaxException("FullTargetIdentifier not set or PartialTargetIdentifier in wrong order");
+                    throw new SdmxSyntaxException(
+                        "FullTargetIdentifier not set or PartialTargetIdentifier in wrong order");
                 }
 
                 parent.MetadataTargets.Add(partialTarget);
                 var fullTarget = parent.MetadataTargets[0];
-                actions = this.AddAnnotableAction(partialTarget, DoNothingComplex, (core, o) => this.HandlePartialChildElement(core, fullTarget, o));
+                actions = this.AddAnnotableAction(
+                    partialTarget, 
+                    DoNothingComplex, 
+                    (core, o) => this.HandlePartialChildElement(core, fullTarget, o));
             }
 
             return actions;
         }
 
         /// <summary>
-        /// Handles the child elements.
+        ///     Handles the child elements.
         /// </summary>
         /// <param name="parent">The parent.</param>
         /// <param name="elementLocalName">Name of the element local.</param>
-        /// <returns>The <see cref="StructureReaderBaseV20.ElementActions"/>.</returns>
+        /// <returns>The <see cref="StructureReaderBaseV20.ElementActions" />.</returns>
         private ElementActions HandleChildElements(IReportStructureMutableObject parent, object elementLocalName)
         {
             if (ElementNameTable.MetadataAttribute.Is(elementLocalName))
@@ -201,16 +211,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the Component element child elements
+        ///     Handles the Component element child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent IComponentMutableObject object
+        ///     The parent IComponentMutableObject object
         /// </param>
         /// <param name="localName">
-        /// The name of the current XML element
+        ///     The name of the current XML element
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
         private ElementActions HandleChildElements(IMetadataAttributeMutableObject parent, object localName)
         {
@@ -221,7 +231,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 //// TextFormatType has only attributes so we do not expect anything else.
                 return ElementActions.Empty;
             }
-            
+
             if (ElementNameTable.MetadataAttribute.Is(localName))
             {
                 IMetadataAttributeMutableObject attribute = new MetadataAttributeMutableCore();
@@ -234,70 +244,53 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the partial child element.
-        /// </summary>
-        /// <param name="partialTarget">The partial target.</param>
-        /// <param name="fullTarget">The full target.</param>
-        /// <param name="localName">The local name of the element.</param>
-        private void HandlePartialChildElement(IMetadataTargetMutableObject partialTarget, IMetadataTargetMutableObject fullTarget, object localName)
-        {
-            if (NameTableCache.IsElement(localName, ElementNameTable.IdentifierComponentRef))
-            {
-                var identifierRef = this.Text;
-                var identifiableTargetMutableObject = fullTarget.IdentifiableTarget.FirstOrDefault(o => string.Equals(identifierRef, o.Id));
-                if (identifiableTargetMutableObject != null)
-                {
-                    partialTarget.IdentifiableTarget.Add(identifiableTargetMutableObject);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Handles the child elements.
+        ///     Handles the child elements.
         /// </summary>
         /// <param name="parent">The full target mutable object.</param>
         /// <param name="localName">The local name of the element.</param>
-        /// <returns>The <see cref="StructureReaderBaseV20.ElementActions"/>.</returns>
+        /// <returns>The <see cref="StructureReaderBaseV20.ElementActions" />.</returns>
         private ElementActions HandleChildElements(IMetadataTargetMutableObject parent, object localName)
         {
             if (NameTableCache.IsElement(localName, ElementNameTable.IdentifierComponent))
             {
                 IIdentifiableTargetMutableObject identifiableTarget = new IdentifiableTargetMutableCore();
-                parent.IdentifiableTarget.Add(identifiableTarget); 
+                parent.IdentifiableTarget.Add(identifiableTarget);
                 ParseAttributes(identifiableTarget, this.Attributes);
-                return this.AddAnnotableAction(identifiableTarget, this.HandleChildElements, this.HandleTextChildElement);
+                return this.AddAnnotableAction(
+                    identifiableTarget, 
+                    this.HandleChildElements, 
+                    this.HandleTextChildElement);
             }
-            
+
             return null;
         }
 
         /// <summary>
-        /// Handles the text child element.
+        ///     Handles the child elements.
         /// </summary>
         /// <param name="parent">The parent.</param>
         /// <param name="elementLocalName">Name of the element local.</param>
-        private void HandleTextChildElement(IIdentifiableTargetMutableObject parent, object elementLocalName)
-        {
-            if (NameTableCache.IsElement(elementLocalName, ElementNameTable.TargetObjectClass))
-            {
-                parent.ReferencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureType(this.Text);
-            }
-        }
-
-        /// <summary>
-        /// Handles the child elements.
-        /// </summary>
-        /// <param name="parent">The parent.</param>
-        /// <param name="elementLocalName">Name of the element local.</param>
-        /// <returns>The <see cref="StructureReaderBaseV20.ElementActions"/></returns>
+        /// <returns>The <see cref="StructureReaderBaseV20.ElementActions" /></returns>
         private ElementActions HandleChildElements(IIdentifiableTargetMutableObject parent, object elementLocalName)
         {
             if (NameTableCache.IsElement(elementLocalName, ElementNameTable.RepresentationScheme))
             {
-                string id = Helper.TrySetFromAttribute(this.Attributes, AttributeNameTable.representationScheme, (string)null);
-                string agency = Helper.TrySetFromAttribute(this.Attributes, AttributeNameTable.representationSchemeAgency, (string)null);
-                string version = Helper.TrySetFromAttribute(this.Attributes, AttributeNameTable.representationSchemeVersion, (string)null);
-                string type = Helper.TrySetFromAttribute(this.Attributes, AttributeNameTable.representationSchemeType, (string)null);
+                string id = Helper.TrySetFromAttribute(
+                    this.Attributes, 
+                    AttributeNameTable.representationScheme, 
+                    (string)null);
+                string agency = Helper.TrySetFromAttribute(
+                    this.Attributes, 
+                    AttributeNameTable.representationSchemeAgency, 
+                    (string)null);
+                string version = Helper.TrySetFromAttribute(
+                    this.Attributes, 
+                    AttributeNameTable.representationSchemeVersion, 
+                    (string)null);
+                string type = Helper.TrySetFromAttribute(
+                    this.Attributes, 
+                    AttributeNameTable.representationSchemeType, 
+                    (string)null);
                 var structureType = XmlobjectsEnumUtil.GetSdmxStructureTypeFromRepresentationSchemeTypeV20(type);
 
                 if (parent.Representation == null)
@@ -309,6 +302,42 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
 
             return null;
+        }
+
+        /// <summary>
+        ///     Handles the partial child element.
+        /// </summary>
+        /// <param name="partialTarget">The partial target.</param>
+        /// <param name="fullTarget">The full target.</param>
+        /// <param name="localName">The local name of the element.</param>
+        private void HandlePartialChildElement(
+            IMetadataTargetMutableObject partialTarget, 
+            IMetadataTargetMutableObject fullTarget, 
+            object localName)
+        {
+            if (NameTableCache.IsElement(localName, ElementNameTable.IdentifierComponentRef))
+            {
+                var identifierRef = this.Text;
+                var identifiableTargetMutableObject =
+                    fullTarget.IdentifiableTarget.FirstOrDefault(o => string.Equals(identifierRef, o.Id));
+                if (identifiableTargetMutableObject != null)
+                {
+                    partialTarget.IdentifiableTarget.Add(identifiableTargetMutableObject);
+                }
+            }
+        }
+
+        /// <summary>
+        ///     Handles the text child element.
+        /// </summary>
+        /// <param name="parent">The parent.</param>
+        /// <param name="elementLocalName">Name of the element local.</param>
+        private void HandleTextChildElement(IIdentifiableTargetMutableObject parent, object elementLocalName)
+        {
+            if (NameTableCache.IsElement(elementLocalName, ElementNameTable.TargetObjectClass))
+            {
+                parent.ReferencedStructureType = XmlobjectsEnumUtil.GetSdmxStructureType(this.Text);
+            }
         }
     }
 }

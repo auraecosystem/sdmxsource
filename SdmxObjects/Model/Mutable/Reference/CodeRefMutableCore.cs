@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="CodeRefMutableCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
@@ -39,54 +30,48 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 
     /// <summary>
-    ///   The code ref mutable core.
+    ///     The code ref mutable core.
     /// </summary>
     [Serializable]
     public class CodeRefMutableCore : IdentifiableMutableCore, ICodeRefMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The code refs.
+        ///     The code refs.
         /// </summary>
         private readonly IList<ICodeRefMutableObject> _codeRefs;
 
         /// <summary>
-        ///   The code id.
+        ///     The code id.
         /// </summary>
         private string _codeId;
 
         /// <summary>
-        ///   The code reference.
-        /// </summary>
-        private IStructureReference _codeReference;
-
-        /// <summary>
-        ///   The codelist alias ref.
+        ///     The codelist alias ref.
         /// </summary>
         private string _codelistAliasRef;
 
         /// <summary>
-        ///   The level reference.
+        ///     The code reference.
+        /// </summary>
+        private IStructureReference _codeReference;
+
+        /// <summary>
+        ///     The level reference.
         /// </summary>
         private string _levelReference;
 
         /// <summary>
-        ///   The valid from.
+        ///     The valid from.
         /// </summary>
         private DateTime? _validFrom;
 
         /// <summary>
-        ///   The valid to.
+        ///     The valid to.
         /// </summary>
         private DateTime? _validTo;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        ///   Initializes a new instance of the <see cref="CodeRefMutableCore" /> class.
+        ///     Initializes a new instance of the <see cref="CodeRefMutableCore" /> class.
         /// </summary>
         public CodeRefMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCode))
@@ -95,10 +80,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CodeRefMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="CodeRefMutableCore" /> class.
         /// </summary>
         /// <param name="codeRef">
-        /// The code ref. 
+        ///     The code ref.
         /// </param>
         public CodeRefMutableCore(IHierarchicalCode codeRef)
             : base(codeRef)
@@ -123,12 +108,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets or sets the code id.
+        ///     Gets or sets the code id.
         /// </summary>
         public virtual string CodeId
         {
@@ -144,34 +125,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         }
 
         /// <summary>
-        ///   Gets or sets the code reference.
-        /// </summary>
-        public virtual IStructureReference CodeReference
-        {
-            get
-            {
-                return this._codeReference;
-            }
-
-            set
-            {
-                this._codeReference = value;
-            }
-        }
-
-        /// <summary>
-        ///   Gets the code refs.
-        /// </summary>
-        public virtual IList<ICodeRefMutableObject> CodeRefs
-        {
-            get
-            {
-                return this._codeRefs;
-            }
-        }
-
-        /// <summary>
-        ///   Gets or sets the codelist alias ref.
+        ///     Gets or sets the codelist alias ref.
         /// </summary>
         public virtual string CodelistAliasRef
         {
@@ -187,7 +141,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         }
 
         /// <summary>
-        ///   Gets or sets the level reference.
+        ///     Gets or sets the code reference.
+        /// </summary>
+        public virtual IStructureReference CodeReference
+        {
+            get
+            {
+                return this._codeReference;
+            }
+
+            set
+            {
+                this._codeReference = value;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the code refs.
+        /// </summary>
+        public virtual IList<ICodeRefMutableObject> CodeRefs
+        {
+            get
+            {
+                return this._codeRefs;
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the level reference.
         /// </summary>
         public virtual string LevelReference
         {
@@ -203,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         }
 
         /// <summary>
-        ///   Gets or sets the valid from.
+        ///     Gets or sets the valid from.
         /// </summary>
         public virtual DateTime? ValidFrom
         {
@@ -219,7 +200,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         }
 
         /// <summary>
-        ///   Gets or sets the valid to.
+        ///     Gets or sets the valid to.
         /// </summary>
         public virtual DateTime? ValidTo
         {
@@ -234,21 +215,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The add code ref.
+        ///     The add code ref.
         /// </summary>
         /// <param name="codeRef">
-        /// The code ref. 
+        ///     The code ref.
         /// </param>
         public virtual void AddCodeRef(ICodeRefMutableObject codeRef)
         {
             this._codeRefs.Add(codeRef);
         }
-
-        #endregion
     }
 }

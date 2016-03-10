@@ -1,596 +1,743 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="ComplexDataQueryImpl.cs" company="EUROSTAT">
-//   Date Created : 2013-06-04
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
-
-using System;
-using System.Collections.Generic;
-
-using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Exception;
-using Org.Sdmxsource.Sdmx.Api.Model.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-using Org.Sdmxsource.Util;
-
-using ITimeRange = Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex.ITimeRange;
-
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 {
+    using System;
+    using System.Collections.Generic;
     using System.Linq;
 
+    using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Util;
+
+    using ITimeRange = Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex.ITimeRange;
 
     public class ComplexDataQueryImpl : BaseDataQuery, IComplexDataQuery
     {
-        #region Fields
-
-        //private static sealed long serialVersionUID = 2107508015963353910L;
-
-	    private int? _defaultLimit;
-
-	    private ObservationAction _obsAction;
-
-	    private bool _hasExplicitMeasures = false;
-
-	    private DataQueryDetail _queryDetail;
-
-	    private string _datasetId;
-
-	    private TextSearch _datasetIdOperator;
-	
-	    private ISet<IDataProvider> _dataProviders = new HashSet<IDataProvider>();
-
-	    private IProvisionAgreementObject _provisionAgreement;
-
-	    private IList<ITimeRange> _lastUpdatedDate = new List<ITimeRange>();
-
-	    private IList<IComplexDataQuerySelectionGroup> _complexDataQuerySelectionGroups = new List<IComplexDataQuerySelectionGroup>();
-
         private static readonly string _allDimensions;
 
-        #endregion
+        private readonly IList<IComplexDataQuerySelectionGroup> _complexDataQuerySelectionGroups =
+            new List<IComplexDataQuerySelectionGroup>();
 
-        #region Constructors and Destructors
+        private readonly ISet<IDataProvider> _dataProviders = new HashSet<IDataProvider>();
+
+        private readonly string _datasetId;
+
+        private readonly TextSearch _datasetIdOperator;
+
+        // private static sealed long serialVersionUID = 2107508015963353910L;
+        private readonly int? _defaultLimit;
+
+        private readonly bool _hasExplicitMeasures;
+
+        private readonly IList<ITimeRange> _lastUpdatedDate = new List<ITimeRange>();
+
+        private readonly ObservationAction _obsAction;
+
+        private readonly IProvisionAgreementObject _provisionAgreement;
+
+        private readonly DataQueryDetail _queryDetail;
 
         /// <summary>
-        /// Initializes static members of the <see cref="ComplexDataQueryImpl"/> class.
+        ///     Initializes static members of the <see cref="ComplexDataQueryImpl" /> class.
         /// </summary>
         static ComplexDataQueryImpl()
         {
             _allDimensions = Api.Constants.DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value;
         }
 
-	    public ComplexDataQueryImpl(string datasetId, 
-								TextSearch datasetIdOperator, 
-								ISet<IDataProvider> dataProviders, 
-								IDataStructureObject dataStructure, 
-								IDataflowObject dataFlow,
-								IProvisionAgreementObject provisionAgreement,  
-								IList<ITimeRange> lastUpdatedDate, 
-								int? maxObs, 
-								int? defaultLimit, 
-								bool orderAsc, 
-								ObservationAction obsAction, 
-								string dimensionAtObservation,
-								bool hasExplicitMeasures, 
-								DataQueryDetail queryDetail, 
-								ICollection<IComplexDataQuerySelectionGroup> complexDataQuerySelectionGroup)
-        {
-
-		    this._datasetId = datasetId;
-
-		    if (datasetIdOperator != null)
-			    this._datasetIdOperator = datasetIdOperator;
-		    else
-			    this._datasetIdOperator = TextSearch.GetFromEnum(TextSearchEnumType.Equal);
-		
-            if (dataProviders != null) 
-            {
-			    this._dataProviders = new HashSet<IDataProvider>(dataProviders);
-		    }
-
-		    base.DataStructure = dataStructure;
-		    base.Dataflow = dataFlow;
-		    this._provisionAgreement = provisionAgreement;
-
-		    if(lastUpdatedDate != null) 
-            {
-			    this._lastUpdatedDate = new List<ITimeRange>(lastUpdatedDate);
-		    }
-
-		    if (orderAsc) 
-			    base.FirstNObservations = maxObs;
-		    else 
-			    base.LastNObservations = maxObs;
-
-		    this._defaultLimit = defaultLimit;
-
-		    if (obsAction!=null)
-			    this._obsAction = obsAction;
-		    else 
-			    this._obsAction = ObservationAction.GetFromEnum(ObservationActionEnumType.Active);
-
-		    this.DimensionAtObservation = dimensionAtObservation;
-
-		    if (dimensionAtObservation != null)
-            {
-			    //the values: 'AllDimensions' and 'TIME_PERIOD' are valid values.
-			    if (dimensionAtObservation.Equals(_allDimensions) || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
-				    this.DimensionAtObservation = dimensionAtObservation;
-			    else //check if the value is a dimension Value
-				    CheckDimensionExistence(dimensionAtObservation, dataStructure);
-		    }
-            else
-            {
-			    this.DimensionAtObservation = GetDimensionAtObservationLevel(dataStructure);
-		    }
-
-		    this._hasExplicitMeasures = hasExplicitMeasures;
-
-		    if (queryDetail != null)
-			    this._queryDetail = queryDetail;
-		    else
-			    this._queryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
-
-		    if (complexDataQuerySelectionGroup != null) 
-            {
-			    foreach (IComplexDataQuerySelectionGroup cdqsg in complexDataQuerySelectionGroup) 
-                {
-				    if (cdqsg != null) 
-                    {
-					    this._complexDataQuerySelectionGroups.Add(cdqsg);
-				    }
-			    }
-		    }
-
-		    //perform validation 	
-		    ValidateQuery();
-		    ValidateProvisionAgreement();
-	    }
-
-	    public ComplexDataQueryImpl(string datasetId, TextSearch datasetIdOperator, 
-                                ISet<IDataProvider> dataProviders, 
-			                    IDataStructureObject dataStructure, 
-                                IDataflowObject dataFlow,
-			                    IProvisionAgreementObject provisionAgreement, 
-                                IList<ITimeRange> lastUpdatedDate,  
-			                    int? firstNObs, int? lastNObs, int? defaultLimit, 
-                                ObservationAction obsAction, string dimensionAtObservation,
-			                    bool hasExplicitMeasures, DataQueryDetail queryDetail, 
-                                ICollection<IComplexDataQuerySelectionGroup> complexDataQuerySelectionGroup)
-        {
-
-		    this._datasetId = datasetId;
-		    if (datasetIdOperator!=null) 
-            {
-			    this._datasetIdOperator = datasetIdOperator;
-		    }
-		    else 
-            {
-			    this._datasetIdOperator = TextSearch.GetFromEnum(TextSearchEnumType.Equal);
-		    }
-
-		    if (dataProviders != null) 
-            {
-			    this._dataProviders = new HashSet<IDataProvider>(dataProviders);
-		    }
-
-		    if (lastUpdatedDate != null) 
-            {
-			    this._lastUpdatedDate = new List<ITimeRange>(lastUpdatedDate);
-		    }
-
-		    this.DimensionAtObservation = dimensionAtObservation;
-		    base.DataStructure = dataStructure;
-		    base.Dataflow = dataFlow;
-		    this._provisionAgreement = provisionAgreement;
-		    base.FirstNObservations = firstNObs;
-		    base.LastNObservations = lastNObs;
-		    this._defaultLimit = defaultLimit;
-
-		    if (obsAction != null)
-            {
-			    this._obsAction = obsAction;
-		    }
-		    else 
-            {
-			    this._obsAction = ObservationAction.GetFromEnum(ObservationActionEnumType.Active);
-		    }
-		
-		    if (dimensionAtObservation != null)
-            {
-			    //the values: 'AllDimensions' and 'TIME_PERIOD' are valid values.
-			    if ( dimensionAtObservation.Equals(_allDimensions) || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
-				    this.DimensionAtObservation = dimensionAtObservation;
-			    else//check if the value is a dimension Value
-				    CheckDimensionExistence(dimensionAtObservation, dataStructure);
-		    }
-            else
-            {
-			    this.DimensionAtObservation = GetDimensionAtObservationLevel(dataStructure);
-		    }
-		
-		    this._hasExplicitMeasures = hasExplicitMeasures;
-
-		    if (queryDetail != null)
-			    this._queryDetail = queryDetail;
-		    else
-			    this._queryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
-
-		    if(complexDataQuerySelectionGroup != null)
-            {
-			    foreach (IComplexDataQuerySelectionGroup cdqsg in complexDataQuerySelectionGroup) 
-                {
-				    if(cdqsg != null)
-                    {
-					    this._complexDataQuerySelectionGroups.Add(cdqsg);
-				    }
-			    }
-		    }
-		    //perform validation 	
-		    ValidateQuery();
-		    ValidateProvisionAgreement();
-	    }
-
-	    public ComplexDataQueryImpl(string datasetId, TextSearch datasetIdOperator, 
+        public ComplexDataQueryImpl(
+            string datasetId, 
+            TextSearch datasetIdOperator, 
             ISet<IDataProvider> dataProviders, 
-			IDataStructureObject dataStructure, 
-            IDataflowObject dataFlow,
-			IProvisionAgreementObject provisionAgreement, 
-            IList<ITimeRange> lastUpdatedDate,   
-			int? maxObs, bool orderAsc, int? defaultLimit, 
-            ObservationAction obsAction, string dimensionAtObservation,
-			bool hasExplicitMeasures, DataQueryDetail queryDetail, 
+            IDataStructureObject dataStructure, 
+            IDataflowObject dataFlow, 
+            IProvisionAgreementObject provisionAgreement, 
+            IList<ITimeRange> lastUpdatedDate, 
+            int? maxObs, 
+            int? defaultLimit, 
+            bool orderAsc, 
+            ObservationAction obsAction, 
+            string dimensionAtObservation, 
+            bool hasExplicitMeasures, 
+            DataQueryDetail queryDetail, 
+            ICollection<IComplexDataQuerySelectionGroup> complexDataQuerySelectionGroup)
+        {
+            this._datasetId = datasetId;
+
+            if (datasetIdOperator != null)
+            {
+                this._datasetIdOperator = datasetIdOperator;
+            }
+            else
+            {
+                this._datasetIdOperator = TextSearch.GetFromEnum(TextSearchEnumType.Equal);
+            }
+
+            if (dataProviders != null)
+            {
+                this._dataProviders = new HashSet<IDataProvider>(dataProviders);
+            }
+
+            this.DataStructure = dataStructure;
+            this.Dataflow = dataFlow;
+            this._provisionAgreement = provisionAgreement;
+
+            if (lastUpdatedDate != null)
+            {
+                this._lastUpdatedDate = new List<ITimeRange>(lastUpdatedDate);
+            }
+
+            if (orderAsc)
+            {
+                this.FirstNObservations = maxObs;
+            }
+            else
+            {
+                this.LastNObservations = maxObs;
+            }
+
+            this._defaultLimit = defaultLimit;
+
+            if (obsAction != null)
+            {
+                this._obsAction = obsAction;
+            }
+            else
+            {
+                this._obsAction = ObservationAction.GetFromEnum(ObservationActionEnumType.Active);
+            }
+
+            this.DimensionAtObservation = dimensionAtObservation;
+
+            if (dimensionAtObservation != null)
+            {
+                // the values: 'AllDimensions' and 'TIME_PERIOD' are valid values.
+                if (dimensionAtObservation.Equals(_allDimensions)
+                    || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
+                {
+                    this.DimensionAtObservation = dimensionAtObservation;
+                }
+                else
+                {
+                    // check if the value is a dimension Value
+                    CheckDimensionExistence(dimensionAtObservation, dataStructure);
+                }
+            }
+            else
+            {
+                this.DimensionAtObservation = GetDimensionAtObservationLevel(dataStructure);
+            }
+
+            this._hasExplicitMeasures = hasExplicitMeasures;
+
+            if (queryDetail != null)
+            {
+                this._queryDetail = queryDetail;
+            }
+            else
+            {
+                this._queryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
+            }
+
+            if (complexDataQuerySelectionGroup != null)
+            {
+                foreach (IComplexDataQuerySelectionGroup cdqsg in complexDataQuerySelectionGroup)
+                {
+                    if (cdqsg != null)
+                    {
+                        this._complexDataQuerySelectionGroups.Add(cdqsg);
+                    }
+                }
+            }
+
+            // perform validation 	
+            ValidateQuery();
+            ValidateProvisionAgreement();
+        }
+
+        public ComplexDataQueryImpl(
+            string datasetId, 
+            TextSearch datasetIdOperator, 
+            ISet<IDataProvider> dataProviders, 
+            IDataStructureObject dataStructure, 
+            IDataflowObject dataFlow, 
+            IProvisionAgreementObject provisionAgreement, 
+            IList<ITimeRange> lastUpdatedDate, 
+            int? firstNObs, 
+            int? lastNObs, 
+            int? defaultLimit, 
+            ObservationAction obsAction, 
+            string dimensionAtObservation, 
+            bool hasExplicitMeasures, 
+            DataQueryDetail queryDetail, 
+            ICollection<IComplexDataQuerySelectionGroup> complexDataQuerySelectionGroup)
+        {
+            this._datasetId = datasetId;
+            if (datasetIdOperator != null)
+            {
+                this._datasetIdOperator = datasetIdOperator;
+            }
+            else
+            {
+                this._datasetIdOperator = TextSearch.GetFromEnum(TextSearchEnumType.Equal);
+            }
+
+            if (dataProviders != null)
+            {
+                this._dataProviders = new HashSet<IDataProvider>(dataProviders);
+            }
+
+            if (lastUpdatedDate != null)
+            {
+                this._lastUpdatedDate = new List<ITimeRange>(lastUpdatedDate);
+            }
+
+            this.DimensionAtObservation = dimensionAtObservation;
+            this.DataStructure = dataStructure;
+            this.Dataflow = dataFlow;
+            this._provisionAgreement = provisionAgreement;
+            this.FirstNObservations = firstNObs;
+            this.LastNObservations = lastNObs;
+            this._defaultLimit = defaultLimit;
+
+            if (obsAction != null)
+            {
+                this._obsAction = obsAction;
+            }
+            else
+            {
+                this._obsAction = ObservationAction.GetFromEnum(ObservationActionEnumType.Active);
+            }
+
+            if (dimensionAtObservation != null)
+            {
+                // the values: 'AllDimensions' and 'TIME_PERIOD' are valid values.
+                if (dimensionAtObservation.Equals(_allDimensions)
+                    || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
+                {
+                    this.DimensionAtObservation = dimensionAtObservation;
+                }
+                else
+                {
+                    // check if the value is a dimension Value
+                    CheckDimensionExistence(dimensionAtObservation, dataStructure);
+                }
+            }
+            else
+            {
+                this.DimensionAtObservation = GetDimensionAtObservationLevel(dataStructure);
+            }
+
+            this._hasExplicitMeasures = hasExplicitMeasures;
+
+            if (queryDetail != null)
+            {
+                this._queryDetail = queryDetail;
+            }
+            else
+            {
+                this._queryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
+            }
+
+            if (complexDataQuerySelectionGroup != null)
+            {
+                foreach (IComplexDataQuerySelectionGroup cdqsg in complexDataQuerySelectionGroup)
+                {
+                    if (cdqsg != null)
+                    {
+                        this._complexDataQuerySelectionGroups.Add(cdqsg);
+                    }
+                }
+            }
+
+            // perform validation 	
+            ValidateQuery();
+            ValidateProvisionAgreement();
+        }
+
+        public ComplexDataQueryImpl(
+            string datasetId, 
+            TextSearch datasetIdOperator, 
+            ISet<IDataProvider> dataProviders, 
+            IDataStructureObject dataStructure, 
+            IDataflowObject dataFlow, 
+            IProvisionAgreementObject provisionAgreement, 
+            IList<ITimeRange> lastUpdatedDate, 
+            int? maxObs, 
+            bool orderAsc, 
+            int? defaultLimit, 
+            ObservationAction obsAction, 
+            string dimensionAtObservation, 
+            bool hasExplicitMeasures, 
+            DataQueryDetail queryDetail, 
             IList<IComplexDataQuerySelectionGroup> complexDataQuerySelectionGroup)
         {
-		    this._datasetId = datasetId;
-		    if (datasetIdOperator!=null)
+            this._datasetId = datasetId;
+            if (datasetIdOperator != null)
             {
-			    this._datasetIdOperator = datasetIdOperator;
-		    }
-		    else 
-            {
-			    this._datasetIdOperator = TextSearch.GetFromEnum(TextSearchEnumType.Equal);
-		    }
-
-		    if (dataProviders != null) 
-            {
-			    this._dataProviders = new HashSet<IDataProvider>(dataProviders);
-		    }
-
-		    if (lastUpdatedDate != null) 
-            {
-			    this._lastUpdatedDate = new List<ITimeRange>(lastUpdatedDate);
-		    }
-
-		    this.DimensionAtObservation = dimensionAtObservation;
-		    base.DataStructure = dataStructure;
-		    base.Dataflow = dataFlow;
-		    this._provisionAgreement = provisionAgreement;
-		    if( orderAsc) 
-            {
-			    base.FirstNObservations = maxObs;
-		    } 
-		    else 
-            {
-			    base.LastNObservations = maxObs;
-		    }
-
-		    this._defaultLimit = defaultLimit;
-
-		    if (obsAction!=null) 
-            {
-			    this._obsAction = obsAction;
-		    }
-		    else 
-            {
-			    this._obsAction = ObservationAction.GetFromEnum(ObservationActionEnumType.Active);
-		    }
-
-		    if (dimensionAtObservation != null) 
-            {
-			    //the values: 'AllDimensions' and 'TIME_PERIOD' are valid values.
-			    if ( dimensionAtObservation.Equals(_allDimensions) || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
-				    this.DimensionAtObservation = dimensionAtObservation;
-			    else //check if the value is a dimension Value
-				    CheckDimensionExistence(dimensionAtObservation, dataStructure);
-		    }
+                this._datasetIdOperator = datasetIdOperator;
+            }
             else
             {
-			    this.DimensionAtObservation = GetDimensionAtObservationLevel(dataStructure);
-		    }
-		
-		    this._hasExplicitMeasures = hasExplicitMeasures;
-		
-            if (queryDetail != null) 
-            {
-			    this._queryDetail = queryDetail;
-		    }
-		    else 
-            {
-			    this._queryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
-		    }
+                this._datasetIdOperator = TextSearch.GetFromEnum(TextSearchEnumType.Equal);
+            }
 
-		    if (complexDataQuerySelectionGroup != null) 
+            if (dataProviders != null)
             {
-			    foreach (IComplexDataQuerySelectionGroup cdqsg in complexDataQuerySelectionGroup) 
+                this._dataProviders = new HashSet<IDataProvider>(dataProviders);
+            }
+
+            if (lastUpdatedDate != null)
+            {
+                this._lastUpdatedDate = new List<ITimeRange>(lastUpdatedDate);
+            }
+
+            this.DimensionAtObservation = dimensionAtObservation;
+            this.DataStructure = dataStructure;
+            this.Dataflow = dataFlow;
+            this._provisionAgreement = provisionAgreement;
+            if (orderAsc)
+            {
+                this.FirstNObservations = maxObs;
+            }
+            else
+            {
+                this.LastNObservations = maxObs;
+            }
+
+            this._defaultLimit = defaultLimit;
+
+            if (obsAction != null)
+            {
+                this._obsAction = obsAction;
+            }
+            else
+            {
+                this._obsAction = ObservationAction.GetFromEnum(ObservationActionEnumType.Active);
+            }
+
+            if (dimensionAtObservation != null)
+            {
+                // the values: 'AllDimensions' and 'TIME_PERIOD' are valid values.
+                if (dimensionAtObservation.Equals(_allDimensions)
+                    || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
                 {
-				    if( cdqsg != null) 
+                    this.DimensionAtObservation = dimensionAtObservation;
+                }
+                else
+                {
+                    // check if the value is a dimension Value
+                    CheckDimensionExistence(dimensionAtObservation, dataStructure);
+                }
+            }
+            else
+            {
+                this.DimensionAtObservation = GetDimensionAtObservationLevel(dataStructure);
+            }
+
+            this._hasExplicitMeasures = hasExplicitMeasures;
+
+            if (queryDetail != null)
+            {
+                this._queryDetail = queryDetail;
+            }
+            else
+            {
+                this._queryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
+            }
+
+            if (complexDataQuerySelectionGroup != null)
+            {
+                foreach (IComplexDataQuerySelectionGroup cdqsg in complexDataQuerySelectionGroup)
+                {
+                    if (cdqsg != null)
                     {
-					    this._complexDataQuerySelectionGroups.Add(cdqsg);
-				    }
-			    }
-		    }
-		    //perform validation 	
-		    ValidateQuery();
-		    ValidateProvisionAgreement();
-	    }
+                        this._complexDataQuerySelectionGroups.Add(cdqsg);
+                    }
+                }
+            }
 
-	    public ComplexDataQueryImpl(string datasetId, TextSearch datasetIdOperator, 
-                                    ISet<IDataProvider> dataProviders, 
-			                        IDataStructureObject dataStructure, IDataflowObject dataFlow,
-			                        IProvisionAgreementObject provisionAgreement, 
-                                    IList<ITimeRange> lastUpdatedDate,  
-			                        int? maxObs, bool orderAsc, int? defaultLimit, 
-                                    ObservationAction obsAction, 
-			                        string dimensionAtObservation, bool hasExplicitMeasures, 
-                                    DataQueryDetail queryDetail,  
-			                        ISet<IComplexDataQuerySelection> complexSelections, 
-			                        DateTime dateFrom, OrderedOperator dateFromOperator, 
-                                    DateTime dateTo,  OrderedOperator dateToOperator, 
-                                    ISet<IComplexComponentValue> primaryMeasureValues)
+            // perform validation 	
+            ValidateQuery();
+            ValidateProvisionAgreement();
+        }
+
+        public ComplexDataQueryImpl(
+            string datasetId, 
+            TextSearch datasetIdOperator, 
+            ISet<IDataProvider> dataProviders, 
+            IDataStructureObject dataStructure, 
+            IDataflowObject dataFlow, 
+            IProvisionAgreementObject provisionAgreement, 
+            IList<ITimeRange> lastUpdatedDate, 
+            int? maxObs, 
+            bool orderAsc, 
+            int? defaultLimit, 
+            ObservationAction obsAction, 
+            string dimensionAtObservation, 
+            bool hasExplicitMeasures, 
+            DataQueryDetail queryDetail, 
+            ISet<IComplexDataQuerySelection> complexSelections, 
+            DateTime dateFrom, 
+            OrderedOperator dateFromOperator, 
+            DateTime dateTo, 
+            OrderedOperator dateToOperator, 
+            ISet<IComplexComponentValue> primaryMeasureValues)
         {
-		    this._datasetId = datasetId;
-		    if (datasetIdOperator != null) 
+            this._datasetId = datasetId;
+            if (datasetIdOperator != null)
             {
-			    this._datasetIdOperator = datasetIdOperator;
-		    }
-		    else 
-            {
-			    this._datasetIdOperator = TextSearch.GetFromEnum(TextSearchEnumType.Equal);
-		    }
-		
-		    if (dataProviders != null) 
-            {
-			    this._dataProviders = new HashSet<IDataProvider>(dataProviders);
-		    }
-
-		    if (lastUpdatedDate != null) 
-            {
-			    this._lastUpdatedDate = new List<ITimeRange>(lastUpdatedDate);
-		    }
-		
-
-		    this.DimensionAtObservation = dimensionAtObservation;
-		    base.DataStructure = dataStructure;
-		    base.Dataflow = dataFlow;
-		    this._provisionAgreement = provisionAgreement;
-
-		    if (orderAsc) 
-            {
-			    base.FirstNObservations = maxObs;
-		    }
-		    else 
-            {
-			    base.LastNObservations = maxObs;
-		    }
-
-		    this._defaultLimit = defaultLimit;
-
-		    if (obsAction != null)
-			    this._obsAction = obsAction;
-		    else 
-			    this._obsAction = ObservationAction.GetFromEnum(ObservationActionEnumType.Active);
-
-		    if (dimensionAtObservation != null)
-            {
-			    //the values: 'AllDimensions' and 'TIME_PERIOD' are valid values.
-			    if ( dimensionAtObservation.Equals(_allDimensions) || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
-                {
-				    this.DimensionAtObservation = dimensionAtObservation; 
-			    }
-			    else 
-                {
-				    //check if the value is a dimension Value
-				    CheckDimensionExistence(dimensionAtObservation, dataStructure);
-			    }
-		    } else 
-            {
-			    this.DimensionAtObservation = GetDimensionAtObservationLevel(dataStructure);
-		    }
-		
-		    this._hasExplicitMeasures = hasExplicitMeasures;
-		    if (queryDetail!=null) {
-			    this._queryDetail = queryDetail;
-		    }
-		    else 
-            {
-			    this._queryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
-		    }
-
-		    if(ObjectUtil.ValidCollection(complexSelections) || dateFrom != null || dateTo != null) 
-            {
-			    ISdmxDate sdmxDateFrom = null;
-			    if(dateFrom != null) 
-                {
-				    sdmxDateFrom = new SdmxDateCore(dateFrom, TimeFormatEnumType.Date);
-			    }
-
-			    ISdmxDate sdmxDateTo = null;
-			    if(dateFrom != null)
-                {
-				    sdmxDateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.Date);
-			    }
-			    this._complexDataQuerySelectionGroups.Add(new ComplexDataQuerySelectionGroupImpl(complexSelections, sdmxDateFrom, dateFromOperator, sdmxDateTo,  dateToOperator, primaryMeasureValues));
-		    }
-
-		    //perform validation 	
-		    ValidateQuery();	
-		    ValidateProvisionAgreement();
-	    }
-
-	    public ComplexDataQueryImpl(string datasetId, TextSearch datasetIdOperator, 
-                                    ISet<IDataProvider> dataProviders, 
-			                        IDataStructureObject dataStructure, IDataflowObject dataFlow,
-			                        IProvisionAgreementObject provisionAgreement, 
-                                    IList<ITimeRange> lastUpdatedDate,  
-			                        int? firstNObs, int? lastNObs, int? defaultLimit, 
-                                    ObservationAction obsAction, string dimensionAtObservation,
-			                        bool hasExplicitMeasures, DataQueryDetail queryDetail, 
-                                    ISet<IComplexDataQuerySelection> complexSelections, 
-			                        DateTime dateFrom, OrderedOperator dateFromOperator, 
-                                    DateTime dateTo,  OrderedOperator dateToOperator,
-                                    ISet<IComplexComponentValue> primaryMeasureValues)
-        {
-		    this._datasetId = datasetId;
-		    if (datasetIdOperator != null)
-			    this._datasetIdOperator = datasetIdOperator;
-		    else
-			    this._datasetIdOperator = TextSearch.GetFromEnum(TextSearchEnumType.Equal);
-
-		    this._dataProviders = dataProviders;
-		    base.DataStructure = dataStructure;
-		    base.Dataflow = dataFlow;
-		    this._provisionAgreement = provisionAgreement;
-		    this._lastUpdatedDate = lastUpdatedDate;
-		    base.FirstNObservations = firstNObs;
-		    base.LastNObservations = lastNObs;
-		    this._defaultLimit = defaultLimit;
-
-		    if (obsAction != null)
-			    this._obsAction = obsAction;
-		    else 
-			    this._obsAction = ObservationAction.GetFromEnum(ObservationActionEnumType.Active);
-
-		    this.DimensionAtObservation = dimensionAtObservation;
-		    if (dimensionAtObservation != null)
-            {
-			    //the values: 'AllDimensions' and 'TIME_PERIOD' are valid values.
-			    if (dimensionAtObservation.Equals(_allDimensions) || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
-				    this.DimensionAtObservation = dimensionAtObservation;
-			    else//check if the value is a dimension Value
-				    CheckDimensionExistence(dimensionAtObservation, dataStructure);
-		    }
+                this._datasetIdOperator = datasetIdOperator;
+            }
             else
             {
-			    this.DimensionAtObservation = GetDimensionAtObservationLevel(dataStructure);
-		    }
-		
-		    this._hasExplicitMeasures = hasExplicitMeasures;
-		    if (queryDetail != null)
-			    this._queryDetail = queryDetail;
-		    else
-			    this._queryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
+                this._datasetIdOperator = TextSearch.GetFromEnum(TextSearchEnumType.Equal);
+            }
 
-		    if(ObjectUtil.ValidCollection(complexSelections) || dateFrom != null || dateTo != null) 
+            if (dataProviders != null)
             {
-			    ISdmxDate sdmxDateFrom = null;
-			    if(dateFrom != null) 
+                this._dataProviders = new HashSet<IDataProvider>(dataProviders);
+            }
+
+            if (lastUpdatedDate != null)
+            {
+                this._lastUpdatedDate = new List<ITimeRange>(lastUpdatedDate);
+            }
+
+            this.DimensionAtObservation = dimensionAtObservation;
+            this.DataStructure = dataStructure;
+            this.Dataflow = dataFlow;
+            this._provisionAgreement = provisionAgreement;
+
+            if (orderAsc)
+            {
+                this.FirstNObservations = maxObs;
+            }
+            else
+            {
+                this.LastNObservations = maxObs;
+            }
+
+            this._defaultLimit = defaultLimit;
+
+            if (obsAction != null)
+            {
+                this._obsAction = obsAction;
+            }
+            else
+            {
+                this._obsAction = ObservationAction.GetFromEnum(ObservationActionEnumType.Active);
+            }
+
+            if (dimensionAtObservation != null)
+            {
+                // the values: 'AllDimensions' and 'TIME_PERIOD' are valid values.
+                if (dimensionAtObservation.Equals(_allDimensions)
+                    || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
                 {
-				    sdmxDateFrom = new SdmxDateCore(dateFrom, TimeFormatEnumType.Date);
-			    }
-			    ISdmxDate sdmxDateTo = null;
-			    if(dateFrom != null) {
-				    sdmxDateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.Date);
-			    }
-			    this._complexDataQuerySelectionGroups.Add(new ComplexDataQuerySelectionGroupImpl(complexSelections, sdmxDateFrom, dateFromOperator, sdmxDateTo,  dateToOperator, primaryMeasureValues));
-		    }
+                    this.DimensionAtObservation = dimensionAtObservation;
+                }
+                else
+                {
+                    // check if the value is a dimension Value
+                    CheckDimensionExistence(dimensionAtObservation, dataStructure);
+                }
+            }
+            else
+            {
+                this.DimensionAtObservation = GetDimensionAtObservationLevel(dataStructure);
+            }
 
-		    //perform validation 	
-		    ValidateQuery();
-		    ValidateProvisionAgreement();
-	    }
+            this._hasExplicitMeasures = hasExplicitMeasures;
+            if (queryDetail != null)
+            {
+                this._queryDetail = queryDetail;
+            }
+            else
+            {
+                this._queryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
+            }
 
-        #endregion
+            if (ObjectUtil.ValidCollection(complexSelections) || dateFrom != null || dateTo != null)
+            {
+                ISdmxDate sdmxDateFrom = null;
+                if (dateFrom != null)
+                {
+                    sdmxDateFrom = new SdmxDateCore(dateFrom, TimeFormatEnumType.Date);
+                }
 
+                ISdmxDate sdmxDateTo = null;
+                if (dateFrom != null)
+                {
+                    sdmxDateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.Date);
+                }
 
-        #region Public Methods and Operators
+                this._complexDataQuerySelectionGroups.Add(
+                    new ComplexDataQuerySelectionGroupImpl(
+                        complexSelections, 
+                        sdmxDateFrom, 
+                        dateFromOperator, 
+                        sdmxDateTo, 
+                        dateToOperator, 
+                        primaryMeasureValues));
+            }
+
+            // perform validation 	
+            ValidateQuery();
+            ValidateProvisionAgreement();
+        }
+
+        public ComplexDataQueryImpl(
+            string datasetId, 
+            TextSearch datasetIdOperator, 
+            ISet<IDataProvider> dataProviders, 
+            IDataStructureObject dataStructure, 
+            IDataflowObject dataFlow, 
+            IProvisionAgreementObject provisionAgreement, 
+            IList<ITimeRange> lastUpdatedDate, 
+            int? firstNObs, 
+            int? lastNObs, 
+            int? defaultLimit, 
+            ObservationAction obsAction, 
+            string dimensionAtObservation, 
+            bool hasExplicitMeasures, 
+            DataQueryDetail queryDetail, 
+            ISet<IComplexDataQuerySelection> complexSelections, 
+            DateTime dateFrom, 
+            OrderedOperator dateFromOperator, 
+            DateTime dateTo, 
+            OrderedOperator dateToOperator, 
+            ISet<IComplexComponentValue> primaryMeasureValues)
+        {
+            this._datasetId = datasetId;
+            if (datasetIdOperator != null)
+            {
+                this._datasetIdOperator = datasetIdOperator;
+            }
+            else
+            {
+                this._datasetIdOperator = TextSearch.GetFromEnum(TextSearchEnumType.Equal);
+            }
+
+            this._dataProviders = dataProviders;
+            this.DataStructure = dataStructure;
+            this.Dataflow = dataFlow;
+            this._provisionAgreement = provisionAgreement;
+            this._lastUpdatedDate = lastUpdatedDate;
+            this.FirstNObservations = firstNObs;
+            this.LastNObservations = lastNObs;
+            this._defaultLimit = defaultLimit;
+
+            if (obsAction != null)
+            {
+                this._obsAction = obsAction;
+            }
+            else
+            {
+                this._obsAction = ObservationAction.GetFromEnum(ObservationActionEnumType.Active);
+            }
+
+            this.DimensionAtObservation = dimensionAtObservation;
+            if (dimensionAtObservation != null)
+            {
+                // the values: 'AllDimensions' and 'TIME_PERIOD' are valid values.
+                if (dimensionAtObservation.Equals(_allDimensions)
+                    || dimensionAtObservation.Equals(DimensionAtObservationEnumType.Time.ToString()))
+                {
+                    this.DimensionAtObservation = dimensionAtObservation;
+                }
+                else
+                {
+                    // check if the value is a dimension Value
+                    CheckDimensionExistence(dimensionAtObservation, dataStructure);
+                }
+            }
+            else
+            {
+                this.DimensionAtObservation = GetDimensionAtObservationLevel(dataStructure);
+            }
+
+            this._hasExplicitMeasures = hasExplicitMeasures;
+            if (queryDetail != null)
+            {
+                this._queryDetail = queryDetail;
+            }
+            else
+            {
+                this._queryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
+            }
+
+            if (ObjectUtil.ValidCollection(complexSelections) || dateFrom != null || dateTo != null)
+            {
+                ISdmxDate sdmxDateFrom = null;
+                if (dateFrom != null)
+                {
+                    sdmxDateFrom = new SdmxDateCore(dateFrom, TimeFormatEnumType.Date);
+                }
+
+                ISdmxDate sdmxDateTo = null;
+                if (dateFrom != null)
+                {
+                    sdmxDateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.Date);
+                }
+
+                this._complexDataQuerySelectionGroups.Add(
+                    new ComplexDataQuerySelectionGroupImpl(
+                        complexSelections, 
+                        sdmxDateFrom, 
+                        dateFromOperator, 
+                        sdmxDateTo, 
+                        dateToOperator, 
+                        primaryMeasureValues));
+            }
+
+            // perform validation 	
+            ValidateQuery();
+            ValidateProvisionAgreement();
+        }
+
+        public ISet<IDataProvider> DataProvider
+        {
+            get
+            {
+                return new HashSet<IDataProvider>(_dataProviders);
+            }
+        }
+
+        public DataQueryDetail DataQueryDetail
+        {
+            get
+            {
+                return this._queryDetail;
+            }
+        }
+
+        public string DatasetId
+        {
+            get
+            {
+                return _datasetId;
+            }
+        }
+
+        public TextSearch DatasetIdOperator
+        {
+            get
+            {
+                return _datasetIdOperator;
+            }
+        }
+
+        public int? DefaultLimit
+        {
+            get
+            {
+                return _defaultLimit;
+            }
+        }
+
+        public ObservationAction ObservationAction
+        {
+            get
+            {
+                return _obsAction;
+            }
+        }
+
+        public IProvisionAgreementObject ProvisionAgreement
+        {
+            get
+            {
+                return _provisionAgreement;
+            }
+        }
+
+        public IList<IComplexDataQuerySelectionGroup> SelectionGroups
+        {
+            get
+            {
+                return new List<IComplexDataQuerySelectionGroup>(_complexDataQuerySelectionGroups);
+            }
+        }
+
+        IList<ITimeRange> IComplexDataQuery.LastUpdatedDateTimeRange
+        {
+            get
+            {
+                return new List<ITimeRange>(_lastUpdatedDate);
+            }
+        }
+
+        public void Dispose()
+        {
+        }
+
+        public bool HasExplicitMeasures()
+        {
+            return _hasExplicitMeasures;
+        }
+
+        public bool HasSelections()
+        {
+            return _complexDataQuerySelectionGroups.Count > 0;
+        }
 
         protected override ISet<string> GetQueryComponentIds()
         {
             ISet<string> returnSet = new HashSet<string>();
-		    foreach (IComplexDataQuerySelectionGroup dqsg in SelectionGroups)
+            foreach (IComplexDataQuerySelectionGroup dqsg in SelectionGroups)
             {
-			    foreach (IComplexDataQuerySelection dqs in dqsg.Selections) 
+                foreach (IComplexDataQuerySelection dqs in dqsg.Selections)
                 {
-				    returnSet.Add(dqs.ComponentId);
-			    }
-		    }
-		    return returnSet;
+                    returnSet.Add(dqs.ComponentId);
+                }
+            }
+
+            return returnSet;
         }
 
         /**
-	     * It performs validation upon the provision agreement information. If the current dataflow is not referenced
-	     * by the provision agreement then an exception occurs.
-	     */
-	    private void ValidateProvisionAgreement()
-        {
-		    if (_provisionAgreement != null)
-            {
-			    //get the dataflow id, version and agency 
-			    ICrossReference dataflowReference = _provisionAgreement.StructureUseage;
-			    if (dataflowReference == null)
-				    throw new SdmxException("Can not create DataQuery, Dataflow is required",
-                        SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SemanticError));
-			    else
-                {
-				    if (!dataflowReference.MaintainableReference.MaintainableId.Equals(base.Dataflow.Id) 
-                            || !dataflowReference.MaintainableReference.Version.Equals(base.Dataflow.Version)
-                            || !dataflowReference.MaintainableReference.AgencyId.Equals(base.Dataflow.AgencyId))
-                    {
-					    throw new SdmxException("Can not create DataQuery, Dataflow provided is not referenced by the Provision Agreement",
-                            SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SemanticError));				
-				    }
-			    }
-
-		    }		
-	    }
-
-	    /**
 	     * It checks for the existence of the provided dimensionAtObs in the data structure definition.
 	     * If it is not included an error is thrown.
 	     * @param dimensionAtObs
 	     * @param dataStructure
 	     */
-	    private void CheckDimensionExistence(string dimensionAtObs, IDataStructureObject dataStructure) 
+        private void CheckDimensionExistence(string dimensionAtObs, IDataStructureObject dataStructure)
         {
-		    IDimension dimension = dataStructure.GetDimension(dimensionAtObs);
-	        if (dimension == null)
-	        {
+            IDimension dimension = dataStructure.GetDimension(dimensionAtObs);
+            if (dimension == null)
+            {
                 // Changed from ArgumentException in order for Web Service to produce the correct error (semantic).
                 // This is different than in SdmxSource Java where it throws the equivalent of ArgumentException. 
-	            throw new SdmxSemmanticException("Can not create DataQuery, The dimension at observation is not included in the Dimension list of the DSD ");
-	        }
+                throw new SdmxSemmanticException(
+                    "Can not create DataQuery, The dimension at observation is not included in the Dimension list of the DSD ");
+            }
         }
 
         /**
@@ -600,90 +747,51 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
 	     * @param dataStructure
 	     * @return
 	     */
-	    private string GetDimensionAtObservationLevel(IDataStructureObject dataStructure) 
+        private string GetDimensionAtObservationLevel(IDataStructureObject dataStructure)
         {
             //// Change from the SdmxSource Java. 
             //// MAT-675 : Not all DSD have either time or measure dimension. The standard says in that case 
             //// use all (flat).
-		    if (dataStructure.TimeDimension != null)
+            if (dataStructure.TimeDimension != null)
+            {
                 return Api.Constants.DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.Time).Value;
+            }
 
-	        var measureDimension = dataStructure.GetDimensions(SdmxStructureEnumType.MeasureDimension).FirstOrDefault();
-	        if (measureDimension != null)
-	        {
-	            return measureDimension.Id;
-	        }
+            var measureDimension = dataStructure.GetDimensions(SdmxStructureEnumType.MeasureDimension).FirstOrDefault();
+            if (measureDimension != null)
+            {
+                return measureDimension.Id;
+            }
 
-	        return Api.Constants.DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value;
+            return Api.Constants.DimensionAtObservation.GetFromEnum(DimensionAtObservationEnumType.All).Value;
         }
 
-        #endregion
-
-        #region Public Properties
-
-        public int?  DefaultLimit
+        /**
+	     * It performs validation upon the provision agreement information. If the current dataflow is not referenced
+	     * by the provision agreement then an exception occurs.
+	     */
+        private void ValidateProvisionAgreement()
         {
-	        get { return _defaultLimit; }
+            if (_provisionAgreement != null)
+            {
+                // get the dataflow id, version and agency 
+                ICrossReference dataflowReference = _provisionAgreement.StructureUseage;
+                if (dataflowReference == null)
+                {
+                    throw new SdmxException(
+                        "Can not create DataQuery, Dataflow is required", 
+                        SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SemanticError));
+                }
+
+                if (!dataflowReference.MaintainableReference.MaintainableId.Equals(this.Dataflow.Id)
+                    || !dataflowReference.MaintainableReference.Version.Equals(this.Dataflow.Version)
+                    || !dataflowReference.MaintainableReference.AgencyId.Equals(this.Dataflow.AgencyId))
+                {
+                    throw new SdmxException(
+                        "Can not create DataQuery, Dataflow provided is not referenced by the Provision Agreement", 
+                        SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.SemanticError));
+                }
+            }
         }
-
-        public ObservationAction  ObservationAction
-        {
-	        get { return _obsAction; }
-        }
-
-        public bool  HasExplicitMeasures()
-        {
- 	        return _hasExplicitMeasures;
-        }
-
-        public string  DatasetId
-        {
-	        get { return _datasetId; }
-        }
-
-        public TextSearch  DatasetIdOperator
-        {
-	        get { return _datasetIdOperator; }
-        }
-
-        IList<ITimeRange> IComplexDataQuery.LastUpdatedDateTimeRange
-        {
-            get { return new List<ITimeRange>(_lastUpdatedDate); }
-        }
-
-        public IList<IComplexDataQuerySelectionGroup>  SelectionGroups
-        {
-	        get { return new List<IComplexDataQuerySelectionGroup>(_complexDataQuerySelectionGroups); }
-        }
-
-        public IProvisionAgreementObject  ProvisionAgreement
-        {
-	        get { return _provisionAgreement; }
-        }
-
-        public bool  HasSelections()
-        {
- 	        return _complexDataQuerySelectionGroups.Count > 0;
-        }
-
-        public ISet<IDataProvider>  DataProvider
-        {
-            get { return new HashSet<IDataProvider>(_dataProviders); }
-        }
-
-        public DataQueryDetail DataQueryDetail
-        {
-            get { return this._queryDetail; }
-        }
-
-        #endregion
-
-        #region IDisposable Members
-
-        public void Dispose()
-        {
-        }
-
-        #endregion
     }
 }

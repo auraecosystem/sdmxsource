@@ -1,43 +1,32 @@
 // -----------------------------------------------------------------------
 // <copyright file="HeaderImpl.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 {
     using System;
     using System.Collections.Generic;
-    using System.Globalization;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.message;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message;
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -53,105 +42,99 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
     using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.TextType;
 
     /// <summary>
-    ///   The header impl.
+    ///     The header impl.
     /// </summary>
     [Serializable]
     public class HeaderImpl : IHeader
     {
-        #region Fields
-
         /// <summary>
-        ///   The _additional attribtues.
+        ///     The _additional attribtues.
         /// </summary>
         private readonly IDictionary<string, string> _additionalAttributes;
 
         /// <summary>
-        ///   The _data provider reference.
-        /// </summary>
-        private IStructureReference _dataProviderReference;
-
-        /// <summary>
-        ///   The _dataset action.
-        /// </summary>
-        private DatasetAction _datasetAction;
-
-        /// <summary>
-        ///   The _dataset id.
-        /// </summary>
-        private string _datasetId;
-
-        /// <summary>
-        ///   The _embargo date.
+        ///     The _embargo date.
         /// </summary>
         private readonly DateTime? _embargoDate;
 
         /// <summary>
-        ///   The _extracted.
+        ///     The _extracted.
         /// </summary>
         private readonly DateTime? _extracted;
 
         /// <summary>
-        ///   The _name.
+        ///     The _name.
         /// </summary>
         private readonly IList<ITextTypeWrapper> _name;
 
         /// <summary>
-        ///   The _receiver.
+        ///     The _receiver.
         /// </summary>
         private readonly IList<IParty> _receiver;
 
         /// <summary>
-        ///   The _reporting begin.
-        /// </summary>
-        private DateTime? _reportingBegin;
-
-        /// <summary>
-        ///   The _reporting end.
-        /// </summary>
-        private DateTime? _reportingEnd;
-
-        /// <summary>
-        ///   The _sender.
-        /// </summary>
-        private IParty _sender;
-
-        /// <summary>
-        ///   The _source.
+        ///     The _source.
         /// </summary>
         private readonly IList<ITextTypeWrapper> _source;
 
         /// <summary>
-        ///   The _structure references.
+        ///     The _structure references.
         /// </summary>
         private readonly IList<IDatasetStructureReference> _structureReferences;
 
         /// <summary>
-        ///   The _test.
+        ///     The _data provider reference.
         /// </summary>
-        private bool _test;
+        private IStructureReference _dataProviderReference;
 
         /// <summary>
-        ///   The _id.
+        ///     The _dataset action.
+        /// </summary>
+        private DatasetAction _datasetAction;
+
+        /// <summary>
+        ///     The _dataset id.
+        /// </summary>
+        private string _datasetId;
+
+        /// <summary>
+        ///     The _id.
         /// </summary>
         private string _id;
 
         /// <summary>
-        ///   The _prepared.
+        ///     The _prepared.
         /// </summary>
         private DateTime? _prepared;
 
-        #endregion
-
-        #region Constructors and Destructors
+        /// <summary>
+        ///     The _reporting begin.
+        /// </summary>
+        private DateTime? _reportingBegin;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="HeaderImpl"/> class.
+        ///     The _reporting end.
+        /// </summary>
+        private DateTime? _reportingEnd;
+
+        /// <summary>
+        ///     The _sender.
+        /// </summary>
+        private IParty _sender;
+
+        /// <summary>
+        ///     The _test.
+        /// </summary>
+        private bool _test;
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="HeaderImpl" /> class.
         /// </summary>
         /// <param name="id">
-        /// The id. 
+        ///     The id.
         /// </param>
         /// <param name="senderId">
-        /// The sender id. 
+        ///     The sender id.
         /// </param>
         public HeaderImpl(string id, string senderId)
         {
@@ -166,7 +149,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 throw new ArgumentException("The ID may not be null");
             }
 
-            if (Char.IsDigit(id, 0))
+            if (char.IsDigit(id, 0))
             {
                 throw new ArgumentException("An ID may not start with a digit!");
             }
@@ -181,106 +164,116 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="HeaderImpl"/> class. 
-        ///   Minimal Constructor
+        ///     Initializes a new instance of the <see cref="HeaderImpl" /> class.
+        ///     Minimal Constructor
         /// </summary>
-        /// <param name="id">Id string
+        /// <param name="id">
+        ///     Id string
         /// </param>
-        /// <param name="prepared">DateTime parameter
+        /// <param name="prepared">
+        ///     DateTime parameter
         /// </param>
-        /// <param name="receiver">Reciever list
+        /// <param name="receiver">
+        ///     Reciever list
         /// </param>
-        /// <param name="sender">Sender list
+        /// <param name="sender">
+        ///     Sender list
         /// </param>
-        public HeaderImpl(string id, DateTime prepared, DateTime reportingBegin, DateTime reportingEnd, IList<IParty> receiver, IParty sender
-            , bool isTest)
+        public HeaderImpl(
+            string id, 
+            DateTime prepared, 
+            DateTime reportingBegin, 
+            DateTime reportingEnd, 
+            IList<IParty> receiver, 
+            IParty sender, 
+            bool isTest)
             : this(
-                null,
-                null,
-                null,
-               null,
-                id,
-                null,
-                null,
-                null,
-                prepared,
-                reportingBegin,
-                reportingEnd,
-                null,
-                null,
-                receiver,
-                sender,
+                null, 
+                null, 
+                null, 
+                null, 
+                id, 
+                null, 
+                null, 
+                null, 
+                prepared, 
+                reportingBegin, 
+                reportingEnd, 
+                null, 
+                null, 
+                receiver, 
+                sender, 
                 isTest)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="HeaderImpl"/> class.
+        ///     Initializes a new instance of the <see cref="HeaderImpl" /> class.
         /// </summary>
         /// <param name="additionalAttributes">
-        /// The additional attribtues. 
+        ///     The additional attribtues.
         /// </param>
         /// <param name="structures">
-        /// The structures. 
+        ///     The structures.
         /// </param>
         /// <param name="dataProviderReference">
-        /// The data provider reference. 
+        ///     The data provider reference.
         /// </param>
         /// <param name="datasetAction">
-        /// The dataset action. 
+        ///     The dataset action.
         /// </param>
         /// <param name="id">
-        /// The id. 
+        ///     The id.
         /// </param>
         /// <param name="datasetId">
-        /// The dataset id. 
+        ///     The dataset id.
         /// </param>
         /// <param name="embargoDate">
-        /// The embargo date. 
+        ///     The embargo date.
         /// </param>
         /// <param name="extracted">
-        /// The extracted. 
+        ///     The extracted.
         /// </param>
         /// <param name="prepared">
-        /// The prepared. 
+        ///     The prepared.
         /// </param>
         /// <param name="reportingBegin">
-        /// The reporting begin. 
+        ///     The reporting begin.
         /// </param>
         /// <param name="reportingEnd">
-        /// The reporting end. 
+        ///     The reporting end.
         /// </param>
         /// <param name="name">
-        /// The name. 
+        ///     The name.
         /// </param>
         /// <param name="source">
-        /// The source. 
+        ///     The source.
         /// </param>
         /// <param name="receiver">
-        /// The receiver. 
+        ///     The receiver.
         /// </param>
         /// <param name="sender">
-        /// The sender. 
+        ///     The sender.
         /// </param>
         /// <param name="test">
-        /// The test. 
+        ///     The test.
         /// </param>
         public HeaderImpl(
-            IDictionary<string, string> additionalAttributes,
-            IList<IDatasetStructureReference> structures,
-            IStructureReference dataProviderReference,
-            DatasetAction datasetAction,
-            string id,
-            string datasetId,
-            DateTime? embargoDate,
-            DateTime? extracted,
-            DateTime? prepared,
-            DateTime? reportingBegin,
-            DateTime? reportingEnd,
-            IList<ITextTypeWrapper> name,
-            IList<ITextTypeWrapper> source,
-            IList<IParty> receiver,
-            IParty sender,
+            IDictionary<string, string> additionalAttributes, 
+            IList<IDatasetStructureReference> structures, 
+            IStructureReference dataProviderReference, 
+            DatasetAction datasetAction, 
+            string id, 
+            string datasetId, 
+            DateTime? embargoDate, 
+            DateTime? extracted, 
+            DateTime? prepared, 
+            DateTime? reportingBegin, 
+            DateTime? reportingEnd, 
+            IList<ITextTypeWrapper> name, 
+            IList<ITextTypeWrapper> source, 
+            IList<IParty> receiver, 
+            IParty sender, 
             bool test)
         {
             this._additionalAttributes = new Dictionary<string, string>();
@@ -352,10 +345,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="HeaderImpl"/> class.
+        ///     Initializes a new instance of the <see cref="HeaderImpl" /> class.
         /// </summary>
         /// <param name="headerType">
-        /// The header type. 
+        ///     The header type.
         /// </param>
         public HeaderImpl(GenericMetadataHeaderType headerType)
         {
@@ -460,10 +453,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="HeaderImpl"/> class.
+        ///     Initializes a new instance of the <see cref="HeaderImpl" /> class.
         /// </summary>
         /// <param name="headerType">
-        /// The header type. 
+        ///     The header type.
         /// </param>
         public HeaderImpl(BaseHeaderType headerType)
         {
@@ -571,10 +564,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="HeaderImpl"/> class.
+        ///     Initializes a new instance of the <see cref="HeaderImpl" /> class.
         /// </summary>
         /// <param name="headerType">
-        /// The header type. 
+        ///     The header type.
         /// </param>
         public HeaderImpl(HeaderType headerType)
         {
@@ -590,13 +583,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 switch (headerType.DataSetAction)
                 {
-                    case Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.ActionTypeConstants.Append:
+                    case Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.ActionTypeConstants.Append:
                         this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Append);
                         break;
-                    case Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.ActionTypeConstants.Replace:
+                    case Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.ActionTypeConstants.Replace:
                         this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Replace);
                         break;
-                    case Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.ActionTypeConstants.Delete:
+                    case Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.ActionTypeConstants.Delete:
                         this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Delete);
                         break;
                 }
@@ -611,7 +604,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             if (ObjectUtil.ValidCollection(headerType.Name))
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType tt in headerType.Name)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType tt in headerType.Name)
                 {
                     this._name.Add(new TextTypeWrapperImpl(tt, null));
                 }
@@ -625,7 +618,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             if (ObjectUtil.ValidCollection(headerType.Receiver))
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.message.PartyType party in headerType.Receiver)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.PartyType party in headerType.Receiver)
                 {
                     this._receiver.Add(new PartyCore(party));
                 }
@@ -648,7 +641,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             if (ObjectUtil.ValidCollection(headerType.Source))
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType textType in headerType.Source)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType textType in headerType.Source)
                 {
                     this._source.Add(new TextTypeWrapperImpl(textType, null));
                 }
@@ -672,10 +665,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="HeaderImpl"/> class.
+        ///     Initializes a new instance of the <see cref="HeaderImpl" /> class.
         /// </summary>
         /// <param name="headerType">
-        /// The header type. 
+        ///     The header type.
         /// </param>
         public HeaderImpl(Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.HeaderType headerType)
         {
@@ -689,10 +682,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 switch (headerType.DataSetAction)
                 {
-                    case Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.ActionTypeConstants.Update:
+                    case Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.ActionTypeConstants.Update:
                         this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Replace);
                         break;
-                    case Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.ActionTypeConstants.Delete:
+                    case Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.ActionTypeConstants.Delete:
                         this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Replace);
                         break;
                 }
@@ -707,7 +700,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             if (ObjectUtil.ValidCollection(headerType.Name))
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType tt in headerType.Name)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType tt in headerType.Name)
                 {
                     this._name.Add(new TextTypeWrapperImpl(tt, null));
                 }
@@ -744,7 +737,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             if (ObjectUtil.ValidCollection(headerType.Source))
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.TextType textType in headerType.Source)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType textType in headerType.Source)
                 {
                     this._source.Add(new TextTypeWrapperImpl(textType, null));
                 }
@@ -763,15 +756,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             this.Validate();
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                         ///////////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the action.
+        ///     Gets the action.
         /// </summary>
         public virtual DatasetAction Action
         {
@@ -787,7 +773,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///   Gets the additional attribtues.
+        ///     Gets the additional attribtues.
         /// </summary>
         public virtual IDictionary<string, string> AdditionalAttribtues
         {
@@ -798,7 +784,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///   Gets the data provider reference.
+        ///     Gets the data provider reference.
         /// </summary>
         public virtual IStructureReference DataProviderReference
         {
@@ -813,19 +799,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 {
                     if (value.TargetReference.EnumType != SdmxStructureEnumType.DataProvider)
                     {
-                        throw new SdmxSemmanticException("Header.setDataProviderReference - structure type does not reference a data provider, it references a " + value.TargetReference.StructureType);
+                        throw new SdmxSemmanticException(
+                            "Header.setDataProviderReference - structure type does not reference a data provider, it references a "
+                            + value.TargetReference.StructureType);
                     }
+
                     if (value.TargetUrn == null)
                     {
-                        throw new SdmxSemmanticException("Header.setDataProviderReference - data provider reference incomplete");
+                        throw new SdmxSemmanticException(
+                            "Header.setDataProviderReference - data provider reference incomplete");
                     }
                 }
+
                 this._dataProviderReference = value;
             }
         }
 
         /// <summary>
-        ///   Gets or sets the dataset id.
+        ///     Gets or sets the dataset id.
         /// </summary>
         public virtual string DatasetId
         {
@@ -841,7 +832,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///   Gets the embargo date.
+        ///     Gets the embargo date.
         /// </summary>
         public virtual DateTime? EmbargoDate
         {
@@ -857,7 +848,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///   Gets the extracted.
+        ///     Gets the extracted.
         /// </summary>
         public virtual DateTime? Extracted
         {
@@ -873,7 +864,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///   Gets or sets the id.
+        ///     Gets or sets the id.
         /// </summary>
         public virtual string Id
         {
@@ -881,6 +872,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             {
                 return this._id;
             }
+
             set
             {
                 this._id = value;
@@ -889,7 +881,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///   Gets the name.
+        ///     Gets the name.
         /// </summary>
         public virtual IList<ITextTypeWrapper> Name
         {
@@ -900,7 +892,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///   Gets the prepared.
+        ///     Gets the prepared.
         /// </summary>
         public virtual DateTime? Prepared
         {
@@ -911,7 +903,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///   Gets the receiver.
+        ///     Gets the receiver.
         /// </summary>
         public virtual IList<IParty> Receiver
         {
@@ -922,7 +914,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///   Gets or sets the reporting begin.
+        ///     Gets or sets the reporting begin.
         /// </summary>
         public virtual DateTime? ReportingBegin
         {
@@ -938,7 +930,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///   Gets or sets the reporting end.
+        ///     Gets or sets the reporting end.
         /// </summary>
         public virtual DateTime? ReportingEnd
         {
@@ -951,6 +943,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
                 return null;
             }
+
             set
             {
                 this._reportingEnd = value;
@@ -958,7 +951,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///   Gets or sets the sender.
+        ///     Gets or sets the sender.
         /// </summary>
         public virtual IParty Sender
         {
@@ -975,7 +968,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///   Gets the source.
+        ///     Gets the source.
         /// </summary>
         public virtual IList<ITextTypeWrapper> Source
         {
@@ -986,7 +979,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///   Gets the structures.
+        ///     Gets the structures.
         /// </summary>
         public virtual IList<IDatasetStructureReference> Structures
         {
@@ -997,7 +990,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///   Gets a value indicating whether test.
+        ///     Gets a value indicating whether test.
         /// </summary>
         public virtual bool Test
         {
@@ -1012,58 +1005,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
-        /// <summary>
-        /// The get additional attribtue.
-        /// </summary>
-        /// <param name="headerField">
-        /// The header field. 
-        /// </param>
-        /// <returns>
-        /// The <see cref="string"/> . 
-        /// </returns>
-        public virtual string GetAdditionalAttribtue(string headerField)
+        public void AddName(ITextTypeWrapper name)
         {
-            return this._additionalAttributes[headerField];
-        }
-
-        /// <summary>
-        /// The get structure by id.
-        /// </summary>
-        /// <param name="structureId">
-        /// The structure id. 
-        /// </param>
-        /// <returns>
-        /// The <see cref="IDatasetStructureReference"/> . 
-        /// </returns>
-        public virtual IDatasetStructureReference GetStructureById(string structureId)
-        {
-            foreach (IDatasetStructureReference currentStructure in this._structureReferences)
-            {
-                if (currentStructure.Id.Equals(structureId))
-                {
-                    return currentStructure;
-                }
-            }
-
-            return null;
-        }
-
-        /// <summary>
-        /// The has additional attribtue.
-        /// </summary>
-        /// <param name="headerField">
-        /// The header field. 
-        /// </param>
-        /// <returns>
-        /// The <see cref="bool"/> . 
-        /// </returns>
-        public virtual bool HasAdditionalAttribtue(string headerField)
-        {
-            return this._additionalAttributes.ContainsKey(headerField);
+            this._name.Add(name);
         }
 
         public void AddReciever(IParty recevier)
@@ -1081,18 +1025,58 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             this._structureReferences.Add(datasetStructureReference);
         }
 
-        public void AddName(ITextTypeWrapper name)
+        /// <summary>
+        ///     The get additional attribtue.
+        /// </summary>
+        /// <param name="headerField">
+        ///     The header field.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="string" /> .
+        /// </returns>
+        public virtual string GetAdditionalAttribtue(string headerField)
         {
-            this._name.Add(name);
+            return this._additionalAttributes[headerField];
         }
 
-        #endregion
+        /// <summary>
+        ///     The get structure by id.
+        /// </summary>
+        /// <param name="structureId">
+        ///     The structure id.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="IDatasetStructureReference" /> .
+        /// </returns>
+        public virtual IDatasetStructureReference GetStructureById(string structureId)
+        {
+            foreach (IDatasetStructureReference currentStructure in this._structureReferences)
+            {
+                if (currentStructure.Id.Equals(structureId))
+                {
+                    return currentStructure;
+                }
+            }
 
-        #region Methods
-
+            return null;
+        }
 
         /// <summary>
-        ///   The validate.
+        ///     The has additional attribtue.
+        /// </summary>
+        /// <param name="headerField">
+        ///     The header field.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="bool" /> .
+        /// </returns>
+        public virtual bool HasAdditionalAttribute(string headerField)
+        {
+            return this._additionalAttributes.ContainsKey(headerField);
+        }
+
+        /// <summary>
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
@@ -1116,6 +1100,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             }
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                         ///////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

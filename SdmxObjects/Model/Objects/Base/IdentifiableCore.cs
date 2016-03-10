@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="IdentifiableCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
@@ -35,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using System.Linq;
     using System.Xml.Serialization;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.common;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -53,8 +44,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     [Serializable]
     public abstract class IdentifiableCore : AnnotableCore, IIdentifiableObject
     {
-        #region Fields
-
         /// <summary>
         ///     The _id.
         /// </summary>
@@ -70,22 +59,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         private Uri _urn;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM A NON-IDENTIFIABLE         //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="IdentifiableCore"/> class.
+        ///     Initializes a new instance of the <see cref="IdentifiableCore" /> class.
         /// </summary>
         /// <param name="agencyScheme">
-        /// The agencySchemeMutable.
+        ///     The agencySchemeMutable.
         /// </param>
         protected internal IdentifiableCore(IIdentifiableObject agencyScheme)
             : base(agencyScheme)
@@ -101,13 +79,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////    
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="IdentifiableCore"/> class.
+        ///     Initializes a new instance of the <see cref="IdentifiableCore" /> class.
         /// </summary>
         /// <param name="itemMutableObject">
-        /// The agencySchemeMutable.
+        ///     The agencySchemeMutable.
         /// </param>
         /// <param name="parent">
-        /// The parent.
+        ///     The parent.
         /// </param>
         protected internal IdentifiableCore(IIdentifiableMutableObject itemMutableObject, ISdmxStructure parent)
             : base(itemMutableObject, parent)
@@ -118,16 +96,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="IdentifiableCore"/> class.
+        ///     Initializes a new instance of the <see cref="IdentifiableCore" /> class.
         /// </summary>
         /// <param name="id0">
-        /// The id 0.
+        ///     The id 0.
         /// </param>
         /// <param name="structureType">
-        /// The structure type.
+        ///     The structure type.
         /// </param>
         /// <param name="parent">
-        /// The parent.
+        ///     The parent.
         /// </param>
         protected IdentifiableCore(string id0, SdmxStructureType structureType, ISdmxStructure parent)
             : base(null, structureType, parent)
@@ -152,16 +130,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="IdentifiableCore"/> class.
+        ///     Initializes a new instance of the <see cref="IdentifiableCore" /> class.
         /// </summary>
         /// <param name="createdFrom">
-        /// The created from.
+        ///     The created from.
         /// </param>
         /// <param name="structureType">
-        /// The structure type.
+        ///     The structure type.
         /// </param>
         /// <param name="parent">
-        /// The parent.
+        ///     The parent.
         /// </param>
         protected IdentifiableCore(IdentifiableType createdFrom, SdmxStructureType structureType, ISdmxStructure parent)
             : base(createdFrom, structureType, parent)
@@ -176,27 +154,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="IdentifiableCore"/> class.
+        ///     Initializes a new instance of the <see cref="IdentifiableCore" /> class.
         /// </summary>
         /// <param name="createdFrom">
-        /// The created from.
+        ///     The created from.
         /// </param>
         /// <param name="structureType">
-        /// The structure type.
+        ///     The structure type.
         /// </param>
         /// <param name="id0">
-        /// The id 0.
+        ///     The id 0.
         /// </param>
         /// <param name="uri1">
-        /// The uri 1.
+        ///     The uri 1.
         /// </param>
         /// <param name="annotationsType">
-        /// The annotations type.
+        ///     The annotations type.
         /// </param>
         /// <param name="parent">
-        /// The parent.
+        ///     The parent.
         /// </param>
-        protected IdentifiableCore(IXmlSerializable createdFrom, SdmxStructureType structureType, string id0, Uri uri1, AnnotationsType annotationsType, ISdmxStructure parent)
+        protected IdentifiableCore(
+            IXmlSerializable createdFrom, 
+            SdmxStructureType structureType, 
+            string id0, 
+            Uri uri1, 
+            AnnotationsType annotationsType, 
+            ISdmxStructure parent)
             : base(createdFrom, annotationsType, structureType, parent)
         {
             this._id = id0;
@@ -209,38 +193,39 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="IdentifiableCore"/> class.
+        ///     Initializes a new instance of the <see cref="IdentifiableCore" /> class.
         /// </summary>
         /// <param name="createdFrom">
-        /// The created from.
+        ///     The created from.
         /// </param>
         /// <param name="structureType">
-        /// The structure type.
+        ///     The structure type.
         /// </param>
         /// <param name="id0">
-        /// The id 0.
+        ///     The id 0.
         /// </param>
         /// <param name="uri1">
-        /// The uri 1.
+        ///     The uri 1.
         /// </param>
         /// <param name="annotationsType">
-        /// The annotations type.
+        ///     The annotations type.
         /// </param>
         /// <param name="parent">
-        /// The parent.
+        ///     The parent.
         /// </param>
         protected IdentifiableCore(
-            IXmlSerializable createdFrom, SdmxStructureType structureType, string id0, Uri uri1, Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType annotationsType, ISdmxStructure parent)
+            IXmlSerializable createdFrom, 
+            SdmxStructureType structureType, 
+            string id0, 
+            Uri uri1, 
+            Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType annotationsType, 
+            ISdmxStructure parent)
             : base(createdFrom, annotationsType, structureType, parent)
         {
             this._id = id0;
             this.Uri = uri1;
             this.ValidateIdentifiableAttributes();
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the all text types.
@@ -259,6 +244,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        /// <summary>
+        ///     The as reference.
+        /// </summary>
+        /// <value> The &lt; see cref= &quot; IStructureReference &quot; / &gt; . </value>
+        public virtual IStructureReference AsReference
+        {
+            get
+            {
+                return new StructureReferenceImpl(this);
+            }
+        }
+
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////VALIDATION                             //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -267,22 +264,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     Gets or sets the id.
         /// </summary>
         public virtual string Id
-        {
-            get
-            {
-                return this._id;
-            }
-
-            set
-            {
-                this._id = value;
-            }
-        }
-
-        /// <summary>
-        ///     Gets or sets the original id.
-        /// </summary>
-        protected  string OriginalId
         {
             get
             {
@@ -322,30 +303,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        ///     The as reference.
+        ///     Gets or sets the original id.
         /// </summary>
-        /// <value> The &lt; see cref= &quot; IStructureReference &quot; / &gt; . </value>
-        public virtual IStructureReference AsReference
+        protected string OriginalId
         {
             get
             {
-                return new StructureReferenceImpl(this);
+                return this._id;
+            }
+
+            set
+            {
+                this._id = value;
             }
         }
 
         /// <summary>
-        /// The equals.
+        ///     The equals.
         /// </summary>
         /// <param name="obj">
-        /// The agencySchemeMutable.
+        ///     The agencySchemeMutable.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> .
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool Equals(object obj)
         {
@@ -359,13 +340,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// The get full id path.
+        ///     The get full id path.
         /// </summary>
         /// <param name="includeDifferentTypes">
-        /// The include different types.
+        ///     The include different types.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/> .
+        ///     The <see cref="string" /> .
         /// </returns>
         public virtual string GetFullIdPath(bool includeDifferentTypes)
         {
@@ -398,17 +379,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// Sets the URI from <paramref name="value"/>.
+        ///     Sets the URI from <paramref name="value" />.
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         ///     Cannot create a
-        ///     <see cref="Uri"/>
+        ///     <see cref="Uri" />
         ///     from
-        ///     <paramref name="value"/>
+        ///     <paramref name="value" />
         /// </exception>
         public void SetUri(Uri value)
         {
@@ -416,17 +397,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// Sets the URI from <paramref name="value"/>.
+        ///     Sets the URI from <paramref name="value" />.
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         ///     Cannot create a
-        ///     <see cref="Uri"/>
+        ///     <see cref="Uri" />
         ///     from
-        ///     <paramref name="value"/>
+        ///     <paramref name="value" />
         /// </exception>
         public void SetUri(string value)
         {
@@ -442,7 +423,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
             catch (Exception th)
             {
-                throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Could not create attribute 'uri' with value '{0}'", value), th);
+                throw new SdmxSemmanticException(
+                    string.Format(
+                        CultureInfo.InvariantCulture, 
+                        "Could not create attribute 'uri' with value '{0}'", 
+                        value), 
+                    th);
             }
         }
 
@@ -457,19 +443,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return this.GenerateString();
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The deep equals internal.
+        ///     The deep equals internal.
         /// </summary>
         /// <param name="identifiableObject">
-        /// The agencySchemeMutable.
+        ///     The agencySchemeMutable.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> .
+        ///     The <see cref="bool" /> .
         /// </returns>
         protected internal bool DeepEqualsInternal(IIdentifiableObject identifiableObject, bool includeFinalProperties)
         {
@@ -482,14 +464,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 return false;
             }
+
             if (includeFinalProperties)
             {
-                //If we don't want to test the final properties, then the URI can be ignored, as this can change
+                // If we don't want to test the final properties, then the URI can be ignored, as this can change
                 if (!ObjectUtil.Equivalent(this._uri, identifiableObject.Uri))
                 {
                     return false;
                 }
             }
+
             if (!ObjectUtil.Equivalent(this.Urn, identifiableObject.Urn))
             {
                 return false;
@@ -499,13 +483,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// Returns a list of ids for each identifiable (non-maintainable parent), starting from the top level (index 0 of list) to this level (index 0+X)
+        ///     Returns a list of ids for each identifiable (non-maintainable parent), starting from the top level (index 0 of
+        ///     list) to this level (index 0+X)
         /// </summary>
         /// <param name="includeDifferentTypes">
-        /// The include Different Types.
+        ///     The include Different Types.
         /// </param>
         /// <returns>
-        /// The parent id's.
+        ///     The parent id's.
         /// </returns>
         protected internal virtual IList<string> GetParentIds(bool includeDifferentTypes)
         {
@@ -537,13 +522,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// The validate id.
+        ///     The validate id.
         /// </summary>
         /// <param name="startWithIntAllowed">
-        /// The start with int allowed.
+        ///     The start with int allowed.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         protected internal virtual void ValidateId(bool startWithIntAllowed)
         {
@@ -560,7 +545,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The validate identifiable attributes.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
-        protected virtual internal void ValidateIdentifiableAttributes()
+        protected internal virtual void ValidateIdentifiableAttributes()
         {
             if (this.Parent == null && !this.StructureType.IsMaintainable)
             {
@@ -599,9 +584,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IMaintainableObject maintainableParent = this.MaintainableParent;
             string[] ids = parentIds.ToArray();
 
-            return this.StructureType.GenerateUrn(maintainableParent.AgencyId, maintainableParent.Id, maintainableParent.Version, ids);
+            return this.StructureType.GenerateUrn(
+                maintainableParent.AgencyId, 
+                maintainableParent.Id, 
+                maintainableParent.Version, 
+                ids);
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM A NON-IDENTIFIABLE         //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
     }
 }

@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="OrderedOperator.cs" company="EUROSTAT">
-//   Date Created : 2013-05-17
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
@@ -39,18 +30,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
     #endregion
 
-
     /// <summary>
-    ///     For a 2.1 REST data query, this enum contains a list of the parameters.
+    ///     For a 2.1 REST data query, this enumeration contains a list of the parameters.
     ///     <p />
     ///     Ordered operator; possible options are:
     ///     <ul>
-    ///      <li>greaterthanorequal - The greater than or equal</li>
-    ///      <li>lessthanorequal - The less than or equal</li>
-    ///      <li>greaterthan - The greater than</li>
-    ///      <li>lessthan - The less than</li>
-    ///      <li>equal - The equal</li>
-    ///      <li>notequal - The not equal</li>
+    ///         <li>greater than or equal - The greater than or equal</li>
+    ///         <li>less than or equal - The less than or equal</li>
+    ///         <li>greater than - The greater than</li>
+    ///         <li>less than - The less than</li>
+    ///         <li>equal - The equal</li>
+    ///         <li>not equal - The not equal</li>
     ///     </ul>
     /// </summary>
     public enum OrderedOperatorEnumType
@@ -58,32 +48,32 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Null value; Can be used to check if the value is not set;
         /// </summary>
-        Null = 0,
+        Null = 0, 
 
         /// <summary>
         ///     The greater than or equal
         /// </summary>
-        GreaterThanOrEqual,
+        GreaterThanOrEqual, 
 
         /// <summary>
         ///     The less than or equal
         /// </summary>
-        LessThanOrEqual,
+        LessThanOrEqual, 
 
         /// <summary>
         ///     The greater than
         /// </summary>
-        GreaterThan,
+        GreaterThan, 
 
         /// <summary>
         ///     The less than
         /// </summary>
-        LessThan,
+        LessThan, 
 
         /// <summary>
         ///     The equal
         /// </summary>
-        Equal,
+        Equal, 
 
         /// <summary>
         ///     The not equal
@@ -92,13 +82,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     }
 
     /// <summary>
-    /// The ordered operator
+    ///     The ordered operator
     /// </summary>
     public class OrderedOperator : BaseConstantType<OrderedOperatorEnumType>
     {
-
-        #region Static Fields
-
         /// <summary>
         ///     The _instances.
         /// </summary>
@@ -143,37 +130,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     }
                 };
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
-        ///     The _ordOperator.
+        ///     The ordered Operator.
         /// </summary>
         private readonly string _ordOperator;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="OrderedOperator"/> class.
+        ///     Initializes a new instance of the <see cref="OrderedOperator" /> class.
         /// </summary>
         /// <param name="enumType">
-        /// The enum type
+        ///     The enumeration type
         /// </param>
         /// <param name="ordOperator">
-        /// The ordOperator
+        ///     The ordered Operator
         /// </param>
         private OrderedOperator(OrderedOperatorEnumType enumType, string ordOperator)
             : base(enumType)
         {
             this._ordOperator = ordOperator;
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the instances of <see cref="OrderedOperator" />
@@ -187,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets the ordOperator.
+        ///     Gets the ordered Operator.
         /// </summary>
         public string OrdOperator
         {
@@ -197,28 +172,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Implicit convert the ordered operator
-        /// </summary>
-        /// <param name="enumType">The <c>Enum</c>.</param>
-        /// <returns>The ordered operator</returns>
-        public static implicit operator OrderedOperator(OrderedOperatorEnumType enumType)
-        {
-            return GetFromEnum(enumType);
-        }
-
-        /// <summary>
-        /// Gets the instance of <see cref="OrderedOperator"/> mapped to <paramref name="enumType"/>
+        ///     Gets the instance of <see cref="OrderedOperator" /> mapped to <paramref name="enumType" />
         /// </summary>
         /// <param name="enumType">
-        /// The <c>enum</c> type
+        ///     The <c>enum</c> type
         /// </param>
         /// <returns>
-        /// the instance of <see cref="OrderedOperator"/> mapped to <paramref name="enumType"/>
+        ///     the instance of <see cref="OrderedOperator" /> mapped to <paramref name="enumType" />
         /// </returns>
         public static OrderedOperator GetFromEnum(OrderedOperatorEnumType enumType)
         {
@@ -232,17 +193,23 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
+        ///     Implicit convert the ordered operator
+        /// </summary>
+        /// <param name="enumType">The <c>Enum</c>.</param>
+        /// <returns>The ordered operator</returns>
+        public static implicit operator OrderedOperator(OrderedOperatorEnumType enumType)
+        {
+            return GetFromEnum(enumType);
+        }
+
+        /// <summary>
         /// The parse string.
         /// </summary>
-        /// <param name="value">
-        /// The sring value.
-        /// </param>
+        /// <param name="value">The string value.</param>
         /// <returns>
-        /// The <see cref="OrderedOperator"/> .
+        /// The <see cref="OrderedOperator" /> .
         /// </returns>
-        /// <exception cref="SdmxSemmanticException">
-        /// Throws Validation Exception
-        /// </exception>
+        /// <exception cref="SdmxSemmanticException">Throws Validation Exception</exception>
         public static OrderedOperator ParseString(string value)
         {
             foreach (OrderedOperator currentQueryDetail in Values)
@@ -262,21 +229,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 concat = ", ";
             }
 
-            throw new SdmxSemmanticException("Unknown Parameter " + value + " allowed parameters: " + sb.ToString());
+            throw new SdmxSemmanticException("Unknown Parameter " + value + " allowed parameters: " + sb);
         }
 
         /// <summary>
-        /// Returns a string that represents the current object.
+        ///     Returns a string that represents the current object.
         /// </summary>
         /// <returns>
-        /// A string that represents the current object.
+        ///     A string that represents the current object.
         /// </returns>
         public override string ToString()
         {
             return this._ordOperator;
         }
-
-        #endregion
-
     }
 }

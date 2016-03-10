@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="XmlEmbededResourceResolver.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxSourceUtil.
-// 
-//     SdmxSourceUtil is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxSourceUtil is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.XmlHelper
@@ -36,40 +27,33 @@ namespace Org.Sdmxsource.XmlHelper
     using System.Xml;
 
     /// <summary>
-    /// The xml embeded resource resolver.
+    ///     The xml embeded resource resolver.
     /// </summary>
     public class XmlEmbededResourceResolver : XmlUrlResolver
     {
-        #region Fields
-
         /// <summary>
-        /// The root path
+        ///     The root path
         /// </summary>
         private readonly string _rootDir;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="XmlEmbededResourceResolver"/> class.
+        ///     Initializes a new instance of the <see cref="XmlEmbededResourceResolver" /> class.
         /// </summary>
         /// <param name="rootDir">
-        /// The root namespace for "res://" type Uri 
+        ///     The root namespace for "res://" type Uri
         /// </param>
         public XmlEmbededResourceResolver(string rootDir)
         {
             this._rootDir = rootDir;
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        /// When overridden in a derived class, sets the credentials used to authenticate Web requests.
+        ///     When overridden in a derived class, sets the credentials used to authenticate Web requests.
         /// </summary>
-        /// <returns> An <see cref="T:System.Net.ICredentials" /> object. If this property is not set, the value defaults to null; that is, the XmlResolver has no user credentials. </returns>
+        /// <returns>
+        ///     An <see cref="T:System.Net.ICredentials" /> object. If this property is not set, the value defaults to null;
+        ///     that is, the XmlResolver has no user credentials.
+        /// </returns>
         public override ICredentials Credentials
         {
             set
@@ -78,38 +62,36 @@ namespace Org.Sdmxsource.XmlHelper
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// When overridden in a derived class, maps a URI to an object containing the actual resource.
+        ///     When overridden in a derived class, maps a URI to an object containing the actual resource.
         /// </summary>
         /// <returns>
-        /// A System.IO.Stream object or null if a type other than stream is specified. 
+        ///     A System.IO.Stream object or null if a type other than stream is specified.
         /// </returns>
         /// <param name="absoluteUri">
-        /// The URI returned from <see cref="M:System.Xml.XmlResolver.ResolveUri(System.Uri,System.String)"/> . 
+        ///     The URI returned from <see cref="M:System.Xml.XmlResolver.ResolveUri(System.Uri,System.String)" /> .
         /// </param>
         /// <param name="role">
-        /// The current version1 does not use this parameter when resolving URIs. This is provided for future extensibility purposes. For example, this can be mapped to the xlink:role and used as an implementation specific argument in other scenarios. 
+        ///     The current version1 does not use this parameter when resolving URIs. This is provided for future extensibility
+        ///     purposes. For example, this can be mapped to the xlink:role and used as an implementation specific argument in
+        ///     other scenarios.
         /// </param>
         /// <param name="returnObject">
-        /// The type of object to return. The current version1 only returns System.IO.Stream objects. 
+        ///     The type of object to return. The current version1 only returns System.IO.Stream objects.
         /// </param>
         /// <exception cref="T:System.Xml.XmlException">
-        /// <paramref name="returnObject"/>
-        /// is not a Stream type.
+        ///     <paramref name="returnObject" />
+        ///     is not a Stream type.
         /// </exception>
         /// <exception cref="T:System.UriFormatException">
-        /// The specified URI is not an absolute URI.
+        ///     The specified URI is not an absolute URI.
         /// </exception>
         /// <exception cref="T:System.ArgumentNullException">
-        /// <paramref name="absoluteUri"/>
-        /// is null.
+        ///     <paramref name="absoluteUri" />
+        ///     is null.
         /// </exception>
         /// <exception cref="T:System.Exception">
-        /// There is a runtime error (for example, an interrupted server connection).
+        ///     There is a runtime error (for example, an interrupted server connection).
         /// </exception>
         public override object GetEntity(Uri absoluteUri, string role, Type returnObject)
         {
@@ -121,7 +103,6 @@ namespace Org.Sdmxsource.XmlHelper
             Stream stream;
 
             ////Console.WriteLine("Attempting to retrieve: {0}", absoluteUri);
-
             switch (absoluteUri.Scheme)
             {
                 case "res":
@@ -154,7 +135,5 @@ namespace Org.Sdmxsource.XmlHelper
                     return stream;
             }
         }
-
-        #endregion
     }
 }

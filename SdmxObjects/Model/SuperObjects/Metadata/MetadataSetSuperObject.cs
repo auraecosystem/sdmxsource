@@ -1,90 +1,77 @@
-﻿/*******************************************************************************
- * Copyright (c) 2013 Metadata Technology Ltd.
- *  
- * All rights reserved. This program and the accompanying materials are made 
- * available under the terms of the GNU Lesser General Public License v 3.0 
- * which accompanies this distribution, and is available at
- * http://www.gnu.org/licenses/lgpl.html
- * 
- * This file is part of the SDMX Component Library.
- * 
- * The SDMX Component Library is free software: you can redistribute it and/or 
- * modify it under the terms of the GNU Lesser General Public License as
- * published by the Free Software Foundation, either version 3 of the License,
- * or (at your option) any later version.
- * 
- * The SDMX Component Library is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of 
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser 
- * General Public License for more details.
- * 
- * You should have received a copy of the GNU Lesser General Public License 
- * along with The SDMX Component Library If not, see 
- * http://www.gnu.org/licenses/lgpl.
- * 
- * Contributors:
- * Metadata Technology - initial API and implementation
- ******************************************************************************/
-using System;
-using System.Collections.Generic;
-
-using Org.Sdmxsource.Sdmx.Api.Exception;
-using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-using Org.Sdmxsource.Sdmx.Api.Model.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-
+﻿// -----------------------------------------------------------------------
+// <copyright file="MetadataSetSuperObject.cs" company="EUROSTAT">
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
+// </copyright>
+// -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 {
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Exception;
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+    using Org.Sdmxsource.Sdmx.Api.Model.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+
     /// <summary>
-    /// MetadataSetSuperObject
+    ///     MetadataSetSuperObject
     /// </summary>
     public class MetadataSetSuperObject : SuperObject, IMetadataSetSuperObject
     {
-        #region Fields
-
         /// <summary>
-        /// The metadata structure
+        ///     The built from
         /// </summary>
-        private readonly IMetadataStructureDefinitionObject _metadataStructure;
+        private readonly IMetadataSet _builtFrom;
 
         /// <summary>
-        /// The data provider
+        ///     The data provider
         /// </summary>
         private readonly IDataProvider _dataProvider;
 
         /// <summary>
-        /// The reports
+        ///     The metadata structure
+        /// </summary>
+        private readonly IMetadataStructureDefinitionObject _metadataStructure;
+
+        /// <summary>
+        ///     The reports
         /// </summary>
         private readonly List<IMetadataReportSuperObject> _reports = new List<IMetadataReportSuperObject>();
 
         /// <summary>
-        /// The built from
-        /// </summary>
-        private readonly IMetadataSet _builtFrom;
-        
-        #endregion
-
-        #region Constructors and Destructors
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="MetadataSetSuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="MetadataSetSuperObject" /> class.
         /// </summary>
         /// <param name="builtFrom">The built from.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
-        public MetadataSetSuperObject(IMetadataSet builtFrom,
-                IIdentifiableRetrievalManager retrievalManager)
+        public MetadataSetSuperObject(IMetadataSet builtFrom, IIdentifiableRetrievalManager retrievalManager)
             : base(builtFrom)
         {
             this._builtFrom = builtFrom;
-            _metadataStructure = retrievalManager.GetIdentifiableObject<IMetadataStructureDefinitionObject>(builtFrom.MsdReference);
+            _metadataStructure =
+                retrievalManager.GetIdentifiableObject<IMetadataStructureDefinitionObject>(builtFrom.MsdReference);
             if (builtFrom.DataProviderReference != null)
             {
                 _dataProvider = retrievalManager.GetIdentifiableObject<IDataProvider>(builtFrom.DataProviderReference);
             }
+
             if (builtFrom.Reports != null)
             {
                 foreach (IMetadataReport currentMR in builtFrom.Reports)
@@ -94,16 +81,26 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
                 }
             }
         }
-        
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
-        /// Gets the composite objects.
+        ///     Gets the built from.
         /// </summary>
         /// <value>
-        /// The composite objects.
+        ///     The built from.
+        /// </value>
+        public new IMetadataSet BuiltFrom
+        {
+            get
+            {
+                return _builtFrom;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the composite objects.
+        /// </summary>
+        /// <value>
+        ///     The composite objects.
         /// </value>
         public new ISet<IMaintainableObject> CompositeObjects
         {
@@ -117,6 +114,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
                 {
                     returnSet.Add(_dataProvider.MaintainableParent);
                 }
+
                 if (_reports != null)
                 {
                     foreach (IMetadataReportSuperObject report in _reports)
@@ -127,97 +125,110 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
                         }
                     }
                 }
+
                 return returnSet;
             }
         }
 
         /// <summary>
-        /// Gets the built from.
-        /// </summary>
-        /// <value>
-        /// The built from.
-        /// </value>
-        public new IMetadataSet BuiltFrom
-        {
-            get { return _builtFrom; }
-        }
-
-        /// <summary>
-        /// Gets DataProvider
+        ///     Gets DataProvider
         /// </summary>
         public IDataProvider DataProvider
         {
-            get { return _dataProvider; }
+            get
+            {
+                return _dataProvider;
+            }
         }
 
         /// <summary>
-        /// Gets  the metadata structure that defines the structure of this metadata set.
-        /// Mandatory
+        ///     Gets  the metadata structure that defines the structure of this metadata set.
+        ///     Mandatory
         /// </summary>
         public IMetadataStructureDefinitionObject MetadataStructure
         {
-            get { return _metadataStructure; }
+            get
+            {
+                return _metadataStructure;
+            }
         }
 
         /// <summary>
-        /// Gets the publication period
+        ///     Gets the publication period
         /// </summary>
         public object PublicationPeriod
         {
-            get { return _builtFrom.PublicationPeriod; }
+            get
+            {
+                return _builtFrom.PublicationPeriod;
+            }
         }
 
         /// <summary>
-        /// Gets the four digit ISo 8601 year of publication
+        ///     Gets the four digit ISo 8601 year of publication
         /// </summary>
         public ISdmxDate PublicationYear
         {
-            get { return _builtFrom.PublicationYear; }
+            get
+            {
+                return _builtFrom.PublicationYear;
+            }
         }
 
         /// <summary>
-        /// Gets  the inclusive start time of the data reported in the metadata set
+        ///     Gets  the inclusive start time of the data reported in the metadata set
         /// </summary>
         public ISdmxDate ReportingBeginDate
         {
-            get { return _builtFrom.ReportingBeginDate; }
+            get
+            {
+                return _builtFrom.ReportingBeginDate;
+            }
         }
 
         /// <summary>
-        /// Gets the inclusive end time of the data reported in the metadata set
+        ///     Gets the inclusive end time of the data reported in the metadata set
         /// </summary>
         public ISdmxDate ReportingEndDate
         {
-            get { return _builtFrom.ReportingEndDate; }
+            get
+            {
+                return _builtFrom.ReportingEndDate;
+            }
         }
 
         public IList<IMetadataReportSuperObject> Reports
         {
-            get { return new List<IMetadataReportSuperObject>(_reports); }
+            get
+            {
+                return new List<IMetadataReportSuperObject>(_reports);
+            }
         }
 
         /// <summary>
-        /// Gets the inclusive start time of the validity of the info in the metadata set
+        ///     Gets the inclusive start time of the validity of the info in the metadata set
         /// </summary>
         public ISdmxDate ValidFromDate
         {
-            get { return _builtFrom.ValidFromDate; }
+            get
+            {
+                return _builtFrom.ValidFromDate;
+            }
         }
 
         /// <summary>
-        /// Gets the inclusive end time of the validity of the info in the metadata set
+        ///     Gets the inclusive end time of the validity of the info in the metadata set
         /// </summary>
         public ISdmxDate ValidToDate
         {
-            get { return _builtFrom.ValidToDate; }
+            get
+            {
+                return _builtFrom.ValidToDate;
+            }
         }
-        
-        #endregion
-
-        #region Methods
 
         /// <summary>
-        /// Gets the report structure.
+        ///     Gets the report structure.
         /// </summary>
         /// <param name="currentMR">The current mr.</param>
         /// <param name="reportStructures">The report structures.</param>
@@ -232,8 +243,8 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
                     return currentRS;
                 }
             }
+
             throw new SdmxSemmanticException("Can not find reference to report structure with id " + currentMR.Id);
-        } 
-        #endregion
+        }
     }
 }

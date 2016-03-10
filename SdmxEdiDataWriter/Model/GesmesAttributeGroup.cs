@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="GesmesAttributeGroup.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxEdiParser.
-// 
-//     SdmxEdiParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxEdiParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxEdiParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxEdiDataWriter.Model
@@ -41,8 +32,6 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
     /// </summary>
     internal class GesmesAttributeGroup
     {
-        #region Fields
-
         /// <summary>
         ///     the attribute name and values list
         /// </summary>
@@ -78,18 +67,14 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         /// </summary>
         private readonly int _timePeriodPosition = -1;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="GesmesAttributeGroup"/> class.
+        ///     Initializes a new instance of the <see cref="GesmesAttributeGroup" /> class.
         /// </summary>
         /// <param name="map">
-        /// The map.
+        ///     The map.
         /// </param>
         /// <param name="level">
-        /// The attachment level 
+        ///     The attachment level
         /// </param>
         public GesmesAttributeGroup(GesmesKeyMap map, RelStatus level)
         {
@@ -129,10 +114,6 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
         ///     Gets the attribute name and values list
         /// </summary>
@@ -166,18 +147,14 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Add the attribute with the specified <paramref name="name"/> and <paramref name="value"/>
+        ///     Add the attribute with the specified <paramref name="name" /> and <paramref name="value" />
         /// </summary>
         /// <param name="name">
-        /// The attribute name
+        ///     The attribute name
         /// </param>
         /// <param name="value">
-        /// The attribute value
+        ///     The attribute value
         /// </param>
         public void AddAttributeValue(string name, string value)
         {
@@ -185,13 +162,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         }
 
         /// <summary>
-        /// Add dimension value
+        ///     Add dimension value
         /// </summary>
         /// <param name="dimension">
-        /// The dimension id/conceptRef
+        ///     The dimension id/conceptRef
         /// </param>
         /// <param name="value">
-        /// The dimension value
+        ///     The dimension value
         /// </param>
         public void AddDimensionValue(string dimension, string value)
         {
@@ -203,16 +180,16 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
         }
 
         /// <summary>
-        /// Add <paramref name="timePeriod"/> and <paramref name="timeFormat"/>
+        ///     Add <paramref name="timePeriod" /> and <paramref name="timeFormat" />
         /// </summary>
         /// <param name="timePeriod">
-        /// The TIME PERIOD value
+        ///     The TIME PERIOD value
         /// </param>
         /// <param name="timeFormat">
-        /// The TIME FORMAT value
+        ///     The TIME FORMAT value
         /// </param>
         /// <exception cref="InvalidOperationException">
-        /// AddTimeValue can only be used with Observation level
+        ///     AddTimeValue can only be used with Observation level
         /// </exception>
         public void AddTimeValue(string timePeriod, string timeFormat)
         {
@@ -237,7 +214,5 @@ namespace Estat.Sri.SdmxEdiDataWriter.Model
 
             this._attributeValues.Clear();
         }
-
-        #endregion
     }
 }

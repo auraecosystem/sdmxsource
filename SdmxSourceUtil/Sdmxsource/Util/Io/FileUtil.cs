@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="FileUtil.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxSourceUtil.
-// 
-//     SdmxSourceUtil is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxSourceUtil is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Util.Io
@@ -40,38 +31,32 @@ namespace Org.Sdmxsource.Util.Io
     using log4net;
 
     /// <summary>
-    /// The file util.
+    ///     The file util.
     /// </summary>
     ///// TODO remove the unused methods after the migration of SDMX-RI
     public class FileUtil
     {
-        #region Static Fields
-
         /// <summary>
-        /// The log.
+        ///     The log.
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(FileUtil));
 
         /// <summary>
-        /// The tm p_ fil e_ dir.
+        ///     The tm p_ fil e_ dir.
         /// </summary>
         private static readonly string _tmpFileDir = Path.GetTempPath();
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Copies all of the files in the specified source directory into the specified target directory.
+        ///     Copies all of the files in the specified source directory into the specified target directory.
         /// </summary>
         /// <param name="srcDir">
-        /// The source directory 
+        ///     The source directory
         /// </param>
         /// <param name="targetDir">
-        /// The target directory 
+        ///     The target directory
         /// </param>
         /// <exception cref="IOException">
-        /// If anything goes wrong
+        ///     If anything goes wrong
         /// </exception>
         public static void CopyAllFilesInDir(DirectoryInfo srcDir, DirectoryInfo targetDir)
         {
@@ -109,13 +94,13 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// The copy file.
+        ///     The copy file.
         /// </summary>
         /// <param name="sourceFile">
-        /// The source file. 
+        ///     The source file.
         /// </param>
         /// <param name="destFile">
-        /// The dest file. 
+        ///     The dest file.
         /// </param>
         public static void CopyFile(FileInfo sourceFile, FileInfo destFile)
         {
@@ -129,15 +114,16 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// The count files.
+        ///     The count files.
         /// </summary>
         /// <param name="directory">
-        /// The directory. 
+        ///     The directory.
         /// </param>
         /// <returns>
-        /// The <see cref="int"/> . 
+        ///     The <see cref="int" /> .
         /// </returns>
-        /// <exception cref="ArgumentException">Throws ArgumentException
+        /// <exception cref="ArgumentException">
+        ///     Throws ArgumentException
         /// </exception>
         public static int CountFiles(string directory)
         {
@@ -151,13 +137,16 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Creates the directory (or group of directories) if it does not already exist, if the supplied path is a path to a known file location, then an exception wil be thrown
+        ///     Creates the directory (or group of directories) if it does not already exist, if the supplied path is a path to a
+        ///     known file location, then an exception wil be thrown
         /// </summary>
-        /// <param name="dir">Directory path
+        /// <param name="dir">
+        ///     Directory path
         /// </param>
-        /// <exception cref="ArgumentException">Throws ArgumentException
-        /// <paramref name="dir"/>
-        /// exists already as a file.
+        /// <exception cref="ArgumentException">
+        ///     Throws ArgumentException
+        ///     <paramref name="dir" />
+        ///     exists already as a file.
         /// </exception>
         public static void CreateDirectory(string dir)
         {
@@ -176,10 +165,11 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Creates the specified file if it doesn't exists and creates all of the required sub-directories if they don't exist.
+        ///     Creates the specified file if it doesn't exists and creates all of the required sub-directories if they don't
+        ///     exist.
         /// </summary>
         /// <param name="file">
-        /// The file to create. 
+        ///     The file to create.
         /// </param>
         /// @throw IllegalStateException if the file or parent directories could not be created.
         public static void CreateFile(FileInfo file)
@@ -201,7 +191,8 @@ namespace Org.Sdmxsource.Util.Io
                 {
                     _log.Warn(parentDir, e);
                     throw new InvalidOperationException(
-                        "PRL: Unable to create directory structure: " + parentDir.FullName, e);
+                        "PRL: Unable to create directory structure: " + parentDir.FullName, 
+                        e);
                 }
             }
 
@@ -216,16 +207,16 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Creates a <see cref="FileInfo"/> pointing to a temporary file which is not created.
+        ///     Creates a <see cref="FileInfo" /> pointing to a temporary file which is not created.
         /// </summary>
         /// <param name="prefix">
-        /// The prefix. 
+        ///     The prefix.
         /// </param>
         /// <param name="suffix">
-        /// The suffix. 
+        ///     The suffix.
         /// </param>
         /// <returns>
-        /// The <see cref="FileInfo"/> . 
+        ///     The <see cref="FileInfo" /> .
         /// </returns>
         public static FileInfo CreateTemporaryFile(string prefix, string suffix)
         {
@@ -252,13 +243,13 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// The delete directory.
+        ///     The delete directory.
         /// </summary>
         /// <param name="path">
-        /// The path. 
+        ///     The path.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public static bool DeleteDirectory(string path)
         {
@@ -266,13 +257,13 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// The delete directory.
+        ///     The delete directory.
         /// </summary>
         /// <param name="path">
-        /// The path. 
+        ///     The path.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public static bool DeleteDirectory(DirectoryInfo path)
         {
@@ -307,13 +298,13 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// The delete file.
+        ///     The delete file.
         /// </summary>
         /// <param name="filePath">
-        /// The file path. 
+        ///     The file path.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public static bool DeleteFile(string filePath)
         {
@@ -322,13 +313,13 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// The delete file.
+        ///     The delete file.
         /// </summary>
         /// <param name="file">
-        /// The file. 
+        ///     The file.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public static bool DeleteFile(FileInfo file)
         {
@@ -345,8 +336,7 @@ namespace Org.Sdmxsource.Util.Io
             catch (IOException e)
             {
                 _log.Warn(
-                    "There is an open handle on the file, and the operating system is Windows XP or earlier. "
-                    + file,
+                    "There is an open handle on the file, and the operating system is Windows XP or earlier. " + file, 
                     e);
             }
             catch (SecurityException e)
@@ -362,12 +352,13 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Deletes all the files in a directory older then a given date
+        ///     Deletes all the files in a directory older then a given date
         /// </summary>
-        /// <param name="directory">Directory path
+        /// <param name="directory">
+        ///     Directory path
         /// </param>
         /// <param name="deleteFilesOlderThen">
-        /// The delete Files Older Then. 
+        ///     The delete Files Older Then.
         /// </param>
         public static void DeleteFilesOlderThen(string directory, DateTime deleteFilesOlderThen)
         {
@@ -394,12 +385,13 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// The delete oldest file.
+        ///     The delete oldest file.
         /// </summary>
         /// <param name="directory">
-        /// The directory. 
+        ///     The directory.
         /// </param>
-        /// <exception cref="ArgumentException">Throws ArgumentException
+        /// <exception cref="ArgumentException">
+        ///     Throws ArgumentException
         /// </exception>
         public static void DeleteOldestFile(string directory)
         {
@@ -434,15 +426,15 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Given a specified directory name, returns a File object representing that directory if the
-        /// specified name is valid. Validity is determined by if the directory already exists, it being a directory
-        /// and it being readable. If the specified directory does not exist, then it is created.
+        ///     Given a specified directory name, returns a File object representing that directory if the
+        ///     specified name is valid. Validity is determined by if the directory already exists, it being a directory
+        ///     and it being readable. If the specified directory does not exist, then it is created.
         /// </summary>
         /// <param name="directoryName">
-        /// The fully-qualified name of the directory 
+        ///     The fully-qualified name of the directory
         /// </param>
         /// <returns>
-        /// A file object representing the directory 
+        ///     A file object representing the directory
         /// </returns>
         public static DirectoryInfo EnsureDirectoryExists(string directoryName)
         {
@@ -483,14 +475,44 @@ namespace Org.Sdmxsource.Util.Io
             ////return f;
         }
 
-
         /// <summary>
-        /// Returns a list of strings - representing all the file and directory names in the given directory
+        ///     returns an array of lines from the file
         /// </summary>
-        /// <param name="directory">Directory path
+        /// <param name="file">
+        ///     The a file.
+        /// </param>
+        /// <param name="charset">
+        ///     The encoding type.
         /// </param>
         /// <returns>
-        /// The list of strings - representing all the file and directory names in the given directory
+        ///     The <see cref="IList<string>"/> .
+        /// </returns>
+        public static IList<string> GetAllLines(FileInfo f, Encoding charset)
+        {
+            IList<string> lines = new List<string>();
+            StreamReader sr = null;
+
+            using (Stream fs = ObtainInputStream(f))
+            {
+                sr = new StreamReader(fs, charset);
+                string line;
+                while ((line = sr.ReadLine()) != null)
+                {
+                    lines.Add(line);
+                }
+            }
+
+            return lines;
+        }
+
+        /// <summary>
+        ///     Returns a list of strings - representing all the file and directory names in the given directory
+        /// </summary>
+        /// <param name="directory">
+        ///     Directory path
+        /// </param>
+        /// <returns>
+        ///     The list of strings - representing all the file and directory names in the given directory
         /// </returns>
         public static string[] GetFileNames(string directory)
         {
@@ -507,13 +529,13 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Returns a list of files for the specified directory
+        ///     Returns a list of files for the specified directory
         /// </summary>
         /// <param name="directory">
-        /// A directory 
+        ///     A directory
         /// </param>
         /// <returns>
-        /// An array of File objects. 
+        ///     An array of File objects.
         /// </returns>
         public static FileInfo[] GetFiles(string directory)
         {
@@ -527,12 +549,13 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Returns the most recent file from a directory
+        ///     Returns the most recent file from a directory
         /// </summary>
-        /// <param name="directory">Directory path
+        /// <param name="directory">
+        ///     Directory path
         /// </param>
         /// <returns>
-        /// The <see cref="FileInfo"/> . 
+        ///     The <see cref="FileInfo" /> .
         /// </returns>
         public static FileInfo GetNewestFile(string directory)
         {
@@ -562,15 +585,16 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// The get output stream.
+        ///     The get output stream.
         /// </summary>
         /// <param name="filePath">
-        /// The file path. 
+        ///     The file path.
         /// </param>
         /// <returns>
-        /// The <see cref="Stream"/> . 
+        ///     The <see cref="Stream" /> .
         /// </returns>
-        /// <exception cref="ArgumentException">Throws ArgumentException
+        /// <exception cref="ArgumentException">
+        ///     Throws ArgumentException
         /// </exception>
         public static Stream GetOutputStream(string filePath)
         {
@@ -584,53 +608,16 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// The read file as stream.
+        ///     The read file as array of bytes.
         /// </summary>
         /// <param name="filePath">
-        /// The file path. 
+        ///     The file path.
         /// </param>
         /// <returns>
-        /// The <see cref="Stream"/> . 
+        ///     The <see cref="byte[]" /> .
         /// </returns>
-        /// <exception cref="ArgumentException">Throws ArgumentException
-        /// </exception>
-        public static Stream ReadFileAsStream(string filePath)
-        {
-            var f = new FileInfo(filePath);
-            if (!f.Exists)
-            {
-                throw new ArgumentException("File not found : " + filePath);
-            }
-
-            return f.OpenRead();
-        }
-
-        /// <summary>
-        /// The read file as string.
-        /// </summary>
-        /// <param name="filePath">
-        /// The file path. 
-        /// </param>
-        /// <returns>
-        /// The <see cref="string"/> . 
-        /// </returns>
-        /// <exception cref="ArgumentException">Throws ArgumentException
-        /// </exception>
-        public static string ReadFileAsString(string filePath)
-        {
-            return Encoding.UTF8.GetString(ReadFileAsBytes(filePath));
-        }
-
-        /// <summary>
-        /// The read file as array of bytes.
-        /// </summary>
-        /// <param name="filePath">
-        /// The file path. 
-        /// </param>
-        /// <returns>
-        /// The <see cref="byte[]"/> . 
-        /// </returns>
-        /// <exception cref="ArgumentException">Throws ArgumentException
+        /// <exception cref="ArgumentException">
+        ///     Throws ArgumentException
         /// </exception>
         public static byte[] ReadFileAsBytes(string filePath)
         {
@@ -653,11 +640,51 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Pause the current thread until the specified file is available for writing to. 
-        /// WARNING it will wait for 5 sec.
+        ///     The read file as stream.
+        /// </summary>
+        /// <param name="filePath">
+        ///     The file path.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="Stream" /> .
+        /// </returns>
+        /// <exception cref="ArgumentException">
+        ///     Throws ArgumentException
+        /// </exception>
+        public static Stream ReadFileAsStream(string filePath)
+        {
+            var f = new FileInfo(filePath);
+            if (!f.Exists)
+            {
+                throw new ArgumentException("File not found : " + filePath);
+            }
+
+            return f.OpenRead();
+        }
+
+        /// <summary>
+        ///     The read file as string.
+        /// </summary>
+        /// <param name="filePath">
+        ///     The file path.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="string" /> .
+        /// </returns>
+        /// <exception cref="ArgumentException">
+        ///     Throws ArgumentException
+        /// </exception>
+        public static string ReadFileAsString(string filePath)
+        {
+            return Encoding.UTF8.GetString(ReadFileAsBytes(filePath));
+        }
+
+        /// <summary>
+        ///     Pause the current thread until the specified file is available for writing to.
+        ///     WARNING it will wait for 5 sec.
         /// </summary>
         /// <param name="file">
-        /// The file 
+        ///     The file
         /// </param>
         /// TODO: Replace
         public static void WaitTillAvailableForWriting(FileInfo file)
@@ -705,18 +732,14 @@ namespace Org.Sdmxsource.Util.Io
             }
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The obtain input stream.
+        ///     The obtain input stream.
         /// </summary>
         /// <param name="file">
-        /// The a file. 
+        ///     The a file.
         /// </param>
         /// <returns>
-        /// The <see cref="Stream"/> . 
+        ///     The <see cref="Stream" /> .
         /// </returns>
         private static Stream ObtainInputStream(FileInfo file)
         {
@@ -763,13 +786,13 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// The read file.
+        ///     The read file.
         /// </summary>
         /// <param name="stream">
-        /// The mask 0. 
+        ///     The mask 0.
         /// </param>
         /// <returns>
-        /// The <see cref="long"/> . 
+        ///     The <see cref="long" /> .
         /// </returns>
         private static long ReadFile(Stream stream)
         {
@@ -815,37 +838,5 @@ namespace Org.Sdmxsource.Util.Io
 
             return size;
         }
-
-        /// <summary>
-        /// returns an array of lines from the file
-        /// </summary>
-        /// <param name="file">
-        /// The a file. 
-        /// </param>
-        /// <param name="charset">
-        /// The encoding type. 
-        /// </param>
-        /// <returns>
-        /// The <see cref="IList<string>"/> . 
-        /// </returns>
-        public static IList<string> GetAllLines(FileInfo f, Encoding charset)
-        {
-            IList<string> lines = new List<string>();
-            StreamReader sr = null;
-
-            using (Stream fs = ObtainInputStream(f))
-            {
-                sr = new StreamReader(fs, charset);
-                string line;
-                while ((line = sr.ReadLine()) != null)
-                {
-                    lines.Add(line);
-                }
-            }
-
-            return lines;
-        }
-
-        #endregion
     }
 }

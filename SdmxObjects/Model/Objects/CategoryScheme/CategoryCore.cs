@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="CategoryCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
@@ -40,33 +31,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
     /// <summary>
-    ///   The category core.
+    ///     The category core.
     /// </summary>
     [Serializable]
     public class CategoryCore : ItemCore, ICategoryObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The _categories.
+        ///     The _categories.
         /// </summary>
         private readonly IList<ICategoryObject> _categories;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategoryCore"/> class.
+        ///     Initializes a new instance of the <see cref="CategoryCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="itemMutableObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         public CategoryCore(IIdentifiableObject parent, ICategoryMutableObject itemMutableObject)
             : base(itemMutableObject, parent)
@@ -86,13 +68,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategoryCore"/> class.
+        ///     Initializes a new instance of the <see cref="CategoryCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="category">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         public CategoryCore(IIdentifiableObject parent, CategoryType category)
             : base(category, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Category), parent)
@@ -112,16 +94,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategoryCore"/> class.
+        ///     Initializes a new instance of the <see cref="CategoryCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="category">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         public CategoryCore(
-            IIdentifiableObject parent, Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.CategoryType category)
+            IIdentifiableObject parent, 
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategoryType category)
             : base(
                 category, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Category), 
@@ -135,22 +118,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             this._categories = new List<ICategoryObject>();
             if (category.Category != null)
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.CategoryType currentCat in category.Category)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategoryType currentCat in category.Category)
                 {
                     this._categories.Add(new CategoryCore(this, currentCat));
                 }
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the items.
+        ///     Gets the items.
         /// </summary>
         public virtual IList<ICategoryObject> Items
         {
@@ -160,24 +136,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            
-            if(sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
 
             if (sdmxObject.StructureType == this.StructureType)
             {
@@ -193,20 +167,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             return false;
         }
 
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-	   ////////////COMPOSITES                           //////////////////////////////////////////////////
-	   ///////////////////////////////////////////////////////////////////////////////////////////////////	
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES                           //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////	
 
-       /// <summary>
-       /// The get composites internal.
-       /// </summary>
-       public new ISet<ISdmxObject> GetCompositesInternal()
-       {
-	      ISet<ISdmxObject> composites = base.GetCompositesInternal();
-	      base.AddToCompositeSet(_categories, composites);
-	      return composites;
-	   }
- 
-        #endregion
+        /// <summary>
+        ///     The get composites internal.
+        /// </summary>
+        public new ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(_categories, composites);
+            return composites;
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataAndMetadataSetReferenceCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
@@ -36,39 +27,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///   The data and metadata set reference impl.
+    ///     The data and metadata set reference impl.
     /// </summary>
     public class DataAndMetadataSetReferenceCore : IDataAndMetadataSetReference
     {
-        #region Fields
-
         /// <summary>
-        ///   The _icross reference.
+        ///     The _icross reference.
         /// </summary>
         private readonly ICrossReference _icrossReference;
 
         /// <summary>
-        ///   The _id.
+        ///     The _id.
         /// </summary>
         private readonly string _id;
 
         /// <summary>
-        ///   The _is is data set reference.
+        ///     The _is is data set reference.
         /// </summary>
         private readonly bool _isIsDataSetReference;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataAndMetadataSetReferenceCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataAndMetadataSetReferenceCore" /> class.
         /// </summary>
         /// <param name="mutable">
-        /// The mutable. 
+        ///     The mutable.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public DataAndMetadataSetReferenceCore(IDataAndMetadataSetMutableReference mutable)
         {
@@ -92,22 +77,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataAndMetadataSetReferenceCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataAndMetadataSetReferenceCore" /> class.
         /// </summary>
         /// <param name="crossReference">
-        /// The cross reference. 
+        ///     The cross reference.
         /// </param>
         /// <param name="id1">
-        /// The id 1. 
+        ///     The id 1.
         /// </param>
         /// <param name="isIsDataSetReference2">
-        /// The is is data set reference 2. 
+        ///     The is is data set reference 2.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
-        public DataAndMetadataSetReferenceCore(
-            ICrossReference crossReference, string id1, bool isIsDataSetReference2)
+        public DataAndMetadataSetReferenceCore(ICrossReference crossReference, string id1, bool isIsDataSetReference2)
         {
             this._icrossReference = crossReference;
             this._id = id1;
@@ -124,12 +108,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the data set reference.
+        ///     Gets the data set reference.
         /// </summary>
         public virtual ICrossReference DataSetReference
         {
@@ -140,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        ///   Gets a value indicating whether is data set reference.
+        ///     Gets a value indicating whether is data set reference.
         /// </summary>
         public virtual bool IsDataSetReference
         {
@@ -151,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        ///   Gets the set id.
+        ///     Gets the set id.
         /// </summary>
         public virtual string SetId
         {
@@ -161,12 +141,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        ///   The create mutable instance.
+        ///     The create mutable instance.
         /// </summary>
         /// <returns> The <see cref="IDataAndMetadataSetMutableReference" /> . </returns>
         public virtual IDataAndMetadataSetMutableReference CreateMutableInstance()
@@ -175,13 +151,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        /// The equals.
+        ///     The equals.
         /// </summary>
         /// <param name="obj">
-        /// The obj. 
+        ///     The obj.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool Equals(object obj)
         {
@@ -210,14 +186,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        ///   The get hash code.
+        ///     The get hash code.
         /// </summary>
         /// <returns> The <see cref="int" /> . </returns>
         public override int GetHashCode()
         {
             return (this._icrossReference.TargetUrn + this._id + this._isIsDataSetReference).GetHashCode();
         }
-
-        #endregion
     }
 }

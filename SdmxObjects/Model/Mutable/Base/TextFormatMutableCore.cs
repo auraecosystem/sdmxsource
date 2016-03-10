@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="TextFormatMutableCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
@@ -36,84 +27,78 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     /// <summary>
-    ///   The text format mutable core.
+    ///     The text format mutable core.
     /// </summary>
     [Serializable]
     public class TextFormatMutableCore : MutableCore, ITextFormatMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The decimals.
+        ///     The decimals.
         /// </summary>
         private long? decimals;
 
         /// <summary>
-        ///   The end value.
+        ///     The end value.
         /// </summary>
         private decimal? endValue;
 
         /// <summary>
-        ///   The interval.
+        ///     The interval.
         /// </summary>
         private decimal? interval;
 
         /// <summary>
-        ///   The is multi lingual.
+        ///     The is multi lingual.
         /// </summary>
         private TertiaryBool isMultilingual = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
 
         /// <summary>
-        ///   The is sequence.
+        ///     The is sequence.
         /// </summary>
         private TertiaryBool isSequence = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
 
         /// <summary>
-        ///   The max length.
+        ///     The max length.
         /// </summary>
         private long? maxLength;
 
         /// <summary>
-        ///   The max value.
+        ///     The max value.
         /// </summary>
         private decimal? maxValue;
 
         /// <summary>
-        ///   The min length.
+        ///     The min length.
         /// </summary>
         private long? minLength;
 
         /// <summary>
-        ///   The min value.
+        ///     The min value.
         /// </summary>
         private decimal? minValue;
 
         /// <summary>
-        ///   The pattern.
+        ///     The pattern.
         /// </summary>
         private string pattern;
 
         /// <summary>
-        ///   The start value.
+        ///     The start value.
         /// </summary>
         private decimal? startValue;
 
         /// <summary>
-        ///   The text type.
+        ///     The text type.
         /// </summary>
         private TextType textType;
 
         /// <summary>
-        ///   The time interval.
+        ///     The time interval.
         /// </summary>
         private string timeInterval;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        ///   Initializes a new instance of the <see cref="TextFormatMutableCore" /> class.
+        ///     Initializes a new instance of the <see cref="TextFormatMutableCore" /> class.
         /// </summary>
         public TextFormatMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextFormat))
@@ -121,10 +106,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="TextFormatMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="TextFormatMutableCore" /> class.
         /// </summary>
         /// <param name="textFormat">
-        /// The itxt. 
+        ///     The itxt.
         /// </param>
         public TextFormatMutableCore(ITextFormat textFormat)
             : base(textFormat)
@@ -148,12 +133,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             this.pattern = textFormat.Pattern;
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets or sets the decimals.
+        ///     Gets or sets the decimals.
         /// </summary>
         public virtual long? Decimals
         {
@@ -169,7 +150,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the end value.
+        ///     Gets or sets the end value.
         /// </summary>
         public virtual decimal? EndValue
         {
@@ -185,7 +166,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the interval.
+        ///     Gets or sets the interval.
         /// </summary>
         public virtual decimal? Interval
         {
@@ -201,7 +182,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the max length.
+        ///     Gets or sets the max length.
         /// </summary>
         public virtual long? MaxLength
         {
@@ -217,7 +198,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the max value.
+        ///     Gets or sets the max value.
         /// </summary>
         public virtual decimal? MaxValue
         {
@@ -233,7 +214,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the min length.
+        ///     Gets or sets the min length.
         /// </summary>
         public virtual long? MinLength
         {
@@ -249,7 +230,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the min value.
+        ///     Gets or sets the min value.
         /// </summary>
         public virtual decimal? MinValue
         {
@@ -265,7 +246,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the multi lingual.
+        ///     Gets or sets the multi lingual.
         /// </summary>
         public virtual TertiaryBool Multilingual
         {
@@ -281,7 +262,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the pattern.
+        ///     Gets or sets the pattern.
         /// </summary>
         public virtual string Pattern
         {
@@ -297,7 +278,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the sequence.
+        ///     Gets or sets the sequence.
         /// </summary>
         public virtual TertiaryBool Sequence
         {
@@ -313,7 +294,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the start value.
+        ///     Gets or sets the start value.
         /// </summary>
         public virtual decimal? StartValue
         {
@@ -329,7 +310,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the text type.
+        ///     Gets or sets the text type.
         /// </summary>
         public virtual TextType TextType
         {
@@ -345,7 +326,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///   Gets or sets the time interval.
+        ///     Gets or sets the time interval.
         /// </summary>
         public virtual string TimeInterval
         {
@@ -359,7 +340,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
                 this.timeInterval = value;
             }
         }
-
-        #endregion
     }
 }

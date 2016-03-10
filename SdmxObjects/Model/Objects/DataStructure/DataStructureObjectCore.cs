@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataStructureObjectCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
@@ -34,7 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
     using log4net;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -48,81 +39,65 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmxsource.Util;
     using Org.Sdmxsource.Util.Extensions;
 
-    using GroupType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.GroupType;
+    using GroupType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.GroupType;
 
     // using System.ComponentModel;
 
     /// <summary>
-    ///   The data structure object core.
+    ///     The data structure object core.
     /// </summary>
     [Serializable]
     public class DataStructureObjectCore : MaintainableObjectCore<IDataStructureObject, IDataStructureMutableObject>, 
                                            IDataStructureObject
     {
-        #region Static Fields
-
         /// <summary>
-        ///   The log.
+        ///     The log.
         /// </summary>
         private static readonly ILog Log = LogManager.GetLogger(typeof(DataStructureObjectCore));
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
-        ///   The _attribtue list.
-        /// </summary>
-        private readonly IAttributeList attributeList;
-
-        /// <summary>
-        ///   The _component id to component.
+        ///     The _component id to component.
         /// </summary>
         private readonly Dictionary<string, IComponent> _componentIdToComponent =
             new Dictionary<string, IComponent>(StringComparer.Ordinal);
 
         /// <summary>
-        ///   The _concept id to component.
+        ///     The _concept id to component.
         /// </summary>
         private readonly Dictionary<string, IComponent> _conceptIdToComponent =
             new Dictionary<string, IComponent>(StringComparer.Ordinal);
 
         /// <summary>
-        ///   The _dimension list.
+        ///     The _dimension list.
         /// </summary>
         private readonly IDimensionList _dimensionList;
 
         /// <summary>
-        ///   The _groups.
+        ///     The _groups.
         /// </summary>
         private readonly IList<IGroup> _groups;
 
         /// <summary>
-        ///   The _measure list.
+        ///     The _measure list.
         /// </summary>
         private readonly IMeasureList _measureList;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
+        /// <summary>
+        ///     The _attribtue list.
+        /// </summary>
+        private readonly IAttributeList attributeList;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataStructureObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataStructureObjectCore" /> class.
         /// </summary>
         /// <param name="itemMutableObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public DataStructureObjectCore(IDataStructureMutableObject itemMutableObject)
             : base(itemMutableObject)
@@ -189,15 +164,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataStructureObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataStructureObjectCore" /> class.
         /// </summary>
         /// <param name="dataStructure">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public DataStructureObjectCore(DataStructureType dataStructure)
             : base(dataStructure, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd))
@@ -205,12 +181,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             this._groups = new List<IGroup>();
             Log.Debug("Building DataStructureObject from 2.1 SDMX");
             DataStructureComponentsType components = null;
-           
+
             if (dataStructure.DataStructureComponents != null)
             {
-                components = dataStructure.DataStructureComponents.Content;    
+                components = dataStructure.DataStructureComponents.Content;
             }
-            
+
             try
             {
                 if (components != null)
@@ -263,15 +239,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataStructureObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataStructureObjectCore" /> class.
         /// </summary>
         /// <param name="keyFamilyType">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public DataStructureObjectCore(KeyFamilyType keyFamilyType)
             : base(
@@ -348,15 +325,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataStructureObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataStructureObjectCore" /> class.
         /// </summary>
         /// <param name="keyFamilyType">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
-        public DataStructureObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.KeyFamilyType keyFamilyType)
+        public DataStructureObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.KeyFamilyType keyFamilyType)
             : base(
                 keyFamilyType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), 
@@ -370,10 +347,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         {
             this._groups = new List<IGroup>();
             Log.Debug("Building DataStructureObject from 1.0 SDMX");
-            Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.ComponentsType components = keyFamilyType.Components;
+            Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.ComponentsType components = keyFamilyType.Components;
             if (components != null)
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.GroupType currentGroup in components.Group)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.GroupType currentGroup in components.Group)
                 {
                     this._groups.Add(new GroupCore(currentGroup, this));
                 }
@@ -395,7 +372,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
                 this.PopulateComponentDic();
             }
-         
+
             try
             {
                 this.Validate();
@@ -412,16 +389,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataStructureObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataStructureObjectCore" /> class.
         /// </summary>
         /// <param name="agencyScheme">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         private DataStructureObjectCore(IDataStructureObject agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
@@ -430,23 +407,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             Log.Debug("Stub DataStructureObject Built");
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        /// Gets the Urn
-        /// </summary>
-        public sealed override Uri Urn
-        {
-            get
-            {
-                return base.Urn;
-            }
-        }
-
-        /// <summary>
-        ///   Gets the attribtue list.
+        ///     Gets the attribtue list.
         /// </summary>
         public virtual IAttributeList AttributeList
         {
@@ -457,7 +419,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   Gets the attributes.
+        ///     Gets the attributes.
         /// </summary>
         public virtual IList<IAttributeObject> Attributes
         {
@@ -473,7 +435,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// Gets the components
+        ///     Gets the components
         /// </summary>
         public virtual IList<IComponent> Components
         {
@@ -493,7 +455,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///   Gets the cross referenced constrainables.
+        ///     Gets the cross referenced constrainables.
         /// </summary>
         public virtual IList<ICrossReference> CrossReferencedConstrainables
         {
@@ -504,7 +466,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   Gets the dataset attributes.
+        ///     Gets the dataset attributes.
         /// </summary>
         public virtual IList<IAttributeObject> DatasetAttributes
         {
@@ -515,7 +477,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   Gets the dimension group attributes.
+        ///     Gets the dimension group attributes.
         /// </summary>
         public virtual IList<IAttributeObject> DimensionGroupAttributes
         {
@@ -526,7 +488,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   Gets the dimension list.
+        ///     Gets the dimension list.
         /// </summary>
         public virtual IDimensionList DimensionList
         {
@@ -537,7 +499,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   Gets the frequency dimension.
+        ///     Gets the frequency dimension.
         /// </summary>
         public virtual IDimension FrequencyDimension
         {
@@ -556,7 +518,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   Gets the group attributes.
+        ///     Gets the group attributes.
         /// </summary>
         public virtual IList<IAttributeObject> GroupAttributes
         {
@@ -567,7 +529,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   Gets the groups.
+        ///     Gets the groups.
         /// </summary>
         public virtual IList<IGroup> Groups
         {
@@ -578,7 +540,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   Gets the measure list.
+        ///     Gets the measure list.
         /// </summary>
         public virtual IMeasureList MeasureList
         {
@@ -589,7 +551,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   Gets the mutable instance.
+        ///     Gets the mutable instance.
         /// </summary>
         public override IDataStructureMutableObject MutableInstance
         {
@@ -600,7 +562,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   Gets the observation attributes.
+        ///     Gets the observation attributes.
         /// </summary>
         public virtual IList<IAttributeObject> ObservationAttributes
         {
@@ -611,7 +573,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   Gets the primary measure.
+        ///     Gets the primary measure.
         /// </summary>
         public virtual IPrimaryMeasure PrimaryMeasure
         {
@@ -627,7 +589,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   Gets the time dimension.
+        ///     Gets the time dimension.
         /// </summary>
         public virtual IDimension TimeDimension
         {
@@ -645,12 +607,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
         }
 
-        #endregion
-
-        #region Explicit Interface Properties
+        /// <summary>
+        ///     Gets the Urn
+        /// </summary>
+        public override sealed Uri Urn
+        {
+            get
+            {
+                return base.Urn;
+            }
+        }
 
         /// <summary>
-        ///   Gets the mutable instance.
+        ///     Gets the mutable instance.
         /// </summary>
         IMaintainableMutableObject IMaintainableObject.MutableInstance
         {
@@ -660,23 +629,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IDataStructureObject)sdmxObject;
@@ -707,13 +676,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// The get attribute.
+        ///     The get attribute.
         /// </summary>
         /// <param name="id">
-        /// The id. 
+        ///     The id.
         /// </param>
         /// <returns>
-        /// The <see cref="IAttributeObject"/> . 
+        ///     The <see cref="IAttributeObject" /> .
         /// </returns>
         public virtual IAttributeObject GetAttribute(string id)
         {
@@ -732,13 +701,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// The get component.
+        ///     The get component.
         /// </summary>
         /// <param name="id">
-        /// The concept id. 
+        ///     The concept id.
         /// </param>
         /// <returns>
-        /// The <see cref="IComponent"/> . 
+        ///     The <see cref="IComponent" /> .
         /// </returns>
         public IComponent GetComponent(string id)
         {
@@ -752,13 +721,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// The get dimension.
+        ///     The get dimension.
         /// </summary>
         /// <param name="id">
-        /// The concept id. 
+        ///     The concept id.
         /// </param>
         /// <returns>
-        /// The <see cref="IDimension"/> . 
+        ///     The <see cref="IDimension" /> .
         /// </returns>
         public IDimension GetDimension(string id)
         {
@@ -773,13 +742,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// The get dimension group attribute.
+        ///     The get dimension group attribute.
         /// </summary>
         /// <param name="id">
-        /// The concept id. 
+        ///     The concept id.
         /// </param>
         /// <returns>
-        /// The <see cref="IAttributeObject"/> . 
+        ///     The <see cref="IAttributeObject" /> .
         /// </returns>
         public virtual IAttributeObject GetDimensionGroupAttribute(string id)
         {
@@ -787,49 +756,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// The get dimensions.
+        ///     The get dimensions.
         /// </summary>
         /// <param name="includeTypes">
-        /// The include types. 
+        ///     The include types.
         /// </param>
         /// <returns>
-        /// The <see cref="IList{T}"/> . 
+        ///     The <see cref="IList{T}" /> .
         /// </returns>
-       /* public virtual IList<IDimension> GetDimensions(params SdmxStructureType[] includeTypes)
-        {
-            if (this._dimensionList != null)
-            {
-                if (includeTypes == null || includeTypes.Length == 0)
-                {
-                    return this._dimensionList.Dimensions;
-                }
-
-                IList<IDimension> returnList = new List<IDimension>();
-                foreach (IDimension dim in this._dimensionList.Dimensions)
-                {
-                    foreach (SdmxStructureType currentType in includeTypes)
-                    {
-                        if (currentType == dim.StructureType)
-                        {
-                            returnList.Add(dim);
-                        }
-                    }
-                }
-
-                return returnList;
-            }
-
-            return new List<IDimension>();
-        }*/
-
         /// <summary>
-        /// The get dimensions.
+        ///     The get dimensions.
         /// </summary>
         /// <param name="include">
-        /// The include. 
+        ///     The include.
         /// </param>
         /// <returns>
-        /// The <see cref="IList{T}"/> . 
+        ///     The <see cref="IList{T}" /> .
         /// </returns>
         public IList<IDimension> GetDimensions(params SdmxStructureEnumType[] include)
         {
@@ -857,13 +799,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// The get group.
+        ///     The get group.
         /// </summary>
         /// <param name="groupId">
-        /// The group id. 
+        ///     The group id.
         /// </param>
         /// <returns>
-        /// The <see cref="IGroup"/> . 
+        ///     The <see cref="IGroup" /> .
         /// </returns>
         public virtual IGroup GetGroup(string groupId)
         {
@@ -879,13 +821,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// The get group attribute.
+        ///     The get group attribute.
         /// </summary>
         /// <param name="id">
-        /// The concept id. 
+        ///     The concept id.
         /// </param>
         /// <returns>
-        /// The <see cref="IAttributeObject"/> . 
+        ///     The <see cref="IAttributeObject" /> .
         /// </returns>
         public virtual IAttributeObject GetGroupAttribute(string id)
         {
@@ -893,25 +835,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// The get group attributes.
+        ///     The get group attributes.
         /// </summary>
         /// <param name="groupId">
-        /// The group id. 
+        ///     The group id.
         /// </param>
         /// <param name="includeDimensionGroups">
-        /// The include dimension groups. 
+        ///     The include dimension groups.
         /// </param>
         /// <returns>
-        /// The <see cref="IList{T}"/> . 
+        ///     The <see cref="IList{T}" /> .
         /// </returns>
         public virtual IList<IAttributeObject> GetGroupAttributes(string groupId, bool includeDimensionGroups)
         {
             IGroup group = GetGroup(groupId);
             if (group == null)
             {
-                throw new ArgumentNullException("Group not found on Data Structure '" + this.Urn + "' with id: " + groupId);
+                throw new ArgumentNullException(
+                    "Group not found on Data Structure '" + this.Urn + "' with id: " + groupId);
             }
-            
+
             IList<IAttributeObject> allGroupAttributes = this.GroupAttributes;
             IList<IAttributeObject> returnList = new List<IAttributeObject>();
 
@@ -926,28 +869,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
 
-          	foreach(IAttributeObject cuAttributeBean in DimensionGroupAttributes)
+            foreach (IAttributeObject cuAttributeBean in DimensionGroupAttributes)
             {
-		     	IList<string> attrDimRefs = cuAttributeBean.DimensionReferences;
-			    IList<string> grpDimRefs = group.DimensionRefs;
+                IList<string> attrDimRefs = cuAttributeBean.DimensionReferences;
+                IList<string> grpDimRefs = group.DimensionRefs;
 
-			    if(attrDimRefs.ContainsAll(grpDimRefs) && grpDimRefs.ContainsAll(attrDimRefs))
+                if (attrDimRefs.ContainsAll(grpDimRefs) && grpDimRefs.ContainsAll(attrDimRefs))
                 {
-				   returnList.Add(cuAttributeBean);
-			    }
-	    	}
+                    returnList.Add(cuAttributeBean);
+                }
+            }
 
             return returnList;
         }
 
         /// <summary>
-        /// The get observation attribute.
+        ///     The get observation attribute.
         /// </summary>
         /// <param name="id">
-        /// The concept id. 
+        ///     The concept id.
         /// </param>
         /// <returns>
-        /// The <see cref="IAttributeObject"/> . 
+        ///     The <see cref="IAttributeObject" /> .
         /// </returns>
         public virtual IAttributeObject GetObservationAttribute(string id)
         {
@@ -955,13 +898,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// The get observation attributes.
+        ///     The get observation attributes.
         /// </summary>
         /// <param name="crossSectionalConcept">
-        /// The cross sectional concept. 
+        ///     The cross sectional concept.
         /// </param>
         /// <returns>
-        /// The <see cref="IList{T}"/> . 
+        ///     The <see cref="IList{T}" /> .
         /// </returns>
         public virtual IList<IAttributeObject> GetObservationAttributes(string crossSectionalConcept)
         {
@@ -985,13 +928,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// The get series attributes.
+        ///     The get series attributes.
         /// </summary>
         /// <param name="crossSectionalConcept">
-        /// The cross sectional concept. 
+        ///     The cross sectional concept.
         /// </param>
         /// <returns>
-        /// The <see cref="IList{T}"/> . 
+        ///     The <see cref="IList{T}" /> .
         /// </returns>
         public virtual IList<IAttributeObject> GetSeriesAttributes(string crossSectionalConcept)
         {
@@ -1014,16 +957,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// The get stub.
+        ///     The get stub.
         /// </summary>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         /// <returns>
-        /// The <see cref="IDataStructureObject"/> . 
+        ///     The <see cref="IDataStructureObject" /> .
         /// </returns>
         public override IDataStructureObject GetStub(Uri actualLocation, bool isServiceUrl)
         {
@@ -1031,13 +974,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   The has frequency dimension.
+        ///     The has frequency dimension.
         /// </summary>
         /// <returns> The <see cref="bool" /> . </returns>
         public virtual bool HasFrequencyDimension()
         {
-            
-            foreach (IDimension currentDimension in this.GetDimensions(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension).EnumType))
+            foreach (
+                IDimension currentDimension in
+                    this.GetDimensions(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension).EnumType))
             {
                 if (currentDimension.FrequencyDimension)
                 {
@@ -1049,7 +993,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// The is compatible.
+        ///     The is compatible.
         /// </summary>
         /// <param name="schemaVersion">
         /// </param>
@@ -1063,54 +1007,73 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 case SdmxSchemaEnumType.VersionTwo:
                     if (schemaVersion.EnumType == SdmxSchemaEnumType.VersionOne)
                     {
-                        foreach (IComponent currentComponent in GetDimensions(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension).EnumType))
+                        foreach (IComponent currentComponent in
+                            GetDimensions(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension).EnumType))
                         {
-                            if (currentComponent.Representation == null || currentComponent.Representation.Representation == null)
+                            if (currentComponent.Representation == null
+                                || currentComponent.Representation.Representation == null)
                             {
                                 return false;
                             }
                         }
                     }
-                    //Intensionally no break, as version 2.0 compatability checks also apply to version 1.0
 
-                    ISet<String> componentIds = new HashSet<String>();
+                    // Intensionally no break, as version 2.0 compatability checks also apply to version 1.0
+                    ISet<string> componentIds = new HashSet<string>();
                     foreach (IComponent currentComponent in Components)
                     {
-                        if (currentComponent.ConceptRef.TargetReference == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept))
+                        if (currentComponent.ConceptRef.TargetReference
+                            == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept))
                         {
                             string conceptId = currentComponent.ConceptRef.FullId;
                             if (componentIds.Contains(conceptId))
                             {
                                 return false;
                             }
+
                             componentIds.Add(conceptId);
                         }
                     }
+
                     break;
                 case SdmxSchemaEnumType.Edi:
                     break;
             }
+
             return true;
         }
 
-        #endregion
-
-        #region Methods
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES				             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Gets the component with <paramref name="conceptId"/>
+        ///     Gets composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this._groups, composites);
+            this.AddToCompositeSet(this._dimensionList, composites);
+            this.AddToCompositeSet(this.attributeList, composites);
+            this.AddToCompositeSet(this._measureList, composites);
+            return composites;
+        }
+
+        /// <summary>
+        ///     Gets the component with <paramref name="conceptId" />
         /// </summary>
         /// <param name="components">
-        /// The components. 
+        ///     The components.
         /// </param>
         /// <param name="conceptId">
-        /// The concept id. 
+        ///     The concept id.
         /// </param>
         /// <typeparam name="TComponent">
-        /// The component type 
+        ///     The component type
         /// </typeparam>
         /// <returns>
-        /// The <see cref="IComponent"/> . 
+        ///     The <see cref="IComponent" /> .
         /// </returns>
         private static IComponent GetComponent<TComponent>(IList<TComponent> components, string conceptId)
             where TComponent : IComponent
@@ -1129,13 +1092,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// The get attribute.
+        ///     The get attribute.
         /// </summary>
         /// <param name="type">
-        /// The type. 
+        ///     The type.
         /// </param>
         /// <returns>
-        /// The <see cref="IList{T}"/> . 
+        ///     The <see cref="IList{T}" /> .
         /// </returns>
         private IList<IAttributeObject> GetAttribute(AttributeAttachmentLevel type)
         {
@@ -1153,16 +1116,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// The get attribute.
+        ///     The get attribute.
         /// </summary>
         /// <param name="type">
-        /// The type. 
+        ///     The type.
         /// </param>
         /// <param name="conceptId">
-        /// The concept id. 
+        ///     The concept id.
         /// </param>
         /// <returns>
-        /// The <see cref="IAttributeObject"/> . 
+        ///     The <see cref="IAttributeObject" /> .
         /// </returns>
         private IAttributeObject GetAttribute(AttributeAttachmentLevel type, string conceptId)
         {
@@ -1178,16 +1141,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// The i validate unique component.
+        ///     The i validate unique component.
         /// </summary>
         /// <param name="conceptIds">
-        /// The concept ids. 
+        ///     The concept ids.
         /// </param>
         /// <param name="component">
-        /// The component. 
+        ///     The component.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         private void IValidateUniqueComponent(ISet<string> conceptIds, IComponent component)
         {
@@ -1201,8 +1164,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   Populate the <see cref="_componentIdToComponent" /> from <see cref="_dimensionList" />, <see cref="attributeList" /> and <see
-        ///    cref="_measureList" />
+        ///     Populate the <see cref="_componentIdToComponent" /> from <see cref="_dimensionList" />,
+        ///     <see cref="attributeList" /> and
+        ///     <see
+        ///         cref="_measureList" />
         /// </summary>
         private void PopulateComponentDic()
         {
@@ -1225,13 +1190,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// Populate <see cref="_componentIdToComponent"/> from <paramref name="components"/>
+        ///     Populate <see cref="_componentIdToComponent" /> from <paramref name="components" />
         /// </summary>
         /// <param name="components">
-        /// The components. 
+        ///     The components.
         /// </param>
         /// <typeparam name="TComponent">
-        /// The <paramref name="components"/> type 
+        ///     The <paramref name="components" /> type
         /// </typeparam>
         private void PopulateComponentDic<TComponent>(IEnumerable<TComponent> components) where TComponent : IComponent
         {
@@ -1243,14 +1208,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
             if (!this.IsExternalReference.IsTrue)
             {
-                IDictionary<string, IDimension> dimensionMap = new Dictionary<string, IDimension>(StringComparer.Ordinal);
+                IDictionary<string, IDimension> dimensionMap = new Dictionary<string, IDimension>(
+                    StringComparer.Ordinal);
 
                 ISet<string> conceptIds = new HashSet<string>(StringComparer.Ordinal);
                 ISet<int> dimPos = new HashSet<int>();
@@ -1308,7 +1274,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                                     if (timeDimension.Id.Equals(dimensionRef))
                                     {
                                         throw new SdmxSemmanticException(
-                                            ExceptionCode.GroupCannotReferenceTimeDimension, group.Id);
+                                            ExceptionCode.GroupCannotReferenceTimeDimension, 
+                                            group.Id);
                                     }
                                 }
 
@@ -1337,7 +1304,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 else if (!IsExternalReference.IsTrue)
                 {
                     throw new SdmxSemmanticException(
-                        ExceptionCode.ObjectMissingRequiredElement, this.StructureType, "PrimaryMeasure");
+                        ExceptionCode.ObjectMissingRequiredElement, 
+                        this.StructureType, 
+                        "PrimaryMeasure");
                 }
 
                 // VALIDATE ATTRIBUTES
@@ -1349,7 +1318,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                         if (current.AttachmentGroup == null)
                         {
                             throw new SdmxSemmanticException(
-                                ExceptionCode.KeyFamilyGroupAttributeMissingGroupId, current.ToString());
+                                ExceptionCode.KeyFamilyGroupAttributeMissingGroupId, 
+                                current.ToString());
                         }
 
                         if (!groupIds.Contains(current.AttachmentGroup))
@@ -1365,25 +1335,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
         }
 
-      
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
 
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-       ////////////COMPOSITES				             //////////////////////////////////////////////////
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
+        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
 
-       /// <summary>
-       /// Gets composites internal.
-       /// </summary>
-       protected override ISet<ISdmxObject> GetCompositesInternal() 
-       {
-        	ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            base.AddToCompositeSet(this._groups, composites);
-            base.AddToCompositeSet(this._dimensionList, composites);
-            base.AddToCompositeSet(this.attributeList, composites);
-            base.AddToCompositeSet(this._measureList, composites);
-            return composites;
-       }
-
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

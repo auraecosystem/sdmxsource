@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="DimensionListCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
@@ -32,10 +23,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using System;
     using System.Collections.Generic;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
-    using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
@@ -44,36 +34,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmxsource.Util;
 
     using DimensionList = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.DimensionList;
-    using DimensionType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.DimensionType;
+    using DimensionType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.DimensionType;
 
     /// <summary>
-    ///   The dimension list core.
+    ///     The dimension list core.
     /// </summary>
     [Serializable]
     public class DimensionListCore : IdentifiableCore, IDimensionList
     {
-        #region Fields
-
         /// <summary>
-        ///   The dimensions.
+        ///     The dimensions.
         /// </summary>
         private readonly IList<IDimension> dimensions;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS              //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="DimensionListCore"/> class.
+        ///     Initializes a new instance of the <see cref="DimensionListCore" /> class.
         /// </summary>
         /// <param name="itemMutableObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public DimensionListCore(IDimensionListMutableObject itemMutableObject, IDataStructureObject parent)
             : base(itemMutableObject, parent)
@@ -96,16 +77,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DimensionListCore"/> class.
+        ///     Initializes a new instance of the <see cref="DimensionListCore" /> class.
         /// </summary>
         /// <param name="dimensionList">
-        /// The dimension list. 
+        ///     The dimension list.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public DimensionListCore(DimensionListType dimensionList, IMaintainableObject parent)
             : base(dimensionList, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DimensionDescriptor), parent)
@@ -150,15 +131,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DimensionListCore"/> class.
+        ///     Initializes a new instance of the <see cref="DimensionListCore" /> class.
         /// </summary>
         /// <param name="keyFamily">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         public DimensionListCore(KeyFamilyType keyFamily, IMaintainableObject parent)
             : base(
@@ -202,27 +184,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DimensionListCore"/> class.
+        ///     Initializes a new instance of the <see cref="DimensionListCore" /> class.
         /// </summary>
         /// <param name="keyFamily">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public DimensionListCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.KeyFamilyType keyFamily, IMaintainableObject parent)
+            Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.KeyFamilyType keyFamily, 
+            IMaintainableObject parent)
             : base(
                 DimensionList.FixedId, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DimensionDescriptor), 
                 parent)
         {
             this.dimensions = new List<IDimension>();
-            Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.ComponentsType components = keyFamily.Components;
+            Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.ComponentsType components = keyFamily.Components;
             int pos = 1;
             if (components != null)
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.DimensionType currentDimension in
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.DimensionType currentDimension in
                     components.Dimension)
                 {
                     this.dimensions.Add(new DimensionCore(currentDimension, this, pos));
@@ -238,23 +221,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             this.ValidateDimensionList();
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        /// Gets the Urn
-        /// </summary>
-        public sealed override Uri Urn
-        {
-            get
-            {
-                return base.Urn;
-            }
-        }
-
-        /// <summary>
-        ///   Gets the dimensions.
+        ///     Gets the dimensions.
         /// </summary>
         public virtual IList<IDimension> Dimensions
         {
@@ -265,7 +233,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   Gets the id.
+        ///     Gets the id.
         /// </summary>
         public override string Id
         {
@@ -275,26 +243,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Methods and Operators
+        /// <summary>
+        ///     Gets the Urn
+        /// </summary>
+        public override sealed Uri Urn
+        {
+            get
+            {
+                return base.Urn;
+            }
+        }
 
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IDimensionList)sdmxObject;
@@ -309,15 +285,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             return false;
         }
 
-        #endregion
-
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
+        ////////////COMPOSITES				 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
 
         /// <summary>
-        ///   The validate dimension list.
+        ///     Get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(dimensions, composites);
+            return composites;
+        }
+
+        /// <summary>
+        ///     The validate dimension list.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void ValidateDimensionList()
@@ -334,20 +317,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
         }
 
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-       ////////////COMPOSITES				 //////////////////////////////////////////////////
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
 
-       /// <summary>
-       ///   Get composites internal.
-       /// </summary>
-       protected override ISet<ISdmxObject> GetCompositesInternal() 
-       {
-        	ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            base.AddToCompositeSet(dimensions, composites);
-            return composites;
-       }
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS              //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

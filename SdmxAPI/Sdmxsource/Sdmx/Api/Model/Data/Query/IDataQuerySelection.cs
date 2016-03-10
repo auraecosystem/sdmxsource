@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="IDataQuerySelection.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
@@ -40,19 +31,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
     /// </summary>
     public interface IDataQuerySelection
     {
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the component Id that the code selection(s) are for.  
-        /// The component Id is either a referenece to a dimension or an attribute
+        ///     Gets the component Id that the code selection(s) are for.
+        ///     The component Id is either a reference to a dimension or an attribute
         /// </summary>
         /// <value> </value>
         string ComponentId { get; }
 
         /// <summary>
+        ///     Gets a value indicating whether the more then one value exists for this dimension
+        /// </summary>
+        /// <returns>
+        ///     The <see cref="bool" /> .
+        /// </returns>
+        bool HasMultipleValues { get; }
+
+        /// <summary>
         ///     Gets the value of the code that has been selected for the dimension.
         ///     <p />
-        ///     If more then one value exists then calling this method will result in a excpetion.
+        ///     If more then one value exists then calling this method will result in a exception.
         ///     Check that hasMultipleValues() returns false before calling this method
         /// </summary>
         /// <value> </value>
@@ -63,17 +60,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Data.Query
         /// </summary>
         /// <value> </value>
         ISet<string> Values { get; }
-
-        #endregion
-
-     
-        /// <summary>
-        ///     Gets a value indicating whether the more then one value exists for this dimension
-        /// </summary>
-        /// <returns>
-        ///     The <see cref="bool" /> .
-        /// </returns>
-        bool HasMultipleValues { get; }
-
     }
 }

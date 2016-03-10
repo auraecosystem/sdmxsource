@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="ProcessStepCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
@@ -45,65 +36,52 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
     using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
-    ///   The process step core.
+    ///     The process step core.
     /// </summary>
     [Serializable]
     public class ProcessStepCore : NameableCore, IProcessStepObject
     {
-        #region Static Fields
-
         /// <summary>
-        ///   The log.
+        ///     The log.
         /// </summary>
         private static readonly ILog LOG = LogManager.GetLogger(typeof(ProcessStepCore));
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
-        ///   The computation.
+        ///     The computation.
         /// </summary>
         private readonly IComputationObject computation;
 
         /// <summary>
-        ///   The input.
+        ///     The input.
         /// </summary>
         private readonly IList<IInputOutputObject> input;
 
         /// <summary>
-        ///   The output.
+        ///     The output.
         /// </summary>
         private readonly IList<IInputOutputObject> output;
 
         /// <summary>
-        ///   The process steps.
+        ///     The process steps.
         /// </summary>
         private readonly IList<IProcessStepObject> processSteps;
 
         /// <summary>
-        ///   The transitions.
+        ///     The transitions.
         /// </summary>
         private readonly IList<ITransition> transitions;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="ProcessStepCore"/> class.
+        ///     Initializes a new instance of the <see cref="ProcessStepCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="processStepMutableObject">
-        /// The iprocess. 
+        ///     The iprocess.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public ProcessStepCore(IIdentifiableObject parent, IProcessStepMutableObject processStepMutableObject)
             : base(processStepMutableObject, parent)
@@ -164,16 +142,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ProcessStepCore"/> class.
+        ///     Initializes a new instance of the <see cref="ProcessStepCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="process">
-        /// The process. 
+        ///     The process.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public ProcessStepCore(INameableObject parent, ProcessStepType process)
             : base(process, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProcessStep), parent)
@@ -236,19 +214,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ProcessStepCore"/> class.
+        ///     Initializes a new instance of the <see cref="ProcessStepCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="process">
-        /// The process. 
+        ///     The process.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public ProcessStepCore(
-            INameableObject parent, Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.ProcessStepType process)
+            INameableObject parent, 
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ProcessStepType process)
             : base(
                 process, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProcessStep), 
@@ -282,7 +261,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             if (process.ProcessStep != null)
             {
                 foreach (
-                    Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.ProcessStepType processStep in process.ProcessStep)
+                    Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ProcessStepType processStep in process.ProcessStep)
                 {
                     this.processSteps.Add(new ProcessStepCore(this, processStep));
                 }
@@ -290,7 +269,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
 
             if (process.Transition != null)
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.TransitionType trans in process.Transition)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.TransitionType trans in process.Transition)
                 {
                     ITransition transitionCore = new TransitionCore(trans, this);
                     this.transitions.Add(transitionCore);
@@ -307,15 +286,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the all text types.
+        ///     Gets the all text types.
         /// </summary>
         public override IList<ITextTypeWrapper> AllTextTypes
         {
@@ -332,7 +304,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         }
 
         /// <summary>
-        ///   Gets the computation.
+        ///     Gets the computation.
         /// </summary>
         public virtual IComputationObject Computation
         {
@@ -343,7 +315,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         }
 
         /// <summary>
-        ///   Gets the input.
+        ///     Gets the input.
         /// </summary>
         public virtual IList<IInputOutputObject> Input
         {
@@ -354,7 +326,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         }
 
         /// <summary>
-        ///   Gets the output.
+        ///     Gets the output.
         /// </summary>
         public virtual IList<IInputOutputObject> Output
         {
@@ -365,7 +337,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         }
 
         /// <summary>
-        ///   Gets the process steps.
+        ///     Gets the process steps.
         /// </summary>
         public virtual IList<IProcessStepObject> ProcessSteps
         {
@@ -376,7 +348,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         }
 
         /// <summary>
-        ///   Gets the transitions.
+        ///     Gets the transitions.
         /// </summary>
         public virtual IList<ITransition> Transitions
         {
@@ -386,23 +358,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IProcessStepObject)sdmxObject;
@@ -437,15 +409,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             return false;
         }
 
-        #endregion
-
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
+        ////////////COMPOSITES		                     //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
 
         /// <summary>
-        ///   The validate.
+        ///     Get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this.input, composites);
+            this.AddToCompositeSet(this.output, composites);
+            this.AddToCompositeSet(this.transitions, composites);
+            this.AddToCompositeSet(this.processSteps, composites);
+            this.AddToCompositeSet(this.computation, composites);
+            return composites;
+        }
+
+        /// <summary>
+        ///     The validate.
         /// </summary>
         private void Validate()
         {
@@ -453,23 +436,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES		                     //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-       
-        /// <summary>
-        ///   Get composites internal.
-        /// </summary>
-        protected override ISet<ISdmxObject> GetCompositesInternal() 
-        {
-          ISet<ISdmxObject> composites = base.GetCompositesInternal();
-          base.AddToCompositeSet(this.input, composites);
-          base.AddToCompositeSet(this.output, composites);
-          base.AddToCompositeSet(this.transitions, composites);
-          base.AddToCompositeSet(this.processSteps, composites);
-          base.AddToCompositeSet(this.computation, composites);
-          return composites;
-        }
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

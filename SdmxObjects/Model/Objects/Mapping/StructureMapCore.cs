@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="StructureMapCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
@@ -32,7 +23,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using System;
     using System.Collections.Generic;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
@@ -47,41 +38,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using StructureMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.StructureMapType;
 
     /// <summary>
-    ///   The structure map core.
+    ///     The structure map core.
     /// </summary>
     [Serializable]
     public class StructureMapCore : SchemeMapCore, IStructureMapObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The components.
+        ///     The components.
         /// </summary>
         private readonly IList<IComponentMapObject> components;
 
         /// <summary>
-        ///   The extension.
+        ///     The extension.
         /// </summary>
         private readonly bool extension;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureMapCore"/> class.
+        ///     Initializes a new instance of the <see cref="StructureMapCore" /> class.
         /// </summary>
         /// <param name="structMapType">
-        /// The struct map type. 
+        ///     The struct map type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public StructureMapCore(IStructureMapMutableObject structMapType, IStructureSetObject parent)
             : base(structMapType, parent)
@@ -111,16 +93,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureMapCore"/> class.
+        ///     Initializes a new instance of the <see cref="StructureMapCore" /> class.
         /// </summary>
         /// <param name="structMapType">
-        /// The struct map type. 
+        ///     The struct map type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public StructureMapCore(StructureMapType structMapType, IStructureSetObject parent)
             : base(structMapType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureMap), parent)
@@ -152,19 +134,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureMapCore"/> class.
+        ///     Initializes a new instance of the <see cref="StructureMapCore" /> class.
         /// </summary>
         /// <param name="structMapType">
-        /// The struct map type. 
+        ///     The struct map type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public StructureMapCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.StructureMapType structMapType, IStructureSetObject parent)
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.StructureMapType structMapType, 
+            IStructureSetObject parent)
             : base(
                 structMapType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureMap), 
@@ -252,8 +235,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             {
                 if (structMapType.TargetMetadataStructureRef.URN != null)
                 {
-                    this.TargetRef = new CrossReferenceImpl(
-                        this, structMapType.TargetMetadataStructureRef.URN);
+                    this.TargetRef = new CrossReferenceImpl(this, structMapType.TargetMetadataStructureRef.URN);
                 }
                 else
                 {
@@ -275,7 +257,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             // get list of component maps
             if (structMapType.ComponentMap != null)
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.ComponentMapType compMap in
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ComponentMapType compMap in
                     structMapType.ComponentMap)
                 {
                     var componentMapCore = new ComponentMapCore(compMap, this);
@@ -293,12 +275,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the components.
+        ///     Gets the components.
         /// </summary>
         public virtual IList<IComponentMapObject> Components
         {
@@ -309,7 +287,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         }
 
         /// <summary>
-        ///   Gets a value indicating whether extension.
+        ///     Gets a value indicating whether extension.
         /// </summary>
         public virtual bool Extension
         {
@@ -319,26 +297,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IStructureMapObject)sdmxObject;
@@ -358,15 +333,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             return false;
         }
 
-        #endregion
-
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
+        ////////////COMPOSITES		                     //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
 
         /// <summary>
-        ///   The validate.
+        ///     Get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this.components, composites);
+            return composites;
+        }
+
+        /// <summary>
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
@@ -392,16 +374,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         }
 
         /// <summary>
-        /// The verify types.
+        ///     The verify types.
         /// </summary>
         /// <param name="allowedTypes">
-        /// The allowed types. 
+        ///     The allowed types.
         /// </param>
         /// <param name="actualType">
-        /// The actual type. 
+        ///     The actual type.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         private void VerifyTypes(ISet<SdmxStructureType> allowedTypes, SdmxStructureType actualType)
         {
@@ -421,20 +403,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES		                     //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        
-        /// <summary>
-        ///   Get composites internal.
-        /// </summary>
-        protected override ISet<ISdmxObject> GetCompositesInternal()
-        {
-        	ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            base.AddToCompositeSet(this.components, composites);
-            return composites;
-        }
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

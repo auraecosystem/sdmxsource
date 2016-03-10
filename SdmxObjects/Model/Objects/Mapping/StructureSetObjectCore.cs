@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="StructureSetObjectCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
@@ -45,74 +36,58 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
     /// <summary>
-    ///   The structure set object core.
+    ///     The structure set object core.
     /// </summary>
     [Serializable]
     public class StructureSetObjectCore : MaintainableObjectCore<IStructureSetObject, IStructureSetMutableObject>, 
                                           IStructureSetObject
     {
-        #region Static Fields
-
         /// <summary>
-        ///   The log.
+        ///     The log.
         /// </summary>
         private static readonly ILog LOG = LogManager.GetLogger(typeof(StructureSetObjectCore));
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
-        ///   The category scheme map list.
+        ///     The category scheme map list.
         /// </summary>
         private readonly IList<ICategorySchemeMapObject> categorySchemeMapList;
 
         /// <summary>
-        ///   The codelist map list.
+        ///     The codelist map list.
         /// </summary>
         private readonly IList<ICodelistMapObject> codelistMapList;
 
         /// <summary>
-        ///   The concept scheme map list.
+        ///     The concept scheme map list.
         /// </summary>
         private readonly IList<IConceptSchemeMapObject> conceptSchemeMapList;
 
         /// <summary>
-        ///   The organisation scheme map list.
+        ///     The organisation scheme map list.
         /// </summary>
         private readonly IList<IOrganisationSchemeMapObject> organisationSchemeMapList;
 
         /// <summary>
-        ///   The related structures.
+        ///     The related structures.
         /// </summary>
         private readonly IRelatedStructures relatedStructures;
 
         /// <summary>
-        ///   The structure map list.
+        ///     The structure map list.
         /// </summary>
         private readonly IList<IStructureMapObject> structureMapList;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureSetObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="StructureSetObjectCore" /> class.
         /// </summary>
         /// <param name="structureSet">
-        /// The structure set. 
+        ///     The structure set.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public StructureSetObjectCore(IStructureSetMutableObject structureSet)
             : base(structureSet)
@@ -195,15 +170,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureSetObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="StructureSetObjectCore" /> class.
         /// </summary>
         /// <param name="structureSet">
-        /// The structure set. 
+        ///     The structure set.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public StructureSetObjectCore(StructureSetType structureSet)
             : base(structureSet, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureSet))
@@ -296,17 +272,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureSetObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="StructureSetObjectCore" /> class.
         /// </summary>
         /// <param name="structureSet">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
-        public StructureSetObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.StructureSetType structureSet)
+        public StructureSetObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.StructureSetType structureSet)
             : base(
                 structureSet, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureSet), 
@@ -362,7 +339,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 if (structureSet.OrganisationSchemeMap != null)
                 {
                     this.organisationSchemeMapList = new List<IOrganisationSchemeMapObject>();
-                    this.organisationSchemeMapList.Add(new OrganisationSchemeMapCore(structureSet.OrganisationSchemeMap, this));
+                    this.organisationSchemeMapList.Add(
+                        new OrganisationSchemeMapCore(structureSet.OrganisationSchemeMap, this));
                 }
             }
             catch (Exception th)
@@ -386,16 +364,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureSetObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="StructureSetObjectCore" /> class.
         /// </summary>
         /// <param name="agencyScheme">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         private StructureSetObjectCore(IStructureSetObject agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
@@ -408,26 +386,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             LOG.Debug("Stub IStructureSetObject Built");
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        /// Gets the Urn
-        /// </summary>
-        public sealed override Uri Urn
-        {
-            get
-            {
-                return base.Urn;
-            }
-        }
-
-        /// <summary>
-        ///   Gets the category scheme map list.
+        ///     Gets the category scheme map list.
         /// </summary>
         public virtual IList<ICategorySchemeMapObject> CategorySchemeMapList
         {
@@ -445,7 +405,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         }
 
         /// <summary>
-        ///   Gets the codelist map list.
+        ///     Gets the codelist map list.
         /// </summary>
         public virtual IList<ICodelistMapObject> CodelistMapList
         {
@@ -463,7 +423,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         }
 
         /// <summary>
-        ///   Gets the concept scheme map list.
+        ///     Gets the concept scheme map list.
         /// </summary>
         public virtual IList<IConceptSchemeMapObject> ConceptSchemeMapList
         {
@@ -481,7 +441,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         }
 
         /// <summary>
-        ///   Gets the mutable instance.
+        ///     Gets the mutable instance.
         /// </summary>
         public override IStructureSetMutableObject MutableInstance
         {
@@ -492,7 +452,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         }
 
         /// <summary>
-        ///   Gets the organisation scheme map list.
+        ///     Gets the organisation scheme map list.
         /// </summary>
         public virtual IList<IOrganisationSchemeMapObject> OrganisationSchemeMapList
         {
@@ -503,7 +463,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         }
 
         /// <summary>
-        ///   Gets the related structures.
+        ///     Gets the related structures.
         /// </summary>
         public virtual IRelatedStructures RelatedStructures
         {
@@ -514,7 +474,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         }
 
         /// <summary>
-        ///   Gets the structure map list.
+        ///     Gets the structure map list.
         /// </summary>
         public virtual IList<IStructureMapObject> StructureMapList
         {
@@ -531,23 +491,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
+        /// <summary>
+        ///     Gets the Urn
+        /// </summary>
+        public override sealed Uri Urn
+        {
+            get
+            {
+                return base.Urn;
+            }
+        }
 
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IStructureSetObject)sdmxObject;
@@ -576,7 +547,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                     return false;
                 }
 
-                if (!this.Equivalent(this.organisationSchemeMapList, that.OrganisationSchemeMapList, includeFinalProperties))
+                if (
+                    !this.Equivalent(
+                        this.organisationSchemeMapList, 
+                        that.OrganisationSchemeMapList, 
+                        includeFinalProperties))
                 {
                     return false;
                 }
@@ -588,52 +563,59 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         }
 
         /// <summary>
-        /// The get stub.
+        ///     The get stub.
         /// </summary>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         /// <returns>
-        /// The <see cref="IStructureSetObject"/> . 
+        ///     The <see cref="IStructureSetObject" /> .
         /// </returns>
         public override IStructureSetObject GetStub(Uri actualLocation, bool isServiceUrl)
         {
             return new StructureSetObjectCore(this, actualLocation, isServiceUrl);
         }
 
-        #endregion
-
-        #region Methods
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES		                     //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///   The validate.
+        ///     Get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(relatedStructures, composites);
+            this.AddToCompositeSet(structureMapList, composites);
+            this.AddToCompositeSet(codelistMapList, composites);
+            this.AddToCompositeSet(categorySchemeMapList, composites);
+            this.AddToCompositeSet(conceptSchemeMapList, composites);
+            this.AddToCompositeSet(organisationSchemeMapList, composites);
+            return composites;
+        }
+
+        /// <summary>
+        ///     The validate.
         /// </summary>
         private void Validate()
         {
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES		                     //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-       
-        /// <summary>
-        ///   Get composites internal.
-        /// </summary>
-        protected override ISet<ISdmxObject> GetCompositesInternal()
-        {
-    	   ISet<ISdmxObject> composites = base.GetCompositesInternal();
-           base.AddToCompositeSet(relatedStructures, composites);
-           base.AddToCompositeSet(structureMapList, composites);
-           base.AddToCompositeSet(codelistMapList, composites);
-           base.AddToCompositeSet(categorySchemeMapList, composites);
-           base.AddToCompositeSet(conceptSchemeMapList, composites);
-           base.AddToCompositeSet(organisationSchemeMapList, composites);
-           return composites;
-        }
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
+        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

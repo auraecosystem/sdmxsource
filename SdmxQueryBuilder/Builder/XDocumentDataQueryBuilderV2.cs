@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="XDocumentDataQueryBuilderV2.cs" company="EUROSTAT">
-//   Date Created : 2013-04-02
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxQueryBuilder.
-// 
-//     SdmxQueryBuilder is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxQueryBuilder is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxQueryBuilder.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
@@ -35,33 +26,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
     using System.Collections.Generic;
     using System.Xml.Linq;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.message;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.query;
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
 
-    using QueryMessageType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.message.QueryMessageType;
+    using QueryMessageType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.QueryMessageType;
 
     #endregion
 
     /// <summary>
-    /// The data query builder.
+    ///     The data query builder.
     /// </summary>
     public class XDocumentDataQueryBuilderV2 : IDataQueryBuilder<XDocument>
     {
-        #region Constants
-
         /// <summary>
         ///     The unknown id.
         /// </summary>
         private const string UnknownId = "UNKNOWN";
-
-        #endregion
-
-
-        #region Fields
 
         /// <summary>
         ///     The _header.
@@ -73,19 +57,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         /// </summary>
         private readonly IBuilder<HeaderType, IHeader> _headerXmlBuilder;
 
-        #endregion
-
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="XDocumentDataQueryBuilderV2"/> class.
+        ///     Initializes a new instance of the <see cref="XDocumentDataQueryBuilderV2" /> class.
         /// </summary>
         /// <param name="header">
-        /// The header.
+        ///     The header.
         /// </param>
         /// <param name="headerXmlBuilder">
-        /// The header Xml Builder.
+        ///     The header Xml Builder.
         /// </param>
         public XDocumentDataQueryBuilderV2(IHeader header, IBuilder<HeaderType, IHeader> headerXmlBuilder)
         {
@@ -93,19 +72,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             this._header = header;
         }
 
-        #endregion
-
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Builds a DataQuery that matches the passed in format
+        ///     Builds a DataQuery that matches the passed in format
         /// </summary>
         /// <param name="query">
-        /// The query
+        ///     The query
         /// </param>
         /// <returns>
-        /// The <see cref="XDocument"/> containing the <paramref name="query"/>.
+        ///     The <see cref="XDocument" /> containing the <paramref name="query" />.
         /// </returns>
         public XDocument BuildDataQuery(IDataQuery query)
         {
@@ -119,22 +93,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             return new XDocument(new QueryMessage(queryMessage).Untyped);
         }
 
-        #endregion
-
-
-        #region Methods
-
         /// <summary>
-        /// Builds the attribute multiple criteria.
+        ///     Builds the attribute multiple criteria.
         /// </summary>
         /// <param name="id">
-        /// The id.
+        ///     The id.
         /// </param>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <param name="or">
-        /// The or.
+        ///     The or.
         /// </param>
         private static void BuildAttributeMultipleCriteria(string id, string value, OrType or)
         {
@@ -142,16 +111,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         }
 
         /// <summary>
-        /// Builds the attribute single criteria.
+        ///     Builds the attribute single criteria.
         /// </summary>
         /// <param name="id">
-        /// The id.
+        ///     The id.
         /// </param>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <param name="and">
-        /// The and.
+        ///     The and.
         /// </param>
         private static void BuildAttributeSingleCriteria(string id, string value, AndType and)
         {
@@ -159,18 +128,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         }
 
         /// <summary>
-        /// Build Dimension/Attribute based criteria
+        ///     Build Dimension/Attribute based criteria
         /// </summary>
         /// <param name="selections">
-        /// The selections.
+        ///     The selections.
         /// </param>
         /// <param name="root">
-        /// The root.
+        ///     The root.
         /// </param>
         /// <param name="sdmxStructureEnumType">
-        /// The <see cref="SdmxStructureEnumType"/> of the Dimension or Attribute.
+        ///     The <see cref="SdmxStructureEnumType" /> of the Dimension or Attribute.
         /// </param>
-        private static void BuildComponentCriteria(IDataQuerySelection selections, AndType root, SdmxStructureEnumType sdmxStructureEnumType)
+        private static void BuildComponentCriteria(
+            IDataQuerySelection selections, 
+            AndType root, 
+            SdmxStructureEnumType sdmxStructureEnumType)
         {
             Action<string, string, OrType> addCriteria = GetActionForMultipleValues(sdmxStructureEnumType);
             Action<string, string, AndType> addCriteriaSingle = GetActionForSingleValues(sdmxStructureEnumType);
@@ -196,16 +168,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         }
 
         /// <summary>
-        /// Builds the dimension multiple criteria.
+        ///     Builds the dimension multiple criteria.
         /// </summary>
         /// <param name="id">
-        /// The id.
+        ///     The id.
         /// </param>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <param name="or">
-        /// The or.
+        ///     The or.
         /// </param>
         private static void BuildDimensionMultipleCriteria(string id, string value, OrType or)
         {
@@ -213,16 +185,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         }
 
         /// <summary>
-        /// Builds the dimension single criteria.
+        ///     Builds the dimension single criteria.
         /// </summary>
         /// <param name="id">
-        /// The id.
+        ///     The id.
         /// </param>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <param name="and">
-        /// The and.
+        ///     The and.
         /// </param>
         private static void BuildDimensionSingleCriteria(string id, string value, AndType and)
         {
@@ -230,13 +202,40 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         }
 
         /// <summary>
-        /// Build time criteria.
+        ///     Builds the selections.
         /// </summary>
+        /// <param name="query">
+        ///     The query.
+        /// </param>
         /// <param name="dataQuerySelectionGroup">
-        /// The data query selection group.
+        ///     The data query selection group.
         /// </param>
         /// <param name="root">
-        /// The root And
+        ///     The root.
+        /// </param>
+        private static void BuildSelections(
+            IDataQuery query, 
+            IDataQuerySelectionGroup dataQuerySelectionGroup, 
+            AndType root)
+        {
+            foreach (IDataQuerySelection selections in dataQuerySelectionGroup.Selections)
+            {
+                var component = query.DataStructure.GetComponent(selections.ComponentId);
+                if (component != null)
+                {
+                    BuildComponentCriteria(selections, root, component.StructureType.EnumType);
+                }
+            }
+        }
+
+        /// <summary>
+        ///     Build time criteria.
+        /// </summary>
+        /// <param name="dataQuerySelectionGroup">
+        ///     The data query selection group.
+        /// </param>
+        /// <param name="root">
+        ///     The root And
         /// </param>
         private static void BuildTime(IDataQuerySelectionGroup dataQuerySelectionGroup, AndType root)
         {
@@ -271,13 +270,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         }
 
         /// <summary>
-        /// Returns the action for multiple values.
+        ///     Returns the action for multiple values.
         /// </summary>
         /// <param name="structure">
-        /// The structure.
+        ///     The structure.
         /// </param>
         /// <returns>
-        /// The <see cref="Action"/>.
+        ///     The <see cref="Action" />.
         /// </returns>
         private static Action<string, string, OrType> GetActionForMultipleValues(SdmxStructureEnumType structure)
         {
@@ -294,13 +293,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         }
 
         /// <summary>
-        /// Returns the action for single values.
+        ///     Returns the action for single values.
         /// </summary>
         /// <param name="structure">
-        /// The structure.
+        ///     The structure.
         /// </param>
         /// <returns>
-        /// The <see cref="Action"/>.
+        ///     The <see cref="Action" />.
         /// </returns>
         private static Action<string, string, AndType> GetActionForSingleValues(SdmxStructureEnumType structure)
         {
@@ -317,13 +316,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         }
 
         /// <summary>
-        /// Process <see cref="DataWhereType"/>.
+        ///     Process <see cref="DataWhereType" />.
         /// </summary>
         /// <param name="queryType">
-        /// The query type.
+        ///     The query type.
         /// </param>
         /// <param name="query">
-        /// The query.
+        ///     The query.
         /// </param>
         private static void ProcessDataWhere(QueryType queryType, IDataQuery query)
         {
@@ -368,31 +367,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
                 }
             }
         }
-
-        /// <summary>
-        /// Builds the selections.
-        /// </summary>
-        /// <param name="query">
-        /// The query.
-        /// </param>
-        /// <param name="dataQuerySelectionGroup">
-        /// The data query selection group.
-        /// </param>
-        /// <param name="root">
-        /// The root.
-        /// </param>
-        private static void BuildSelections(IDataQuery query, IDataQuerySelectionGroup dataQuerySelectionGroup, AndType root)
-        {
-            foreach (IDataQuerySelection selections in dataQuerySelectionGroup.Selections)
-            {
-                var component = query.DataStructure.GetComponent(selections.ComponentId);
-                if (component != null)
-                {
-                    BuildComponentCriteria(selections, root, component.StructureType.EnumType);
-                }
-            }
-        }
-
-        #endregion
     }
 }

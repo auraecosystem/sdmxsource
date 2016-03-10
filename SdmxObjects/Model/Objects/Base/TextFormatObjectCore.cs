@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="TextFormatObjectCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
@@ -35,7 +26,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
     using log4net;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
@@ -47,124 +38,111 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using TextFormatType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.TextFormatType;
 
     /// <summary>
-    ///   The text format dataStructureObject core.
+    ///     The text format dataStructureObject core.
     /// </summary>
     [Serializable]
     public class TextFormatObjectCore : SdmxObjectCore, ITextFormat
     {
-        #region Static Fields
-
         /// <summary>
-        ///   The log.
-        /// </summary>
-        private static readonly ILog LOG = LogManager.GetLogger(typeof(TextFormatObjectCore));
-
-        /// <summary>
-        ///   The _text format type.
+        ///     The _text format type.
         /// </summary>
         private static readonly SdmxStructureType _textFormatType =
             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TextFormat);
 
         /// <summary>
-        ///   The _time interval regex.
+        ///     The _time interval regex.
         /// </summary>
         private static readonly Regex _timeIntervalRegex =
             new Regex("^P(([0-9]+Y)?([0-9]+M)?([0-9]+D)?)(T([0-9]+H)?([0-9]+M)?([0-9]+S)?)?$", RegexOptions.Compiled);
 
-        #endregion
-
-        #region Fields
+        /// <summary>
+        ///     The log.
+        /// </summary>
+        private static readonly ILog LOG = LogManager.GetLogger(typeof(TextFormatObjectCore));
 
         /// <summary>
-        ///   The _decimals.
+        ///     The _decimals.
         /// </summary>
         private readonly long? _decimals;
 
         /// <summary>
-        ///   The _end time.
+        ///     The _end time.
         /// </summary>
         private readonly ISdmxDate _endTime;
 
         /// <summary>
-        ///   The _end value.
+        ///     The _end value.
         /// </summary>
         private readonly decimal? _endValue;
 
         /// <summary>
-        ///   The _interval.
+        ///     The _interval.
         /// </summary>
         private readonly decimal? _interval;
 
         /// <summary>
-        ///   The _is multi lingual.
-        /// </summary>
-        private readonly TertiaryBool multilingual;
-
-        /// <summary>
-        ///   The _is sequence.
+        ///     The _is sequence.
         /// </summary>
         private readonly TertiaryBool _isSequence;
 
         /// <summary>
-        ///   The _max length.
+        ///     The _max length.
         /// </summary>
         private readonly long? _maxLength;
 
         /// <summary>
-        ///   The _max value.
+        ///     The _max value.
         /// </summary>
         private readonly decimal? _maxValue;
 
         /// <summary>
-        ///   The _min value.
+        ///     The _min value.
         /// </summary>
         private readonly decimal? _minValue;
 
         /// <summary>
-        ///   The _pattern.
+        ///     The _pattern.
         /// </summary>
         private readonly string _pattern;
 
         /// <summary>
-        ///   The _start time.
+        ///     The _start time.
         /// </summary>
         private readonly ISdmxDate _startTime;
 
         /// <summary>
-        ///   The _start value.
+        ///     The _start value.
         /// </summary>
         private readonly decimal? _startValue;
 
         /// <summary>
-        ///   The _text type.
+        ///     The _text type.
         /// </summary>
         private readonly TextType _textType;
 
         /// <summary>
-        ///   The _time interval.
+        ///     The _time interval.
         /// </summary>
         private readonly string _timeInterval;
 
         /// <summary>
-        ///   The _min length.
+        ///     The _is multi lingual.
+        /// </summary>
+        private readonly TertiaryBool multilingual;
+
+        /// <summary>
+        ///     The _min length.
         /// </summary>
         private long? _minLength;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="TextFormatObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="TextFormatObjectCore" /> class.
         /// </summary>
         /// <param name="textFormatMutable">
-        /// The text format mutable. 
+        ///     The text format mutable.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public TextFormatObjectCore(ITextFormatMutableObject textFormatMutable, ISdmxObject parent)
             : base(textFormatMutable, parent)
@@ -195,13 +173,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="TextFormatObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="TextFormatObjectCore" /> class.
         /// </summary>
         /// <param name="textFormatType">
-        /// The text format type. 
+        ///     The text format type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public TextFormatObjectCore(TextFormatType textFormatType, ISdmxObject parent)
             : base(_textFormatType, parent)
@@ -291,16 +269,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="TextFormatObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="TextFormatObjectCore" /> class.
         /// </summary>
         /// <param name="textFormat">
-        /// The text format. 
+        ///     The text format.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public TextFormatObjectCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.TextFormatType textFormat, ISdmxObject parent)
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.TextFormatType textFormat, 
+            ISdmxObject parent)
             : base(_textFormatType, parent)
         {
             this._isSequence = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
@@ -310,8 +289,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 string textType = textFormat.textType;
                 switch (textType)
                 {
-                        // TODO java 0.9.9 bug. No Integer case
-                        // http://www.metadatatechnology.com/mantis/view.php?id=1425
+                    // TODO java 0.9.9 bug. No Integer case
+                    // http://www.metadatatechnology.com/mantis/view.php?id=1425
                     case TextTypeTypeConstants.BigInteger:
                         this._textType = TextType.GetFromEnum(TextEnumType.BigInteger);
                         break;
@@ -438,12 +417,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this.Validate();
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the decimals.
+        ///     Gets the decimals.
         /// </summary>
         public virtual long? Decimals
         {
@@ -458,7 +433,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///   Gets the end time.
+        ///     Gets the end time.
         /// </summary>
         public virtual ISdmxDate EndTime
         {
@@ -469,7 +444,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the end value.
+        ///     Gets the end value.
         /// </summary>
         public decimal? EndValue
         {
@@ -480,7 +455,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the interval.
+        ///     Gets the interval.
         /// </summary>
         public decimal? Interval
         {
@@ -491,18 +466,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the is multi lingual.
-        /// </summary>
-        public TertiaryBool Multilingual
-        {
-            get
-            {
-                return this.multilingual;
-            }
-        }
-
-        /// <summary>
-        ///   Gets the max length.
+        ///     Gets the max length.
         /// </summary>
         public long? MaxLength
         {
@@ -513,7 +477,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the max value.
+        ///     Gets the max value.
         /// </summary>
         public decimal? MaxValue
         {
@@ -524,7 +488,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the min length.
+        ///     Gets the min length.
         /// </summary>
         public long? MinLength
         {
@@ -535,7 +499,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the min value.
+        ///     Gets the min value.
         /// </summary>
         public decimal? MinValue
         {
@@ -546,7 +510,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the pattern.
+        ///     Gets the is multi lingual.
+        /// </summary>
+        public TertiaryBool Multilingual
+        {
+            get
+            {
+                return this.multilingual;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the pattern.
         /// </summary>
         public string Pattern
         {
@@ -557,7 +532,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the start time.
+        ///     The is sequence.
+        /// </summary>
+        /// <value> The &lt; see cref= &quot; TertiaryBool &quot; / &gt; . </value>
+        public virtual TertiaryBool Sequence
+        {
+            get
+            {
+                return this._isSequence;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the start time.
         /// </summary>
         public virtual ISdmxDate StartTime
         {
@@ -568,7 +555,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the start value.
+        ///     Gets the start value.
         /// </summary>
         public decimal? StartValue
         {
@@ -579,7 +566,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the text type.
+        ///     Gets the text type.
         /// </summary>
         public virtual TextType TextType
         {
@@ -590,7 +577,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the time interval.
+        ///     Gets the time interval.
         /// </summary>
         public string TimeInterval
         {
@@ -600,23 +587,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The dataStructureObject. 
+        ///     The dataStructureObject.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if(sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
 
             if (sdmxObject.StructureType == this.StructureType)
             {
@@ -703,23 +689,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   The is sequence.
+        ///     The get composites internal.
         /// </summary>
-        /// <value> The &lt; see cref= &quot; TertiaryBool &quot; / &gt; . </value>
-        public virtual TertiaryBool Sequence
+        protected override ISet<ISdmxObject> GetCompositesInternal()
         {
-            get
-            {
-                return this._isSequence;
-            }
+            return new HashSet<ISdmxObject>();
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
@@ -753,7 +731,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (this._minLength.Value.CompareTo(this._maxLength) > 0)
                 {
-                    throw new SdmxSemmanticException("Invalid Text Format, min length can not be greater then max length");
+                    throw new SdmxSemmanticException(
+                        "Invalid Text Format, min length can not be greater then max length");
                 }
             }
 
@@ -793,7 +772,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
                 if (!string.IsNullOrWhiteSpace(this._timeInterval) && this._startTime == null)
                 {
-                    throw new SdmxSemmanticException("Invalid Text Format, start time must be set if time interval is set");
+                    throw new SdmxSemmanticException(
+                        "Invalid Text Format, start time must be set if time interval is set");
                 }
 
                 if (this._interval != null && this._startValue == null)
@@ -842,14 +822,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        /// <summary>
-        ///   The get composites internal.
-        /// </summary>
-        protected override ISet<ISdmxObject> GetCompositesInternal()
-        {
-            return new HashSet<ISdmxObject>();
-        }
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
+        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

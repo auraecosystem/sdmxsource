@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="SubscriptionXmlBuilder.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
@@ -44,7 +35,6 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
 
     using Xml.Schema.Linq;
 
-    using SubscriptionBeanConstants = Org.Sdmxsource.Sdmx.Api.Constants.SubscriptionBeanConstants;
     using SubscriptionType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Registry.SubscriptionType;
 
     /// <summary>
@@ -52,16 +42,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
     /// </summary>
     public class SubscriptionXmlBuilder : NameableAssembler, IBuilder<SubscriptionType, ISubscriptionObject>
     {
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Build a <see cref="SubscriptionType"/> from <paramref name="buildFrom"/> and return it
+        ///     Build a <see cref="SubscriptionType" /> from <paramref name="buildFrom" /> and return it
         /// </summary>
         /// <param name="buildFrom">
-        /// The <see cref="ISubscriptionObject"/>
+        ///     The <see cref="ISubscriptionObject" />
         /// </param>
         /// <returns>
-        /// The <see cref="SubscriptionType"/>.
+        ///     The <see cref="SubscriptionType" />.
         /// </returns>
         public virtual SubscriptionType Build(ISubscriptionObject buildFrom)
         {
@@ -156,21 +144,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
             return subscriptionType;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The build structure subscription.
+        ///     The build structure subscription.
         /// </summary>
         /// <param name="eventSelector">
-        /// The event selector.
+        ///     The event selector.
         /// </param>
         /// <param name="subscriptions">
-        /// The subscriptions.
+        ///     The subscriptions.
         /// </param>
         private static void BuildStructureSubscription(
-            EventSelectorType eventSelector, IList<IStructureReference> subscriptions)
+            EventSelectorType eventSelector, 
+            IList<IStructureReference> subscriptions)
         {
             var structureEvents = new StructuralRepositoryEventsType();
             eventSelector.StructuralRepositoryEvents.Add(structureEvents);
@@ -307,16 +292,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        /// Sets the identifiable object event info.
+        ///     Sets the identifiable object event info.
         /// </summary>
         /// <param name="identifiableObjectEventType">
-        /// The identifiable Object Event Type.
+        ///     The identifiable Object Event Type.
         /// </param>
         /// <param name="maintainableRef">
-        /// The maintainable Ref.
+        ///     The maintainable Ref.
         /// </param>
         private static void SetIdentifiableObjectEventInfo(
-            IdentifiableObjectEventType identifiableObjectEventType, IMaintainableRefObject maintainableRef)
+            IdentifiableObjectEventType identifiableObjectEventType, 
+            IMaintainableRefObject maintainableRef)
         {
             string value = maintainableRef.MaintainableId;
             if (!string.IsNullOrWhiteSpace(value))
@@ -330,16 +316,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        /// Sets the maintainable event info.
+        ///     Sets the maintainable event info.
         /// </summary>
         /// <param name="maintEventType">
-        /// The maintainable event type.
+        ///     The maintainable event type.
         /// </param>
         /// <param name="maintainableRef">
-        /// The maintainableRef.
+        ///     The maintainableRef.
         /// </param>
         private static void SetMaintainableEventInfo(
-            MaintainableEventType maintEventType, IMaintainableRefObject maintainableRef)
+            MaintainableEventType maintEventType, 
+            IMaintainableRefObject maintainableRef)
         {
             var maintQueryType = new MaintainableQueryType();
             maintEventType.Ref = maintQueryType;
@@ -363,22 +350,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        /// Sets the version object event info.
+        ///     Sets the version object event info.
         /// </summary>
         /// <param name="vob">
-        /// The identifiableObjectEventType.
+        ///     The identifiableObjectEventType.
         /// </param>
         /// <param name="xref">
-        /// The maintainableRef.
+        ///     The maintainableRef.
         /// </param>
         private static void SetVersionObjectEventInfo(VersionableObjectEventType vob, IMaintainableRefObject xref)
         {
             if (ObjectUtil.ValidOneString(xref.MaintainableId, xref.Version))
             {
                 string value = xref.MaintainableId;
-                vob.ID = !string.IsNullOrWhiteSpace(value)
-                             ? xref.MaintainableId
-                             : SubscriptionBeanConstants.Wildcard;
+                vob.ID = !string.IsNullOrWhiteSpace(value) ? xref.MaintainableId : SubscriptionBeanConstants.Wildcard;
 
                 string value1 = xref.Version;
                 vob.Version = !string.IsNullOrWhiteSpace(value1) ? xref.Version : SubscriptionBeanConstants.Wildcard;
@@ -390,16 +375,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        /// The build data subscription.
+        ///     The build data subscription.
         /// </summary>
         /// <param name="eventSelector">
-        /// The event selector.
+        ///     The event selector.
         /// </param>
         /// <param name="subscriptions">
-        /// The subscriptions.
+        ///     The subscriptions.
         /// </param>
         private void BuildDataSubscription(
-            EventSelectorType eventSelector, IEnumerable<IStructureReference> subscriptions)
+            EventSelectorType eventSelector, 
+            IEnumerable<IStructureReference> subscriptions)
         {
             var dataRegistrationEventsType = new DataRegistrationEventsType();
             eventSelector.DataRegistrationEvents.Add(dataRegistrationEventsType);
@@ -467,16 +453,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
         }
 
         /// <summary>
-        /// The build metadata subscription.
+        ///     The build metadata subscription.
         /// </summary>
         /// <param name="eventSelector">
-        /// The event selector.
+        ///     The event selector.
         /// </param>
         /// <param name="subscriptions">
-        /// The subscriptions.
+        ///     The subscriptions.
         /// </param>
         private void BuildMetadataSubscription(
-            EventSelectorType eventSelector, IEnumerable<IStructureReference> subscriptions)
+            EventSelectorType eventSelector, 
+            IEnumerable<IStructureReference> subscriptions)
         {
             var metadatadataRegistrationEventsType = new MetadataRegistrationEventsType();
             eventSelector.MetadataRegistrationEvents.Add(new MetadataRegistrationEventsType());
@@ -525,7 +512,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V21
                 }
             }
         }
-
-        #endregion
     }
 }

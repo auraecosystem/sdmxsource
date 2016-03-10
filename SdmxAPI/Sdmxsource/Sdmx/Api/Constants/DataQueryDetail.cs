@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataQueryDetail.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
@@ -40,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     #endregion
 
     /// <summary>
-    ///     For a 2.1 REST data query, this enum contains a list of the parameters.
+    ///     For a 2.1 REST data query, this enumeration contains a list of the parameters.
     ///     <p />
     ///     Detail of data query; possible options are:
     ///     <ul>
@@ -55,22 +46,22 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Null value; Can be used to check if the value is not set;
         /// </summary>
-        Null = 0,
+        Null = 0, 
 
         /// <summary>
         ///     Exclude attributes and groups
         /// </summary>
-        DataOnly,
+        DataOnly, 
 
         /// <summary>
         ///     Return only the series elements and dimensions that make up the series key
         /// </summary>
-        SeriesKeysOnly,
+        SeriesKeysOnly, 
 
         /// <summary>
         ///     Return everything
         /// </summary>
-        Full,
+        Full, 
 
         /// <summary>
         ///     No data
@@ -83,8 +74,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     /// </summary>
     public class DataQueryDetail : BaseConstantType<DataQueryDetailEnumType>
     {
-        #region Static Fields
-
         /// <summary>
         ///     The _instances.
         /// </summary>
@@ -106,46 +95,36 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         DataQueryDetailEnumType.Full, 
                         new DataQueryDetail(
-                        DataQueryDetailEnumType.Full, "full")
+                        DataQueryDetailEnumType.Full, 
+                        "full")
                     }, 
                     {
                         DataQueryDetailEnumType.NoData, 
                         new DataQueryDetail(
-                        DataQueryDetailEnumType.NoData, "nodata")
+                        DataQueryDetailEnumType.NoData, 
+                        "nodata")
                     }
                 };
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
-        ///     The _rest param.
+        ///     The _rest parameter.
         /// </summary>
         private readonly string _restParam;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataQueryDetail"/> class.
+        ///     Initializes a new instance of the <see cref="DataQueryDetail" /> class.
         /// </summary>
         /// <param name="enumType">
-        /// The enum type.
+        ///     The enumeration type.
         /// </param>
         /// <param name="restParam">
-        /// The rest param.
+        ///     The rest parameter.
         /// </param>
         private DataQueryDetail(DataQueryDetailEnumType enumType, string restParam)
             : base(enumType)
         {
             this._restParam = restParam;
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the instances of <see cref="DataQueryDetail" />
@@ -159,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets the rest param.
+        ///     Gets the rest parameter.
         /// </summary>
         public string RestParam
         {
@@ -169,18 +148,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Gets the instance of <see cref="DataQueryDetail"/> mapped to <paramref name="enumType"/>
+        ///     Gets the instance of <see cref="DataQueryDetail" /> mapped to <paramref name="enumType" />
         /// </summary>
         /// <param name="enumType">
-        /// The <c>enum</c> type
+        ///     The <c>enum</c> type
         /// </param>
         /// <returns>
-        /// the instance of <see cref="DataQueryDetail"/> mapped to <paramref name="enumType"/>
+        ///     the instance of <see cref="DataQueryDetail" /> mapped to <paramref name="enumType" />
         /// </returns>
         public static DataQueryDetail GetFromEnum(DataQueryDetailEnumType enumType)
         {
@@ -194,11 +169,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Parses the string.
+        ///     Parses the string.
         /// </summary>
         /// <param name="value">The string value.</param>
         /// <returns>
-        /// The <see cref="DataQueryDetail" /> .
+        ///     The <see cref="DataQueryDetail" /> .
         /// </returns>
         /// <exception cref="SdmxSemmanticException">Throws Validation Exception</exception>
         public static DataQueryDetail ParseString(string value)
@@ -236,7 +211,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
             throw new SdmxSemmanticException("Unknown Parameter " + value + " allowed parameters: " + sb);
         }
-
-        #endregion
     }
 }

@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="HierarchyCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
@@ -32,7 +23,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     using System;
     using System.Collections.Generic;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -44,50 +35,41 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     using Org.Sdmxsource.Util;
 
     using HierarchyType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.HierarchyType;
-    using LevelType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.LevelType;
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType;
+    using LevelType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.LevelType;
+    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
 
     /// <summary>
-    ///   The hierarchy core.
+    ///     The hierarchy core.
     /// </summary>
     [Serializable]
     public class HierarchyCore : NameableCore, IHierarchy
     {
-        #region Fields
-
         /// <summary>
-        ///   The _code refs.
+        ///     The _code refs.
         /// </summary>
         private readonly IList<IHierarchicalCode> _codeRefs;
 
         /// <summary>
-        ///   The _has formal levels.
+        ///     The _has formal levels.
         /// </summary>
         private readonly bool _hasFormalLevels;
 
         /// <summary>
-        ///   The _level.
+        ///     The _level.
         /// </summary>
         private readonly ILevelObject _level;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="HierarchyCore"/> class.
+        ///     Initializes a new instance of the <see cref="HierarchyCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="hierarchy">
-        /// The hierarchy. 
+        ///     The hierarchy.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public HierarchyCore(IHierarchicalCodelistObject parent, IHierarchyMutableObject hierarchy)
             : base(hierarchy, parent)
@@ -128,16 +110,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="HierarchyCore"/> class.
+        ///     Initializes a new instance of the <see cref="HierarchyCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="hierarchy">
-        /// The hierarchy. 
+        ///     The hierarchy.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public HierarchyCore(IHierarchicalCodelistObject parent, HierarchyType hierarchy)
             : base(hierarchy, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Hierarchy), parent)
@@ -188,19 +170,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="HierarchyCore"/> class.
+        ///     Initializes a new instance of the <see cref="HierarchyCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="hierarchy">
-        /// The hierarchy. 
+        ///     The hierarchy.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public HierarchyCore(
-            IHierarchicalCodelistObject parent, Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.HierarchyType hierarchy)
+            IHierarchicalCodelistObject parent, 
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.HierarchyType hierarchy)
             : base(
                 hierarchy, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Hierarchy), 
@@ -270,15 +253,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the hierarchical code objects.
+        ///     Gets the hierarchical code objects.
         /// </summary>
         public virtual IList<IHierarchicalCode> HierarchicalCodeObjects
         {
@@ -289,18 +265,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
         /// <summary>
-        /// Gets the Urn
-        /// </summary>
-        public sealed override Uri Urn
-        {
-            get
-            {
-                return base.Urn;
-            }
-        }
-
-        /// <summary>
-        ///   Gets the level.
+        ///     Gets the level.
         /// </summary>
         public virtual ILevelObject Level
         {
@@ -311,7 +276,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
         /// <summary>
-        ///   Gets the maintainable parent.
+        ///     Gets the maintainable parent.
         /// </summary>
         public new IHierarchicalCodelistObject MaintainableParent
         {
@@ -321,19 +286,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
+        /// <summary>
+        ///     Gets the Urn
+        /// </summary>
+        public override sealed Uri Urn
+        {
+            get
+            {
+                return base.Urn;
+            }
+        }
 
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
@@ -367,13 +339,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
         /// <summary>
-        /// The get level at position.
+        ///     The get level at position.
         /// </summary>
         /// <param name="levelPos">
-        /// The level pos. 
+        ///     The level pos.
         /// </param>
         /// <returns>
-        /// The <see cref="ILevelObject"/> . 
+        ///     The <see cref="ILevelObject" /> .
         /// </returns>
         public virtual ILevelObject GetLevelAtPosition(int levelPos)
         {
@@ -397,7 +369,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
         /// <summary>
-        ///   The has formal levels.
+        ///     The has formal levels.
         /// </summary>
         /// <returns> The <see cref="bool" /> . </returns>
         public virtual bool HasFormalLevels()
@@ -405,12 +377,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             return this._hasFormalLevels;
         }
 
-        #endregion
-
-        #region Methods
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES				 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///   The validate.
+        ///     The get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this._codeRefs, composites);
+            this.AddToCompositeSet(this._level, composites);
+            return composites;
+        }
+
+        /// <summary>
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
@@ -427,13 +410,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
         /// <summary>
-        /// The validate has level.
+        ///     The validate has level.
         /// </summary>
         /// <param name="codeRefs0">
-        /// The code refs 0. 
+        ///     The code refs 0.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         private void ValidateHasLevel(IList<IHierarchicalCode> codeRefs0)
         {
@@ -446,28 +429,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     {
                         throw new SdmxSemmanticException(
                             "Hierarchy indicates formal levels, but Hierarchical Code '" + currentHCode.Urn
-                            +
-                            "' is missing a level reference and there is no default level for it's depth in the hierarchy");
+                            + "' is missing a level reference and there is no default level for it's depth in the hierarchy");
                     }
                 }
             }
         }
 
-      ///////////////////////////////////////////////////////////////////////////////////////////////////
-      ////////////COMPOSITES				 //////////////////////////////////////////////////
-      ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
 
-      /// <summary>
-      ///   The get composites internal.
-      /// </summary>
-     protected override ISet<ISdmxObject> GetCompositesInternal()
-     {
-    	ISet<ISdmxObject> composites = base.GetCompositesInternal();
-        base.AddToCompositeSet(this._codeRefs, composites);
-        base.AddToCompositeSet(this._level, composites);
-        return composites;
-     }
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

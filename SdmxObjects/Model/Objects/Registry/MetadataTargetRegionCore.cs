@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="MetadataTargetRegionCore.cs" company="EUROSTAT">
-//   Date Created : 2013-03-14
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
@@ -40,25 +31,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
     using Org.Sdmxsource.Util;
 
     #endregion
 
     /// <summary>
-    ///   TODO: Update summary.
+    ///     TODO: Update summary.
     /// </summary>
     public class MetadataTargetRegionCore : SdmxStructureCore, IMetadataTargetRegion
     {
+        private readonly IList<IKeyValues> _attributes;
+
         private readonly bool _isInclude;
-
-        private readonly string _report;
-
-        private readonly string _metadataTarget;
 
         private readonly IList<IMetadataTargetKeyValues> _key;
 
-        private readonly IList<IKeyValues> _attributes;
+        private readonly string _metadataTarget;
+
+        private readonly string _report;
 
         public MetadataTargetRegionCore(IMetadataTargetRegionMutableObject mutable, IContentConstraintObject parent)
             : base(mutable, parent)
@@ -75,6 +65,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     this._key.Add(new MetadataTargetKeyValuesCore(currentMetadataTarget, this));
                 }
             }
+
             if (mutable.Attributes != null)
             {
                 foreach (IKeyValuesMutable currentKeyValue in mutable.Attributes)
@@ -82,6 +73,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     this._attributes.Add(new KeyValuesCore(currentKeyValue, this));
                 }
             }
+
             try
             {
                 Validate();
@@ -109,6 +101,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     this._key.Add(new MetadataTargetKeyValuesCore(cv, this));
                 }
             }
+
             var metadataAttributeValueSetTypes = type.GetTypedAttribute<MetadataAttributeValueSetType>();
             if (metadataAttributeValueSetTypes != null)
             {
@@ -117,6 +110,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     this._attributes.Add(new KeyValuesCore(cv, this));
                 }
             }
+
             try
             {
                 Validate();
@@ -127,15 +121,43 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
-        private void Validate()
+        public IList<IKeyValues> Attributes
         {
-            if (!ObjectUtil.ValidString(_report))
+            get
             {
-                throw new SdmxSemmanticException("Metadata Target Region missing mandatory 'report' identifier");
+                return new List<IKeyValues>(this._attributes);
             }
-            if (!ObjectUtil.ValidString(_metadataTarget))
+        }
+
+        public bool IsInclude
+        {
+            get
             {
-                throw new SdmxSemmanticException("Metadata Target Region missing mandatory 'metadata target' identifier");
+                return this._isInclude;
+            }
+        }
+
+        public IList<IMetadataTargetKeyValues> Key
+        {
+            get
+            {
+                return new List<IMetadataTargetKeyValues>(this._key);
+            }
+        }
+
+        public string MetadataTarget
+        {
+            get
+            {
+                return this._metadataTarget;
+            }
+        }
+
+        public string Report
+        {
+            get
+            {
+                return this._report;
             }
         }
 
@@ -150,91 +172,62 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 var that = (IMetadataTargetRegion)sdmxObject;
 
-                if (!base.Equivalent(this._attributes, that.Attributes, includeFinalProperties))
+                if (!this.Equivalent(this._attributes, that.Attributes, includeFinalProperties))
                 {
                     return false;
                 }
-                if (!base.Equivalent(this._key, that.Key, includeFinalProperties))
+
+                if (!this.Equivalent(this._key, that.Key, includeFinalProperties))
                 {
                     return false;
                 }
+
                 if (!ObjectUtil.Equivalent(this._metadataTarget, that.MetadataTarget))
                 {
                     return false;
                 }
+
                 if (!ObjectUtil.Equivalent(this._report, that.Report))
                 {
                     return false;
                 }
+
                 if (this._isInclude != that.IsInclude)
                 {
                     return false;
                 }
             }
+
             return false;
         }
-
-        #region Implementation of IMetadataTargetRegion
-
-        public bool IsInclude
-        {
-            get
-            {
-                return this._isInclude;
-            }
-        }
-
-        public string Report
-        {
-            get
-            {
-                return this._report;
-            }
-        }
-
-        public string MetadataTarget
-        {
-            get
-            {
-                return this._metadataTarget;
-            }
-        }
-
-        public IList<IMetadataTargetKeyValues> Key
-        {
-            get
-            {
-                return new List<IMetadataTargetKeyValues>(this._key);
-            }
-        }
-
-        public IList<IKeyValues> Attributes
-        {
-            get
-            {
-                return new List<IKeyValues>(this._attributes);
-            }
-        }
-
-        #endregion
-
-        #region Methods
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////COMPOSITES		                     //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// The get composites internal.
+        ///     The get composites internal.
         /// </summary>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
-    	    ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            base.AddToCompositeSet(this._key, composites);
-            base.AddToCompositeSet(this._attributes, composites);
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this._key, composites);
+            this.AddToCompositeSet(this._attributes, composites);
             return composites;
         }
 
-        #endregion
+        private void Validate()
+        {
+            if (!ObjectUtil.ValidString(_report))
+            {
+                throw new SdmxSemmanticException("Metadata Target Region missing mandatory 'report' identifier");
+            }
+
+            if (!ObjectUtil.ValidString(_metadataTarget))
+            {
+                throw new SdmxSemmanticException(
+                    "Metadata Target Region missing mandatory 'metadata target' identifier");
+            }
+        }
     }
 }

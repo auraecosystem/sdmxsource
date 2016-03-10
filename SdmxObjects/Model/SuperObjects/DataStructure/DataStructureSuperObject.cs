@@ -1,51 +1,89 @@
-﻿/*******************************************************************************
- * Copyright (c) 2013 Metadata Technology Ltd.
- *  
- * All rights reserved. This program and the accompanying materials are made 
- * available under the terms of the GNU Lesser General Public License v 3.0 
- * which accompanies this distribution, and is available at
- * http://www.gnu.org/licenses/lgpl.html
- * 
- * This file is part of the SDMX Component Library.
- * 
- * The SDMX Component Library is free software: you can redistribute it and/or 
- * modify it under the terms of the GNU Lesser General Public License as
- * published by the Free Software Foundation, either version 3 of the License,
- * or (at your option) any later version.
- * 
- * The SDMX Component Library is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of 
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser 
- * General Public License for more details.
- * 
- * You should have received a copy of the GNU Lesser General Public License 
- * along with The SDMX Component Library If not, see 
- * http://www.gnu.org/licenses/lgpl.
- * 
- * Contributors:
- * Metadata Technology - initial API and implementation
- ******************************************************************************/
-
-using System.Collections.Generic;
-using System.Linq;
-using Org.Sdmxsource.Sdmx.Api.Constants;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-
+﻿// -----------------------------------------------------------------------
+// <copyright file="DataStructureSuperObject.cs" company="EUROSTAT">
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
+// </copyright>
+// -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
 {
+    using System.Collections.Generic;
+    using System.Linq;
+
+    using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.ConceptScheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+
     /// <summary>
     /// </summary>
     /// <seealso cref="MaintainableSuperObject" />
     /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure.IDataStructureSuperObject" />
     public class DataStructureSuperObject : MaintainableSuperObject, IDataStructureSuperObject
     {
-        #region Constructors and Destructors
+        /// <summary>
+        ///     The attributes
+        /// </summary>
+        private readonly IList<IAttributeSuperObject> _attributes;
+
+        /// <summary>
+        ///     The concept codelist map
+        /// </summary>
+        private readonly IDictionary<string, ICodelistSuperObject> _conceptCodelistMap =
+            new Dictionary<string, ICodelistSuperObject>();
+
+        /// <summary>
+        ///     The concept component map
+        /// </summary>
+        private readonly IDictionary<string, IComponentSuperObject> _conceptComponentMap =
+            new Dictionary<string, IComponentSuperObject>();
+
+        /// <summary>
+        ///     The concept dimension map
+        /// </summary>
+        private readonly IDictionary<string, IDimensionSuperObject> _conceptDimensionMap;
+
+        /// <summary>
+        ///     The dimensions
+        /// </summary>
+        private readonly IList<IDimensionSuperObject> _dimensions;
+
+        /// <summary>
+        ///     The groups
+        /// </summary>
+        private readonly IList<IGroupSuperObject> _groups = new List<IGroupSuperObject>();
+
+        /// <summary>
+        ///     The key family
+        /// </summary>
+        private readonly IDataStructureObject _keyFamily;
+
+        /// <summary>
+        ///     The primary measure
+        /// </summary>
+        private readonly IPrimaryMeasureSuperObject _primaryMeasure;
+
+        /// <summary>
+        ///     The referenced codelists
+        /// </summary>
+        private readonly ISet<ICodelistSuperObject> _referencedCodelists = new HashSet<ICodelistSuperObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataStructureSuperObject" /> class.
@@ -54,9 +92,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// <param name="dimensions">The dimensions.</param>
         /// <param name="attributes">The attributes.</param>
         /// <param name="primaryMeasure">The primary measure.</param>
-        public DataStructureSuperObject(IDataStructureObject dataStructure,
-            List<IDimensionSuperObject> dimensions,
-            List<IAttributeSuperObject> attributes,
+        public DataStructureSuperObject(
+            IDataStructureObject dataStructure, 
+            List<IDimensionSuperObject> dimensions, 
+            List<IAttributeSuperObject> attributes, 
             IPrimaryMeasureSuperObject primaryMeasure)
             : base(dataStructure)
         {
@@ -108,61 +147,6 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
             }
         }
 
-        #endregion
-
-        #region Fields
-
-        /// <summary>
-        ///     The key family
-        /// </summary>
-        private readonly IDataStructureObject _keyFamily;
-
-        /// <summary>
-        ///     The dimensions
-        /// </summary>
-        private readonly IList<IDimensionSuperObject> _dimensions;
-
-        /// <summary>
-        ///     The attributes
-        /// </summary>
-        private readonly IList<IAttributeSuperObject> _attributes;
-
-        /// <summary>
-        ///     The primary measure
-        /// </summary>
-        private readonly IPrimaryMeasureSuperObject _primaryMeasure;
-
-        /// <summary>
-        ///     The groups
-        /// </summary>
-        private readonly IList<IGroupSuperObject> _groups = new List<IGroupSuperObject>();
-
-        /// <summary>
-        ///     The concept dimension map
-        /// </summary>
-        private readonly IDictionary<string, IDimensionSuperObject> _conceptDimensionMap;
-
-        /// <summary>
-        ///     The concept component map
-        /// </summary>
-        private readonly IDictionary<string, IComponentSuperObject> _conceptComponentMap =
-            new Dictionary<string, IComponentSuperObject>();
-
-        /// <summary>
-        ///     The concept codelist map
-        /// </summary>
-        private readonly IDictionary<string, ICodelistSuperObject> _conceptCodelistMap =
-            new Dictionary<string, ICodelistSuperObject>();
-
-        /// <summary>
-        ///     The referenced codelists
-        /// </summary>
-        private readonly ISet<ICodelistSuperObject> _referencedCodelists = new HashSet<ICodelistSuperObject>();
-
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
         ///     Gets a list of all the attributes in this DataStructure.
         ///     If there are no attributes then an empty list will be returned.
@@ -172,158 +156,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </value>
         public IList<IAttributeSuperObject> Attributes
         {
-            get { return new List<IAttributeSuperObject>(_attributes); }
-        }
-
-        /// <summary>
-        ///     Gets a set of all the components used within this DataStructure.
-        /// </summary>
-        public ISet<IComponentSuperObject> Components
-        {
-            get { return new HashSet<IComponentSuperObject>(_conceptComponentMap.Values); }
-        }
-
-        /// <summary>
-        ///     Gets the i data structure object.
-        /// </summary>
-        public IDataStructureObject DataStructureObject
-        {
-            get { return _keyFamily; }
-        }
-
-        /// <summary>
-        ///     Gets a subset of the key family attributes.
-        ///     Gets the attributes with Attachment Level of DataSet.
-        ///     If no such attributes exist then an empty list will be returned.
-        /// </summary>
-        /// <value>
-        ///     list of attributes
-        /// </value>
-        public IList<IAttributeSuperObject> DatasetAttributes
-        {
-            get { return GetAttribute(AttributeAttachmentLevel.DataSet); }
-        }
-
-        /// <summary>
-        ///     Gets a list of all the dimensions in the DataStructure.
-        ///     This does not include the primary measure dimension.
-        ///     If there are no dimensions then an empty list will be returned.
-        /// </summary>
-        /// <value>
-        ///     List of dimensions
-        /// </value>
-        public IList<IDimensionSuperObject> Dimensions
-        {
-            get { return new List<IDimensionSuperObject>(_dimensions); }
-        }
-
-        /// <summary>
-        ///     Gets a set of all the attributes attached to any group in the DataStructure.
-        ///     If no such attributes exist then an empty list will be returned.
-        /// </summary>
-        /// <value>
-        ///     list of attributes
-        /// </value>
-        public ISet<IAttributeSuperObject> GroupAttributes
-        {
             get
             {
-                var allGroupAttributes = GetAttribute(AttributeAttachmentLevel.Group);
-                return new HashSet<IAttributeSuperObject>(allGroupAttributes);
-            }
-        }
-
-        /// <summary>
-        ///     Gets all the groups in the DataStructure.
-        ///     If there are no groups an empty list will be returned.
-        /// </summary>
-        /// <value>
-        ///     List of groups
-        /// </value>
-        public IList<IGroupSuperObject> Groups
-        {
-            get { return new List<IGroupSuperObject>(_groups); }
-        }
-
-        /// <summary>
-        ///     Gets a subset of the DataStructure attributes.
-        ///     Gets the attributes with Attachment Level of Observation.
-        ///     If no such attributes exist then an empty list will be returned.
-        /// </summary>
-        /// <value>
-        ///     list of attributes
-        /// </value>
-        public IList<IAttributeSuperObject> ObservationAttributes
-        {
-            get { return GetAttribute(AttributeAttachmentLevel.Observation); }
-        }
-
-        /// <summary>
-        ///     Gets the primary measure for this DataStructure.
-        ///     If there is no primary measure then null will be returned.
-        /// </summary>
-        /// <value>
-        ///     list of IPrimaryMeasureSuperObject
-        /// </value>
-        public IPrimaryMeasureSuperObject PrimaryMeasure
-        {
-            get { return _primaryMeasure; }
-        }
-
-        /// <summary>
-        ///     Gets a set of all the codelists referenced within this DataStructure.
-        /// </summary>
-        public ISet<ICodelistSuperObject> ReferencedCodelists
-        {
-            get { return new HashSet<ICodelistSuperObject>(_referencedCodelists); }
-        }
-
-        /// <summary>
-        ///     Gets a set of all the concepts referenced within this DataStructure.
-        /// </summary>
-        public ISet<IConceptSuperObject> ReferencedConcepts
-        {
-            get
-            {
-                ISet<IConceptSuperObject> returnConcepts = new HashSet<IConceptSuperObject>();
-                foreach (var currentComponent in _conceptComponentMap.Values)
-                {
-                    returnConcepts.Add(currentComponent.Concept);
-                }
-                return returnConcepts;
-            }
-        }
-
-        /// <summary>
-        ///     Gets a subset of the DataStructure attributes.
-        ///     Gets the attributes with Attachment Level of Series.
-        /// </summary>
-        /// <value>
-        ///     list of attributes
-        /// </value>
-        public IList<IAttributeSuperObject> SeriesAttributes
-        {
-            get { return GetAttribute(AttributeAttachmentLevel.DimensionGroup); }
-        }
-
-        /// <summary>
-        ///     Gets the time dimension from this DataStructure.
-        /// </summary>
-        /// <value>
-        ///     The time dimension @object
-        /// </value>
-        public IDimensionSuperObject TimeDimension
-        {
-            get
-            {
-                foreach (var currentDimension in _dimensions)
-                {
-                    if (currentDimension.TimeDimension)
-                    {
-                        return currentDimension;
-                    }
-                }
-                return null;
+                return new List<IAttributeSuperObject>(_attributes);
             }
         }
 
@@ -335,7 +170,21 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// </value>
         public new IDataStructureObject BuiltFrom
         {
-            get { return _keyFamily; }
+            get
+            {
+                return _keyFamily;
+            }
+        }
+
+        /// <summary>
+        ///     Gets a set of all the components used within this DataStructure.
+        /// </summary>
+        public ISet<IComponentSuperObject> Components
+        {
+            get
+            {
+                return new HashSet<IComponentSuperObject>(_conceptComponentMap.Values);
+            }
         }
 
         /// <summary>
@@ -384,9 +233,175 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
             }
         }
 
-        #endregion
+        /// <summary>
+        ///     Gets a subset of the key family attributes.
+        ///     Gets the attributes with Attachment Level of DataSet.
+        ///     If no such attributes exist then an empty list will be returned.
+        /// </summary>
+        /// <value>
+        ///     list of attributes
+        /// </value>
+        public IList<IAttributeSuperObject> DatasetAttributes
+        {
+            get
+            {
+                return GetAttribute(AttributeAttachmentLevel.DataSet);
+            }
+        }
 
-        #region Public Methods and Operators
+        /// <summary>
+        ///     Gets the i data structure object.
+        /// </summary>
+        public IDataStructureObject DataStructureObject
+        {
+            get
+            {
+                return _keyFamily;
+            }
+        }
+
+        /// <summary>
+        ///     Gets a list of all the dimensions in the DataStructure.
+        ///     This does not include the primary measure dimension.
+        ///     If there are no dimensions then an empty list will be returned.
+        /// </summary>
+        /// <value>
+        ///     List of dimensions
+        /// </value>
+        public IList<IDimensionSuperObject> Dimensions
+        {
+            get
+            {
+                return new List<IDimensionSuperObject>(_dimensions);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a set of all the attributes attached to any group in the DataStructure.
+        ///     If no such attributes exist then an empty list will be returned.
+        /// </summary>
+        /// <value>
+        ///     list of attributes
+        /// </value>
+        public ISet<IAttributeSuperObject> GroupAttributes
+        {
+            get
+            {
+                var allGroupAttributes = GetAttribute(AttributeAttachmentLevel.Group);
+                return new HashSet<IAttributeSuperObject>(allGroupAttributes);
+            }
+        }
+
+        /// <summary>
+        ///     Gets all the groups in the DataStructure.
+        ///     If there are no groups an empty list will be returned.
+        /// </summary>
+        /// <value>
+        ///     List of groups
+        /// </value>
+        public IList<IGroupSuperObject> Groups
+        {
+            get
+            {
+                return new List<IGroupSuperObject>(_groups);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a subset of the DataStructure attributes.
+        ///     Gets the attributes with Attachment Level of Observation.
+        ///     If no such attributes exist then an empty list will be returned.
+        /// </summary>
+        /// <value>
+        ///     list of attributes
+        /// </value>
+        public IList<IAttributeSuperObject> ObservationAttributes
+        {
+            get
+            {
+                return GetAttribute(AttributeAttachmentLevel.Observation);
+            }
+        }
+
+        /// <summary>
+        ///     Gets the primary measure for this DataStructure.
+        ///     If there is no primary measure then null will be returned.
+        /// </summary>
+        /// <value>
+        ///     list of IPrimaryMeasureSuperObject
+        /// </value>
+        public IPrimaryMeasureSuperObject PrimaryMeasure
+        {
+            get
+            {
+                return _primaryMeasure;
+            }
+        }
+
+        /// <summary>
+        ///     Gets a set of all the codelists referenced within this DataStructure.
+        /// </summary>
+        public ISet<ICodelistSuperObject> ReferencedCodelists
+        {
+            get
+            {
+                return new HashSet<ICodelistSuperObject>(_referencedCodelists);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a set of all the concepts referenced within this DataStructure.
+        /// </summary>
+        public ISet<IConceptSuperObject> ReferencedConcepts
+        {
+            get
+            {
+                ISet<IConceptSuperObject> returnConcepts = new HashSet<IConceptSuperObject>();
+                foreach (var currentComponent in _conceptComponentMap.Values)
+                {
+                    returnConcepts.Add(currentComponent.Concept);
+                }
+
+                return returnConcepts;
+            }
+        }
+
+        /// <summary>
+        ///     Gets a subset of the DataStructure attributes.
+        ///     Gets the attributes with Attachment Level of Series.
+        /// </summary>
+        /// <value>
+        ///     list of attributes
+        /// </value>
+        public IList<IAttributeSuperObject> SeriesAttributes
+        {
+            get
+            {
+                return GetAttribute(AttributeAttachmentLevel.DimensionGroup);
+            }
+        }
+
+        /// <summary>
+        ///     Gets the time dimension from this DataStructure.
+        /// </summary>
+        /// <value>
+        ///     The time dimension @object
+        /// </value>
+        public IDimensionSuperObject TimeDimension
+        {
+            get
+            {
+                foreach (var currentDimension in _dimensions)
+                {
+                    if (currentDimension.TimeDimension)
+                    {
+                        return currentDimension;
+                    }
+                }
+
+                return null;
+            }
+        }
 
         /// <summary>
         ///     Gets a list of group identifiers, to which a group level attribute attaches.
@@ -404,6 +419,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
                     return a.AttachmentGroup;
                 }
             }
+
             return null;
         }
 
@@ -476,8 +492,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
                         returnList.Add(dim);
                     }
                 }
+
                 return returnList;
             }
+
             return new List<IDimensionSuperObject>();
         }
 
@@ -502,6 +520,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
                     }
                 }
             }
+
             return null;
         }
 
@@ -524,8 +543,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
             IList<IAttributeSuperObject> returnList = new List<IAttributeSuperObject>();
             foreach (var attr in BuiltFrom.GetGroupAttributes(groupId, includeDimensionGroups))
             {
-                returnList.Add((IAttributeSuperObject) GetComponentById(attr.Id));
+                returnList.Add((IAttributeSuperObject)GetComponentById(attr.Id));
             }
+
             return returnList;
         }
 
@@ -545,11 +565,13 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
                 {
                     grpDims.Add(d.Id);
                 }
+
                 if (grpDims.Equals(dimensions))
                 {
                     return g.Id;
                 }
             }
+
             return null;
         }
 
@@ -562,7 +584,5 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         {
             return _attributes.Where(currentAttribute => currentAttribute.AttachmentLevel.Equals(type)).ToList();
         }
-
-        #endregion
     }
 }

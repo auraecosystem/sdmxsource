@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="IRegistrationRetrievalManager.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
@@ -43,61 +34,52 @@ namespace Org.Sdmxsource.Sdmx.Api.Manager.Retrieval
     /// </summary>
     public interface IRegistrationRetrievalManager
     {
-        #region Public Properties
-
         /// <summary>
         ///     Gets all the registrations.  Gets an empty set if no registrations exist.
         /// </summary>
         /// <value> </value>
         ISet<IRegistrationObject> AllRegistrations { get; }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
         /// Gets the registration that matches the maintainable reference.  Gets null if no registrations match the criteria.
         /// </summary>
-        /// <param name="xref">
-        /// The xref.
-        /// </param>
+        /// <param name="xref">The reference.</param>
         /// <returns>
-        /// The <see cref="IRegistrationObject"/> .
+        /// The <see cref="IRegistrationObject" /> .
         /// </returns>
-        /// <exception cref="System.ArgumentException">
-        /// if more then one match is found for the reference (this is only possible if the reference does not uniquely identify a registration, this is only possible if the reference does not have all three parameters populated (agencyId, id and version)
-        /// </exception>
+        /// <exception cref="System.ArgumentException">if more then one match is found for the reference (this is only possible if the reference does not uniquely
+        /// identify a registration, this is only possible if the reference does not have all three parameters populated
+        /// (agencyId, id and version)</exception>
         IRegistrationObject GetRegistration(IMaintainableRefObject xref);
 
         /// <summary>
-        /// Gets all the registrations that match the maintainable reference.  
-        /// Gets an empty set if no registrations exist that match the criteria.
+        ///     Gets all the registrations that match the maintainable reference.
+        ///     Gets an empty set if no registrations exist that match the criteria.
         /// </summary>
-        /// <param name="xref"> The xref object. </param>
+        /// <param name="xref"> The reference object. </param>
         /// <returns> A set containing the registration objects.</returns>
         ISet<IRegistrationObject> GetRegistrations(IMaintainableRefObject xref);
 
         /// <summary>
-        /// Gets all the registrations against the provision references
-        ///     <p/>
-        ///     The structure reference can either be referencing a Provision structure, a Data or MetdataFlow, or a DataProvider.
+        ///     Gets all the registrations against the provision references
+        ///     <p />
+        ///     The structure reference can either be referencing a Provision structure, a Data or MetadataFlow, or a DataProvider.
         /// </summary>
         /// <param name="structureRef">
-        /// The provision Refs.
+        ///     The provision references.
         /// </param>
         /// <returns>  A set containing the registration objects.</returns>
         ISet<IRegistrationObject> GetRegistrations(IStructureReference structureRef);
 
         /// <summary>
-        /// Gets all the registrations against the provision
+        ///     Gets all the registrations against the provision
         /// </summary>
         /// <param name="provision">
-        /// - the provision to return the registration for
+        ///     - the provision to return the registration for
         /// </param>
-        /// <returns>  A set containing the registration objects.
+        /// <returns>
+        ///     A set containing the registration objects.
         /// </returns>
         ISet<IRegistrationObject> GetRegistrations(IProvisionAgreementObject provision);
-
-        #endregion
     }
 }

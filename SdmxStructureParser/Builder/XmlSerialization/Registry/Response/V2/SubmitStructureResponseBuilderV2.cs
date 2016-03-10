@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="SubmitStructureResponseBuilderV2.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2
@@ -33,8 +24,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     using System.Collections.Generic;
     using System.Diagnostics.CodeAnalysis;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
@@ -43,47 +34,29 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     using Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2;
     using Org.Sdmxsource.Util;
 
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType;
+    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
 
     /// <summary>
     ///     The submit structure response builder v 2.
     /// </summary>
     public class SubmitStructureResponseBuilderV2 : AbstractResponseBuilder
     {
-        #region Fields
-
         /// <summary>
         ///     The header xml beans builder.
         /// </summary>
         private readonly StructureHeaderXmlBuilder _headerXmlsBuilder = new StructureHeaderXmlBuilder();
 
-        #endregion
-
-        ////// PRIVATE CONSTRUCTOR 
-        ///// TODO java 0.9.1 has private ctor that is not accessed anywhere 
-        ////#region Constructors and Destructors
-
-        /////// <summary>
-        /////// Prevents a default instance of the <see cref="SubmitStructureResponseBuilderV2"/> class from being created.
-        /////// </summary>
-        ////private SubmitStructureResponseBuilderV2()
-        ////{
-        ////}
-
-        ////#endregion
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The build error response.
+        ///     The build error response.
         /// </summary>
         /// <param name="exception">
-        /// The exception.
+        ///     The exception.
         /// </param>
         /// <param name="errorBean">
-        /// The error bean.
+        ///     The error bean.
         /// </param>
         /// <returns>
-        /// The <see cref="RegistryInterface"/>.
+        ///     The <see cref="RegistryInterface" />.
         /// </returns>
         public RegistryInterface BuildErrorResponse(Exception exception, IStructureReference errorBean)
         {
@@ -97,13 +70,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// The build success response.
+        ///     The build success response.
         /// </summary>
         /// <param name="beans">
-        /// The beans.
+        ///     The beans.
         /// </param>
         /// <returns>
-        /// The <see cref="RegistryInterface"/>.
+        ///     The <see cref="RegistryInterface" />.
         /// </returns>
         public RegistryInterface BuildSuccessResponse(ISdmxObjects beans)
         {
@@ -129,24 +102,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             return responseType;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Adds new category scheme ref submission result.
+        ///     Adds new category scheme ref submission result.
         /// </summary>
         /// <param name="returnType">
-        /// The return type.
+        ///     The return type.
         /// </param>
         /// <param name="structureReference">
-        /// The structure reference.
+        ///     The structure reference.
         /// </param>
         /// <param name="th">
-        /// The exception.
+        ///     The exception.
         /// </param>
         private static void AddNewCategorySchemeRefSubmissionResult(
-            SubmitStructureResponseType returnType, IStructureReference structureReference, Exception th)
+            SubmitStructureResponseType returnType, 
+            IStructureReference structureReference, 
+            Exception th)
         {
             SubmissionResultType result = GetNewSubmissionResultType(returnType, th);
             var submittedStructure = new SubmittedStructureType();
@@ -170,19 +141,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// Adds new codelist ref submission result.
+        ///     Adds new codelist ref submission result.
         /// </summary>
         /// <param name="returnType">
-        /// The return type.
+        ///     The return type.
         /// </param>
         /// <param name="structureReference">
-        /// The structure reference
+        ///     The structure reference
         /// </param>
         /// <param name="exception">
-        /// The exception.
+        ///     The exception.
         /// </param>
         private static void AddNewCodelistRefSubmissionResult(
-            SubmitStructureResponseType returnType, IStructureReference structureReference, Exception exception)
+            SubmitStructureResponseType returnType, 
+            IStructureReference structureReference, 
+            Exception exception)
         {
             SubmissionResultType result = GetNewSubmissionResultType(returnType, exception);
             var submittedStructure = new SubmittedStructureType();
@@ -205,19 +178,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// Adds new concept scheme ref submission result.
+        ///     Adds new concept scheme ref submission result.
         /// </summary>
         /// <param name="returnType">
-        /// The return type.
+        ///     The return type.
         /// </param>
         /// <param name="structureReference">
-        /// The structure reference.
+        ///     The structure reference.
         /// </param>
         /// <param name="exception">
-        /// The exception.
+        ///     The exception.
         /// </param>
         private static void AddNewConceptSchemeRefSubmissionResult(
-            SubmitStructureResponseType returnType, IStructureReference structureReference, Exception exception)
+            SubmitStructureResponseType returnType, 
+            IStructureReference structureReference, 
+            Exception exception)
         {
             SubmissionResultType result = GetNewSubmissionResultType(returnType, exception);
             var submittedStructure = new SubmittedStructureType();
@@ -241,55 +216,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// Adds new data structure ref submission result.
+        ///     Adds new dataflow ref submission result.
         /// </summary>
         /// <param name="returnType">
-        /// The return type.
+        ///     The return type.
         /// </param>
         /// <param name="structureReference">
-        /// The structure reference
-        /// </param>
-        /// <param name="exception">
-        /// The exception.
-        /// </param>
-        private static void AddNewDataStructureRefSubmissionResult(
-            SubmitStructureResponseType returnType, IStructureReference structureReference, Exception exception)
-        {
-            SubmissionResultType result = GetNewSubmissionResultType(returnType, exception);
-            var submittedStructure = new SubmittedStructureType();
-            result.SubmittedStructure = submittedStructure;
-            var refType = new KeyFamilyRefType();
-            submittedStructure.KeyFamilyRef = refType;
-
-            IMaintainableRefObject maintainableReference = structureReference.MaintainableReference;
-            refType.AgencyID = maintainableReference.AgencyId;
-            refType.KeyFamilyID = maintainableReference.MaintainableId;
-            if (ObjectUtil.ValidString(structureReference.MaintainableUrn))
-            {
-                refType.URN = structureReference.MaintainableUrn;
-            }
-
-            string value = maintainableReference.Version;
-            if (!string.IsNullOrWhiteSpace(value))
-            {
-                refType.Version = maintainableReference.Version;
-            }
-        }
-
-        /// <summary>
-        /// Adds new dataflow ref submission result.
-        /// </summary>
-        /// <param name="returnType">
-        /// The return type.
-        /// </param>
-        /// <param name="structureReference">
-        /// The structure reference.
+        ///     The structure reference.
         /// </param>
         /// <param name="th">
-        /// The exception.
+        ///     The exception.
         /// </param>
         private static void AddNewDataflowRefSubmissionResult(
-            SubmitStructureResponseType returnType, IStructureReference structureReference, Exception th)
+            SubmitStructureResponseType returnType, 
+            IStructureReference structureReference, 
+            Exception th)
         {
             SubmissionResultType result = GetNewSubmissionResultType(returnType, th);
             var submittedStructure = new SubmittedStructureType();
@@ -313,21 +254,61 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// Adds new hierarchical codelist ref submission result.
+        ///     Adds new data structure ref submission result.
         /// </summary>
         /// <param name="returnType">
-        /// The return type.
+        ///     The return type.
         /// </param>
         /// <param name="structureReference">
-        /// The structure reference.
+        ///     The structure reference
         /// </param>
         /// <param name="exception">
-        /// The exception.
+        ///     The exception.
+        /// </param>
+        private static void AddNewDataStructureRefSubmissionResult(
+            SubmitStructureResponseType returnType, 
+            IStructureReference structureReference, 
+            Exception exception)
+        {
+            SubmissionResultType result = GetNewSubmissionResultType(returnType, exception);
+            var submittedStructure = new SubmittedStructureType();
+            result.SubmittedStructure = submittedStructure;
+            var refType = new KeyFamilyRefType();
+            submittedStructure.KeyFamilyRef = refType;
+
+            IMaintainableRefObject maintainableReference = structureReference.MaintainableReference;
+            refType.AgencyID = maintainableReference.AgencyId;
+            refType.KeyFamilyID = maintainableReference.MaintainableId;
+            if (ObjectUtil.ValidString(structureReference.MaintainableUrn))
+            {
+                refType.URN = structureReference.MaintainableUrn;
+            }
+
+            string value = maintainableReference.Version;
+            if (!string.IsNullOrWhiteSpace(value))
+            {
+                refType.Version = maintainableReference.Version;
+            }
+        }
+
+        /// <summary>
+        ///     Adds new hierarchical codelist ref submission result.
+        /// </summary>
+        /// <param name="returnType">
+        ///     The return type.
+        /// </param>
+        /// <param name="structureReference">
+        ///     The structure reference.
+        /// </param>
+        /// <param name="exception">
+        ///     The exception.
         /// </param>
         [SuppressMessage("StyleCop.CSharp.NamingRules", "SA1305:FieldNamesMustNotUseHungarianNotation", 
             Justification = "Reviewed. Suppression is OK here.")]
         private static void AddNewHierarchicalCodelistRefSubmissionResult(
-            SubmitStructureResponseType returnType, IStructureReference structureReference, Exception exception)
+            SubmitStructureResponseType returnType, 
+            IStructureReference structureReference, 
+            Exception exception)
         {
             SubmissionResultType result = GetNewSubmissionResultType(returnType, exception);
             var submittedStructure = new SubmittedStructureType();
@@ -351,55 +332,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// Adds new metadata structure ref submission result.
+        ///     Adds new metadataflow ref submission result.
         /// </summary>
         /// <param name="returnType">
-        /// The return type.
+        ///     The return type.
         /// </param>
         /// <param name="structureReference">
-        /// The structure reference.
+        ///     The structure reference.
         /// </param>
         /// <param name="exception">
-        /// The exception.
-        /// </param>
-        private static void AddNewMetadataStructureRefSubmissionResult(
-            SubmitStructureResponseType returnType, IStructureReference structureReference, Exception exception)
-        {
-            SubmissionResultType result = GetNewSubmissionResultType(returnType, exception);
-            var submittedStructure = new SubmittedStructureType();
-            result.SubmittedStructure = submittedStructure;
-            var refType = new MetadataStructureRefType();
-            submittedStructure.MetadataStructureRef = refType;
-
-            IMaintainableRefObject maintainableReference = structureReference.MaintainableReference;
-            refType.AgencyID = maintainableReference.AgencyId;
-            refType.MetadataStructureID = maintainableReference.MaintainableId;
-            if (ObjectUtil.ValidString(structureReference.MaintainableUrn))
-            {
-                refType.URN = structureReference.MaintainableUrn;
-            }
-
-            string value = maintainableReference.Version;
-            if (!string.IsNullOrWhiteSpace(value))
-            {
-                refType.Version = maintainableReference.Version;
-            }
-        }
-
-        /// <summary>
-        /// Adds new metadataflow ref submission result.
-        /// </summary>
-        /// <param name="returnType">
-        /// The return type.
-        /// </param>
-        /// <param name="structureReference">
-        /// The structure reference.
-        /// </param>
-        /// <param name="exception">
-        /// The exception.
+        ///     The exception.
         /// </param>
         private static void AddNewMetadataflowRefSubmissionResult(
-            SubmitStructureResponseType returnType, IStructureReference structureReference, Exception exception)
+            SubmitStructureResponseType returnType, 
+            IStructureReference structureReference, 
+            Exception exception)
         {
             SubmissionResultType result = GetNewSubmissionResultType(returnType, exception);
             var submittedStructure = new SubmittedStructureType();
@@ -423,19 +370,59 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// Adds new organisation scheme ref submission result.
+        ///     Adds new metadata structure ref submission result.
         /// </summary>
         /// <param name="returnType">
-        /// The return type.
+        ///     The return type.
         /// </param>
         /// <param name="structureReference">
-        /// The structure reference.
+        ///     The structure reference.
         /// </param>
         /// <param name="exception">
-        /// The exception.
+        ///     The exception.
+        /// </param>
+        private static void AddNewMetadataStructureRefSubmissionResult(
+            SubmitStructureResponseType returnType, 
+            IStructureReference structureReference, 
+            Exception exception)
+        {
+            SubmissionResultType result = GetNewSubmissionResultType(returnType, exception);
+            var submittedStructure = new SubmittedStructureType();
+            result.SubmittedStructure = submittedStructure;
+            var refType = new MetadataStructureRefType();
+            submittedStructure.MetadataStructureRef = refType;
+
+            IMaintainableRefObject maintainableReference = structureReference.MaintainableReference;
+            refType.AgencyID = maintainableReference.AgencyId;
+            refType.MetadataStructureID = maintainableReference.MaintainableId;
+            if (ObjectUtil.ValidString(structureReference.MaintainableUrn))
+            {
+                refType.URN = structureReference.MaintainableUrn;
+            }
+
+            string value = maintainableReference.Version;
+            if (!string.IsNullOrWhiteSpace(value))
+            {
+                refType.Version = maintainableReference.Version;
+            }
+        }
+
+        /// <summary>
+        ///     Adds new organisation scheme ref submission result.
+        /// </summary>
+        /// <param name="returnType">
+        ///     The return type.
+        /// </param>
+        /// <param name="structureReference">
+        ///     The structure reference.
+        /// </param>
+        /// <param name="exception">
+        ///     The exception.
         /// </param>
         private static void AddNewOrganisationSchemeRefSubmissionResult(
-            SubmitStructureResponseType returnType, IStructureReference structureReference, Exception exception)
+            SubmitStructureResponseType returnType, 
+            IStructureReference structureReference, 
+            Exception exception)
         {
             SubmissionResultType result = GetNewSubmissionResultType(returnType, exception);
             var submittedStructure = new SubmittedStructureType();
@@ -465,19 +452,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// Adds new process ref submission result.
+        ///     Adds new process ref submission result.
         /// </summary>
         /// <param name="returnType">
-        /// The return type.
+        ///     The return type.
         /// </param>
         /// <param name="structureReference">
-        /// The structure reference.
+        ///     The structure reference.
         /// </param>
         /// <param name="th">
-        /// The exception.
+        ///     The exception.
         /// </param>
         private static void AddNewProcessRefSubmissionResult(
-            SubmitStructureResponseType returnType, IStructureReference structureReference, Exception th)
+            SubmitStructureResponseType returnType, 
+            IStructureReference structureReference, 
+            Exception th)
         {
             SubmissionResultType result = GetNewSubmissionResultType(returnType, th);
             var submittedStructure = new SubmittedStructureType();
@@ -501,19 +490,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// Adds new reporting taxonomy set ref submission result.
+        ///     Adds new reporting taxonomy set ref submission result.
         /// </summary>
         /// <param name="returnType">
-        /// The return type.
+        ///     The return type.
         /// </param>
         /// <param name="structureReference">
-        /// The structure reference.
+        ///     The structure reference.
         /// </param>
         /// <param name="th">
-        /// The exception.
+        ///     The exception.
         /// </param>
         private static void AddNewReportingTaxonomySetRefSubmissionResult(
-            SubmitStructureResponseType returnType, IStructureReference structureReference, Exception th)
+            SubmitStructureResponseType returnType, 
+            IStructureReference structureReference, 
+            Exception th)
         {
             SubmissionResultType result = GetNewSubmissionResultType(returnType, th);
             var submittedStructure = new SubmittedStructureType();
@@ -537,19 +528,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// Adds new structure set ref submission result.
+        ///     Adds new structure set ref submission result.
         /// </summary>
         /// <param name="returnType">
-        /// The return type.
+        ///     The return type.
         /// </param>
         /// <param name="structureReference">
-        /// The structure reference.
+        ///     The structure reference.
         /// </param>
         /// <param name="exception">
-        /// The exception.
+        ///     The exception.
         /// </param>
         private static void AddNewStructureSetRefSubmissionResult(
-            SubmitStructureResponseType returnType, IStructureReference structureReference, Exception exception)
+            SubmitStructureResponseType returnType, 
+            IStructureReference structureReference, 
+            Exception exception)
         {
             SubmissionResultType result = GetNewSubmissionResultType(returnType, exception);
             var submittedStructure = new SubmittedStructureType();
@@ -573,19 +566,20 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// Gets new submission result type.
+        ///     Gets new submission result type.
         /// </summary>
         /// <param name="returnType">
-        /// The return type.
+        ///     The return type.
         /// </param>
         /// <param name="exception">
-        /// The exception.
+        ///     The exception.
         /// </param>
         /// <returns>
-        /// The <see cref="SubmissionResultType"/>.
+        ///     The <see cref="SubmissionResultType" />.
         /// </returns>
         private static SubmissionResultType GetNewSubmissionResultType(
-            SubmitStructureResponseType returnType, Exception exception)
+            SubmitStructureResponseType returnType, 
+            Exception exception)
         {
             var submissionResult = new SubmissionResultType();
             returnType.SubmissionResult.Add(submissionResult);
@@ -608,19 +602,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// Process maintainable.
+        ///     Process maintainable.
         /// </summary>
         /// <param name="returnType">
-        /// The return type.
+        ///     The return type.
         /// </param>
         /// <param name="structureReference">
-        /// The structure reference.
+        ///     The structure reference.
         /// </param>
         /// <param name="th">
-        /// The exception.
+        ///     The exception.
         /// </param>
         private static void ProcessMaintainable(
-            SubmitStructureResponseType returnType, IStructureReference structureReference, Exception th)
+            SubmitStructureResponseType returnType, 
+            IStructureReference structureReference, 
+            Exception th)
         {
             if (structureReference == null)
             {
@@ -679,16 +675,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// Process the <paramref name="maintainableObjects"/> to produce <paramref name="returnType"/>
+        ///     Process the <paramref name="maintainableObjects" /> to produce <paramref name="returnType" />
         /// </summary>
         /// <param name="returnType">
-        /// The return type.
+        ///     The return type.
         /// </param>
         /// <param name="maintainableObjects">
-        /// The maintainable Objects.
+        ///     The maintainable Objects.
         /// </param>
         private static void ProcessMaintainables(
-            SubmitStructureResponseType returnType, IEnumerable<IMaintainableObject> maintainableObjects)
+            SubmitStructureResponseType returnType, 
+            IEnumerable<IMaintainableObject> maintainableObjects)
         {
             /* foreach */
             foreach (IMaintainableObject maint in maintainableObjects)
@@ -697,6 +694,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             }
         }
 
-        #endregion
+        ////// PRIVATE CONSTRUCTOR 
+        ///// TODO java 0.9.1 has private ctor that is not accessed anywhere 
+        ////#region Constructors and Destructors
+
+        /////// <summary>
+        /////// Prevents a default instance of the <see cref="SubmitStructureResponseBuilderV2"/> class from being created.
+        /////// </summary>
+        ////private SubmitStructureResponseBuilderV2()
+        ////{
+        ////}
+
+        ////#endregion
     }
 }

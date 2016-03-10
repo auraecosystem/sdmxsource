@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="StructureValidationManager.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
@@ -45,17 +36,16 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     /// </summary>
     public class StructureValidationManager : BaseParsingManager, IStructureValidationManager
     {
-        #region Static Fields
-
         /// <summary>
         ///     The output format.
         /// </summary>
         private static readonly StructureOutputFormat _outputFormat =
             StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV21StructureDocument);
 
-        #endregion
-
-        #region Fields
+        /// <summary>
+        ///     The _readable data location factory
+        /// </summary>
+        private readonly IReadableDataLocationFactory _readableDataLocationFactory;
 
         /// <summary>
         ///     The structure parsing manager.
@@ -68,27 +58,21 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         private readonly IStructureWriterManager _structureWritingManager;
 
         /// <summary>
-        /// The _readable data location factory
-        /// </summary>
-        private readonly IReadableDataLocationFactory _readableDataLocationFactory;
-
-        #endregion
-
-        #region Constructors and Destructors
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="StructureValidationManager"/> class. 
+        ///     Initializes a new instance of the <see cref="StructureValidationManager" /> class.
         /// </summary>
         /// <param name="structureParsingManager">
-        /// The structure parsing manager.
+        ///     The structure parsing manager.
         /// </param>
         /// <param name="structureWritingManager">
-        /// The structure writing manager.
+        ///     The structure writing manager.
         /// </param>
         /// <param name="readableDataLocationFactory">
-        /// The readable data location factory.
+        ///     The readable data location factory.
         /// </param>
-        public StructureValidationManager(IStructureParsingManager structureParsingManager, IStructureWriterManager structureWritingManager, IReadableDataLocationFactory readableDataLocationFactory)
+        public StructureValidationManager(
+            IStructureParsingManager structureParsingManager, 
+            IStructureWriterManager structureWritingManager, 
+            IReadableDataLocationFactory readableDataLocationFactory)
         {
             this._structureParsingManager = structureParsingManager ?? new StructureParsingManager();
             this._structureWritingManager = structureWritingManager ?? new StructureWriterManager();
@@ -96,10 +80,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureValidationManager"/> class.
+        ///     Initializes a new instance of the <see cref="StructureValidationManager" /> class.
         /// </summary>
         /// <param name="sdmxSchema">
-        /// The sdmx schema.
+        ///     The sdmx schema.
         /// </param>
         public StructureValidationManager(SdmxSchemaEnumType sdmxSchema)
             : base(sdmxSchema)
@@ -108,31 +92,32 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             this._structureParsingManager = new StructureParsingManager(sdmxSchema);
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Validates a structure is compliant to the 2.1 SDMX schema, by writing it out as SDMX and validating against the schema.
+        ///     Validates a structure is compliant to the 2.1 SDMX schema, by writing it out as SDMX and validating against the
+        ///     schema.
         ///     WARNING: This implementation writes temporary to memory.
         /// </summary>
         /// <param name="maintainableBean">
-        /// The maintainable object
+        ///     The maintainable object
         /// </param>
         public virtual void ValidateStructure(IMaintainableObject maintainableBean)
         {
             using (var memoryStream = new MemoryStream())
             {
-                this._structureWritingManager.WriteStructure(maintainableBean, null, new SdmxStructureFormat(_outputFormat), memoryStream);
+                this._structureWritingManager.WriteStructure(
+                    maintainableBean, 
+                    null, 
+                    new SdmxStructureFormat(_outputFormat), 
+                    memoryStream);
                 memoryStream.Position = 0;
 
-                using (IReadableDataLocation dataLocation = this._readableDataLocationFactory.GetReadableDataLocation(memoryStream.ToArray()))
+                using (
+                    IReadableDataLocation dataLocation =
+                        this._readableDataLocationFactory.GetReadableDataLocation(memoryStream.ToArray()))
                 {
                     this._structureParsingManager.ParseStructures(dataLocation);
                 }
             }
         }
-
-        #endregion
     }
 }

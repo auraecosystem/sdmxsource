@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="CategorisationMutableCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
@@ -39,30 +30,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme;
 
     /// <summary>
-    ///   The categorisation mutable core.
+    ///     The categorisation mutable core.
     /// </summary>
     [Serializable]
     public class CategorisationMutableCore : MaintainableMutableCore<ICategorisationObject>, 
                                              ICategorisationMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The icategory ref.
+        ///     The icategory ref.
         /// </summary>
         private IStructureReference categoryRef;
 
         /// <summary>
-        ///   The structure reference.
+        ///     The structure reference.
         /// </summary>
         private IStructureReference structureReference;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        ///   Initializes a new instance of the <see cref="CategorisationMutableCore" /> class.
+        ///     Initializes a new instance of the <see cref="CategorisationMutableCore" /> class.
         /// </summary>
         public CategorisationMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Categorisation))
@@ -70,10 +55,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategorisationMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="CategorisationMutableCore" /> class.
         /// </summary>
         /// <param name="objTarget">
-        /// The obj target. 
+        ///     The obj target.
         /// </param>
         public CategorisationMutableCore(ICategorisationObject objTarget)
             : base(objTarget)
@@ -89,12 +74,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets or sets the category reference.
+        ///     Gets or sets the category reference.
         /// </summary>
         public virtual IStructureReference CategoryReference
         {
@@ -110,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         }
 
         /// <summary>
-        ///   Gets the immutable instance.
+        ///     Gets the immutable instance.
         /// </summary>
         public override ICategorisationObject ImmutableInstance
         {
@@ -121,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         }
 
         /// <summary>
-        ///   Gets or sets the structure reference.
+        ///     Gets or sets the structure reference.
         /// </summary>
         public virtual IStructureReference StructureReference
         {
@@ -135,7 +116,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
                 this.structureReference = value;
             }
         }
-
-        #endregion
     }
 }

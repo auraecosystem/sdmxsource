@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="ReportedAttributeObjectObjectCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
@@ -42,48 +33,39 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///   The reported attributeObject object core.
+    ///     The reported attributeObject object core.
     /// </summary>
     [Serializable]
     public class ReportedAttributeObjectObjectCore : SdmxObjectCore, IReportedAttributeObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The id.
+        ///     The id.
         /// </summary>
         private readonly string id;
 
         /// <summary>
-        ///   The metadata text.
+        ///     The metadata text.
         /// </summary>
         private readonly IList<ITextTypeWrapper> metadataText;
 
         /// <summary>
-        ///   The reported attributeObject.
+        ///     The reported attributeObject.
         /// </summary>
         private readonly IList<IReportedAttributeObject> reportedAttribute;
 
         /// <summary>
-        ///   The simple value.
+        ///     The simple value.
         /// </summary>
         private readonly string simpleValue;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReportedAttributeObjectObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="ReportedAttributeObjectObjectCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="type">
-        /// The type. 
+        ///     The type.
         /// </param>
         public ReportedAttributeObjectObjectCore(ISdmxObject parent, ReportedAttributeType type)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataReportAttribute), parent)
@@ -119,15 +101,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             this.Validate();
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATE                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the id.
+        ///     Gets the id.
         /// </summary>
         public virtual string Id
         {
@@ -138,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         }
 
         /// <summary>
-        ///   Gets the metadata text.
+        ///     Gets the metadata text.
         /// </summary>
         public virtual IList<ITextTypeWrapper> MetadataText
         {
@@ -149,7 +124,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         }
 
         /// <summary>
-        ///   Gets a value indicating whether presentational.
+        ///     Gets a value indicating whether presentational.
         /// </summary>
         public virtual bool Presentational
         {
@@ -160,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         }
 
         /// <summary>
-        ///   Gets the reported attributes.
+        ///     Gets the reported attributes.
         /// </summary>
         public virtual IList<IReportedAttributeObject> ReportedAttributes
         {
@@ -171,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         }
 
         /// <summary>
-        ///   Gets the simple value.
+        ///     Gets the simple value.
         /// </summary>
         public virtual string SimpleValue
         {
@@ -181,63 +156,47 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////DEEP EQUALS							 //////////////////////////////////////////////////
- 	    ///////////////////////////////////////////////////////////////////////////////////////////////////
-
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-		    if(sdmxObject == null) 
+            if (sdmxObject == null)
             {
-			   return false;
-	        }
-            if (sdmxObject.StructureType == this.StructureType) 
-            {
-			    IReportedAttributeObject that = (IReportedAttributeObject) sdmxObject;
-			    if(!string.Equals(this.id, that.Id)) 
-                {
-				    return false;
-		        }		
-                if(!string.Equals(this.simpleValue, that.SimpleValue))
-                {
-				    return false;
-			    }
-			    if(!base.Equivalent(metadataText, that.MetadataText, includeFinalProperties))
-                {
-			        return false;
-		        }
-		        if(!base.Equivalent(reportedAttribute, that.ReportedAttributes, includeFinalProperties))
-                {
-			        return false;
-		        }
+                return false;
+            }
 
-		        return base.DeepEqualsInternal(that, includeFinalProperties);
-	         }
-		     
+            if (sdmxObject.StructureType == this.StructureType)
+            {
+                IReportedAttributeObject that = (IReportedAttributeObject)sdmxObject;
+                if (!string.Equals(this.id, that.Id))
+                {
+                    return false;
+                }
+
+                if (!string.Equals(this.simpleValue, that.SimpleValue))
+                {
+                    return false;
+                }
+
+                if (!this.Equivalent(metadataText, that.MetadataText, includeFinalProperties))
+                {
+                    return false;
+                }
+
+                if (!this.Equivalent(reportedAttribute, that.ReportedAttributes, includeFinalProperties))
+                {
+                    return false;
+                }
+
+                return this.DeepEqualsInternal(that, includeFinalProperties);
+            }
+
             return false;
-	    }
- 
-	    ///////////////////////////////////////////////////////////////////////////////////////////////////
-	    ////////////COMPOSITES		                     //////////////////////////////////////////////////
-	    ///////////////////////////////////////////////////////////////////////////////////////////////////
-
-        /// <summary>
-        ///   Gets the internal composites.
-        /// </summary>
-        protected override ISet<ISdmxObject> GetCompositesInternal()
-        {
-            ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
-            base.AddToCompositeSet(metadataText, composites);
-            base.AddToCompositeSet(reportedAttribute, composites);
-            return composites;
         }
 
         /// <summary>
-        ///   The has simple value.
+        ///     The has simple value.
         /// </summary>
         /// <returns> The <see cref="bool" /> . </returns>
         public virtual bool HasSimpleValue()
@@ -245,12 +204,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             return this.simpleValue != null;
         }
 
-        #endregion
-
-        #region Methods
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES		                     //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///   The validate.
+        ///     Gets the internal composites.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
+            this.AddToCompositeSet(metadataText, composites);
+            this.AddToCompositeSet(reportedAttribute, composites);
+            return composites;
+        }
+
+        /// <summary>
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
@@ -261,6 +231,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
-        #endregion
+        ////////////VALIDATE                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

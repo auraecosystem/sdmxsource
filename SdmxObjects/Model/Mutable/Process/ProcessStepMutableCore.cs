@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="ProcessStepMutableCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
@@ -39,44 +30,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 
     /// <summary>
-    ///   The process step mutable core.
+    ///     The process step mutable core.
     /// </summary>
     [Serializable]
     public class ProcessStepMutableCore : NameableMutableCore, IProcessStepMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The _computation.
+        ///     The _computation.
         /// </summary>
         private IComputationMutableObject _computation;
 
         /// <summary>
-        ///   The _input.
+        ///     The _input.
         /// </summary>
-        private IList<IInputOutputMutableObject> _input;
+        private readonly IList<IInputOutputMutableObject> _input;
 
         /// <summary>
-        ///   The _output.
+        ///     The _output.
         /// </summary>
-        private IList<IInputOutputMutableObject> _output;
+        private readonly IList<IInputOutputMutableObject> _output;
 
         /// <summary>
-        ///   The _process steps.
+        ///     The _process steps.
         /// </summary>
-        private IList<IProcessStepMutableObject> _processSteps;
+        private readonly IList<IProcessStepMutableObject> _processSteps;
 
         /// <summary>
-        ///   The _transitions.
+        ///     The _transitions.
         /// </summary>
-        private IList<ITransitionMutableObject> _transitions;
-
-        #endregion
-
-        #region Constructors and Destructors
+        private readonly IList<ITransitionMutableObject> _transitions;
 
         /// <summary>
-        ///   Initializes a new instance of the <see cref="ProcessStepMutableCore" /> class.
+        ///     Initializes a new instance of the <see cref="ProcessStepMutableCore" /> class.
         /// </summary>
         public ProcessStepMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProcessStep))
@@ -88,10 +73,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ProcessStepMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="ProcessStepMutableCore" /> class.
         /// </summary>
         /// <param name="objTarget">
-        /// The obj target. 
+        ///     The obj target.
         /// </param>
         public ProcessStepMutableCore(IProcessStepObject objTarget)
             : base(objTarget)
@@ -140,12 +125,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the computation.
+        ///     Gets the computation.
         /// </summary>
         public IComputationMutableObject Computation
         {
@@ -153,6 +134,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
             {
                 return this._computation;
             }
+
             set
             {
                 this._computation = value;
@@ -160,7 +142,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         }
 
         /// <summary>
-        ///   Gets the input.
+        ///     Gets the input.
         /// </summary>
         public IList<IInputOutputMutableObject> Input
         {
@@ -171,7 +153,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         }
 
         /// <summary>
-        ///   Gets the output.
+        ///     Gets the output.
         /// </summary>
         public IList<IInputOutputMutableObject> Output
         {
@@ -182,7 +164,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         }
 
         /// <summary>
-        ///   Gets the process steps.
+        ///     Gets the process steps.
         /// </summary>
         public IList<IProcessStepMutableObject> ProcessSteps
         {
@@ -193,7 +175,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         }
 
         /// <summary>
-        ///   Gets the transitions.
+        ///     Gets the transitions.
         /// </summary>
         public IList<ITransitionMutableObject> Transitions
         {
@@ -203,15 +185,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The add process step.
+        ///     The add process step.
         /// </summary>
         /// <param name="processStep">
-        /// The process step. 
+        ///     The process step.
         /// </param>
         public void AddProcessStep(IProcessStepMutableObject processStep)
         {
@@ -219,16 +197,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         }
 
         /// <summary>
-        /// The add transition.
+        ///     The add transition.
         /// </summary>
         /// <param name="transition">
-        /// The transition. 
+        ///     The transition.
         /// </param>
         public void AddTransition(ITransitionMutableObject transition)
         {
             this._transitions.Add(transition);
         }
-
-        #endregion
     }
 }

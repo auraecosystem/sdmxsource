@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="CodeListWriterV2.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureMutableParser.
-// 
-//     SdmxStructureMutableParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureMutableParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureMutableParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
@@ -44,46 +35,36 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     /// </summary>
     internal class CodeListWriterV2 : StructureWriterBaseV2, IMutableWriter
     {
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="CodeListWriterV2"/> class.
+        ///     Initializes a new instance of the <see cref="CodeListWriterV2" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The writer.
+        ///     The writer.
         /// </param>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         public CodeListWriterV2(XmlWriter writer, SdmxNamespaces namespaces)
             : base(writer, namespaces)
         {
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The write.
+        ///     The write.
         /// </summary>
         /// <param name="structure">
-        /// The structure.
+        ///     The structure.
         /// </param>
         public void Write(IMutableObjects structure)
         {
             this.WriteCodeLists(structure.Codelists);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Write the element Code using the given code
+        ///     Write the element Code using the given code
         /// </summary>
         /// <param name="item">
-        /// The <see cref="ICodeMutableObject"/> object to write
+        ///     The <see cref="ICodeMutableObject" /> object to write
         /// </param>
         private void WriteCode(ICodeMutableObject item)
         {
@@ -103,10 +84,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write the codelists inside the <paramref name="codeLists"/>
+        ///     Write the codelists inside the <paramref name="codeLists" />
         /// </summary>
         /// <param name="codeLists">
-        /// The <see cref="ICodelistMutableObject"/> collection
+        ///     The <see cref="ICodelistMutableObject" /> collection
         /// </param>
         private void WriteCodeLists(IEnumerable<ICodelistMutableObject> codeLists)
         {
@@ -125,7 +106,5 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             this.WriteEndElement();
         }
-
-        #endregion
     }
 }

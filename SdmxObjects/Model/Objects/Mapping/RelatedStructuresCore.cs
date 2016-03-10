@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="RelatedStructuresCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
@@ -32,7 +23,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using System;
     using System.Collections.Generic;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -45,67 +36,60 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
 
-    using CategorySchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.CategorySchemeRefType;
-    using ConceptSchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.ConceptSchemeRefType;
-    using HierarchicalCodelistRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.HierarchicalCodelistRefType;
-    using MetadataStructureRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.MetadataStructureRefType;
-    using OrganisationSchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.OrganisationSchemeRefType;
+    using CategorySchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategorySchemeRefType;
+    using ConceptSchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ConceptSchemeRefType;
+    using HierarchicalCodelistRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.HierarchicalCodelistRefType;
+    using MetadataStructureRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.MetadataStructureRefType;
+    using OrganisationSchemeRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationSchemeRefType;
 
     /// <summary>
-    ///   The related object structures core.
+    ///     The related object structures core.
     /// </summary>
     [Serializable]
     public class RelatedStructuresCore : SdmxStructureCore, IRelatedStructures
     {
-        #region Fields
-
         /// <summary>
-        ///   The category scheme ref.
+        ///     The category scheme ref.
         /// </summary>
         private readonly IList<ICrossReference> _categorySchemeRef;
 
         /// <summary>
-        ///   The concept scheme ref.
+        ///     The concept scheme ref.
         /// </summary>
         private readonly IList<ICrossReference> _conceptSchemeRef;
 
         /// <summary>
-        ///   The hier codelist ref.
+        ///     The hier codelist ref.
         /// </summary>
         private readonly IList<ICrossReference> _hierCodelistRef;
 
         /// <summary>
-        ///   The key family ref.
+        ///     The key family ref.
         /// </summary>
         private readonly IList<ICrossReference> _keyFamilyRef;
 
         /// <summary>
-        ///   The metadata structure ref.
+        ///     The metadata structure ref.
         /// </summary>
         private readonly IList<ICrossReference> _metadataStructureRef;
 
         /// <summary>
-        ///   The org scheme ref.
+        ///     The org scheme ref.
         /// </summary>
         private readonly IList<ICrossReference> _orgSchemeRef;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="RelatedStructuresCore"/> class.
+        ///     Initializes a new instance of the <see cref="RelatedStructuresCore" /> class.
         /// </summary>
         /// <param name="relatedStructuresMutableObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
-        public RelatedStructuresCore(IRelatedStructuresMutableObject relatedStructuresMutableObject, ISdmxStructure parent)
+        public RelatedStructuresCore(
+            IRelatedStructuresMutableObject relatedStructuresMutableObject, 
+            ISdmxStructure parent)
             : base(relatedStructuresMutableObject, parent)
         {
             this._keyFamilyRef = new List<ICrossReference>();
@@ -115,7 +99,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             this._orgSchemeRef = new List<ICrossReference>();
             this._hierCodelistRef = new List<ICrossReference>();
             this._keyFamilyRef = this.CreateCrossReferenceList(relatedStructuresMutableObject.DataStructureRef);
-            this._metadataStructureRef = this.CreateCrossReferenceList(relatedStructuresMutableObject.MetadataStructureRef);
+            this._metadataStructureRef =
+                this.CreateCrossReferenceList(relatedStructuresMutableObject.MetadataStructureRef);
             this._conceptSchemeRef = this.CreateCrossReferenceList(relatedStructuresMutableObject.ConceptSchemeRef);
             this._categorySchemeRef = this.CreateCrossReferenceList(relatedStructuresMutableObject.CategorySchemeRef);
             this._orgSchemeRef = this.CreateCrossReferenceList(relatedStructuresMutableObject.OrgSchemeRef);
@@ -127,16 +112,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RelatedStructuresCore"/> class.
+        ///     Initializes a new instance of the <see cref="RelatedStructuresCore" /> class.
         /// </summary>
         /// <param name="relStrucTypeList">
-        /// The rel struc type list. 
+        ///     The rel struc type list.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public RelatedStructuresCore(IList<StructureOrUsageReferenceType> relStrucTypeList, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.RelatedStructures), parent)
@@ -183,13 +168,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RelatedStructuresCore"/> class.
+        ///     Initializes a new instance of the <see cref="RelatedStructuresCore" /> class.
         /// </summary>
         /// <param name="relStrucType">
-        /// The rel struc type. 
+        ///     The rel struc type.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public RelatedStructuresCore(RelatedStructuresType relStrucType, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.RelatedStructures), parent)
@@ -334,12 +319,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the category scheme ref.
+        ///     Gets the category scheme ref.
         /// </summary>
         public virtual IList<ICrossReference> CategorySchemeRef
         {
@@ -350,7 +331,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         }
 
         /// <summary>
-        ///   Gets the concept scheme ref.
+        ///     Gets the concept scheme ref.
         /// </summary>
         public virtual IList<ICrossReference> ConceptSchemeRef
         {
@@ -365,7 +346,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///   Gets the data structure ref.
+        ///     Gets the data structure ref.
         /// </summary>
         public virtual IList<ICrossReference> DataStructureRef
         {
@@ -376,7 +357,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         }
 
         /// <summary>
-        ///   Gets the hier codelist ref.
+        ///     Gets the hier codelist ref.
         /// </summary>
         public virtual IList<ICrossReference> HierCodelistRef
         {
@@ -387,7 +368,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         }
 
         /// <summary>
-        ///   Gets the metadata structure ref.
+        ///     Gets the metadata structure ref.
         /// </summary>
         public virtual IList<ICrossReference> MetadataStructureRef
         {
@@ -398,7 +379,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         }
 
         /// <summary>
-        ///   Gets the org scheme ref.
+        ///     Gets the org scheme ref.
         /// </summary>
         public virtual IList<ICrossReference> OrgSchemeRef
         {
@@ -408,23 +389,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IRelatedStructures)sdmxObject;
@@ -464,18 +445,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             return false;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The create cross reference list.
+        ///     The create cross reference list.
         /// </summary>
         /// <param name="structureReferences">
-        /// The structure references. 
+        ///     The structure references.
         /// </param>
         /// <returns>
-        /// The <see cref="IList{ICrossReference}"/> . 
+        ///     The <see cref="IList{ICrossReference}" /> .
         /// </returns>
         private IList<ICrossReference> CreateCrossReferenceList(IEnumerable<IStructureReference> structureReferences)
         {
@@ -491,6 +468,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             return retrurnList;
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

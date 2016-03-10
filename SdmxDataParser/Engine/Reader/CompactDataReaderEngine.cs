@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="CompactDataReaderEngine.cs" company="EUROSTAT">
-//   Date Created : 2014-06-17
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxDataParser.
-// 
-//     SdmxDataParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxDataParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxDataParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
@@ -57,17 +48,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     /// </summary>
     public sealed class CompactDataReaderEngine : AbstractSdmxDataReaderEngine
     {
-        #region Fields
-
         /// <summary>
         ///     The group attribute concepts.
         /// </summary>
-        private readonly IDictionary<string, ISet<string>> _groupAttributeConcepts = new Dictionary<string, ISet<string>>(StringComparer.Ordinal);
-
-        /// <summary>
-        ///     The _attribute values.
-        /// </summary>
-        private IDictionary<string, string> _attributeValues = new Dictionary<string, string>(StringComparer.Ordinal);
+        private readonly IDictionary<string, ISet<string>> _groupAttributeConcepts =
+            new Dictionary<string, ISet<string>>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _attributes.
@@ -77,7 +62,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The _attributes on dataset node.
         /// </summary>
-        private IDictionary<string, string> _attributesOnDatasetNode = new Dictionary<string, string>(StringComparer.Ordinal);
+        private IDictionary<string, string> _attributesOnDatasetNode =
+            new Dictionary<string, string>(StringComparer.Ordinal);
+
+        /// <summary>
+        ///     The _attribute values.
+        /// </summary>
+        private IDictionary<string, string> _attributeValues = new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _cross section.
@@ -99,7 +90,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// <summary>
         ///     The _group concepts.
         /// </summary>
-        private IDictionary<string, List<string>> _groupConcepts = new Dictionary<string, List<string>>(StringComparer.Ordinal);
+        private IDictionary<string, List<string>> _groupConcepts =
+            new Dictionary<string, List<string>>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _groups
@@ -110,6 +102,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         ///     The _key values.
         /// </summary>
         private IDictionary<string, string> _keyValues = new Dictionary<string, string>(StringComparer.Ordinal);
+
+        /// <summary>
+        ///     The _observation attributes.
+        /// </summary>
+        private ISet<string> _observationAttributes = new HashSet<string>(StringComparer.Ordinal);
 
         //// OBS INFO
 
@@ -122,11 +119,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         ///     The OBS value.
         /// </summary>
         private string _obsValue;
-
-        /// <summary>
-        ///     The _observation attributes.
-        /// </summary>
-        private ISet<string> _observationAttributes = new HashSet<string>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _primary measure concept.
@@ -148,21 +140,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </summary>
         private string _timeConcept;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="CompactDataReaderEngine"/> class.
+        ///     Initializes a new instance of the <see cref="CompactDataReaderEngine" /> class.
         /// </summary>
         /// <param name="dataLocation">
-        /// The data Location.
+        ///     The data Location.
         /// </param>
         /// <param name="defaultDataflow">
-        /// The default Dataflow. (Optional)
+        ///     The default Dataflow. (Optional)
         /// </param>
         /// <param name="defaultDsd">
-        /// The default DSD. The default DSD to use if the
+        ///     The default DSD. The default DSD to use if the
         ///     <paramref>
         ///         <name>objectRetrieval</name>
         ///     </paramref>
@@ -170,46 +158,49 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         ///     if the bean retrieval does not return the DSD for the given dataset.
         /// </param>
         /// <exception cref="System.ArgumentException">
-        /// AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a
+        ///     AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a
         ///     IDataStructureObject to be able to interpret the structures
         /// </exception>
-        public CompactDataReaderEngine(IReadableDataLocation dataLocation, IDataflowObject defaultDataflow, IDataStructureObject defaultDsd)
+        public CompactDataReaderEngine(
+            IReadableDataLocation dataLocation, 
+            IDataflowObject defaultDataflow, 
+            IDataStructureObject defaultDsd)
             : this(dataLocation, null, defaultDataflow, defaultDsd)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CompactDataReaderEngine"/> class.
-        ///     Initializes a new instance of the <see cref="AbstractSdmxDataReaderEngine"/> class.
+        ///     Initializes a new instance of the <see cref="CompactDataReaderEngine" /> class.
+        ///     Initializes a new instance of the <see cref="AbstractSdmxDataReaderEngine" /> class.
         /// </summary>
         /// <param name="dataLocation">
-        /// The data Location.
+        ///     The data Location.
         /// </param>
         /// <param name="objectRetrieval">
-        /// The SDMX Object Retrieval. giving the ability to retrieve DSDs for the datasets this
+        ///     The SDMX Object Retrieval. giving the ability to retrieve DSDs for the datasets this
         ///     reader engine is reading.  This can be null if there is only one relevant DSD - in which case the
-        ///     <paramref name="defaultDsd"/> should be provided.
+        ///     <paramref name="defaultDsd" /> should be provided.
         /// </param>
         /// <param name="defaultDataflow">
-        /// The default Dataflow. (Optional)
+        ///     The default Dataflow. (Optional)
         /// </param>
         /// <param name="defaultDsd">
-        /// The default DSD. The default DSD to use if the <paramref name="objectRetrieval"/> is null, or
+        ///     The default DSD. The default DSD to use if the <paramref name="objectRetrieval" /> is null, or
         ///     if the bean retrieval does not return the DSD for the given dataset.
         /// </param>
         /// <exception cref="System.ArgumentException">
-        /// AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a
+        ///     AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a
         ///     IDataStructureObject to be able to interpret the structures
         /// </exception>
-        public CompactDataReaderEngine(IReadableDataLocation dataLocation, ISdmxObjectRetrievalManager objectRetrieval, IDataflowObject defaultDataflow, IDataStructureObject defaultDsd)
+        public CompactDataReaderEngine(
+            IReadableDataLocation dataLocation, 
+            ISdmxObjectRetrievalManager objectRetrieval, 
+            IDataflowObject defaultDataflow, 
+            IDataStructureObject defaultDsd)
             : base(dataLocation, objectRetrieval, defaultDataflow, defaultDsd)
         {
             this.Reset();
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the attributes available for the current dataset
@@ -233,10 +224,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
         ///     Creates a copy of this data reader engine, the copy is another iterator over the same source data
         /// </summary>
@@ -245,24 +232,24 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         public override IDataReaderEngine CreateCopy()
         {
-            return new CompactDataReaderEngine(this.DataLocation, this.ObjectRetrieval, this.DefaultDataflow, this.DefaultDsd);
+            return new CompactDataReaderEngine(
+                this.DataLocation, 
+                this.ObjectRetrieval, 
+                this.DefaultDataflow, 
+                this.DefaultDsd);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Next the specified include observation.
+        ///     Next the specified include observation.
         /// </summary>
         /// <param name="includeObs">
-        /// if set to <c>true</c> [include observation].
+        ///     if set to <c>true</c> [include observation].
         /// </param>
         /// <returns>
-        /// True is there is a next observation.
+        ///     True is there is a next observation.
         /// </returns>
         /// <exception cref="SdmxSyntaxException">
-        /// Unexpected Node in XML: + nodeName
+        ///     Unexpected Node in XML: + nodeName
         /// </exception>
         protected override bool Next(bool includeObs)
         {
@@ -304,7 +291,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
                             if (ElementNameTable.Obs.Is(nodeName))
                             {
-                                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Observation)
+                                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series
+                                    || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Observation)
                                 {
                                     if (includeObs)
                                     {
@@ -333,7 +321,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     case XmlNodeType.EndElement:
                         {
                             string nodeName = this.Parser.LocalName;
-                            if (ElementNameTable.Series.Is(nodeName) || ElementNameTable.Group.Is(nodeName) || this._groups.Contains(nodeName))
+                            if (ElementNameTable.Series.Is(nodeName) || ElementNameTable.Group.Is(nodeName)
+                                || this._groups.Contains(nodeName))
                             {
                                 this.DatasetPositionInternal = Api.Constants.DatasetPosition.Null;
                             }
@@ -390,15 +379,26 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             List<string> conceptList;
             if (!this._groupConcepts.TryGetValue(this.GroupId, out conceptList))
             {
-                throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Data Structure '{0}' does not contain group '{1}'", this.CurrentDsdInternal, this.GroupId));
+                throw new SdmxSemmanticException(
+                    string.Format(
+                        CultureInfo.InvariantCulture, 
+                        "Data Structure '{0}' does not contain group '{1}'", 
+                        this.CurrentDsdInternal, 
+                        this.GroupId));
             }
 
             foreach (var groupConcept in conceptList)
             {
                 string conceptValue;
-                if (!this._keyValues.TryGetValue(groupConcept, out conceptValue) && !this._rolledUpAttributes.TryGetValue(groupConcept, out conceptValue))
+                if (!this._keyValues.TryGetValue(groupConcept, out conceptValue)
+                    && !this._rolledUpAttributes.TryGetValue(groupConcept, out conceptValue))
                 {
-                    throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "No value found in data for group '{0}' and concept '{1}'.  ", this.GroupId, groupConcept));
+                    throw new SdmxSemmanticException(
+                        string.Format(
+                            CultureInfo.InvariantCulture, 
+                            "No value found in data for group '{0}' and concept '{1}'.  ", 
+                            this.GroupId, 
+                            groupConcept));
                 }
 
                 var kv = new KeyValueImpl(conceptValue, groupConcept);
@@ -411,7 +411,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
             catch (SdmxSemmanticException e)
             {
-                throw new SdmxSemmanticException(string.Format("Error while processing group attributes for group '{0}' ", this.GroupId), e);
+                throw new SdmxSemmanticException(
+                    string.Format("Error while processing group attributes for group '{0}' ", this.GroupId), 
+                    e);
             }
 
             this._keyValues.Clear();
@@ -421,13 +423,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Processes the observation node.
+        ///     Processes the observation node.
         /// </summary>
         /// <param name="parser">
-        /// The parser.
+        ///     The parser.
         /// </param>
         /// <returns>
-        /// The <see cref="IObservation"/>.
+        ///     The <see cref="IObservation" />.
         /// </returns>
         protected override IObservation ProcessObsNode(XmlReader parser)
         {
@@ -441,13 +443,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     return new ObservationImpl(this.CurrentKeyValue, this._obsTime, this._obsValue, this._attributes);
                 }
 
-                return new ObservationImpl(this.CurrentKeyValue, this.CurrentKeyValue.ObsTime, this._obsValue, this._attributes, this._crossSection);
+                return new ObservationImpl(
+                    this.CurrentKeyValue, 
+                    this.CurrentKeyValue.ObsTime, 
+                    this._obsValue, 
+                    this._attributes, 
+                    this._crossSection);
             }
             catch (Exception e)
             {
                 if (this.CurrentKeyValue != null)
                 {
-                    throw new SdmxSemmanticException(string.Format("Error while processing observation for key {0}", this.CurrentKeyValue));
+                    throw new SdmxSemmanticException(
+                        string.Format("Error while processing observation for key {0}", this.CurrentKeyValue));
                 }
 
                 throw new SdmxSemmanticException("Error while processing observation", e);
@@ -496,7 +504,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                     // This attribute was not found as a series level attribute, it could still be an observation level attribute
                     // But this is only allowed if we are processing this series node as a FLAT obs node which is both an obs and key
                     // In which case this attributeName could be an observation attribute, the primary measure, or the time concept
-                    if (!this._observationAttributes.Contains(attributeId) && !attributeId.Equals(this._primaryMeasureConcept) && !attributeId.Equals(this._timeConcept))
+                    if (!this._observationAttributes.Contains(attributeId)
+                        && !attributeId.Equals(this._primaryMeasureConcept) && !attributeId.Equals(this._timeConcept))
                     {
                         unknownConcepts.Add(attributeId);
                     }
@@ -511,13 +520,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             foreach (var dimensionConcept in this._dimensionConcepts)
             {
                 string conceptValue;
-                if (!this._keyValues.TryGetValue(dimensionConcept, out conceptValue) && !this._rolledUpAttributes.TryGetValue(dimensionConcept, out conceptValue))
+                if (!this._keyValues.TryGetValue(dimensionConcept, out conceptValue)
+                    && !this._rolledUpAttributes.TryGetValue(dimensionConcept, out conceptValue))
                 {
                     if (this.DatasetHeader.Action != DatasetActionEnumType.Delete)
                     {
                         if (this.IsTimeSeries || !this.CrossSectionConcept.Equals(dimensionConcept))
                         {
-                            throw new SdmxSemmanticException(string.Format("Missing series key value for concept: {0}", dimensionConcept));
+                            throw new SdmxSemmanticException(
+                                string.Format("Missing series key value for concept: {0}", dimensionConcept));
                         }
                     }
                 }
@@ -533,7 +544,12 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 // NOTE this is a simplified version of the corresponding Java code. 
                 string series = string.Join(", ", key.Select(kv => kv.Code));
                 string unknownConcept = string.Join(", ", unknownConcepts);
-                throw new SdmxSemmanticException(string.Format(CultureInfo.InvariantCulture, "Unknown concept(s) '{0}' reported for series : {1}", unknownConcept, series));
+                throw new SdmxSemmanticException(
+                    string.Format(
+                        CultureInfo.InvariantCulture, 
+                        "Unknown concept(s) '{0}' reported for series : {1}", 
+                        unknownConcept, 
+                        series));
             }
 
             var attributes = new List<IKeyValue>();
@@ -599,13 +615,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Sets the current DSD.
+        ///     Sets the current DSD.
         /// </summary>
         /// <param name="currentDsd">
-        /// The current DSD.
+        ///     The current DSD.
         /// </param>
         /// <exception cref="SdmxNotImplementedException">
-        /// Time series without time dimension
+        ///     Time series without time dimension
         /// </exception>
         protected override void SetCurrentDsd(IDataStructureObject currentDsd)
         {
@@ -639,7 +655,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
 
             // Create a list of dimension concepts
-            foreach (var dimension in currentDsd.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension))
+            foreach (
+                var dimension in
+                    currentDsd.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension))
             {
                 this._dimensionConcepts.Add(dimension.Id);
             }
@@ -666,7 +684,11 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
             if (currentDsd.TimeDimension == null)
             {
-                throw new SdmxNotImplementedException(string.Format(CultureInfo.InvariantCulture, "The DSD: {0} has no time dimension. This is unsupported!", currentDsd.Id));
+                throw new SdmxNotImplementedException(
+                    string.Format(
+                        CultureInfo.InvariantCulture, 
+                        "The DSD: {0} has no time dimension. This is unsupported!", 
+                        currentDsd.Id));
             }
 
             this._timeConcept = currentDsd.TimeDimension.Id;
@@ -676,7 +698,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 string groupId = dsdGroup.Id;
                 this._groups.Add(groupId);
 
-                ISet<string> groupAttributes = new HashSet<string>(currentDsd.GetGroupAttributes(groupId, true).Select(o => o.Id), StringComparer.Ordinal);
+                ISet<string> groupAttributes =
+                    new HashSet<string>(
+                        currentDsd.GetGroupAttributes(groupId, true).Select(o => o.Id), 
+                        StringComparer.Ordinal);
                 this._groupAttributeConcepts.Add(groupId, groupAttributes);
 
                 var groups = new List<string>();
@@ -686,13 +711,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Populates the group contents.
+        ///     Populates the group contents.
         /// </summary>
         /// <param name="groupObject">
-        /// The group object.
+        ///     The group object.
         /// </param>
         /// <param name="groups">
-        /// The groups.
+        ///     The groups.
         /// </param>
         private static void PopulateGroupContents(IGroup groupObject, ICollection<string> groups)
         {
@@ -718,13 +743,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Gets the component unique identifier.
+        ///     Gets the component unique identifier.
         /// </summary>
         /// <param name="component">
-        /// The component.
+        ///     The component.
         /// </param>
         /// <returns>
-        /// the component unique identifier.
+        ///     the component unique identifier.
         /// </returns>
         private string GetComponentId(IComponent component)
         {
@@ -742,16 +767,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Processes the attributes.
+        ///     Processes the attributes.
         /// </summary>
         /// <param name="attributeConcepts">
-        /// The attribute concepts.
+        ///     The attribute concepts.
         /// </param>
         /// <param name="attributes">
-        /// The attributes.
+        ///     The attributes.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Unknown attribute ' + attribute + ' reported in the data.  This attribute is
+        ///     Unknown attribute ' + attribute + ' reported in the data.  This attribute is
         ///     not defined by the data structure definition
         /// </exception>
         private void ProcessAttributes(ICollection<string> attributeConcepts, ICollection<IKeyValue> attributes)
@@ -759,7 +784,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             foreach (var attributeConcept in attributeConcepts)
             {
                 string conceptValue;
-                if ((this._attributeValues.TryGetValue(attributeConcept, out conceptValue) || this._rolledUpAttributes.TryGetValue(attributeConcept, out conceptValue)) && conceptValue != null)
+                if ((this._attributeValues.TryGetValue(attributeConcept, out conceptValue)
+                     || this._rolledUpAttributes.TryGetValue(attributeConcept, out conceptValue))
+                    && conceptValue != null)
                 {
                     IKeyValue kv = new KeyValueImpl(conceptValue, attributeConcept);
                     attributes.Add(kv);
@@ -771,7 +798,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 string attribute = this._attributeValues.Keys.FirstOrDefault(s => !attributeConcepts.Contains(s));
                 if (attribute != null)
                 {
-                    throw new SdmxSemmanticException("Unknown attribute '" + attribute + "' reported in the data.  This attribute is not defined by the data structure definition");
+                    throw new SdmxSemmanticException(
+                        "Unknown attribute '" + attribute
+                        + "' reported in the data.  This attribute is not defined by the data structure definition");
                 }
             }
         }
@@ -797,10 +826,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Processes the observation.
+        ///     Processes the observation.
         /// </summary>
         /// <param name="parser">
-        /// The parser.
+        ///     The parser.
         /// </param>
         private void ProcessObservation(XmlReader parser)
         {
@@ -844,14 +873,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 if (!this.IsTimeSeries && this._crossSection == null)
                 {
                     throw new SdmxSemmanticException(
-                        string.Format("Error while processing observation for series '{0}' , missing required concept '{1}'", this.CurrentKeyValue, this.CrossSectionConcept));
+                        string.Format(
+                            "Error while processing observation for series '{0}' , missing required concept '{1}'", 
+                            this.CurrentKeyValue, 
+                            this.CrossSectionConcept));
                 }
             }
             catch (Exception e)
             {
                 if (this.CurrentKeyValue != null)
                 {
-                    throw new SdmxSemmanticException(string.Format("Error while processing observation for key {0}", this.CurrentKeyValue), e);
+                    throw new SdmxSemmanticException(
+                        string.Format("Error while processing observation for key {0}", this.CurrentKeyValue), 
+                        e);
                 }
 
                 throw new SdmxSemmanticException("Error while processing observation", e);
@@ -862,10 +896,10 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Sets the dimension attribute observation.
+        ///     Sets the dimension attribute observation.
         /// </summary>
         /// <param name="dimensionAtObservation">
-        /// The dimension attribute observation.
+        ///     The dimension attribute observation.
         /// </param>
         private void SetDimensionAtObservation(string dimensionAtObservation)
         {
@@ -881,7 +915,5 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 this._observationAttributes.Add(this.GetComponentId(attributeObject));
             }
         }
-
-        #endregion
     }
 }

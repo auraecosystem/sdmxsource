@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="URIUtil.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxSourceUtil.
-// 
-//     SdmxSourceUtil is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxSourceUtil is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Util.Io
@@ -40,9 +31,6 @@ namespace Org.Sdmxsource.Util.Io
     /// </summary>
     public class URIUtil
     {
-        // SAME FOR ALL INSTANCES
-        #region Static Fields
-
         /// <summary>
         ///     The _log.
         /// </summary>
@@ -53,25 +41,16 @@ namespace Org.Sdmxsource.Util.Io
         /// </summary>
         private static readonly URIUtil _temporaryUriUtil = new URIUtil("tmpFile");
 
-        #endregion
-
-        // INSTANCE SPECIFIC
-        #region Fields
-
         /// <summary>
         ///     The file base name.
         /// </summary>
         private readonly string _fileBaseName;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="URIUtil"/> class.
+        ///     Initializes a new instance of the <see cref="URIUtil" /> class.
         /// </summary>
         /// <param name="fileBaseName">
-        /// The file base name.
+        ///     The file base name.
         /// </param>
         private URIUtil(string fileBaseName)
         {
@@ -90,10 +69,6 @@ namespace Org.Sdmxsource.Util.Io
             // this.overwright = overwright;
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
         ///     Gets the URIUtil class which creates temporary URI locations for storing files.
         ///     <p />
@@ -108,18 +83,14 @@ namespace Org.Sdmxsource.Util.Io
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Gets a URI from the specified <paramref name="file"/>
+        ///     Gets a URI from the specified <paramref name="file" />
         /// </summary>
         /// <param name="file">
-        /// The file.
+        ///     The file.
         /// </param>
         /// <returns>
-        /// The <see cref="Uri"/>.
+        ///     The <see cref="Uri" />.
         /// </returns>
         public static Uri GetUriFromFile(FileInfo file)
         {
@@ -127,19 +98,19 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// The get uri util.
+        ///     The get uri util.
         /// </summary>
         /// <param name="directoryName">
-        /// The directory name.
+        ///     The directory name.
         /// </param>
         /// <param name="fileBaseName">
-        /// The file base name.
+        ///     The file base name.
         /// </param>
         /// <param name="overwrite">
-        /// The overwrite.
+        ///     The overwrite.
         /// </param>
         /// <returns>
-        /// The <see cref="URIUtil"/>.
+        ///     The <see cref="URIUtil" />.
         /// </returns>
         public static URIUtil GetUriUtil(string directoryName, string fileBaseName, bool overwrite)
         {
@@ -147,13 +118,13 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Gets a new file from <paramref name="stream"/>. The <paramref name="stream"/> is closed.
+        ///     Gets a new file from <paramref name="stream" />. The <paramref name="stream" /> is closed.
         /// </summary>
         /// <param name="stream">
-        /// The input stream.
+        ///     The input stream.
         /// </param>
         /// <returns>
-        /// The <see cref="FileInfo"/>.
+        ///     The <see cref="FileInfo" />.
         /// </returns>
         public FileInfo GetFileFromStream(Stream stream)
         {
@@ -165,13 +136,13 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        /// Returns a <see cref="FileInfo"/> pointing to the downloaded <paramref name="sourceUri"/>
+        ///     Returns a <see cref="FileInfo" /> pointing to the downloaded <paramref name="sourceUri" />
         /// </summary>
         /// <param name="sourceUri">
-        /// The source uri.
+        ///     The source uri.
         /// </param>
         /// <returns>
-        /// The <see cref="FileInfo"/>.
+        ///     The <see cref="FileInfo" />.
         /// </returns>
         public FileInfo GetFileFromUri(Uri sourceUri)
         {
@@ -192,6 +163,7 @@ namespace Org.Sdmxsource.Util.Io
             return f;
         }
 
-        #endregion
+        // INSTANCE SPECIFIC
+        // SAME FOR ALL INSTANCES
     }
 }

@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="StructureQueryMetadataCore.cs" company="EUROSTAT">
-//   Date Created : 2013-03-14
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
@@ -41,70 +32,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     #endregion
 
     /// <summary>
-    ///   TODO: Update summary.
+    ///     TODO: Update summary.
     /// </summary>
     public class StructureQueryMetadataCore : IStructureQueryMetadata
     {
-        private StructureQueryDetail structureQueryDetail = StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full);
+        private bool isReturnLatest;
+
+        private SdmxStructureType specificStructureReference;
+
+        private StructureQueryDetail structureQueryDetail =
+            StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full);
 
         private StructureReferenceDetail structureReferenceDetail =
             StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None);
 
-        private SdmxStructureType specificStructureReference;
-
-        private bool isReturnLatest;
-
-        #region Implementation of IStructureQueryMetadata
-
-        public bool IsReturnLatest
-        {
-            get
-            {
-                return isReturnLatest;
-            }
-        }
-
-        public StructureQueryDetail StructureQueryDetail
-        {
-            get
-            {
-                return structureQueryDetail;
-            }
-        }
-
-        public StructureReferenceDetail StructureReferenceDetail
-        {
-            get
-            {
-                return structureReferenceDetail;
-            }
-        }
-
-        public SdmxStructureType SpecificStructureReference
-        {
-            get
-            {
-                return specificStructureReference;
-            }
-        }
-
-        #endregion
-
         public StructureQueryMetadataCore(
-            StructureQueryDetail structureQueryDetail,
-            StructureReferenceDetail structureReferenceDetail,
-            SdmxStructureType specificStructureReference,
+            StructureQueryDetail structureQueryDetail, 
+            StructureReferenceDetail structureReferenceDetail, 
+            SdmxStructureType specificStructureReference, 
             bool isReturnLatest)
         {
-            if (structureReferenceDetail == StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.Specific)
+            if (structureReferenceDetail
+                == StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.Specific)
                 && specificStructureReference == null)
             {
-                throw new SdmxSemmanticException("SpecificStructureReference is null and specific reference detail was requested");
+                throw new SdmxSemmanticException(
+                    "SpecificStructureReference is null and specific reference detail was requested");
             }
 
             if (specificStructureReference != null && !specificStructureReference.IsMaintainable)
             {
-               throw new SdmxSemmanticException("SpecificStructureReference is not maintainable");
+                throw new SdmxSemmanticException("SpecificStructureReference is not maintainable");
             }
 
             if (structureQueryDetail != StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Null))
@@ -131,18 +89,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             ParserQueryParameters(queryParameters);
         }
 
-        private void ParserQuerystring(string[] querystring)
+        public bool IsReturnLatest
         {
-            if (querystring.Length >= 4)
+            get
             {
-                if ("latest".Equals(querystring[3], StringComparison.OrdinalIgnoreCase))
-                {
-                    this.isReturnLatest = true;
-                }
+                return isReturnLatest;
             }
-            else
+        }
+
+        public SdmxStructureType SpecificStructureReference
+        {
+            get
             {
-                this.isReturnLatest = true;
+                return specificStructureReference;
+            }
+        }
+
+        public StructureQueryDetail StructureQueryDetail
+        {
+            get
+            {
+                return structureQueryDetail;
+            }
+        }
+
+        public StructureReferenceDetail StructureReferenceDetail
+        {
+            get
+            {
+                return structureReferenceDetail;
             }
         }
 
@@ -161,7 +136,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                             structureQueryDetail = StructureQueryDetail.GetFromEnum(structureQueryDetailEnum);
                             throw new SdmxSemmanticException("unable to parse value for key " + key);
                         }
-                      
+
                         structureQueryDetail = StructureQueryDetail.GetFromEnum(structureQueryDetailEnum);
                     }
                     else if (key.Equals("references", StringComparison.OrdinalIgnoreCase))
@@ -185,6 +160,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                         throw new SdmxSemmanticException("Unknown query parameter : " + key);
                     }
                 }
+            }
+        }
+
+        private void ParserQuerystring(string[] querystring)
+        {
+            if (querystring.Length >= 4)
+            {
+                if ("latest".Equals(querystring[3], StringComparison.OrdinalIgnoreCase))
+                {
+                    this.isReturnLatest = true;
+                }
+            }
+            else
+            {
+                this.isReturnLatest = true;
             }
         }
     }

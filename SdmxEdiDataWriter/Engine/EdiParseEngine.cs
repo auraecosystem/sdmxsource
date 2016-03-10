@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="EdiParseEngine.cs" company="EUROSTAT">
-//   Date Created : 2014-07-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxEdiParser.
-// 
-//     SdmxEdiParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxEdiParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxEdiParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
@@ -55,16 +46,14 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
     /// </summary>
     internal class EdiParseEngine : IEdiParseEngine
     {
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Validates the Edi is valid and returns metadata about the parsed Edi file
+        ///     Validates the Edi is valid and returns metadata about the parsed Edi file
         /// </summary>
         /// <param name="ediMessageLocation">
-        /// The EDI message location.
+        ///     The EDI message location.
         /// </param>
         /// <returns>
-        /// The <see cref="IEdiMetadata"/>.
+        ///     The <see cref="IEdiMetadata" />.
         /// </returns>
         public IEdiMetadata ParseEDIMessage(IReadableDataLocation ediMessageLocation)
         {
@@ -72,25 +61,20 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
             return parserEngine.ProcessMessage();
         }
 
-        #endregion
-
         /// <summary>
         ///     The edi structure parser engine.
         /// </summary>
         private class EDIStructureParserEngine
         {
-            // The current line being processed
-            #region Fields
+            /// <summary>
+            ///     The edi reader.
+            /// </summary>
+            private readonly IEdiReader _ediReader;
 
             /// <summary>
             ///     The _two letter ISO language name.
             /// </summary>
             private readonly string _twoLetterIsoLanguageName;
-
-            /// <summary>
-            ///     The edi reader.
-            /// </summary>
-            private readonly IEdiReader _ediReader;
 
             /// <summary>
             ///     The current line being processed
@@ -103,7 +87,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
             private DatasetAction _datasetAction;
 
             //// Data Related
-            
+
             /// <summary>
             ///     The dataset id.
             /// </summary>
@@ -139,25 +123,17 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
             /// </summary>
             private DateTime _reportingPeriod;
 
-            #endregion
-
-            #region Constructors and Destructors
-
             /// <summary>
-            /// Initializes a new instance of the <see cref="EDIStructureParserEngine"/> class.
+            ///     Initializes a new instance of the <see cref="EDIStructureParserEngine" /> class.
             /// </summary>
             /// <param name="sourceData">
-            /// The source data.
+            ///     The source data.
             /// </param>
             public EDIStructureParserEngine(IReadableDataLocation sourceData)
             {
                 this._ediReader = new EdiReader(sourceData);
                 this._twoLetterIsoLanguageName = CultureInfo.GetCultureInfo("en").TwoLetterISOLanguageName;
             }
-
-            #endregion
-
-            #region Public Methods and Operators
 
             /// <summary>
             ///     The process message.
@@ -177,15 +153,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 }
             }
 
-            #endregion
-
-            #region Methods
-
             /// <summary>
             ///     The assert move next.
             /// </summary>
             /// <exception cref="SdmxSyntaxException">
-            /// Unexpected end of file
+            ///     Unexpected end of file
             /// </exception>
             private void AssertMoveNext()
             {
@@ -216,7 +188,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 }
                 else
                 {
-                    throw new SdmxSyntaxException("Unknown Edi-Ts Dataset Action value : " + this._ediReader.CurrentLine);
+                    throw new SdmxSyntaxException(
+                        "Unknown Edi-Ts Dataset Action value : " + this._ediReader.CurrentLine);
                 }
 
                 this.AssertMoveNext();
@@ -229,7 +202,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 string currentLine = this._ediReader.CurrentLine;
                 if (!currentLine.StartsWith("242:"))
                 {
-                    throw new SdmxSyntaxException("Could not parse dataset preparation date '" + currentLine + "' expecting '" + EdiPrefix.DatasetDatetime + "242:' but did not find '242:'");
+                    throw new SdmxSyntaxException(
+                        "Could not parse dataset preparation date '" + currentLine + "' expecting '"
+                        + EdiPrefix.DatasetDatetime + "242:' but did not find '242:'");
                 }
 
                 if (this._ediReader.CurrentLine.Length <= 4)
@@ -248,7 +223,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 catch (FormatException e)
                 {
                     throw new SdmxSyntaxException(
-                        "Could not parse dataset preparation date '" + datePart + "', please ensure format is yyyyMMddHHmm:Sss example : 19811807810530:000 (18th July 1981, 05:30am)", e);
+                        "Could not parse dataset preparation date '" + datePart
+                        + "', please ensure format is yyyyMMddHHmm:Sss example : 19811807810530:000 (18th July 1981, 05:30am)", 
+                        e);
                 }
 
                 this.AssertMoveNext();
@@ -257,7 +234,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                     currentLine = this._ediReader.CurrentLine;
                     if (!currentLine.StartsWith("Z02:"))
                     {
-                        throw new SdmxSyntaxException("Could not parse dataset preparation date '" + currentLine + "' expecting '" + EdiPrefix.DatasetDatetime + "242:' but did not find 'Z02:'");
+                        throw new SdmxSyntaxException(
+                            "Could not parse dataset preparation date '" + currentLine + "' expecting '"
+                            + EdiPrefix.DatasetDatetime + "242:' but did not find 'Z02:'");
                     }
 
                     if (this._ediReader.CurrentLine.Length <= 4)
@@ -269,7 +248,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
 
                     // Evaluate the suffix to determine the reporting period format
                     int dateFormatStart = currentLine.LastIndexOf(EdiConstants.Colon, StringComparison.Ordinal);
-                    string timeFormatString = currentLine.Substring(dateFormatStart + 1); // Add 1 since we don't want the colon character 
+                    string timeFormatString = currentLine.Substring(dateFormatStart + 1);
+
+                        // Add 1 since we don't want the colon character 
                     EdiTimeFormat timeFormat = EdiTimeFormatExtension.ParseString(timeFormatString);
                     datePart = currentLine.Substring(4, dateFormatStart - 4);
 
@@ -304,21 +285,23 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
             }
 
             /// <summary>
-            /// The process message sender.
+            ///     The process message sender.
             /// </summary>
             /// <returns>
-            /// The <see cref="IParty" />.
+            ///     The <see cref="IParty" />.
             /// </returns>
             /// <exception cref="SdmxSyntaxException">
-            /// Edi Message can not contain more then 3 CTA+ segments (contact information)
-            /// or
-            /// Unexpected ':' in valueOfString, expected only one colon to eliminate between the contact id and the contact name:  + ediCurrentLine
-            /// or
-            /// Unexpected  + EdiPrefix.CommunicationNumber + , this segment must come after a contact information segment:  + EdiPrefix.ContactInformation
-            /// or
-            /// Edi Message can not contain more then 5 COM+ segments per CTA+ segment (communication number)
-            /// or
-            /// or
+            ///     Edi Message can not contain more then 3 CTA+ segments (contact information)
+            ///     or
+            ///     Unexpected ':' in valueOfString, expected only one colon to eliminate between the contact id and the contact name:
+            ///     + ediCurrentLine
+            ///     or
+            ///     Unexpected  + EdiPrefix.CommunicationNumber + , this segment must come after a contact information segment:  +
+            ///     EdiPrefix.ContactInformation
+            ///     or
+            ///     Edi Message can not contain more then 5 COM+ segments per CTA+ segment (communication number)
+            ///     or
+            ///     or
             /// </exception>
             private IParty ProcessMessageSender()
             {
@@ -328,7 +311,6 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 string sendingAgency = this._currentLine;
 
                 //// this.ReadNextLine();
-
                 IList<ITextTypeWrapper> partyNames = new List<ITextTypeWrapper>();
 
                 // Note possible bug in SdmxSource.Java. IDE+10 is conditional. But SdmxSource.Java treats it as mandatory.
@@ -343,7 +325,6 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 ////    this._ediReader.MoveBackLine();
                 ////    return new PartyCore(null, sendingAgency, null, null);
                 ////}
-
                 int contactInfoCount = 0;
                 int communicationChannellInfoCount = 0;
 
@@ -369,13 +350,15 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                         contactInfoCount++;
                         if (contactInfoCount > 3)
                         {
-                            throw new SdmxSyntaxException("Edi Message can not contain more then 3 CTA+ segments (contact information)");
+                            throw new SdmxSyntaxException(
+                                "Edi Message can not contain more then 3 CTA+ segments (contact information)");
                         }
 
                         if (contactInfoCount > 1)
                         {
                             // This is the second contact info
-                            contacts.Add(new ContactCore(contactName, contactRole, null, email, fax, telephone, uri, x400));
+                            contacts.Add(
+                                new ContactCore(contactName, contactRole, null, email, fax, telephone, uri, x400));
                         }
 
                         contactName = new List<ITextTypeWrapper>();
@@ -391,10 +374,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                         string[] contactInfoSplit = EDIUtil.SplitOnPlus(ediCurrentLine, 2);
 
                         string contactRoleTxt = contactInfoSplit[0];
-                        if (!contactRoleTxt.Equals("CC") && !contactRoleTxt.Equals("CP") && !contactRoleTxt.Equals("CF") && !contactRoleTxt.Equals("CE"))
+                        if (!contactRoleTxt.Equals("CC") && !contactRoleTxt.Equals("CP") && !contactRoleTxt.Equals("CF")
+                            && !contactRoleTxt.Equals("CE"))
                         {
                             throw new SdmxSyntaxException(
-                                EdiPrefix.ContactInformation + " segment must have a contact function which must be either: CC, CP, CF, or CE - contact function provided was: " + contactRoleTxt);
+                                EdiPrefix.ContactInformation
+                                + " segment must have a contact function which must be either: CC, CP, CF, or CE - contact function provided was: "
+                                + contactRoleTxt);
                         }
 
                         string[] contactInfoReSplit = EDIUtil.SplitOnColon(contactInfoSplit[1]);
@@ -409,7 +395,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                         }
                         else
                         {
-                            throw new SdmxSyntaxException("Unexpected ':' in valueOfString, expected only one colon to eliminate between the contact id and the contact name: " + ediCurrentLine);
+                            throw new SdmxSyntaxException(
+                                "Unexpected ':' in valueOfString, expected only one colon to eliminate between the contact id and the contact name: "
+                                + ediCurrentLine);
                         }
 
                         contactName.Add(new TextTypeWrapperImpl(this._twoLetterIsoLanguageName, contactNameTxt, null));
@@ -421,13 +409,16 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                         if (contactInfoCount == 0)
                         {
                             throw new SdmxSyntaxException(
-                                "Unexpected " + EdiPrefix.CommunicationNumber + ", this segment must come after a contact information segment: " + EdiPrefix.ContactInformation);
+                                "Unexpected " + EdiPrefix.CommunicationNumber
+                                + ", this segment must come after a contact information segment: "
+                                + EdiPrefix.ContactInformation);
                         }
 
                         communicationChannellInfoCount++;
                         if (communicationChannellInfoCount > 5)
                         {
-                            throw new SdmxSyntaxException("Edi Message can not contain more then 5 Com+ segments per Cta+ segment (communication number)");
+                            throw new SdmxSyntaxException(
+                                "Edi Message can not contain more then 5 Com+ segments per Cta+ segment (communication number)");
                         }
 
                         string ediCurrentLine = this._ediReader.CurrentLine;
@@ -438,7 +429,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                         if (communicationNumber.Length > 512)
                         {
                             throw new SdmxSyntaxException(
-                                EdiPrefix.CommunicationNumber + " contains a communication number which is longer then the maximum length of 512 characters.  Actual length : "
+                                EdiPrefix.CommunicationNumber
+                                + " contains a communication number which is longer then the maximum length of 512 characters.  Actual length : "
                                 + communicationNumber.Length);
                         }
 
@@ -465,7 +457,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                         else
                         {
                             throw new SdmxSyntaxException(
-                                EdiPrefix.CommunicationNumber + " contains an invalid communication channel of '" + communicationChannel + "' - allowed channels are EM, TE, FX, or XF");
+                                EdiPrefix.CommunicationNumber + " contains an invalid communication channel of '"
+                                + communicationChannel + "' - allowed channels are EM, TE, FX, or XF");
                         }
                     }
                     else
@@ -473,7 +466,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                         if (contactInfoCount > 0)
                         {
                             // We have a contact to add
-                            contacts.Add(new ContactCore(contactName, contactRole, null, email, fax, telephone, uri, x400));
+                            contacts.Add(
+                                new ContactCore(contactName, contactRole, null, email, fax, telephone, uri, x400));
                         }
 
                         this._ediReader.MoveBackLine();
@@ -485,7 +479,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
             }
 
             /// <summary>
-            /// Reads the next line.
+            ///     Reads the next line.
             /// </summary>
             /// <returns>true if the current line exists; otherwise false.</returns>
             private bool ReadNextLine()
@@ -495,29 +489,30 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
             }
 
             /// <summary>
-            /// Validates the message.
+            ///     Validates the message.
             /// </summary>
             /// <exception cref="SdmxSyntaxException">
-            /// Edi Message expected first line UNA:+.? '
-            /// or
-            /// Character set UNOC:3 expected, but was ' + interchangeHeaderSplitOnPlus[0] + '
-            /// or
-            /// Data preparation date expected in format <c>yyMMdd:HHmm</c> - provided date time was:  <c>preperationDateTime</c>
-            /// or
-            /// Application reference expected to be SDMX-EDI or GESMES/TS but was ' + appReference + '
+            ///     Edi Message expected first line UNA:+.? '
+            ///     or
+            ///     Character set UNOC:3 expected, but was ' + interchangeHeaderSplitOnPlus[0] + '
+            ///     or
+            ///     Data preparation date expected in format <c>yyMMdd:HHmm</c> - provided date time was:  <c>preperationDateTime</c>
+            ///     or
+            ///     Application reference expected to be SDMX-EDI or GESMES/TS but was ' + appReference + '
             /// </exception>
             /// <exception cref="System.ArgumentException">
-            /// The Interchange Header test indicator must have the value of 1
-            /// or
-            /// Unexpected number of '+' characters in interchange header. Expected either 7 or 11
+            ///     The Interchange Header test indicator must have the value of 1
+            ///     or
+            ///     Unexpected number of '+' characters in interchange header. Expected either 7 or 11
             /// </exception>
             /// <exception cref="SdmxSemmanticException">
-            /// Number of message identification segments expected to be ' + numLines + ' but was ' <c> messageIdentifications </c> '
-            /// or
-            /// End of message reference expected to be ' + interchangeMessageRef + ' but was ' + messageReference + '
+            ///     Number of message identification segments expected to be ' + numLines + ' but was ' <c> messageIdentifications </c>
+            ///     '
+            ///     or
+            ///     End of message reference expected to be ' + interchangeMessageRef + ' but was ' + messageReference + '
             /// </exception>
             /// <returns>
-            /// The <see cref="IEdiMetadata"/>.
+            ///     The <see cref="IEdiMetadata" />.
             /// </returns>
             private IEdiMetadata ValidateMessage()
             {
@@ -552,7 +547,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 }
                 else
                 {
-                    throw new ArgumentException("Unexpected number of '+' characters in interchange header. Expected either 7 or 11 but the actual was: '" + interchangeHeaderSplitOnPlus.Length + "'");
+                    throw new ArgumentException(
+                        "Unexpected number of '+' characters in interchange header. Expected either 7 or 11 but the actual was: '"
+                        + interchangeHeaderSplitOnPlus.Length + "'");
                 }
 
                 // Split on plus: UNOC:3, 5B0, AT2, 120614:2345, IREF003063, +GESMES/TS'
@@ -560,18 +557,23 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 // Split on colon: UNB+UNOC, 3+5B0+AT2+120614, 2345+IREF003063++GESMES/TS
                 if (!interchangeHeaderSplitOnPlus[0].Equals("UNOC:3"))
                 {
-                    throw new SdmxSyntaxException("Character set UNOC:3 expected, but was '" + interchangeHeaderSplitOnPlus[0] + "'");
+                    throw new SdmxSyntaxException(
+                        "Character set UNOC:3 expected, but was '" + interchangeHeaderSplitOnPlus[0] + "'");
                 }
 
                 // string[] interchangeRefSplit = interchangeHeaderSplitOnPlus[2].Split("(?<!\\?)\\+");
                 string revieverIdentification = interchangeHeaderSplitOnPlus[2];
-                string preperationDateTime = interchangeHeaderSplitOnPlus[3]; // In format yyMMdd:HHmm example 120605:1802
+                string preperationDateTime = interchangeHeaderSplitOnPlus[3];
+
+                    // In format yyMMdd:HHmm example 120605:1802
                 string interchangeMessageRef = interchangeHeaderSplitOnPlus[4];
                 string appReference = interchangeHeaderSplitOnPlus[6];
 
                 if (preperationDateTime.Length != 11)
                 {
-                    throw new SdmxSyntaxException("Data preparation date expected in format yyMMdd:HHmm - provided date time was:" + preperationDateTime);
+                    throw new SdmxSyntaxException(
+                        "Data preparation date expected in format yyMMdd:HHmm - provided date time was:"
+                        + preperationDateTime);
                 }
 
                 DateFormat df = DateUtil.GetDateFormatter("yyMMdd:HHmm");
@@ -582,18 +584,29 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 }
                 catch (FormatException e)
                 {
-                    throw new SdmxSyntaxException("Data preparation date expected in format yyMMdd:HHmm - provided date time was:" + preperationDateTime, e);
+                    throw new SdmxSyntaxException(
+                        "Data preparation date expected in format yyMMdd:HHmm - provided date time was:"
+                        + preperationDateTime, 
+                        e);
                 }
 
                 if (!appReference.Equals("SDMX-EDI") && !appReference.Equals("GESMES/TS"))
                 {
-                    throw new SdmxSyntaxException("Application reference expected to be SDMX-EDI or GESMES/TS but was '" + appReference + "'");
+                    throw new SdmxSyntaxException(
+                        "Application reference expected to be SDMX-EDI or GESMES/TS but was '" + appReference + "'");
                 }
 
                 // Third line is the message identification
                 this.ReadNextLine();
 
-                IEdiMetadata metadata = new EdiMetadata(revieverIdentification, prepDate, interchangeMessageRef, appReference, this._reportingBegin, this._reportingEnd, isTest);
+                IEdiMetadata metadata = new EdiMetadata(
+                    revieverIdentification, 
+                    prepDate, 
+                    interchangeMessageRef, 
+                    appReference, 
+                    this._reportingBegin, 
+                    this._reportingEnd, 
+                    isTest);
                 int messageIdentifications = this.ValidateMessageInterchangeHeader(metadata, 1);
                 EDIUtil.AssertPrefix(this._ediReader, EdiPrefix.EndMessage, true);
 
@@ -601,30 +614,34 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                 int numLines = EDIUtil.ParseStringAsInt(endMessageSplit[0]);
                 if (messageIdentifications != numLines)
                 {
-                    throw new SdmxSemmanticException("Number of message identification segments expected to be '" + numLines + "' but was '" + messageIdentifications + "'");
+                    throw new SdmxSemmanticException(
+                        "Number of message identification segments expected to be '" + numLines + "' but was '"
+                        + messageIdentifications + "'");
                 }
 
                 string messageReference = endMessageSplit[1];
                 if (!messageReference.Equals(interchangeMessageRef))
                 {
-                    throw new SdmxSemmanticException("End of message reference expected to be '" + interchangeMessageRef + "' but was '" + messageReference + "'");
+                    throw new SdmxSemmanticException(
+                        "End of message reference expected to be '" + interchangeMessageRef + "' but was '"
+                        + messageReference + "'");
                 }
 
                 return metadata;
             }
 
             /// <summary>
-            /// Recursively called for each message (structure or data) in an Edi Document. Each time this is called a
-            ///     <see cref="IEdiDocumentPosition"/> is stored in the IEdiMetadata
+            ///     Recursively called for each message (structure or data) in an Edi Document. Each time this is called a
+            ///     <see cref="IEdiDocumentPosition" /> is stored in the IEdiMetadata
             /// </summary>
             /// <param name="metadata">
-            /// The metadata.
+            ///     The metadata.
             /// </param>
             /// <param name="currentnum">
-            /// The current number .
+            ///     The current number .
             /// </param>
             /// <returns>
-            /// The <see cref="int"/>.
+            ///     The <see cref="int" />.
             /// </returns>
             private int ValidateMessageInterchangeHeader(IEdiMetadata metadata, int currentnum)
             {
@@ -674,14 +691,18 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                             if (this._ediReader.LineType.IsDataSegment())
                             {
                                 documentStart = this._ediReader.LineNumber + 1;
-                                throw new SdmxSyntaxException("Message function is " + messageFunction.GetEdiString() + " but message contains a data segment. Line number : " + documentStart);
+                                throw new SdmxSyntaxException(
+                                    "Message function is " + messageFunction.GetEdiString()
+                                    + " but message contains a data segment. Line number : " + documentStart);
                             }
                         }
                         else if (!messageFunction.IsStructure())
                         {
                             if (this._ediReader.LineType.IsStructureSegment())
                             {
-                                throw new SdmxSyntaxException("Message function is " + messageFunction.GetEdiString() + " but message contains a structure segment");
+                                throw new SdmxSyntaxException(
+                                    "Message function is " + messageFunction.GetEdiString()
+                                    + " but message contains a structure segment");
                             }
                         }
 
@@ -700,7 +721,8 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                                     while (true)
                                     {
                                         this.ReadNextLine();
-                                        if (this._ediReader.LineType != EdiPrefix.DatasetAttributeCoded && this._ediReader.LineType != EdiPrefix.DatasetAttributeUncoded)
+                                        if (this._ediReader.LineType != EdiPrefix.DatasetAttributeCoded
+                                            && this._ediReader.LineType != EdiPrefix.DatasetAttributeUncoded)
                                         {
                                             this._ediReader.MoveBackLine();
                                             break;
@@ -763,7 +785,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                             int segmentCount = this._ediReader.LineNumber - segmentStart + 1;
                             if (segmentCount != numLines)
                             {
-                                throw new SdmxSemmanticException("Expected segment count '" + numLines + "' does not match actual segment count '" + segmentCount + "'");
+                                throw new SdmxSemmanticException(
+                                    "Expected segment count '" + numLines + "' does not match actual segment count '"
+                                    + segmentCount + "'");
                             }
 
                             IEdiDocumentPosition documentPosition = new EdiDocumentPosition(
@@ -785,7 +809,9 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                             string messageRef = splitMessAdminOnPlus[1];
                             if (!messageIdentification.Equals(messageRef))
                             {
-                                throw new SdmxSemmanticException("Message ref expected to be '" + messageIdentification + "' but was '" + messageRef + "'");
+                                throw new SdmxSemmanticException(
+                                    "Message ref expected to be '" + messageIdentification + "' but was '" + messageRef
+                                    + "'");
                             }
 
                             // Either we have another message identification or an end message
@@ -806,14 +832,18 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Engine
                             throw;
                         }
 
-                        throw new SdmxException("Error while trying to validate Edi Message:" + messageIdentification, th);
+                        throw new SdmxException(
+                            "Error while trying to validate Edi Message:" + messageIdentification, 
+                            th);
                     }
                 }
 
-                throw new SdmxSyntaxException("Message identification" + EdiPrefix.MessageIdentification + " is not terminated with an end identification " + EdiPrefix.EndMessageAdministration);
+                throw new SdmxSyntaxException(
+                    "Message identification" + EdiPrefix.MessageIdentification
+                    + " is not terminated with an end identification " + EdiPrefix.EndMessageAdministration);
             }
 
-            #endregion
+            // The current line being processed
         }
     }
 }

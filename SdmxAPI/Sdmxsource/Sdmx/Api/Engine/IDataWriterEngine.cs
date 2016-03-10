@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="IDataWriterEngine.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Engine
@@ -42,7 +33,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
     #endregion
 
     /// <summary>
-    ///     A DataWriterEngine has the ability to write data to a given location in a given format based on the calls to the methods provided.
+    ///     A DataWriterEngine has the ability to write data to a given location in a given format based on the calls to the
+    ///     methods provided.
     ///     <p />
     ///     The Data Format that is written out depends on the implementation of the DataWriter.
     ///     <p />
@@ -54,39 +46,48 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
     /// </example>
     public interface IDataWriterEngine : IWriterEngine
     {
-        #region Public Methods and Operators
-
         /// <summary>
-        ///    Writes the footer message (if supported by the writer implementation), and then completes the XML document, closes off all the tags, closes any resources.
-        ///     <b>NOTE</b> It is very important to close off a completed DataWriterEngine, 
+        /// Writes the footer message (if supported by the writer implementation), and then completes the XML document, closes
+        /// off all the tags, closes any resources.
+        /// <b>NOTE</b> It is very important to close off a completed DataWriterEngine,
         /// as this ensures any output is written to the given location, and any resources are closed.  If this call
-        ///     is not made, the output document may be incomplete.
-        ///    <p> 
-        /// <b> NOTE: </b> If writing a footer is not supported, then the footer will be silently ignored           
+        /// is not made, the output document may be incomplete.
+        /// <p><b> NOTE: </b> If writing a footer is not supported, then the footer will be silently ignored
         /// </p>
-        ///     Close also validates that the last series key or group key has been completed.
+        /// Close also validates that the last series key or group key has been completed.
         /// </summary>
+        /// <param name="footer">The footer.</param>
         void Close(params IFooterMessage[] footer);
 
         /// <summary>
-        /// Starts a dataset with the data conforming to the DSD
+        ///     Starts a dataset with the data conforming to the DSD
         /// </summary>
         /// <param name="dataflow"> Optional. The dataflow can be provided to give extra information about the dataset.</param>
-        /// <param name="dsd">The data structure is used to know the dimenisonality of the data </param>
-        /// <param name="header" remarks="Optional">Datset header containing, amongst others, the dataset action, reporting dates, 
-        /// dimension at observation if null then the dimension at observation is assumed to be TIME_PERIOD and the dataset action is assumed to be INFORMATION
+        /// <param name="dsd">The data structure is used to know the dimensionality of the data </param>
+        /// <param name="header" remarks="Optional">
+        ///     Dataset header containing, amongst others, the dataset action, reporting dates,
+        ///     dimension at observation if null then the dimension at observation is assumed to be TIME_PERIOD and the dataset
+        ///     action is assumed to be INFORMATION
         /// </param>
-        /// <param name="annotations" remarks="Optional">Any additional annotations that are attached to the dataset, can be null if no annotations exist </param>
+        /// <param name="annotations" remarks="Optional">
+        ///     Any additional annotations that are attached to the dataset, can be null
+        ///     if no annotations exist
+        /// </param>
         /// <exception cref="System.ArgumentException">
-        /// if the dsd is null
+        ///     if the DSD is null
         /// </exception>
-        void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations);
+        void StartDataset(
+            IDataflowObject dataflow, 
+            IDataStructureObject dsd, 
+            IDatasetHeader header, 
+            params IAnnotation[] annotations);
 
         /// <summary>
-        /// Starts a group with the given id, the subsequent calls to <c>writeGroupKeyValue</c> will write the id/values to this group.  After
+        ///     Starts a group with the given id, the subsequent calls to <c>writeGroupKeyValue</c> will write the id/values to
+        ///     this group.  After
         ///     the group key is complete <c>writeAttributeValue</c> may be called to add attributes to this group.
-        ///     <p/>
-        ///     <b>Example Useage</b>
+        ///     <p />
+        ///     <b>Example Usage</b>
         ///     A group 'demo' is made up of 3 concepts (Country/Sex/Status), and has an attribute (Collection).
         ///     <code>
         /// DataWriterEngine dre = //Create instance
@@ -96,114 +97,133 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         ///     dre.writeGroupKeyValue("Status", "U");
         ///     dre.writeAttributeValue("Collection", "A");
         /// </code>
-        /// Any subsequent calls, for example to start a series, or to start a new group, will close off this exiting group.
+        ///     Any subsequent calls, for example to start a series, or to start a new group, will close off this exiting group.
         /// </summary>
-        /// <param name="groupId">Group Id
+        /// <param name="groupId">
+        ///     Group Id
         /// </param>
-        /// <param name="annotations"> Annotations any additional annotations that are attached to the group, can be null if no annotations exist</param>
+        /// <param name="annotations">
+        ///     Annotations any additional annotations that are attached to the group, can be null if no
+        ///     annotations exist
+        /// </param>
         void StartGroup(string groupId, params IAnnotation[] annotations);
 
         /// <summary>
         ///     Starts a new series, closes off any existing series keys or attribute/observations.
         /// </summary>
-        /// <param name="annotations">Any additional annotations that are attached to the series, can be null if no annotations exist </param>
+        /// <param name="annotations">
+        ///     Any additional annotations that are attached to the series, can be null if no annotations
+        ///     exist
+        /// </param>
         void StartSeries(params IAnnotation[] annotations);
 
         /// <summary>
-        /// Writes an attribute value for the given id.
-        ///     <p/>
+        ///     Writes an attribute value for the given id.
+        ///     <p />
         ///     If this method is called immediately after a <c>writeSeriesKeyValue</c> method call then it will write
-        ///     the attribute at the series level.  If it is called after a <c>writeGroupKeyValue</c> it will write the attribute against the group.
-        ///     <p/>
-        ///     If this method is called immediately after a <c>writeObservation</c> method call then it will write the attribute at the observation level.
+        ///     the attribute at the series level.  If it is called after a <c>writeGroupKeyValue</c> it will write the attribute
+        ///     against the group.
+        ///     <p />
+        ///     If this method is called immediately after a <c>writeObservation</c> method call then it will write the attribute
+        ///     at the observation level.
         /// </summary>
         /// <param name="id">
-        /// the id of the given value for example 'OBS_STATUS'
+        ///     the id of the given value for example 'OBS_STATUS'
         /// </param>
         /// <param name="valueRen">
-        /// The value_ren.
+        ///     The value.
         /// </param>
         void WriteAttributeValue(string id, string valueRen);
 
         /// <summary>
-        /// Writes a group key value, for example 'Country' is 'France'.  A group may contain multiple id/value pairs in the key, so this method may be called consecutively with an id / value for each key item.
-        ///     <p/>
-        ///     If this method is called consecutively multiple times and a duplicate id is passed in, then an exception will be thrown, as a group can only declare one value for a given id.
-        ///     <p/>
-        ///     The <c>startGroup</c> method must be called before calling this method to add the first id/value, as the WriterEngine needs to know what group to assign the id/values to.
+        ///     Writes a group key value, for example 'Country' is 'France'.  A group may contain multiple id/value pairs in the
+        ///     key, so this method may be called consecutively with an id / value for each key item.
+        ///     <p />
+        ///     If this method is called consecutively multiple times and a duplicate id is passed in, then an exception will be
+        ///     thrown, as a group can only declare one value for a given id.
+        ///     <p />
+        ///     The <c>startGroup</c> method must be called before calling this method to add the first id/value, as the
+        ///     WriterEngine needs to know what group to assign the id/values to.
         /// </summary>
         /// <param name="id">
-        /// the id of the concept or dimension
+        ///     the id of the concept or dimension
         /// </param>
         /// <param name="valueRen">
-        /// The value_ren.
+        ///     The value.
         /// </param>
         void WriteGroupKeyValue(string id, string valueRen);
 
         /// <summary>
-        /// Writes an observation, the observation concept is assumed to be that which has been defined to be at the observation level (as declared in the start dataset method DatasetHeaderObject).
+        ///     Writes an observation, the observation concept is assumed to be that which has been defined to be at the
+        ///     observation level (as declared in the start dataset method DatasetHeaderObject).
         /// </summary>
         /// <param name="obsConceptValue">May be the observation time, or the cross section value </param>
         /// <param name="obsValue">The observation value - can be numerical</param>
-        /// <param name="annotations">Any additional annotations that are attached to the observation, can be null if no annotations exist</param>
+        /// <param name="annotations">
+        ///     Any additional annotations that are attached to the observation, can be null if no
+        ///     annotations exist
+        /// </param>
         void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations);
 
         /// <summary>
-        /// Writes an Observation value against the current series.
-        ///     <p/>
+        ///     Writes an Observation value against the current series.
+        ///     <p />
         ///     The current series is determined by the latest writeKeyValue call,
-        ///     If this is a cross sectional dataset, then the obsConcept is expected to be the cross sectional concept value - for example if this is cross sectional on Country the id may be "FR"
-        ///     If this is a time series dataset then the obsConcept is expected to be the observation time - for example 2006-12-12
-        ///     <p/>
+        ///     If this is a cross sectional dataset, then the observation Concept is expected to be the cross sectional concept value - for
+        ///     example if this is cross sectional on Country the id may be "FR"
+        ///     If this is a time series dataset then the observation Concept is expected to be the observation time - for example
+        ///     2006-12-12
+        ///     <p />
         ///     Validates the following:
         ///     <ul>
-        ///         <li>The obsTime string format is one of an allowed SDMX time format</li>
-        ///         <li>The obsTime does not replicate a previously reported obsTime for the current series</li>
+        ///         <li>The observation Time string format is one of an allowed SDMX time format</li>
+        ///         <li>The observation Time does not replicate a previously reported observation Time for the current series</li>
         ///     </ul>
         /// </summary>
-        /// <param name="observationConceptId">the concept id for the observation, for example 'COUNTRY'.  If this is a Time Series, then the id will be DimensionBean.TIME_DIMENSION_FIXED_ID. </param>
-        /// <param name="obsConceptValue">may be the observation time, or the cross section value </param>
-        /// <param name="obsValue"> The observation value - can be numerical
+        /// <param name="observationConceptId">
+        ///     the concept id for the observation, for example 'COUNTRY'.  If this is a Time
+        ///     Series, then the id will be DimensionBean.TIME_DIMENSION_FIXED_ID.
         /// </param>
-        /// <param name="annotations">Any additional annotations that are attached to the observation, can be null if no annotations exist </param>
-        void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations);
+        /// <param name="obsConceptValue">may be the observation time, or the cross section value </param>
+        /// <param name="obsValue">
+        ///     The observation value - can be numerical
+        /// </param>
+        /// <param name="annotations">
+        ///     Any additional annotations that are attached to the observation, can be null if no
+        ///     annotations exist
+        /// </param>
+        void WriteObservation(
+            string observationConceptId, 
+            string obsConceptValue, 
+            string obsValue, 
+            params IAnnotation[] annotations);
 
         /// <summary>
         /// Writes an Observation value against the current series
-        ///     <p/>
-        ///     The date is formatted as a string, the format rules are determined by the TIME_FORMAT argument
-        ///     <p/>
-        ///     Validates the following:
-        ///     <ul>
-        ///         <li>The obsTime does not replicate a previously reported obsTime for the current series</li>
-        ///     </ul>
+        /// <p />
+        /// The date is formatted as a string, the format rules are determined by the TIME_FORMAT argument
+        /// <p />
+        /// Validates the following:
+        /// <ul><li>The observation Time does not replicate a previously reported observation Time for the current series</li></ul>
         /// </summary>
-        /// <param name="obsTime">
-        /// the time of the observation
-        /// </param>
-        /// <param name="obsValue">
-        /// the observation value - can be numerical
-        /// </param>
-        /// <param name="sdmxSwTimeFormat">
-        /// the time format to format the obsTime in when converting to a string
-        /// </param>
-        /// <param name="annotations"> </param>
-        void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat, params IAnnotation[] annotations);
+        /// <param name="obsTime">the time of the observation</param>
+        /// <param name="obsValue">the observation value - can be numerical</param>
+        /// <param name="sdmxSwTimeFormat">the time format to format the observation Time in when converting to a string</param>
+        /// <param name="annotations">The annotations.</param>
+        void WriteObservation(
+            DateTime obsTime, 
+            string obsValue, 
+            TimeFormat sdmxSwTimeFormat, 
+            params IAnnotation[] annotations);
 
         /// <summary>
-        /// Writes a series key value.  This will have the effect of closing off any observation, or attribute values if they are any present
-        ///     <p/>
-        ///     If this method is called after calling writeAttribute or writeObservation, then the engine will start a new series.
+        /// Writes a series key value.  This will have the effect of closing off any observation, or attribute values if they
+        /// are any present
+        /// <p />
+        /// If this method is called after calling writeAttribute or writeObservation, then the engine will start a new series.
         /// </summary>
-        /// <param name="id">
-        /// the id of the value for example 'Country'
-        /// </param>
-        /// <param name="value_ren">
-        /// The value_ren.
-        /// </param>
+        /// <param name="id">the id of the value for example 'Country'</param>
+        /// <param name="value_ren">The value.</param>
         void WriteSeriesKeyValue(string id, string value_ren);
-
-        #endregion
-
     }
 }

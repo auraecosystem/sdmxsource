@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="ContentConstraintMutableCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
@@ -34,50 +25,44 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
 
     /// <summary>
-    ///   The content constraint mutable core.
+    ///     The content constraint mutable core.
     /// </summary>
     [Serializable]
-    public class ContentConstraintMutableCore : ConstraintMutableCore<IContentConstraintObject>, IContentConstraintMutableObject
+    public class ContentConstraintMutableCore : ConstraintMutableCore<IContentConstraintObject>, 
+                                                IContentConstraintMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The _excluded cube region.
+        ///     The _excluded cube region.
         /// </summary>
         private ICubeRegionMutableObject _excludedCubeRegion;
 
         /// <summary>
-        ///   The _included cube region.
+        ///     The _included cube region.
         /// </summary>
         private ICubeRegionMutableObject _includedCubeRegion;
 
         /// <summary>
-        ///   The _is defining actual data present.
+        ///     The _is defining actual data present.
         /// </summary>
         private bool _isDefiningActualDataPresent; // Default Value
 
+        private IMetadataTargetRegionMutableObject _metadataTargetRegionBean;
+
         /// <summary>
-        ///   The _reference period.
+        ///     The _reference period.
         /// </summary>
         private IReferencePeriodMutableObject _referencePeriod;
 
         /// <summary>
-        ///   The _release calendar.
+        ///     The _release calendar.
         /// </summary>
         private IReleaseCalendarMutableObject _releaseCalendar;
 
-        private IMetadataTargetRegionMutableObject _metadataTargetRegionBean;
-
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        ///   Initializes a new instance of the <see cref="ContentConstraintMutableCore" /> class.
+        ///     Initializes a new instance of the <see cref="ContentConstraintMutableCore" /> class.
         /// </summary>
         public ContentConstraintMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ContentConstraint))
@@ -92,10 +77,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ContentConstraintMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="ContentConstraintMutableCore" /> class.
         /// </summary>
         /// <param name="objTarget">
-        /// The obj target. 
+        ///     The obj target.
         /// </param>
         public ContentConstraintMutableCore(IContentConstraintObject objTarget)
             : base(objTarget)
@@ -122,30 +107,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             {
                 this._releaseCalendar = objTarget.ReleaseCalendar.CreateMutableObject();
             }
-            if (objTarget.MetadataTargetRegion != null) 
-                this._metadataTargetRegionBean = new MetadataTargetRegionMutableObjectCore(objTarget.MetadataTargetRegion);
+
+            if (objTarget.MetadataTargetRegion != null)
+            {
+                this._metadataTargetRegionBean =
+                    new MetadataTargetRegionMutableObjectCore(objTarget.MetadataTargetRegion);
+            }
 
             this._isDefiningActualDataPresent = objTarget.IsDefiningActualDataPresent;
         }
 
-        #endregion
-
-        #region Public Properties
-
-        public IMetadataTargetRegionMutableObject MetadataTargetRegion
-        {
-            get
-            {
-                return _metadataTargetRegionBean;
-            }
-            set
-            {
-                _metadataTargetRegionBean = value;
-            }
-        }
-
         /// <summary>
-        ///   Gets or sets the excluded cube region.
+        ///     Gets or sets the excluded cube region.
         /// </summary>
         public virtual ICubeRegionMutableObject ExcludedCubeRegion
         {
@@ -161,7 +134,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         }
 
         /// <summary>
-        ///   Gets the immutable instance.
+        ///     Gets the immutable instance.
         /// </summary>
         public override IContentConstraintObject ImmutableInstance
         {
@@ -172,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         }
 
         /// <summary>
-        ///   Gets or sets the included cube region.
+        ///     Gets or sets the included cube region.
         /// </summary>
         public virtual ICubeRegionMutableObject IncludedCubeRegion
         {
@@ -188,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         }
 
         /// <summary>
-        ///   Gets or sets a value indicating whether is defining actual data present.
+        ///     Gets or sets a value indicating whether is defining actual data present.
         /// </summary>
         public virtual bool IsDefiningActualDataPresent
         {
@@ -203,8 +176,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             }
         }
 
+        public IMetadataTargetRegionMutableObject MetadataTargetRegion
+        {
+            get
+            {
+                return _metadataTargetRegionBean;
+            }
+
+            set
+            {
+                _metadataTargetRegionBean = value;
+            }
+        }
+
         /// <summary>
-        ///   Gets or sets the reference period.
+        ///     Gets or sets the reference period.
         /// </summary>
         public virtual IReferencePeriodMutableObject ReferencePeriod
         {
@@ -220,7 +206,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         }
 
         /// <summary>
-        ///   Gets or sets the release calendar.
+        ///     Gets or sets the release calendar.
         /// </summary>
         public virtual IReleaseCalendarMutableObject ReleaseCalendar
         {
@@ -234,9 +220,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
                 this._releaseCalendar = value;
             }
         }
-
-        #endregion
     }
-
-    
 }

@@ -1,35 +1,23 @@
 // -----------------------------------------------------------------------
 // <copyright file="ISuperObjectBuilder.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
-
-using Org.Sdmxsource.Sdmx.Api.Model.Objects;
-
 namespace Org.Sdmxsource.Sdmx.Api.Builder
 {
     #region Using directives
@@ -42,37 +30,36 @@ namespace Org.Sdmxsource.Sdmx.Api.Builder
     #endregion
 
     /// <summary>
-    /// Super Object interface for specific super object builder classes, to be built from corresponding plain objects.
+    ///     Super Object interface for specific super object builder classes, to be built from corresponding plain objects.
     /// </summary>
     /// <typeparam name="TOutput">
-    /// structure super object (to)
+    ///     structure super object (to)
     /// </typeparam>
     /// <typeparam name="TInput">
-    /// corresponding object (from)
+    ///     corresponding object (from)
     /// </typeparam>
     public interface ISuperObjectBuilder<out TOutput, in TInput>
-        where TOutput : ISuperObject
-        where TInput : ISdmxObject
+        where TOutput : ISuperObject where TInput : ISdmxObject
     {
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Build a super object from a SdmxObject and a corresponding SdmxObjectRetrievalManager (optional) to resolve any cross referenced artifacts
+        ///     Build a super object from a SdmxObject and a corresponding SdmxObjectRetrievalManager (optional) to resolve any
+        ///     cross referenced artifacts
         /// </summary>
         /// <param name="buildFrom">
-        /// - the SdmxObject to build from
+        ///     - the SdmxObject to build from
         /// </param>
         /// <param name="objectRetrievalManager">
-        /// - to resolve any cross referenced artifacts declared by V - the buildFrom argument
+        ///     - to resolve any cross referenced artifacts declared by V - the buildFrom argument
         /// </param>
         /// <param name="exitingObjects">
-        /// - can be null if none already exit
+        ///     - can be null if none already exit
         /// </param>
         /// <returns>
-        /// K - the Sdmx super object representation of the SdmxObject argument
+        ///     K - the Sdmx super object representation of the SdmxObject argument
         /// </returns>
-        TOutput Build(TInput buildFrom, ISdmxObjectRetrievalManager objectRetrievalManager, ISuperObjects exitingObjects);
-
-        #endregion
+        TOutput Build(
+            TInput buildFrom, 
+            ISdmxObjectRetrievalManager objectRetrievalManager, 
+            ISuperObjects exitingObjects);
     }
 }

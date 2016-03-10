@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataStructureReaderV2.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureMutableParser.
-// 
-//     SdmxStructureMutableParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureMutableParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureMutableParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
@@ -32,7 +23,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     using System;
     using System.Collections.Generic;
     using System.Diagnostics;
-    using System.Linq;
 
     using Estat.Sri.SdmxParseBase.Helper;
     using Estat.Sri.SdmxParseBase.Model;
@@ -43,7 +33,6 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
-    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
@@ -56,41 +45,31 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     internal class DataStructureReaderV2 : StructureReaderBaseV20
     {
         /// <summary>
-        /// The _builder.
+        ///     The _builder.
         /// </summary>
         private static readonly IDataStructureFromCrossBuilder _builder = new DataStructureFromCrossBuilder();
-
-        #region Fields
 
         /// <summary>
         ///     The _current DSD.
         /// </summary>
         private ICrossSectionalDataStructureMutableObject _currentDsd;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataStructureReaderV2"/> class.
+        ///     Initializes a new instance of the <see cref="DataStructureReaderV2" /> class.
         /// </summary>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         public DataStructureReaderV2(SdmxNamespaces namespaces)
             : base(namespaces)
         {
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Handle end element.
+        ///     Handle end element.
         /// </summary>
         /// <param name="localname">
-        /// The element local name.
+        ///     The element local name.
         /// </param>
         protected override void HandleEndElement(object localname)
         {
@@ -104,7 +83,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                     {
                         if (this._currentDsd.CrossSectionalMeasures.Count > 0)
                         {
-                           DataStructureUtil.ConvertMeasureRepresentation(this._currentDsd);
+                            DataStructureUtil.ConvertMeasureRepresentation(this._currentDsd);
                         }
 
                         this.Structure.AddDataStructure(this._currentDsd);
@@ -120,17 +99,17 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the Structure top level elements
+        ///     Handles the Structure top level elements
         ///     This includes Codelist
         /// </summary>
         /// <param name="parent">
-        /// The parent <see cref="IMutableObjects"/>
+        ///     The parent <see cref="IMutableObjects" />
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
         protected override ElementActions HandleTopLevel(IMutableObjects parent, object localName)
         {
@@ -150,22 +129,27 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Adds the <paramref name="conceptRef"/> to <paramref name="attachList"/> if <paramref name="attribute"/> exists in
-        ///     <paramref name="attributes"/> with value <c>true</c>
+        ///     Adds the <paramref name="conceptRef" /> to <paramref name="attachList" /> if <paramref name="attribute" /> exists
+        ///     in
+        ///     <paramref name="attributes" /> with value <c>true</c>
         /// </summary>
         /// <param name="conceptRef">
-        /// The concept ref.
+        ///     The concept ref.
         /// </param>
         /// <param name="attachList">
-        /// The attach list.
+        ///     The attach list.
         /// </param>
         /// <param name="attribute">
-        /// The attribute.
+        ///     The attribute.
         /// </param>
         /// <param name="attributes">
-        /// The attributes.
+        ///     The attributes.
         /// </param>
-        private static void AddCrossSectionalAttach(string conceptRef, ICollection<string> attachList, AttributeNameTable attribute, IDictionary<string, string> attributes)
+        private static void AddCrossSectionalAttach(
+            string conceptRef, 
+            ICollection<string> attachList, 
+            AttributeNameTable attribute, 
+            IDictionary<string, string> attributes)
         {
             if (Helper.TrySetFromAttribute(attributes, attribute, false))
             {
@@ -174,13 +158,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Checks if the current DSD is a valid SDMX v2.0 Cross Sectional DSD
+        ///     Checks if the current DSD is a valid SDMX v2.0 Cross Sectional DSD
         /// </summary>
         /// <param name="dsd">
-        /// The DSD.
+        ///     The DSD.
         /// </param>
         /// <returns>
-        /// Returns true if it is a valid SDMX v2.0 Cross Sectional DSD; otherwise false
+        ///     Returns true if it is a valid SDMX v2.0 Cross Sectional DSD; otherwise false
         /// </returns>
         private static bool IsCrossSectionalDsd(ICrossSectionalDataStructureMutableObject dsd)
         {
@@ -192,7 +176,8 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             IList<IDimensionMutableObject> dimensions = dsd.Dimensions;
             foreach (IDimensionMutableObject dimension in dimensions)
             {
-                if (!dimension.FrequencyDimension && !dimension.MeasureDimension && !dimension.TimeDimension && !crossSectionalAttached.Contains(dimension.ConceptRef.ChildReference.Id))
+                if (!dimension.FrequencyDimension && !dimension.MeasureDimension && !dimension.TimeDimension
+                    && !crossSectionalAttached.Contains(dimension.ConceptRef.ChildReference.Id))
                 {
                     return false;
                 }
@@ -223,21 +208,28 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         // }
 
         /// <summary>
-        /// Populates the properties of the given ICrossSectionalMeasureMutableObject object from the given xml attributes dictionary
+        ///     Populates the properties of the given ICrossSectionalMeasureMutableObject object from the given xml attributes
+        ///     dictionary
         /// </summary>
         /// <param name="artefact">
-        /// The <see cref="ICrossSectionalDataStructureMutableObject"/>
+        ///     The <see cref="ICrossSectionalDataStructureMutableObject" />
         /// </param>
         /// <param name="measure">
-        /// The given ICrossSectionalMeasureMutableObject object
+        ///     The given ICrossSectionalMeasureMutableObject object
         /// </param>
         /// <param name="attributes">
-        /// The dictionary contains the attributes of the element
+        ///     The dictionary contains the attributes of the element
         /// </param>
-        private static void ParseAttributes(ICrossSectionalDataStructureMutableObject artefact, ICrossSectionalMeasureMutableObject measure, IDictionary<string, string> attributes)
+        private static void ParseAttributes(
+            ICrossSectionalDataStructureMutableObject artefact, 
+            ICrossSectionalMeasureMutableObject measure, 
+            IDictionary<string, string> attributes)
         {
             ParseComponentBaseAttributes(artefact, measure, attributes);
-            measure.MeasureDimension = Helper.TrySetFromAttribute(attributes, AttributeNameTable.measureDimension, measure.MeasureDimension);
+            measure.MeasureDimension = Helper.TrySetFromAttribute(
+                attributes, 
+                AttributeNameTable.measureDimension, 
+                measure.MeasureDimension);
             measure.Code = Helper.TrySetFromAttribute(attributes, AttributeNameTable.code, measure.Code);
         }
 
@@ -251,24 +243,33 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         // }
 
         /// <summary>
-        /// Populates the properties of the given IDimensionMutableObject object from the given xml attributes dictionary
+        ///     Populates the properties of the given IDimensionMutableObject object from the given xml attributes dictionary
         /// </summary>
         /// <param name="artefact">
-        /// The <see cref="ICrossSectionalDataStructureMutableObject"/>
+        ///     The <see cref="ICrossSectionalDataStructureMutableObject" />
         /// </param>
         /// <param name="dimension">
-        /// The given IDimensionMutableObject object
+        ///     The given IDimensionMutableObject object
         /// </param>
         /// <param name="attributes">
-        /// The dictionary contains the attributes of the element
+        ///     The dictionary contains the attributes of the element
         /// </param>
-        private static void ParseAttributes(ICrossSectionalDataStructureMutableObject artefact, IDimensionMutableObject dimension, IDictionary<string, string> attributes)
+        private static void ParseAttributes(
+            ICrossSectionalDataStructureMutableObject artefact, 
+            IDimensionMutableObject dimension, 
+            IDictionary<string, string> attributes)
         {
             //// TODO java not supported by the Common API as in Java version 0.9.9
             ////dimension.IsCountDimension = Helper.TrySetFromAttribute(
             ////    attributes, AttributeNameTable.isCountAttribute, dimension.IsCountDimension);
-            dimension.MeasureDimension = Helper.TrySetFromAttribute(attributes, AttributeNameTable.isMeasureDimension, dimension.MeasureDimension);
-            dimension.FrequencyDimension = Helper.TrySetFromAttribute(attributes, AttributeNameTable.isFrequencyDimension, dimension.FrequencyDimension);
+            dimension.MeasureDimension = Helper.TrySetFromAttribute(
+                attributes, 
+                AttributeNameTable.isMeasureDimension, 
+                dimension.MeasureDimension);
+            dimension.FrequencyDimension = Helper.TrySetFromAttribute(
+                attributes, 
+                AttributeNameTable.isFrequencyDimension, 
+                dimension.FrequencyDimension);
 
             //// TODO java not supported by the Common API as in Java version 0.9.9
             ////dimension.IsEntityDimension = Helper.TrySetFromAttribute(
@@ -281,18 +282,21 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Populates the properties of the given IComponentMutableObject object from the given xml attributes dictionary
+        ///     Populates the properties of the given IComponentMutableObject object from the given xml attributes dictionary
         /// </summary>
         /// <param name="parent">
-        /// The <see cref="ICrossSectionalDataStructureMutableObject"/>
+        ///     The <see cref="ICrossSectionalDataStructureMutableObject" />
         /// </param>
         /// <param name="component">
-        /// The given IComponentMutableObject object
+        ///     The given IComponentMutableObject object
         /// </param>
         /// <param name="attributes">
-        /// The dictionary contains the attributes of the element
+        ///     The dictionary contains the attributes of the element
         /// </param>
-        private static void ParseComponentBaseAttributes(ICrossSectionalDataStructureMutableObject parent, IComponentMutableObject component, IDictionary<string, string> attributes)
+        private static void ParseComponentBaseAttributes(
+            ICrossSectionalDataStructureMutableObject parent, 
+            IComponentMutableObject component, 
+            IDictionary<string, string> attributes)
         {
             var conceptRef = ParseComponentConceptAttributes(component, attributes);
 
@@ -301,30 +305,56 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             if (!string.IsNullOrEmpty(codelist))
             {
                 component.Representation = new RepresentationMutableCore();
-                string codelistVersion = Helper.TrySetFromAttribute(attributes, AttributeNameTable.codelistVersion, string.Empty);
-                string codelistAgency = Helper.TrySetFromAttribute(attributes, AttributeNameTable.codelistAgency, string.Empty);
-                component.Representation.Representation = new StructureReferenceImpl(codelistAgency, codelist, codelistVersion, SdmxStructureEnumType.CodeList);
+                string codelistVersion = Helper.TrySetFromAttribute(
+                    attributes, 
+                    AttributeNameTable.codelistVersion, 
+                    string.Empty);
+                string codelistAgency = Helper.TrySetFromAttribute(
+                    attributes, 
+                    AttributeNameTable.codelistAgency, 
+                    string.Empty);
+                component.Representation.Representation = new StructureReferenceImpl(
+                    codelistAgency, 
+                    codelist, 
+                    codelistVersion, 
+                    SdmxStructureEnumType.CodeList);
             }
 
             // XS
             var id = component.Id ?? conceptRef;
-            AddCrossSectionalAttach(id, parent.CrossSectionalAttachDataSet, AttributeNameTable.crossSectionalAttachDataSet, attributes);
-            AddCrossSectionalAttach(id, parent.CrossSectionalAttachGroup, AttributeNameTable.crossSectionalAttachGroup, attributes);
-            AddCrossSectionalAttach(id, parent.CrossSectionalAttachSection, AttributeNameTable.crossSectionalAttachSection, attributes);
-            AddCrossSectionalAttach(id, parent.CrossSectionalAttachObservation, AttributeNameTable.crossSectionalAttachObservation, attributes);
+            AddCrossSectionalAttach(
+                id, 
+                parent.CrossSectionalAttachDataSet, 
+                AttributeNameTable.crossSectionalAttachDataSet, 
+                attributes);
+            AddCrossSectionalAttach(
+                id, 
+                parent.CrossSectionalAttachGroup, 
+                AttributeNameTable.crossSectionalAttachGroup, 
+                attributes);
+            AddCrossSectionalAttach(
+                id, 
+                parent.CrossSectionalAttachSection, 
+                AttributeNameTable.crossSectionalAttachSection, 
+                attributes);
+            AddCrossSectionalAttach(
+                id, 
+                parent.CrossSectionalAttachObservation, 
+                AttributeNameTable.crossSectionalAttachObservation, 
+                attributes);
         }
 
         /// <summary>
-        /// Handles the Component element child elements
+        ///     Handles the Component element child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent IComponentMutableObject object
+        ///     The parent IComponentMutableObject object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
         private ElementActions HandleChildElements(IComponentMutableObject parent, object localName)
         {
@@ -340,16 +370,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the KeyFamily element child elements
+        ///     Handles the KeyFamily element child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent IDataStructureMutableObject object
+        ///     The parent IDataStructureMutableObject object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
         private ElementActions HandleChildElements(ICrossSectionalDataStructureMutableObject parent, object localName)
         {
@@ -363,7 +393,11 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.TimeDimension))
             {
-                var timeDimension = new DimensionMutableCore { TimeDimension = true, Id = DimensionObject.TimeDimensionFixedId };
+                var timeDimension = new DimensionMutableCore
+                                        {
+                                            TimeDimension = true, 
+                                            Id = DimensionObject.TimeDimensionFixedId
+                                        };
                 ParseAttributes(parent, timeDimension, this.Attributes);
                 parent.AddDimension(timeDimension);
                 actions = this.BuildElementActions(timeDimension, this.HandleChildElements, DoNothing);
@@ -399,20 +433,23 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 var groupMutableCore = new GroupMutableCore();
                 ParseAttributes(groupMutableCore, this.Attributes);
                 parent.AddGroup(groupMutableCore);
-                actions = this.BuildElementActions(groupMutableCore, this.HandleAnnotableChildElements, this.HandleTextChildElement);
+                actions = this.BuildElementActions(
+                    groupMutableCore, 
+                    this.HandleAnnotableChildElements, 
+                    this.HandleTextChildElement);
             }
 
             return actions;
         }
 
         /// <summary>
-        /// Handles the Attribute element child elements
+        ///     Handles the Attribute element child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent IAttributeMutableObject object
+        ///     The parent IAttributeMutableObject object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         private void HandleTextChildElement(IAttributeMutableObject parent, object localName)
         {
@@ -438,13 +475,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the Group element child elements
+        ///     Handles the Group element child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent IGroupMutableObject object
+        ///     The parent IGroupMutableObject object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         private void HandleTextChildElement(IGroupMutableObject parent, object localName)
         {
@@ -481,21 +518,27 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         ////}
 
         /// <summary>
-        /// Populates the properties of the given IAttributeMutableObject object from the given xml attributes dictionary
+        ///     Populates the properties of the given IAttributeMutableObject object from the given xml attributes dictionary
         /// </summary>
         /// <param name="parent">
-        /// The parent.
+        ///     The parent.
         /// </param>
         /// <param name="component">
-        /// The given IAttributeMutableObject object
+        ///     The given IAttributeMutableObject object
         /// </param>
         /// <param name="attributes">
-        /// The dictionary contains the attributes of the element
+        ///     The dictionary contains the attributes of the element
         /// </param>
-        private void ParseAttributes(ICrossSectionalDataStructureMutableObject parent, IAttributeMutableObject component, IDictionary<string, string> attributes)
+        private void ParseAttributes(
+            ICrossSectionalDataStructureMutableObject parent, 
+            IAttributeMutableObject component, 
+            IDictionary<string, string> attributes)
         {
             ParseComponentBaseAttributes(parent, component, attributes);
-            string attachmentLevel = Helper.TrySetFromAttribute(attributes, AttributeNameTable.attachmentLevel, string.Empty);
+            string attachmentLevel = Helper.TrySetFromAttribute(
+                attributes, 
+                AttributeNameTable.attachmentLevel, 
+                string.Empty);
             if (attachmentLevel == "Series")
             {
                 component.AttachmentLevel = AttributeAttachmentLevel.DimensionGroup;
@@ -517,7 +560,10 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 }
             }
 
-            component.AssignmentStatus = Helper.TrySetFromAttribute(attributes, AttributeNameTable.assignmentStatus, component.AssignmentStatus);
+            component.AssignmentStatus = Helper.TrySetFromAttribute(
+                attributes, 
+                AttributeNameTable.assignmentStatus, 
+                component.AssignmentStatus);
 
             //// TODO JAVA 0.9.9 missing TimeFormat property from IAttributeMutableObject.
             bool timeFormat = Helper.TrySetFromAttribute(attributes, AttributeNameTable.isTimeFormat, false);
@@ -539,7 +585,5 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             ////component.IsIdentityAttribute = Helper.TrySetFromAttribute(
             ////    attributes, AttributeNameTable.isIdentityAttribute, component.IsIdentityAttribute);
         }
-
-        #endregion
     }
 }

@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="CubeRegionCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
@@ -41,38 +32,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///   The cube region core.
+    ///     The cube region core.
     /// </summary>
     [Serializable]
     public class CubeRegionCore : SdmxStructureCore, ICubeRegion
     {
-        #region Fields
-
         /// <summary>
-        ///   The attribute values.
+        ///     The attribute values.
         /// </summary>
         private readonly IList<IKeyValues> attributeValues;
 
         /// <summary>
-        ///   The key values.
+        ///     The key values.
         /// </summary>
         private readonly IList<IKeyValues> keyValues;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM IMMUTABLE OBJECT                 //////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="CubeRegionCore"/> class.
+        ///     Initializes a new instance of the <see cref="CubeRegionCore" /> class.
         /// </summary>
         /// <param name="mutable">
-        /// The mutable. 
+        ///     The mutable.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public CubeRegionCore(ICubeRegionMutableObject mutable, IContentConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CubeRegion), parent)
@@ -86,9 +68,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 {
                     if (ObjectUtil.ValidCollection(keyValuesMutable.KeyValues))
                     {
-                        this.keyValues.Add(new KeyValuesCore(keyValuesMutable, this));    
+                        this.keyValues.Add(new KeyValuesCore(keyValuesMutable, this));
                     }
-                    
                 }
             }
 
@@ -99,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 {
                     if (ObjectUtil.ValidCollection(keyValuesMutable.KeyValues))
                     {
-                        this.attributeValues.Add(new KeyValuesCore(keyValuesMutable, this));    
+                        this.attributeValues.Add(new KeyValuesCore(keyValuesMutable, this));
                     }
                 }
             }
@@ -110,23 +91,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CubeRegionCore"/> class.
+        ///     Initializes a new instance of the <see cref="CubeRegionCore" /> class.
         /// </summary>
         /// <param name="cubeRegionType">
-        /// The cube region type. 
+        ///     The cube region type.
         /// </param>
         /// <param name="negate">
-        /// The negate. 
+        ///     The negate.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         public CubeRegionCore(CubeRegionType cubeRegionType, bool negate, IContentConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CubeRegion), parent)
         {
             this.keyValues = new List<IKeyValues>();
             this.attributeValues = new List<IKeyValues>();
-
             {
                 var attributeValueSetTypes = cubeRegionType.GetTypedAttribute<AttributeValueSetType>();
                 if (attributeValueSetTypes != null)
@@ -168,15 +148,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the attribute values.
+        ///     Gets the attribute values.
         /// </summary>
         public virtual IList<IKeyValues> AttributeValues
         {
@@ -187,7 +160,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///   Gets the key values.
+        ///     Gets the key values.
         /// </summary>
         public virtual IList<IKeyValues> KeyValues
         {
@@ -197,39 +170,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
-        public ISet<string> GetValues(string componentId)
-        {
-           foreach(IKeyValues kvs in keyValues) {
-			if(kvs.Id.Equals(componentId)) {
-				return new HashSet<string>(kvs.Values);
-			}
-		}
-		foreach(IKeyValues kvs in attributeValues) 
-        {
-			if(kvs.Id.Equals(componentId)) {
-				return new HashSet<String>(kvs.Values);
-			}
-		}
-		    return new HashSet<String>();
-        }
-
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
 
             if (sdmxObject.StructureType == this.StructureType)
             {
@@ -250,25 +206,49 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             return false;
         }
 
-        #endregion
+        public ISet<string> GetValues(string componentId)
+        {
+            foreach (IKeyValues kvs in keyValues)
+            {
+                if (kvs.Id.Equals(componentId))
+                {
+                    return new HashSet<string>(kvs.Values);
+                }
+            }
 
-        #region Methods
+            foreach (IKeyValues kvs in attributeValues)
+            {
+                if (kvs.Id.Equals(componentId))
+                {
+                    return new HashSet<string>(kvs.Values);
+                }
+            }
+
+            return new HashSet<string>();
+        }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////COMPOSITES		                     //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// The get composites internal.
+        ///     The get composites internal.
         /// </summary>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
-    	    ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            base.AddToCompositeSet(this.keyValues, composites);
-            base.AddToCompositeSet(this.attributeValues, composites);
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this.keyValues, composites);
+            this.AddToCompositeSet(this.attributeValues, composites);
             return composites;
         }
 
-        #endregion
+        ////////////BUILD FROM IMMUTABLE OBJECT                 //////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

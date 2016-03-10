@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="StructureOutputFormat.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
@@ -36,188 +27,206 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     #endregion
 
     /// <summary>
-    ///   The structure output format enum type.
+    ///     The structure output format enumeration type.
     /// </summary>
     public enum StructureOutputFormatEnumType
     {
         /// <summary>
-        ///   Null value; Can be used to check if the value is not set;
+        ///     Null value; Can be used to check if the value is not set;
         /// </summary>
         Null = 0, 
 
         /// <summary>
-        ///   The sdmx v 1 structure document.
+        ///     The sdmx v 1 structure document.
         /// </summary>
         SdmxV1StructureDocument, 
 
         /// <summary>
-        ///   The sdmx v 2 structure document.
+        ///     The sdmx v 2 structure document.
         /// </summary>
         SdmxV2StructureDocument, 
 
         /// <summary>
-        ///   The sdmx v 2 registry submit document.
+        ///     The sdmx v 2 registry submit document.
         /// </summary>
         SdmxV2RegistrySubmitDocument, 
 
         /// <summary>
-        ///   The sdmx v 2 registry query response document.
+        ///     The sdmx v 2 registry query response document.
         /// </summary>
         SdmxV2RegistryQueryResponseDocument, 
 
         /// <summary>
-        ///   The sdmx v 21 structure document.
+        ///     The sdmx v 21 structure document.
         /// </summary>
         SdmxV21StructureDocument, 
 
         /// <summary>
-        ///   The sdmx v 21 registry submit document.
+        ///     The sdmx v 21 registry submit document.
         /// </summary>
         SdmxV21RegistrySubmitDocument, 
 
         /// <summary>
-        ///   The sdmx v 21 query response document.
+        ///     The sdmx v 21 query response document.
         /// </summary>
         SdmxV21QueryResponseDocument, 
 
         /// <summary>
-        ///   The edi.
+        ///     The edi.
         /// </summary>
         Edi, 
 
         /// <summary>
-        ///   The csv.
+        ///     The CSV.
         /// </summary>
-        Csv,
+        Csv, 
 
         /// <summary>
-        /// The XLSX
+        ///     The XLSX
         /// </summary>
         Xlsx
-        
-
     }
 
     /// <summary>
-    ///   The structure output format.
+    ///     The structure output format.
     /// </summary>
     public class StructureOutputFormat : BaseConstantType<StructureOutputFormatEnumType>
     {
-        #region Static Fields
-
         /// <summary>
-        ///   The _instances.
+        ///     The _instances.
         /// </summary>
         private static readonly Dictionary<StructureOutputFormatEnumType, StructureOutputFormat> Instances =
             new Dictionary<StructureOutputFormatEnumType, StructureOutputFormat>
                 {
                     {
-                        StructureOutputFormatEnumType.SdmxV1StructureDocument, 
+                        StructureOutputFormatEnumType
+                        .SdmxV1StructureDocument, 
                         new StructureOutputFormat(
-                        StructureOutputFormatEnumType.SdmxV1StructureDocument, 
+                        StructureOutputFormatEnumType
+                        .SdmxV1StructureDocument, 
                         SdmxSchemaEnumType.VersionOne, 
                         false, 
                         false)
                     }, 
                     {
-                        StructureOutputFormatEnumType.SdmxV2StructureDocument, 
+                        StructureOutputFormatEnumType
+                        .SdmxV2StructureDocument, 
                         new StructureOutputFormat(
-                        StructureOutputFormatEnumType.SdmxV2StructureDocument, 
+                        StructureOutputFormatEnumType
+                        .SdmxV2StructureDocument, 
                         SdmxSchemaEnumType.VersionTwo, 
                         false, 
                         false)
                     }, 
                     {
-                        StructureOutputFormatEnumType.SdmxV2RegistrySubmitDocument, 
+                        StructureOutputFormatEnumType
+                        .SdmxV2RegistrySubmitDocument, 
                         new StructureOutputFormat(
-                        StructureOutputFormatEnumType.SdmxV2RegistrySubmitDocument, 
+                        StructureOutputFormatEnumType
+                        .SdmxV2RegistrySubmitDocument, 
                         SdmxSchemaEnumType.VersionTwo, 
                         false, 
                         true)
                     }, 
                     {
-                        StructureOutputFormatEnumType.SdmxV2RegistryQueryResponseDocument, 
+                        StructureOutputFormatEnumType
+                        .SdmxV2RegistryQueryResponseDocument, 
                         new StructureOutputFormat(
-                        StructureOutputFormatEnumType.SdmxV2RegistryQueryResponseDocument, 
+                        StructureOutputFormatEnumType
+                        .SdmxV2RegistryQueryResponseDocument, 
                         SdmxSchemaEnumType.VersionTwo, 
                         true, 
                         true)
                     }, 
                     {
-                        StructureOutputFormatEnumType.SdmxV21StructureDocument, 
+                        StructureOutputFormatEnumType
+                        .SdmxV21StructureDocument, 
                         new StructureOutputFormat(
-                        StructureOutputFormatEnumType.SdmxV21StructureDocument, 
+                        StructureOutputFormatEnumType
+                        .SdmxV21StructureDocument, 
                         SdmxSchemaEnumType.VersionTwoPointOne, 
                         false, 
                         false)
                     }, 
                     {
-                        StructureOutputFormatEnumType.SdmxV21RegistrySubmitDocument, 
+                        StructureOutputFormatEnumType
+                        .SdmxV21RegistrySubmitDocument, 
                         new StructureOutputFormat(
-                        StructureOutputFormatEnumType.SdmxV21RegistrySubmitDocument, 
+                        StructureOutputFormatEnumType
+                        .SdmxV21RegistrySubmitDocument, 
                         SdmxSchemaEnumType.VersionTwoPointOne, 
                         false, 
                         true)
                     }, 
                     {
-                        StructureOutputFormatEnumType.SdmxV21QueryResponseDocument, 
+                        StructureOutputFormatEnumType
+                        .SdmxV21QueryResponseDocument, 
                         new StructureOutputFormat(
-                        StructureOutputFormatEnumType.SdmxV21QueryResponseDocument, 
+                        StructureOutputFormatEnumType
+                        .SdmxV21QueryResponseDocument, 
                         SdmxSchemaEnumType.VersionTwoPointOne, 
                         true, 
                         false)
                     }, 
                     {
                         StructureOutputFormatEnumType.Edi, 
-                        new StructureOutputFormat(StructureOutputFormatEnumType.Edi, SdmxSchemaEnumType.Edi, false, false)
+                        new StructureOutputFormat(
+                        StructureOutputFormatEnumType
+                        .Edi, 
+                        SdmxSchemaEnumType.Edi, 
+                        false, 
+                        false)
                     }, 
                     {
                         StructureOutputFormatEnumType.Csv, 
-                        new StructureOutputFormat(StructureOutputFormatEnumType.Csv, SdmxSchemaEnumType.Csv, false, false)
+                        new StructureOutputFormat(
+                        StructureOutputFormatEnumType
+                        .Csv, 
+                        SdmxSchemaEnumType.Csv, 
+                        false, 
+                        false)
                     }, 
                     {
-                        StructureOutputFormatEnumType.Xlsx, 
-                        new StructureOutputFormat(StructureOutputFormatEnumType.Xlsx, SdmxSchemaEnumType.Xlsx, false, false)
-                    }, 
+                        StructureOutputFormatEnumType
+                        .Xlsx, 
+                        new StructureOutputFormat(
+                        StructureOutputFormatEnumType
+                        .Xlsx, 
+                        SdmxSchemaEnumType.Xlsx, 
+                        false, 
+                        false)
+                    }
                 };
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
-        ///   The _is query response.
+        ///     The _is query response.
         /// </summary>
         private readonly bool _isQueryResponse;
 
         /// <summary>
-        ///   The _is registry document.
+        ///     The _is registry document.
         /// </summary>
         private readonly bool _isRegistryDocument;
 
         /// <summary>
-        ///   The _output version.
+        ///     The _output version.
         /// </summary>
         private readonly SdmxSchemaEnumType _outputVersion;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureOutputFormat"/> class.
+        ///     Initializes a new instance of the <see cref="StructureOutputFormat" /> class.
         /// </summary>
         /// <param name="enumType">
-        /// The enum type. 
+        ///     The enumeration type.
         /// </param>
         /// <param name="version">
-        /// The version. 
+        ///     The version.
         /// </param>
         /// <param name="isQueryResponse">
-        /// The is query response. 
+        ///     The is query response.
         /// </param>
         /// <param name="isRegistryDocument">
-        /// The is registry document. 
+        ///     The is registry document.
         /// </param>
         private StructureOutputFormat(
             StructureOutputFormatEnumType enumType, 
@@ -231,12 +240,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             this._isRegistryDocument = isRegistryDocument;
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets all instances
+        ///     Gets all instances
         /// </summary>
         public static IEnumerable<StructureOutputFormat> Values
         {
@@ -247,7 +252,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///   Gets a value indicating whether is query response.
+        ///     Gets a value indicating whether is query response.
         /// </summary>
         public bool IsQueryResponse
         {
@@ -258,7 +263,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///   Gets a value indicating whether is registry document.
+        ///     Gets a value indicating whether is registry document.
         /// </summary>
         public bool IsRegistryDocument
         {
@@ -269,7 +274,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///   Gets the output version.
+        ///     Gets the output version.
         /// </summary>
         public SdmxSchema OutputVersion
         {
@@ -279,18 +284,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Gets the instance of <see cref="StructureOutputFormat"/> mapped to <paramref name="enumType"/>
+        ///     Gets the instance of <see cref="StructureOutputFormat" /> mapped to <paramref name="enumType" />
         /// </summary>
         /// <param name="enumType">
-        /// The <c>enum</c> type 
+        ///     The <c>enum</c> type
         /// </param>
         /// <returns>
-        /// the instance of <see cref="StructureOutputFormat"/> mapped to <paramref name="enumType"/> 
+        ///     the instance of <see cref="StructureOutputFormat" /> mapped to <paramref name="enumType" />
         /// </returns>
         public static StructureOutputFormat GetFromEnum(StructureOutputFormatEnumType enumType)
         {
@@ -302,7 +303,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
             return null;
         }
-
-        #endregion
     }
 }

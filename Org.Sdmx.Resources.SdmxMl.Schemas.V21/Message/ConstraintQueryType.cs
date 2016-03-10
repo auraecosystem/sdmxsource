@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="ConstraintQueryType.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of Org.Sdmx.Resources.SdmxMl.Schemas.V21.
-// 
-//     Org.Sdmx.Resources.SdmxMl.Schemas.V21 is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     Org.Sdmx.Resources.SdmxMl.Schemas.V21 is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with Org.Sdmx.Resources.SdmxMl.Schemas.V21.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
@@ -37,63 +28,60 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
     using Xml.Schema.Linq;
 
     /// <summary>
-    /// The constraint query type.
+    ///     The constraint query type.
     /// </summary>
     public partial class ConstraintQueryType
     {
-        #region Static Fields
-
         /// <summary>
-        /// The contents type.
+        ///     The contents type.
         /// </summary>
         private static readonly Type _contentsType = typeof(Query.ConstraintQueryType);
 
         /// <summary>
-        /// The contents element name
+        ///     The contents element name
         /// </summary>
         private static readonly XName _contentsXName = XName.Get(
-            "Query", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message");
+            "Query", 
+            "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message");
 
         /// <summary>
-        /// The footer type.
+        ///     The footer type.
         /// </summary>
         private static readonly Type _footerType = typeof(Footer.Footer);
 
         /// <summary>
-        /// The _footer element name.
+        ///     The _footer element name.
         /// </summary>
         private static readonly XName _footerXName = XName.Get(
-            "Footer", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message/footer");
+            "Footer", 
+            "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message/footer");
 
         /// <summary>
-        /// The header type.
+        ///     The header type.
         /// </summary>
         private static readonly Type _headerType = typeof(BasicHeaderType);
 
         /// <summary>
-        /// The _header element name.
+        ///     The _header element name.
         /// </summary>
         private static readonly XName _headerXName = XName.Get(
-            "Header", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message");
+            "Header", 
+            "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message");
 
         /// <summary>
-        /// The local element dictionary.
+        ///     The local element dictionary.
         /// </summary>
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private static readonly Dictionary<XName, Type> _localElementDictionary = new Dictionary<XName, Type>();
 
         /// <summary>
-        /// The validation states.
+        ///     The validation states.
         /// </summary>
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         private static FSM validationStates;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes static members of the <see cref="ConstraintQueryType"/> class.
+        ///     Initializes static members of the <see cref="ConstraintQueryType" /> class.
         /// </summary>
         static ConstraintQueryType()
         {
@@ -101,12 +89,8 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
             InitFsm();
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        /// Gets or sets the header.
+        ///     Gets or sets the header.
         /// </summary>
         public new BasicHeaderType Header
         {
@@ -123,9 +107,11 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         }
 
         /// <summary>
-        /// Gets or sets the Query.
+        ///     Gets or sets the Query.
         /// </summary>
-        /// <remarks> It is named as <c>SdmxQuery</c> instead of <c>Query</c> to avoid name conflict with base <see cref="Query"/></remarks>
+        /// <remarks>
+        ///     It is named as <c>SdmxQuery</c> instead of <c>Query</c> to avoid name conflict with base <see cref="Query" />
+        /// </remarks>
         public Query.ConstraintQueryType SdmxQuery
         {
             get
@@ -140,12 +126,8 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
             }
         }
 
-        #endregion
-
-        #region Explicit Interface Properties
-
         /// <summary>
-        /// Gets the local elements dictionary.
+        ///     Gets the local elements dictionary.
         /// </summary>
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
         Dictionary<XName, Type> IXMetaData.LocalElementsDictionary
@@ -156,27 +138,19 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
             }
         }
 
-        #endregion
-
-        #region Explicit Interface Methods
-
         /// <summary>
-        /// Gets validation states.
+        ///     Gets validation states.
         /// </summary>
         /// <returns>
-        /// The validation states.
+        ///     The validation states.
         /// </returns>
         FSM IXMetaData.GetValidationStates()
         {
             return validationStates;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Build element dictionary.
+        ///     Build element dictionary.
         /// </summary>
         private static void BuildElementDictionary()
         {
@@ -186,26 +160,35 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Message
         }
 
         /// <summary>
-        /// Initialize the <c>FSM</c>
+        ///     Initialize the <c>FSM</c>
         /// </summary>
         private static void InitFsm()
         {
             // TODO check if the transition numbers just need to be in order or need to have specific values ?!? 
             var transitions = new Dictionary<int, Transitions>
-                {
-                    { 1, new Transitions(new SingleTransition(_headerXName, 2)) }, 
-                    { 2, new Transitions(new SingleTransition(_contentsXName, 4)) }, 
-                    {
-                        4, 
-                        new Transitions(
-                        new SingleTransition(_footerXName, 6), 
-                        new SingleTransition(
-                        new WildCard("##targetNamespace", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"), 2))
-                    }
-                };
+                                  {
+                                      {
+                                          1, 
+                                          new Transitions(
+                                          new SingleTransition(_headerXName, 2))
+                                      }, 
+                                      {
+                                          2, 
+                                          new Transitions(
+                                          new SingleTransition(_contentsXName, 4))
+                                      }, 
+                                      {
+                                          4, 
+                                          new Transitions(
+                                          new SingleTransition(_footerXName, 6), 
+                                          new SingleTransition(
+                                          new WildCard(
+                                          "##targetNamespace", 
+                                          "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/message"), 
+                                          2))
+                                      }
+                                  };
             validationStates = new FSM(1, new Set<int>(new[] { 2, 4, 6 }), transitions);
         }
-
-        #endregion
     }
 }

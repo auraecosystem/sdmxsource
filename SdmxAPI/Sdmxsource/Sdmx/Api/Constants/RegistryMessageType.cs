@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="RegistryMessageType.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
@@ -35,10 +26,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     using System.Collections.Generic;
 
     #endregion
+
     /// <summary>
     ///     Contains a list of all the Registry Message Types as found under the RegistryInterfaceDocument XML node
     ///     <p />
-    ///     This Enum offers the ability to retrieve the underlying <b>ARTIFACT_TYPE</b> and XML node names
+    ///     This Enumeration offers the ability to retrieve the underlying <b>ARTIFACT_TYPE</b> and XML node names
     /// </summary>
     public enum RegistryMessageEnumType
     {
@@ -131,12 +123,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
     /// <summary>
     ///     Contains a list of all the Registry Message Types as found under the RegistryInterfaceDocument XML node
-    ///     This Enum offers the ability to retrieve the underlying <b>ArtifactType</b> and XML node names
+    ///     This Enumeration offers the ability to retrieve the underlying <b>ArtifactType</b> and XML node names
     /// </summary>
     public class RegistryMessageType : BaseConstantType<RegistryMessageEnumType>
     {
-        #region Static Fields
-
         /// <summary>
         ///     The _instances.
         /// </summary>
@@ -297,17 +287,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     }
                 };
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
         ///     The _artifact type.
         /// </summary>
         private readonly ArtifactType _artifactType;
 
         /// <summary>
-        ///     The _enum type.
+        ///     The enumeration type.
         /// </summary>
         private readonly RegistryMessageEnumType _enumType;
 
@@ -321,27 +307,26 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// </summary>
         private readonly string _type;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="RegistryMessageType"/> class.
+        ///     Initializes a new instance of the <see cref="RegistryMessageType" /> class.
         /// </summary>
         /// <param name="enumType">
-        /// The enum type.
+        ///     The enumeration type.
         /// </param>
         /// <param name="artifactType">
-        /// The artifact type.
+        ///     The artifact type.
         /// </param>
         /// <param name="type">
-        /// The type.
+        ///     The type.
         /// </param>
         /// <param name="twoPointOneType">
-        /// The two point one type.
+        ///     The two point one type.
         /// </param>
         private RegistryMessageType(
-            RegistryMessageEnumType enumType, ArtifactType artifactType, string type, string twoPointOneType)
+            RegistryMessageEnumType enumType, 
+            ArtifactType artifactType, 
+            string type, 
+            string twoPointOneType)
             : base(enumType)
         {
             this._enumType = enumType;
@@ -353,10 +338,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 this._twoPointOneType = type;
             }
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the values.
@@ -381,6 +362,21 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
+        ///     Gets the type.
+        /// </summary>
+        /// <remarks>
+        ///     This corresponds to the Java method <c>getType()</c>. Renamed to RegistryType to conform to <c>FxCop</c> rule
+        ///     <c>CA1721</c>
+        /// </remarks>
+        public string RegistryType
+        {
+            get
+            {
+                return this._type;
+            }
+        }
+
+        /// <summary>
         ///     Gets the two point one type.
         /// </summary>
         public string TwoPointOneType
@@ -392,29 +388,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///     Gets the type.
-        /// </summary>
-        /// <remarks>This corresponds to the Java method <c>getType()</c>. Renamed to RegistryType to conform to <c>FxCop</c> rule <c>CA1721</c></remarks>
-        public string RegistryType
-        {
-            get
-            {
-                return this._type;
-            }
-        }
-
-        #endregion
-
-        #region Public Methods and Operators
-
-        /// <summary>
-        /// Gets the instance of <see cref="RegistryMessageType"/> mapped to <paramref name="enumType"/>
+        ///     Gets the instance of <see cref="RegistryMessageType" /> mapped to <paramref name="enumType" />
         /// </summary>
         /// <param name="enumType">
-        /// The <c>enum</c> type
+        ///     The <c>enum</c> type
         /// </param>
         /// <returns>
-        /// the instance of <see cref="RegistryMessageType"/> mapped to <paramref name="enumType"/>
+        ///     the instance of <see cref="RegistryMessageType" /> mapped to <paramref name="enumType" />
         /// </returns>
         public static RegistryMessageType GetFromEnum(RegistryMessageEnumType enumType)
         {
@@ -428,13 +408,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Gets the REGISTRY_MESSAGE_TYPE for the SDMX Node
+        ///     Gets the REGISTRY_MESSAGE_TYPE for the SDMX Node
         /// </summary>
         /// <param name="xmlNode">
-        /// The xml Node.
+        ///     The xml Node.
         /// </param>
         /// <returns>
-        /// The <see cref="RegistryMessageType"/> .
+        ///     The <see cref="RegistryMessageType" /> .
         /// </returns>
         public static RegistryMessageType GetMessageType(string xmlNode)
         {
@@ -554,7 +534,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
             return false;
         }
-
-        #endregion
     }
 }

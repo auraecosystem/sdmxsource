@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="ConceptCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
@@ -33,6 +24,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
     using System.Collections.Generic;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.ConceptScheme;
@@ -43,56 +35,47 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
 
-    using ConceptType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.ConceptType;
-
     /// <summary>
-    ///   The concept core.
+    ///     The concept core.
     /// </summary>
     [Serializable]
     public class ConceptCore : ItemCore, IConceptObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The core representation.
+        ///     The core representation.
         /// </summary>
         private readonly IRepresentation coreRepresentation;
 
         /// <summary>
-        ///   The iso concept reference.
+        ///     The iso concept reference.
         /// </summary>
         private readonly ICrossReference isoConceptReference;
 
         /// <summary>
-        ///   The parent agency.
+        ///     The parent agency.
         /// </summary>
         private readonly string parentAgency;
 
         /// <summary>
-        ///   The parent concept.
+        ///     The parent concept.
         /// </summary>
         private readonly string parentConcept;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConceptCore"/> class.
+        ///     Initializes a new instance of the <see cref="ConceptCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="itemMutableObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         public ConceptCore(IConceptSchemeObject parent, IConceptMutableObject itemMutableObject)
             : base(itemMutableObject, parent)
         {
-            if(itemMutableObject.CoreRepresentation != null && (itemMutableObject.CoreRepresentation.TextFormat != null || itemMutableObject.CoreRepresentation.Representation != null))
+            if (itemMutableObject.CoreRepresentation != null
+                && (itemMutableObject.CoreRepresentation.TextFormat != null
+                    || itemMutableObject.CoreRepresentation.Representation != null))
             {
                 this.coreRepresentation = new RepresentationCore(itemMutableObject.CoreRepresentation, this);
             }
@@ -111,13 +94,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConceptCore"/> class.
+        ///     Initializes a new instance of the <see cref="ConceptCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="concept">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         public ConceptCore(IConceptSchemeObject parent, ConceptType concept)
             : base(concept, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept), parent)
@@ -160,16 +143,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConceptCore"/> class.
+        ///     Initializes a new instance of the <see cref="ConceptCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="concept">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         public ConceptCore(
-            IConceptSchemeObject parent, Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.ConceptType concept)
+            IConceptSchemeObject parent, 
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ConceptType concept)
             : base(
                 concept, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept), 
@@ -188,7 +172,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                     representationAgency = parent.AgencyId;
                 }
 
-                string representationVersion = concept.CoreRepresentationVersionEstat ?? MaintainableObject.DefaultVersion;
+                string representationVersion = concept.CoreRepresentationVersionEstat
+                                               ?? MaintainableObject.DefaultVersion;
 
                 this.coreRepresentation = new RepresentationCore(
                     concept.TextFormat, 
@@ -197,7 +182,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                     representationVersion, 
                     this);
             }
-
             else if (concept.TextFormat != null)
             {
                 this.coreRepresentation = new RepresentationCore(concept.TextFormat, null, null, null, this);
@@ -212,16 +196,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConceptCore"/> class.
+        ///     Initializes a new instance of the <see cref="ConceptCore" /> class.
         /// </summary>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="concept">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         public ConceptCore(
-            IConceptSchemeObject parent, Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.ConceptType concept)
+            IConceptSchemeObject parent, 
+            Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.ConceptType concept)
             : base(
                 concept, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept), 
@@ -234,15 +219,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         {
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the core representation.
+        ///     Gets the core representation.
         /// </summary>
         public virtual IRepresentation CoreRepresentation
         {
@@ -253,7 +231,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         }
 
         /// <summary>
-        ///   Gets the iso concept reference.
+        ///     Gets the iso concept reference.
         /// </summary>
         public virtual ICrossReference IsoConceptReference
         {
@@ -264,7 +242,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         }
 
         /// <summary>
-        ///   Gets the parent agency.
+        ///     Gets the parent agency.
         /// </summary>
         public virtual string ParentAgency
         {
@@ -275,7 +253,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         }
 
         /// <summary>
-        ///   Gets the parent concept.
+        ///     Gets the parent concept.
         /// </summary>
         public virtual string ParentConcept
         {
@@ -286,7 +264,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         }
 
         /// <summary>
-        ///   Gets a value indicating whether stand alone concept.
+        ///     Gets a value indicating whether stand alone concept.
         /// </summary>
         public virtual bool StandAloneConcept
         {
@@ -296,23 +274,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
 
             if (sdmxObject.StructureType == this.StructureType)
             {
@@ -343,18 +320,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             return false;
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
-
         /// <summary>
-        /// The validate id.
+        ///     The validate id.
         /// </summary>
         /// <param name="startWithIntAllowed">
-        /// The start with int allowed. 
+        ///     The start with int allowed.
         /// </param>
         protected internal override void ValidateId(bool startWithIntAllowed)
         {
@@ -362,20 +332,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             base.ValidateId(false);
         }
 
-       ///////////////////////////////////////////////////////////////////////////////////////////////////
-       ////////////COMPOSITES				 //////////////////////////////////////////////////
-      ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES				 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
 
-       /// <summary>
-       ///   The get composites internal.
-       /// </summary>
-       protected override ISet<ISdmxObject> GetCompositesInternal()
-       {
-    	  ISet<ISdmxObject> composites = base.GetCompositesInternal();
-          base.AddToCompositeSet(this.coreRepresentation, composites);
-          return composites;
-       }
+        /// <summary>
+        ///     The get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this.coreRepresentation, composites);
+            return composites;
+        }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

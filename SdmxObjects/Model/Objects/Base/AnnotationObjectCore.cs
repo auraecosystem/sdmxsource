@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="AnnotationObjectCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
@@ -40,69 +31,55 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects;
-    using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///   The annotation object core.
+    ///     The annotation object core.
     /// </summary>
     [Serializable]
     public class AnnotationObjectCore : SdmxObjectCore, IAnnotation
     {
-        #region Static Fields
-
         /// <summary>
-        ///   The _annotation type.
+        ///     The _annotation type.
         /// </summary>
         private static readonly SdmxStructureType _annotationType =
             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Annotation);
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
-        ///   The _id.
+        ///     The _id.
         /// </summary>
         private readonly string _id;
 
         /// <summary>
-        ///   The _text.
+        ///     The _text.
         /// </summary>
         private readonly IList<ITextTypeWrapper> _text;
 
         /// <summary>
-        ///   The _title.
+        ///     The _title.
         /// </summary>
         private readonly string _title;
 
         /// <summary>
-        ///   The _type.
+        ///     The _type.
         /// </summary>
         private readonly string _type;
 
         /// <summary>
-        ///   The uri.
+        ///     The uri.
         /// </summary>
         private Uri uri;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="AnnotationObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="AnnotationObjectCore" /> class.
         /// </summary>
         /// <param name="annotationMutable">
-        /// The annotation mutable. 
+        ///     The annotation mutable.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public AnnotationObjectCore(IAnnotationMutableObject annotationMutable, ISdmxObject parent)
             : base(annotationMutable, parent)
@@ -178,16 +155,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////    
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="AnnotationObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="AnnotationObjectCore" /> class.
         /// </summary>
         /// <param name="annotation">
-        /// The annotation. 
+        ///     The annotation.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public AnnotationObjectCore(AnnotationType annotation, ISdmxObject parent)
             : base(_annotationType, parent)
@@ -217,19 +194,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////    
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="AnnotationObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="AnnotationObjectCore" /> class.
         /// </summary>
         /// <param name="annotation">
-        /// The annotation. 
+        ///     The annotation.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public AnnotationObjectCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.AnnotationType annotation, ISdmxObject parent)
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.AnnotationType annotation, 
+            ISdmxObject parent)
             : base(_annotationType, parent)
         {
             this._text = new List<ITextTypeWrapper>();
@@ -249,7 +227,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new SdmxException("Annotation is not valid", th);
             }
-
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -257,19 +234,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////    
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="AnnotationObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="AnnotationObjectCore" /> class.
         /// </summary>
         /// <param name="annotation">
-        /// The annotation. 
+        ///     The annotation.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public AnnotationObjectCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationType annotation, ISdmxObject parent)
+            Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationType annotation, 
+            ISdmxObject parent)
             : base(_annotationType, parent)
         {
             this._text = new List<ITextTypeWrapper>();
@@ -291,12 +269,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the id.
+        ///     Gets the id.
         /// </summary>
         public virtual string Id
         {
@@ -307,7 +281,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the text.
+        ///     Gets the text.
         /// </summary>
         public virtual IList<ITextTypeWrapper> Text
         {
@@ -318,7 +292,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the title.
+        ///     Gets the title.
         /// </summary>
         public virtual string Title
         {
@@ -329,7 +303,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the type.
+        ///     Gets the type.
         /// </summary>
         public virtual string Type
         {
@@ -340,7 +314,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the url.
+        ///     Gets the url.
         /// </summary>
         /// <exception cref="SdmxException">Throws Validate exception.</exception>
         public Uri Uri
@@ -373,22 +347,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
@@ -396,106 +363,53 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 return false;
             }
+
             if (!includeFinalProperties)
             {
-                //If we don't care about the final properties, then don't check this
+                // If we don't care about the final properties, then don't check this
                 return true;
             }
+
             return this.Equals(sdmxObject);
-        }
-
-        /// <summary>
-        /// The equals.
-        /// </summary>
-        /// <param name="other">
-        /// The annotationObject. 
-        /// </param>
-        protected bool Equals(AnnotationObjectCore other)
-        {
-          if (other is AnnotationObjectCore)
-          {
-             AnnotationObjectCore annotation = (AnnotationObjectCore)other;
-             if (!string.Equals(this._id, annotation.Id))
-             {
-                 return false;
-             }
-             if (!string.Equals(this._title, annotation.Title))
-             {
-                 return false;
-             }
-
-             if (!string.Equals(this._type, annotation.Type))
-             {
-                 return false;
-             }
-             if (!string.Equals(this.uri, annotation.Uri))
-             {
-                 return false;
-             }
-             if (!base.Equivalent(this._text, annotation.Text, true))
-             {
-                 return false;
-             }
-             return true;
-         }
-         return false;
         }
 
         public override bool Equals(object obj)
         {
-            if (ReferenceEquals(null, obj)) return false;
-            if (ReferenceEquals(this, obj)) return true;
-            if (obj.GetType() != this.GetType()) return false;
-            return Equals((AnnotationObjectCore) obj);
+            if (ReferenceEquals(null, obj))
+            {
+                return false;
+            }
+
+            if (ReferenceEquals(this, obj))
+            {
+                return true;
+            }
+
+            if (obj.GetType() != this.GetType())
+            {
+                return false;
+            }
+
+            return Equals((AnnotationObjectCore)obj);
         }
 
         public override int GetHashCode()
         {
             unchecked
             {
-                int hashCode = (_id != null ? _id.GetHashCode() : 0);
-                foreach (var tt in this._text) 
+                int hashCode = _id != null ? _id.GetHashCode() : 0;
+                foreach (var tt in this._text)
                 {
                     hashCode = (hashCode * 397) ^ (tt.Locale != null ? tt.Locale.GetHashCode() : 0);
                     hashCode = (hashCode * 397) ^ (tt.Value != null ? tt.Value.GetHashCode() : 0);
                 }
-                hashCode = (hashCode*397) ^ (_title != null ? _title.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (_type != null ? _type.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (uri != null ? uri.GetHashCode() : 0);
+
+                hashCode = (hashCode * 397) ^ (_title != null ? _title.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (_type != null ? _type.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (uri != null ? uri.GetHashCode() : 0);
                 return hashCode;
             }
         }
-
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                              //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
-
-        /// <summary>
-        ///   The validate.
-        /// </summary>
-        private void Validate()
-        {
-            ValidationUtil.ValidateTextType(this._text, null);
-        }
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES				 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////	
-
-        /// <summary>
-        /// The get composites internal.
-        /// </summary>
-        protected override ISet<ISdmxObject> GetCompositesInternal()
-        {
-            ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
-            base.AddToCompositeSet(this._text, composites);
-            return composites;
-        }
-
-        #endregion
 
         public override string ToString()
         {
@@ -506,5 +420,82 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             return sb.ToString();
         }
+
+        /// <summary>
+        ///     The equals.
+        /// </summary>
+        /// <param name="other">
+        ///     The annotationObject.
+        /// </param>
+        protected bool Equals(AnnotationObjectCore other)
+        {
+            if (other is AnnotationObjectCore)
+            {
+                AnnotationObjectCore annotation = other;
+                if (!string.Equals(this._id, annotation.Id))
+                {
+                    return false;
+                }
+
+                if (!string.Equals(this._title, annotation.Title))
+                {
+                    return false;
+                }
+
+                if (!string.Equals(this._type, annotation.Type))
+                {
+                    return false;
+                }
+
+                if (!Equals(this.uri, annotation.Uri))
+                {
+                    return false;
+                }
+
+                if (!this.Equivalent(this._text, annotation.Text, true))
+                {
+                    return false;
+                }
+
+                return true;
+            }
+
+            return false;
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES				 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////	
+
+        /// <summary>
+        ///     The get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
+            this.AddToCompositeSet(this._text, composites);
+            return composites;
+        }
+
+        /// <summary>
+        ///     The validate.
+        /// </summary>
+        private void Validate()
+        {
+            ValidationUtil.ValidateTextType(this._text, null);
+        }
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
+        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                              //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

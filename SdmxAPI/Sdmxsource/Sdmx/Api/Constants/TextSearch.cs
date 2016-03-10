@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="TextSearch.cs" company="EUROSTAT">
-//   Date Created : 2013-02-20
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
@@ -33,67 +24,62 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
     using System;
     using System.Collections.Generic;
-    using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
 
     #endregion
 
     /// <summary>
-    /// TODO: Update summary.
+    ///     TODO: Update summary.
     /// </summary>
     public enum TextSearchEnumType
     {
         /// <summary>
-        /// The contains
+        ///     The contains
         /// </summary>
-        Contains,
+        Contains, 
 
         /// <summary>
-        /// The start with
+        ///     The start with
         /// </summary>
-        StartsWith,
+        StartsWith, 
 
         /// <summary>
-        /// The end with
+        ///     The end with
         /// </summary>
-        EndsWith,
+        EndsWith, 
 
         /// <summary>
-        /// The does not contain
+        ///     The does not contain
         /// </summary>
-        DoesNotContain,
+        DoesNotContain, 
 
         /// <summary>
-        /// The does not start with
+        ///     The does not start with
         /// </summary>
-        DoesNotStartWith,
+        DoesNotStartWith, 
 
         /// <summary>
-        /// The does not end with
+        ///     The does not end with
         /// </summary>
-        DoesNotEndWith,
+        DoesNotEndWith, 
 
         /// <summary>
-        /// The equal
+        ///     The equal
         /// </summary>
-        Equal,
+        Equal, 
 
         /// <summary>
-        /// The not equal
+        ///     The not equal
         /// </summary>
         NotEqual
     }
 
-
     /// <summary>
-    /// The text search
+    ///     The text search
     /// </summary>
     public class TextSearch : BaseConstantType<TextSearchEnumType>
     {
-
-        #region Static Fields
-
         /// <summary>
         ///     The _instances.
         /// </summary>
@@ -102,9 +88,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 {
                     {
                         TextSearchEnumType.Contains, 
-                        new TextSearch(
-                        TextSearchEnumType.Contains, 
-                        "contains")
+                        new TextSearch(TextSearchEnumType.Contains, "contains")
                     }, 
                     {
                         TextSearchEnumType.StartsWith, 
@@ -114,9 +98,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     }, 
                     {
                         TextSearchEnumType.EndsWith, 
-                        new TextSearch(
-                        TextSearchEnumType.EndsWith, 
-                        "endsWith")
+                        new TextSearch(TextSearchEnumType.EndsWith, "endsWith")
                     }, 
                     {
                         TextSearchEnumType.DoesNotContain, 
@@ -138,50 +120,33 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     }, 
                     {
                         TextSearchEnumType.Equal, 
-                        new TextSearch(
-                        TextSearchEnumType.Equal, 
-                        "equal")
+                        new TextSearch(TextSearchEnumType.Equal, "equal")
                     }, 
                     {
                         TextSearchEnumType.NotEqual, 
-                        new TextSearch(
-                        TextSearchEnumType.NotEqual, 
-                        "notEqual")
+                        new TextSearch(TextSearchEnumType.NotEqual, "notEqual")
                     }
                 };
-
-        #endregion
-
-
-        #region Fields
 
         /// <summary>
         ///     The _operator.
         /// </summary>
         private readonly string _operator;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="TextSearch"/> class.
+        ///     Initializes a new instance of the <see cref="TextSearch" /> class.
         /// </summary>
         /// <param name="enumType">
-        /// The enum type
+        ///     The enumeration type
         /// </param>
         /// <param name="ope">
-        /// The ope
+        ///     The operation
         /// </param>
         private TextSearch(TextSearchEnumType enumType, string ope)
             : base(enumType)
         {
             this._operator = ope;
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the instances of <see cref="TextSearch" />
@@ -205,31 +170,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Implicit conversion from <see cref="TextSearchEnumType"/> to <see cref="TextSearch"/>
-        /// </summary>
-        /// <param name="enumType">The <see cref="TextSearchEnumType"/>.</param>
-        /// <returns>
-        /// the instance of <see cref="TextSearch"/> mapped to <paramref name="enumType"/>
-        /// </returns>
-        public static implicit operator TextSearch(TextSearchEnumType enumType)
-        {
-            return GetFromEnum(enumType);
-        }
-
-
-        /// <summary>
-        /// Gets the instance of <see cref="TextSearch"/> mapped to <paramref name="enumType"/>
+        ///     Gets the instance of <see cref="TextSearch" /> mapped to <paramref name="enumType" />
         /// </summary>
         /// <param name="enumType">
-        /// The <c>enum</c> type
+        ///     The <c>enum</c> type
         /// </param>
         /// <returns>
-        /// the instance of <see cref="TextSearch"/> mapped to <paramref name="enumType"/>
+        ///     the instance of <see cref="TextSearch" /> mapped to <paramref name="enumType" />
         /// </returns>
         public static TextSearch FromTextSearchEnumType(TextSearchEnumType enumType)
         {
@@ -237,13 +185,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Gets the instance of <see cref="TextSearch"/> mapped to <paramref name="enumType"/>
+        ///     Gets the instance of <see cref="TextSearch" /> mapped to <paramref name="enumType" />
         /// </summary>
         /// <param name="enumType">
-        /// The <c>enum</c> type
+        ///     The <c>enum</c> type
         /// </param>
         /// <returns>
-        /// the instance of <see cref="TextSearch"/> mapped to <paramref name="enumType"/>
+        ///     the instance of <see cref="TextSearch" /> mapped to <paramref name="enumType" />
         /// </returns>
         public static TextSearch GetFromEnum(TextSearchEnumType enumType)
         {
@@ -257,11 +205,23 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Parses the string.
+        ///     Implicit conversion from <see cref="TextSearchEnumType" /> to <see cref="TextSearch" />
+        /// </summary>
+        /// <param name="enumType">The <see cref="TextSearchEnumType" />.</param>
+        /// <returns>
+        ///     the instance of <see cref="TextSearch" /> mapped to <paramref name="enumType" />
+        /// </returns>
+        public static implicit operator TextSearch(TextSearchEnumType enumType)
+        {
+            return GetFromEnum(enumType);
+        }
+
+        /// <summary>
+        ///     Parses the string.
         /// </summary>
         /// <param name="value">The string value.</param>
         /// <returns>
-        /// The <see cref="TextSearch" /> .
+        ///     The <see cref="TextSearch" /> .
         /// </returns>
         /// <exception cref="SdmxSemmanticException">Throws Validation Exception</exception>
         public static TextSearch ParseString(string value)
@@ -275,10 +235,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
 
             throw new SdmxSemmanticException("TextSearch parseString unknown operator: " + value);
-
         }
-
-        #endregion
-
     }
 }

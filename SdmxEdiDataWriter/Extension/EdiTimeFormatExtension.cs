@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="EdiTimeFormatExtension.cs" company="EUROSTAT">
-//   Date Created : 2014-07-24
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxEdiParser.
-// 
-//     SdmxEdiParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxEdiParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxEdiParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
@@ -42,43 +33,33 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
     /// </summary>
     public static class EdiTimeFormatExtension
     {
-        #region Static Fields
-
         /// <summary>
-        /// The _calendar.
+        ///     The _calendar.
         /// </summary>
         private static readonly Calendar _calendar;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes static members of the <see cref="EdiTimeFormatExtension"/> class.
+        ///     Initializes static members of the <see cref="EdiTimeFormatExtension" /> class.
         /// </summary>
         static EdiTimeFormatExtension()
         {
             _calendar = CultureInfo.InvariantCulture.Calendar;
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Formats the date.
+        ///     Formats the date.
         /// </summary>
         /// <param name="ediTimeFormat">
-        /// The EDI time format.
+        ///     The EDI time format.
         /// </param>
         /// <param name="date">
-        /// The date.
+        ///     The date.
         /// </param>
         /// <exception cref="SdmxNotImplementedException">
-        /// Not implemented for value supplied in <paramref name="ediTimeFormat"/>
+        ///     Not implemented for value supplied in <paramref name="ediTimeFormat" />
         /// </exception>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string FormatDate(this EdiTimeFormat ediTimeFormat, DateTime date)
         {
@@ -165,13 +146,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         }
 
         /// <summary>
-        /// Gets the EDI value.
+        ///     Gets the EDI value.
         /// </summary>
         /// <param name="ediTimeFormat">
-        /// The EDI time format.
+        ///     The EDI time format.
         /// </param>
         /// <returns>
-        /// The EDI value as text.
+        ///     The EDI value as text.
         /// </returns>
         public static string GetEdiValue(this EdiTimeFormat ediTimeFormat)
         {
@@ -179,16 +160,16 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         }
 
         /// <summary>
-        /// Gets the expected length.
+        ///     Gets the expected length.
         /// </summary>
         /// <param name="ediTimeFormat">
-        /// The EDI time format.
+        ///     The EDI time format.
         /// </param>
         /// <returns>
-        /// the expected length.
+        ///     the expected length.
         /// </returns>
         /// <exception cref="SdmxNotImplementedException">
-        /// Edi date format : <paramref name="ediTimeFormat"/>
+        ///     Edi date format : <paramref name="ediTimeFormat" />
         /// </exception>
         public static int GetExpectedLength(this EdiTimeFormat ediTimeFormat)
         {
@@ -248,16 +229,16 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         }
 
         /// <summary>
-        /// Gets the SDMX time format.
+        ///     Gets the SDMX time format.
         /// </summary>
         /// <param name="ediFormat">
-        /// The EDI time format.
+        ///     The EDI time format.
         /// </param>
         /// <exception cref="SdmxNotImplementedException">
-        /// Cannot convert EDI time format <paramref name="ediFormat"/> to SDMX
+        ///     Cannot convert EDI time format <paramref name="ediFormat" /> to SDMX
         /// </exception>
         /// <returns>
-        /// The <see cref="TimeFormat"/>.
+        ///     The <see cref="TimeFormat" />.
         /// </returns>
         public static TimeFormat GetSdmxTimeFormat(this EdiTimeFormat ediFormat)
         {
@@ -295,20 +276,22 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
                     timeFormat = TimeFormatEnumType.DateTime;
                     break;
                 default:
-                    throw new SdmxNotImplementedException(ExceptionCode.Unsupported, "Cannot convert EDI time format " + ediFormat + "to SDMX");
+                    throw new SdmxNotImplementedException(
+                        ExceptionCode.Unsupported, 
+                        "Cannot convert EDI time format " + ediFormat + "to SDMX");
             }
 
             return TimeFormat.GetFromEnum(timeFormat);
         }
 
         /// <summary>
-        /// Determines whether the specified <see cref="EdiTimeFormat"/> is a range.
+        ///     Determines whether the specified <see cref="EdiTimeFormat" /> is a range.
         /// </summary>
         /// <param name="ediTimeFormat">
-        /// The EDI time format.
+        ///     The EDI time format.
         /// </param>
         /// <returns>
-        /// True if the specified <see cref="EdiTimeFormat"/> is a range; otherwise false.
+        ///     True if the specified <see cref="EdiTimeFormat" /> is a range; otherwise false.
         /// </returns>
         public static bool IsRange(this EdiTimeFormat ediTimeFormat)
         {
@@ -327,16 +310,16 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         }
 
         /// <summary>
-        /// Parses the start date of a range, or the only date in a non-range
+        ///     Parses the start date of a range, or the only date in a non-range
         /// </summary>
         /// <param name="ediTimeFormat">
-        /// The EDI Time Format.
+        ///     The EDI Time Format.
         /// </param>
         /// <param name="dateString">
-        /// The date String.
+        ///     The date String.
         /// </param>
         /// <returns>
-        /// The <see cref="DateTime"/>.
+        ///     The <see cref="DateTime" />.
         /// </returns>
         public static DateTime ParseDate(this EdiTimeFormat ediTimeFormat, string dateString)
         {
@@ -353,21 +336,23 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
             }
             catch (FormatException e)
             {
-                throw new SdmxSemmanticException("Could not format date of type '" + ediTimeFormat + "' with date string '" + dateString + "'", e);
+                throw new SdmxSemmanticException(
+                    "Could not format date of type '" + ediTimeFormat + "' with date string '" + dateString + "'", 
+                    e);
             }
         }
 
         /// <summary>
-        /// Parses the end date of a range, -range
+        ///     Parses the end date of a range, -range
         /// </summary>
         /// <param name="timeFormat">
-        /// The time Format.
+        ///     The time Format.
         /// </param>
         /// <param name="dateString">
-        /// The date String.
+        ///     The date String.
         /// </param>
         /// <returns>
-        /// The <see cref="DateTime"/>.
+        ///     The <see cref="DateTime" />.
         /// </returns>
         public static DateTime ParseEndDate(this EdiTimeFormat timeFormat, string dateString)
         {
@@ -382,21 +367,23 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
             }
             catch (FormatException e)
             {
-                throw new SdmxSemmanticException("Could not format date of type '" + timeFormat + "' with date string '" + dateString + "'", e);
+                throw new SdmxSemmanticException(
+                    "Could not format date of type '" + timeFormat + "' with date string '" + dateString + "'", 
+                    e);
             }
         }
 
         /// <summary>
-        /// Parses the string.
+        ///     Parses the string.
         /// </summary>
         /// <param name="ediString">
-        /// The EDI string.
+        ///     The EDI string.
         /// </param>
         /// <returns>
-        /// The <see cref="EdiTimeFormat"/>.
+        ///     The <see cref="EdiTimeFormat" />.
         /// </returns>
         /// <exception cref="SdmxSemmanticException">
-        /// Unknown time format :  <paramref name="ediString"/>
+        ///     Unknown time format :  <paramref name="ediString" />
         /// </exception>
         public static EdiTimeFormat ParseString(string ediString)
         {
@@ -415,16 +402,16 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         }
 
         /// <summary>
-        /// Parses the time format.
+        ///     Parses the time format.
         /// </summary>
         /// <param name="timeFormat">
-        /// The time format.
+        ///     The time format.
         /// </param>
         /// <param name="isRange">
-        /// if set to <c>true</c> return the ranged <see cref="EdiTimeFormat"/>.
+        ///     if set to <c>true</c> return the ranged <see cref="EdiTimeFormat" />.
         /// </param>
         /// <returns>
-        /// The <see cref="EdiTimeFormat"/>.
+        ///     The <see cref="EdiTimeFormat" />.
         /// </returns>
         public static EdiTimeFormat ParseTimeFormat(this TimeFormat timeFormat, bool isRange)
         {
@@ -432,18 +419,14 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
             return isRange ? periodicity.Gesmes.RangeFormat : periodicity.Gesmes.DateFormat;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The convert to single time format.
+        ///     The convert to single time format.
         /// </summary>
         /// <param name="ediTimeFormat">
-        /// The edi time format.
+        ///     The edi time format.
         /// </param>
         /// <returns>
-        /// The <see cref="EdiTimeFormat"/>.
+        ///     The <see cref="EdiTimeFormat" />.
         /// </returns>
         private static EdiTimeFormat ConvertToSingleTimeFormat(EdiTimeFormat ediTimeFormat)
         {
@@ -474,19 +457,21 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         }
 
         /// <summary>
-        /// Parses the date.
+        ///     Parses the date.
         /// </summary>
         /// <param name="ediDateString">The EDI date string.</param>
         /// <param name="timeFormat">The time format.</param>
         /// <returns>
-        /// The <see cref="DateTime" />.
+        ///     The <see cref="DateTime" />.
         /// </returns>
-        /// <exception cref="SdmxNotImplementedException"> <paramref name="timeFormat"/> value not supported. </exception>
+        /// <exception cref="SdmxNotImplementedException"> <paramref name="timeFormat" /> value not supported. </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Could not parse date  in <paramref name="ediDateString"/> with EDI time format in <paramref name="timeFormat"/>  and is a range, and is therefore expected to provide a date with X characters  
-        /// or
-        /// Could not parse date  in <paramref name="ediDateString"/>  with EDI time format in <paramref name="timeFormat"/>' relates to  + timeFormat.GetSdmxTimeFormat().ReadableCode
-        ///                     +  data is expected to provide a date with ' + expectedLength + ' characters 
+        ///     Could not parse date  in <paramref name="ediDateString" /> with EDI time format in <paramref name="timeFormat" />
+        ///     and is a range, and is therefore expected to provide a date with X characters
+        ///     or
+        ///     Could not parse date  in <paramref name="ediDateString" />  with EDI time format in <paramref name="timeFormat" />'
+        ///     relates to  + timeFormat.GetSdmxTimeFormat().ReadableCode
+        ///     +  data is expected to provide a date with ' + expectedLength + ' characters
         /// </exception>
         private static DateTime ParseDate(string ediDateString, EdiTimeFormat timeFormat)
         {
@@ -531,24 +516,27 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
                 if (timeFormat.IsRange())
                 {
                     throw new SdmxSemmanticException(
-                        "Could not parse date '" + ediDateString + "' edi time format '" + timeFormat.GetEdiValue() + "' relates to " + timeFormat.GetSdmxTimeFormat().ReadableCode
-                        + " data, and is a range, and is therefore expected to provide a date with '" + expectedLength + "' characters  ", 
+                        "Could not parse date '" + ediDateString + "' edi time format '" + timeFormat.GetEdiValue()
+                        + "' relates to " + timeFormat.GetSdmxTimeFormat().ReadableCode
+                        + " data, and is a range, and is therefore expected to provide a date with '" + expectedLength
+                        + "' characters  ", 
                         e);
                 }
 
                 throw new SdmxSemmanticException(
-                    "Could not parse date '" + ediDateString + "' edi time format '" + timeFormat.GetEdiValue() + "' relates to " + timeFormat.GetSdmxTimeFormat().ReadableCode
+                    "Could not parse date '" + ediDateString + "' edi time format '" + timeFormat.GetEdiValue()
+                    + "' relates to " + timeFormat.GetSdmxTimeFormat().ReadableCode
                     + " data is expected to provide a date with '" + expectedLength + "' characters ", 
                     e);
             }
         }
 
         /// <summary>
-        /// Parses the half year.
+        ///     Parses the half year.
         /// </summary>
         /// <param name="dateString">The date string.</param>
         /// <returns>
-        /// The <see cref="DateTime" />.
+        ///     The <see cref="DateTime" />.
         /// </returns>
         private static DateTime ParseHalfYear(string dateString)
         {
@@ -569,11 +557,11 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         }
 
         /// <summary>
-        /// Parses the quarter year.
+        ///     Parses the quarter year.
         /// </summary>
         /// <param name="dateString">The date string.</param>
         /// <returns>
-        /// The <see cref="DateTime" />.
+        ///     The <see cref="DateTime" />.
         /// </returns>
         private static DateTime ParseQuarterYear(string dateString)
         {
@@ -600,13 +588,13 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
         }
 
         /// <summary>
-        /// Parses the range.
+        ///     Parses the range.
         /// </summary>
         /// <param name="ediTimeFormat">The EDI time format.</param>
         /// <param name="dateString">The date string.</param>
         /// <param name="range">The range.</param>
         /// <returns>
-        /// The <see cref="DateTime" />.
+        ///     The <see cref="DateTime" />.
         /// </returns>
         /// <exception cref="SdmxNotImplementedException">The <paramref name="ediTimeFormat" /> is not supported.</exception>
         /// <exception cref="SdmxSemmanticException">Time Period not consistent with time format code.</exception>
@@ -655,10 +643,12 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Extension
                 return ParseDate(split, tf);
             }
 
-            string errorMessage = string.Format("Time Period not consistent with time format code. Time period \'{0}\'. Time format code \'{1}\'", dateString, ediTimeFormat);
+            string errorMessage =
+                string.Format(
+                    "Time Period not consistent with time format code. Time period \'{0}\'. Time format code \'{1}\'", 
+                    dateString, 
+                    ediTimeFormat);
             throw new SdmxSemmanticException(errorMessage);
         }
-
-        #endregion
     }
 }

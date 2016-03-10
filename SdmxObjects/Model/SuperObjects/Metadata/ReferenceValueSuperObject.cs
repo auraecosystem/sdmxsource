@@ -1,41 +1,34 @@
-﻿/*******************************************************************************
- * Copyright (c) 2013 Metadata Technology Ltd.
- *  
- * All rights reserved. This program and the accompanying materials are made 
- * available under the terms of the GNU Lesser General Public License v 3.0 
- * which accompanies this distribution, and is available at
- * http://www.gnu.org/licenses/lgpl.html
- * 
- * This file is part of the SDMX Component Library.
- * 
- * The SDMX Component Library is free software: you can redistribute it and/or 
- * modify it under the terms of the GNU Lesser General Public License as
- * published by the Free Software Foundation, either version 3 of the License,
- * or (at your option) any later version.
- * 
- * The SDMX Component Library is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of 
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser 
- * General Public License for more details.
- * 
- * You should have received a copy of the GNU Lesser General Public License 
- * along with The SDMX Component Library If not, see 
- * http://www.gnu.org/licenses/lgpl.
- * 
- * Contributors:
- * Metadata Technology - initial API and implementation
- ******************************************************************************/
-
-using System.Collections.Generic;
-using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
-using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-
+﻿// -----------------------------------------------------------------------
+// <copyright file="ReferenceValueSuperObject.cs" company="EUROSTAT">
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
+// </copyright>
+// -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 {
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
+    using Org.Sdmxsource.Sdmx.Api.Model.Metadata;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+
     /**
      * ReferenceValue contains a value for a target reference object reference.
      * <p/>
@@ -47,145 +40,66 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
      */
 
     /// <summary>
-    /// ReferenceValueSuperObject
+    ///     ReferenceValueSuperObject
     /// </summary>
     public class ReferenceValueSuperObject : SuperObject, IReferenceValueSuperObject
     {
-        #region Fields
-
         /// <summary>
-        /// The identifiable reference
+        ///     The built from
         /// </summary>
-        private readonly IIdentifiableObject _identifiableReference;
+        private readonly IReferenceValue _builtFrom;
 
         /// <summary>
-        /// The content constraint reference
+        ///     The content constraint reference
         /// </summary>
         private readonly IContentConstraintObject _contentConstraintReference;
 
         /// <summary>
-        /// The built from
+        ///     The identifiable reference
         /// </summary>
-        private readonly IReferenceValue _builtFrom; 
-
-        #endregion
-
-        #region Constructors and Destructors
+        private readonly IIdentifiableObject _identifiableReference;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReferenceValueSuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="ReferenceValueSuperObject" /> class.
         /// </summary>
         /// <param name="builtFrom">The built from.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
-        public ReferenceValueSuperObject(IReferenceValue builtFrom,
-            IIdentifiableRetrievalManager retrievalManager) :
-            base(builtFrom)
+        public ReferenceValueSuperObject(IReferenceValue builtFrom, IIdentifiableRetrievalManager retrievalManager)
+            : base(builtFrom)
         {
             this._builtFrom = builtFrom;
             if (builtFrom.IdentifiableReference != null)
             {
                 _identifiableReference = retrievalManager.GetIdentifiableObject(builtFrom.IdentifiableReference);
             }
+
             if (builtFrom.ContentConstraintReference != null)
             {
                 _contentConstraintReference =
                     retrievalManager.GetIdentifiableObject<IContentConstraintObject>(
                         builtFrom.ContentConstraintReference);
             }
-        } 
-
-        #endregion
-
-        #region Public Properties
+        }
 
         /// <summary>
-        /// Gets the built from.
+        ///     Gets the built from.
         /// </summary>
         /// <value>
-        /// The built from.
+        ///     The built from.
         /// </value>
         public new IReferenceValue BuiltFrom
         {
-            get { return _builtFrom; }
+            get
+            {
+                return _builtFrom;
+            }
         }
 
         /// <summary>
-        /// Gets the content constraint that this structure references, returns null if there is no reference
-        /// </summary>
-        public IContentConstraintObject ContentConstraintReference
-        {
-            get { return _contentConstraintReference; }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether the reference is a content constraint reference, if true getContentConstraintReference() will return a not null value
-        /// </summary>
-        public bool ContentConstriantReference
-        {
-            get { return _builtFrom.IsContentConstriantReference; }
-        }
-
-        /// <summary>
-        /// Gets a list of data keys, will return an empty list if isDatasetReference() is false
-        /// </summary>
-        public IList<IDataKey> DataKeys
-        {
-            get { return _builtFrom.DataKeys; }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether the the reference value is a datakey reference, if true getDataKeys() will return 1 or more items
-        /// </summary>
-        public bool DatakeyReference
-        {
-            get { return _builtFrom.DatakeyReference; }
-        }
-
-        /// <summary>
-        /// Gets the dataset id.
-        /// </summary>
-        public string DatasetId
-        {
-            get { return _builtFrom.DatasetId; }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether the is a dataset reference, if true GetIdentifiableReference() AND getDatasetId() will NOT be null
-        /// </summary>
-        public bool DatasetReference
-        {
-            get { return _builtFrom.DatasetReference; }
-        }
-
-        /// <summary>
-        /// Gets the id of this reference value
-        /// </summary>
-        public string Id
-        {
-            get { return _builtFrom.Id; }
-        }
-
-        /// <summary>
-        /// Gets identifiable reference.
-        /// </summary>
-        public IIdentifiableObject IdentifiableReference
-        {
-            get { return _identifiableReference; }
-        }
-
-        /// <summary>
-        /// Gets a value indicating whether this is an identifiable structure reference, if true GetIdentifiableReference() will NOT be null
-        /// </summary>
-        public bool IsIdentifiableReference
-        {
-            get { return _builtFrom.IsIdentifiableReference; }
-        }
-
-        /// <summary>
-        /// Gets the composite objects.
+        ///     Gets the composite objects.
         /// </summary>
         /// <value>
-        /// The composite objects.
+        ///     The composite objects.
         /// </value>
         public new ISet<IMaintainableObject> CompositeObjects
         {
@@ -196,14 +110,117 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
                 {
                     returnSet.Add(_identifiableReference.MaintainableParent);
                 }
+
                 if (_contentConstraintReference != null)
                 {
                     returnSet.Add(_contentConstraintReference);
                 }
-                return returnSet;
 
+                return returnSet;
             }
-        } 
-        #endregion
+        }
+
+        /// <summary>
+        ///     Gets the content constraint that this structure references, returns null if there is no reference
+        /// </summary>
+        public IContentConstraintObject ContentConstraintReference
+        {
+            get
+            {
+                return _contentConstraintReference;
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether the reference is a content constraint reference, if true
+        ///     getContentConstraintReference() will return a not null value
+        /// </summary>
+        public bool ContentConstriantReference
+        {
+            get
+            {
+                return _builtFrom.IsContentConstriantReference;
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether the the reference value is a datakey reference, if true getDataKeys() will return 1
+        ///     or more items
+        /// </summary>
+        public bool DatakeyReference
+        {
+            get
+            {
+                return _builtFrom.DatakeyReference;
+            }
+        }
+
+        /// <summary>
+        ///     Gets a list of data keys, will return an empty list if isDatasetReference() is false
+        /// </summary>
+        public IList<IDataKey> DataKeys
+        {
+            get
+            {
+                return _builtFrom.DataKeys;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the dataset id.
+        /// </summary>
+        public string DatasetId
+        {
+            get
+            {
+                return _builtFrom.DatasetId;
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether the is a dataset reference, if true GetIdentifiableReference() AND getDatasetId()
+        ///     will NOT be null
+        /// </summary>
+        public bool DatasetReference
+        {
+            get
+            {
+                return _builtFrom.DatasetReference;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the id of this reference value
+        /// </summary>
+        public string Id
+        {
+            get
+            {
+                return _builtFrom.Id;
+            }
+        }
+
+        /// <summary>
+        ///     Gets identifiable reference.
+        /// </summary>
+        public IIdentifiableObject IdentifiableReference
+        {
+            get
+            {
+                return _identifiableReference;
+            }
+        }
+
+        /// <summary>
+        ///     Gets a value indicating whether this is an identifiable structure reference, if true GetIdentifiableReference()
+        ///     will NOT be null
+        /// </summary>
+        public bool IsIdentifiableReference
+        {
+            get
+            {
+                return _builtFrom.IsIdentifiableReference;
+            }
+        }
     }
 }

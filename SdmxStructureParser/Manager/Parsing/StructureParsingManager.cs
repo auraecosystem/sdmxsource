@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="StructureParsingManager.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
@@ -55,16 +46,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
     /// </example>
     public class StructureParsingManager : IStructureParsingManager
     {
-        #region Static Fields
-
         /// <summary>
         ///     The log.
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(StructureParsingManager));
-
-        #endregion
-
-        #region Fields
 
         /// <summary>
         ///     The external reference manager.
@@ -76,33 +61,41 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         /// </summary>
         private readonly IList<IStructureParserFactory> _structureParserFactories;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureParsingManager"/> class.
+        ///     Initializes a new instance of the <see cref="StructureParsingManager" /> class.
         /// </summary>
-        public StructureParsingManager() : this(null)
+        public StructureParsingManager()
+            : this(null)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureParsingManager"/> class.
+        ///     Initializes a new instance of the <see cref="StructureParsingManager" /> class.
         /// </summary>
         /// <param name="sdmxSchema">
-        /// The SDMX schema.
+        ///     The SDMX schema.
         /// </param>
         public StructureParsingManager(SdmxSchemaEnumType sdmxSchema)
         {
-            this._structureParserFactories = new List<IStructureParserFactory> { new SdmxStructureParserFactory(MessageEnumType.Null, sdmxSchema, RegistryMessageEnumType.Null, null, null, null, null) };
+            this._structureParserFactories = new List<IStructureParserFactory>
+                                                 {
+                                                     new SdmxStructureParserFactory(
+                                                         MessageEnumType.Null, 
+                                                         sdmxSchema, 
+                                                         RegistryMessageEnumType.Null, 
+                                                         null, 
+                                                         null, 
+                                                         null, 
+                                                         null)
+                                                 };
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureParsingManager"/> class.
+        ///     Initializes a new instance of the <see cref="StructureParsingManager" /> class.
         /// </summary>
         /// <param name="structureParserFactory">
-        /// The structure writer factory. If set to null the default factory will be used: <see cref="SdmxStructureParserFactory"/>
+        ///     The structure writer factory. If set to null the default factory will be used:
+        ///     <see cref="SdmxStructureParserFactory" />
         /// </param>
         public StructureParsingManager(params IStructureParserFactory[] structureParserFactory)
         {
@@ -112,90 +105,95 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
             }
             else
             {
-                this._structureParserFactories = new List<IStructureParserFactory>(structureParserFactory); 
+                this._structureParserFactories = new List<IStructureParserFactory>(structureParserFactory);
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Build workspace.
+        ///     Build workspace.
         /// </summary>
         /// <param name="sdmxObjects">
-        /// The input SDMX objects.
+        ///     The input SDMX objects.
         /// </param>
         /// <param name="settings">
-        /// The settings.
+        ///     The settings.
         /// </param>
         /// <param name="retrievalManager">
-        /// The retrieval manager.
+        ///     The retrieval manager.
         /// </param>
         /// <returns>
-        /// The <see cref="IStructureWorkspace"/>.
+        ///     The <see cref="IStructureWorkspace" />.
         /// </returns>
         public virtual IStructureWorkspace BuildWorkspace(
-            ISdmxObjects sdmxObjects, ResolutionSettings settings, ISdmxObjectRetrievalManager retrievalManager)
+            ISdmxObjects sdmxObjects, 
+            ResolutionSettings settings, 
+            ISdmxObjectRetrievalManager retrievalManager)
         {
             if (settings.ResolveExternalReferences)
             {
                 this._externalReferenceManager.ResolveExternalReferences(
-                    sdmxObjects, settings.SubstituteExternal, settings.Lenient);
+                    sdmxObjects, 
+                    settings.SubstituteExternal, 
+                    settings.Lenient);
             }
 
             return new StructureWorkspace(
-                sdmxObjects,
-                retrievalManager,
-                settings.ResolveCrossReferences,
-                settings.ResolveAgencyReferences,
+                sdmxObjects, 
+                retrievalManager, 
+                settings.ResolveCrossReferences, 
+                settings.ResolveAgencyReferences, 
                 settings.ResolutionDepth);
         }
 
         /// <summary>
-        /// Parses a structure document OR a Registry document that contains structures.
+        ///     Parses a structure document OR a Registry document that contains structures.
         /// </summary>
         /// <param name="dataLocation">
-        /// - the supplied structures
+        ///     - the supplied structures
         /// </param>
         /// <returns>
-        /// StructureWorkspace - from this structures can be retrieved in any format required
+        ///     StructureWorkspace - from this structures can be retrieved in any format required
         /// </returns>
         /// <remarks>
-        /// Validates the SDMX-ML against the correct schema, also validates the structure according to the SDMX standards,
+        ///     Validates the SDMX-ML against the correct schema, also validates the structure according to the SDMX standards,
         ///     using rules which can not be specified by schema.
-        ///     Uses the default parsing settings, which is to not validate cross references, and therefore no <c>SdmxBeanRetrievalManager</c> is
+        ///     Uses the default parsing settings, which is to not validate cross references, and therefore no
+        ///     <c>SdmxBeanRetrievalManager</c> is
         ///     required.
         /// </remarks>
         public virtual IStructureWorkspace ParseStructures(IReadableDataLocation dataLocation)
         {
             var settings = new ResolutionSettings(
-                ResolveExternalSetting.DoNotResolve, ResolveCrossReferences.DoNotResolve);
+                ResolveExternalSetting.DoNotResolve, 
+                ResolveCrossReferences.DoNotResolve);
             return this.ParseStructures(dataLocation, settings, null);
         }
 
         /// <summary>
-        /// Parses a structure document OR a Registry document that contains structures.
+        ///     Parses a structure document OR a Registry document that contains structures.
         /// </summary>
         /// <param name="dataLocation">
-        /// The structure location
+        ///     The structure location
         /// </param>
         /// <param name="settings">
-        /// - addition settings to perform when parsing
+        ///     - addition settings to perform when parsing
         /// </param>
         /// <param name="retrievalManager">
-        /// The retrieval manager.
+        ///     The retrieval manager.
         /// </param>
         /// <returns>
-        /// StructureWorkspace - from this structures can be retrieved in any format required
+        ///     StructureWorkspace - from this structures can be retrieved in any format required
         /// </returns>
         /// <remarks>
-        /// Validates the SDMX-ML against the correct schema, also validates the structure according to the SDMX standards,
+        ///     Validates the SDMX-ML against the correct schema, also validates the structure according to the SDMX standards,
         ///     using rules which can not be specified by schema.  Uses the supplied settings to perform any extra operations.  If
-        ///     resolve external references is set to true, then these structures will also be validated against the Schema and business logic.
+        ///     resolve external references is set to true, then these structures will also be validated against the Schema and
+        ///     business logic.
         /// </remarks>
         public virtual IStructureWorkspace ParseStructures(
-            IReadableDataLocation dataLocation, ResolutionSettings settings, ISdmxObjectRetrievalManager retrievalManager)
+            IReadableDataLocation dataLocation, 
+            ResolutionSettings settings, 
+            ISdmxObjectRetrievalManager retrievalManager)
         {
             LoggingUtil.Debug(_log, "Parse Structure request, for xml at location: " + dataLocation);
 
@@ -203,13 +201,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
         }
 
         /// <summary>
-        /// Gets the sdmx objects from the source data location..
+        ///     Gets the sdmx objects from the source data location..
         /// </summary>
         /// <param name="sourceData">
-        /// - the supplied structures
+        ///     - the supplied structures
         /// </param>
         /// <returns>
-        /// The Sdmx objects
+        ///     The Sdmx objects
         /// </returns>
         private ISdmxObjects GetSdmxObjects(IReadableDataLocation sourceData)
         {
@@ -222,9 +220,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Manager.Parsing
                 }
             }
 
-            throw new SdmxNotImplementedException("Can not parse structures.  Structure format is either not supported, or has an invalid syntax");
+            throw new SdmxNotImplementedException(
+                "Can not parse structures.  Structure format is either not supported, or has an invalid syntax");
         }
-
-        #endregion
     }
 }

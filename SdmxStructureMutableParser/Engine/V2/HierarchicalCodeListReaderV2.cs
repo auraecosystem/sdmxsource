@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="HierarchicalCodeListReaderV2.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureMutableParser.
-// 
-//     SdmxStructureMutableParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureMutableParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureMutableParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
@@ -43,20 +34,18 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference;
-    using Org.Sdmxsource.Util;
 
     /// <summary>
     ///     The hierarchical code list reader v 2.
     /// </summary>
     internal class HierarchicalCodeListReaderV2 : StructureReaderBaseV20
     {
-        #region Fields
-
         /// <summary>
         ///     The current levels.
         /// </summary>
         ///// TODO check if SortedDic or .Sort() would be better.
-        private readonly SortedList<int, ILevelMutableObject> _currentLevels = new SortedList<int, ILevelMutableObject>();
+        private readonly SortedList<int, ILevelMutableObject> _currentLevels =
+            new SortedList<int, ILevelMutableObject>();
 
         /// <summary>
         ///     The_current codelist ref.
@@ -73,30 +62,22 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         /// </summary>
         private IReferenceInfo _currentReference;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="HierarchicalCodeListReaderV2"/> class.
+        ///     Initializes a new instance of the <see cref="HierarchicalCodeListReaderV2" /> class.
         /// </summary>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         public HierarchicalCodeListReaderV2(SdmxNamespaces namespaces)
             : base(namespaces)
         {
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// When override handles end element.
+        ///     When override handles end element.
         /// </summary>
         /// <param name="localName">
-        /// The element local name.
+        ///     The element local name.
         /// </param>
         protected override void HandleEndElement(object localName)
         {
@@ -118,23 +99,22 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
                 SetupCodeRefLevels(currentHierarchy);
 
-
                 levelMutableObjects.Clear();
             }
         }
 
         /// <summary>
-        /// Handles the Structure top level elements
+        ///     Handles the Structure top level elements
         ///     This includes Codelist
         /// </summary>
         /// <param name="parent">
-        /// The parent <see cref="IMutableObjects"/>
+        ///     The parent <see cref="IMutableObjects" />
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
         protected override ElementActions HandleTopLevel(IMutableObjects parent, object localName)
         {
@@ -151,7 +131,28 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Setups the code reference levels.
+        ///     Build level ref.
+        /// </summary>
+        /// <param name="levelRef">The level reference.</param>
+        /// <param name="hierarchyMutableObject">The hierarchy mutable object.</param>
+        /// <returns>The <see cref="IEnumerable{String}" />.</returns>
+        private static IEnumerable<string> BuildLevelRef(
+            string levelRef, 
+            IHierarchyMutableObject hierarchyMutableObject)
+        {
+            var hierarchy = hierarchyMutableObject;
+            var level = hierarchy.ChildLevel;
+            while (!level.Id.Equals(levelRef))
+            {
+                yield return level.Id;
+                level = level.ChildLevel;
+            }
+
+            yield return level.Id;
+        }
+
+        /// <summary>
+        ///     Setups the code reference levels.
         /// </summary>
         /// <param name="currentHierarchy">The current hierarchy.</param>
         private static void SetupCodeRefLevels(IHierarchyMutableObject currentHierarchy)
@@ -164,7 +165,9 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                     var currentCode = stack.Pop();
                     if (!string.IsNullOrWhiteSpace(currentCode.LevelReference))
                     {
-                        currentCode.LevelReference = string.Join(".", BuildLevelRef(currentCode.LevelReference, currentHierarchy));
+                        currentCode.LevelReference = string.Join(
+                            ".", 
+                            BuildLevelRef(currentCode.LevelReference, currentHierarchy));
                     }
 
                     foreach (var codeRefMutableObject in currentCode.CodeRefs)
@@ -176,11 +179,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Setups the hierarchy levels.
+        ///     Setups the hierarchy levels.
         /// </summary>
         /// <param name="levelMutableObjects">The level mutable objects.</param>
         /// <param name="currentHierarchy">The current hierarchy.</param>
-        private static void SetupHierarchyLevels(SortedList<int, ILevelMutableObject> levelMutableObjects, IHierarchyMutableObject currentHierarchy)
+        private static void SetupHierarchyLevels(
+            SortedList<int, ILevelMutableObject> levelMutableObjects, 
+            IHierarchyMutableObject currentHierarchy)
         {
             ILevelMutableObject previous = null;
             foreach (KeyValuePair<int, ILevelMutableObject> levelMutableObject in levelMutableObjects)
@@ -200,35 +205,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Build level ref.
-        /// </summary>
-        /// <param name="levelRef">The level reference.</param>
-        /// <param name="hierarchyMutableObject">The hierarchy mutable object.</param>
-        /// <returns>The <see cref="IEnumerable{String}" />.</returns>
-        private static IEnumerable<string> BuildLevelRef(string levelRef, IHierarchyMutableObject hierarchyMutableObject)
-        {
-            var hierarchy = hierarchyMutableObject;
-            var level = hierarchy.ChildLevel;
-            while (!level.Id.Equals(levelRef))
-            {
-                yield return level.Id;
-                level = level.ChildLevel;
-            }
-
-            yield return level.Id;
-        }
-
-        /// <summary>
-        /// Handles the CodeRef type element  child elements
+        ///     Handles the CodeRef type element  child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent ICodeRefMutableObject object
+        ///     The parent ICodeRefMutableObject object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
         private ElementActions HandleChildElements(ICodeRefMutableObject parent, object localName)
         {
@@ -245,16 +231,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the Level type element  child elements
+        ///     Handles the Level type element  child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent ILevelMutableObject object
+        ///     The parent ILevelMutableObject object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
         private ElementActions HandleChildElements(ILevelMutableObject parent, object localName)
         {
@@ -268,16 +254,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the Hierarchy element child elements
+        ///     Handles the Hierarchy element child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent IHierarchyMutableObject object
+        ///     The parent IHierarchyMutableObject object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
         private ElementActions HandleChildElements(IHierarchyMutableObject parent, object localName)
         {
@@ -300,16 +286,16 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the HierarchicalCodelist element child elements
+        ///     Handles the HierarchicalCodelist element child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent IHierarchicalCodelistMutableObject object
+        ///     The parent IHierarchicalCodelistMutableObject object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         /// <returns>
-        /// The <see cref="StructureReaderBaseV20.ElementActions"/>.
+        ///     The <see cref="StructureReaderBaseV20.ElementActions" />.
         /// </returns>
         private ElementActions HandleChildElements(IHierarchicalCodelistMutableObject parent, object localName)
         {
@@ -328,7 +314,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
                 var hc = new HierarchyMutableCore();
                 ParseAttributes(hc, this.Attributes);
                 this._currentHierarchy = hc;
-                
+
                 //// TODO java 0.9.9 no isFinal 
                 ////hc.IsFinal = Helper.TrySetFromAttribute(this.Attributes, AttributeNameTable.isFinal, hc.IsFinal);
                 parent.AddHierarchies(hc);
@@ -339,13 +325,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the CodelistRef element child elements
+        ///     Handles the CodelistRef element child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent ICodelistRefMutableObject object
+        ///     The parent ICodelistRefMutableObject object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         private void HandleTextChildElement(ICodelistRefMutableObject parent, object localName)
         {
@@ -367,13 +353,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the CodeRef type element text only child elements
+        ///     Handles the CodeRef type element text only child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent ICodeRefMutableObject object
+        ///     The parent ICodeRefMutableObject object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         private void HandleTextChildElement(ICodeRefMutableObject parent, object localName)
         {
@@ -404,13 +390,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Handles the Level type element text only child elements
+        ///     Handles the Level type element text only child elements
         /// </summary>
         /// <param name="parent">
-        /// The parent ILevelMutableObject object
+        ///     The parent ILevelMutableObject object
         /// </param>
         /// <param name="localName">
-        /// The name of the current xml element
+        ///     The name of the current xml element
         /// </param>
         private void HandleTextChildElement(ILevelMutableObject parent, object localName)
         {
@@ -420,26 +406,25 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
             }
         }
 
-        #endregion
-
-        /////// <summary>
-        ///////     Initialize handlers based on parent type for Elements and element text
-        /////// </summary>
-        ////private void InitializeTypeSwitch()
-        ////{
-        ////    // add element text handlers
-        ////    this.AddHandleText<ILevelMutableObject>(this.HandleTextChildElement);
-        ////    this.AddHandleText<ICodelistRefMutableObject>(this.HandleTextChildElement);
-        ////    this.AddHandleText<ICodeRefMutableObject>(this.HandleTextChildElement);
-        ////    this.AddHandleText<IAnnotationMutableObject>(this.HandleTextChildElement);
-        ////    this.AddHandleText<INameableMutableObject>(
-        ////        (parent, localName) => this.HandleCommonTextChildElement(parent, localName));
+        ////    this.AddHandleElement<IdentifiableMutableCore>(HandleChildElements); // super type move last
+        ////    this.AddHandleElement<ILevelMutableObject>(this.HandleChildElements);
+        ////    this.AddHandleElement<IHierarchyMutableObject>(this.HandleChildElements);
+        ////    this.AddHandleElement<IHierarchicalCodelistMutableObject>(this.HandleChildElements);
 
         ////    // add element handlers
-        ////    this.AddHandleElement<IHierarchicalCodelistMutableObject>(this.HandleChildElements);
-        ////    this.AddHandleElement<IHierarchyMutableObject>(this.HandleChildElements);
-        ////    this.AddHandleElement<ILevelMutableObject>(this.HandleChildElements);
-        ////    this.AddHandleElement<IdentifiableMutableCore>(HandleChildElements); // super type move last
+        ////        (parent, localName) => this.HandleCommonTextChildElement(parent, localName));
+        ////    this.AddHandleText<INameableMutableObject>(
+        ////    this.AddHandleText<IAnnotationMutableObject>(this.HandleTextChildElement);
+        ////    this.AddHandleText<ICodeRefMutableObject>(this.HandleTextChildElement);
+        ////    this.AddHandleText<ICodelistRefMutableObject>(this.HandleTextChildElement);
+        ////    this.AddHandleText<ILevelMutableObject>(this.HandleTextChildElement);
+        ////    // add element text handlers
+        ////{
+        ////private void InitializeTypeSwitch()
+        /////// </summary>
+        ///////     Initialize handlers based on parent type for Elements and element text
+
+        /////// <summary>
         ////    this.AddHandleElement<ICodeRefMutableObject>(HandleChildElements);
         ////    this.AddHandleElement<ICollection<IAnnotationMutableObject>>(HandleChildElements);
         ////    this.AddHandleElement<IdentifiableMutableCore>(HandleChildElements); // super type move last

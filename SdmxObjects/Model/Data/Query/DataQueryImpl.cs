@@ -1,35 +1,23 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataQueryImpl.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
-
-using Org.Sdmxsource.Sdmx.Api.Model.Query;
-
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 {
     using System;
@@ -44,49 +32,44 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
-    using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query;
+    using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///   The data query impl.
+    ///     The data query impl.
     /// </summary>
     [Serializable]
     public class DataQueryImpl : BaseDataQuery, IDataQuery
     {
-        #region Fields
-
         /// <summary>
-        ///   The _data providers.
+        ///     The _data providers.
         /// </summary>
         private readonly ISet<IDataProvider> _dataProviders = new HashSet<IDataProvider>();
 
         /// <summary>
-        ///   The _data query selection groups.
+        ///     The _data query detail.
         /// </summary>
-        private readonly IList<IDataQuerySelectionGroup> _dataQuerySelectionGroups = new List<IDataQuerySelectionGroup>();
+        private readonly DataQueryDetail _dataQueryDetail;
 
         /// <summary>
-        ///   The _last updated.
+        ///     The _data query selection groups.
+        /// </summary>
+        private readonly IList<IDataQuerySelectionGroup> _dataQuerySelectionGroups =
+            new List<IDataQuerySelectionGroup>();
+
+        /// <summary>
+        ///     The _last updated.
         /// </summary>
         private readonly ISdmxDate _lastUpdated;
 
         /// <summary>
-        ///   The _order asc.
+        ///     The _order asc.
         /// </summary>
         private readonly bool _orderAsc;
 
         /// <summary>
-        ///   The _data query detail.
-        /// </summary>
-        private readonly DataQueryDetail _dataQueryDetail;
-
-        #endregion
-
-        #region Constructors and Destructors
-
-        /// <summary>
-        /// Build from a REST query and a bean retrival manager
+        ///     Build from a REST query and a bean retrival manager
         /// </summary>
         /// <param name="dataQuery"></param>
         /// <param name="retrievalManager"></param>
@@ -96,31 +79,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             this._lastUpdated = dataQuery.UpdatedAfter;
             this._dataQueryDetail = dataQuery.QueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
 
-            base.FirstNObservations = dataQuery.FirstNObservations;
-            base.LastNObservations = dataQuery.LastNObsertations;
+            this.FirstNObservations = dataQuery.FirstNObservations;
+            this.LastNObservations = dataQuery.LastNObsertations;
             if (ObjectUtil.ValidString(dataQuery.DimensionAtObservation))
             {
                 this.DimensionAtObservation = dataQuery.DimensionAtObservation;
             }
 
-            base.Dataflow = retrievalManager.GetMaintainableObject<IDataflowObject>(dataQuery.FlowRef.MaintainableReference);
-            if (base.Dataflow == null)
+            this.Dataflow =
+                retrievalManager.GetMaintainableObject<IDataflowObject>(dataQuery.FlowRef.MaintainableReference);
+            if (this.Dataflow == null)
             {
                 throw new SdmxNoResultsException("Data Flow could not be found for query : " + dataQuery.FlowRef);
             }
 
-            base.DataStructure =
-                retrievalManager.GetMaintainableObject<IDataStructureObject>(base.Dataflow.DataStructureRef.MaintainableReference);
-            if (base.DataStructure == null)
+            this.DataStructure =
+                retrievalManager.GetMaintainableObject<IDataStructureObject>(
+                    this.Dataflow.DataStructureRef.MaintainableReference);
+            if (this.DataStructure == null)
             {
-                throw new SdmxNoResultsException("DSD could not be found for query : " + base.Dataflow.DataStructureRef);
+                throw new SdmxNoResultsException("DSD could not be found for query : " + this.Dataflow.DataStructureRef);
             }
 
             ISet<IDataProvider> dataProviders = new HashSet<IDataProvider>();
             if (dataQuery.ProviderRef != null)
             {
                 ISet<IDataProviderScheme> dataProviderSchemes =
-                    retrievalManager.GetMaintainableObjects<IDataProviderScheme>(dataQuery.ProviderRef.MaintainableReference);
+                    retrievalManager.GetMaintainableObjects<IDataProviderScheme>(
+                        dataQuery.ProviderRef.MaintainableReference);
                 foreach (IDataProviderScheme currentDpScheme in dataProviderSchemes)
                 {
                     foreach (IDataProvider dataProvider in currentDpScheme.Items)
@@ -132,28 +118,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                     }
                 }
             }
+
             ISet<IDataQuerySelection> selections = new HashSet<IDataQuerySelection>();
             if (dataQuery.QueryList.Count > 0)
             {
                 int i = 0;
-                foreach (IDimension dimension in base.DataStructure.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension).OrderBy(dimension => dimension.Position))
+                foreach (
+                    IDimension dimension in
+                        this.DataStructure.GetDimensions(
+                            SdmxStructureEnumType.Dimension, 
+                            SdmxStructureEnumType.MeasureDimension).OrderBy(dimension => dimension.Position))
                 {
                     if (dataQuery.QueryList.Count <= i)
                     {
                         throw new SdmxSemmanticException(
                             "Not enough key values in query, expecting "
-                            + base.DataStructure.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension).Count + " got "
-                            + dataQuery.QueryList.Count);
+                            + this.DataStructure.GetDimensions(
+                                SdmxStructureEnumType.Dimension, 
+                                SdmxStructureEnumType.MeasureDimension).Count + " got " + dataQuery.QueryList.Count);
                     }
+
                     ISet<string> queriesForDimension = dataQuery.QueryList[i];
                     if (queriesForDimension != null && queriesForDimension.Count > 0)
                     {
-                        IDataQuerySelection selectionsForDimension =
-                            new DataQueryDimensionSelectionImpl(
-                                dimension.Id,
-                                new HashSet<string>(queriesForDimension));
+                        IDataQuerySelection selectionsForDimension = new DataQueryDimensionSelectionImpl(
+                            dimension.Id, 
+                            new HashSet<string>(queriesForDimension));
                         selections.Add(selectionsForDimension);
                     }
+
                     i++;
                 }
             }
@@ -163,78 +156,65 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 _dataQuerySelectionGroups.Add(
                     new DataQuerySelectionGroupImpl(selections, dataQuery.StartPeriod, dataQuery.EndPeriod));
             }
-            ValidateQuery();
-        }
 
-        private DataQueryImpl(
-            IDataStructureObject dataStructure, IDataflowObject dataflow, DataQueryDetail dataQueryDetail)
-        {
-            base.DataStructure = dataStructure;
-            this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
-            base.Dataflow = dataflow;
             ValidateQuery();
-        }
-
-        public static IDataQuery BuildEmptyQuery(
-            IDataStructureObject dataStructure, IDataflowObject dataflow, DataQueryDetail dataQueryDetail)
-        {
-            return new DataQueryImpl(dataStructure, dataflow, dataQueryDetail);
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataQueryImpl"/> class.
+        ///     Initializes a new instance of the <see cref="DataQueryImpl" /> class.
         /// </summary>
         /// <param name="dataStructure">
-        /// The data structure.
+        ///     The data structure.
         /// </param>
         /// <param name="lastUpdated">
-        /// The last updated.
+        ///     The last updated.
         /// </param>
         /// <param name="dataQueryDetail">
-        /// The data query detail.
+        ///     The data query detail.
         /// </param>
         /// <param name="firstNObs">
-        /// The first n obs.
+        ///     The first n obs.
         /// </param>
         /// <param name="lastNObs">
-        /// The last n obs.
+        ///     The last n obs.
         /// </param>
         /// <param name="dataProviders">
-        /// The data providers.
+        ///     The data providers.
         /// </param>
         /// <param name="dataflow">
-        /// The dataflow.
+        ///     The dataflow.
         /// </param>
         /// <param name="dimensionAtObservation">
-        /// The dimension at observation.
+        ///     The dimension at observation.
         /// </param>
         /// <param name="selections">
-        /// The selections.
+        ///     The selections.
         /// </param>
         /// <param name="dateFrom">
-        /// The date from.
+        ///     The date from.
         /// </param>
         /// <param name="dateTo">
-        /// The date to.
+        ///     The date to.
         /// </param>
         public DataQueryImpl(
-            IDataStructureObject dataStructure,
-            ISdmxDate lastUpdated,
-            DataQueryDetail dataQueryDetail,
-            int? firstNObs,
-            int? lastNObs,
-            ISet<IDataProvider> dataProviders,
-            IDataflowObject dataflow,
-            string dimensionAtObservation,
-            ISet<IDataQuerySelection> selections,
-            DateTime? dateFrom,
+            IDataStructureObject dataStructure, 
+            ISdmxDate lastUpdated, 
+            DataQueryDetail dataQueryDetail, 
+            int? firstNObs, 
+            int? lastNObs, 
+            ISet<IDataProvider> dataProviders, 
+            IDataflowObject dataflow, 
+            string dimensionAtObservation, 
+            ISet<IDataQuerySelection> selections, 
+            DateTime? dateFrom, 
             DateTime? dateTo)
         {
-            base.DataStructure = dataStructure;
+            this.DataStructure = dataStructure;
             if (dataProviders != null)
             {
                 this._dataProviders = new HashSet<IDataProvider>(dataProviders);
             }
+
             if (ObjectUtil.ValidCollection(selections) || dateFrom != null || dateTo != null)
             {
                 ISdmxDate sdmxDateFrom = null;
@@ -242,52 +222,57 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 {
                     sdmxDateFrom = new SdmxDateCore(dateFrom, TimeFormatEnumType.Date);
                 }
+
                 ISdmxDate sdmxDateTo = null;
                 if (dateTo != null)
                 {
                     sdmxDateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.Date);
                 }
+
                 this._dataQuerySelectionGroups.Add(
                     new DataQuerySelectionGroupImpl(selections, sdmxDateFrom, sdmxDateTo));
             }
-            base.Dataflow = dataflow;
+
+            this.Dataflow = dataflow;
             this._lastUpdated = lastUpdated;
             this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
             this.DimensionAtObservation = dimensionAtObservation;
-            base.FirstNObservations = firstNObs;
-            base.LastNObservations = lastNObs;
+            this.FirstNObservations = firstNObs;
+            this.LastNObservations = lastNObs;
             ValidateQuery();
         }
 
         public DataQueryImpl(
-            IDataStructureObject dataStructure,
-            ISdmxDate lastUpdated,
-            DataQueryDetail dataQueryDetail,
-            int maxObs,
-            bool orderAsc,
-            ISet<IDataProvider> dataProviders,
-            IDataflowObject dataflow,
-            string dimensionAtObservation,
-            ISet<IDataQuerySelection> selections,
-            DateTime? dateFrom,
+            IDataStructureObject dataStructure, 
+            ISdmxDate lastUpdated, 
+            DataQueryDetail dataQueryDetail, 
+            int maxObs, 
+            bool orderAsc, 
+            ISet<IDataProvider> dataProviders, 
+            IDataflowObject dataflow, 
+            string dimensionAtObservation, 
+            ISet<IDataQuerySelection> selections, 
+            DateTime? dateFrom, 
             DateTime? dateTo)
         {
-            base.DataStructure = dataStructure;
+            this.DataStructure = dataStructure;
             this._lastUpdated = lastUpdated;
             this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
             if (orderAsc)
             {
-                base.FirstNObservations = maxObs;
+                this.FirstNObservations = maxObs;
             }
             else
             {
-                base.LastNObservations = maxObs;
+                this.LastNObservations = maxObs;
             }
+
             if (dataProviders != null)
             {
                 this._dataProviders = new HashSet<IDataProvider>(dataProviders);
             }
-            base.Dataflow = dataflow;
+
+            this.Dataflow = dataflow;
             this.DimensionAtObservation = dimensionAtObservation;
 
             if (ObjectUtil.ValidCollection(selections) || dateFrom != null || dateTo != null)
@@ -297,19 +282,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 {
                     sdmxDateFrom = new SdmxDateCore(dateFrom, TimeFormatEnumType.Date);
                 }
+
                 ISdmxDate sdmxDateTo = null;
                 if (dateTo != null)
                 {
                     sdmxDateTo = new SdmxDateCore(dateTo, TimeFormatEnumType.Date);
                 }
-                //TODO: move to fluent interface
-                this._dataQuerySelectionGroups.Add(new DataQuerySelectionGroupImpl(selections, sdmxDateFrom, sdmxDateTo));
+
+                // TODO: move to fluent interface
+                this._dataQuerySelectionGroups.Add(
+                    new DataQuerySelectionGroupImpl(selections, sdmxDateFrom, sdmxDateTo));
             }
+
             ValidateQuery();
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataQueryImpl" /> class.
+        ///     Initializes a new instance of the <see cref="DataQueryImpl" /> class.
         /// </summary>
         /// <param name="dataStructure">The data structure.</param>
         /// <param name="lastUpdated">The last updated.</param>
@@ -321,26 +310,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         /// <param name="dimensionAtObservation">The dimension at observation.</param>
         /// <param name="selectionGroup">The selection group.</param>
         public DataQueryImpl(
-            IDataStructureObject dataStructure,
-            ISdmxDate lastUpdated,
-            DataQueryDetail dataQueryDetail,
-            int? firstNObs,
-            int? lastNObs,
-            IEnumerable<IDataProvider> dataProviders,
-            IDataflowObject dataflow,
-            string dimensionAtObservation,
+            IDataStructureObject dataStructure, 
+            ISdmxDate lastUpdated, 
+            DataQueryDetail dataQueryDetail, 
+            int? firstNObs, 
+            int? lastNObs, 
+            IEnumerable<IDataProvider> dataProviders, 
+            IDataflowObject dataflow, 
+            string dimensionAtObservation, 
             IEnumerable<IDataQuerySelectionGroup> selectionGroup)
         {
-            base.DataStructure = dataStructure;
+            this.DataStructure = dataStructure;
             this._lastUpdated = lastUpdated;
             this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
-            base.FirstNObservations = firstNObs;
-            base.LastNObservations = lastNObs;
+            this.FirstNObservations = firstNObs;
+            this.LastNObservations = lastNObs;
             if (dataProviders != null)
             {
                 this._dataProviders = new HashSet<IDataProvider>(dataProviders);
             }
-            base.Dataflow = dataflow;
+
+            this.Dataflow = dataflow;
             this.DimensionAtObservation = dimensionAtObservation;
 
             if (selectionGroup != null)
@@ -353,66 +343,69 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                     }
                 }
             }
+
             ValidateQuery();
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataQueryImpl"/> class.
+        ///     Initializes a new instance of the <see cref="DataQueryImpl" /> class.
         /// </summary>
         /// <param name="dataStructure">
-        /// The data structure.
+        ///     The data structure.
         /// </param>
         /// <param name="lastUpdated">
-        /// The last updated.
+        ///     The last updated.
         /// </param>
         /// <param name="dataQueryDetail">
-        /// The data query detail.
+        ///     The data query detail.
         /// </param>
         /// <param name="maxObs">
-        /// The max obs.
+        ///     The max obs.
         /// </param>
         /// <param name="orderAsc">
-        /// If the order is ascending.
+        ///     If the order is ascending.
         /// </param>
         /// <param name="dataProviders">
-        /// The data providers.
+        ///     The data providers.
         /// </param>
         /// <param name="dataflow">
-        /// The dataflow.
+        ///     The dataflow.
         /// </param>
         /// <param name="dimensionAtObservation">
-        /// The dimension at observation.
+        ///     The dimension at observation.
         /// </param>
         /// <param name="selectionGroup">
-        /// The selection group.
+        ///     The selection group.
         /// </param>
         public DataQueryImpl(
-            IDataStructureObject dataStructure,
-            ISdmxDate lastUpdated,
-            DataQueryDetail dataQueryDetail,
-            int maxObs,
-            bool orderAsc,
-            ISet<IDataProvider> dataProviders,
-            IDataflowObject dataflow,
-            string dimensionAtObservation,
+            IDataStructureObject dataStructure, 
+            ISdmxDate lastUpdated, 
+            DataQueryDetail dataQueryDetail, 
+            int maxObs, 
+            bool orderAsc, 
+            ISet<IDataProvider> dataProviders, 
+            IDataflowObject dataflow, 
+            string dimensionAtObservation, 
             ICollection<IDataQuerySelectionGroup> selectionGroup)
         {
-            base.DataStructure = dataStructure;
+            this.DataStructure = dataStructure;
             this._lastUpdated = lastUpdated;
             this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
             if (orderAsc)
             {
-                base.FirstNObservations = maxObs;
+                this.FirstNObservations = maxObs;
             }
             else
             {
-                base.LastNObservations = maxObs;
+                this.LastNObservations = maxObs;
             }
+
             if (dataProviders != null)
             {
                 this._dataProviders = new HashSet<IDataProvider>(dataProviders);
             }
-            base.Dataflow = dataflow;
+
+            this.Dataflow = dataflow;
             this.DimensionAtObservation = dimensionAtObservation;
 
             if (selectionGroup != null)
@@ -425,16 +418,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                     }
                 }
             }
+
             ValidateQuery();
         }
 
-        #endregion
-
-
-        #region Public Properties
+        private DataQueryImpl(
+            IDataStructureObject dataStructure, 
+            IDataflowObject dataflow, 
+            DataQueryDetail dataQueryDetail)
+        {
+            this.DataStructure = dataStructure;
+            this._dataQueryDetail = dataQueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
+            this.Dataflow = dataflow;
+            ValidateQuery();
+        }
 
         /// <summary>
-        ///   Gets the data provider.
+        ///     Gets the data provider.
         /// </summary>
         public virtual ISet<IDataProvider> DataProvider
         {
@@ -445,7 +445,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        ///   Gets the data query detail.
+        ///     Gets the data query detail.
         /// </summary>
         public virtual DataQueryDetail DataQueryDetail
         {
@@ -456,7 +456,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        ///   Gets the last updated date.
+        ///     Gets the last updated date.
         /// </summary>
         public virtual ISdmxDate LastUpdatedDate
         {
@@ -467,7 +467,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        ///   Gets the selection groups.
+        ///     Gets the selection groups.
         /// </summary>
         public virtual IList<IDataQuerySelectionGroup> SelectionGroups
         {
@@ -477,25 +477,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
-        protected override ISet<string> GetQueryComponentIds()
+        public static IDataQuery BuildEmptyQuery(
+            IDataStructureObject dataStructure, 
+            IDataflowObject dataflow, 
+            DataQueryDetail dataQueryDetail)
         {
-            ISet<string> returnSet = new HashSet<string>();
-            foreach (IDataQuerySelectionGroup dqsg in SelectionGroups)
-            {
-                foreach (IDataQuerySelection dqs in dqsg.Selections)
-                {
-                    returnSet.Add(dqs.ComponentId);
-                }
-            }
-            return returnSet;
+            return new DataQueryImpl(dataStructure, dataflow, dataQueryDetail);
+        }
+
+        public void Dispose()
+        {
         }
 
         /// <summary>
-        ///   The has selections.
+        ///     The has selections.
         /// </summary>
         /// <returns> The <see cref="bool" /> . </returns>
         public virtual bool HasSelections()
@@ -504,7 +499,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        ///   The to string.
+        ///     The to string.
         /// </summary>
         /// <returns> The <see cref="string" /> . </returns>
         public override string ToString()
@@ -512,23 +507,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             var sb = new StringBuilder();
 
             string newLine = Environment.NewLine;
-            if (base.DataStructure != null)
+            if (this.DataStructure != null)
             {
-                sb.Append(newLine).Append("Data Structure : " ).Append(base.DataStructure.Urn);
+                sb.Append(newLine).Append("Data Structure : ").Append(this.DataStructure.Urn);
             }
 
-            if (base.Dataflow != null)
+            if (this.Dataflow != null)
             {
-                sb.Append(newLine).Append("Dataflow : ").Append(base.Dataflow.Urn);
+                sb.Append(newLine).Append("Dataflow : ").Append(this.Dataflow.Urn);
             }
 
-            if(_dataProviders != null) 
+            if (_dataProviders != null)
             {
-		       foreach(IDataProvider dataProvider in _dataProviders) 
-               {
-			      sb.Append(newLine).Append("Data Provider  : ").Append(dataProvider.Urn);
-		       }
- 		    } 
+                foreach (IDataProvider dataProvider in _dataProviders)
+                {
+                    sb.Append(newLine).Append("Data Provider  : ").Append(dataProvider.Urn);
+                }
+            }
 
             // ADD SELECTION INFORMATION
             if (this.HasSelections())
@@ -545,14 +540,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             return sb.ToString();
         }
 
-        #endregion
-
-        #region IDisposable Members
-
-        public void Dispose()
+        protected override ISet<string> GetQueryComponentIds()
         {
-        }
+            ISet<string> returnSet = new HashSet<string>();
+            foreach (IDataQuerySelectionGroup dqsg in SelectionGroups)
+            {
+                foreach (IDataQuerySelection dqs in dqsg.Selections)
+                {
+                    returnSet.Add(dqs.ComponentId);
+                }
+            }
 
-        #endregion
+            return returnSet;
+        }
     }
 }

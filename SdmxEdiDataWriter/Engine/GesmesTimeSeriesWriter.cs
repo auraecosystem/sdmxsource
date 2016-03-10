@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="GesmesTimeSeriesWriter.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxEdiParser.
-// 
-//     SdmxEdiParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxEdiParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxEdiParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxEdiDataWriter.Engine
@@ -58,19 +49,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
     /// </example>
     public class GesmesTimeSeriesWriter : IDataWriterEngine
     {
-        #region Fields
         /// <summary>
-        ///     A value indicating whether time range method should be used.
-        /// </summary>
-        private readonly bool _useTimeRange;
-
-        /// <summary>
-        ///     The writer used for output
-        /// </summary>
-        private readonly TextWriter _writer;
-
-        /// <summary>
-        /// The close text writer
+        ///     The close text writer
         /// </summary>
         private readonly bool _closeTextWriter;
 
@@ -87,44 +67,19 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             new Dictionary<string, object>(StringComparer.Ordinal);
 
         /// <summary>
+        ///     A value indicating whether time range method should be used.
+        /// </summary>
+        private readonly bool _useTimeRange;
+
+        /// <summary>
+        ///     The writer used for output
+        /// </summary>
+        private readonly TextWriter _writer;
+
+        /// <summary>
         ///     The dataset attribute stream
         /// </summary>
         private AttributeTempFile _dataSetStream;
-
-        /// <summary>
-        ///     The current GESMES array
-        /// </summary>
-        private GesmesArrayCell _gesmesArrayCell;
-
-        /// <summary>
-        ///     The sibling attribute stream
-        /// </summary>
-        private AttributeTempFile _groupStream;
-
-        /// <summary>
-        ///     The dimension position in ARR map
-        /// </summary>
-        private GesmesKeyMap _map;
-
-        /// <summary>
-        ///     The observation attribute stream
-        /// </summary>
-        private AttributeTempFile _observationStream;
-
-        /// <summary>
-        ///     The series attribute stream
-        /// </summary>
-        private AttributeTempFile _seriesStream;
-
-        /// <summary>
-        ///     The collection of temporary files
-        /// </summary>
-        private AttributeTempFile[] _tempFiles;
-
-        /// <summary>
-        ///     The temporary path
-        /// </summary>
-        private string _tempPath;
 
         /// <summary>
         ///     The default observation value
@@ -135,6 +90,16 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         ///     A file indicating whether this instance has been disposed
         /// </summary>
         private bool _disposed;
+
+        /// <summary>
+        ///     The current GESMES array
+        /// </summary>
+        private GesmesArrayCell _gesmesArrayCell;
+
+        /// <summary>
+        ///     The sibling attribute stream
+        /// </summary>
+        private AttributeTempFile _groupStream;
 
         /// <summary>
         ///     The Header
@@ -152,6 +117,16 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         private bool _isDeleteMessage;
 
         /// <summary>
+        ///     The dimension position in ARR map
+        /// </summary>
+        private GesmesKeyMap _map;
+
+        /// <summary>
+        ///     The observation attribute stream
+        /// </summary>
+        private AttributeTempFile _observationStream;
+
+        /// <summary>
         ///     The current periodicity
         /// </summary>
         private IPeriodicity _periodicity;
@@ -160,6 +135,11 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         ///     The internal field used to store the number of segments
         /// </summary>
         private int _segmentCount;
+
+        /// <summary>
+        ///     The series attribute stream
+        /// </summary>
+        private AttributeTempFile _seriesStream;
 
         /// <summary>
         ///     This field holds a value that indicates whether the dataset element is open.
@@ -182,6 +162,16 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         private bool _startedSeries;
 
         /// <summary>
+        ///     The collection of temporary files
+        /// </summary>
+        private AttributeTempFile[] _tempFiles;
+
+        /// <summary>
+        ///     The temporary path
+        /// </summary>
+        private string _tempPath;
+
+        /// <summary>
         ///     This field holds the total number of groups written to <see cref="Writer.SdmxMLWriter" />
         /// </summary>
         private int _totalGroupsWritten;
@@ -196,21 +186,17 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         /// </summary>
         private int _totalSeriesWritten;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="GesmesTimeSeriesWriter"/> class.
+        ///     Initializes a new instance of the <see cref="GesmesTimeSeriesWriter" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The writer.
+        ///     The writer.
         /// </param>
         /// <param name="useTimeRange">
-        /// A value indicating whether time range method should be used.
+        ///     A value indicating whether time range method should be used.
         /// </param>
         /// <exception cref="ArgumentNullException">
-        /// <paramref name="writer"/> is null
+        ///     <paramref name="writer" /> is null
         /// </exception>
         public GesmesTimeSeriesWriter(Stream writer, bool useTimeRange)
         {
@@ -225,16 +211,16 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="GesmesTimeSeriesWriter"/> class.
+        ///     Initializes a new instance of the <see cref="GesmesTimeSeriesWriter" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The writer.
+        ///     The writer.
         /// </param>
         /// <param name="useTimeRange">
-        /// A value indicating whether time range method should be used.
+        ///     A value indicating whether time range method should be used.
         /// </param>
         /// <exception cref="ArgumentNullException">
-        /// <paramref name="writer"/> is null
+        ///     <paramref name="writer" /> is null
         /// </exception>
         public GesmesTimeSeriesWriter(TextWriter writer, bool useTimeRange)
         {
@@ -248,16 +234,12 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Finalizes an instance of the <see cref="GesmesTimeSeriesWriter"/> class.
+        ///     Finalizes an instance of the <see cref="GesmesTimeSeriesWriter" /> class.
         /// </summary>
         ~GesmesTimeSeriesWriter()
         {
             this.Dispose(false);
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the total groups written
@@ -292,17 +274,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Close writer
+        ///     Close writer
         /// </summary>
         /// <param name="messages">The messages.</param>
         public void Close(params IFooterMessage[] messages)
         {
-           this.Dispose(); 
+            this.Dispose();
         }
 
         /// <summary>
@@ -316,20 +294,27 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Starts a dataset with the data conforming to the DSD
+        ///     Starts a dataset with the data conforming to the DSD
         /// </summary>
         /// <param name="dataflow">dataflow (optional) The dataflow can be provided to give extra information about the dataset </param>
         /// <param name="dsd">
-        /// The data structure object.
+        ///     The data structure object.
         /// </param>
         /// <param name="header">
-        /// Dataset header
+        ///     Dataset header
         /// </param>
-        /// <param name="annotations"> (optional) any additional annotations that are attached to the dataset, can be null if no annotations exist</param>
+        /// <param name="annotations">
+        ///     (optional) any additional annotations that are attached to the dataset, can be null if no
+        ///     annotations exist
+        /// </param>
         /// <exception cref="System.ArgumentException">
-        /// if the <paramref name="dsd"/> is null
+        ///     if the <paramref name="dsd" /> is null
         /// </exception>
-        public void StartDataset(IDataflowObject dataflow, IDataStructureObject dsd, IDatasetHeader header, params IAnnotation[] annotations)
+        public void StartDataset(
+            IDataflowObject dataflow, 
+            IDataStructureObject dsd, 
+            IDatasetHeader header, 
+            params IAnnotation[] annotations)
         {
             if (dsd == null)
             {
@@ -345,10 +330,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Start a group with <paramref name="groupId" />
+        ///     Start a group with <paramref name="groupId" />
         /// </summary>
         /// <param name="groupId">The group id and the element name</param>
-        /// <param name="annotations">Annotations any additional annotations that are attached to the group, can be null if no annotations exist</param>
+        /// <param name="annotations">
+        ///     Annotations any additional annotations that are attached to the group, can be null if no
+        ///     annotations exist
+        /// </param>
         public void StartGroup(string groupId, params IAnnotation[] annotations)
         {
             this.EndGroup();
@@ -359,9 +347,12 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Start a series
+        ///     Start a series
         /// </summary>
-        /// <param name="annotations">Any additional annotations that are attached to the series, can be null if no annotations exist</param>
+        /// <param name="annotations">
+        ///     Any additional annotations that are attached to the series, can be null if no annotations
+        ///     exist
+        /// </param>
         public void StartSeries(params IAnnotation[] annotations)
         {
             this.StartDataSet();
@@ -374,13 +365,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Write an <paramref name="attribute"/> and the <paramref name="valueRen"/>
+        ///     Write an <paramref name="attribute" /> and the <paramref name="valueRen" />
         /// </summary>
         /// <param name="attribute">
-        /// The attribute concept id
+        ///     The attribute concept id
         /// </param>
         /// <param name="valueRen">
-        /// The value
+        ///     The value
         /// </param>
         public void WriteAttributeValue(string attribute, string valueRen)
         {
@@ -431,13 +422,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Write a group <paramref name="key"/> and the <paramref name="valueRen"/>
+        ///     Write a group <paramref name="key" /> and the <paramref name="valueRen" />
         /// </summary>
         /// <param name="key">
-        /// The key. i.e. the dimension
+        ///     The key. i.e. the dimension
         /// </param>
         /// <param name="valueRen">
-        /// The value
+        ///     The value
         /// </param>
         public void WriteGroupKeyValue(string key, string valueRen)
         {
@@ -448,10 +439,10 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Write the specified <paramref name="header"/>
+        ///     Write the specified <paramref name="header" />
         /// </summary>
         /// <param name="header">
-        /// The SDMX action.
+        ///     The SDMX action.
         /// </param>
         public void WriteHeader(IHeader header)
         {
@@ -459,24 +450,37 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Writes an Observation value against the current series.
-        ///     <p/>
+        ///     Writes an Observation value against the current series.
+        ///     <p />
         ///     The current series is determined by the latest writeKeyValue call,
-        ///     If this is a cross sectional dataset, then the observation Concept is expected to be the cross sectional concept value - for example if this is cross sectional on Country the id may be "FR"
-        ///     If this is a time series dataset then the observation Concept is expected to be the observation time - for example 2006-12-12
-        ///     <p/>
+        ///     If this is a cross sectional dataset, then the observation Concept is expected to be the cross sectional concept
+        ///     value - for example if this is cross sectional on Country the id may be "FR"
+        ///     If this is a time series dataset then the observation Concept is expected to be the observation time - for example
+        ///     2006-12-12
+        ///     <p />
         ///     Validates the following:
         ///     <ul>
         ///         <li>The observation Time string format is one of an allowed SDMX time format</li>
         ///         <li>The observation Time does not replicate a previously reported observation Time for the current series</li>
         ///     </ul>
         /// </summary>
-        /// <param name="observationConceptId">the concept id for the observation, for example 'COUNTRY'.  If this is a Time Series, then the id will be DimensionBean.TIME_DIMENSION_FIXED_ID. </param>
-        /// <param name="obsConceptValue">may be the observation time, or the cross section value </param>
-        /// <param name="obsValue"> The observation value - can be numerical
+        /// <param name="observationConceptId">
+        ///     the concept id for the observation, for example 'COUNTRY'.  If this is a Time
+        ///     Series, then the id will be DimensionBean.TIME_DIMENSION_FIXED_ID.
         /// </param>
-        /// <param name="annotations">Any additional annotations that are attached to the observation, can be null if no annotations exist </param>
-        public void WriteObservation(string observationConceptId, string obsConceptValue, string obsValue, params IAnnotation[] annotations)
+        /// <param name="obsConceptValue">may be the observation time, or the cross section value </param>
+        /// <param name="obsValue">
+        ///     The observation value - can be numerical
+        /// </param>
+        /// <param name="annotations">
+        ///     Any additional annotations that are attached to the observation, can be null if no
+        ///     annotations exist
+        /// </param>
+        public void WriteObservation(
+            string observationConceptId, 
+            string obsConceptValue, 
+            string obsValue, 
+            params IAnnotation[] annotations)
         {
             if (observationConceptId == null)
             {
@@ -485,7 +489,10 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
 
             if (!DimensionObject.TimeDimensionFixedId.Equals(observationConceptId))
             {
-                throw new ArgumentException("SDMX_EDI only supported time Series data, the observation conceptId is expected to be TIME_PERIOD, but got:" + observationConceptId, "observationConceptId");
+                throw new ArgumentException(
+                    "SDMX_EDI only supported time Series data, the observation conceptId is expected to be TIME_PERIOD, but got:"
+                    + observationConceptId, 
+                    "observationConceptId");
             }
 
             this.EndObservation();
@@ -503,73 +510,77 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             }
 
             this._gesmesArrayCell.Observation.TimePeriod = GesmesHelper.GetPeriodValue(obsConceptValue);
-            this._gesmesArrayCell.Observation.ObservationValue = GesmesHelper.GetObsValue(
-                obsValue, this._defaultObs);
+            this._gesmesArrayCell.Observation.ObservationValue = GesmesHelper.GetObsValue(obsValue, this._defaultObs);
         }
 
         /// <summary>
-        /// Writes an Observation value against the current series
-        ///     <p/>
+        ///     Writes an Observation value against the current series
+        ///     <p />
         ///     The date is formatted as a string, the format rules are determined by the TIME_FORMAT argument
-        ///     <p/>
+        ///     <p />
         ///     Validates the following:
         ///     <ul>
         ///         <li>
-        ///             The <paramref name="obsTime"/> does not replicate a previously reported <paramref name="obsTime"/> for the current series
+        ///             The <paramref name="obsTime" /> does not replicate a previously reported <paramref name="obsTime" /> for
+        ///             the current series
         ///         </li>
         ///     </ul>
         /// </summary>
         /// <param name="obsTime">
-        /// the time of the observation
+        ///     the time of the observation
         /// </param>
         /// <param name="obsValue">
-        /// the observation value - can be numerical
+        ///     the observation value - can be numerical
         /// </param>
         /// <param name="sdmxSwTimeFormat">
-        /// the time format to format the <paramref name="obsTime"/> in when converting to a string
+        ///     the time format to format the <paramref name="obsTime" /> in when converting to a string
         /// </param>
         /// <param name="annotations">
-        /// The annotations.
+        ///     The annotations.
         /// </param>
-        public void WriteObservation(DateTime obsTime, string obsValue, TimeFormat sdmxSwTimeFormat, params IAnnotation[] annotations)
+        public void WriteObservation(
+            DateTime obsTime, 
+            string obsValue, 
+            TimeFormat sdmxSwTimeFormat, 
+            params IAnnotation[] annotations)
         {
             this.WriteObservation(DateUtil.FormatDate(obsTime, sdmxSwTimeFormat.EnumType), obsValue, annotations);
         }
 
         /// <summary>
-        /// Writes an observation, the observation concept is assumed to be that which has been defined to be at the observation level (as declared in the start dataset method DatasetHeaderObject).
+        ///     Writes an observation, the observation concept is assumed to be that which has been defined to be at the
+        ///     observation level (as declared in the start dataset method DatasetHeaderObject).
         /// </summary>
         /// <param name="obsConceptValue">May be the observation time, or the cross section value </param>
         /// <param name="obsValue">The observation value - can be numerical</param>
-        /// <param name="annotations">Any additional annotations that are attached to the observation, can be null if no annotations exist</param>
+        /// <param name="annotations">
+        ///     Any additional annotations that are attached to the observation, can be null if no
+        ///     annotations exist
+        /// </param>
         public void WriteObservation(string obsConceptValue, string obsValue, params IAnnotation[] annotations)
         {
-           this.WriteObservation(DimensionObject.TimeDimensionFixedId, obsConceptValue, obsValue, annotations);
+            this.WriteObservation(DimensionObject.TimeDimensionFixedId, obsConceptValue, obsValue, annotations);
         }
 
         /// <summary>
-        /// Write a series <paramref name="key"/> and the <paramref name="value"/>
+        ///     Write a series <paramref name="key" /> and the <paramref name="value" />
         /// </summary>
         /// <param name="key">
-        /// The key. i.e. the dimension
+        ///     The key. i.e. the dimension
         /// </param>
         /// <param name="value">
-        /// The value
+        ///     The value
         /// </param>
         public void WriteSeriesKeyValue(string key, string value)
         {
             this._gesmesArrayCell.AddDimensionValue(key, GesmesHelper.EdiEscape(value));
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
         /// </summary>
         /// <param name="disposing">
-        /// The disposing.
+        ///     The disposing.
         /// </param>
         /// <filterpriority>2</filterpriority>
         protected virtual void Dispose(bool disposing)
@@ -609,37 +620,6 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Setups the key family.
-        /// </summary>
-        /// <param name="keyFamily">The key family.</param>
-        private void SetupKeyFamily(IDataStructureObject keyFamily)
-        {
-            WriterHelper.ValidateErrors(Validator.ValidateForCompact(keyFamily));
-
-            this._map = new GesmesKeyMap(keyFamily);
-            this._gesmesArrayCell = new GesmesArrayCell(this._map);
-            IDimension frequencyDimension = keyFamily.FrequencyDimension;
-
-            this.FindSiblingGroup(keyFamily, frequencyDimension);
-            RelStatus levels = this.GetLevels(keyFamily);
-
-            if (levels != RelStatus.None)
-            {
-                this._tempPath = GesmesHelper.TempPath;
-                Directory.CreateDirectory(this._tempPath);
-                this._seriesStream = this.CreateTempStream(levels, RelStatus.Series);
-
-                this._groupStream = this.CreateTempStream(levels, RelStatus.Sibling);
-
-                this._observationStream = this.CreateTempStream(levels, RelStatus.Observation);
-
-                this._dataSetStream = this.CreateTempStream(levels, RelStatus.DataSet);
-            }
-
-            this._tempFiles = new[] { this._dataSetStream, this._groupStream, this._seriesStream, this._observationStream };
-        }
-
-        /// <summary>
         ///     Buffer observation attributes
         /// </summary>
         private void BufferObservationAttributes()
@@ -648,7 +628,8 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
             {
                 this._gesmesArrayCell.DimensionValues.CopyTo(this._observationStream.CurrentGroup.DimensionValues, 0);
                 this._observationStream.CurrentGroup.AddTimeValue(
-                    this._gesmesArrayCell.Observation.TimePeriod, this._gesmesArrayCell.TimeFormat);
+                    this._gesmesArrayCell.Observation.TimePeriod, 
+                    this._gesmesArrayCell.TimeFormat);
                 this._observationStream.WriteCurrentGroup();
             }
         }
@@ -666,16 +647,17 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Create a <see cref="AttributeTempFile"/> if <paramref name="targetLevel"/> in <paramref name="levels"/>
+        ///     Create a <see cref="AttributeTempFile" /> if <paramref name="targetLevel" /> in <paramref name="levels" />
         /// </summary>
         /// <param name="levels">
-        /// The available levels
+        ///     The available levels
         /// </param>
         /// <param name="targetLevel">
-        /// The target level
+        ///     The target level
         /// </param>
         /// <returns>
-        /// a <see cref="AttributeTempFile"/> if <paramref name="targetLevel"/> in <paramref name="levels"/> ; otherwise null
+        ///     a <see cref="AttributeTempFile" /> if <paramref name="targetLevel" /> in <paramref name="levels" /> ; otherwise
+        ///     null
         /// </returns>
         private AttributeTempFile CreateTempStream(RelStatus levels, RelStatus targetLevel)
         {
@@ -786,13 +768,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Find sibling compatible groups. This is created to replicate the behavior of the non-streaming GESMES writer.
+        ///     Find sibling compatible groups. This is created to replicate the behavior of the non-streaming GESMES writer.
         /// </summary>
         /// <param name="keyFamily">
-        /// The key family
+        ///     The key family
         /// </param>
         /// <param name="frequencyDimension">
-        /// The frequency dimension
+        ///     The frequency dimension
         /// </param>
         private void FindSiblingGroup(IDataStructureObject keyFamily, IIdentifiableObject frequencyDimension)
         {
@@ -807,13 +789,13 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Get available attachment levels from all attributes
+        ///     Get available attachment levels from all attributes
         /// </summary>
         /// <param name="keyFamily">
-        /// The key family
+        ///     The key family
         /// </param>
         /// <returns>
-        /// The attachment levels
+        ///     The attachment levels
         /// </returns>
         private RelStatus GetLevels(IDataStructureObject keyFamily)
         {
@@ -864,10 +846,10 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
         }
 
         /// <summary>
-        /// Parse the Header.DataSetAction and update the <see cref="_isDeleteMessage"/>
+        ///     Parse the Header.DataSetAction and update the <see cref="_isDeleteMessage" />
         /// </summary>
         /// <param name="action">
-        /// The SDMX Header
+        ///     The SDMX Header
         /// </param>
         private void ParseAction(BaseConstantType<DatasetActionEnumType> action)
         {
@@ -886,6 +868,40 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
                     Directory.Delete(this._tempPath, true);
                 }
             }
+        }
+
+        /// <summary>
+        ///     Setups the key family.
+        /// </summary>
+        /// <param name="keyFamily">The key family.</param>
+        private void SetupKeyFamily(IDataStructureObject keyFamily)
+        {
+            WriterHelper.ValidateErrors(Validator.ValidateForCompact(keyFamily));
+
+            this._map = new GesmesKeyMap(keyFamily);
+            this._gesmesArrayCell = new GesmesArrayCell(this._map);
+            IDimension frequencyDimension = keyFamily.FrequencyDimension;
+
+            this.FindSiblingGroup(keyFamily, frequencyDimension);
+            RelStatus levels = this.GetLevels(keyFamily);
+
+            if (levels != RelStatus.None)
+            {
+                this._tempPath = GesmesHelper.TempPath;
+                Directory.CreateDirectory(this._tempPath);
+                this._seriesStream = this.CreateTempStream(levels, RelStatus.Series);
+
+                this._groupStream = this.CreateTempStream(levels, RelStatus.Sibling);
+
+                this._observationStream = this.CreateTempStream(levels, RelStatus.Observation);
+
+                this._dataSetStream = this.CreateTempStream(levels, RelStatus.DataSet);
+            }
+
+            this._tempFiles = new[]
+                                  {
+                                      this._dataSetStream, this._groupStream, this._seriesStream, this._observationStream
+                                  };
         }
 
         /// <summary>
@@ -925,7 +941,5 @@ namespace Estat.Sri.SdmxEdiDataWriter.Engine
                 }
             }
         }
-
-        #endregion
     }
 }

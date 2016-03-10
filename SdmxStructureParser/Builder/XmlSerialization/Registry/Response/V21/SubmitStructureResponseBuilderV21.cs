@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="SubmitStructureResponseBuilderV21.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V21
@@ -50,38 +41,34 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     /// </summary>
     public class SubmitStructureResponseBuilderV21 : AbstractResponseBuilder
     {
-        #region Fields
-
         /// <summary>
         ///     The header xml beans builder.
         /// </summary>
         private readonly StructureHeaderXmlBuilder<BasicHeaderType> _headerXmlsBuilder =
             new StructureHeaderXmlBuilder<BasicHeaderType>();
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Build  the error response.
+        ///     Build  the error response.
         /// </summary>
         /// <param name="exception">
-        /// The exception.
+        ///     The exception.
         /// </param>
         /// <param name="errorBean">
-        /// The error bean.
+        ///     The error bean.
         /// </param>
         /// <returns>
-        /// The <see cref="RegistryInterface"/>.
+        ///     The <see cref="RegistryInterface" />.
         /// </returns>
         /// <exception cref="BuilderException">
-        /// Registry could not determine Maintainable Artefact in error
+        ///     Registry could not determine Maintainable Artefact in error
         /// </exception>
         public RegistryInterface BuildErrorResponse(Exception exception, IStructureReference errorBean)
         {
             if (errorBean == null)
             {
-                throw new SdmxSemmanticException("Registry could not determine Maintainable Artefact in error", exception);
+                throw new SdmxSemmanticException(
+                    "Registry could not determine Maintainable Artefact in error", 
+                    exception);
             }
 
             var responseType = new RegistryInterface();
@@ -94,13 +81,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// The build success response.
+        ///     The build success response.
         /// </summary>
         /// <param name="beans">
-        /// The beans.
+        ///     The beans.
         /// </param>
         /// <returns>
-        /// The <see cref="RegistryInterface"/>.
+        ///     The <see cref="RegistryInterface" />.
         /// </returns>
         public RegistryInterface BuildSuccessResponse(ISdmxObjects beans)
         {
@@ -110,29 +97,26 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             var returnType = new SubmitStructureResponseType();
             regInterface.SubmitStructureResponse = returnType;
 
-
             this.ProcessMaintainables(returnType, beans.GetAllMaintainables());
             return responseType;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Adds submission result.
+        ///     Adds submission result.
         /// </summary>
         /// <param name="returnType">
-        /// The return type.
+        ///     The return type.
         /// </param>
         /// <param name="structureReference">
-        /// The structure reference.
+        ///     The structure reference.
         /// </param>
         /// <param name="exception">
-        /// The exception.
+        ///     The exception.
         /// </param>
         private void AddSubmissionResult(
-            SubmitStructureResponseType returnType, IStructureReference structureReference, Exception exception)
+            SubmitStructureResponseType returnType, 
+            IStructureReference structureReference, 
+            Exception exception)
         {
             var submissionResult = new SubmissionResultType();
             returnType.SubmissionResult.Add(submissionResult);
@@ -173,23 +157,22 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// Process the maintainable.
+        ///     Process the maintainable.
         /// </summary>
         /// <param name="returnType">
-        /// The return type.
+        ///     The return type.
         /// </param>
         /// <param name="maintainableObjects">
-        /// The maintainable Objects.
+        ///     The maintainable Objects.
         /// </param>
         private void ProcessMaintainables(
-            SubmitStructureResponseType returnType, IEnumerable<IMaintainableObject> maintainableObjects)
+            SubmitStructureResponseType returnType, 
+            IEnumerable<IMaintainableObject> maintainableObjects)
         {
             foreach (IMaintainableObject maint in maintainableObjects)
             {
                 this.AddSubmissionResult(returnType, maint.AsReference, null);
             }
         }
-
-        #endregion
     }
 }

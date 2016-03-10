@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="ConstraintBuilder.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
@@ -49,50 +40,48 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
     /// </summary>
     public class ConstraintBuilder : IConstraintBuilder
     {
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Build constraint.
+        ///     Build constraint.
         /// </summary>
         /// <param name="dataReaderEngine">
-        /// The data reader engine.
+        ///     The data reader engine.
         /// </param>
         /// <param name="attachment">
-        /// The attachment.
+        ///     The attachment.
         /// </param>
         /// <param name="dataSourceAttachment">
-        /// The data source attachment.
+        ///     The data source attachment.
         /// </param>
         /// <param name="indexAttributes">
-        /// The index attributes.
+        ///     The index attributes.
         /// </param>
         /// <param name="indexDataset">
-        /// The index dataset.
+        ///     The index dataset.
         /// </param>
         /// <param name="indexReportingPeriod">
-        /// The index reporting period.
+        ///     The index reporting period.
         /// </param>
         /// <param name="indexTimeSeries">
-        /// The index time series.
+        ///     The index time series.
         /// </param>
         /// <param name="definingDataPresent">
-        /// The defining data present.
+        ///     The defining data present.
         /// </param>
         /// <param name="refParameters">
-        /// The ref parameters.
+        ///     The ref parameters.
         /// </param>
         /// <returns>
-        /// The <see cref="IContentConstraintObject"/>.
+        ///     The <see cref="IContentConstraintObject" />.
         /// </returns>
         public virtual IContentConstraintObject BuildConstraint(
-            IDataReaderEngine dataReaderEngine,
-            IStructureReference attachment,
-            IDataSource dataSourceAttachment,
-            bool indexAttributes,
-            bool indexDataset,
-            bool indexReportingPeriod,
-            bool indexTimeSeries,
-            bool definingDataPresent,
+            IDataReaderEngine dataReaderEngine, 
+            IStructureReference attachment, 
+            IDataSource dataSourceAttachment, 
+            bool indexAttributes, 
+            bool indexDataset, 
+            bool indexReportingPeriod, 
+            bool indexTimeSeries, 
+            bool definingDataPresent, 
             IMaintainableRefObject refParameters)
         {
             dataReaderEngine.Reset();
@@ -228,18 +217,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
             return mutableBean.ImmutableInstance;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Build attachment.
+        ///     Build attachment.
         /// </summary>
         /// <param name="attachment">
-        /// The attachment.
+        ///     The attachment.
         /// </param>
         /// <returns>
-        /// The <see cref="IConstraintAttachmentMutableObject"/>.
+        ///     The <see cref="IConstraintAttachmentMutableObject" />.
         /// </returns>
         private static IConstraintAttachmentMutableObject BuildAttachement(IStructureReference attachment)
         {
@@ -249,16 +234,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
         }
 
         /// <summary>
-        /// The create key values.
+        ///     The create key values.
         /// </summary>
         /// <param name="cubeRegionMap">
-        /// The cube region map.
+        ///     The cube region map.
         /// </param>
         /// <param name="populateMap">
-        /// The populate map.
+        ///     The populate map.
         /// </param>
         private static void CreateKeyValues(
-            IDictionary<string, ISet<string>> cubeRegionMap, ICollection<IKeyValuesMutable> populateMap)
+            IDictionary<string, ISet<string>> cubeRegionMap, 
+            ICollection<IKeyValuesMutable> populateMap)
         {
             foreach (var currentConcept in cubeRegionMap)
             {
@@ -270,16 +256,17 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
         }
 
         /// <summary>
-        /// Store key values on map.
+        ///     Store key values on map.
         /// </summary>
         /// <param name="keyValues">
-        /// The key value list.
+        ///     The key value list.
         /// </param>
         /// <param name="cubeRegionMap">
-        /// The cube region map.
+        ///     The cube region map.
         /// </param>
         private static void StoreKeyValuesOnMap(
-            IEnumerable<IKeyValue> keyValues, IDictionary<string, ISet<string>> cubeRegionMap)
+            IEnumerable<IKeyValue> keyValues, 
+            IDictionary<string, ISet<string>> cubeRegionMap)
         {
             /* foreach */
             foreach (IKeyValue kv in keyValues)
@@ -294,7 +281,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.Constraint
                 valuesForConcept.Add(kv.Code);
             }
         }
-
-        #endregion
     }
 }

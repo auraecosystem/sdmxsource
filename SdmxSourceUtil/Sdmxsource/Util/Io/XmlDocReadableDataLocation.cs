@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="XmlDocReadableDataLocation.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxSourceUtil.
-// 
-//     SdmxSourceUtil is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxSourceUtil is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Util.Io
@@ -36,39 +27,29 @@ namespace Org.Sdmxsource.Util.Io
     using Org.Sdmxsource.Sdmx.Api.Util;
 
     /// <summary>
-    /// A <see cref="IReadableDataLocation" /> implementation that reads data from a
+    ///     A <see cref="IReadableDataLocation" /> implementation that reads data from a
     /// </summary>
     public class XmlDocReadableDataLocation : BaseReadableDataLocation
     {
-        #region Fields
-
         /// <summary>
-        /// The contents of the input document <see cref="XmlNode" /> or <see cref="XmlDocument" /> document
+        ///     The contents of the input document <see cref="XmlNode" /> or <see cref="XmlDocument" /> document
         /// </summary>
         private readonly byte[] _document;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="XmlDocReadableDataLocation"/> class.
+        ///     Initializes a new instance of the <see cref="XmlDocReadableDataLocation" /> class.
         /// </summary>
         /// <param name="document">
-        /// The input <see cref="XmlNode"/> or <see cref="XmlDocument"/> document. 
+        ///     The input <see cref="XmlNode" /> or <see cref="XmlDocument" /> document.
         /// </param>
         public XmlDocReadableDataLocation(XmlNode document)
         {
             this._document = Encoding.UTF8.GetBytes(document.OuterXml);
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        /// This methods is guaranteed to return a new input stream on each method call.  
-        /// The input stream will be reading the same underlying data source.
+        ///     This methods is guaranteed to return a new input stream on each method call.
+        ///     The input stream will be reading the same underlying data source.
         /// </summary>
         public override Stream InputStream
         {
@@ -79,7 +60,5 @@ namespace Org.Sdmxsource.Util.Io
                 return stream;
             }
         }
-
-        #endregion
     }
 }

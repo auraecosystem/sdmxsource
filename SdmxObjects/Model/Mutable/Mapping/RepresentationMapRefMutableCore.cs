@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="RepresentationMapRefMutableCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
@@ -42,39 +33,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
     using Org.Sdmxsource.Util.Collections;
 
     /// <summary>
-    ///   The representation map ref mutable core.
+    ///     The representation map ref mutable core.
     /// </summary>
     [Serializable]
     public class RepresentationMapRefMutableCore : MutableCore, IRepresentationMapRefMutableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The codelist map.
+        ///     The codelist map.
         /// </summary>
         private IStructureReference codelistMap;
 
         /// <summary>
-        ///   The to text format.
+        ///     The to text format.
         /// </summary>
         private ITextFormatMutableObject toTextFormat;
 
         /// <summary>
-        ///   The to value type.
+        ///     The to value type.
         /// </summary>
         private ToValue toValueType;
 
         /// <summary>
-        ///   The value mappings.
+        ///     The value mappings.
         /// </summary>
-        private IDictionaryOfSets<string, string> valueMappings;
-
-        #endregion
-
-        #region Constructors and Destructors
+        private readonly IDictionaryOfSets<string, string> valueMappings;
 
         /// <summary>
-        ///   Initializes a new instance of the <see cref="RepresentationMapRefMutableCore" /> class.
+        ///     Initializes a new instance of the <see cref="RepresentationMapRefMutableCore" /> class.
         /// </summary>
         public RepresentationMapRefMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.RepresentationMap))
@@ -83,10 +68,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RepresentationMapRefMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="RepresentationMapRefMutableCore" /> class.
         /// </summary>
         /// <param name="representationMapRef">
-        /// The iref. 
+        ///     The iref.
         /// </param>
         public RepresentationMapRefMutableCore(IRepresentationMapRef representationMapRef)
             : base(representationMapRef)
@@ -106,12 +91,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
             this.valueMappings = representationMapRef.ValueMappings;
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets or sets the codelist map.
+        ///     Gets or sets the codelist map.
         /// </summary>
         public virtual IStructureReference CodelistMap
         {
@@ -127,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         }
 
         /// <summary>
-        ///   Gets or sets the to text format.
+        ///     Gets or sets the to text format.
         /// </summary>
         public virtual ITextFormatMutableObject ToTextFormat
         {
@@ -143,7 +124,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         }
 
         /// <summary>
-        ///   Gets or sets the to value type.
+        ///     Gets or sets the to value type.
         /// </summary>
         public virtual ToValue ToValueType
         {
@@ -159,7 +140,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         }
 
         /// <summary>
-        ///   Gets the value mappings.
+        ///     Gets the value mappings.
         /// </summary>
         public virtual IDictionaryOfSets<string, string> ValueMappings
         {
@@ -169,19 +150,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
             }
         }
 
-        #endregion
-
-	    public virtual void AddMapping(string componentId, string componentValue)
+        public virtual void AddMapping(string componentId, string componentValue)
         {
-		   
             ISet<string> mappings = valueMappings[componentId];
-		    if(mappings == null)
+            if (mappings == null)
             {
-			   mappings = new HashSet<string>();
-			   valueMappings.Add(componentId, mappings);
-		    } 
+                mappings = new HashSet<string>();
+                valueMappings.Add(componentId, mappings);
+            }
 
-		    mappings.Add(componentValue);
-	    }
+            mappings.Add(componentValue);
+        }
     }
 }

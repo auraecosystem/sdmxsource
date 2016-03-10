@@ -1,48 +1,42 @@
-/*******************************************************************************
- * Copyright (c) 2013 Metadata Technology Ltd.
- *  
- * All rights reserved. This program and the accompanying materials are made 
- * available under the terms of the GNU Lesser General Public License v 3.0 
- * which accompanies this distribution, and is available at
- * http://www.gnu.org/licenses/lgpl.html
- * 
- * This file is part of the SDMX Component Library.
- * 
- * The SDMX Component Library is free software: you can redistribute it and/or 
- * modify it under the terms of the GNU Lesser General Public License as
- * published by the Free Software Foundation, either version 3 of the License,
- * or (at your option) any later version.
- * 
- * The SDMX Component Library is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of 
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser 
- * General Public License for more details.
- * 
- * You should have received a copy of the GNU Lesser General Public License 
- * along with The SDMX Component Library If not, see 
- * http://www.gnu.org/licenses/lgpl.
- * 
- * Contributors:
- * Metadata Technology - initial API and implementation
- ******************************************************************************/
-
-using System;
-using System.Collections.Generic;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-using Org.Sdmxsource.Sdmx.Util.Objects;
-using Org.Sdmxsource.Util.Extensions;
-
+// -----------------------------------------------------------------------
+// <copyright file="CodeRefSuperObject.cs" company="EUROSTAT">
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
+// </copyright>
+// -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
 {
+    using System;
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+    using Org.Sdmxsource.Sdmx.Util.Objects;
+    using Org.Sdmxsource.Util.Extensions;
+
     /// <summary>
     ///     CodeRefSuperObject
     /// </summary>
     public class CodeRefSuperObject : IdentifiableSuperObject, IHierarchicalCodeSuperObject
     {
         private readonly ICode _codeBean;
+
         private readonly List<IHierarchicalCodeSuperObject> _codeRefs;
 
         /// <summary>
@@ -65,26 +59,20 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             }
         }
 
-        public ISet<IMaintainableObject> CompositeObjects
+        public IHierarchicalCode BuiltFrom
         {
             get
             {
-                var returnSet = ((SuperObject) this).CompositeObjects;
-                returnSet.Add(_codeBean.MaintainableParent);
-                if (_codeRefs != null)
-                {
-                    foreach (var hierarchicalCodeSuperObject in _codeRefs)
-                    {
-                        returnSet.AddAll(hierarchicalCodeSuperObject.CompositeObjects);
-                    }
-                }
-                return returnSet;
+                return (IHierarchicalCode)base.BuiltFrom;
             }
         }
 
         public ICode Code
         {
-            get { return _codeBean; }
+            get
+            {
+                return _codeBean;
+            }
         }
 
         public IList<IHierarchicalCodeSuperObject> CodeRefs
@@ -95,36 +83,28 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
                 {
                     return null;
                 }
+
                 return new List<IHierarchicalCodeSuperObject>(_codeRefs);
             }
         }
 
-        public IHierarchicalCode BuiltFrom
+        public ISet<IMaintainableObject> CompositeObjects
         {
-            get { return (IHierarchicalCode) base.BuiltFrom; }
-        }
+            get
+            {
+                var returnSet = ((SuperObject)this).CompositeObjects;
+                returnSet.Add(_codeBean.MaintainableParent);
+                if (_codeRefs != null)
+                {
+                    foreach (var hierarchicalCodeSuperObject in _codeRefs)
+                    {
+                        returnSet.AddAll(hierarchicalCodeSuperObject.CompositeObjects);
+                    }
+                }
 
-        private ICode GetCodeObject(IHierarchy hierarchyBean, IHierarchicalCode codeRef, List<ICodelistObject> codelists)
-        {
-            IStructureReference sRef = null;
-            if (codeRef.CodeReference != null)
-            {
-                sRef = codeRef.CodeReference;
+                return returnSet;
             }
-            else
-            {
-                var hcl = hierarchyBean.MaintainableParent;
-                var codelistRef = GetCodelistRef(hcl.CodelistRef, codeRef.CodelistAliasRef);
-                sRef = codelistRef.CodelistReference;
-            }
-            var codelist = (ICodelistObject) MaintainableUtil<ICodelistObject>.ResolveReference(codelists, sRef);
-            if (codelist == null)
-            {
-                throw new ArgumentException("Codelist " + sRef.MaintainableUrn + " Not found");
-            }
-            return GetCode(codelist, sRef.ChildReference.Id);
         }
-
 
         private ICode GetCode(ICodelistObject codelist, string codeId)
         {
@@ -135,6 +115,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
                     return item;
                 }
             }
+
             throw new ArgumentException("Code " + codeId + " Not found in codelist : " + codelist.Urn);
         }
 
@@ -147,7 +128,34 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
                     return codelistRef;
                 }
             }
+
             throw new ArgumentException("Codelist Ref Not found with Alias : " + codelistaliasRef);
+        }
+
+        private ICode GetCodeObject(
+            IHierarchy hierarchyBean, 
+            IHierarchicalCode codeRef, 
+            List<ICodelistObject> codelists)
+        {
+            IStructureReference sRef = null;
+            if (codeRef.CodeReference != null)
+            {
+                sRef = codeRef.CodeReference;
+            }
+            else
+            {
+                var hcl = hierarchyBean.MaintainableParent;
+                var codelistRef = GetCodelistRef(hcl.CodelistRef, codeRef.CodelistAliasRef);
+                sRef = codelistRef.CodelistReference;
+            }
+
+            var codelist = (ICodelistObject)MaintainableUtil<ICodelistObject>.ResolveReference(codelists, sRef);
+            if (codelist == null)
+            {
+                throw new ArgumentException("Codelist " + sRef.MaintainableUrn + " Not found");
+            }
+
+            return GetCode(codelist, sRef.ChildReference.Id);
         }
     }
 }

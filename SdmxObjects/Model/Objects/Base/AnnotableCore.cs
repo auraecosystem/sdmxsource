@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="AnnotableCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
@@ -40,33 +31,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
-    using AnnotationsType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.AnnotationsType;
+    using AnnotationsType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.AnnotationsType;
 
     #endregion
 
     /// <summary>
-    ///   The annotable core.
+    ///     The annotable core.
     /// </summary>
     [Serializable]
     public abstract class AnnotableCore : SdmxStructureCore, IAnnotableObject
     {
-        #region Fields
-
         /// <summary>
-        ///   The annotations.
+        ///     The annotations.
         /// </summary>
         private readonly IList<IAnnotation> annotations;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-
-        #region Constructors and Destructors
-
         /// <summary>
-        ///   Initializes a new instance of the <see cref="AnnotableCore" /> class.
+        ///     Initializes a new instance of the <see cref="AnnotableCore" /> class.
         /// </summary>
         /// <param name="agencyScheme"> The agencyScheme. </param>
         protected internal AnnotableCore(IAnnotableObject agencyScheme)
@@ -80,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////    
 
         /// <summary>
-        ///   Initializes a new instance of the <see cref="AnnotableCore" /> class.
+        ///     Initializes a new instance of the <see cref="AnnotableCore" /> class.
         /// </summary>
         /// <param name="mutableObject"> The mutable object. </param>
         /// <param name="parent"> The parent. </param>
@@ -118,13 +99,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////    
 
         /// <summary>
-        ///   Initializes a new instance of the <see cref="AnnotableCore" /> class.
+        ///     Initializes a new instance of the <see cref="AnnotableCore" /> class.
         /// </summary>
         /// <param name="createdFrom"> The created from. </param>
         /// <param name="structureType"> The structure type. </param>
         /// <param name="parent"> The parent. </param>
         protected internal AnnotableCore(
-            AnnotableType createdFrom, SdmxStructureType structureType, ISdmxStructure parent)
+            AnnotableType createdFrom, 
+            SdmxStructureType structureType, 
+            ISdmxStructure parent)
             : base(structureType, parent)
         {
             this.annotations = new List<IAnnotation>();
@@ -150,23 +133,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////    
 
         /// <summary>
-        ///   Initializes a new instance of the <see cref="AnnotableCore" /> class.
+        ///     Initializes a new instance of the <see cref="AnnotableCore" /> class.
         /// </summary>
         /// <param name="createdFrom"> The created from. </param>
         /// <param name="annotationType"> The annotation type. </param>
         /// <param name="structureType"> The structure type. </param>
         /// <param name="parent"> The parent. </param>
         protected internal AnnotableCore(
-            IXmlSerializable createdFrom,
-            AnnotationsType annotationType,
-            SdmxStructureType structureType,
+            IXmlSerializable createdFrom, 
+            AnnotationsType annotationType, 
+            SdmxStructureType structureType, 
             ISdmxStructure parent)
             : base(structureType, parent)
         {
             this.annotations = new List<IAnnotation>();
             if (annotationType != null && annotationType.Annotation != null)
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.AnnotationType currentAnnotation in
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.AnnotationType currentAnnotation in
                     annotationType.Annotation)
                 {
                     this.annotations.Add(new AnnotationObjectCore(currentAnnotation, this));
@@ -179,23 +162,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////    
 
         /// <summary>
-        ///   Initializes a new instance of the <see cref="AnnotableCore" /> class.
+        ///     Initializes a new instance of the <see cref="AnnotableCore" /> class.
         /// </summary>
         /// <param name="createdFrom"> The created from. </param>
         /// <param name="annotationType"> The annotation type. </param>
         /// <param name="structureType"> The structure type. </param>
         /// <param name="parent"> The parent. </param>
         protected internal AnnotableCore(
-            IXmlSerializable createdFrom,
-            Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationsType annotationType,
-            SdmxStructureType structureType,
+            IXmlSerializable createdFrom, 
+            Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType annotationType, 
+            SdmxStructureType structureType, 
             ISdmxStructure parent)
             : base(structureType, parent)
         {
             this.annotations = new List<IAnnotation>();
             if (annotationType != null && annotationType.Annotation != null)
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.common.AnnotationType currentAnnotation in
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationType currentAnnotation in
                     annotationType.Annotation)
                 {
                     this.annotations.Add(new AnnotationObjectCore(currentAnnotation, this));
@@ -203,16 +186,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the annotations.
+        ///     Gets the annotations.
         /// </summary>
         public virtual IList<IAnnotation> Annotations
         {
@@ -222,38 +197,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
-        /// <summary>
-        ///   The has annotation type.
-        /// </summary>
-        /// <param name="annoationType"> The annoation type. </param>
-        /// <returns> The <see cref="bool" /> . </returns>
-        public virtual bool HasAnnotationType(string annoationType)
-        {
-            return GetAnnotationsByType(annoationType).Count > 0;
-        }
-
-        /// <summary>
-        /// </summary>
-        /// <param name="type"> </param>
-        /// <returns> </returns>
-        public ISet<IAnnotation> GetAnnotationsByType(String type)
-        {
-            ISet<IAnnotation> returnSet = new HashSet<IAnnotation>();
-            foreach (IAnnotation currentAnnotation in annotations)
-            {
-                if (currentAnnotation.Type != null && currentAnnotation.Type.Equals(type))
-                {
-                    returnSet.Add(currentAnnotation);
-                }
-            }
-            return returnSet;
-        }
-
-        public ISet<IAnnotation> GetAnnotationsByTitle(String title)
+        public ISet<IAnnotation> GetAnnotationsByTitle(string title)
         {
             ISet<IAnnotation> returnSet = new HashSet<IAnnotation>();
             foreach (IAnnotation currentAnnotation in annotations)
@@ -263,20 +207,46 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     returnSet.Add(currentAnnotation);
                 }
             }
+
             return returnSet;
         }
 
-        #endregion
+        /// <summary>
+        /// </summary>
+        /// <param name="type"> </param>
+        /// <returns> </returns>
+        public ISet<IAnnotation> GetAnnotationsByType(string type)
+        {
+            ISet<IAnnotation> returnSet = new HashSet<IAnnotation>();
+            foreach (IAnnotation currentAnnotation in annotations)
+            {
+                if (currentAnnotation.Type != null && currentAnnotation.Type.Equals(type))
+                {
+                    returnSet.Add(currentAnnotation);
+                }
+            }
 
-        #region Methods
+            return returnSet;
+        }
 
         /// <summary>
-        ///   The deep equals internal.
+        ///     The has annotation type.
+        /// </summary>
+        /// <param name="annoationType"> The annoation type. </param>
+        /// <returns> The <see cref="bool" /> . </returns>
+        public virtual bool HasAnnotationType(string annoationType)
+        {
+            return GetAnnotationsByType(annoationType).Count > 0;
+        }
+
+        /// <summary>
+        ///     The deep equals internal.
         /// </summary>
         /// <param name="annotableObject"> The agencyScheme. </param>
         /// <returns> The <see cref="bool" /> . </returns>
         protected internal bool DeepEqualsInternalAnnotable(
-            IAnnotableObject annotableObject, bool includeFinalProperties)
+            IAnnotableObject annotableObject, 
+            bool includeFinalProperties)
         {
             if (includeFinalProperties)
             {
@@ -286,23 +256,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     return false;
                 }
             }
+
             return true;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////COMPOSITES								 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////	
-        
+
         /// <summary>
-        /// The get composites internal.
+        ///     The get composites internal.
         /// </summary>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            base.AddToCompositeSet(annotations, composites);
+            this.AddToCompositeSet(annotations, composites);
             return composites;
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
     }
 }

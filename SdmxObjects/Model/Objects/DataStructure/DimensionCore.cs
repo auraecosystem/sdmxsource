@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="DimensionCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
@@ -51,75 +42,62 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///   The dimension core.
+    ///     The dimension core.
     /// </summary>
     /// <remarks>
-    /// In this implementation the coded representation Time dimension is allowed.
-    /// It is a convention requested by Eurostat to allow coded TimeDimensions. 
-    /// See <c>CITnet</c> JIRA ticket SDMXRI-22:
-    /// <a href="https://webgate.ec.europa.eu/CITnet/jira/browse/SDMXRI-22">SDMXRI-22</a>
-    /// Also the original ticket in AGILIS JIRA: <a href="http://www.agilis-sa.gr:8070/browse/SODIHD-1209">SODIHD-1209</a>
+    ///     In this implementation the coded representation Time dimension is allowed.
+    ///     It is a convention requested by Eurostat to allow coded TimeDimensions.
+    ///     See <c>CITnet</c> JIRA ticket SDMXRI-22:
+    ///     <a href="https://webgate.ec.europa.eu/CITnet/jira/browse/SDMXRI-22">SDMXRI-22</a>
+    ///     Also the original ticket in AGILIS JIRA: <a href="http://www.agilis-sa.gr:8070/browse/SODIHD-1209">SODIHD-1209</a>
     /// </remarks>
     [Serializable]
     public class DimensionCore : ComponentCore, IDimension
     {
-        #region Static Fields
-
         /// <summary>
-        ///   The log.
+        ///     The log.
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(DimensionCore));
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
-        ///   The concept role.
+        ///     The concept role.
         /// </summary>
         private readonly IList<ICrossReference> conceptRole;
 
         /// <summary>
-        ///   The freq dimension.
+        ///     The freq dimension.
         /// </summary>
         private readonly bool freqDimension;
 
         /// <summary>
-        ///   The measure dimension.
+        ///     The measure dimension.
         /// </summary>
         private readonly bool measureDimension;
 
         /// <summary>
-        ///   The position.
+        ///     The position.
         /// </summary>
         private readonly int position;
 
         /// <summary>
-        ///   The time dimension.
+        ///     The time dimension.
         /// </summary>
         private readonly bool timeDimension;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS              //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="DimensionCore"/> class.
+        ///     Initializes a new instance of the <see cref="DimensionCore" /> class.
         /// </summary>
         /// <param name="itemMutableObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="position0">
-        /// The position 0. 
+        ///     The position 0.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public DimensionCore(IDimensionMutableObject itemMutableObject, int position0, IDimensionList parent)
             : base(itemMutableObject, parent)
@@ -142,7 +120,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (Exception e)
             {
-                throw new SdmxSemmanticException("IsError creating structure: " + this.ToString(), e);
+                throw new SdmxSemmanticException("IsError creating structure: " + this, e);
             }
         }
 
@@ -151,16 +129,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DimensionCore"/> class.
+        ///     Initializes a new instance of the <see cref="DimensionCore" /> class.
         /// </summary>
         /// <param name="dimension">
-        /// The dimension. 
+        ///     The dimension.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="position0">
-        /// The position 0. 
+        ///     The position 0.
         /// </param>
         public DimensionCore(DimensionType dimension, IDimensionList parent, int position0)
             : base(dimension, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension), parent)
@@ -187,19 +165,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DimensionCore"/> class.
+        ///     Initializes a new instance of the <see cref="DimensionCore" /> class.
         /// </summary>
         /// <param name="dimension">
-        /// The dimension. 
+        ///     The dimension.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="position0">
-        /// The position 0. 
+        ///     The position 0.
         /// </param>
         public DimensionCore(MeasureDimensionType dimension, IDimensionList parent, int position0)
-            : base(dimension, dimension.GetTypedLocalRepresentation<MeasureDimensionRepresentationType>(), SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MeasureDimension), parent)
+            : base(
+                dimension, 
+                dimension.GetTypedLocalRepresentation<MeasureDimensionRepresentationType>(), 
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MeasureDimension), 
+                parent)
         {
             this.conceptRole = new List<ICrossReference>();
             this.measureDimension = true;
@@ -217,16 +199,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DimensionCore"/> class.
+        ///     Initializes a new instance of the <see cref="DimensionCore" /> class.
         /// </summary>
         /// <param name="dimension">
-        /// The dimension. 
+        ///     The dimension.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="position0">
-        /// The position 0. 
+        ///     The position 0.
         /// </param>
         public DimensionCore(TimeDimensionType dimension, IDimensionList parent, int position0)
             : base(dimension, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TimeDimension), parent)
@@ -258,19 +240,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DimensionCore"/> class.
+        ///     Initializes a new instance of the <see cref="DimensionCore" /> class.
         /// </summary>
         /// <param name="dimension">
-        /// The dimension. 
+        ///     The dimension.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="position0">
-        /// The position 0. 
+        ///     The position 0.
         /// </param>
         public DimensionCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.DimensionType dimension, 
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.DimensionType dimension, 
             IDimensionList parent, 
             int position0)
             : base(
@@ -300,33 +282,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// Return the specified <paramref name="dimension"/> type.
+        ///     Initializes a new instance of the <see cref="DimensionCore" /> class.
         /// </summary>
         /// <param name="dimension">
-        /// The dimension.
-        /// </param>
-        /// <returns>
-        /// The <see cref="SdmxStructureType"/>.
-        /// </returns>
-        private static SdmxStructureType GetDimensionType(Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.DimensionType dimension)
-        {
-            return SdmxStructureType.GetFromEnum(dimension.isMeasureDimension ? SdmxStructureEnumType.MeasureDimension : SdmxStructureEnumType.Dimension);
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="DimensionCore"/> class.
-        /// </summary>
-        /// <param name="dimension">
-        /// The dimension. 
+        ///     The dimension.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="position0">
-        /// The position 0. 
+        ///     The position 0.
         /// </param>
         public DimensionCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.TimeDimensionType dimension, 
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.TimeDimensionType dimension, 
             IDimensionList parent, 
             int position0)
             : base(
@@ -355,19 +323,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DimensionCore"/> class.
+        ///     Initializes a new instance of the <see cref="DimensionCore" /> class.
         /// </summary>
         /// <param name="dimension">
-        /// The dimension. 
+        ///     The dimension.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="position0">
-        /// The position 0. 
+        ///     The position 0.
         /// </param>
         public DimensionCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.DimensionType dimension, 
+            Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.DimensionType dimension, 
             IDimensionList parent, 
             int position0)
             : base(
@@ -384,19 +352,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DimensionCore"/> class.
+        ///     Initializes a new instance of the <see cref="DimensionCore" /> class.
         /// </summary>
         /// <param name="dimension">
-        /// The dimension. 
+        ///     The dimension.
         /// </param>
         /// <param name="parent">
-        /// The parent. 
+        ///     The parent.
         /// </param>
         /// <param name="position0">
-        /// The position 0. 
+        ///     The position 0.
         /// </param>
         public DimensionCore(
-            Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.TimeDimensionType dimension, 
+            Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.TimeDimensionType dimension, 
             IDimensionList parent, 
             int position0)
             : base(
@@ -413,15 +381,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             this.ValidateDimension();
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the concept role.
+        ///     Gets the concept role.
         /// </summary>
         public virtual IList<ICrossReference> ConceptRole
         {
@@ -432,7 +393,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   Gets a value indicating whether frequency dimension.
+        ///     Gets a value indicating whether frequency dimension.
         /// </summary>
         public virtual bool FrequencyDimension
         {
@@ -448,7 +409,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   Gets a value indicating whether measure dimension.
+        ///     Gets a value indicating whether measure dimension.
         /// </summary>
         public virtual bool MeasureDimension
         {
@@ -459,7 +420,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   Gets the position.
+        ///     Gets the position.
         /// </summary>
         public virtual int Position
         {
@@ -470,7 +431,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   Gets a value indicating whether time dimension.
+        ///     Gets a value indicating whether time dimension.
         /// </summary>
         public virtual bool TimeDimension
         {
@@ -480,21 +441,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The compare to.
+        ///     The compare to.
         /// </summary>
         /// <param name="other">
-        /// The other. 
+        ///     The other.
         /// </param>
         /// <returns>
-        /// The <see cref="int"/> . 
+        ///     The <see cref="int" /> .
         /// </returns>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public virtual int CompareTo(IDimension other)
         {
@@ -503,8 +460,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 if (!other.Equals(this))
                 {
                     throw new SdmxSemmanticException(
-                        "Two dimensions (" + this.Id + " & " + other.Id + ") can not share the same dimension position : "
-                        + this.Position);
+                        "Two dimensions (" + this.Id + " & " + other.Id
+                        + ") can not share the same dimension position : " + this.Position);
                 }
             }
 
@@ -512,18 +469,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
+
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IDimension)sdmxObject;
@@ -553,18 +514,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             return false;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// The get parent ids.
+        ///     The get parent ids.
         /// </summary>
         /// <param name="includeDifferentTypes">
-        /// The include different types. 
+        ///     The include different types.
         /// </param>
         /// <returns>
-        /// The <see cref="IList{T}"/> . 
+        ///     The <see cref="IList{T}" /> .
         /// </returns>
         protected internal override IList<string> GetParentIds(bool includeDifferentTypes)
         {
@@ -574,15 +531,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// Returns concept scheme version. It tries to detect various conventions
+        ///     Returns concept scheme version. It tries to detect various conventions
         /// </summary>
         /// <param name="dimension">
-        /// The dimension.
+        ///     The dimension.
         /// </param>
         /// <returns>
-        /// The concept scheme version; otherwise null
+        ///     The concept scheme version; otherwise null
         /// </returns>
-        private static string GetConceptSchemeVersion(Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.TimeDimensionType dimension)
+        private static string GetConceptSchemeVersion(
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.TimeDimensionType dimension)
         {
             if (!string.IsNullOrWhiteSpace(dimension.conceptVersion))
             {
@@ -604,15 +562,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// Returns concept scheme version. It tries to detect various conventions
+        ///     Returns concept scheme version. It tries to detect various conventions
         /// </summary>
         /// <param name="dimension">
-        /// The dimension.
+        ///     The dimension.
         /// </param>
         /// <returns>
-        /// The concept scheme version; otherwise null
+        ///     The concept scheme version; otherwise null
         /// </returns>
-        private static string GetConceptSchemeVersion(Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.DimensionType dimension)
+        private static string GetConceptSchemeVersion(
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.DimensionType dimension)
         {
             if (!string.IsNullOrWhiteSpace(dimension.conceptVersion))
             {
@@ -634,7 +593,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   The validate dimension.
+        ///     Return the specified <paramref name="dimension" /> type.
+        /// </summary>
+        /// <param name="dimension">
+        ///     The dimension.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="SdmxStructureType" />.
+        /// </returns>
+        private static SdmxStructureType GetDimensionType(
+            Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.DimensionType dimension)
+        {
+            return
+                SdmxStructureType.GetFromEnum(
+                    dimension.isMeasureDimension
+                        ? SdmxStructureEnumType.MeasureDimension
+                        : SdmxStructureEnumType.Dimension);
+        }
+
+        /// <summary>
+        ///     The validate dimension.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void ValidateDimension()
@@ -681,14 +659,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 if (this.Id.Equals(DimensionObject.TimeDimensionFixedId))
                 {
                     throw new SdmxSemmanticException(
-                        "Only the Time Dimensions can have the id: "
-                        + DimensionObject.TimeDimensionFixedId);
+                        "Only the Time Dimensions can have the id: " + DimensionObject.TimeDimensionFixedId);
                 }
             }
 
             if (this.measureDimension)
             {
-                base.StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MeasureDimension);
+                this.StructureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MeasureDimension);
 
                 if (this.Representation == null || this.Representation.Representation == null)
                 {
@@ -717,6 +694,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS              //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

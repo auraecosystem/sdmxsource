@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="ObservationImpl.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
@@ -40,83 +31,82 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///   The observation impl.
+    ///     The observation impl.
     /// </summary>
     public class ObservationImpl : IObservation
     {
-        #region Fields
-
-        private IKeyable _seriesKey;
-
         /// <summary>
-        ///   The attribute map.
+        ///     The _annotations.
         /// </summary>
-        private readonly IDictionary<string, IKeyValue> attributeMap = new Dictionary<string, IKeyValue>(StringComparer.Ordinal);
+        private readonly IList<IAnnotation> annotations = new List<IAnnotation>();
 
         /// <summary>
-        ///   The attributes.
+        ///     The attribute map.
+        /// </summary>
+        private readonly IDictionary<string, IKeyValue> attributeMap =
+            new Dictionary<string, IKeyValue>(StringComparer.Ordinal);
+
+        /// <summary>
+        ///     The attributes.
         /// </summary>
         private readonly IList<IKeyValue> attributes = new List<IKeyValue>();
 
         /// <summary>
-        ///   The cross section value.
+        ///     The cross section value.
         /// </summary>
         private readonly IKeyValue crossSectionValue;
 
         /// <summary>
-        ///   The is cross section.
+        ///     The is cross section.
         /// </summary>
         private readonly bool isCrossSection;
 
         /// <summary>
-        ///   The obs time.
+        ///     The obs time.
         /// </summary>
         private readonly string obsTime;
 
         /// <summary>
-        ///   The obs value.
+        ///     The obs value.
         /// </summary>
         private readonly string obsValue;
 
+        private readonly IKeyable _seriesKey;
+
         /// <summary>
-        ///   The date.
+        ///     The date.
         /// </summary>
         private DateTime? date;
 
         /// <summary>
-        ///   The time format.
+        ///     The time format.
         /// </summary>
         private TimeFormat timeFormat;
 
         /// <summary>
-        ///   The _annotations.
-        /// </summary>
-        private readonly IList<IAnnotation> annotations = new List<IAnnotation>();
-
-        #endregion
-
-        #region Constructors and Destructors
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ObservationImpl"/> class.
+        ///     Initializes a new instance of the <see cref="ObservationImpl" /> class.
         /// </summary>
         /// <param name="obsTime">
-        /// The obs time 0. 
+        ///     The obs time 0.
         /// </param>
         /// <param name="obsValue">
-        /// The obs value 1. 
+        ///     The obs value 1.
         /// </param>
         /// <param name="attributes">
-        /// The attributes 2. 
+        ///     The attributes 2.
         /// </param>
         /// <param name="crossSectionValue">
-        /// The cross section value 3. 
+        ///     The cross section value 3.
         /// </param>
         /// <param name="annotations">
-        /// The cross section value 3. 
+        ///     The cross section value 3.
         /// </param>
-        public ObservationImpl(IKeyable seriesKey,
-            string obsTime, string obsValue, IList<IKeyValue> attributes, IKeyValue crossSectionValue, 
+        public ObservationImpl(
+            IKeyable seriesKey, 
+            string obsTime, 
+            string obsValue, 
+            IList<IKeyValue> attributes, 
+            IKeyValue crossSectionValue, 
             params IAnnotation[] annotations)
         {
             this._seriesKey = seriesKey;
@@ -124,7 +114,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             this.obsTime = obsTime;
 
             if (seriesKey == null)
+            {
                 throw new ArgumentException("Series Key can not be null");
+            }
 
             if (attributes != null)
             {
@@ -136,32 +128,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 }
             }
 
-            if(annotations != null) 
+            if (annotations != null)
             {
-			   foreach(IAnnotation currentAnnotation in annotations)
-               {
-				  this.annotations.Add(currentAnnotation);
-			   }
-		    }
+                foreach (IAnnotation currentAnnotation in annotations)
+                {
+                    this.annotations.Add(currentAnnotation);
+                }
+            }
 
             this.crossSectionValue = crossSectionValue;
             this.isCrossSection = crossSectionValue != null;
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ObservationImpl"/> class.
+        ///     Initializes a new instance of the <see cref="ObservationImpl" /> class.
         /// </summary>
         /// <param name="obsTime">
-        /// The obs time 0. 
+        ///     The obs time 0.
         /// </param>
         /// <param name="obsValue">
-        /// The obs value 1. 
+        ///     The obs value 1.
         /// </param>
         /// <param name="attributes">
-        /// The attributes 2. 
+        ///     The attributes 2.
         /// </param>
-        public ObservationImpl(IKeyable seriesKey, string obsTime, string obsValue, IList<IKeyValue> attributes
-            ,params IAnnotation[] annotations)
+        public ObservationImpl(
+            IKeyable seriesKey, 
+            string obsTime, 
+            string obsValue, 
+            IList<IKeyValue> attributes, 
+            params IAnnotation[] annotations)
         {
             this.obsValue = obsValue;
             this._seriesKey = seriesKey;
@@ -170,6 +166,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             {
                 throw new ArgumentException("Series Key can not be null");
             }
+
             if (!ObjectUtil.ValidString(obsTime))
             {
                 if (seriesKey.TimeSeries)
@@ -177,11 +174,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                     throw new ArgumentException(
                         "Observation for Key '" + seriesKey + "' does not specify the observation time");
                 }
+
                 throw new ArgumentException(
                     "Observation for Key '" + seriesKey + "' does not specify the observation concept: "
                     + seriesKey.CrossSectionConcept);
             }
-       
+
             this.obsTime = obsTime;
             if (attributes != null)
             {
@@ -192,22 +190,30 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 }
             }
 
-            if(annotations != null)
+            if (annotations != null)
             {
-			  foreach(IAnnotation currentAnnotation in annotations) 
-              {
-				 this.annotations.Add(currentAnnotation);
-			  }
-	 	    }
+                foreach (IAnnotation currentAnnotation in annotations)
+                {
+                    this.annotations.Add(currentAnnotation);
+                }
+            }
+
             this.isCrossSection = false;
         }
 
-        #endregion
-
-        #region Public Properties
+        /// <summary>
+        ///     Gets a value indicating annotations.
+        /// </summary>
+        public virtual IList<IAnnotation> Annotations
+        {
+            get
+            {
+                return new List<IAnnotation>(annotations);
+            }
+        }
 
         /// <summary>
-        ///   Gets the attributes.
+        ///     Gets the attributes.
         /// </summary>
         public virtual IList<IKeyValue> Attributes
         {
@@ -218,26 +224,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        ///   Gets a value indicating annotations.
-        /// </summary>
-        public virtual IList<IAnnotation> Annotations
-        {
-            get
-            {
-                return new List<IAnnotation>(annotations);
-            }
-        }
-
-        public virtual IKeyable SeriesKey
-        {
-            get
-            {
-                return _seriesKey;
-            }
-        }
-
-        /// <summary>
-        ///   Gets a value indicating whether cross section.
+        ///     Gets a value indicating whether cross section.
         /// </summary>
         public virtual bool CrossSection
         {
@@ -248,7 +235,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        ///   Gets the cross sectional value.
+        ///     Gets the cross sectional value.
         /// </summary>
         public virtual IKeyValue CrossSectionalValue
         {
@@ -259,7 +246,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        ///   Gets the obs as time date.
+        ///     Gets the obs as time date.
         /// </summary>
         public virtual DateTime? ObsAsTimeDate
         {
@@ -270,12 +257,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                     return null;
                 }
 
-                return this.date ?? (this.date = DateUtil.FormatDate(this.obsTime, true)); //TODO: Copy paste
+                return this.date ?? (this.date = DateUtil.FormatDate(this.obsTime, true)); // TODO: Copy paste
             }
         }
 
         /// <summary>
-        ///   Gets the obs time.
+        ///     Gets the observation value.
+        /// </summary>
+        public virtual string ObservationValue
+        {
+            get
+            {
+                return this.obsValue;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the obs time.
         /// </summary>
         public virtual string ObsTime
         {
@@ -286,7 +284,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        ///   Gets the obs time format.
+        ///     Gets the obs time format.
         /// </summary>
         public virtual TimeFormat ObsTimeFormat
         {
@@ -301,29 +299,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             }
         }
 
-        /// <summary>
-        ///   Gets the observation value.
-        /// </summary>
-        public virtual string ObservationValue
+        public virtual IKeyable SeriesKey
         {
             get
             {
-                return this.obsValue;
+                return _seriesKey;
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The compare to.
+        ///     The compare to.
         /// </summary>
         /// <param name="other">
-        /// The other. 
+        ///     The other.
         /// </param>
         /// <returns>
-        /// The <see cref="int"/> . 
+        ///     The <see cref="int" /> .
         /// </returns>
         public virtual int CompareTo(IObservation other)
         {
@@ -356,22 +347,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             return -1;
         }
 
+        public override bool Equals(object obj)
+        {
+            return obj.ToString().Equals(this.ToString());
+        }
+
         /// <summary>
-        /// The get attribute.
+        ///     The get attribute.
         /// </summary>
         /// <param name="concept">
-        /// The concept. 
+        ///     The concept.
         /// </param>
         /// <returns>
-        /// The <see cref="IKeyValue"/> . 
+        ///     The <see cref="IKeyValue" /> .
         /// </returns>
         public virtual IKeyValue GetAttribute(string concept)
         {
             return this.attributeMap[concept];
         }
 
+        public override int GetHashCode()
+        {
+            return this.ToString().GetHashCode();
+        }
+
         /// <summary>
-        ///   The to string.
+        ///     The to string.
         /// </summary>
         /// <returns> The <see cref="string" /> . </returns>
         public override string ToString()
@@ -393,16 +394,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
 
             return "Obs " + this.obsTime + " = " + this.obsValue + " - Attributes : " + sb;
         }
-
-        public override int GetHashCode()
-        {
-            return this.ToString().GetHashCode();
-        }
-        public override bool Equals(object obj)
-        {
-            return obj.ToString().Equals(this.ToString());
-        }
-
-        #endregion
     }
 }

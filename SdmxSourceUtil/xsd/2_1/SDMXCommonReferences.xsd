@@ -2593,7 +2593,7 @@
 	
 	<xs:complexType name="DataStructureEnumerationSchemeReferenceType">
 		<xs:annotation>
-			<xs:documentation>DataStructureEnumerationSchemeReferenceType is a type for referencing any type of item scheme that is allowable as the enumeration of the representation of a data structure definition component. It consists of a URN and/or a complete set of reference fields.</xs:documentation>
+			<xs:documentation>DataStructureEnumerationSchemeReferenceType is a type for referencing any type of item scheme that is allowable as The enumeration of the representation of a data structure definition component. It consists of a URN and/or a complete set of reference fields.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:restriction base="ItemSchemeReferenceType">
@@ -2610,7 +2610,7 @@
 	
 	<xs:complexType name="DataStructureEnumerationSchemeRefType">
 		<xs:annotation>
-			<xs:documentation>DataStructureEnumerationSchemeRefType contains the reference fields for referencing any item scheme that is allowable as the enumeration of the representation of a data structure definition component.</xs:documentation>
+			<xs:documentation>DataStructureEnumerationSchemeRefType contains the reference fields for referencing any item scheme that is allowable as The enumeration of the representation of a data structure definition component.</xs:documentation>
 		</xs:annotation>
 		<xs:complexContent>
 			<xs:restriction base="ItemSchemeRefType">

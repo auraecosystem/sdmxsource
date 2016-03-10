@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="GenericDataReaderEngine.cs" company="EUROSTAT">
-//   Date Created : 2014-06-30
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxDataParser.
-// 
-//     SdmxDataParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxDataParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxDataParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
@@ -52,73 +43,71 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
     using Org.Sdmxsource.Sdmx.Util.Xml;
 
     /// <summary>
-    /// The generic data reader engine.
+    ///     The generic data reader engine.
     /// </summary>
     public class GenericDataReaderEngine : AbstractSdmxDataReaderEngine
     {
-        #region Fields
-
         /// <summary>
         ///     The attributes on dataset node
         /// </summary>
-        private IDictionary<string, string> _attributesOnDatasetNode = new Dictionary<string, string>(StringComparer.Ordinal);
-
-        #endregion
-
-        #region Constructors and Destructors
+        private IDictionary<string, string> _attributesOnDatasetNode =
+            new Dictionary<string, string>(StringComparer.Ordinal);
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="GenericDataReaderEngine"/> class.
+        ///     Initializes a new instance of the <see cref="GenericDataReaderEngine" /> class.
         /// </summary>
         /// <param name="dataLocation">
-        /// The data Location.
+        ///     The data Location.
         /// </param>
         /// <param name="defaultDataflow">
-        /// The default Dataflow. (Optional)
+        ///     The default Dataflow. (Optional)
         /// </param>
         /// <param name="defaultDsd">
-        /// The default DSD. The default DSD to use.
+        ///     The default DSD. The default DSD to use.
         /// </param>
         /// <exception cref="System.ArgumentException">
-        /// AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a
+        ///     AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a
         ///     IDataStructureObject to be able to interpret the structures
         /// </exception>
-        public GenericDataReaderEngine(IReadableDataLocation dataLocation, IDataflowObject defaultDataflow, IDataStructureObject defaultDsd)
+        public GenericDataReaderEngine(
+            IReadableDataLocation dataLocation, 
+            IDataflowObject defaultDataflow, 
+            IDataStructureObject defaultDsd)
             : this(dataLocation, null, defaultDataflow, defaultDsd)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="GenericDataReaderEngine"/> class.
+        ///     Initializes a new instance of the <see cref="GenericDataReaderEngine" /> class.
         /// </summary>
         /// <param name="dataLocation">
-        /// The data Location.
+        ///     The data Location.
         /// </param>
         /// <param name="objectRetrieval">
-        /// The SDMX Object Retrieval. giving the ability to retrieve DSDs for the datasets this
+        ///     The SDMX Object Retrieval. giving the ability to retrieve DSDs for the datasets this
         ///     reader engine is reading.  This can be null if there is only one relevant DSD - in which case the
-        ///     <paramref name="defaultDsd"/> should be provided.
+        ///     <paramref name="defaultDsd" /> should be provided.
         /// </param>
         /// <param name="defaultDataflow">
-        /// The default Dataflow. (Optional)
+        ///     The default Dataflow. (Optional)
         /// </param>
         /// <param name="defaultDsd">
-        /// The default DSD. The default DSD to use if the <paramref name="objectRetrieval"/> is null, or
+        ///     The default DSD. The default DSD to use if the <paramref name="objectRetrieval" /> is null, or
         ///     if the bean retrieval does not return the DSD for the given dataset.
         /// </param>
         /// <exception cref="System.ArgumentException">
-        /// AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a
+        ///     AbstractDataReaderEngine expects either a ISdmxObjectRetrievalManager or a
         ///     IDataStructureObject to be able to interpret the structures
         /// </exception>
-        public GenericDataReaderEngine(IReadableDataLocation dataLocation, ISdmxObjectRetrievalManager objectRetrieval, IDataflowObject defaultDataflow, IDataStructureObject defaultDsd)
+        public GenericDataReaderEngine(
+            IReadableDataLocation dataLocation, 
+            ISdmxObjectRetrievalManager objectRetrieval, 
+            IDataflowObject defaultDataflow, 
+            IDataStructureObject defaultDsd)
             : base(dataLocation, objectRetrieval, defaultDataflow, defaultDsd)
         {
             this.Reset();
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the attributes available for the current dataset
@@ -142,10 +131,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
         ///     Creates a copy of this data reader engine, the copy is another iterator over the same source data
         /// </summary>
@@ -154,21 +139,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         public override IDataReaderEngine CreateCopy()
         {
-            return new GenericDataReaderEngine(this.DataLocation, this.ObjectRetrieval, this.CurrentDataflowInternal, this.CurrentDsdInternal);
+            return new GenericDataReaderEngine(
+                this.DataLocation, 
+                this.ObjectRetrieval, 
+                this.CurrentDataflowInternal, 
+                this.CurrentDsdInternal);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Move to the next OBS.
+        ///     Move to the next OBS.
         /// </summary>
         /// <param name="includeObs">
-        /// if set to <c>true</c> [include OBS].
+        ///     if set to <c>true</c> [include OBS].
         /// </param>
         /// <returns>
-        /// True if it successfully moves to the next OBS; otherwise false;
+        ///     True if it successfully moves to the next OBS; otherwise false;
         /// </returns>
         protected override bool Next(bool includeObs)
         {
@@ -190,7 +175,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                                 this._attributesOnDatasetNode = new Dictionary<string, string>(StringComparer.Ordinal);
                                 this.DatasetHeader = new DatasetHeaderCore(this.Parser, this.Header);
                                 string dsdId = this.ProcessDatasetNode();
-                                IDatasetStructureReference dataStructureReference = this.DatasetHeader.DataStructureReference;
+                                IDatasetStructureReference dataStructureReference =
+                                    this.DatasetHeader.DataStructureReference;
                                 IStructureReference structureReference = null;
                                 string id = null;
                                 Uri serviceUrl = null;
@@ -213,12 +199,22 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                                     }
                                     else
                                     {
-                                        structureReference = new StructureReferenceImpl(null, dsdId, MaintainableObject.DefaultVersion, SdmxStructureEnumType.Dsd);
+                                        structureReference = new StructureReferenceImpl(
+                                            null, 
+                                            dsdId, 
+                                            MaintainableObject.DefaultVersion, 
+                                            SdmxStructureEnumType.Dsd);
                                     }
                                 }
 
-                                dataStructureReference = new DatasetStructureReferenceCore(id, structureReference, serviceUrl, structureUrl, dimensionAtObservation);
-                                this.DatasetHeader = this.DatasetHeader.ModifyDataStructureReference(dataStructureReference);
+                                dataStructureReference = new DatasetStructureReferenceCore(
+                                    id, 
+                                    structureReference, 
+                                    serviceUrl, 
+                                    structureUrl, 
+                                    dimensionAtObservation);
+                                this.DatasetHeader =
+                                    this.DatasetHeader.ModifyDataStructureReference(dataStructureReference);
                                 return true;
                             case ElementNameTable.Series:
                                 StaxUtil.SkipToEndNode(this.RunAheadParser, ElementNameTable.SeriesKey.FastToString());
@@ -232,7 +228,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                                 this.GroupId = this.Parser.GetAttribute(AttributeNameTable.type);
                                 return true;
                             case ElementNameTable.Obs:
-                                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Observation)
+                                if (this.DatasetPositionInternal == Api.Constants.DatasetPosition.Series
+                                    || this.DatasetPositionInternal == Api.Constants.DatasetPosition.Observation)
                                 {
                                     if (includeObs)
                                     {
@@ -309,13 +306,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// Processes the OBS node.
+        ///     Processes the OBS node.
         /// </summary>
         /// <param name="parser">
-        /// The parser.
+        ///     The parser.
         /// </param>
         /// <returns>
-        /// The <see cref="IObservation"/>.
+        ///     The <see cref="IObservation" />.
         /// </returns>
         protected override IObservation ProcessObsNode(XmlReader parser)
         {
@@ -372,11 +369,19 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 if (obsDimension == null)
                 {
                     throw new SdmxSemmanticException(
-                        string.Format("Error while processing observation for series '{0}' , missing required cross sectional concept value '{1}'", this.CurrentKey, this.CrossSectionConcept));
+                        string.Format(
+                            "Error while processing observation for series '{0}' , missing required cross sectional concept value '{1}'", 
+                            this.CurrentKey, 
+                            this.CrossSectionConcept));
                 }
 
                 IKeyValue crossSection = new KeyValueImpl(obsDimension, this.CrossSectionConcept);
-                return new ObservationImpl(this.CurrentKeyValue, this.CurrentKeyValue.ObsTime, obsValue, attributes, crossSection);
+                return new ObservationImpl(
+                    this.CurrentKeyValue, 
+                    this.CurrentKeyValue.ObsTime, 
+                    obsValue, 
+                    attributes, 
+                    crossSection);
             }
             catch (SdmxException)
             {
@@ -401,7 +406,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         /// </returns>
         protected override IKeyable ProcessSeriesNode()
         {
-            IList<IKeyValue> key = this.GetKeyValues(this.NoSeries ? ElementNameTable.ObsKey : ElementNameTable.SeriesKey);
+            IList<IKeyValue> key =
+                this.GetKeyValues(this.NoSeries ? ElementNameTable.ObsKey : ElementNameTable.SeriesKey);
             IList<IKeyValue> attributes = null;
             TimeFormat timeFormat = null;
             string obsValue = null;
@@ -530,13 +536,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        /// The get key values.
+        ///     The get key values.
         /// </summary>
         /// <param name="endElement">
-        /// The end element.
+        ///     The end element.
         /// </param>
         /// <returns>
-        /// The <see cref="IList{IKeyValue}"/>.
+        ///     The <see cref="IList{IKeyValue}" />.
         /// </returns>
         private IList<IKeyValue> GetKeyValues(ElementNameTable endElement)
         {
@@ -554,11 +560,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                                 string componentVal = this.Parser.GetAttribute(AttributeNameTable.value);
                                 if (this.IsTwoPointOne)
                                 {
-                                    returnList.Add(new KeyValueImpl(componentVal, this.Parser.GetAttribute(AttributeNameTable.id)));
+                                    returnList.Add(
+                                        new KeyValueImpl(componentVal, this.Parser.GetAttribute(AttributeNameTable.id)));
                                 }
                                 else
                                 {
-                                    string componentId = this.GetComponentId(this.Parser.GetAttribute(AttributeNameTable.concept));
+                                    string componentId =
+                                        this.GetComponentId(this.Parser.GetAttribute(AttributeNameTable.concept));
                                     returnList.Add(new KeyValueImpl(componentVal, componentId));
                                 }
                             }
@@ -633,7 +641,5 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
 
             return null;
         }
-
-        #endregion
     }
 }

@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="AgencyMetadataImpl.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxSourceUtil.
-// 
-//     SdmxSourceUtil is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxSourceUtil is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
@@ -36,29 +27,23 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
 
     /// <summary>
-    /// The agency metadata impl.
+    ///     The agency metadata impl.
     /// </summary>
     [Serializable]
     public class AgencyMetadataImpl : IAgencyMetadata
     {
-        #region Fields
-
         /// <summary>
-        /// The _structure map.
+        ///     The _structure map.
         /// </summary>
         private readonly IDictionary<SdmxStructureEnumType, int> _structureMap;
 
         /// <summary>
-        /// The _agency id.
+        ///     The _agency id.
         /// </summary>
         private string _agencyId;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="AgencyMetadataImpl"/> class.
+        ///     Initializes a new instance of the <see cref="AgencyMetadataImpl" /> class.
         /// </summary>
         public AgencyMetadataImpl()
         {
@@ -66,29 +51,36 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="AgencyMetadataImpl"/> class.
+        ///     Initializes a new instance of the <see cref="AgencyMetadataImpl" /> class.
         /// </summary>
         /// <param name="agencyId">
-        /// The agency id.
+        ///     The agency id.
         /// </param>
         /// <param name="objects">
-        /// The objects.
+        ///     The objects.
         /// </param>
         public AgencyMetadataImpl(string agencyId, ISdmxObjects objects)
         {
             this._structureMap = new Dictionary<SdmxStructureEnumType, int>();
             this._agencyId = agencyId;
-            this._structureMap.Add(SdmxStructureEnumType.AgencyScheme, objects.GetAgenciesScheme(agencyId) == null ? 0 : 1);
             this._structureMap.Add(
-                SdmxStructureEnumType.AttachmentConstraint, objects.GetAttachmentConstraints(agencyId).Count);
+                SdmxStructureEnumType.AgencyScheme, 
+                objects.GetAgenciesScheme(agencyId) == null ? 0 : 1);
             this._structureMap.Add(
-                SdmxStructureEnumType.ContentConstraint, objects.GetContentConstraintObjects(agencyId).Count);
+                SdmxStructureEnumType.AttachmentConstraint, 
+                objects.GetAttachmentConstraints(agencyId).Count);
             this._structureMap.Add(
-                SdmxStructureEnumType.DataProviderScheme, objects.GetDataProviderScheme(agencyId) == null ? 0 : 1);
+                SdmxStructureEnumType.ContentConstraint, 
+                objects.GetContentConstraintObjects(agencyId).Count);
             this._structureMap.Add(
-                SdmxStructureEnumType.DataConsumerScheme, objects.GetDataConsumerScheme(agencyId) == null ? 0 : 1);
+                SdmxStructureEnumType.DataProviderScheme, 
+                objects.GetDataProviderScheme(agencyId) == null ? 0 : 1);
             this._structureMap.Add(
-                SdmxStructureEnumType.OrganisationUnitScheme, objects.GetOrganisationUnitSchemes(agencyId).Count);
+                SdmxStructureEnumType.DataConsumerScheme, 
+                objects.GetDataConsumerScheme(agencyId) == null ? 0 : 1);
+            this._structureMap.Add(
+                SdmxStructureEnumType.OrganisationUnitScheme, 
+                objects.GetOrganisationUnitSchemes(agencyId).Count);
             this._structureMap.Add(SdmxStructureEnumType.Categorisation, objects.GetCategorisations(agencyId).Count);
             this._structureMap.Add(SdmxStructureEnumType.Dataflow, objects.GetDataflows(agencyId).Count);
             this._structureMap.Add(SdmxStructureEnumType.MetadataFlow, objects.GetMetadataflows(agencyId).Count);
@@ -96,23 +88,22 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             this._structureMap.Add(SdmxStructureEnumType.ConceptScheme, objects.GetConceptSchemes(agencyId).Count);
             this._structureMap.Add(SdmxStructureEnumType.CodeList, objects.GetCodelists(agencyId).Count);
             this._structureMap.Add(
-                SdmxStructureEnumType.HierarchicalCodelist, objects.GetHierarchicalCodelists(agencyId).Count);
+                SdmxStructureEnumType.HierarchicalCodelist, 
+                objects.GetHierarchicalCodelists(agencyId).Count);
             this._structureMap.Add(SdmxStructureEnumType.Msd, objects.GetMetadataStructures(agencyId).Count);
             this._structureMap.Add(SdmxStructureEnumType.Dsd, objects.GetDataStructures(agencyId).Count);
             this._structureMap.Add(SdmxStructureEnumType.Process, objects.GetProcesses(agencyId).Count);
             this._structureMap.Add(
-                SdmxStructureEnumType.ReportingTaxonomy, objects.GetReportingTaxonomys(agencyId).Count);
+                SdmxStructureEnumType.ReportingTaxonomy, 
+                objects.GetReportingTaxonomys(agencyId).Count);
             this._structureMap.Add(SdmxStructureEnumType.StructureSet, objects.GetStructureSets(agencyId).Count);
             this._structureMap.Add(
-                SdmxStructureEnumType.ProvisionAgreement, objects.GetProvisionAgreements(agencyId).Count);
+                SdmxStructureEnumType.ProvisionAgreement, 
+                objects.GetProvisionAgreements(agencyId).Count);
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        /// Gets or sets the agency id.
+        ///     Gets or sets the agency id.
         /// </summary>
         public string AgencyId
         {
@@ -128,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets or sets the number agency schemes.
+        ///     Gets or sets the number agency schemes.
         /// </summary>
         public int NumberAgencySchemes
         {
@@ -144,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets or sets the number attachment constraint.
+        ///     Gets or sets the number attachment constraint.
         /// </summary>
         public int NumberAttachmentConstraint
         {
@@ -160,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets or sets the number categorisations.
+        ///     Gets or sets the number categorisations.
         /// </summary>
         public int NumberCategorisations
         {
@@ -176,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets or sets the number category schemes.
+        ///     Gets or sets the number category schemes.
         /// </summary>
         public int NumberCategorySchemes
         {
@@ -192,7 +183,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets or sets the number codelists.
+        ///     Gets or sets the number codelists.
         /// </summary>
         public int NumberCodelists
         {
@@ -208,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets or sets the number concept schemes.
+        ///     Gets or sets the number concept schemes.
         /// </summary>
         public int NumberConceptSchemes
         {
@@ -224,7 +215,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets or sets the number content constraint bean.
+        ///     Gets or sets the number content constraint bean.
         /// </summary>
         public int NumberContentConstraintObject
         {
@@ -240,7 +231,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets or sets the number data consumer schemes.
+        ///     Gets or sets the number data consumer schemes.
         /// </summary>
         public int NumberDataConsumerSchemes
         {
@@ -256,39 +247,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets or sets the number data provider schemes.
-        /// </summary>
-        public int NumberDataProviderSchemes
-        {
-            get
-            {
-                return this._structureMap[SdmxStructureEnumType.DataProviderScheme];
-            }
-
-            set
-            {
-                this._structureMap.Add(SdmxStructureEnumType.DataProviderScheme, value);
-            }
-        }
-
-        /// <summary>
-        /// Gets or sets the number data structures.
-        /// </summary>
-        public int NumberDataStructures
-        {
-            get
-            {
-                return this._structureMap[SdmxStructureEnumType.Dsd];
-            }
-
-            set
-            {
-                this._structureMap.Add(SdmxStructureEnumType.Dsd, value);
-            }
-        }
-
-        /// <summary>
-        /// Gets or sets the number dataflows.
+        ///     Gets or sets the number dataflows.
         /// </summary>
         public int NumberDataflows
         {
@@ -304,7 +263,39 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets or sets the number hierarchical codelists.
+        ///     Gets or sets the number data provider schemes.
+        /// </summary>
+        public int NumberDataProviderSchemes
+        {
+            get
+            {
+                return this._structureMap[SdmxStructureEnumType.DataProviderScheme];
+            }
+
+            set
+            {
+                this._structureMap.Add(SdmxStructureEnumType.DataProviderScheme, value);
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the number data structures.
+        /// </summary>
+        public int NumberDataStructures
+        {
+            get
+            {
+                return this._structureMap[SdmxStructureEnumType.Dsd];
+            }
+
+            set
+            {
+                this._structureMap.Add(SdmxStructureEnumType.Dsd, value);
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the number hierarchical codelists.
         /// </summary>
         public int NumberHierarchicalCodelists
         {
@@ -320,7 +311,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets the number maintainables.
+        ///     Gets the number maintainables.
         /// </summary>
         public int NumberMaintainables
         {
@@ -343,23 +334,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets or sets the number metadata structure definitions.
-        /// </summary>
-        public int NumberMetadataStructureDefinitions
-        {
-            get
-            {
-                return this._structureMap[SdmxStructureEnumType.Msd];
-            }
-
-            set
-            {
-                this._structureMap.Add(SdmxStructureEnumType.Msd, value);
-            }
-        }
-
-        /// <summary>
-        /// Gets or sets the number metadataflows.
+        ///     Gets or sets the number metadataflows.
         /// </summary>
         public int NumberMetadataflows
         {
@@ -375,7 +350,23 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets or sets the number organisation unit schemes.
+        ///     Gets or sets the number metadata structure definitions.
+        /// </summary>
+        public int NumberMetadataStructureDefinitions
+        {
+            get
+            {
+                return this._structureMap[SdmxStructureEnumType.Msd];
+            }
+
+            set
+            {
+                this._structureMap.Add(SdmxStructureEnumType.Msd, value);
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the number organisation unit schemes.
         /// </summary>
         public int NumberOrganisationUnitSchemes
         {
@@ -391,7 +382,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets or sets the number processes.
+        ///     Gets or sets the number processes.
         /// </summary>
         public int NumberProcesses
         {
@@ -407,7 +398,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets or sets the number provisions.
+        ///     Gets or sets the number provisions.
         /// </summary>
         public int NumberProvisions
         {
@@ -423,7 +414,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets or sets the number reporting taxonomies.
+        ///     Gets or sets the number reporting taxonomies.
         /// </summary>
         public int NumberReportingTaxonomies
         {
@@ -439,7 +430,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// Gets or sets the number structure sets.
+        ///     Gets or sets the number structure sets.
         /// </summary>
         public int NumberStructureSets
         {
@@ -454,18 +445,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The get number of maintainables.
+        ///     The get number of maintainables.
         /// </summary>
         /// <param name="structureType">
-        /// The structure type.
+        ///     The structure type.
         /// </param>
         /// <returns>
-        /// The <see cref="int"/>.
+        ///     The <see cref="int" />.
         /// </returns>
         public int GetNumberOfMaintainables(SdmxStructureEnumType structureType)
         {
@@ -478,7 +465,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        /// 
         /// </summary>
         /// <param name="structureType"></param>
         /// <param name="num"></param>
@@ -486,7 +472,5 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             this._structureMap.Add(structureType, num);
         }
-
-        #endregion
     }
 }

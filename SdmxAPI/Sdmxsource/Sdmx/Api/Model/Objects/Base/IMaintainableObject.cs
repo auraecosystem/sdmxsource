@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="IMaintainableObject.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
@@ -40,7 +31,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     #endregion
 
     /// <summary>
-    ///     A IMaintainableObject is a top level Object (contains no parents), it has a reference to an Agency <c>getAgencyId()</c>
+    ///     A IMaintainableObject is a top level Object (contains no parents), it has a reference to an Agency
+    ///     <c>getAgencyId()</c>
     ///     and has a <b>mandatory id</b> and a <b>mandatory version</b>, defaulting to 1.0.
     ///     <p />
     ///     The unique identifier of a maintainable artefact is the AgencyId, Id and Version.
@@ -50,8 +42,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
     /// </summary>
     public interface IMaintainableObject : INameableObject, IComparable<IMaintainableObject>
     {
-        #region Public Properties
-
         /// <summary>
         ///     Gets the agency id that is responsible for maintaining this maintainable artifact
         /// </summary>
@@ -66,6 +56,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         ISdmxDate EndDate { get; }
 
         /// <summary>
+        ///     Gets TERTIARY_BOOL.TRUE if this maintainable artifact is externally referenced
+        /// </summary>
+        TertiaryBool IsExternalReference { get; }
+
+        /// <summary>
+        ///     Gets TERTIARY_BOOL.TRUE if the structure is marked as final, meaning the structure can not be modified
+        /// </summary>
+        TertiaryBool IsFinal { get; }
+
+        /// <summary>
         ///     Gets a representation of itself in a Object which can be modified, modifications to the mutable Object
         ///     are not reflected in the instance of the IMaintainableObject.
         /// </summary>
@@ -73,7 +73,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         IMaintainableMutableObject MutableInstance { get; }
 
         /// <summary>
-        ///     Gets the serviceURL attribute indicates the Uri of an SDMX SOAP web service from which the details of the object can be retrieved.
+        ///     Gets the serviceURL attribute indicates the Uri of an SDMX SOAP web service from which the details of the object
+        ///     can be retrieved.
         ///     Note that this can be a registry or and SDMX structural metadata repository,
         ///     as they both implement that same web service interface.
         ///     Optional.
@@ -106,36 +107,21 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
         string Version { get; }
 
         /// <summary>
-        ///     Gets TERTIARY_BOOL.TRUE if the structure is marked as final, meaning the structure can not be modified
-        /// </summary>
-        TertiaryBool IsFinal { get; }
-
-        /// <summary>
-        ///     Gets TERTIARY_BOOL.TRUE if this maintainable artifact is externally referenced
-        /// </summary>
-        TertiaryBool IsExternalReference { get; }
-
-        #endregion
-
-        #region Public Methods and Operators
-
-        /// <summary>
-        /// Gets a stub reference of itself.
-        ///     <p/>
+        ///     Gets a stub reference of itself.
+        ///     <p />
         ///     A stub Object only contains Maintainable and Identifiable Attributes, not the composite Objects that are
         ///     contained within the Maintainable
         /// </summary>
         /// <returns>
-        /// The <see cref="IMaintainableObject"/> .
+        ///     The <see cref="IMaintainableObject" /> .
         /// </returns>
         /// <param name="actualLocation">
-        /// the Uri indicating where the full structure can be returned from
+        ///     the Uri indicating where the full structure can be returned from
         /// </param>
         /// <param name="isServiceUrl">
-        /// if true this Uri will be present on the serviceURL attribute, otherwise it will be treated as a structureURL attribute
+        ///     if true this Uri will be present on the serviceURL attribute, otherwise it will be treated as a structureURL
+        ///     attribute
         /// </param>
         IMaintainableObject GetStub(Uri actualLocation, bool isServiceUrl);
-
-        #endregion
     }
 }

@@ -1,36 +1,26 @@
 // -----------------------------------------------------------------------
 // <copyright file="SdmxDateCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
-    using System.Globalization;
     using System.Runtime.Serialization;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -38,44 +28,38 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Util.Date;
 
     /// <summary>
-    ///   The sdmx sdmxDate core.
+    ///     The sdmx sdmxDate core.
     /// </summary>
     [Serializable]
     public class SdmxDateCore : ISdmxDate
     {
-        #region Fields
-
         /// <summary>
-        ///   The _date.
+        ///     The _date.
         /// </summary>
         private readonly DateTime _date;
 
         /// <summary>
-        ///   The _date in sdmx.
+        ///     The _date in sdmx.
         /// </summary>
         private readonly string _dateInSdmx;
 
         /// <summary>
-        ///   The _time format.
+        ///     The _time format.
         /// </summary>
         private readonly TimeFormat _timeFormat;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxDateCore"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxDateCore" /> class.
         /// </summary>
         /// <param name="date">
-        /// The sdmxDate. 
+        ///     The sdmxDate.
         /// </param>
         /// <param name="timeFormat">
-        /// The time format. 
+        ///     The time format.
         /// </param>
         /// ///
         /// <exception cref="ArgumentNullException">
-        /// Throws ArgumentNullException.
+        ///     Throws ArgumentNullException.
         /// </exception>
         public SdmxDateCore(DateTime? date, TimeFormatEnumType timeFormat)
         {
@@ -90,10 +74,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxDateCore"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxDateCore" /> class.
         /// </summary>
         /// <param name="dateInSdmx">
-        /// The sdmxDate in sdmx. 
+        ///     The sdmxDate in sdmx.
         /// </param>
         public SdmxDateCore(string dateInSdmx)
         {
@@ -103,10 +87,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxDateCore"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxDateCore" /> class.
         /// </summary>
         /// <param name="dateInSdmx">
-        /// The sdmxDate in sdmx. 
+        ///     The sdmxDate in sdmx.
         /// </param>
         public SdmxDateCore(object dateInSdmx)
         {
@@ -130,12 +114,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the sdmxDate.
+        ///     Gets the sdmxDate.
         /// </summary>
         public virtual DateTime? Date
         {
@@ -146,7 +126,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the sdmxDate in sdmx format.
+        ///     Gets the sdmxDate in sdmx format.
         /// </summary>
         public virtual string DateInSdmxFormat
         {
@@ -157,7 +137,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   Gets the time format of sdmxDate.
+        ///     Gets the time format of sdmxDate.
         /// </summary>
         public virtual TimeFormat TimeFormatOfDate
         {
@@ -167,18 +147,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The equals.
+        ///     The equals.
         /// </summary>
         /// <param name="obj">
-        /// The agencySchemeMutable. 
+        ///     The agencySchemeMutable.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool Equals(object obj)
         {
@@ -192,7 +168,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///   The get hash code.
+        ///     The get hash code.
         /// </summary>
         /// <returns> The <see cref="int" /> . </returns>
         public override int GetHashCode()
@@ -206,13 +182,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// The is later.
+        ///     The is later.
         /// </summary>
         /// <param name="sdmxDate">
-        /// The sdmxDate. 
+        ///     The sdmxDate.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public virtual bool IsLater(ISdmxDate sdmxDate)
         {
@@ -220,7 +196,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return sdmxDate.Date != null
                    && (dateTime != null && (dateTime.Value.Ticks / 10000) > (sdmxDate.Date.Value.Ticks / 10000));
         }
-
-        #endregion
     }
 }

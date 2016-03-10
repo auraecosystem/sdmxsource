@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="MessageType.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
@@ -44,67 +35,67 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Null value; Can be used to check if the value is not set;
         /// </summary>
-        Null = 0,
+        Null = 0, 
 
         /// <summary>
         ///     The structure.
         /// </summary>
-        Structure,
+        Structure, 
 
         /// <summary>
         ///     The registry interface.
         /// </summary>
-        RegistryInterface,
+        RegistryInterface, 
 
         /// <summary>
         ///     The query.
         /// </summary>
-        Query,
+        Query, 
 
         /// <summary>
         ///     The generic data.
         /// </summary>
-        GenericData,
+        GenericData, 
 
         /// <summary>
         ///     The utility data.
         /// </summary>
-        UtilityData,
+        UtilityData, 
 
         /// <summary>
         ///     The compact data.
         /// </summary>
-        CompactData,
+        CompactData, 
 
         /// <summary>
         ///     The cross sectional data.
         /// </summary>
-        CrossSectionalData,
+        CrossSectionalData, 
 
         /// <summary>
         ///     The generic metadata.
         /// </summary>
-        GenericMetadata,
+        GenericMetadata, 
 
         /// <summary>
         ///     The metadata report.
         /// </summary>
-        MetadataReport,
+        MetadataReport, 
 
         /// <summary>
         ///     The message group.
         /// </summary>
-        MessageGroup,
+        MessageGroup, 
 
         /// <summary>
         ///     The sdmx edi.
         /// </summary>
-        SdmxEdi,
+        SdmxEdi, 
 
         /// <summary>
         ///     The error.
         /// </summary>
-        Error,
+        Error, 
 
         /// <summary>
         ///     The unknown.
@@ -117,8 +108,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     /// </summary>
     public class MessageType : BaseConstantType<MessageEnumType>
     {
-        #region Static Fields
-
         /// <summary>
         ///     The _instances.
         /// </summary>
@@ -132,7 +121,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         MessageEnumType.RegistryInterface, 
                         new MessageType(
-                        MessageEnumType.RegistryInterface, "RegistryInterface")
+                        MessageEnumType.RegistryInterface, 
+                        "RegistryInterface")
                     }, 
                     {
                         MessageEnumType.Query, 
@@ -141,17 +131,20 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         MessageEnumType.GenericData, 
                         new MessageType(
-                        MessageEnumType.GenericData, "GenericData")
+                        MessageEnumType.GenericData, 
+                        "GenericData")
                     }, 
                     {
                         MessageEnumType.UtilityData, 
                         new MessageType(
-                        MessageEnumType.UtilityData, "UtilityData")
+                        MessageEnumType.UtilityData, 
+                        "UtilityData")
                     }, 
                     {
                         MessageEnumType.CompactData, 
                         new MessageType(
-                        MessageEnumType.CompactData, "CompactData")
+                        MessageEnumType.CompactData, 
+                        "CompactData")
                     }, 
                     {
                         MessageEnumType.CrossSectionalData, 
@@ -162,22 +155,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         MessageEnumType.GenericMetadata, 
                         new MessageType(
-                        MessageEnumType.GenericMetadata, "GenericMetadata")
+                        MessageEnumType.GenericMetadata, 
+                        "GenericMetadata")
                     }, 
                     {
                         MessageEnumType.MetadataReport, 
                         new MessageType(
-                        MessageEnumType.MetadataReport, "MetadataReport")
+                        MessageEnumType.MetadataReport, 
+                        "MetadataReport")
                     }, 
                     {
                         MessageEnumType.MessageGroup, 
                         new MessageType(
-                        MessageEnumType.MessageGroup, "MessageGroup")
+                        MessageEnumType.MessageGroup, 
+                        "MessageGroup")
                     }, 
                     {
                         MessageEnumType.SdmxEdi, 
                         new MessageType(MessageEnumType.SdmxEdi, "EDI")
-                    },  
+                    }, 
                     {
                         MessageEnumType.Error, 
                         new MessageType(MessageEnumType.Error, "Error")
@@ -188,37 +184,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     }
                 };
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
         ///     The _node name.
         /// </summary>
         private readonly string _nodeName;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="MessageType"/> class.
+        ///     Initializes a new instance of the <see cref="MessageType" /> class.
         /// </summary>
         /// <param name="enumType">
-        /// The message type.
+        ///     The message type.
         /// </param>
         /// <param name="nodeName">
-        /// The node name.
+        ///     The node name.
         /// </param>
         private MessageType(MessageEnumType enumType, string nodeName)
             : base(enumType)
         {
             this._nodeName = nodeName;
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the values.
@@ -242,18 +226,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Gets the instance of <see cref="MessageType"/> mapped to <paramref name="enumType"/>
+        ///     Gets the instance of <see cref="MessageType" /> mapped to <paramref name="enumType" />
         /// </summary>
         /// <param name="enumType">
-        /// The <c>enum</c> type
+        ///     The <c>enum</c> type
         /// </param>
         /// <returns>
-        /// the instance of <see cref="MessageType"/> mapped to <paramref name="enumType"/>
+        ///     the instance of <see cref="MessageType" /> mapped to <paramref name="enumType" />
         /// </returns>
         public static MessageType GetFromEnum(MessageEnumType enumType)
         {
@@ -267,16 +247,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// The parse string.
+        ///     The parse string.
         /// </summary>
         /// <param name="messageType">
-        /// The message type.
+        ///     The message type.
         /// </param>
         /// <returns>
-        /// The <see cref="MessageType"/> .
+        ///     The <see cref="MessageType" /> .
         /// </returns>
         /// <exception cref="ArgumentException">
-        /// Throws ArgumentException. 
+        ///     Throws ArgumentException.
         /// </exception>
         public static MessageType ParseString(string messageType)
         {
@@ -287,7 +267,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
             switch (messageType)
             {
-                    // Dataset messages
+                // Dataset messages
                 case "StructureSpecificTimeSeriesData":
                 case "StructureSpecificData":
                     return GetFromEnum(MessageEnumType.CompactData);
@@ -295,7 +275,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 case "GenericTimeSeriesData":
                     return GetFromEnum(MessageEnumType.GenericData);
 
-                    // Data and metadata query v2.1 messages
+                // Data and metadata query v2.1 messages
                 case "GenericDataQuery":
                 case "StructureSpecificDataQuery":
                 case "GenericTimeSeriesDataQuery":
@@ -321,7 +301,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     return GetFromEnum(MessageEnumType.Query);
             }
 
-            // check messages that the enumeration value correspont to message root element name
+            // check messages that The enumeration value correspont to message root element name
             foreach (MessageType currentType in Values)
             {
                 if (currentType.NodeName.Equals(messageType, StringComparison.OrdinalIgnoreCase))
@@ -332,7 +312,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
             throw new ArgumentException("'" + messageType + "' is not a known root node for an SDMX message");
         }
-
-        #endregion
     }
 }

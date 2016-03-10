@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="MetadataStructureDefinitionObjectCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
@@ -34,7 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 
     using log4net;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -45,58 +36,42 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
 
-    using ReportStructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.ReportStructureType;
+    using ReportStructureType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ReportStructureType;
 
     /// <summary>
-    ///   The metadata structure definition object core.
+    ///     The metadata structure definition object core.
     /// </summary>
     [Serializable]
     public class MetadataStructureDefinitionObjectCore :
         MaintainableObjectCore<IMetadataStructureDefinitionObject, IMetadataStructureDefinitionMutableObject>, 
         IMetadataStructureDefinitionObject
     {
-        #region Static Fields
-
         /// <summary>
-        ///   The log.
+        ///     The log.
         /// </summary>
         private static readonly ILog Log = LogManager.GetLogger(typeof(MetadataStructureDefinitionObjectCore));
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
-        ///   The metadata target.
+        ///     The metadata target.
         /// </summary>
         private readonly IList<IMetadataTarget> metadataTarget;
 
         /// <summary>
-        ///   The report structures.
+        ///     The report structures.
         /// </summary>
         private readonly IList<IReportStructure> reportStructures;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="MetadataStructureDefinitionObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="MetadataStructureDefinitionObjectCore" /> class.
         /// </summary>
         /// <param name="itemMutableObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public MetadataStructureDefinitionObjectCore(IMetadataStructureDefinitionMutableObject itemMutableObject)
             : base(itemMutableObject)
@@ -151,15 +126,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MetadataStructureDefinitionObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="MetadataStructureDefinitionObjectCore" /> class.
         /// </summary>
         /// <param name="metadataStructure">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public MetadataStructureDefinitionObjectCore(MetadataStructureType metadataStructure)
             : base(metadataStructure, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd))
@@ -173,7 +149,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                 {
                     if (metadataStructure.MetadataStructureComponents.MetadataTarget != null)
                     {
-                        foreach (MetadataTarget currentMetadataTarget in metadataStructure.MetadataStructureComponents.MetadataTarget)
+                        foreach (
+                            MetadataTarget currentMetadataTarget in
+                                metadataStructure.MetadataStructureComponents.MetadataTarget)
                         {
                             this.metadataTarget.Add(new MetadataTargetCore(currentMetadataTarget.Content, this));
                         }
@@ -181,7 +159,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
 
                     if (metadataStructure.MetadataStructureComponents.ReportStructure != null)
                     {
-                        foreach (ReportStructure currentRs in metadataStructure.MetadataStructureComponents.ReportStructure)
+                        foreach (
+                            ReportStructure currentRs in metadataStructure.MetadataStructureComponents.ReportStructure)
                         {
                             this.reportStructures.Add(new ReportStructureCore(this, currentRs.Content));
                         }
@@ -217,15 +196,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MetadataStructureDefinitionObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="MetadataStructureDefinitionObjectCore" /> class.
         /// </summary>
         /// <param name="metadataStructureDefinition">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public MetadataStructureDefinitionObjectCore(MetadataStructureDefinitionType metadataStructureDefinition)
             : base(
@@ -263,7 +243,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     {
                         foreach (var partialTargetIdentifierType in targetIdentifiers.PartialTargetIdentifier)
                         {
-                            this.metadataTarget.Add(new MetadataTargetCore(partialTargetIdentifierType,fullTarget,this));
+                            this.metadataTarget.Add(
+                                new MetadataTargetCore(partialTargetIdentifierType, fullTarget, this));
                         }
                     }
                 }
@@ -306,19 +287,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MetadataStructureDefinitionObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="MetadataStructureDefinitionObjectCore" /> class.
         /// </summary>
         /// <param name="agencyScheme">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         private MetadataStructureDefinitionObjectCore(
-            IMetadataStructureDefinitionObject agencyScheme, Uri actualLocation, bool isServiceUrl)
+            IMetadataStructureDefinitionObject agencyScheme, 
+            Uri actualLocation, 
+            bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
             this.reportStructures = new List<IReportStructure>();
@@ -326,15 +309,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             Log.Debug("Stub IMetadataStructureDefinitionObject Built");
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the metadata targets.
+        ///     Gets the metadata targets.
         /// </summary>
         public virtual IList<IMetadataTarget> MetadataTargets
         {
@@ -345,7 +321,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         }
 
         /// <summary>
-        ///   Gets the mutable instance.
+        ///     Gets the mutable instance.
         /// </summary>
         public override IMetadataStructureDefinitionMutableObject MutableInstance
         {
@@ -356,18 +332,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         }
 
         /// <summary>
-        /// Gets the Urn
-        /// </summary>
-        public sealed override Uri Urn
-        {
-            get
-            {
-                return base.Urn;
-            }
-        }
-
-        /// <summary>
-        ///   Gets the report structures.
+        ///     Gets the report structures.
         /// </summary>
         public virtual IList<IReportStructure> ReportStructures
         {
@@ -377,19 +342,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
+        /// <summary>
+        ///     Gets the Urn
+        /// </summary>
+        public override sealed Uri Urn
+        {
+            get
+            {
+                return base.Urn;
+            }
+        }
 
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
@@ -417,28 +389,39 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// The get stub.
+        ///     The get stub.
         /// </summary>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         /// <returns>
-        /// The <see cref="IMetadataStructureDefinitionObject"/> . 
+        ///     The <see cref="IMetadataStructureDefinitionObject" /> .
         /// </returns>
         public override IMetadataStructureDefinitionObject GetStub(Uri actualLocation, bool isServiceUrl)
         {
             return new MetadataStructureDefinitionObjectCore(this, actualLocation, isServiceUrl);
         }
 
-        #endregion
-
-        #region Methods
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////COMPOSITES		                     //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///   The validate.
+        ///     Get composites internal.
+        /// </summary>
+        protected override ISet<ISdmxObject> GetCompositesInternal()
+        {
+            ISet<ISdmxObject> composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this.reportStructures, composites);
+            this.AddToCompositeSet(this.metadataTarget, composites);
+            return composites;
+        }
+
+        /// <summary>
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
@@ -447,7 +430,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             {
                 if (!ObjectUtil.ValidCollection(this.metadataTarget))
                 {
-                    throw new SdmxSemmanticException("Metadata CategorisationStructure Definition requires at least one Metadata Target");
+                    throw new SdmxSemmanticException(
+                        "Metadata CategorisationStructure Definition requires at least one Metadata Target");
                 }
 
                 if (!ObjectUtil.ValidCollection(this.reportStructures))
@@ -471,7 +455,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
                     if (!metadataTargetIds.Contains(currentTarget0))
                     {
                         throw new SdmxSemmanticException(
-                            "Report CategorisationStructure references undefined metadata target '" + currentTarget0 + "'");
+                            "Report CategorisationStructure references undefined metadata target '" + currentTarget0
+                            + "'");
                     }
                 }
             }
@@ -545,21 +530,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             // }
         }
 
-      ///////////////////////////////////////////////////////////////////////////////////////////////////
-      ////////////COMPOSITES		                     //////////////////////////////////////////////////
-      ///////////////////////////////////////////////////////////////////////////////////////////////////
-    
-      /// <summary>
-      ///   Get composites internal.
-      /// </summary>
-      protected override ISet<ISdmxObject> GetCompositesInternal()
-      {
-         ISet<ISdmxObject> composites = base.GetCompositesInternal();
-         base.AddToCompositeSet(this.reportStructures, composites);
-         base.AddToCompositeSet(this.metadataTarget, composites);
-         return composites;
-      }
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
+        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

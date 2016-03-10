@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="StructureQueryDetail.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
@@ -47,17 +38,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     Null value; Can be used to check if the value is not set;
         /// </summary>
-        Null = 0,
+        Null = 0, 
 
         /// <summary>
         ///     The full.
         /// </summary>
-        Full,
+        Full, 
 
         /// <summary>
         ///     The all stubs.
         /// </summary>
-        AllStubs,
+        AllStubs, 
 
         /// <summary>
         ///     The referenced stubs.
@@ -66,59 +57,61 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
         // TODODODODODODOD ********
     }
+
     /// <summary>
     ///     The query message type.
     /// </summary>
     public class StructureQueryDetail : BaseConstantType<StructureQueryDetailEnumType>
     {
-        #region Static Fields
-
         /// <summary>
-        ///   The _instances.
+        ///     The _instances.
         /// </summary>
         private static readonly Dictionary<StructureQueryDetailEnumType, StructureQueryDetail> _instances =
             new Dictionary<StructureQueryDetailEnumType, StructureQueryDetail>
                 {
                     {
                         StructureQueryDetailEnumType.Null, 
-                        new StructureQueryDetail(StructureQueryDetailEnumType.Null, "null")
+                        new StructureQueryDetail(
+                        StructureQueryDetailEnumType.Null, 
+                        "null")
                     }, 
                     {
                         StructureQueryDetailEnumType.Full, 
-                        new StructureQueryDetail(StructureQueryDetailEnumType.Full, "full")
-                    }, 
-                    {
-                        StructureQueryDetailEnumType.AllStubs, 
                         new StructureQueryDetail(
-                        StructureQueryDetailEnumType.AllStubs, "allstubs")
+                        StructureQueryDetailEnumType.Full, 
+                        "full")
                     }, 
                     {
-                        StructureQueryDetailEnumType.ReferencedStubs, 
-                        new StructureQueryDetail(StructureQueryDetailEnumType.ReferencedStubs, "referencedstubs")
+                        StructureQueryDetailEnumType
+                        .AllStubs, 
+                        new StructureQueryDetail(
+                        StructureQueryDetailEnumType
+                        .AllStubs, 
+                        "allstubs")
                     }, 
+                    {
+                        StructureQueryDetailEnumType
+                        .ReferencedStubs, 
+                        new StructureQueryDetail(
+                        StructureQueryDetailEnumType
+                        .ReferencedStubs, 
+                        "referencedstubs")
+                    }
                 };
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
-        ///   The _value.
+        ///     The _value.
         /// </summary>
         private readonly string _value;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureQueryDetail"/> class.
+        ///     Initializes a new instance of the <see cref="StructureQueryDetail" /> class.
         /// </summary>
         /// <param name="enumType">
-        /// The structure reference type. 
+        ///     The structure reference type.
         /// </param>
         /// <param name="name">
-        /// The name. 
+        ///     The name.
         /// </param>
         private StructureQueryDetail(StructureQueryDetailEnumType enumType, string name)
             : base(enumType)
@@ -126,12 +119,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             this._value = name;
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets all instances for this type
+        ///     Gets all instances for this type
         /// </summary>
         public static IEnumerable<StructureQueryDetail> Values
         {
@@ -142,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///   Gets the value.
+        ///     Gets the value.
         /// </summary>
         public string Value
         {
@@ -152,18 +141,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Gets the instance of <see cref="StructureQueryDetail"/> mapped to <paramref name="enumType"/>
+        ///     Gets the instance of <see cref="StructureQueryDetail" /> mapped to <paramref name="enumType" />
         /// </summary>
         /// <param name="enumType">
-        /// The <c>enum</c> type 
+        ///     The <c>enum</c> type
         /// </param>
         /// <returns>
-        /// the instance of <see cref="StructureQueryDetail"/> mapped to <paramref name="enumType"/> 
+        ///     the instance of <see cref="StructureQueryDetail" /> mapped to <paramref name="enumType" />
         /// </returns>
         public static StructureQueryDetail GetFromEnum(StructureQueryDetailEnumType enumType)
         {
@@ -177,17 +162,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Gets the StructureQueryDetailEnumType equivalent of the input string (ignores case):
-        ///   <ul>
-        ///     <li>none - StructureQueryDetailEnumType.Null</li>
-        ///     <li>parents - StructureQueryDetailEnumType.Full</li>
-        ///     <li><c>parentsandsiblings</c> - StructureQueryDetailEnumType.AllStubs</li>
-        ///     <li>children - StructureQueryDetailEnumType.ReferencedStubs</li>
-        ///   </ul>
+        ///     Gets The enumeration type equivalent of the input string (ignores case):
+        ///     <ul>
+        ///         <li>none - Null</li>
+        ///         <li>parents - Full</li>
+        ///         <li><c>parentsandsiblings</c> - All Stubs</li>
+        ///         <li>children - Referenced Stubs</li>
+        ///     </ul>
         /// </summary>
         /// <param name="value">String value. </param>
         /// <returns>
-        /// The <see cref="StructureQueryDetail"/> . 
+        ///     The <see cref="StructureQueryDetail" /> .
         /// </returns>
         public static StructureQueryDetail ParseString(string value)
         {
@@ -216,7 +201,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     }
 
                     throw new SdmxSemmanticException(
-                        "Disallowed structure type " + structEnumType.UrnClass.ToLowerInvariant() + " allowed parameters: " + sb.ToString());
+                        "Disallowed structure type " + structEnumType.UrnClass.ToLowerInvariant()
+                        + " allowed parameters: " + sb);
                 }
             }
             catch (Exception)
@@ -228,7 +214,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                 }
 
                 throw new SdmxSemmanticException(
-                    "Unknown Parameter " + value + " allowed parameters: " + sb.ToString()
+                    "Unknown Parameter " + value + " allowed parameters: " + sb
                     + " or a specific structure reference such as 'codelist'");
             }
 
@@ -236,14 +222,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        ///   The to string.
+        ///     The to string.
         /// </summary>
         /// <returns> The <see cref="string" /> . </returns>
         public override string ToString()
         {
             return this.Value;
         }
-
-        #endregion
     }
 }

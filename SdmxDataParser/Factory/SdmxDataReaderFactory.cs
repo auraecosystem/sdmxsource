@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="SdmxDataReaderFactory.cs" company="EUROSTAT">
-//   Date Created : 2014-05-16
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxDataParser.
-// 
-//     SdmxDataParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxDataParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxDataParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.DataParser.Factory
@@ -49,27 +40,27 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
 
     /// <summary>
-    /// The SDMX data reader factory.
+    ///     The SDMX data reader factory.
     /// </summary>
     public class SdmxDataReaderFactory : IDataReaderFactory
     {
         /// <summary>
-        /// The log
+        ///     The log
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(SdmxDataReaderFactory));
 
         /// <summary>
-        /// The data information manager
+        ///     The data information manager
         /// </summary>
         private readonly IDataInformationManager _dataInformationManager;
 
         /// <summary>
-        /// The EDI parse manager
+        ///     The EDI parse manager
         /// </summary>
         private readonly IEdiParseManager _ediParseManager;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxDataReaderFactory"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxDataReaderFactory" /> class.
         /// </summary>
         /// <param name="dataInformationManager">The data information manager.</param>
         /// <param name="ediParseManager">The edi parse manager.</param>
@@ -85,14 +76,17 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
         }
 
         /// <summary>
-        /// Obtains a DataReaderEngine that is capable of reading the data which is exposed via the ReadableDataLocation
+        ///     Obtains a DataReaderEngine that is capable of reading the data which is exposed via the ReadableDataLocation
         /// </summary>
         /// <param name="sourceData">The source data, giving access to an InputStream of the data.</param>
         /// <param name="dsd">The Data Structure Definition, describes the data in terms of the dimensionality.</param>
         /// <param name="dataflow">The dataflow (optional). Provides further information about the data.</param>
-        /// <returns>The <see cref="IDataReaderEngine"/>; otherwise null if the <paramref name="sourceData"/> cannot be read.</returns>
-        /// <exception cref="ArgumentNullException"><paramref name="sourceData"/> is null -or- <paramref name="dsd"/> is null</exception>
-        public IDataReaderEngine GetDataReaderEngine(IReadableDataLocation sourceData, IDataStructureObject dsd, IDataflowObject dataflow)
+        /// <returns>The <see cref="IDataReaderEngine" />; otherwise null if the <paramref name="sourceData" /> cannot be read.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="sourceData" /> is null -or- <paramref name="dsd" /> is null</exception>
+        public IDataReaderEngine GetDataReaderEngine(
+            IReadableDataLocation sourceData, 
+            IDataStructureObject dsd, 
+            IDataflowObject dataflow)
         {
             _log.Debug("Get DataReader Engine");
 
@@ -113,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
             }
             catch (Exception e)
             {
-               _log.Error("While trying to get the message type.", e);
+                _log.Error("While trying to get the message type.", e);
                 return null;
             }
 
@@ -131,7 +125,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                         var crossDsd = dsd as ICrossSectionalDataStructureObject;
                         if (crossDsd == null)
                         {
-                            throw new SdmxNotImplementedException("Not supported. Reading from CrossSectional Data for non cross-sectional dsd.");
+                            throw new SdmxNotImplementedException(
+                                "Not supported. Reading from CrossSectional Data for non cross-sectional dsd.");
                         }
 
                         return new CrossSectionalDataReaderEngine(sourceData, crossDsd, dataflow);
@@ -152,21 +147,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
         }
 
         /// <summary>
-        /// Obtains a DataReaderEngine that is capable of reading the data which is exposed via the ReadableDataLocation
+        ///     Obtains a DataReaderEngine that is capable of reading the data which is exposed via the ReadableDataLocation
         /// </summary>
         /// <param name="sourceData">
-        /// The source data, giving access to an InputStream of the data.
+        ///     The source data, giving access to an InputStream of the data.
         /// </param>
         /// <param name="retrievalManager">
-        /// The retrieval Manager. It is used to obtain the <see cref="IDataStructureObject"/> that describe the data.
+        ///     The retrieval Manager. It is used to obtain the <see cref="IDataStructureObject" /> that describe the data.
         /// </param>
         /// <returns>
-        /// The <see cref="IDataReaderEngine"/>; otherwise null if the <paramref name="sourceData"/> cannot be read.
+        ///     The <see cref="IDataReaderEngine" />; otherwise null if the <paramref name="sourceData" /> cannot be read.
         /// </returns>
         /// <exception cref="ArgumentNullException">
-        /// <paramref name="sourceData"/> is null -or- <paramref name="retrievalManager"/> is null
+        ///     <paramref name="sourceData" /> is null -or- <paramref name="retrievalManager" /> is null
         /// </exception>
-        public IDataReaderEngine GetDataReaderEngine(IReadableDataLocation sourceData, ISdmxObjectRetrievalManager retrievalManager)
+        public IDataReaderEngine GetDataReaderEngine(
+            IReadableDataLocation sourceData, 
+            ISdmxObjectRetrievalManager retrievalManager)
         {
             //// TODO check with MT why the two methods are so different.
             IDataFormat dataFormat = null;
@@ -202,16 +199,16 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
                         break;
                 }
             }
- 
+
             return null;
         }
 
         /// <summary>
-        /// Gets the data format.
+        ///     Gets the data format.
         /// </summary>
         /// <param name="sourceData">The source data.</param>
         /// <param name="messageType">Type of the message.</param>
-        /// <returns>The <see cref="IDataFormat"/></returns>
+        /// <returns>The <see cref="IDataFormat" /></returns>
         private IDataFormat GetDataFormat(IReadableDataLocation sourceData, MessageEnumType messageType)
         {
             switch (messageType)
@@ -235,7 +232,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Factory
 
                     break;
                 default:
-                    throw new ArgumentException(Resources.ExceptionCannotProccessMessage + MessageType.GetFromEnum(messageType).NodeName, "sourceData");
+                    throw new ArgumentException(
+                        Resources.ExceptionCannotProccessMessage + MessageType.GetFromEnum(messageType).NodeName, 
+                        "sourceData");
             }
 
             return null;

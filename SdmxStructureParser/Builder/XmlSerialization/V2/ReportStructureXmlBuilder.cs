@@ -1,38 +1,29 @@
 // -----------------------------------------------------------------------
 // <copyright file="ReportStructureXmlBuilder.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 {
     using System.Collections.Generic;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmxsource.Sdmx.Api.Builder;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Util;
@@ -42,17 +33,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     /// </summary>
     public class ReportStructureXmlBuilder : AbstractBuilder, IBuilder<ReportStructureType, IReportStructure>
     {
-        #region Fields
-
         /// <summary>
         ///     The metadata attribute XML bean builder.
         /// </summary>
         private readonly MetadataAttributeXmlBuilder _metadataAttributeXmlBuilder;
 
-        #endregion
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReportStructureXmlBuilder"/> class.
+        ///     Initializes a new instance of the <see cref="ReportStructureXmlBuilder" /> class.
         /// </summary>
         public ReportStructureXmlBuilder()
             : this(null)
@@ -60,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ReportStructureXmlBuilder"/> class.
+        ///     Initializes a new instance of the <see cref="ReportStructureXmlBuilder" /> class.
         /// </summary>
         /// <param name="metadataAttributeXmlBuilder">The metadata attribute XML builder.</param>
         public ReportStructureXmlBuilder(MetadataAttributeXmlBuilder metadataAttributeXmlBuilder)
@@ -68,16 +55,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
             this._metadataAttributeXmlBuilder = metadataAttributeXmlBuilder ?? new MetadataAttributeXmlBuilder();
         }
 
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Build <see cref="ReportStructureType"/> from <paramref name="buildFrom"/>.
+        ///     Build <see cref="ReportStructureType" /> from <paramref name="buildFrom" />.
         /// </summary>
         /// <param name="buildFrom">
-        /// The build from.
+        ///     The build from.
         /// </param>
         /// <returns>
-        /// The <see cref="ReportStructureType"/> from <paramref name="buildFrom"/> .
+        ///     The <see cref="ReportStructureType" /> from <paramref name="buildFrom" /> .
         /// </returns>
         public virtual ReportStructureType Build(IReportStructure buildFrom)
         {
@@ -100,7 +85,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             if (buildFrom.TargetMetadatas != null && buildFrom.TargetMetadatas.Count > 0)
             {
-                builtObj.target = buildFrom.TargetMetadatas [0];
+                builtObj.target = buildFrom.TargetMetadatas[0];
             }
 
             var text = new TextType();
@@ -125,7 +110,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
 
             return builtObj;
         }
-
-        #endregion
     }
 }

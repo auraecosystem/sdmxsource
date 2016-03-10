@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="Reader.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxParseBase.
-// 
-//     SdmxParseBase is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxParseBase is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxParseBase.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxParseBase.Engine
@@ -41,15 +32,12 @@ namespace Estat.Sri.SdmxParseBase.Engine
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Header;
-    using Org.Sdmxsource.Sdmx.Util.Exception;
 
     /// <summary>
     ///     The reader.
     /// </summary>
     public abstract class Reader : IoBase
     {
-        #region Fields
-
         /// <summary>
         ///     The current XML attributes in a name-value map
         /// </summary>
@@ -78,18 +66,14 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </summary>
         private readonly XmlReaderSettings _settings;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="Reader"/> class.
+        ///     Initializes a new instance of the <see cref="Reader" /> class.
         /// </summary>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         /// <param name="schema">
-        /// The schema.
+        ///     The schema.
         /// </param>
         protected Reader(SdmxNamespaces namespaces, SdmxSchema schema)
             : base(namespaces, schema)
@@ -97,10 +81,10 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Reader"/> class.
+        ///     Initializes a new instance of the <see cref="Reader" /> class.
         /// </summary>
         /// <param name="schema">
-        /// The schema.
+        ///     The schema.
         /// </param>
         protected Reader(SdmxSchema schema)
             : this(schema, null)
@@ -108,13 +92,13 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Reader"/> class.
+        ///     Initializes a new instance of the <see cref="Reader" /> class.
         /// </summary>
         /// <param name="schema">
-        /// The schema.
+        ///     The schema.
         /// </param>
         /// <param name="settings">
-        /// The settings.
+        ///     The settings.
         /// </param>
         protected Reader(SdmxSchema schema, XmlReaderSettings settings)
             : this(null, schema, settings)
@@ -122,16 +106,16 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Reader"/> class.
+        ///     Initializes a new instance of the <see cref="Reader" /> class.
         /// </summary>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         /// <param name="schema">
-        /// The schema.
+        ///     The schema.
         /// </param>
         /// <param name="settings">
-        /// The settings.
+        ///     The settings.
         /// </param>
         protected Reader(SdmxNamespaces namespaces, SdmxSchema schema, XmlReaderSettings settings)
             : base(namespaces, schema)
@@ -139,44 +123,36 @@ namespace Estat.Sri.SdmxParseBase.Engine
             this._settings = settings;
         }
 
-        #endregion
-
-        #region Delegates
-
         /// <summary>
-        /// Delegate for handling elements
+        ///     Delegate for handling elements
         /// </summary>
         /// <typeparam name="T">
-        /// The type of the <paramref name="parent"/>
+        ///     The type of the <paramref name="parent" />
         /// </typeparam>
         /// <param name="parent">
-        /// The parent object
+        ///     The parent object
         /// </param>
         /// <param name="localName">
-        /// the local name string as object
+        ///     the local name string as object
         /// </param>
         /// <returns>
-        /// The current object or null
+        ///     The current object or null
         /// </returns>
         protected delegate object HandleComplexElement<in T>(T parent, object localName);
 
         /// <summary>
-        /// Delegate for handling simple element types with only text
+        ///     Delegate for handling simple element types with only text
         /// </summary>
         /// <typeparam name="T">
-        /// The type of the <paramref name="parent"/>
+        ///     The type of the <paramref name="parent" />
         /// </typeparam>
         /// <param name="parent">
-        /// The parent object
+        ///     The parent object
         /// </param>
         /// <param name="localName">
-        /// the local name string as object
+        ///     the local name string as object
         /// </param>
         protected delegate void HandleText<in T>(T parent, object localName);
-
-        #endregion
-
-        #region Properties
 
         /// <summary>
         ///     Gets the current XML attributes in a name-value map
@@ -211,36 +187,29 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Handle validation errors
+        ///     Handle validation errors
         /// </summary>
         /// <param name="sender">
-        /// The source
+        ///     The source
         /// </param>
         /// <param name="e">
-        /// The <see cref="ValidationEventArgs"/>
+        ///     The <see cref="ValidationEventArgs" />
         /// </param>
         public static void SettingsValidationEventHandler(object sender, ValidationEventArgs e)
         {
             throw new SdmxSyntaxException(e.Exception, ExceptionCode.XmlParseException, e.Message, e.Severity);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Add element handler, <paramref name="handleTextMethod"/> for specific type. The order each handler is added is important
+        ///     Add element handler, <paramref name="handleTextMethod" /> for specific type. The order each handler is added is
+        ///     important
         /// </summary>
         /// <typeparam name="T">
-        /// The parent type
+        ///     The parent type
         /// </typeparam>
         /// <param name="handleTextMethod">
-        /// Text handling method
+        ///     Text handling method
         /// </param>
         protected void AddHandleElement<T>(HandleComplexElement<T> handleTextMethod)
         {
@@ -248,13 +217,14 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
-        /// Add element text handler, <paramref name="handleTextMethod"/> for specific type. The order each handler is added is important
+        ///     Add element text handler, <paramref name="handleTextMethod" /> for specific type. The order each handler is added
+        ///     is important
         /// </summary>
         /// <typeparam name="T">
-        /// The parent type
+        ///     The parent type
         /// </typeparam>
         /// <param name="handleTextMethod">
-        /// Text handling method
+        ///     Text handling method
         /// </param>
         protected void AddHandleText<T>(HandleText<T> handleTextMethod)
         {
@@ -262,14 +232,14 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
-        /// Create an <see cref="XmlReader"/> object with <see cref="_settings"/> and the specified
-        ///     <paramref name="textReader"/>
+        ///     Create an <see cref="XmlReader" /> object with <see cref="_settings" /> and the specified
+        ///     <paramref name="textReader" />
         /// </summary>
         /// <param name="textReader">
-        /// The input <see cref="TextReader"/>
+        ///     The input <see cref="TextReader" />
         /// </param>
         /// <returns>
-        /// an <see cref="XmlReader"/>
+        ///     an <see cref="XmlReader" />
         /// </returns>
         protected XmlReader CreateXmlReader(TextReader textReader)
         {
@@ -277,18 +247,18 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
-        /// Execute the element handler for the <paramref name="parent"/> <see cref="Type"/> with the
-        ///     <paramref name="localName"/>
-        ///     . The handlers are added using the <see cref="AddHandleElement{T}"/>
+        ///     Execute the element handler for the <paramref name="parent" /> <see cref="Type" /> with the
+        ///     <paramref name="localName" />
+        ///     . The handlers are added using the <see cref="AddHandleElement{T}" />
         /// </summary>
         /// <param name="parent">
-        /// The parent object. The handler that will be executed depends on it's type
+        ///     The parent object. The handler that will be executed depends on it's type
         /// </param>
         /// <param name="localName">
-        /// The local name string as an object
+        ///     The local name string as an object
         /// </param>
         /// <returns>
-        /// The execute handle element.
+        ///     The execute handle element.
         /// </returns>
         protected object ExecuteHandleElement(object parent, object localName)
         {
@@ -296,17 +266,18 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
-        /// Execute the text handler for the <paramref name="parent"/> <see cref="Type"/> with the <paramref name="localName"/> . The handlers are added using the
-        ///     <see cref="AddHandleText{T}"/>
+        ///     Execute the text handler for the <paramref name="parent" /> <see cref="Type" /> with the
+        ///     <paramref name="localName" /> . The handlers are added using the
+        ///     <see cref="AddHandleText{T}" />
         /// </summary>
         /// <param name="parent">
-        /// The parent object. The handler that will be executed depends on it's type
+        ///     The parent object. The handler that will be executed depends on it's type
         /// </param>
         /// <param name="localName">
-        /// The local name string as an object
+        ///     The local name string as an object
         /// </param>
         /// <returns>
-        /// <c>true</c> if matching type existed and executed. Else <c>false</c>
+        ///     <c>true</c> if matching type existed and executed. Else <c>false</c>
         /// </returns>
         protected bool ExecuteHandleText(object parent, object localName)
         {
@@ -314,21 +285,19 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
-        /// Read the header and return the <see cref="IHeader"/>
+        ///     Read the header and return the <see cref="IHeader" />
         /// </summary>
         /// <param name="reader">
-        /// The <see cref="XmlReader"/> to read the header from
+        ///     The <see cref="XmlReader" /> to read the header from
         /// </param>
         /// <returns>
-        /// the <see cref="IHeader"/>
+        ///     the <see cref="IHeader" />
         /// </returns>
         protected IHeader ReadHeader(XmlReader reader)
         {
             var headerReader = new HeaderReader(this.Namespaces, this.TargetSchema);
             return headerReader.Read(reader);
         }
-
-        #endregion
 
         /// <summary>
         ///     TypeSwitch from
@@ -341,19 +310,17 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </summary>
         protected static class ElementTypeSwitch
         {
-            #region Methods
-
             /// <summary>
-            /// A case statement
+            ///     A case statement
             /// </summary>
             /// <typeparam name="T">
-            /// The target type
+            ///     The target type
             /// </typeparam>
             /// <param name="action">
-            /// The action to take
+            ///     The action to take
             /// </param>
             /// <returns>
-            /// A <see cref="CaseInfo"/> object
+            ///     A <see cref="CaseInfo" /> object
             /// </returns>
             internal static CaseInfo Case<T>(HandleText<T> action)
             {
@@ -369,16 +336,16 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
 
             /// <summary>
-            /// A case statement
+            ///     A case statement
             /// </summary>
             /// <typeparam name="T">
-            /// The target type
+            ///     The target type
             /// </typeparam>
             /// <param name="action">
-            /// The action to take
+            ///     The action to take
             /// </param>
             /// <returns>
-            /// A <see cref="CaseInfo"/> object
+            ///     A <see cref="CaseInfo" /> object
             /// </returns>
             internal static CaseInfo Case<T>(HandleComplexElement<T> action)
             {
@@ -386,22 +353,22 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
 
             /// <summary>
-            /// Do the type switch
+            ///     Do the type switch
             /// </summary>
             /// <typeparam name="T">
-            /// The type of the <paramref name="parent"/>
+            ///     The type of the <paramref name="parent" />
             /// </typeparam>
             /// <param name="parent">
-            /// The source object
+            ///     The source object
             /// </param>
             /// <param name="localName">
-            /// The element local name
+            ///     The element local name
             /// </param>
             /// <param name="cases">
-            /// The list of cases
+            ///     The list of cases
             /// </param>
             /// <returns>
-            /// True if it succeeds
+            ///     True if it succeeds
             /// </returns>
             internal static T Do<T>(object parent, object localName, IEnumerable<CaseInfo> cases)
             {
@@ -417,15 +384,11 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 return default(T);
             }
 
-            #endregion
-
             /// <summary>
             ///     Case statement information
             /// </summary>
             internal class CaseInfo
             {
-                #region Public Properties
-
                 /// <summary>
                 ///     Gets or sets the <see cref="HandleComplexElement{T}" /> to execute
                 /// </summary>
@@ -435,8 +398,6 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 ///     Gets or sets the target type
                 /// </summary>
                 public Type Target { get; set; }
-
-                #endregion
             }
         }
     }

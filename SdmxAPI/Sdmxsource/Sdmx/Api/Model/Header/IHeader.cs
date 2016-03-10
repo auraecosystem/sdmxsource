@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="IHeader.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Header
@@ -46,15 +37,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Header
     /// </summary>
     public interface IHeader
     {
-        #region Public Properties
-
         /// <summary>
         ///     Gets or sets the action.
         /// </summary>
         DatasetAction Action { get; set; }
 
         /// <summary>
-        ///     Gets a map of any additional attributes that are stored in the header - the key is the field, such as Header.DSD_REF, the value is the value of that field
+        ///     Gets a map of any additional attributes that are stored in the header - the key is the field, such as
+        ///     Header.DSD_REF, the value is the value of that field
         /// </summary>
         /// <value> </value>
         IDictionary<string, string> AdditionalAttribtues { get; }
@@ -129,64 +119,60 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Header
         /// </summary>
         bool Test { get; set; }
 
-        #endregion
-
-        #region Public Methods and Operators
+        /// <summary>
+        /// Adds a name to the list of names
+        /// </summary>
+        /// <param name="name">The name.</param>
+        void AddName(ITextTypeWrapper name);
 
         /// <summary>
-        /// Gets the header value for a given field - for example getHeaderValue(Header.DSD_REF) would return the value given for the keyFamilyRef (SDMX 2.0)
+        /// Adds a receiver to the list of receivers
         /// </summary>
-        /// <param name="headerField">The field.
-        /// </param>
-        /// <returns>
-        /// The <see cref="string"/> .
-        /// </returns>
-        string GetAdditionalAttribtue(string headerField);
-
-        /// <summary>
-        /// Gets the structure for the given id
-        /// </summary>
-        /// <param name="structureId">Structure Id
-        /// </param>
-        /// <returns>
-        /// The <see cref="IDatasetStructureReference"/> .
-        /// </returns>
-        IDatasetStructureReference GetStructureById(string structureId);
-
-        /// <summary>
-        /// Gets a value indicating whether the Header instance has a value stored for this property in its additional attributes @See getAdditionalAttribtues()
-        /// </summary>
-        /// <param name="headerField">The field.
-        /// </param>
-        /// <returns>
-        /// The <see cref="bool"/> .
-        /// </returns>
-        bool HasAdditionalAttribtue(string headerField);
-
-        /// <summary>
-        /// Adds a receiver to the list of recivers
-        /// </summary>
-        /// <param name="recevier"></param>
+        /// <param name="recevier">The receiver.</param>
         void AddReciever(IParty recevier);
 
         /// <summary>
         /// Adds a source to the list of sources
         /// </summary>
-        /// <param name="recevier"></param>
+        /// <param name="source">The source.</param>
         void AddSource(ITextTypeWrapper source);
 
         /// <summary>
         /// Adds a dataset structure reference to the list
         /// </summary>
-        /// <param name="datasetStructureReference"></param>
+        /// <param name="datasetStructureReference">The dataset structure reference.</param>
         void AddStructure(IDatasetStructureReference datasetStructureReference);
 
         /// <summary>
-        /// Adds a name to the list of names
+        ///     Gets the header value for a given field - for example getHeaderValue(Header.DSD_REF) would return the value given
+        ///     for the keyFamilyRef (SDMX 2.0)
         /// </summary>
-        /// <param name="recevier"></param>
-        void AddName(ITextTypeWrapper name);
+        /// <param name="headerField">
+        ///     The field.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="string" /> .
+        /// </returns>
+        string GetAdditionalAttribtue(string headerField);
 
-        #endregion
+        /// <summary>
+        ///     Gets the structure for the given id
+        /// </summary>
+        /// <param name="structureId">
+        ///     Structure Id
+        /// </param>
+        /// <returns>
+        ///     The <see cref="IDatasetStructureReference" /> .
+        /// </returns>
+        IDatasetStructureReference GetStructureById(string structureId);
+
+        /// <summary>
+        /// Gets a value indicating whether the Header instance has a value stored for this property in its additional attribute
+        /// </summary>
+        /// <param name="headerField">The field.</param>
+        /// <returns>
+        /// True if it has additional attribute .
+        /// </returns>
+        bool HasAdditionalAttribute(string headerField);
     }
 }

@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="DataInformation.cs" company="EUROSTAT">
-//   Date Created : 2013-05-21
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxDataParser.
-// 
-//     SdmxDataParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxDataParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxDataParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.DataParser.Model
@@ -40,37 +31,31 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
     #endregion
 
     /// <summary>
-    /// The Data Information model.
+    ///     The Data Information model.
     /// </summary>
     [Serializable]
     public class DataInformation
     {
-        #region Fields
-
         /// <summary>
-        /// The _groups
+        ///     The _groups
         /// </summary>
         private readonly int _groups;
 
         /// <summary>
-        /// The _keys
+        ///     The _keys
         /// </summary>
         private readonly int _keys;
 
         /// <summary>
-        /// The _observations
+        ///     The _observations
         /// </summary>
         private readonly int _observations;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataInformation"/> class.
+        ///     Initializes a new instance of the <see cref="DataInformation" /> class.
         /// </summary>
         /// <param name="dre">
-        /// The data reader engine
+        ///     The data reader engine
         /// </param>
         public DataInformation(IDataReaderEngine dre)
         {
@@ -106,23 +91,8 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
             this._groups = groupSet.Count;
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        /// Gets the number of series keys
-        /// </summary>
-        public int NumberOfSeriesKeys
-        {
-            get
-            {
-                return this._keys;
-            }
-        }
-
-        /// <summary>
-        /// Gets the number of groups
+        ///     Gets the number of groups
         /// </summary>
         public int Groups
         {
@@ -133,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
         }
 
         /// <summary>
-        /// Gets the number of observations
+        ///     Gets the number of observations
         /// </summary>
         public int NumberOfObservations
         {
@@ -143,6 +113,15 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Model
             }
         }
 
-        #endregion
+        /// <summary>
+        ///     Gets the number of series keys
+        /// </summary>
+        public int NumberOfSeriesKeys
+        {
+            get
+            {
+                return this._keys;
+            }
+        }
     }
 }

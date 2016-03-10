@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataflowObjectCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
@@ -34,7 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
 
     using log4net;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -50,43 +41,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using DataflowType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.DataflowType;
 
     /// <summary>
-    ///   The dataflow object core.
+    ///     The dataflow object core.
     /// </summary>
     [Serializable]
     public class DataflowObjectCore : MaintainableObjectCore<IDataflowObject, IDataflowMutableObject>, IDataflowObject
     {
-        #region Static Fields
-
         /// <summary>
-        ///   The log.
+        ///     The log.
         /// </summary>
         private static readonly ILog Log = LogManager.GetLogger(typeof(DataflowObjectCore));
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
-        ///   The key family ref.
+        ///     The key family ref.
         /// </summary>
         private readonly ICrossReference keyFamilyRef;
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataflowObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataflowObjectCore" /> class.
         /// </summary>
         /// <param name="itemMutableObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         public DataflowObjectCore(IDataflowMutableObject itemMutableObject)
             : base(itemMutableObject)
@@ -96,15 +70,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 this.keyFamilyRef = new CrossReferenceImpl(this, itemMutableObject.DataStructureRef);
             }
+
             try
             {
                 this.Validate();
             }
             catch (SdmxSemmanticException e)
             {
-
                 throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
+
             if (Log.IsDebugEnabled)
             {
                 Log.Debug("IDataflowObject Built " + base.Urn);
@@ -116,10 +91,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataflowObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataflowObjectCore" /> class.
         /// </summary>
         /// <param name="dataflow">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         public DataflowObjectCore(DataflowType dataflow)
             : base(dataflow, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow))
@@ -130,15 +105,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 this.keyFamilyRef = RefUtil.CreateReference(this, dataStructureReferenceType);
             }
+
             try
             {
                 this.Validate();
             }
             catch (SdmxSemmanticException e)
             {
-
                 throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
+
             if (Log.IsDebugEnabled)
             {
                 Log.Debug("IDataflowObject Built " + base.Urn);
@@ -150,12 +126,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataflowObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataflowObjectCore" /> class.
         /// </summary>
         /// <param name="dataflow">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
-        public DataflowObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.DataflowType dataflow)
+        public DataflowObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.DataflowType dataflow)
             : base(
                 dataflow, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow), 
@@ -189,15 +165,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                         SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd));
                 }
             }
+
             try
             {
                 this.Validate();
             }
             catch (SdmxSemmanticException e)
             {
-
                 throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
+
             if (Log.IsDebugEnabled)
             {
                 Log.Debug("IDataflowObject Built " + this.Urn);
@@ -205,16 +182,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataflowObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataflowObjectCore" /> class.
         /// </summary>
         /// <param name="agencyScheme">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         private DataflowObjectCore(IDataflowObject agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
@@ -222,15 +199,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             Log.Debug("Stub IDataflowObject Built");
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the cross referenced constrainables.
+        ///     Gets the cross referenced constrainables.
         /// </summary>
         public virtual IList<ICrossReference> CrossReferencedConstrainables
         {
@@ -241,23 +211,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 {
                     returnList.Add(this.DataStructureRef);
                 }
+
                 return returnList;
             }
         }
 
         /// <summary>
-        /// Gets the Urn
-        /// </summary>
-        public override sealed Uri Urn
-        {
-            get
-            {
-                return base.Urn;
-            }
-        }
-
-        /// <summary>
-        ///   Gets the data structure ref.
+        ///     Gets the data structure ref.
         /// </summary>
         public virtual ICrossReference DataStructureRef
         {
@@ -268,7 +228,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///   Gets the mutable instance.
+        ///     Gets the mutable instance.
         /// </summary>
         public override IDataflowMutableObject MutableInstance
         {
@@ -278,19 +238,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
+        /// <summary>
+        ///     Gets the Urn
+        /// </summary>
+        public override sealed Uri Urn
+        {
+            get
+            {
+                return base.Urn;
+            }
+        }
 
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The sdmxObject. 
+        ///     The sdmxObject.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
@@ -308,6 +275,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             return false;
         }
 
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////GETTERS                                 //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        /// <summary>
+        ///     The get stub.
+        /// </summary>
+        /// <param name="actualLocation">
+        ///     The actual location.
+        /// </param>
+        /// <param name="isServiceUrl">
+        ///     The is service url.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="IDataflowObject" /> .
+        /// </returns>
+        public override IDataflowObject GetStub(Uri actualLocation, bool isServiceUrl)
+        {
+            return new DataflowObjectCore(this, actualLocation, isServiceUrl);
+        }
+
         private void Validate()
         {
             //// back port from 0.9.18
@@ -320,27 +308,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////GETTERS                                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
 
-        /// <summary>
-        /// The get stub.
-        /// </summary>
-        /// <param name="actualLocation">
-        /// The actual location. 
-        /// </param>
-        /// <param name="isServiceUrl">
-        /// The is service url. 
-        /// </param>
-        /// <returns>
-        /// The <see cref="IDataflowObject"/> . 
-        /// </returns>
-        public override IDataflowObject GetStub(Uri actualLocation, bool isServiceUrl)
-        {
-            return new DataflowObjectCore(this, actualLocation, isServiceUrl);
-        }
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

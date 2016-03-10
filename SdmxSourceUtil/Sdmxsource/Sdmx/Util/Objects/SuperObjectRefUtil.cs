@@ -1,11 +1,25 @@
-﻿using System;
-using System.Collections.Generic;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
-using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
-using Org.Sdmxsource.Util;
+﻿// -----------------------------------------------------------------------
+// <copyright file="SuperObjectRefUtil.cs" company="EUROSTAT">
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
+// </copyright>
+// -----------------------------------------------------------------------
 
-/*******************************************************************************
+ /*******************************************************************************
  * Copyright (c) 2013 Metadata Technology Ltd.
  *  
  * All rights reserved. This program and the accompanying materials are made 
@@ -35,11 +49,19 @@ using Org.Sdmxsource.Util;
 
 namespace Org.Sdmxsource.Sdmx.Util.Objects
 {
+    using System;
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
+    using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util;
+
     /**
     * This class provides utility methods that can be performed on a MaintainableSuperBean
     */
-
-    public class SuperObjectRefUtil<T> where T : IMaintainableSuperObject
+    public class SuperObjectRefUtil<T>
+        where T : IMaintainableSuperObject
     {
         /**
 	 * For a set of maintainables, this method will return the maintainable that has the same agencyId, Id and version as the reference bean.
@@ -57,29 +79,32 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
 	 */
 
         /// <summary>
-        /// Resolves the reference.
+        ///     Resolves the reference.
         /// </summary>
         /// <param name="maintainables">The maintainables.</param>
         /// <param name="bean">The bean.</param>
         /// <returns></returns>
         /// <exception cref="System.ArgumentException">
-        /// Ref is null
-        /// or
-        /// Ref is mising AgencyId
-        /// or
-        /// Ref is mising Id
+        ///     Ref is null
+        ///     or
+        ///     Ref is mising AgencyId
+        ///     or
+        ///     Ref is mising Id
         /// </exception>
-        public static IMaintainableSuperObject ResolveReference<TV>(IEnumerable<TV> maintainables,
+        public static IMaintainableSuperObject ResolveReference<TV>(
+            IEnumerable<TV> maintainables, 
             IMaintainableRefObject bean) where TV : IMaintainableSuperObject
         {
             if (bean == null)
             {
                 throw new ArgumentException("Ref is null");
             }
+
             if (!bean.HasAgencyId())
             {
                 throw new ArgumentException("Ref is mising AgencyId");
             }
+
             if (!bean.HasMaintainableId())
             {
                 throw new ArgumentException("Ref is mising Id");
@@ -96,8 +121,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                         {
                             if (!bean.HasVersion())
                             {
-                                if (latestVersion == null ||
-                                    VersionableUtil.IsHigherVersion(current.Version, latestVersion.Version))
+                                if (latestVersion == null
+                                    || VersionableUtil.IsHigherVersion(current.Version, latestVersion.Version))
                                 {
                                     latestVersion = current;
                                 }
@@ -110,11 +135,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                     }
                 }
             }
+
             return latestVersion;
         }
 
         /// <summary>
-        /// Resolves the references.
+        ///     Resolves the references.
         /// </summary>
         /// <param name="maintainables">The maintainables.</param>
         /// <param name="bean">The bean.</param>
@@ -127,6 +153,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
             {
                 bean = new MaintainableRefObjectImpl();
             }
+
             var hasAgencyFilter = ObjectUtil.ValidString(bean.AgencyId);
             var hasIdFilter = ObjectUtil.ValidString(bean.MaintainableId);
             var hasVersionFilter = ObjectUtil.ValidString(bean.Version);
@@ -143,17 +170,21 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                     {
                         continue;
                     }
+
                     if (hasIdFilter && !id.Equals(current.Id))
                     {
                         continue;
                     }
+
                     if (hasVersionFilter && !version.Equals(current.Version))
                     {
                         continue;
                     }
+
                     returnSet.Add(current);
                 }
             }
+
             return returnSet;
         }
     }

@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="DatasetAction.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
@@ -73,8 +64,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     /// </summary>
     public class DatasetAction : BaseConstantType<DatasetActionEnumType>
     {
-        #region Static Fields
-
         /// <summary>
         ///     The _instances.
         /// </summary>
@@ -84,17 +73,20 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         DatasetActionEnumType.Append, 
                         new DatasetAction(
-                        DatasetActionEnumType.Append, "Append")
+                        DatasetActionEnumType.Append, 
+                        "Append")
                     }, 
                     {
                         DatasetActionEnumType.Replace, 
                         new DatasetAction(
-                        DatasetActionEnumType.Replace, "Replace")
+                        DatasetActionEnumType.Replace, 
+                        "Replace")
                     }, 
                     {
                         DatasetActionEnumType.Delete, 
                         new DatasetAction(
-                        DatasetActionEnumType.Delete, "Delete")
+                        DatasetActionEnumType.Delete, 
+                        "Delete")
                     }, 
                     {
                         DatasetActionEnumType.Information, 
@@ -104,33 +96,21 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     }
                 };
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
         ///     The _action.
         /// </summary>
         private readonly string _action;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="DatasetAction"/> class.
+        ///     Initializes a new instance of the <see cref="DatasetAction" /> class.
         /// </summary>
-        /// <param name="enumType"> The enum type. </param>
+        /// <param name="enumType"> The enumeration type. </param>
         /// <param name="action">The action. </param>
         private DatasetAction(DatasetActionEnumType enumType, string action)
             : base(enumType)
         {
             this._action = action;
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets the values.
@@ -154,17 +134,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// From an action (Append, Update, Replace, Delete, or Information) will return the DATASET_ACTION enum equivalent,
+        ///     From an action (Append, Update, Replace, Delete, or Information) will return the DATASET_ACTION enumeration equivalent,
         ///     The input string is case insensitive, and 'update' treats as Append
         /// </summary>
         /// <param name="action">The action. </param>
         /// <returns>
-        /// The <see cref="DatasetAction"/> .
+        ///     The <see cref="DatasetAction" /> .
         /// </returns>
         public static DatasetAction GetAction(string action)
         {
@@ -200,25 +176,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         }
 
         /// <summary>
-        /// Implicit conversion from <see cref="DatasetActionEnumType"/> to <see cref="DatasetAction"/>
-        /// </summary>
-        /// <param name="enumType">The <see cref="DatasetActionEnumType"/>.</param>
-        /// <returns>
-        /// the instance of <see cref="DatasetAction"/> mapped to <paramref name="enumType"/>
-        /// </returns>
-        public static implicit operator DatasetAction(DatasetActionEnumType enumType)
-        {
-            return GetFromEnum(enumType);
-        }
-
-        /// <summary>
-        /// Gets the instance of <see cref="DatasetAction"/> mapped to <paramref name="enumType"/>
+        ///     Gets the instance of <see cref="DatasetAction" /> mapped to <paramref name="enumType" />
         /// </summary>
         /// <param name="enumType">
-        /// The <c>enum</c> type
+        ///     The <c>enum</c> type
         /// </param>
         /// <returns>
-        /// the instance of <see cref="DatasetAction"/> mapped to <paramref name="enumType"/>
+        ///     the instance of <see cref="DatasetAction" /> mapped to <paramref name="enumType" />
         /// </returns>
         public static DatasetAction GetFromEnum(DatasetActionEnumType enumType)
         {
@@ -231,6 +195,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             return null;
         }
 
-        #endregion
+        /// <summary>
+        ///     Implicit conversion from <see cref="DatasetActionEnumType" /> to <see cref="DatasetAction" />
+        /// </summary>
+        /// <param name="enumType">The <see cref="DatasetActionEnumType" />.</param>
+        /// <returns>
+        ///     the instance of <see cref="DatasetAction" /> mapped to <paramref name="enumType" />
+        /// </returns>
+        public static implicit operator DatasetAction(DatasetActionEnumType enumType)
+        {
+            return GetFromEnum(enumType);
+        }
     }
 }

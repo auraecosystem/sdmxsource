@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="SdmxSchema.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
@@ -73,15 +64,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The CSV.
         /// </summary>
-        Csv,
+        Csv, 
 
         /// <summary>
-        /// JSON
+        ///     the JSON
         /// </summary>
-        Json,
+        Json, 
 
         /// <summary>
-        /// The XLSX
+        ///     The XLSX
         /// </summary>
         Xlsx
     }
@@ -91,8 +82,6 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
     /// </summary>
     public sealed class SdmxSchema : BaseConstantType<SdmxSchemaEnumType>
     {
-        #region Static Fields
-
         /// <summary>
         ///     The _instances.
         /// </summary>
@@ -110,7 +99,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         SdmxSchemaEnumType.VersionTwoPointOne, 
                         new SdmxSchema(
-                        SdmxSchemaEnumType.VersionTwoPointOne, true)
+                        SdmxSchemaEnumType.VersionTwoPointOne, 
+                        true)
                     }, 
                     {
                         SdmxSchemaEnumType.Edi, 
@@ -123,48 +113,36 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                     {
                         SdmxSchemaEnumType.Csv, 
                         new SdmxSchema(SdmxSchemaEnumType.Csv, false)
-                    },
+                    }, 
                     {
                         SdmxSchemaEnumType.Json, 
                         new SdmxSchema(SdmxSchemaEnumType.Json, false)
-                    },
+                    }, 
                     {
                         SdmxSchemaEnumType.Xlsx, 
                         new SdmxSchema(SdmxSchemaEnumType.Xlsx, false)
                     }
                 };
 
-        #endregion
-
-        #region Fields
-
         /// <summary>
         ///     The _xml format.
         /// </summary>
         private readonly bool _xmlFormat;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxSchema"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxSchema" /> class.
         /// </summary>
         /// <param name="format">
-        /// The format.
+        ///     The format.
         /// </param>
         /// <param name="xmlFormat">
-        /// The xml format.
+        ///     The xml format.
         /// </param>
         private SdmxSchema(SdmxSchemaEnumType format, bool xmlFormat)
             : base(format)
         {
             this._xmlFormat = xmlFormat;
         }
-
-        #endregion
-
-        #region Public Properties
 
         /// <summary>
         ///     Gets all instances
@@ -177,18 +155,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Gets the instance of <see cref="SdmxSchema"/> mapped to <paramref name="enumType"/>
+        ///     Gets the instance of <see cref="SdmxSchema" /> mapped to <paramref name="enumType" />
         /// </summary>
         /// <param name="enumType">
-        /// The <c>enum</c> type
+        ///     The <c>enum</c> type
         /// </param>
         /// <returns>
-        /// the instance of <see cref="SdmxSchema"/> mapped to <paramref name="enumType"/>
+        ///     the instance of <see cref="SdmxSchema" /> mapped to <paramref name="enumType" />
         /// </returns>
         public static SdmxSchema GetFromEnum(SdmxSchemaEnumType enumType)
         {
@@ -259,7 +233,5 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
 
             return this.EnumType.ToString();
         }
-
-        #endregion
     }
 }

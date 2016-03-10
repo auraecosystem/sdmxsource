@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="SqliteTabularWriter.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of TabularWriters.
-// 
-//     TabularWriters is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     TabularWriters is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with TabularWriters.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.TabularWriters.Engine
@@ -44,8 +35,6 @@ namespace Estat.Sri.TabularWriters.Engine
     /// </example>
     public class SqliteTabularWriter : ITabularWriter, IDisposable
     {
-        #region Constants
-
         /// <summary>
         ///     The create table format template. 1st parameter is the table name and second the columns definition
         /// </summary>
@@ -65,10 +54,6 @@ namespace Estat.Sri.TabularWriters.Engine
         ///     The insert into format template. 1st parameter is the table name, second the fields and 3rd the value parameters.
         /// </summary>
         private const string InsertIntoFormat3 = "INSERT INTO {0} ({1}) VALUES ({2})";
-
-        #endregion
-
-        #region Fields
 
         /// <summary>
         ///     A value indicating whether to close the connection.
@@ -106,11 +91,6 @@ namespace Estat.Sri.TabularWriters.Engine
         private int _parameterIndex;
 
         /// <summary>
-        ///     A value indicating whether the header has started
-        /// </summary>
-        private bool _startHeader;
-
-        /// <summary>
         ///     A value indicating whether the data has started
         /// </summary>
         private bool _startedData;
@@ -119,6 +99,11 @@ namespace Estat.Sri.TabularWriters.Engine
         ///     A value indicating whether a record has started
         /// </summary>
         private bool _startedRecord;
+
+        /// <summary>
+        ///     A value indicating whether the header has started
+        /// </summary>
+        private bool _startHeader;
 
         /// <summary>
         ///     the Total number of rows written
@@ -130,23 +115,19 @@ namespace Estat.Sri.TabularWriters.Engine
         /// </summary>
         private IDbTransaction _transaction;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="SqliteTabularWriter"/> class.
+        ///     Initializes a new instance of the <see cref="SqliteTabularWriter" /> class.
         /// </summary>
         /// <param name="connection">
-        /// The connection to the <c>Sqlite</c> database.
+        ///     The connection to the <c>Sqlite</c> database.
         /// </param>
         /// <param name="table">
-        /// The name of the table that will be populated.
+        ///     The name of the table that will be populated.
         /// </param>
         /// <exception cref="ArgumentNullException">
-        /// <paramref name="connection"/> is null
+        ///     <paramref name="connection" /> is null
         ///     -or-
-        ///     <paramref name="table"/> is null
+        ///     <paramref name="table" /> is null
         /// </exception>
         public SqliteTabularWriter(IDbConnection connection, string table)
         {
@@ -172,10 +153,6 @@ namespace Estat.Sri.TabularWriters.Engine
             this._transaction = connection.BeginTransaction();
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
         ///     Gets the Total number of rows written
         /// </summary>
@@ -186,10 +163,6 @@ namespace Estat.Sri.TabularWriters.Engine
                 return this._totalRecordsWritten;
             }
         }
-
-        #endregion
-
-        #region Public Methods and Operators
 
         /// <summary>
         ///     Close this writer and commit the changes.
@@ -266,14 +239,14 @@ namespace Estat.Sri.TabularWriters.Engine
         }
 
         /// <summary>
-        /// Write cell <paramref name="value"/>.
+        ///     Write cell <paramref name="value" />.
         /// </summary>
         /// <param name="value">
-        /// The cell value
+        ///     The cell value
         /// </param>
         /// <remarks>
-        /// The ordinal of each <paramref name="value"/> depends on the order
-        ///     <see cref="ITabularWriter.WriteCellAttributeValue"/>
+        ///     The ordinal of each <paramref name="value" /> depends on the order
+        ///     <see cref="ITabularWriter.WriteCellAttributeValue" />
         ///     was called
         /// </remarks>
         public void WriteCellAttributeValue(string value)
@@ -282,13 +255,14 @@ namespace Estat.Sri.TabularWriters.Engine
         }
 
         /// <summary>
-        /// Write cell <paramref name="value"/>.
+        ///     Write cell <paramref name="value" />.
         /// </summary>
         /// <param name="value">
-        /// The cell value
+        ///     The cell value
         /// </param>
         /// <remarks>
-        /// The ordinal of each <paramref name="value"/> depends on the order <see cref="ITabularWriter.WriteCellKeyValue"/> was called
+        ///     The ordinal of each <paramref name="value" /> depends on the order <see cref="ITabularWriter.WriteCellKeyValue" />
+        ///     was called
         /// </remarks>
         public void WriteCellKeyValue(string value)
         {
@@ -296,13 +270,14 @@ namespace Estat.Sri.TabularWriters.Engine
         }
 
         /// <summary>
-        /// Write cell <paramref name="value"/>.
+        ///     Write cell <paramref name="value" />.
         /// </summary>
         /// <param name="value">
-        /// The cell value
+        ///     The cell value
         /// </param>
         /// <remarks>
-        /// The ordinal of each <paramref name="value"/> depends on the order <see cref="ITabularWriter.WriteCellMeasureValue"/> was called
+        ///     The ordinal of each <paramref name="value" /> depends on the order
+        ///     <see cref="ITabularWriter.WriteCellMeasureValue" /> was called
         /// </remarks>
         public void WriteCellMeasureValue(string value)
         {
@@ -310,14 +285,15 @@ namespace Estat.Sri.TabularWriters.Engine
         }
 
         /// <summary>
-        /// Write the specified <paramref name="attribute"/> header value. This could be the CSV header value or a database field.
+        ///     Write the specified <paramref name="attribute" /> header value. This could be the CSV header value or a database
+        ///     field.
         /// </summary>
         /// <param name="attribute">
-        /// The header value. i.e. the component name
+        ///     The header value. i.e. the component name
         /// </param>
         /// <remarks>
-        /// The ordinal of each <paramref name="attribute"/> depends on the order
-        ///     <see cref="ITabularWriter.WriteColumnAttribute"/>
+        ///     The ordinal of each <paramref name="attribute" /> depends on the order
+        ///     <see cref="ITabularWriter.WriteColumnAttribute" />
         ///     was called
         /// </remarks>
         public void WriteColumnAttribute(string attribute)
@@ -326,13 +302,14 @@ namespace Estat.Sri.TabularWriters.Engine
         }
 
         /// <summary>
-        /// Write the specified <paramref name="key"/> header value. This could be the CSV header value or a database field.
+        ///     Write the specified <paramref name="key" /> header value. This could be the CSV header value or a database field.
         /// </summary>
         /// <param name="key">
-        /// The header value. i.e. the component name
+        ///     The header value. i.e. the component name
         /// </param>
         /// <remarks>
-        /// The ordinal of each <paramref name="key"/> depends on the order <see cref="ITabularWriter.WriteColumnKey"/> was called
+        ///     The ordinal of each <paramref name="key" /> depends on the order <see cref="ITabularWriter.WriteColumnKey" /> was
+        ///     called
         /// </remarks>
         public void WriteColumnKey(string key)
         {
@@ -340,28 +317,26 @@ namespace Estat.Sri.TabularWriters.Engine
         }
 
         /// <summary>
-        /// Write the specified <paramref name="measure"/> header value. This could be the CSV header value or a database field.
+        ///     Write the specified <paramref name="measure" /> header value. This could be the CSV header value or a database
+        ///     field.
         /// </summary>
         /// <param name="measure">
-        /// The header value. i.e. the component name
+        ///     The header value. i.e. the component name
         /// </param>
         /// <remarks>
-        /// The ordinal of each <paramref name="measure"/> depends on the order <see cref="ITabularWriter.WriteColumnMeasure"/> was called
+        ///     The ordinal of each <paramref name="measure" /> depends on the order
+        ///     <see cref="ITabularWriter.WriteColumnMeasure" /> was called
         /// </remarks>
         public void WriteColumnMeasure(string measure)
         {
             this.WriteHeader(measure);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
         /// </summary>
         /// <param name="disposing">
-        /// A value indicating whether managed resources should be disposed
+        ///     A value indicating whether managed resources should be disposed
         /// </param>
         protected virtual void Dispose(bool disposing)
         {
@@ -398,15 +373,15 @@ namespace Estat.Sri.TabularWriters.Engine
         }
 
         /// <summary>
-        /// Create a <see cref="IDbCommand"/> using the specified <paramref name="sql"/> from <see cref="_connection"/> with
-        ///     <see cref="_transaction"/>
+        ///     Create a <see cref="IDbCommand" /> using the specified <paramref name="sql" /> from <see cref="_connection" /> with
+        ///     <see cref="_transaction" />
         /// </summary>
         /// <param name="sql">
-        /// The <c>SQL</c> statement.
+        ///     The <c>SQL</c> statement.
         /// </param>
         /// <returns>
-        /// A <see cref="IDbCommand"/> using the specified <paramref name="sql"/> from <see cref="_connection"/> with
-        ///     <see cref="_transaction"/>
+        ///     A <see cref="IDbCommand" /> using the specified <paramref name="sql" /> from <see cref="_connection" /> with
+        ///     <see cref="_transaction" />
         /// </returns>
         private IDbCommand CreateCommand(string sql)
         {
@@ -464,7 +439,10 @@ namespace Estat.Sri.TabularWriters.Engine
             string columnDefinition = string.Join(DefaultDataTypeComma, this._fieldList.ToArray()) + DefaultDataType;
 
             string createTable = string.Format(
-                CultureInfo.InvariantCulture, CreateTableFormat2, this._table, columnDefinition);
+                CultureInfo.InvariantCulture, 
+                CreateTableFormat2, 
+                this._table, 
+                columnDefinition);
             using (IDbCommand command = this.CreateCommand(createTable))
             {
                 command.ExecuteNonQuery();
@@ -505,16 +483,16 @@ namespace Estat.Sri.TabularWriters.Engine
         }
 
         /// <summary>
-        /// Write cell <paramref name="value"/>.
+        ///     Write cell <paramref name="value" />.
         /// </summary>
         /// <param name="value">
-        /// The cell value
+        ///     The cell value
         /// </param>
         /// <remarks>
-        /// The ordinal of each <paramref name="value"/> depends on the order <see cref="WriteCell"/> was called
+        ///     The ordinal of each <paramref name="value" /> depends on the order <see cref="WriteCell" /> was called
         /// </remarks>
         /// <exception cref="InvalidOperationException">
-        /// StartRecord was not called
+        ///     StartRecord was not called
         ///     -or-
         ///     Cannot write more cells than header columns
         /// </exception>
@@ -536,13 +514,14 @@ namespace Estat.Sri.TabularWriters.Engine
         }
 
         /// <summary>
-        /// Write the specified <paramref name="header"/> header value. This could be the CSV header value or a database field.
+        ///     Write the specified <paramref name="header" /> header value. This could be the CSV header value or a database
+        ///     field.
         /// </summary>
         /// <param name="header">
-        /// The header value. i.e. the component name
+        ///     The header value. i.e. the component name
         /// </param>
         /// <remarks>
-        /// The ordinal of each <paramref name="header"/> depends on the order <see cref="WriteHeader"/> was called
+        ///     The ordinal of each <paramref name="header" /> depends on the order <see cref="WriteHeader" /> was called
         /// </remarks>
         private void WriteHeader(string header)
         {
@@ -559,7 +538,5 @@ namespace Estat.Sri.TabularWriters.Engine
 
             this._fieldList.Add(header);
         }
-
-        #endregion
     }
 }

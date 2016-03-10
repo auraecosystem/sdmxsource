@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataQueryDimensionSelectionImpl.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
@@ -40,37 +31,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///   The data query dimension selection impl.
+    ///     The data query dimension selection impl.
     /// </summary>
     [Serializable]
     public class DataQueryDimensionSelectionImpl : IDataQuerySelection
     {
-        #region Fields
-
         /// <summary>
-        ///   The _concept.
+        ///     The _concept.
         /// </summary>
         private readonly string _concept;
 
         /// <summary>
-        ///   The _values.
+        ///     The _values.
         /// </summary>
         private readonly ISet<string> _values;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataQueryDimensionSelectionImpl"/> class.
+        ///     Initializes a new instance of the <see cref="DataQueryDimensionSelectionImpl" /> class.
         /// </summary>
         /// <param name="concept0">
-        /// The concept 0. 
+        ///     The concept 0.
         /// </param>
         /// <param name="valueren">
-        /// The valueren. 
+        ///     The valueren.
         /// </param>
-        /// <exception cref="SdmxSemmanticException">Throws Model Exception.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws Model Exception.
         /// </exception>
         public DataQueryDimensionSelectionImpl(string concept0, params string[] valueren)
         {
@@ -93,15 +79,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataQueryDimensionSelectionImpl"/> class.
+        ///     Initializes a new instance of the <see cref="DataQueryDimensionSelectionImpl" /> class.
         /// </summary>
         /// <param name="concept0">
-        /// The concept 0. 
+        ///     The concept 0.
         /// </param>
         /// <param name="values1">
-        /// The values 1. 
+        ///     The values 1.
         /// </param>
-        /// <exception cref="SdmxSemmanticException">Throws Model Exception.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws Model Exception.
         /// </exception>
         public DataQueryDimensionSelectionImpl(string concept0, ISet<string> values1)
         {
@@ -120,12 +107,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             this._values = new HashSet<string>(values1);
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the dimension id.
+        ///     Gets the dimension id.
         /// </summary>
         public virtual string ComponentId
         {
@@ -135,8 +118,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             }
         }
 
+        public virtual bool HasMultipleValues
+        {
+            get
+            {
+                return this._values.Count > 1;
+            }
+        }
+
         /// <summary>
-        ///   Gets the value.
+        ///     Gets the value.
         /// </summary>
         /// ///
         /// <exception cref="ArgumentException">Throws ArgumentException.</exception>
@@ -154,7 +145,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        ///   Gets the values.
+        ///     Gets the values.
         /// </summary>
         public virtual ISet<string> Values
         {
@@ -164,23 +155,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             }
         }
 
-        public virtual bool HasMultipleValues
-        {
-            get
-            {
-                return this._values.Count > 1;
-            }
-        }
-
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The add value.
+        ///     The add value.
         /// </summary>
         /// <param name="valueren">
-        /// The valueren. 
+        ///     The valueren.
         /// </param>
         public void AddValue(string valueren)
         {
@@ -188,13 +167,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        /// The equals.
+        ///     The equals.
         /// </summary>
         /// <param name="obj">
-        /// The obj. 
+        ///     The obj.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool Equals(object obj)
         {
@@ -211,7 +190,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        ///   The get hash code.
+        ///     The get hash code.
         /// </summary>
         /// <returns> The <see cref="int" /> . </returns>
         public override int GetHashCode()
@@ -219,9 +198,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             return this.ToString().GetHashCode();
         }
 
-
         /// <summary>
-        ///   The to string.
+        ///     The to string.
         /// </summary>
         /// <returns> The <see cref="string" /> . </returns>
         public override string ToString()
@@ -241,7 +219,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
             return sb.ToString();
         }
-
-        #endregion
     }
 }

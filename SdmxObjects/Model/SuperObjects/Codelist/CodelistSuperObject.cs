@@ -1,57 +1,51 @@
-/*******************************************************************************
- * Copyright (c) 2013 Metadata Technology Ltd.
- *  
- * All rights reserved. This program and the accompanying materials are made 
- * available under the terms of the GNU Lesser General Public License v 3.0 
- * which accompanies this distribution, and is available at
- * http://www.gnu.org/licenses/lgpl.html
- * 
- * This file is part of the SDMX Component Library.
- * 
- * The SDMX Component Library is free software: you can redistribute it and/or 
- * modify it under the terms of the GNU Lesser General Public License as
- * published by the Free Software Foundation, either version 3 of the License,
- * or (at your option) any later version.
- * 
- * The SDMX Component Library is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of 
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser 
- * General Public License for more details.
- * 
- * You should have received a copy of the GNU Lesser General Public License 
- * along with The SDMX Component Library If not, see 
- * http://www.gnu.org/licenses/lgpl.
- * 
- * Contributors:
- * Metadata Technology - initial API and implementation
- ******************************************************************************/
-/**
- * 
- */
-
-using System.Collections.Generic;
-using log4net;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
-using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-using Org.Sdmxsource.Util;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
-
+// -----------------------------------------------------------------------
+// <copyright file="CodelistSuperObject.cs" company="EUROSTAT">
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
+// </copyright>
+// -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
 {
+    using System.Collections.Generic;
+
+    using log4net;
+
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+    using Org.Sdmxsource.Util;
+
     /// <summary>
-    /// CodelistSuperObject
+    ///     CodelistSuperObject
     /// </summary>
     public class CodelistSuperObject : MaintainableSuperObject, ICodelistSuperObject
     {
-        private static readonly ILog _log = LogManager.GetLogger(typeof (CodelistSuperObject));
-        private readonly IDictionary<string, ICodeSuperObject> _codeValueMap = new Dictionary<string, ICodeSuperObject>();
+        private static readonly ILog _log = LogManager.GetLogger(typeof(CodelistSuperObject));
+
+        private readonly IDictionary<string, ICodeSuperObject> _codeValueMap =
+            new Dictionary<string, ICodeSuperObject>();
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CodelistSuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="CodelistSuperObject" /> class.
         /// </summary>
         /// <param name="codelist">The codelist.</param>
-        public CodelistSuperObject(ICodelistObject codelist) : base(codelist)
+        public CodelistSuperObject(ICodelistObject codelist)
+            : base(codelist)
         {
             _log.Debug("Create Codelist Super Bean");
             BuiltFrom = codelist;
@@ -67,14 +61,15 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
                     {
                         var parent = codelist.GetCodeById(currentCode.ParentCode);
 
-                        //Add the child to the parent to the key, and the child to the value
+                        // Add the child to the parent to the key, and the child to the value
                         List<ICode> children;
-                        codeChildMap.TryGetValue(parent,out children);
+                        codeChildMap.TryGetValue(parent, out children);
                         if (children == null)
                         {
                             children = new List<ICode>();
                             codeChildMap.Add(parent, children);
                         }
+
                         children.Add(currentCode);
                     }
                 }
@@ -92,9 +87,13 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
                     }
                 }
             }
+
             BuildCodeValueMap(Codes);
         }
 
+        public ICodelistObject BuiltFrom { get; private set; }
+
+        public IList<ICodeSuperObject> Codes { get; private set; }
 
         public ISet<IMaintainableObject> CompositeObjects
         {
@@ -106,15 +105,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             }
         }
 
-        public ICodelistObject BuiltFrom { get; private set; }
-
-        public IList<ICodeSuperObject> Codes { get; private set; }
-
         public ICodeSuperObject GetCodeByValue(string id)
         {
             return _codeValueMap[id];
         }
-
 
         private void BuildCodeValueMap(IList<ICodeSuperObject> codes)
         {
@@ -124,6 +118,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
                 {
                     BuildCodeValueMap(currentCode.Children);
                 }
+
                 _codeValueMap.Add(currentCode.Id, currentCode);
             }
         }

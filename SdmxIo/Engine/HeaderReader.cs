@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="HeaderReader.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxParseBase.
-// 
-//     SdmxParseBase is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxParseBase is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxParseBase.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxParseBase.Engine
@@ -47,15 +38,12 @@ namespace Estat.Sri.SdmxParseBase.Engine
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
-    using Org.Sdmxsource.Util;
 
     /// <summary>
     ///     This class provides the method to read a SDMX Header for a SDMX Message and output a <see cref="IHeader" />
     /// </summary>
     public class HeaderReader : Reader
     {
-        #region Fields
-
         /// <summary>
         ///     The stack of elements to parsed, used by xml parser.
         /// </summary>
@@ -76,40 +64,33 @@ namespace Estat.Sri.SdmxParseBase.Engine
         /// </summary>
         private string _text;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="HeaderReader"/> class.
+        ///     Initializes a new instance of the <see cref="HeaderReader" /> class.
         /// </summary>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         /// <param name="schema">
-        /// The schema.
+        ///     The schema.
         /// </param>
         public HeaderReader(SdmxNamespaces namespaces, SdmxSchema schema)
             : base(namespaces, schema)
         {
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Parses from the XmlReader the Header element and the included elements and creates
+        ///     Parses from the XmlReader the Header element and the included elements and creates
         ///     from them a IHeader object. When the Header end element is reached it will return.
         /// </summary>
         /// <param name="textReader">
-        /// The XmlReader to read the header from.
+        ///     The XmlReader to read the header from.
         /// </param>
         /// <returns>
-        /// The IHeader object containing the information read from the XmlReader
+        ///     The IHeader object containing the information read from the XmlReader
         /// </returns>
         /// <remarks>
-        /// This is the standalone version of <see cref="Read(XmlReader)"/>. It should not be called after reading the MessageType element. e.g. Structure, CompactData e.t.c. i.e. the root element
+        ///     This is the standalone version of <see cref="Read(XmlReader)" />. It should not be called after reading the
+        ///     MessageType element. e.g. Structure, CompactData e.t.c. i.e. the root element
         /// </remarks>
         public IHeader Read(TextReader textReader)
         {
@@ -123,17 +104,18 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
-        /// Parses from the XmlReader the Header element and the included elements and creates
+        ///     Parses from the XmlReader the Header element and the included elements and creates
         ///     from them a IHeader object. When the Header end element is reached it will return.
         /// </summary>
         /// <param name="reader">
-        /// The XmlReader to read the header from.
+        ///     The XmlReader to read the header from.
         /// </param>
         /// <returns>
-        /// The IHeader object containing the information read from the XmlReader
+        ///     The IHeader object containing the information read from the XmlReader
         /// </returns>
         /// <remarks>
-        /// It needs to be called after reading the MessageType element. e.g. Structure, CompactData e.t.c. i.e. the root element
+        ///     It needs to be called after reading the MessageType element. e.g. Structure, CompactData e.t.c. i.e. the root
+        ///     element
         /// </remarks>
         public IHeader Read(XmlReader reader)
         {
@@ -212,10 +194,6 @@ namespace Estat.Sri.SdmxParseBase.Engine
             return this._headerObject.ImmutableInstance;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
         ///     Create a PartyMutable object from the given attribute name,value table
         /// </summary>
@@ -230,16 +208,16 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
-        /// Handle the elements text for child elements of <paramref name="contact"/>
+        ///     Handle the elements text for child elements of <paramref name="contact" />
         /// </summary>
         /// <param name="contact">
-        /// The contact parent.
+        ///     The contact parent.
         /// </param>
         /// <param name="localName">
-        /// The element tag local name.
+        ///     The element tag local name.
         /// </param>
         /// <returns>
-        /// True if it was handled else false
+        ///     True if it was handled else false
         /// </returns>
         private bool HandleChildText(IContactMutableObject contact, object localName)
         {
@@ -290,16 +268,16 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
-        /// The method is called every time a new element is encountered during parsing
+        ///     The method is called every time a new element is encountered during parsing
         /// </summary>
         /// <param name="parent">
-        /// The parent SDMX Model object from Common API namespace
+        ///     The parent SDMX Model object from Common API namespace
         /// </param>
         /// <param name="localName">
-        /// The name of the element
+        ///     The name of the element
         /// </param>
         /// <returns>
-        /// The handle element.
+        ///     The handle element.
         /// </returns>
         private object HandleElement(object parent, object localName)
         {
@@ -319,7 +297,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             else if (NameTableCache.IsElement(localName, ElementNameTable.Contact))
             {
                 var party = parent as PartyMutable;
-                IContactMutableObject c = new ContactMutableObjectCore(); //TODO: hack
+                IContactMutableObject c = new ContactMutableObjectCore(); // TODO: hack
                 var contact = new ContactCore(c);
                 if (party != null)
                 {
@@ -333,13 +311,13 @@ namespace Estat.Sri.SdmxParseBase.Engine
         }
 
         /// <summary>
-        /// The method is called every time a closing element is encountered during parsing
+        ///     The method is called every time a closing element is encountered during parsing
         /// </summary>
         /// <param name="parent">
-        /// The parent SDMX Model object from Common API namespace
+        ///     The parent SDMX Model object from Common API namespace
         /// </param>
         /// <param name="localName">
-        /// The name of the element
+        ///     The name of the element
         /// </param>
         private void HandleElementEnd(object parent, object localName)
         {
@@ -348,7 +326,9 @@ namespace Estat.Sri.SdmxParseBase.Engine
             {
                 if (NameTableCache.IsElement(localName, ElementNameTable.Name))
                 {
-                    partyType.Name.Add(new TextTypeWrapperImpl(this._lang, this._text, null));  //TODO: check if sending null is correct
+                    partyType.Name.Add(new TextTypeWrapperImpl(this._lang, this._text, null));
+
+                        // TODO: check if sending null is correct
                 }
             }
             else if (this.HandleChildText(parent as IContactMutableObject, localName))
@@ -373,24 +353,28 @@ namespace Estat.Sri.SdmxParseBase.Engine
             else if (NameTableCache.IsElement(localName, ElementNameTable.Prepared))
             {
                 this._headerObject.Prepared = XmlConvert.ToDateTime(
-                    this._text, XmlDateTimeSerializationMode.RoundtripKind);
+                    this._text, 
+                    XmlDateTimeSerializationMode.RoundtripKind);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.KeyFamilyRef))
             {
                 //// TODO in writer they are not used like this
                 this._headerObject.AdditionalAttribtues.Add(
-                    NameTableCache.GetElementName(ElementNameTable.KeyFamilyRef), this._text);
+                    NameTableCache.GetElementName(ElementNameTable.KeyFamilyRef), 
+                    this._text);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.KeyFamilyAgency))
             {
                 //// TODO in writer they are not used like this
                 this._headerObject.AdditionalAttribtues.Add(
-                    NameTableCache.GetElementName(ElementNameTable.KeyFamilyAgency), this._text);
+                    NameTableCache.GetElementName(ElementNameTable.KeyFamilyAgency), 
+                    this._text);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.DataSetAgency))
             {
                 this._headerObject.AdditionalAttribtues.Add(
-                    NameTableCache.GetElementName(ElementNameTable.DataSetAgency), this._text);
+                    NameTableCache.GetElementName(ElementNameTable.DataSetAgency), 
+                    this._text);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.DataSetID))
             {
@@ -407,17 +391,20 @@ namespace Estat.Sri.SdmxParseBase.Engine
             else if (NameTableCache.IsElement(localName, ElementNameTable.Extracted))
             {
                 this._headerObject.Extracted = XmlConvert.ToDateTime(
-                    this._text, XmlDateTimeSerializationMode.RoundtripKind);
+                    this._text, 
+                    XmlDateTimeSerializationMode.RoundtripKind);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.ReportingBegin))
             {
                 this._headerObject.ReportingBegin = XmlConvert.ToDateTime(
-                    this._text, XmlDateTimeSerializationMode.RoundtripKind);
+                    this._text, 
+                    XmlDateTimeSerializationMode.RoundtripKind);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.ReportingEnd))
             {
                 this._headerObject.ReportingEnd = XmlConvert.ToDateTime(
-                    this._text, XmlDateTimeSerializationMode.RoundtripKind);
+                    this._text, 
+                    XmlDateTimeSerializationMode.RoundtripKind);
             }
             else if (NameTableCache.IsElement(localName, ElementNameTable.Source))
             {
@@ -425,15 +412,11 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
         }
 
-        #endregion
-
         /// <summary>
-        /// The header mutable.
+        ///     The header mutable.
         /// </summary>
         private class HeaderMutable : IHeader
         {
-            #region Fields
-
             /// <summary>
             ///     The _additional attributes.
             /// </summary>
@@ -461,28 +444,13 @@ namespace Estat.Sri.SdmxParseBase.Engine
             private readonly List<IDatasetStructureReference> _structureReferences =
                 new List<IDatasetStructureReference>();
 
-            #endregion
-
-            #region Public Properties
-
             /// <summary>
-            /// Gets or sets the action.
+            ///     Gets or sets the action.
             /// </summary>
             public DatasetAction Action { get; set; }
 
             /// <summary>
-            /// Gets the additional attributes.
-            /// </summary>
-            IDictionary<string, string> IHeader.AdditionalAttribtues
-            {
-                get
-                {
-                    return new Dictionary<string, string>(this._additionalAttributes);
-                }
-            }
-
-            /// <summary>
-            /// Gets the additional attributes.
+            ///     Gets the additional attributes.
             /// </summary>
             public IDictionary<string, string> AdditionalAttribtues
             {
@@ -493,43 +461,68 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
 
             /// <summary>
-            /// Gets or sets the data provider reference.
+            ///     Gets or sets the data provider reference.
             /// </summary>
             public IStructureReference DataProviderReference { get; set; }
 
             /// <summary>
-            /// Gets or sets the dataset id.
+            ///     Gets or sets the dataset id.
             /// </summary>
             public string DatasetId { get; set; }
 
             /// <summary>
-            /// Gets or sets the embargo date.
+            ///     Gets or sets the embargo date.
             /// </summary>
             public DateTime? EmbargoDate { get; set; }
 
             /// <summary>
-            /// Gets or sets the extracted.
+            ///     Gets or sets the extracted.
             /// </summary>
             public DateTime? Extracted { get; set; }
 
             /// <summary>
-            /// Gets or sets the id.
+            ///     Gets or sets the id.
             /// </summary>
             public string Id { get; set; }
 
             /// <summary>
-            /// Gets the name.
+            ///     Gets the immutable instance.
             /// </summary>
-            IList<ITextTypeWrapper> IHeader.Name
+            /// <value>
+            ///     The immutable instance.
+            /// </value>
+            public IHeader ImmutableInstance
             {
                 get
                 {
-                    return new List<ITextTypeWrapper>(this._name);
+                    var receivers = (from party in this._receiver
+                                     let mutable = party as PartyMutable
+                                     select mutable != null ? mutable.ImmutableInstance : party).ToArray();
+                    var sender = this.Sender is PartyMutable
+                                     ? ((PartyMutable)this.Sender).ImmutableInstance
+                                     : this.Sender;
+                    return new HeaderImpl(
+                        this._additionalAttributes, 
+                        this._structureReferences, 
+                        this.DataProviderReference, 
+                        this.Action, 
+                        this.Id, 
+                        this.DatasetId, 
+                        this.EmbargoDate, 
+                        this.Extracted, 
+                        this.Prepared, 
+                        this.ReportingBegin, 
+                        this.ReportingEnd, 
+                        this._name, 
+                        this._source, 
+                        receivers, 
+                        sender, 
+                        this.Test);
                 }
             }
 
             /// <summary>
-            /// Gets the name.
+            ///     Gets the name.
             /// </summary>
             public IList<ITextTypeWrapper> Name
             {
@@ -540,23 +533,12 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
 
             /// <summary>
-            /// Gets or sets the prepared.
+            ///     Gets or sets the prepared.
             /// </summary>
             public DateTime? Prepared { get; set; }
 
             /// <summary>
-            /// Gets the receiver.
-            /// </summary>
-            IList<IParty> IHeader.Receiver
-            {
-                get
-                {
-                    return this._receiver.ToArray();
-                }
-            }
-
-            /// <summary>
-            /// Gets the receiver.
+            ///     Gets the receiver.
             /// </summary>
             public IList<IParty> Receiver
             {
@@ -567,33 +549,22 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
 
             /// <summary>
-            /// Gets or sets the reporting begin.
+            ///     Gets or sets the reporting begin.
             /// </summary>
             public DateTime? ReportingBegin { get; set; }
 
             /// <summary>
-            /// Gets or sets the reporting end.
+            ///     Gets or sets the reporting end.
             /// </summary>
             public DateTime? ReportingEnd { get; set; }
 
             /// <summary>
-            /// Gets or sets the sender.
+            ///     Gets or sets the sender.
             /// </summary>
             public IParty Sender { get; set; }
 
             /// <summary>
-            /// Gets the source.
-            /// </summary>
-            IList<ITextTypeWrapper> IHeader.Source
-            {
-                get
-                {
-                    return new List<ITextTypeWrapper>(this._source);
-                }
-            }
-
-            /// <summary>
-            /// Gets the source.
+            ///     Gets the source.
             /// </summary>
             public IList<ITextTypeWrapper> Source
             {
@@ -604,18 +575,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
 
             /// <summary>
-            /// Gets the structures.
-            /// </summary>
-            IList<IDatasetStructureReference> IHeader.Structures
-            {
-                get
-                {
-                    return this._structureReferences.ToArray();
-                }
-            }
-
-            /// <summary>
-            /// Gets the structures.
+            ///     Gets the structures.
             /// </summary>
             public IList<IDatasetStructureReference> Structures
             {
@@ -626,84 +586,68 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
 
             /// <summary>
-            /// Gets or sets a value indicating whether test.
+            ///     Gets or sets a value indicating whether test.
             /// </summary>
             public bool Test { get; set; }
 
             /// <summary>
-            /// Gets the immutable instance.
+            ///     Gets the additional attributes.
             /// </summary>
-            /// <value>
-            /// The immutable instance.
-            /// </value>
-            public IHeader ImmutableInstance
+            IDictionary<string, string> IHeader.AdditionalAttribtues
             {
                 get
                 {
-                    var receivers = (from party in this._receiver let mutable = party as PartyMutable select mutable != null ? mutable.ImmutableInstance : party).ToArray();
-                    var sender = this.Sender is PartyMutable ? ((PartyMutable)this.Sender).ImmutableInstance : this.Sender;
-                    return new HeaderImpl(this._additionalAttributes, this._structureReferences, this.DataProviderReference, this.Action, this.Id, this.DatasetId, this.EmbargoDate, this.Extracted, this.Prepared, this.ReportingBegin, this.ReportingEnd, this._name, this._source, receivers, sender, this.Test);
+                    return new Dictionary<string, string>(this._additionalAttributes);
                 }
             }
 
-            #endregion
-
-            #region Public Methods and Operators
-
             /// <summary>
-            /// The get additional attribute.
+            ///     Gets the name.
             /// </summary>
-            /// <param name="headerField">
-            /// The header field.
-            /// </param>
-            /// <returns>
-            /// The <see cref="string"/>.
-            /// </returns>
-            public string GetAdditionalAttribtue(string headerField)
+            IList<ITextTypeWrapper> IHeader.Name
             {
-                string value;
-                if (this._additionalAttributes.TryGetValue(headerField, out value))
+                get
                 {
-                    return value;
+                    return new List<ITextTypeWrapper>(this._name);
                 }
-
-                return string.Empty;
             }
 
             /// <summary>
-            /// The get structure by id.
+            ///     Gets the receiver.
             /// </summary>
-            /// <param name="structureId">
-            /// The structure id.
-            /// </param>
-            /// <returns>
-            /// The <see cref="IDatasetStructureReference"/>.
-            /// </returns>
-            public IDatasetStructureReference GetStructureById(string structureId)
+            IList<IParty> IHeader.Receiver
             {
-                foreach (IDatasetStructureReference currentStructure in this._structureReferences)
+                get
                 {
-                    if (currentStructure.Id.Equals(structureId))
-                    {
-                        return currentStructure;
-                    }
+                    return this._receiver.ToArray();
                 }
-
-                return null;
             }
 
             /// <summary>
-            /// The has additional attribute.
+            ///     Gets the source.
             /// </summary>
-            /// <param name="headerField">
-            /// The header field.
-            /// </param>
-            /// <returns>
-            /// The <see cref="bool"/>.
-            /// </returns>
-            public bool HasAdditionalAttribtue(string headerField)
+            IList<ITextTypeWrapper> IHeader.Source
             {
-                return this._additionalAttributes.ContainsKey(headerField);
+                get
+                {
+                    return new List<ITextTypeWrapper>(this._source);
+                }
+            }
+
+            /// <summary>
+            ///     Gets the structures.
+            /// </summary>
+            IList<IDatasetStructureReference> IHeader.Structures
+            {
+                get
+                {
+                    return this._structureReferences.ToArray();
+                }
+            }
+
+            public void AddName(ITextTypeWrapper name)
+            {
+                this._name.Add(name);
             }
 
             public void AddReciever(IParty recevier)
@@ -721,58 +665,90 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 this._structureReferences.Add(datasetStructureReference);
             }
 
-            public void AddName(ITextTypeWrapper name)
+            /// <summary>
+            ///     The get additional attribute.
+            /// </summary>
+            /// <param name="headerField">
+            ///     The header field.
+            /// </param>
+            /// <returns>
+            ///     The <see cref="string" />.
+            /// </returns>
+            public string GetAdditionalAttribtue(string headerField)
             {
-                this._name.Add(name);
+                string value;
+                if (this._additionalAttributes.TryGetValue(headerField, out value))
+                {
+                    return value;
+                }
+
+                return string.Empty;
             }
 
-            #endregion
+            /// <summary>
+            ///     The get structure by id.
+            /// </summary>
+            /// <param name="structureId">
+            ///     The structure id.
+            /// </param>
+            /// <returns>
+            ///     The <see cref="IDatasetStructureReference" />.
+            /// </returns>
+            public IDatasetStructureReference GetStructureById(string structureId)
+            {
+                foreach (IDatasetStructureReference currentStructure in this._structureReferences)
+                {
+                    if (currentStructure.Id.Equals(structureId))
+                    {
+                        return currentStructure;
+                    }
+                }
+
+                return null;
+            }
+
+            /// <summary>
+            ///     The has additional attribute.
+            /// </summary>
+            /// <param name="headerField">
+            ///     The header field.
+            /// </param>
+            /// <returns>
+            ///     The <see cref="bool" />.
+            /// </returns>
+            public bool HasAdditionalAttribute(string headerField)
+            {
+                return this._additionalAttributes.ContainsKey(headerField);
+            }
         }
 
         /// <summary>
-        /// The party mutable.
+        ///     The party mutable.
         /// </summary>
         private class PartyMutable : IParty
         {
-            #region Fields
-
             /// <summary>
-            /// The _contacts.
+            ///     The _contacts.
             /// </summary>
             private readonly List<IContact> _contacts = new List<IContact>();
 
             /// <summary>
-            /// The _name.
+            ///     The _name.
             /// </summary>
             private readonly IList<ITextTypeWrapper> _name = new List<ITextTypeWrapper>();
 
             /// <summary>
-            /// The _id.
+            ///     The _id.
             /// </summary>
             private string _id;
 
             /// <summary>
-            /// The _time zone.
+            ///     The _time zone.
             /// </summary>
             private string _timeZone;
 
-            #endregion
-
-            #region Public Properties
-
             /// <summary>
-            /// Gets the contacts.
-            /// </summary>
-            IList<IContact> IParty.Contacts
-            {
-                get
-                {
-                    return this._contacts.ToArray();
-                }
-            }
-
-            /// <summary>
-            /// Gets the contacts.
+            ///     Gets the contacts.
             /// </summary>
             public IList<IContact> Contacts
             {
@@ -783,7 +759,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
 
             /// <summary>
-            /// Gets or sets the id.
+            ///     Gets or sets the id.
             /// </summary>
             public string Id
             {
@@ -799,18 +775,21 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
 
             /// <summary>
-            /// Gets the name.
+            ///     Gets the immutable instance.
             /// </summary>
-            IList<ITextTypeWrapper> IParty.Name
+            /// <value>
+            ///     The immutable instance.
+            /// </value>
+            public IParty ImmutableInstance
             {
                 get
                 {
-                    return new List<ITextTypeWrapper>(this._name);
+                    return new PartyCore(this._name, this._id, this._contacts, this._timeZone);
                 }
             }
 
             /// <summary>
-            /// Gets the name.
+            ///     Gets the name.
             /// </summary>
             public IList<ITextTypeWrapper> Name
             {
@@ -821,7 +800,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
 
             /// <summary>
-            /// Gets or sets the time zone.
+            ///     Gets or sets the time zone.
             /// </summary>
             public string TimeZone
             {
@@ -837,20 +816,26 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
 
             /// <summary>
-            /// Gets the immutable instance.
+            ///     Gets the contacts.
             /// </summary>
-            /// <value>
-            /// The immutable instance.
-            /// </value>
-            public IParty ImmutableInstance
+            IList<IContact> IParty.Contacts
             {
                 get
                 {
-                    return new PartyCore(this._name, this._id, this._contacts, this._timeZone);
+                    return this._contacts.ToArray();
                 }
             }
 
-            #endregion
+            /// <summary>
+            ///     Gets the name.
+            /// </summary>
+            IList<ITextTypeWrapper> IParty.Name
+            {
+                get
+                {
+                    return new List<ITextTypeWrapper>(this._name);
+                }
+            }
         }
     }
 }

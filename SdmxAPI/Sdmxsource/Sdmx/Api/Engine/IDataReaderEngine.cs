@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="IDataReaderEngine.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Engine
@@ -45,53 +36,51 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
     /// <summary>
     ///     The DataReaderEngine engine is capable of reading Data Sets in an iterative way.
     ///     <p />
-    ///     The DataReaderEngine may contain the dataStructureObject that it is reading data for, and the data being read is not necessarily time series.
+    ///     The DataReaderEngine may contain the dataStructureObject that it is reading data for, and the data being read is
+    ///     not necessarily time series.
     ///     <p />
     /// </summary>
     public interface IDataReaderEngine : IDisposable
     {
-        #region Public Properties
-
         /// <summary>
-        ///     Gets the header information for the current dataset.  This may contain references to the data structure, dataflow, or provision agreement that this data is for
+        ///     Gets the header information for the current dataset.  This may contain references to the data structure, dataflow,
+        ///     or provision agreement that this data is for
         /// </summary>
         /// <value> </value>
         IDatasetHeader CurrentDatasetHeader { get; }
 
         /// <summary>
-        ///     Gets the current Keyable entry in the dataset, if there has been no initial call to moveNextKeyable, then null will be returned.
+        ///     Gets the current Keyable entry in the dataset, if there has been no initial call to moveNextKeyable, then null will
+        ///     be returned.
         /// </summary>
         /// <value> </value>
         IKeyable CurrentKey { get; }
-
-        /// <summary>
-        /// Gets the dataflow that this reader engine is currently reading data for.
-        /// This is not guaranteed to return a DataflowBean, as it may be unknown or not applicable, in this case null will be returned
-        /// Note this will return null unless there has been a call to moveNextDataset(), this Dataflow returned by this method call may change when reading a new dataset
-        /// </summary>
-        IDataflowObject Dataflow { get; }
 
         /// <summary>
         ///     Gets the current Observation for the current Key-able.
         ///     <p />
         ///     Gets null if any of the following conditions are met:
         ///     <ul>
-        ///         <li><see cref="CurrentKey"/> returns null</li>
-        ///         <li><see cref="CurrentKey"/> returns a Key-able which defines a GroupKey</li>
-        ///         <li><see cref="MoveNextKeyable"/> has been called with no subsequent call to <see cref="MoveNextObservation"/></li>
-        ///         <li><see cref="MoveNextObservation"/> was called and returned false</li>
+        ///         <li><see cref="CurrentKey" /> returns null</li>
+        ///         <li><see cref="CurrentKey" /> returns a Key-able which defines a GroupKey</li>
+        ///         <li>
+        ///             <see cref="MoveNextKeyable" /> has been called with no subsequent call to
+        ///             <see cref="MoveNextObservation" />
+        ///         </li>
+        ///         <li><see cref="MoveNextObservation" /> was called and returned false</li>
         ///     </ul>
         /// </summary>
         /// <value> the next observation value </value>
         IObservation CurrentObservation { get; }
 
         /// <summary>
-        ///     Gets the data structure definition that this reader engine is currently reading data for
-        ///     <p />
-        ///     Note this will return null unless there has been a call to moveNextDataset(), this KeyFamily returned by this method call may change when reading a new dataset
+        ///     Gets the dataflow that this reader engine is currently reading data for.
+        ///     This is not guaranteed to return a DataflowBean, as it may be unknown or not applicable, in this case null will be
+        ///     returned
+        ///     Note this will return null unless there has been a call to moveNextDataset(), this Dataflow returned by this method
+        ///     call may change when reading a new dataset
         /// </summary>
-        /// <value> </value>
-        IDataStructureObject DataStructure { get; }
+        IDataflowObject Dataflow { get; }
 
         /// <summary>
         ///     Gets the attributes available for the current dataset
@@ -108,7 +97,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         int DatasetPosition { get; }
 
         /// <summary>
-        ///     Gets the header of the datasource that this reader engine is reading data for.  The header is related to the message and not an individual dataset
+        ///     Gets the data structure definition that this reader engine is currently reading data for
+        ///     <p />
+        ///     Note this will return null unless there has been a call to moveNextDataset(), this KeyFamily returned by this
+        ///     method call may change when reading a new dataset
+        /// </summary>
+        /// <value> </value>
+        IDataStructureObject DataStructure { get; }
+
+        /// <summary>
+        ///     Gets the header of the data source that this reader engine is reading data for.  The header is related to the
+        ///     message and not an individual dataset
         /// </summary>
         /// <value> </value>
         IHeader Header { get; }
@@ -129,19 +128,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         int ObsPosition { get; }
 
         /// <summary>
-        /// Gets the provision agreement that this data is for.
+        ///     Gets the provision agreement that this data is for.
         /// </summary>
         /// <value>
-        /// The provision agreement.
+        ///     The provision agreement.
         /// </value>
-        /// <remarks>This is not guaranteed to return a ProvisionAgreementBean, as it may be unknown or not applicable, in this case null will be returned
-        /// Note this will return null unless there has been a call to <see cref="MoveNextDataset"/>, this Provision Agreement returned by this method call may change when reading a new dataset
+        /// <remarks>
+        ///     This is not guaranteed to return a ProvisionAgreementBean, as it may be unknown or not applicable, in this case
+        ///     null will be returned
+        ///     Note this will return null unless there has been a call to <see cref="MoveNextDataset" />, this Provision Agreement
+        ///     returned by this method call may change when reading a new dataset
         /// </remarks>
         IProvisionAgreementObject ProvisionAgreement { get; }
-
-        #endregion
-
-        #region Public Methods and Operators
 
         /// <summary>
         ///     Closes the reader engine, and releases all resources.
@@ -149,10 +147,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         void Close();
 
         /// <summary>
-        /// Copies the entire dataset that the reader is reading, to the output stream (irrespective of current position)
+        ///     Copies the entire dataset that the reader is reading, to the output stream (irrespective of current position)
         /// </summary>
         /// <param name="outputStream">
-        /// output stream to copy data to
+        ///     output stream to copy data to
         /// </param>
         void CopyToOutputStream(Stream outputStream);
 
@@ -187,10 +185,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         bool MoveNextObservation();
 
         /// <summary>
-        ///     Moves the read position back to the start of the Data Set (<see cref="KeyablePosition"/> moved back to -1)
+        ///     Moves the read position back to the start of the Data Set (<see cref="KeyablePosition" /> moved back to -1)
         /// </summary>
         void Reset();
-
-        #endregion
     }
 }

@@ -1,56 +1,53 @@
-/*******************************************************************************
- * Copyright (c) 2013 Metadata Technology Ltd.
- *  
- * All rights reserved. This program and the accompanying materials are made 
- * available under the terms of the GNU Lesser General Public License v 3.0 
- * which accompanies this distribution, and is available at
- * http://www.gnu.org/licenses/lgpl.html
- * 
- * This file is part of the SDMX Component Library.
- * 
- * The SDMX Component Library is free software: you can redistribute it and/or 
- * modify it under the terms of the GNU Lesser General Public License as
- * published by the Free Software Foundation, either version 3 of the License,
- * or (at your option) any later version.
- * 
- * The SDMX Component Library is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of 
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser 
- * General Public License for more details.
- * 
- * You should have received a copy of the GNU Lesser General Public License 
- * along with The SDMX Component Library If not, see 
- * http://www.gnu.org/licenses/lgpl.
- * 
- * Contributors:
- * Metadata Technology - initial API and implementation
- ******************************************************************************/
-/**
- * 
- */
-
-using System.Collections.Generic;
-using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.CategoryScheme;
-using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
-using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
-
+// -----------------------------------------------------------------------
+// <copyright file="CategoryMutableSuperObject.cs" company="EUROSTAT">
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
+// </copyright>
+// -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.CategoryScheme
 {
+    using System.Collections.Generic;
+
+    using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.CategoryScheme;
+    using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
+
     /// <summary>
-    /// CategoryMutableSuperObject
+    ///     CategoryMutableSuperObject
     /// </summary>
-    public class CategoryMutableSuperObject : ItemMutableSuperObject<ICategorySchemeMutableSuperObject, ICategorySchemeSuperObject>, ICategoryMutableSuperObject
+    public class CategoryMutableSuperObject :
+        ItemMutableSuperObject<ICategorySchemeMutableSuperObject, ICategorySchemeSuperObject>, 
+        ICategoryMutableSuperObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategoryMutableSuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="CategoryMutableSuperObject" /> class.
         /// </summary>
         /// <param name="categopryScheme">The categopry scheme.</param>
         /// <param name="cat">The cat.</param>
         /// <param name="parent">The parent.</param>
-        public CategoryMutableSuperObject(ICategorySchemeMutableSuperObject categopryScheme, ICategorySuperObject cat, ICategoryMutableSuperObject parent):base(categopryScheme,cat) {
+        public CategoryMutableSuperObject(
+            ICategorySchemeMutableSuperObject categopryScheme, 
+            ICategorySuperObject cat, 
+            ICategoryMutableSuperObject parent)
+            : base(categopryScheme, cat)
+        {
             this.Parent = parent;
-            if(cat.HasChildren()) {
-
+            if (cat.HasChildren())
+            {
                 Children = new List<ICategoryMutableSuperObject>();
                 foreach (var child in cat.Children)
                 {
@@ -60,12 +57,14 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.CategorySche
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategoryMutableSuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="CategoryMutableSuperObject" /> class.
         /// </summary>
-        public CategoryMutableSuperObject() {
+        public CategoryMutableSuperObject()
+        {
         }
 
         public IList<ICategoryMutableSuperObject> Children { get; private set; }
+
         public ICategoryMutableSuperObject Parent { get; set; }
     }
 }

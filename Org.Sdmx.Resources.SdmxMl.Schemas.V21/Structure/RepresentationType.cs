@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="RepresentationType.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of Org.Sdmx.Resources.SdmxMl.Schemas.V21.
-// 
-//     Org.Sdmx.Resources.SdmxMl.Schemas.V21 is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     Org.Sdmx.Resources.SdmxMl.Schemas.V21 is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with Org.Sdmx.Resources.SdmxMl.Schemas.V21.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
@@ -38,7 +29,9 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
 
     /// <summary>
     ///     <para>
-    ///         RepresentationType is an abstract type that defines a representation. Because the type of item schemes that are allowed as the an enumeration vary based on the object in which this is defined, this type is abstract to force that the enumeration reference be restricted to the proper type of item scheme reference.
+    ///         RepresentationType is an abstract type that defines a representation. Because the type of item schemes that are
+    ///         allowed as the an enumeration vary based on the object in which this is defined, this type is abstract to force
+    ///         that The enumeration reference be restricted to the proper type of item scheme reference.
     ///     </para>
     ///     <para>
     ///         Regular expression: (TextFormat | (Enumeration, EnumerationFormat?))
@@ -46,20 +39,15 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
     /// </summary>
     public abstract partial class RepresentationType
     {
-        #region Static Fields
-
         /// <summary>
         ///     The reference element name
         /// </summary>
         private static readonly XName _referenceName = XName.Get(
-            "Enumeration", "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure");
-
-        #endregion
-
-        #region Public Properties
+            "Enumeration", 
+            "http://www.sdmx.org/resources/sdmxml/schemas/v2_1/structure");
 
         /// <summary>
-        /// Gets the codelist enumeration.
+        ///     Gets the codelist enumeration.
         /// </summary>
         public CodelistReferenceType CodelistEnumeration
         {
@@ -70,7 +58,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         }
 
         /// <summary>
-        /// Gets the concept scheme enumeration.
+        ///     Gets the concept scheme enumeration.
         /// </summary>
         public ConceptSchemeReferenceType ConceptSchemeEnumeration
         {
@@ -79,10 +67,6 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
                 return this.GetTypedEnumeration<ConceptSchemeReferenceType>();
             }
         }
-
-        #endregion
-
-        #region Public Methods and Operators
 
         /// <summary>
         ///     Add new <see cref="TextFormatType" />.
@@ -124,30 +108,28 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure
         }
 
         /// <summary>
-        /// <para>
-        /// Enumeration references an item scheme that enumerates the allowable values for this representation.
+        ///     <para>
+        ///         Enumeration references an item scheme that enumerates the allowable values for this representation.
         ///     </para>
-        /// <para>
-        /// Occurrence: required
+        ///     <para>
+        ///         Occurrence: required
         ///     </para>
-        /// <para>
-        /// Setter: Appends
+        ///     <para>
+        ///         Setter: Appends
         ///     </para>
-        /// <para>
-        /// Regular expression: (TextFormat | (Enumeration, EnumerationFormat?))
+        ///     <para>
+        ///         Regular expression: (TextFormat | (Enumeration, EnumerationFormat?))
         ///     </para>
         /// </summary>
         /// <typeparam name="T">
-        /// The type of value
+        ///     The type of value
         /// </typeparam>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         public void SetTypedEnumeration<T>(T value) where T : ItemSchemeReferenceBaseType
         {
             this.SetElement(_referenceName, value);
         }
-
-        #endregion
     }
 }

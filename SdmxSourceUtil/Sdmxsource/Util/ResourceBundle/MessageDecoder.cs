@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="MessageDecoder.cs" company="EUROSTAT">
-//   Date Created : 2013-05-31
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxSourceUtil.
-// 
-//     SdmxSourceUtil is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxSourceUtil is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Util.ResourceBundle
@@ -41,49 +32,35 @@ namespace Org.Sdmxsource.Util.ResourceBundle
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Util;
-    using Org.Sdmxsource.Sdmx.Util.Objects.Container;
 
     #endregion
 
     /// <summary>
-    /// TODO
+    ///     TODO
     /// </summary>
     public class MessageDecoder : IMessageResolver
     {
-        #region Static Fields
-
         /// <summary>
-        /// The _log
+        ///     The _log
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(MessageDecoder));
 
+        private static readonly CultureInfo _loc = new CultureInfo("en");
+
         private static ResourceManager _messageSource;
 
-        private static CultureInfo _loc = new CultureInfo("en");
-
-        #endregion
-
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="MessageDecoder"/> class
+        ///     Initializes a new instance of the <see cref="MessageDecoder" /> class
         /// </summary>
-        public MessageDecoder() 
+        public MessageDecoder()
         {
             SdmxException.SetMessageResolver(this);
 
             _messageSource = ExceptionMessages.ResourceManager;
-
         }
 
-        #endregion
-
-
-        #region Public Properties
-
         /// <summary>
-        /// The _messageSource
+        ///     The _messageSource
         /// </summary>
         public static ResourceManager MessageSource
         {
@@ -93,37 +70,31 @@ namespace Org.Sdmxsource.Util.ResourceBundle
             }
         }
 
-        #endregion
-
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Add a new base name
+        ///     Add a new base name
         /// </summary>
         /// <param name="baseName">
-        /// The base name
+        ///     The base name
         /// </param>
-        public static void AddBaseName(string baseName) 
+        public static void AddBaseName(string baseName)
         {
-        }	
+        }
 
         /// <summary>
-        /// TODO
+        ///     TODO
         /// </summary>
         /// <param name="id">
-        /// The id
+        ///     The id
         /// </param>
         /// <param name="args">
-        /// The args
+        ///     The args
         /// </param>
         /// <returns>
-        /// The message
+        ///     The message
         /// </returns>
-        public static string DecodeMessage(string id, params object[] args) 
+        public static string DecodeMessage(string id, params object[] args)
         {
-
-            if(_messageSource == null) 
+            if (_messageSource == null)
             {
                 return id;
             }
@@ -132,41 +103,40 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         }
 
         /// <summary>
-        /// TODO
+        ///     TODO
         /// </summary>
         /// <param name="id">
-        /// The id
+        ///     The id
         /// </param>
         /// <param name="args">
-        /// The args
+        ///     The args
         /// </param>
         /// <returns>
-        /// The message
+        ///     The message
         /// </returns>
-        public static string DecodeMessageDefaultLocale(string id, params object[] args) 
+        public static string DecodeMessageDefaultLocale(string id, params object[] args)
         {
             return string.Format(GetString(id, _loc), args);
         }
 
         /// <summary>
-        /// TODO
+        ///     TODO
         /// </summary>
         /// <param name="id">
-        /// The id
+        ///     The id
         /// </param>
         /// <param name="lang">
-        /// The lang
+        ///     The lang
         /// </param>
         /// <param name="args">
-        /// The args
+        ///     The args
         /// </param>
         /// <returns>
-        /// The message
+        ///     The message
         /// </returns>
-        public static string DecodeMessageGivenLocale(string id, string lang, params object[] args) 
+        public static string DecodeMessageGivenLocale(string id, string lang, params object[] args)
         {
-
-            if(_messageSource == null) 
+            if (_messageSource == null)
             {
                 return id;
             }
@@ -176,19 +146,19 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         }
 
         /// <summary>
-        /// TODO
+        ///     TODO
         /// </summary>
         /// <param name="messageCode">
-        /// The message code
+        ///     The message code
         /// </param>
         /// <param name="locale">
-        /// The locale
+        ///     The locale
         /// </param>
         /// <param name="args">
-        /// The args
+        ///     The args
         /// </param>
         /// <returns>
-        /// The message
+        ///     The message
         /// </returns>
         public string ResolveMessage(string messageCode, CultureInfo locale, params object[] args)
         {
@@ -203,9 +173,10 @@ namespace Org.Sdmxsource.Util.ResourceBundle
                         return string.Format(format, args);
                     }
 
-                    return messageCode + " - " + string.Join(" - ", args.Where(o => o != null).Select(o => o.ToString()));
+                    return messageCode + " - "
+                           + string.Join(" - ", args.Where(o => o != null).Select(o => o.ToString()));
                 }
-                
+
                 if (format != null)
                 {
                     return format;
@@ -215,32 +186,42 @@ namespace Org.Sdmxsource.Util.ResourceBundle
             }
             catch (FormatException th)
             {
-                _log.ErrorFormat(CultureInfo.InvariantCulture, "{0} - {1} - {2} - {3}", messageCode, format, locale, args);
+                _log.ErrorFormat(
+                    CultureInfo.InvariantCulture, 
+                    "{0} - {1} - {2} - {3}", 
+                    messageCode, 
+                    format, 
+                    locale, 
+                    args);
                 _log.Error("While ResolveMessage", th);
                 return string.Format("{0} - {1}", messageCode, format ?? string.Empty);
             }
-            catch (Exception th) 
+            catch (Exception th)
             {
-                _log.ErrorFormat(CultureInfo.InvariantCulture, "{0} - {1} - {2} - {3}", messageCode, format, locale, args);
+                _log.ErrorFormat(
+                    CultureInfo.InvariantCulture, 
+                    "{0} - {1} - {2} - {3}", 
+                    messageCode, 
+                    format, 
+                    locale, 
+                    args);
                 _log.Error("While ResolveMessage", th);
                 return messageCode;
             }
         }
 
         /// <summary>
-        /// Add new basenames in the basename list
+        ///     Add new basenames in the basename list
         /// </summary>
         /// <param name="basenames">
-        /// The base names
+        ///     The base names
         /// </param>
-        public void SetBasenames(ISet<string> basenames) 
+        public void SetBasenames(ISet<string> basenames)
         {
         }
 
-        #endregion
-
         /// <summary>
-        /// Gets the string.
+        ///     Gets the string.
         /// </summary>
         /// <param name="messageCode">The message code.</param>
         /// <param name="locale">The locale.</param>
@@ -257,4 +238,3 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         }
     }
 }
-

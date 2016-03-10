@@ -1,40 +1,30 @@
 // -----------------------------------------------------------------------
 // <copyright file="CodelistObjectCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
 {
     using System;
-    using System.Collections;
     using System.Collections.Generic;
     using System.Linq;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure;
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -44,35 +34,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
 
-    using CodeType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.structure.CodeType;
+    using CodeType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.CodeType;
 
     /// <summary>
-    ///   The codelist object core.
+    ///     The codelist object core.
     /// </summary>
     [Serializable]
     public class CodelistObjectCore :
         ItemSchemeObjectCore<ICode, ICodelistObject, ICodelistMutableObject, ICodeMutableObject>, 
         ICodelistObject
     {
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="CodelistObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="CodelistObjectCore" /> class.
         /// </summary>
         /// <param name="codelist">
-        /// The codelist. 
+        ///     The codelist.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public CodelistObjectCore(ICodelistMutableObject codelist)
             : base(codelist)
@@ -138,15 +120,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CodelistObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="CodelistObjectCore" /> class.
         /// </summary>
         /// <param name="codeList">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public CodelistObjectCore(CodeListType codeList)
             : base(
@@ -195,17 +178,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CodelistObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="CodelistObjectCore" /> class.
         /// </summary>
         /// <param name="codeList">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
-        public CodelistObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.CodeListType codeList)
+        public CodelistObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CodeListType codeList)
             : base(
                 codeList, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList), 
@@ -223,7 +207,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         {
             try
             {
-                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure.CodeType currentCode in codeList.Code)
+                foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CodeType currentCode in codeList.Code)
                 {
                     this.AddInternalItem(new CodeCore(this, currentCode));
                 }
@@ -256,15 +240,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CodelistObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="CodelistObjectCore" /> class.
         /// </summary>
         /// <param name="codelist">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
-        /// <exception cref="SdmxSemmanticException"> Throws SdmxSemmanticException.
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws SdmxSemmanticException.
         /// </exception>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         public CodelistObjectCore(CodelistType codelist)
             : base(codelist, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList))
@@ -300,28 +285,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CodelistObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="CodelistObjectCore" /> class.
         /// </summary>
         /// <param name="agencyScheme">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         private CodelistObjectCore(ICodelistObject agencyScheme, Uri actualLocation, bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
         }
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the mutable instance.
+        ///     Gets the mutable instance.
         /// </summary>
         public override ICodelistMutableObject MutableInstance
         {
@@ -332,9 +313,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
         /// <summary>
-        /// Gets the Urn
+        ///     Gets the Urn
         /// </summary>
-        public sealed override Uri Urn
+        public override sealed Uri Urn
         {
             get
             {
@@ -342,26 +323,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP VALIDATION                         //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The deep equals.
+        ///     The deep equals.
         /// </summary>
         /// <param name="sdmxObject">
-        /// The agencyScheme. 
+        ///     The agencyScheme.
         /// </param>
         /// <param name="includeFinalProperties"> </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject == null) return false;
+            if (sdmxObject == null)
+            {
+                return false;
+            }
 
             if (sdmxObject.StructureType == this.StructureType)
             {
@@ -372,13 +349,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
         /// <summary>
-        /// The get code by id.
+        ///     The get code by id.
         /// </summary>
         /// <param name="id">
-        /// The id. 
+        ///     The id.
         /// </param>
         /// <returns>
-        /// The <see cref="ICode"/> . 
+        ///     The <see cref="ICode" /> .
         /// </returns>
         public virtual ICode GetCodeById(string id)
         {
@@ -394,34 +371,27 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
         /// <summary>
-        /// The get stub.
+        ///     The get stub.
         /// </summary>
         /// <param name="actualLocation">
-        /// The actual location. 
+        ///     The actual location.
         /// </param>
         /// <param name="isServiceUrl">
-        /// The is service url. 
+        ///     The is service url.
         /// </param>
         /// <returns>
-        /// The <see cref="ICodelistObject"/> . 
+        ///     The <see cref="ICodelistObject" /> .
         /// </returns>
         public override ICodelistObject GetStub(Uri actualLocation, bool isServiceUrl)
         {
             return new CodelistObjectCore(this, actualLocation, isServiceUrl);
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Methods
-
         /// <summary>
-        /// The validate id.
+        ///     The validate id.
         /// </summary>
         /// <param name="startWithIntAllowed">
-        /// The start with int allowed. 
+        ///     The start with int allowed.
         /// </param>
         protected internal override void ValidateId(bool startWithIntAllowed)
         {
@@ -430,19 +400,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
         /// <summary>
-        /// The get code.
+        ///     The get code.
         /// </summary>
         /// <param name="codes">
-        /// The codes. 
+        ///     The codes.
         /// </param>
         /// <param name="id">
-        /// The id. 
+        ///     The id.
         /// </param>
         /// <returns>
-        /// The <see cref="ICode"/> . 
+        ///     The <see cref="ICode" /> .
         /// </returns>
         /// <exception cref="SdmxSemmanticException">
-        /// Throws Validate exception.
+        ///     Throws Validate exception.
         /// </exception>
         private static ICode GetCode(IDictionary<string, ICode> codes, string id)
         {
@@ -457,19 +427,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
         /// <summary>
-        /// Iterates the map checking the children of each child, if one of the children is the parent code, then an exception is thrown
+        ///     Iterates the map checking the children of each child, if one of the children is the parent code, then an exception
+        ///     is thrown
         /// </summary>
         /// <param name="children">
-        /// The children. 
+        ///     The children.
         /// </param>
         /// <param name="parentCode">
-        /// The parent Code. 
+        ///     The parent Code.
         /// </param>
         /// <param name="parentChildMap">
-        /// The parent Child Map. 
+        ///     The parent Child Map.
         /// </param>
         private static void IterateParentMap(
-            ISet<ICode> children, ICode parentCode, IDictionary<ICode, HashSet<ICode>> parentChildMap)
+            ISet<ICode> children, 
+            ICode parentCode, 
+            IDictionary<ICode, HashSet<ICode>> parentChildMap)
         {
             if (children == null)
             {
@@ -500,7 +473,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         }
 
         /// <summary>
-        ///   The validate.
+        ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
@@ -526,7 +499,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                     {
                         ICode parentCode = GetCode(codeSet, code.ParentCode);
                         HashSet<ICode> children;
-                        
+
                         if (!parentChildMap.TryGetValue(parentCode, out children))
                         {
                             children = new HashSet<ICode>();
@@ -546,10 +519,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             }
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////DEEP VALIDATION                         //////////////////////////////////////////////////
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////GETTERS                               //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////    
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

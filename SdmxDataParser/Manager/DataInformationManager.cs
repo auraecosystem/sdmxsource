@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="DataInformationManager.cs" company="EUROSTAT">
-//   Date Created : 2014-07-16
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxDataParser.
-// 
-//     SdmxDataParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxDataParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxDataParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.DataParser.Manager
@@ -53,8 +44,6 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
     /// </summary>
     public class DataInformationManager : IDataInformationManager
     {
-        #region Fields
-
         /// <summary>
         ///     The _fixed concept engine
         /// </summary>
@@ -66,29 +55,26 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         private readonly IReportedDateEngine _reportedDateEngine;
 
         /// <summary>
-        /// The _XML reader builder
+        ///     The _XML reader builder
         /// </summary>
         private readonly IXmlReaderBuilder _xmlReaderBuilder;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataInformationManager"/> class.
+        ///     Initializes a new instance of the <see cref="DataInformationManager" /> class.
         /// </summary>
-        public DataInformationManager() : this(null, null)
+        public DataInformationManager()
+            : this(null, null)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataInformationManager"/> class.
+        ///     Initializes a new instance of the <see cref="DataInformationManager" /> class.
         /// </summary>
         /// <param name="fixedConceptEngine">
-        /// The fixed concept engine.
+        ///     The fixed concept engine.
         /// </param>
         /// <param name="reportedDateEngine">
-        /// The reported date engine.
+        ///     The reported date engine.
         /// </param>
         public DataInformationManager(IFixedConceptEngine fixedConceptEngine, IReportedDateEngine reportedDateEngine)
         {
@@ -97,27 +83,23 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
             this._xmlReaderBuilder = new XmlReaderBuilder();
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Returns an ordered list of all the unique dates for each time format in the dataset.
-        ///     <p/>
+        ///     Returns an ordered list of all the unique dates for each time format in the dataset.
+        ///     <p />
         ///     This list is ordered with the earliest date first.
-        ///     <p/>
-        ///     This method will call 
-        /// <code>
+        ///     <p />
+        ///     This method will call
+        ///     <code>
         /// reset()
         /// </code>
-        /// on the dataReaderEngine before and after the
+        ///     on the dataReaderEngine before and after the
         ///     information has been gathered
         /// </summary>
         /// <param name="dataReaderEngine">
-        /// The data reader engine
+        ///     The data reader engine
         /// </param>
         /// <returns>
-        /// The dictionary of time format to the list of dates that are contained for the time format
+        ///     The dictionary of time format to the list of dates that are contained for the time format
         /// </returns>
         public IDictionary<TimeFormat, IList<string>> GetAllReportedDates(IDataReaderEngine dataReaderEngine)
         {
@@ -125,14 +107,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         }
 
         /// <summary>
-        /// Returns DataInformation about the data, this processes the entire dataset to give an overview of what is in the
+        ///     Returns DataInformation about the data, this processes the entire dataset to give an overview of what is in the
         ///     dataset.
         /// </summary>
         /// <param name="dre">
-        /// The data reader engine
+        ///     The data reader engine
         /// </param>
         /// <returns>
-        /// The DataInformation
+        ///     The DataInformation
         /// </returns>
         public DataInformation GetDataInformation(IDataReaderEngine dre)
         {
@@ -140,13 +122,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         }
 
         /// <summary>
-        /// Returns the data type for the sourceData
+        ///     Returns the data type for the sourceData
         /// </summary>
         /// <param name="sourceData">
-        /// The readable data location
+        ///     The readable data location
         /// </param>
         /// <returns>
-        /// The data type for the sourceData
+        ///     The data type for the sourceData
         /// </returns>
         public IDataFormat GetDataType(IReadableDataLocation sourceData)
         {
@@ -183,11 +165,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
                             switch (dataFormat)
                             {
                                 case BaseDataFormatEnumType.Compact:
-                                    return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup10Compact));
+                                    return
+                                        new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup10Compact));
                                 case BaseDataFormatEnumType.Generic:
-                                    return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup10Generic));
+                                    return
+                                        new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup10Generic));
                                 case BaseDataFormatEnumType.Utility:
-                                    return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup10Utility));
+                                    return
+                                        new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup10Utility));
                             }
 
                             throw new SdmxSyntaxException("Unknown Message Group Format");
@@ -210,11 +195,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
                             switch (dataFormat)
                             {
                                 case BaseDataFormatEnumType.Compact:
-                                    return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup20Compact));
+                                    return
+                                        new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup20Compact));
                                 case BaseDataFormatEnumType.Generic:
-                                    return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup20Generic));
+                                    return
+                                        new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup20Generic));
                                 case BaseDataFormatEnumType.Utility:
-                                    return new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup20Utility));
+                                    return
+                                        new SdmxDataFormatCore(DataType.GetFromEnum(DataEnumType.MessageGroup20Utility));
                             }
 
                             throw new SdmxSyntaxException("Unknown Message Group Format");
@@ -232,7 +220,9 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
 
                     break;
                 default:
-                    throw new SdmxSyntaxException(ExceptionCode.XmlParseException, "Can not determine data type unknown namespaces defined");
+                    throw new SdmxSyntaxException(
+                        ExceptionCode.XmlParseException, 
+                        "Can not determine data type unknown namespaces defined");
             }
 
             string rootNode = XmlUtil.GetRootNode(sourceData);
@@ -240,24 +230,24 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         }
 
         /// <summary>
-        /// Returns a list of dimension - value pairs where there is only a single value in the data for the dimension.  For
+        ///     Returns a list of dimension - value pairs where there is only a single value in the data for the dimension.  For
         ///     example if the entire
         ///     dataset had FREQ=A then one of the returned KeyValue pairs would be FREQ,A.  If FREQ=A and Q this would not be
         ///     returned.
-        ///     <p/>
+        ///     <p />
         ///     <b>Note : an initial call to DataReaderEngine.reset will be made</b>
         /// </summary>
         /// <param name="dre">
-        /// The data reader engine
+        ///     The data reader engine
         /// </param>
         /// <param name="includeObs">
-        /// The include observation
+        ///     The include observation
         /// </param>
         /// <param name="includeAttributes">
-        /// If true will also report the attributes that have only one value in the entire dataset
+        ///     If true will also report the attributes that have only one value in the entire dataset
         /// </param>
         /// <returns>
-        /// The list of dimension
+        ///     The list of dimension
         /// </returns>
         public IList<IKeyValue> GetFixedConcepts(IDataReaderEngine dre, bool includeObs, bool includeAttributes)
         {
@@ -265,13 +255,13 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         }
 
         /// <summary>
-        /// Returns the target namespace of the dataset
+        ///     Returns the target namespace of the dataset
         /// </summary>
         /// <param name="sourceData">
-        /// The readable data location
+        ///     The readable data location
         /// </param>
         /// <returns>
-        /// The target namespace of the dataset
+        ///     The target namespace of the dataset
         /// </returns>
         public string GetTargetNamepace(IReadableDataLocation sourceData)
         {
@@ -281,18 +271,14 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
             }
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Gets the message group data format.
+        ///     Gets the message group data format.
         /// </summary>
         /// <param name="sourceData">
-        /// The source data.
+        ///     The source data.
         /// </param>
         /// <returns>
-        /// The <see cref="BaseDataFormatEnumType"/>.
+        ///     The <see cref="BaseDataFormatEnumType" />.
         /// </returns>
         private BaseDataFormatEnumType GetMessageGroupDataFormat(IReadableDataLocation sourceData)
         {
@@ -309,17 +295,21 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
                                 if (ElementNameTable.DataSet.Is(rootNode))
                                 {
                                     string namespaceUri = parser.NamespaceURI;
-                                    if (SdmxConstants.GenericNs10.Equals(namespaceUri) || SdmxConstants.GenericNs20.Equals(namespaceUri))
+                                    if (SdmxConstants.GenericNs10.Equals(namespaceUri)
+                                        || SdmxConstants.GenericNs20.Equals(namespaceUri))
                                     {
                                         return BaseDataFormatEnumType.Generic;
                                     }
 
-                                    if (SdmxConstants.UtilityNs10.Equals(namespaceUri) || SdmxConstants.UtilityNs20.Equals(namespaceUri))
+                                    if (SdmxConstants.UtilityNs10.Equals(namespaceUri)
+                                        || SdmxConstants.UtilityNs20.Equals(namespaceUri))
                                     {
                                         return BaseDataFormatEnumType.Utility;
                                     }
 
-                                    if (SdmxConstants.CompactNs10.Equals(namespaceUri) || SdmxConstants.CompactNs20.Equals(namespaceUri) || namespaceUri.StartsWith("urn"))
+                                    if (SdmxConstants.CompactNs10.Equals(namespaceUri)
+                                        || SdmxConstants.CompactNs20.Equals(namespaceUri)
+                                        || namespaceUri.StartsWith("urn"))
                                     {
                                         return BaseDataFormatEnumType.Compact;
                                     }
@@ -335,27 +325,31 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
         }
 
         /// <summary>
-        /// Jumps to node.
+        ///     Jumps to node.
         /// </summary>
         /// <param name="stream">
-        /// The stream.
+        ///     The stream.
         /// </param>
         /// <param name="findNodeName">
-        /// Name of the find node.
+        ///     Name of the find node.
         /// </param>
         /// <param name="doNotProcessPastNodeName">
-        /// Name of the do not process past node.
+        ///     Name of the do not process past node.
         /// </param>
         /// <param name="throwException">
-        /// if set to <c>true</c> [throw exception].
+        ///     if set to <c>true</c> [throw exception].
         /// </param>
         /// <returns>
-        /// The <see cref="XmlReader"/> at the specific position.
+        ///     The <see cref="XmlReader" /> at the specific position.
         /// </returns>
         /// <exception cref="SdmxSyntaxException">
-        /// Could not find element:  + findNodeName
+        ///     Could not find element:  + findNodeName
         /// </exception>
-        private XmlReader JumpToNode(Stream stream, ElementNameTable findNodeName, string doNotProcessPastNodeName, bool throwException)
+        private XmlReader JumpToNode(
+            Stream stream, 
+            ElementNameTable findNodeName, 
+            string doNotProcessPastNodeName, 
+            bool throwException)
         {
             using (var parser = this._xmlReaderBuilder.Build(stream))
             {
@@ -368,7 +362,5 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Manager
                 return null;
             }
         }
-
-        #endregion
     }
 }

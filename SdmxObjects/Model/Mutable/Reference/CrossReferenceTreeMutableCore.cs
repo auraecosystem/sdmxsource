@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="CrossReferenceTreeMutableCore.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
@@ -37,25 +28,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     /// <summary>
-    ///   Used to send to external applications that require a default constructor
+    ///     Used to send to external applications that require a default constructor
     /// </summary>
     public class CrossReferenceTreeMutableCore : ICrossReferenceTreeMutable
     {
-        #region Fields
-
         /// <summary>
-        ///   The _referencing objectList.
+        ///     The _referencing objectList.
         /// </summary>
         private readonly IList<ICrossReferenceTreeMutable> _referencingObjects;
 
         private IMaintainableMutableObject _maintainableMutableObject;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        ///   Initializes a new instance of the <see cref="CrossReferenceTreeMutableCore" /> class.
+        ///     Initializes a new instance of the <see cref="CrossReferenceTreeMutableCore" /> class.
         /// </summary>
         public CrossReferenceTreeMutableCore()
         {
@@ -63,10 +48,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CrossReferenceTreeMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="CrossReferenceTreeMutableCore" /> class.
         /// </summary>
         /// <param name="crossReferencingTree">
-        /// The cross referencing tree. 
+        ///     The cross referencing tree.
         /// </param>
         public CrossReferenceTreeMutableCore(ICrossReferencingTree crossReferencingTree)
             : this(crossReferencingTree, null)
@@ -74,16 +59,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="CrossReferenceTreeMutableCore"/> class.
+        ///     Initializes a new instance of the <see cref="CrossReferenceTreeMutableCore" /> class.
         /// </summary>
         /// <param name="crossReferencingTree">
-        /// The cross referencing tree. 
+        ///     The cross referencing tree.
         /// </param>
         /// <param name="serviceRetrievalManager">
-        /// The service retrieval manager. 
+        ///     The service retrieval manager.
         /// </param>
         public CrossReferenceTreeMutableCore(
-            ICrossReferencingTree crossReferencingTree, IServiceRetrievalManager serviceRetrievalManager)
+            ICrossReferencingTree crossReferencingTree, 
+            IServiceRetrievalManager serviceRetrievalManager)
         {
             this._referencingObjects = new List<ICrossReferenceTreeMutable>();
             if (serviceRetrievalManager != null)
@@ -102,16 +88,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
             }
         }
 
-        #endregion
-
-        #region Public Properties
-
-        public virtual IMaintainableMutableObject MaintianableObject
+        public virtual IMaintainableMutableObject MaintainableObject
         {
             get
             {
                 return this._maintainableMutableObject;
             }
+
             set
             {
                 this._maintainableMutableObject = value;
@@ -119,12 +102,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         }
 
         /// <summary>
-        ///   Gets or sets the maintianable.
+        ///     Gets or sets the maintianable.
         /// </summary>
-       
-
         /// <summary>
-        ///   Gets or sets the referencing objectList.
+        ///     Gets or sets the referencing objectList.
         /// </summary>
         public IList<ICrossReferenceTreeMutable> ReferencingObjects
         {
@@ -133,7 +114,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
                 return this._referencingObjects;
             }
         }
-
-        #endregion
     }
 }

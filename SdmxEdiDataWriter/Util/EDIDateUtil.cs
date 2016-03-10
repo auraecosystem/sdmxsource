@@ -1,30 +1,21 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="EDIDateUtil.cs" company="EUROSTAT">
-//   Date Created : 2014-07-24
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxEdiParser.
-// 
-//     SdmxEdiParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxEdiParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxEdiParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.EdiParser.Util
@@ -38,138 +29,134 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
     /// </summary>
     public static class EDIDateUtil
     {
-        #region Constants
-
         /// <summary>
-        /// The half year.
+        ///     The half year.
         /// </summary>
         public const string HalfYear = YearLong + "[1-2]";
 
         /// <summary>
-        /// The quarterly.
+        ///     The quarterly.
         /// </summary>
         public const string Quaterly = YearLong + "[1-4]";
 
         /// <summary>
-        /// The hour minute.
+        ///     The hour minute.
         /// </summary>
         private const string HourMinute = "([0-1][0-9]|2[0-3])([0-5][0-9])";
 
         /// <summary>
-        /// The monthly.
+        ///     The month day.
+        /// </summary>
+        private const string MonthDay =
+            "((01|03|05|07|08|10|12)((0[1-9])|(1[0-9])|(2[0-9])|3[0-1])" + "|02-((0[1-9])|(1[0-9])|(2[0-9]))"
+            + "|(04|06|09|11)((0[1-9])|(1[0-9])|(2[0-9])|30))";
+
+        /// <summary>
+        ///     The monthly.
         /// </summary>
         private const string Monthly = YearLong + "(0[1-9]|1[1-2])";
 
         /// <summary>
-        /// The weekly.
+        ///     The weekly.
         /// </summary>
         private const string Weekly = YearLong + "[1-53]";
 
         /// <summary>
-        /// The year long.
+        ///     The year long.
         /// </summary>
         private const string YearLong = "[0-9][0-9][0-9][0-9]";
 
         /// <summary>
-        /// The year short.
+        ///     The year short.
         /// </summary>
         private const string YearShort = "[0-9][0-9]";
 
         /// <summary>
-        /// The month day.
-        /// </summary>
-        private const string MonthDay = "((01|03|05|07|08|10|12)((0[1-9])|(1[0-9])|(2[0-9])|3[0-1])" + "|02-((0[1-9])|(1[0-9])|(2[0-9]))" + "|(04|06|09|11)((0[1-9])|(1[0-9])|(2[0-9])|30))";
-
-        #endregion
-
-        #region Static Fields
-
-        /// <summary>
-        /// The _date format daily long year.
+        ///     The _date format daily long year.
         /// </summary>
         private static readonly DateFormat _dateFormatDailyLongYear = DateUtil.GetDateFormatter("yyyyMMdd");
 
         /// <summary>
-        /// The _date format daily short year.
+        ///     The _date format daily short year.
         /// </summary>
         private static readonly DateFormat _dateFormatDailyShortYear = DateUtil.GetDateFormatter("yyMMdd");
 
         /// <summary>
-        /// The _date format minute long year.
+        ///     The _date format minute long year.
         /// </summary>
         private static readonly DateFormat _dateFormatMinuteLongYear = DateUtil.GetDateFormatter("yyyyMMddHHmm");
 
         /// <summary>
-        /// The _date format minute short year.
+        ///     The _date format minute short year.
         /// </summary>
         private static readonly DateFormat _dateFormatMinuteShortYear = DateUtil.GetDateFormatter("yyMMddHHmm");
 
         /// <summary>
-        /// The _date format monthly.
+        ///     The _date format monthly.
         /// </summary>
         private static readonly DateFormat _dateFormatMonthly = DateUtil.GetDateFormatter("yyyyMM");
 
         /// <summary>
-        /// The _date format weekly.
+        ///     The _date format weekly.
         /// </summary>
         private static readonly DateFormat _dateFormatWeekly = DateUtil.GetDateFormatter("yyyyww");
 
         /// <summary>
-        /// The _date format yearly.
+        ///     The _date format yearly.
         /// </summary>
         private static readonly DateFormat _dateFormatYearly = DateUtil.GetDateFormatter("yyyy");
 
         /// <summary>
-        /// The _pattern daily long year.
+        ///     The _pattern daily long year.
         /// </summary>
         private static readonly Regex _patternDailyLongYear = new Regex(YearLong + MonthDay, RegexOptions.Compiled);
 
         /// <summary>
-        /// The _pattern daily short year.
+        ///     The _pattern daily short year.
         /// </summary>
         private static readonly Regex _patternDailyShortYear = new Regex(YearShort + MonthDay, RegexOptions.Compiled);
 
         /// <summary>
-        /// The _pattern half year.
+        ///     The _pattern half year.
         /// </summary>
         private static readonly Regex _patternHalfYear = new Regex(HalfYear, RegexOptions.Compiled);
 
         /// <summary>
-        /// The _pattern minute long year.
+        ///     The _pattern minute long year.
         /// </summary>
-        private static readonly Regex _patternMinuteLongYear = new Regex(YearLong + MonthDay + HourMinute, RegexOptions.Compiled);
+        private static readonly Regex _patternMinuteLongYear = new Regex(
+            YearLong + MonthDay + HourMinute, 
+            RegexOptions.Compiled);
 
         /// <summary>
-        /// The _pattern minute short year.
+        ///     The _pattern minute short year.
         /// </summary>
-        private static readonly Regex _patternMinuteShortYear = new Regex(YearShort + MonthDay + HourMinute, RegexOptions.Compiled);
+        private static readonly Regex _patternMinuteShortYear = new Regex(
+            YearShort + MonthDay + HourMinute, 
+            RegexOptions.Compiled);
 
         /// <summary>
-        /// The _pattern monthly.
+        ///     The _pattern monthly.
         /// </summary>
         private static readonly Regex _patternMonthly = new Regex(Monthly, RegexOptions.Compiled);
 
         /// <summary>
-        /// The _pattern quarterly.
+        ///     The _pattern quarterly.
         /// </summary>
         private static readonly Regex _patternQuaterly = new Regex(Quaterly, RegexOptions.Compiled);
 
         /// <summary>
-        /// The _pattern weekly.
+        ///     The _pattern weekly.
         /// </summary>
         private static readonly Regex _patternWeekly = new Regex(Weekly, RegexOptions.Compiled);
 
         /// <summary>
-        /// The _pattern yearly.
+        ///     The _pattern yearly.
         /// </summary>
         private static readonly Regex _patternYearly = new Regex(YearLong, RegexOptions.Compiled);
 
-        #endregion
-
-        #region Public Properties
-
         /// <summary>
-        /// Gets the date format daily long year.
+        ///     Gets the date format daily long year.
         /// </summary>
         public static DateFormat DateFormatDailyLongYear
         {
@@ -180,7 +167,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         }
 
         /// <summary>
-        /// Gets the date format daily short year.
+        ///     Gets the date format daily short year.
         /// </summary>
         public static DateFormat DateFormatDailyShortYear
         {
@@ -191,7 +178,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         }
 
         /// <summary>
-        /// Gets the date format minute long year.
+        ///     Gets the date format minute long year.
         /// </summary>
         public static DateFormat DateFormatMinuteLongYear
         {
@@ -202,7 +189,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         }
 
         /// <summary>
-        /// Gets the date format minute short year.
+        ///     Gets the date format minute short year.
         /// </summary>
         public static DateFormat DateFormatMinuteShortYear
         {
@@ -213,7 +200,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         }
 
         /// <summary>
-        /// Gets the date format monthly.
+        ///     Gets the date format monthly.
         /// </summary>
         public static DateFormat DateFormatMonthly
         {
@@ -224,7 +211,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         }
 
         /// <summary>
-        /// Gets the date format weekly.
+        ///     Gets the date format weekly.
         /// </summary>
         public static DateFormat DateFormatWeekly
         {
@@ -235,7 +222,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         }
 
         /// <summary>
-        /// Gets the date format yearly.
+        ///     Gets the date format yearly.
         /// </summary>
         public static DateFormat DateFormatYearly
         {
@@ -246,7 +233,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         }
 
         /// <summary>
-        /// Gets the pattern daily long year.
+        ///     Gets the pattern daily long year.
         /// </summary>
         public static Regex PatternDailyLongYear
         {
@@ -257,7 +244,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         }
 
         /// <summary>
-        /// Gets the pattern daily short year.
+        ///     Gets the pattern daily short year.
         /// </summary>
         public static Regex PatternDailyShortYear
         {
@@ -268,7 +255,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         }
 
         /// <summary>
-        /// Gets the pattern half year.
+        ///     Gets the pattern half year.
         /// </summary>
         public static Regex PatternHalfYear
         {
@@ -279,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         }
 
         /// <summary>
-        /// Gets the pattern minute long year.
+        ///     Gets the pattern minute long year.
         /// </summary>
         public static Regex PatternMinuteLongYear
         {
@@ -290,7 +277,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         }
 
         /// <summary>
-        /// Gets the pattern minute short year.
+        ///     Gets the pattern minute short year.
         /// </summary>
         public static Regex PatternMinuteShortYear
         {
@@ -301,7 +288,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         }
 
         /// <summary>
-        /// Gets the pattern monthly.
+        ///     Gets the pattern monthly.
         /// </summary>
         public static Regex PatternMonthly
         {
@@ -312,7 +299,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         }
 
         /// <summary>
-        /// Gets the pattern quarterly.
+        ///     Gets the pattern quarterly.
         /// </summary>
         public static Regex PatternQuaterly
         {
@@ -323,7 +310,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         }
 
         /// <summary>
-        /// Gets the pattern weekly.
+        ///     Gets the pattern weekly.
         /// </summary>
         public static Regex PatternWeekly
         {
@@ -334,7 +321,7 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
         }
 
         /// <summary>
-        /// Gets the pattern yearly.
+        ///     Gets the pattern yearly.
         /// </summary>
         public static Regex PatternYearly
         {
@@ -343,7 +330,5 @@ namespace Org.Sdmxsource.Sdmx.EdiParser.Util
                 return _patternYearly;
             }
         }
-
-        #endregion
     }
 }

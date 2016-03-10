@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="QueryStructureResponseBuilderV2.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.Response.V2
@@ -32,9 +23,9 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     using System;
     using System.Collections.Generic;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.message;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects;
@@ -50,15 +41,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
     using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Util;
 
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType;
+    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
 
     /// <summary>
     ///     The query structure response builder v 2.
     /// </summary>
     public class QueryStructureResponseBuilderV2 : AbstractResponseBuilder
     {
-        #region Fields
-
         /// <summary>
         ///     The category scheme xml bean builder.
         /// </summary>
@@ -75,14 +64,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         private readonly ConceptSchemeXmlBuilder _conceptSchemeXmlBuilder = new ConceptSchemeXmlBuilder();
 
         /// <summary>
-        ///     The data structure xml bean builder.
-        /// </summary>
-        private readonly DataStructureXmlBuilder _dataStructureXmlBuilder = new DataStructureXmlBuilder();
-
-        /// <summary>
         ///     The dataflow xml bean builder.
         /// </summary>
         private readonly DataflowXmlBuilder _dataflowXmlBuilder = new DataflowXmlBuilder();
+
+        /// <summary>
+        ///     The data structure xml bean builder.
+        /// </summary>
+        private readonly DataStructureXmlBuilder _dataStructureXmlBuilder = new DataStructureXmlBuilder();
 
         /// <summary>
         ///     The header xml beans builder.
@@ -96,15 +85,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             new HierarchicalCodelistXmlBuilder();
 
         /// <summary>
+        ///     The metadataflow xml bean builder.
+        /// </summary>
+        private readonly MetadataflowXmlBuilder _metadataflowXmlBuilder = new MetadataflowXmlBuilder();
+
+        /// <summary>
         ///     The metadata structure definition xml beans builder.
         /// </summary>
         private readonly MetadataStructureDefinitionXmlsBuilder _metadataStructureDefinitionXmlsBuilder =
             new MetadataStructureDefinitionXmlsBuilder();
-
-        /// <summary>
-        ///     The metadataflow xml bean builder.
-        /// </summary>
-        private readonly MetadataflowXmlBuilder _metadataflowXmlBuilder = new MetadataflowXmlBuilder();
 
         /// <summary>
         ///     The organisation scheme xml bean builder.
@@ -126,18 +115,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         /// </summary>
         private readonly StructureSetXmlBuilder _structureSetXmlBuilder = new StructureSetXmlBuilder();
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The build error response.
+        ///     The build error response.
         /// </summary>
         /// <param name="exception">
-        /// The exception.
+        ///     The exception.
         /// </param>
         /// <returns>
-        /// The <see cref="RegistryInterface"/>.
+        ///     The <see cref="RegistryInterface" />.
         /// </returns>
         public RegistryInterface BuildErrorResponse(Exception exception)
         {
@@ -162,13 +147,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// The build success response.
+        ///     The build success response.
         /// </summary>
         /// <param name="beans">
-        /// The beans.
+        ///     The beans.
         /// </param>
         /// <returns>
-        /// The <see cref="RegistryInterface"/>.
+        ///     The <see cref="RegistryInterface" />.
         /// </returns>
         public RegistryInterface BuildSuccessResponse(ISdmxObjects beans)
         {
@@ -176,20 +161,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
         }
 
         /// <summary>
-        /// Build success response.
+        ///     Build success response.
         /// </summary>
         /// <param name="buildFrom">
-        /// The source sdmx objects.
+        ///     The source sdmx objects.
         /// </param>
         /// <param name="warningMessage">
-        /// The warning message.
+        ///     The warning message.
         /// </param>
         /// <returns>
-        /// The <see cref="RegistryInterface"/>.
+        ///     The <see cref="RegistryInterface" />.
         /// </returns>
         public RegistryInterface BuildSuccessResponse(ISdmxObjects buildFrom, string warningMessage)
         {
-
             // PLEASE NOTE. The code here is slightly different than in Java.
             // That is because of the differences between Java XmlBeans and .NET Linq2Xsd generated classes.
             // Please consult GIT log before making any changes.
@@ -209,14 +193,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 regInterface.Header = headerType;
                 V2Helper.SetHeader(headerType, buildFrom);
             }
-            
+
             var returnType = new QueryStructureResponseType();
             regInterface.QueryStructureResponse = returnType;
 
             var statusMessage = new StatusMessageType();
             returnType.StatusMessage = statusMessage;
 
-            if (!string.IsNullOrWhiteSpace(warningMessage) || !ObjectUtil.ValidCollection(buildFrom.GetAllMaintainables()))
+            if (!string.IsNullOrWhiteSpace(warningMessage)
+                || !ObjectUtil.ValidCollection(buildFrom.GetAllMaintainables()))
             {
                 statusMessage.status = StatusTypeConstants.Warning;
                 var tt = new TextType();
@@ -262,7 +247,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             {
                 CodeListsType codeListsType = new CodeListsType();
                 returnType.CodeLists = codeListsType;
-                //CodeListsType codeListsType = returnType.CodeLists;
+
+                // CodeListsType codeListsType = returnType.CodeLists;
 
                 /* foreach */
                 foreach (ICodelistObject codelistBean in buildFrom.Codelists)
@@ -274,7 +260,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             // CONCEPT SCHEMES
             if (buildFrom.ConceptSchemes.Count > 0)
             {
-                ConceptsType conceptsType =  new ConceptsType();
+                ConceptsType conceptsType = new ConceptsType();
                 returnType.Concepts = conceptsType;
 
                 /* foreach */
@@ -287,8 +273,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             // DATAFLOWS
             if (buildFrom.Dataflows.Count > 0)
             {
-                
-                var dataflowsType =  new DataflowsType();
+                var dataflowsType = new DataflowsType();
                 returnType.Dataflows = dataflowsType;
 
                 /* foreach */
@@ -337,7 +322,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
                 {
                     metadataflowsType.Metadataflow.Add(
                         this._metadataflowXmlBuilder.Build(
-                            currentBean2, GetCategorisations(currentBean2, categorisations)));
+                            currentBean2, 
+                            GetCategorisations(currentBean2, categorisations)));
                 }
             }
 
@@ -444,36 +430,35 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
             if (buildFrom.AttachmentConstraints.Count > 0)
             {
                 throw new SdmxNotImplementedException(
-                    ExceptionCode.Unsupported, "Attachment Constraint at SMDX v2.0 - please use SDMX v2.1");
+                    ExceptionCode.Unsupported, 
+                    "Attachment Constraint at SMDX v2.0 - please use SDMX v2.1");
             }
 
             if (buildFrom.ContentConstraintObjects.Count > 0)
             {
                 throw new SdmxNotImplementedException(
-                    ExceptionCode.Unsupported, "Content Constraint at SMDX v2.0 - please use SDMX v2.1");
+                    ExceptionCode.Unsupported, 
+                    "Content Constraint at SMDX v2.0 - please use SDMX v2.1");
             }
 
             return responseType;
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Gets the categorisations for <paramref name="maintainable"/>
+        ///     Gets the categorisations for <paramref name="maintainable" />
         /// </summary>
         /// <param name="maintainable">
-        /// The maintainable.
+        ///     The maintainable.
         /// </param>
         /// <param name="categorisations">
-        /// The categorisations.
+        ///     The categorisations.
         /// </param>
         /// <returns>
-        /// The set of <see cref="ICategorisationObject"/> for <paramref name="maintainable"/>
+        ///     The set of <see cref="ICategorisationObject" /> for <paramref name="maintainable" />
         /// </returns>
         private static ISet<ICategorisationObject> GetCategorisations(
-            IMaintainableObject maintainable, IEnumerable<ICategorisationObject> categorisations)
+            IMaintainableObject maintainable, 
+            IEnumerable<ICategorisationObject> categorisations)
         {
             ISet<ICategorisationObject> returnSet = new HashSet<ICategorisationObject>();
 
@@ -491,7 +476,5 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.Registry.
 
             return returnSet;
         }
-
-        #endregion
     }
 }

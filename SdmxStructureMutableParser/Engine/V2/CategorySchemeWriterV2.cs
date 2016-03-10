@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="CategorySchemeWriterV2.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureMutableParser.
-// 
-//     SdmxStructureMutableParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureMutableParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureMutableParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
@@ -53,61 +44,54 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
     /// </summary>
     internal class CategorySchemeWriterV2 : StructureWriterBaseV2, IMutableWriter
     {
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="CategorySchemeWriterV2"/> class.
+        ///     Initializes a new instance of the <see cref="CategorySchemeWriterV2" /> class.
         /// </summary>
         /// <param name="writer">
-        /// The writer.
+        ///     The writer.
         /// </param>
         /// <param name="namespaces">
-        /// The namespaces.
+        ///     The namespaces.
         /// </param>
         public CategorySchemeWriterV2(XmlWriter writer, SdmxNamespaces namespaces)
             : base(writer, namespaces)
         {
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// Write.the specified <paramref name="structure"/>
+        ///     Write.the specified <paramref name="structure" />
         /// </summary>
         /// <param name="structure">
-        /// The structure.
+        ///     The structure.
         /// </param>
         public void Write(IMutableObjects structure)
         {
             this.WriteCategorySchemes(structure.CategorySchemes, structure.Categorisations);
         }
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Builds the categorisation dictionary where dataflow <see cref="IMaintainableRefObject"/> are keys and lists of
-        ///     <see cref="ICategorisationMutableObject"/>
+        ///     Builds the categorisation dictionary where dataflow <see cref="IMaintainableRefObject" /> are keys and lists of
+        ///     <see cref="ICategorisationMutableObject" />
         ///     the value.
         /// </summary>
         /// <param name="categorisations">
-        /// The categorisations.
+        ///     The categorisations.
         /// </param>
         /// <param name="itemScheme">
-        /// The Category Scheme
+        ///     The Category Scheme
         /// </param>
         /// <returns>
-        /// The categorisation dictionary
+        ///     The categorisation dictionary
         /// </returns>
         private static IDictionaryOfLists<string, ICategorisationMutableObject> BuildCategorisationMap(
-            IEnumerable<ICategorisationMutableObject> categorisations, IMaintainableMutableObject itemScheme)
+            IEnumerable<ICategorisationMutableObject> categorisations, 
+            IMaintainableMutableObject itemScheme)
         {
             var categorisationMap = new DictionaryOfLists<string, ICategorisationMutableObject>(StringComparer.Ordinal);
             var categorySchemeRef = new MaintainableRefObjectImpl(
-                itemScheme.AgencyId, itemScheme.Id, itemScheme.Version);
+                itemScheme.AgencyId, 
+                itemScheme.Id, 
+                itemScheme.Version);
             foreach (ICategorisationMutableObject categorisation in categorisations)
             {
                 IStructureReference structureReference = categorisation.StructureReference;
@@ -136,17 +120,18 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Traverse the category hierarchy tree and write each category starting from
+        ///     Traverse the category hierarchy tree and write each category starting from
         ///     the given ICategoryMutableObject object.
         /// </summary>
         /// <param name="item">
-        /// The root ICategoryMutableObject object
+        ///     The root ICategoryMutableObject object
         /// </param>
         /// <param name="categorisationMap">
-        /// The categorisation map
+        ///     The categorisation map
         /// </param>
         private void TraverseCategoryTree(
-            ICategoryMutableObject item, IDictionary<string, IList<ICategorisationMutableObject>> categorisationMap)
+            ICategoryMutableObject item, 
+            IDictionary<string, IList<ICategorisationMutableObject>> categorisationMap)
         {
             var parents = new Stack<ICategoryMutableObject>();
             var open = new Dictionary<ICategoryMutableObject, Queue<ICategoryMutableObject>>();
@@ -176,17 +161,19 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write the Category element from the given ICategoryMutableObject and call <see cref="WriteDataflowRef"/> to write the
+        ///     Write the Category element from the given ICategoryMutableObject and call <see cref="WriteDataflowRef" /> to write
+        ///     the
         ///     dataflowRef.
         /// </summary>
         /// <param name="item">
-        /// The ICategoryMutableObject object to write
+        ///     The ICategoryMutableObject object to write
         /// </param>
         /// <param name="categorisationMap">
-        /// The categorisation map
+        ///     The categorisation map
         /// </param>
         private void WriteCategory(
-            IItemMutableObject item, IDictionary<string, IList<ICategorisationMutableObject>> categorisationMap)
+            IItemMutableObject item, 
+            IDictionary<string, IList<ICategorisationMutableObject>> categorisationMap)
         {
             // handle categories without name
             if (item.Names.Count == 0)
@@ -206,13 +193,13 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write categories schemes and call <see cref="TraverseCategoryTree"/> for writing Categories
+        ///     Write categories schemes and call <see cref="TraverseCategoryTree" /> for writing Categories
         /// </summary>
         /// <param name="categorySchemes">
-        /// The category Schemes.
+        ///     The category Schemes.
         /// </param>
         /// <param name="categorisations">
-        /// The categorisations.
+        ///     The categorisations.
         /// </param>
         private void WriteCategorySchemes(
             IEnumerable<ICategorySchemeMutableObject> categorySchemes, 
@@ -239,23 +226,29 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        /// Write the DataflowRef element from the given DataflowRefBean object
+        ///     Write the DataflowRef element from the given DataflowRefBean object
         /// </summary>
         /// <param name="dataflowRef">
-        /// The DataflowRefBean object to write
+        ///     The DataflowRefBean object to write
         /// </param>
         private void WriteDataflowRef(IStructureReference dataflowRef)
         {
             this.WriteStartElement(this.DefaultPrefix, ElementNameTable.DataflowRef);
             this.TryToWriteElement(this.DefaultPrefix, ElementNameTable.URN, dataflowRef.MaintainableUrn);
-            this.TryToWriteElement(this.DefaultPrefix, ElementNameTable.AgencyID, dataflowRef.MaintainableReference.AgencyId);
             this.TryToWriteElement(
-                this.DefaultPrefix, ElementNameTable.DataflowID, dataflowRef.MaintainableReference.MaintainableId);
-            this.TryToWriteElement(this.DefaultPrefix, ElementNameTable.Version, dataflowRef.MaintainableReference.Version);
-            
+                this.DefaultPrefix, 
+                ElementNameTable.AgencyID, 
+                dataflowRef.MaintainableReference.AgencyId);
+            this.TryToWriteElement(
+                this.DefaultPrefix, 
+                ElementNameTable.DataflowID, 
+                dataflowRef.MaintainableReference.MaintainableId);
+            this.TryToWriteElement(
+                this.DefaultPrefix, 
+                ElementNameTable.Version, 
+                dataflowRef.MaintainableReference.Version);
+
             this.WriteEndElement();
         }
-
-        #endregion
     }
 }

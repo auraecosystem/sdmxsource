@@ -1,46 +1,36 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="StructureExtension.cs" company="EUROSTAT">
-//   Date Created : 2013-07-22
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxSourceUtil.
-// 
-//     SdmxSourceUtil is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxSourceUtil is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Extension
 {
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
-    using Org.Sdmxsource.Sdmx.Api.Model.Query;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>
-    /// The structure extensions methods.
+    ///     The structure extensions methods.
     /// </summary>
     public static class StructureExtension
     {
         /// <summary>
-        /// Changes the stars <c>*</c>  to null.
+        ///     Changes the stars <c>*</c>  to null.
         /// </summary>
         /// <param name="reference">The reference.</param>
         public static IStructureReference ChangeStarsToNull(this IStructureReference reference)
@@ -55,14 +45,23 @@ namespace Org.Sdmxsource.Sdmx.Util.Extension
                 return reference;
             }
 
-            if (SdmxConstants.RestWildcard.Equals(reference.AgencyId) || SdmxConstants.RestWildcard.Equals(reference.MaintainableId) || SdmxConstants.RestWildcard.Equals(reference.Version))
+            if (SdmxConstants.RestWildcard.Equals(reference.AgencyId)
+                || SdmxConstants.RestWildcard.Equals(reference.MaintainableId)
+                || SdmxConstants.RestWildcard.Equals(reference.Version))
             {
                 string agencyId = SdmxConstants.RestWildcard.Equals(reference.AgencyId) ? null : reference.AgencyId;
                 string version = SdmxConstants.RestWildcard.Equals(reference.Version) ? null : reference.Version;
-                string id = SdmxConstants.RestWildcard.Equals(reference.MaintainableId) ? null : reference.MaintainableId;
+                string id = SdmxConstants.RestWildcard.Equals(reference.MaintainableId)
+                                ? null
+                                : reference.MaintainableId;
                 if (reference.HasChildReference())
                 {
-                    return new StructureReferenceImpl(agencyId, id, version, reference.TargetReference, reference.IdentifiableIds);
+                    return new StructureReferenceImpl(
+                        agencyId, 
+                        id, 
+                        version, 
+                        reference.TargetReference, 
+                        reference.IdentifiableIds);
                 }
 
                 return new StructureReferenceImpl(agencyId, id, version, reference.TargetReference);
@@ -72,27 +71,28 @@ namespace Org.Sdmxsource.Sdmx.Util.Extension
         }
 
         /// <summary>
-        /// Returns the id from the leaf <see cref="IIdentifiableRefObject"/>
+        ///     Returns the id from the leaf <see cref="IIdentifiableRefObject" />
         /// </summary>
         /// <param name="identifiableRefObject">
-        /// The <see cref="IIdentifiableRefObject"/>.
+        ///     The <see cref="IIdentifiableRefObject" />.
         /// </param>
         /// <returns>
-        /// The the id from the leaf <see cref="IIdentifiableRefObject"/> from the specified <paramref name="identifiableRefObject"/>; otherwise null.
+        ///     The the id from the leaf <see cref="IIdentifiableRefObject" /> from the specified
+        ///     <paramref name="identifiableRefObject" />; otherwise null.
         /// </returns>
         public static string GetLastId(this IIdentifiableRefObject identifiableRefObject)
-         {
-             if (identifiableRefObject == null)
-             {
-                 return null;
-             }
+        {
+            if (identifiableRefObject == null)
+            {
+                return null;
+            }
 
-             while (identifiableRefObject.ChildReference != null)
-             {
-                 identifiableRefObject = identifiableRefObject.ChildReference;
-             }
+            while (identifiableRefObject.ChildReference != null)
+            {
+                identifiableRefObject = identifiableRefObject.ChildReference;
+            }
 
-             return identifiableRefObject.Id;
-         }
+            return identifiableRefObject.Id;
+        }
     }
 }

@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="AbstractBuilder.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxStructureParser.
-// 
-//     SdmxStructureParser is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxStructureParser is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxStructureParser.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
@@ -32,25 +23,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
     using System;
     using System.Collections.Generic;
 
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.common;
-    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.structure;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
+    using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Util;
 
-    using DataflowRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry.DataflowRefType;
-    using DataProviderRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry.DataProviderRefType;
-    using MetadataflowRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.registry.MetadataflowRefType;
-    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.common.TextType;
+    using DataflowRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.DataflowRefType;
+    using DataProviderRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.DataProviderRefType;
+    using MetadataflowRefType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Registry.MetadataflowRefType;
+    using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
 
     /// <summary>
     ///     The abstract builder.
     /// </summary>
     public class AbstractBuilder
     {
-        #region Constants
-
         /// <summary>
         ///     The default language.
         /// </summary>
@@ -61,18 +50,14 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         /// </summary>
         public const string DefaultTextValue = "Undefined";
 
-        #endregion
-
-        #region Methods
-
         /// <summary>
-        /// Gets annotations type.
+        ///     Gets annotations type.
         /// </summary>
         /// <param name="annotable">
-        /// The annotable.
+        ///     The annotable.
         /// </param>
         /// <returns>
-        /// The <see cref="AnnotationsType"/> .
+        ///     The <see cref="AnnotationsType" /> .
         /// </returns>
         internal AnnotationsType GetAnnotationsType(IAnnotableObject annotable)
         {
@@ -117,13 +102,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// Gets text type.
+        ///     Gets text type.
         /// </summary>
         /// <param name="textTypeWrappers">
-        /// The text type wrappers.
+        ///     The text type wrappers.
         /// </param>
         /// <returns>
-        /// The array of <see cref="TextType"/> .
+        ///     The array of <see cref="Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType" /> .
         /// </returns>
         internal TextType[] GetTextType(IList<ITextTypeWrapper> textTypeWrappers)
         {
@@ -143,13 +128,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// Gets the text type from <paramref name="textTypeWrapper"/>
+        ///     Gets the text type from <paramref name="textTypeWrapper" />
         /// </summary>
         /// <param name="textTypeWrapper">
-        /// The text Type wrapper.
+        ///     The text Type wrapper.
         /// </param>
         /// <returns>
-        /// The <see cref="TextType"/> from <paramref name="textTypeWrapper"/> .
+        ///     The <see cref="TextType" /> from <paramref name="textTypeWrapper" /> .
         /// </returns>
         internal TextType GetTextType(ITextTypeWrapper textTypeWrapper)
         {
@@ -158,13 +143,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// Gets text type.
+        ///     Gets text type.
         /// </summary>
         /// <param name="englishString">
-        /// The english string.
+        ///     The english string.
         /// </param>
         /// <returns>
-        /// The <see cref="TextType"/> .
+        ///     The <see cref="TextType" /> .
         /// </returns>
         internal TextType GetTextType(string englishString)
         {
@@ -173,13 +158,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// Returns true if <paramref name="annotable"/> has annotations.
+        ///     Returns true if <paramref name="annotable" /> has annotations.
         /// </summary>
         /// <param name="annotable">
-        /// The annotable.
+        ///     The annotable.
         /// </param>
         /// <returns>
-        /// True if <paramref name="annotable"/> has annotations; otherwise false
+        ///     True if <paramref name="annotable" /> has annotations; otherwise false
         /// </returns>
         internal bool HasAnnotations(IAnnotableObject annotable)
         {
@@ -193,13 +178,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// Populate the <paramref name="dataflowRef"/>  from <paramref name="crossReference"/>
+        ///     Populate the <paramref name="dataflowRef" />  from <paramref name="crossReference" />
         /// </summary>
         /// <param name="crossReference">
-        /// The cross reference.
+        ///     The cross reference.
         /// </param>
         /// <param name="dataflowRef">
-        /// The reference to populate
+        ///     The reference to populate
         /// </param>
         internal void PopulateDataflowRef(ICrossReference crossReference, DataflowRefType dataflowRef)
         {
@@ -226,13 +211,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// Populate the <paramref name="dataProviderRef"/>  from <paramref name="crossReference"/>
+        ///     Populate the <paramref name="dataProviderRef" />  from <paramref name="crossReference" />
         /// </summary>
         /// <param name="crossReference">
-        /// The cross reference.
+        ///     The cross reference.
         /// </param>
         /// <param name="dataProviderRef">
-        /// The data Provider reference.
+        ///     The data Provider reference.
         /// </param>
         internal void PopulateDataproviderRef(ICrossReference crossReference, DataProviderRefType dataProviderRef)
         {
@@ -267,13 +252,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// Populate the <paramref name="metadataflowRef"/>  from <paramref name="crossReference"/>
+        ///     Populate the <paramref name="metadataflowRef" />  from <paramref name="crossReference" />
         /// </summary>
         /// <param name="crossReference">
-        /// The cross reference.
+        ///     The cross reference.
         /// </param>
         /// <param name="metadataflowRef">
-        /// The metadataflow reference.
+        ///     The metadataflow reference.
         /// </param>
         internal void PopulateMetadataflowRef(ICrossReference crossReference, MetadataflowRefType metadataflowRef)
         {
@@ -302,13 +287,13 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// The populate text format type.
+        ///     The populate text format type.
         /// </summary>
         /// <param name="textFormatType">
-        /// The text format type.
+        ///     The text format type.
         /// </param>
         /// <param name="textFormat">
-        /// The text format.
+        ///     The text format.
         /// </param>
         internal void PopulateTextFormatType(TextFormatType textFormatType, ITextFormat textFormat)
         {
@@ -444,17 +429,15 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization.V2
         }
 
         /// <summary>
-        /// Sets the default text.
+        ///     Sets the default text.
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         protected void SetDefaultText(TextType value)
         {
             value.lang = DefaultLang;
             value.TypedValue = DefaultTextValue;
         }
-
-        #endregion
     }
 }

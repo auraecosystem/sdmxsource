@@ -1,35 +1,23 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="SuperObjects.cs" company="EUROSTAT">
-//   Date Created : 2013-05-31
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxSourceUtil.
-// 
-//     SdmxSourceUtil is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxSourceUtil is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
-
-using Org.Sdmxsource.Sdmx.Api.Exception;
-
 namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 {
     #region Using directives
@@ -37,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
@@ -49,545 +38,541 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
     #endregion
 
     /// <summary>
-    /// TODO
+    ///     TODO
     /// </summary>
     public class SuperObjects : ISuperObjects
     {
-        #region Fields
-
         /// <summary>
-        /// The _categorySchemes
+        ///     The _categorySchemes
         /// </summary>
         private readonly ISet<ICategorySchemeSuperObject> _categorySchemes = new HashSet<ICategorySchemeSuperObject>();
 
-	    /// <summary>
-        /// The _codelists
+        /// <summary>
+        ///     The _codelists
         /// </summary>
         private readonly ISet<ICodelistSuperObject> _codelists = new HashSet<ICodelistSuperObject>();
 
-	    /// <summary>
-        /// The _conceptSchemes
+        /// <summary>
+        ///     The _conceptSchemes
         /// </summary>
         private readonly ISet<IConceptSchemeSuperObject> _conceptSchemes = new HashSet<IConceptSchemeSuperObject>();
 
-	    /// <summary>
-        /// The _dataflows
+        /// <summary>
+        ///     The _dataflows
         /// </summary>
         private readonly ISet<IDataflowSuperObject> _dataflows = new HashSet<IDataflowSuperObject>();
 
-	    /// <summary>
-        /// The _hcls
-        /// </summary>
-        private readonly ISet<IHierarchicalCodelistSuperObject> _hcls = new HashSet<IHierarchicalCodelistSuperObject>();
-
-	    /// <summary>
-        /// The _dataStructures
+        /// <summary>
+        ///     The _dataStructures
         /// </summary>
         private readonly ISet<IDataStructureSuperObject> _dataStructures = new HashSet<IDataStructureSuperObject>();
 
-	    /// <summary>
-        /// The _provisionAgreement
+        /// <summary>
+        ///     The _hcls
         /// </summary>
-        private readonly ISet<IProvisionAgreementSuperObject> _provisionAgreement = new HashSet<IProvisionAgreementSuperObject>();
+        private readonly ISet<IHierarchicalCodelistSuperObject> _hcls = new HashSet<IHierarchicalCodelistSuperObject>();
 
-	    /// <summary>
-        /// The _processes
+        /// <summary>
+        ///     The _processes
         /// </summary>
         private readonly ISet<IProcessSuperObject> _processes = new HashSet<IProcessSuperObject>();
 
-	    /// <summary>
-        /// The _registrations
+        /// <summary>
+        ///     The _provisionAgreement
+        /// </summary>
+        private readonly ISet<IProvisionAgreementSuperObject> _provisionAgreement =
+            new HashSet<IProvisionAgreementSuperObject>();
+
+        /// <summary>
+        ///     The _registrations
         /// </summary>
         private readonly ISet<IRegistrationSuperObject> _registrations = new HashSet<IRegistrationSuperObject>();
 
-        #endregion
-
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="SuperObjects" /> class.
+        ///     Initializes a new instance of the <see cref="SuperObjects" /> class.
         /// </summary>
-	    public SuperObjects() {}
-	
-        /// <summary>
-        /// Initializes a new instance of the <see cref="SuperObjects" /> class.
-        /// </summary>
-        /// <param name="maintainables">
-        /// The maintainables.
-        /// </param>
-	    public SuperObjects(IEnumerable<IMaintainableSuperObject> maintainables) 
+        public SuperObjects()
         {
-
-		    if(maintainables != null) 
-            {
-			    foreach(IMaintainableSuperObject currentMaintainable in maintainables) 
-                {
-				    if(currentMaintainable is ICategorySchemeSuperObject) 
-                    {
-					    this._categorySchemes.Add((ICategorySchemeSuperObject)currentMaintainable);
-				    } 
-                    else if(currentMaintainable is ICodelistSuperObject) 
-                    {
-					    this._codelists.Add((ICodelistSuperObject)currentMaintainable);
-				    } 
-                    else if(currentMaintainable is IConceptSchemeSuperObject) 
-                    {
-					    this._conceptSchemes.Add((IConceptSchemeSuperObject)currentMaintainable);
-				    } 
-                    else if(currentMaintainable is IDataflowSuperObject) 
-                    {
-					    this._dataflows.Add((IDataflowSuperObject)currentMaintainable);
-				    } 
-                    else if(currentMaintainable is IHierarchicalCodelistSuperObject) 
-                    {
-					    this._hcls.Add((IHierarchicalCodelistSuperObject)currentMaintainable);
-				    } 
-                    else if(currentMaintainable is IDataStructureSuperObject) 
-                    {
-					    this._dataStructures.Add((IDataStructureSuperObject)currentMaintainable);
-				    } 
-                    else if(currentMaintainable.BuiltFrom.StructureType == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement)) 
-                    {
-					    this._provisionAgreement.Add((IProvisionAgreementSuperObject)currentMaintainable);
-				    } 
-                    else if(currentMaintainable is IProcessSuperObject) 
-                    {
-					    this._processes.Add((IProcessSuperObject)currentMaintainable);
-				    } 
-                    else if(currentMaintainable is IRegistrationSuperObject) 
-                    {
-					    this._registrations.Add((IRegistrationSuperObject)currentMaintainable);
-				    } 
-			    }
-		    }
-	    }
-	    
-	    /// <summary>
-	    /// Initializes a new instance of the <see cref="SuperObjects" /> class.
-	    /// </summary>
-	    /// <param name="superObjects">
-	    /// The objects base
-	    /// </param>
-	    public SuperObjects(params ISuperObjects[] superObjects) 
-        {
-		    foreach(ISuperObjects currentObjectBase in superObjects) 
-            {
-			    this._categorySchemes.UnionWith(currentObjectBase.CategorySchemes);
-			    this._codelists.UnionWith(currentObjectBase.Codelists);
-			    this._conceptSchemes.UnionWith(currentObjectBase.ConceptSchemes);
-			    this._dataflows.UnionWith(currentObjectBase.Dataflows);
-			    this._hcls.UnionWith(currentObjectBase.HierarchicalCodelists);
-			    this._dataStructures.UnionWith(currentObjectBase.DataStructures);
-			    this._provisionAgreement.UnionWith(currentObjectBase.Provisions);
-			    this._processes.UnionWith(currentObjectBase.Processes);
-			    this._registrations.UnionWith(currentObjectBase.Registartions);
-		    }		
-	    }
-	
-        #endregion
-
-
-        #region Public Properties
-
-        /// <summary>
-        ///     Gets a <b>copy</b> of the IMaintainableSuperObject Set.  Gets an empty set if no MaintainableBaseObjects are stored in this container
-        /// </summary>
-        /// <value> </value>
-	    public ISet<IMaintainableSuperObject> AllMaintainables
-        {
-            get
-            {
-		        ISet<IMaintainableSuperObject> returnSet = new HashSet<IMaintainableSuperObject>();
-
-		        returnSet.UnionWith(this._categorySchemes);
-		        returnSet.UnionWith(this._codelists);
-		        returnSet.UnionWith(this._conceptSchemes);
-		        returnSet.UnionWith(this._dataflows);
-		        returnSet.UnionWith(this._hcls);
-		        returnSet.UnionWith(this._dataStructures);
-		        returnSet.UnionWith(this._provisionAgreement);
-		        returnSet.UnionWith(this._processes);
-		        returnSet.UnionWith(this._registrations);
-
-		        return returnSet;
-	        }
         }
 
         /// <summary>
-        ///     Gets a <b>copy</b> of the ICategorySchemeSuperObject Set.  Gets an empty set if no CategorySchemeBaseObjects are stored in this container
+        ///     Initializes a new instance of the <see cref="SuperObjects" /> class.
+        /// </summary>
+        /// <param name="maintainables">
+        ///     The maintainables.
+        /// </param>
+        public SuperObjects(IEnumerable<IMaintainableSuperObject> maintainables)
+        {
+            if (maintainables != null)
+            {
+                foreach (IMaintainableSuperObject currentMaintainable in maintainables)
+                {
+                    if (currentMaintainable is ICategorySchemeSuperObject)
+                    {
+                        this._categorySchemes.Add((ICategorySchemeSuperObject)currentMaintainable);
+                    }
+                    else if (currentMaintainable is ICodelistSuperObject)
+                    {
+                        this._codelists.Add((ICodelistSuperObject)currentMaintainable);
+                    }
+                    else if (currentMaintainable is IConceptSchemeSuperObject)
+                    {
+                        this._conceptSchemes.Add((IConceptSchemeSuperObject)currentMaintainable);
+                    }
+                    else if (currentMaintainable is IDataflowSuperObject)
+                    {
+                        this._dataflows.Add((IDataflowSuperObject)currentMaintainable);
+                    }
+                    else if (currentMaintainable is IHierarchicalCodelistSuperObject)
+                    {
+                        this._hcls.Add((IHierarchicalCodelistSuperObject)currentMaintainable);
+                    }
+                    else if (currentMaintainable is IDataStructureSuperObject)
+                    {
+                        this._dataStructures.Add((IDataStructureSuperObject)currentMaintainable);
+                    }
+                    else if (currentMaintainable.BuiltFrom.StructureType
+                             == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement))
+                    {
+                        this._provisionAgreement.Add((IProvisionAgreementSuperObject)currentMaintainable);
+                    }
+                    else if (currentMaintainable is IProcessSuperObject)
+                    {
+                        this._processes.Add((IProcessSuperObject)currentMaintainable);
+                    }
+                    else if (currentMaintainable is IRegistrationSuperObject)
+                    {
+                        this._registrations.Add((IRegistrationSuperObject)currentMaintainable);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="SuperObjects" /> class.
+        /// </summary>
+        /// <param name="superObjects">
+        ///     The objects base
+        /// </param>
+        public SuperObjects(params ISuperObjects[] superObjects)
+        {
+            foreach (ISuperObjects currentObjectBase in superObjects)
+            {
+                this._categorySchemes.UnionWith(currentObjectBase.CategorySchemes);
+                this._codelists.UnionWith(currentObjectBase.Codelists);
+                this._conceptSchemes.UnionWith(currentObjectBase.ConceptSchemes);
+                this._dataflows.UnionWith(currentObjectBase.Dataflows);
+                this._hcls.UnionWith(currentObjectBase.HierarchicalCodelists);
+                this._dataStructures.UnionWith(currentObjectBase.DataStructures);
+                this._provisionAgreement.UnionWith(currentObjectBase.Provisions);
+                this._processes.UnionWith(currentObjectBase.Processes);
+                this._registrations.UnionWith(currentObjectBase.Registartions);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a <b>copy</b> of the IMaintainableSuperObject Set.  Gets an empty set if no MaintainableBaseObjects are stored
+        ///     in this container
         /// </summary>
         /// <value> </value>
-	    public ISet<ICategorySchemeSuperObject> CategorySchemes 
+        public ISet<IMaintainableSuperObject> AllMaintainables
         {
             get
             {
-		        return new HashSet<ICategorySchemeSuperObject>(this._categorySchemes);
-            }
-	    }
+                ISet<IMaintainableSuperObject> returnSet = new HashSet<IMaintainableSuperObject>();
 
-	    /// <summary>
-        ///     Gets a <b>copy</b> of the ICodelistSuperObject Set.  Gets an empty set if no CodelistBaseObjects are stored in this container
-        /// </summary>
-        /// <value> </value>
-	    public ISet<ICodelistSuperObject> Codelists 
-        {
-		    get
-            {
-		        return new HashSet<ICodelistSuperObject>(this._codelists);
-            }
-	    }
+                returnSet.UnionWith(this._categorySchemes);
+                returnSet.UnionWith(this._codelists);
+                returnSet.UnionWith(this._conceptSchemes);
+                returnSet.UnionWith(this._dataflows);
+                returnSet.UnionWith(this._hcls);
+                returnSet.UnionWith(this._dataStructures);
+                returnSet.UnionWith(this._provisionAgreement);
+                returnSet.UnionWith(this._processes);
+                returnSet.UnionWith(this._registrations);
 
-	    /// <summary>
-        ///     Gets a <b>copy</b> of the IConceptSchemeSuperObject Set.  Gets an empty set if no ConceptSchemeBaseObjects are stored in this container
-        /// </summary>
-        /// <value> </value>
-	    public ISet<IConceptSchemeSuperObject> ConceptSchemes 
-        {
-		    get
-            {
-		        return new HashSet<IConceptSchemeSuperObject>(this._conceptSchemes);
+                return returnSet;
             }
-	    }
+        }
 
         /// <summary>
-        ///     Gets a <b>copy</b> of the KeyFamilyBaseObjects Set.  Gets an empty set if no KeyFamilyBaseObjects are stored in this container
+        ///     Gets a <b>copy</b> of the ICategorySchemeSuperObject Set.  Gets an empty set if no CategorySchemeBaseObjects are
+        ///     stored in this container
         /// </summary>
         /// <value> </value>
-	    public ISet<IDataStructureSuperObject> DataStructures
+        public ISet<ICategorySchemeSuperObject> CategorySchemes
         {
-		    get
+            get
             {
-		        return new HashSet<IDataStructureSuperObject>(this._dataStructures);
+                return new HashSet<ICategorySchemeSuperObject>(this._categorySchemes);
             }
-	    }
-
-	    /// <summary>
-        ///     Gets a <b>copy</b> of the IDataflowSuperObject Set.  Gets an empty set if no DataflowBaseObjects are stored in this container
-        /// </summary>
-        /// <value> </value>
-	    public ISet<IDataflowSuperObject> Dataflows 
-        {
-		    get
-            {
-		        return new HashSet<IDataflowSuperObject>(this._dataflows);
-            }
-	    }
-
-	    /// <summary>
-        ///     Gets a <b>copy</b> of the IHierarchicalCodelistSuperObject Set.  Gets an empty set if no HierarchicalCodelistBaseObjects are stored in this container
-        /// </summary>
-        /// <value> </value>
-	    public ISet<IHierarchicalCodelistSuperObject> HierarchicalCodelists
-        {
-		    get
-            {
-		        return new HashSet<IHierarchicalCodelistSuperObject>(this._hcls);
-            }
-	    }
-	
-	    /// <summary>
-        ///     Gets a <b>copy</b> of the IProcessSuperObject Set.  Gets an empty set if no ProcessBaseObjects are stored in this container
-        /// </summary>
-        /// <value> </value>
-	    public ISet<IProcessSuperObject> Processes
-        {
-		    get
-            {
-		        return new HashSet<IProcessSuperObject>(this._processes);
-            }
-	    }
+        }
 
         /// <summary>
-        ///     Gets a <b>copy</b> of the IProvisionAgreementSuperObject Set.  Gets an empty set if no ProvisionAgreementBaseObjects are stored in this container
+        ///     Gets a <b>copy</b> of the ICodelistSuperObject Set.  Gets an empty set if no CodelistBaseObjects are stored in this
+        ///     container
         /// </summary>
         /// <value> </value>
-	    public ISet<IProvisionAgreementSuperObject> Provisions 
+        public ISet<ICodelistSuperObject> Codelists
         {
-		    get
+            get
             {
-		        return new HashSet<IProvisionAgreementSuperObject>(this._provisionAgreement);
+                return new HashSet<ICodelistSuperObject>(this._codelists);
             }
-	    }
-
-	    /// <summary>
-        ///     Gets a <b>copy</b> of the IRegistrationSuperObject Set.  Gets an empty set if no RegistrationBaseObjects are stored in this container
-        /// </summary>
-        /// <value> </value>
-	    public ISet<IRegistrationSuperObject> Registartions 
-        {
-		    get
-            {
-		        return new HashSet<IRegistrationSuperObject>(this._registrations);
-            }
-	    }
-
-        #endregion
-
-
-        #region Public Methods and Operators
+        }
 
         /// <summary>
-        /// Add a ICategorySchemeSuperObject to this container, overwrite if one already exists with the same URN
+        ///     Gets a <b>copy</b> of the IConceptSchemeSuperObject Set.  Gets an empty set if no ConceptSchemeBaseObjects are
+        ///     stored in this container
+        /// </summary>
+        /// <value> </value>
+        public ISet<IConceptSchemeSuperObject> ConceptSchemes
+        {
+            get
+            {
+                return new HashSet<IConceptSchemeSuperObject>(this._conceptSchemes);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a <b>copy</b> of the IDataflowSuperObject Set.  Gets an empty set if no DataflowBaseObjects are stored in this
+        ///     container
+        /// </summary>
+        /// <value> </value>
+        public ISet<IDataflowSuperObject> Dataflows
+        {
+            get
+            {
+                return new HashSet<IDataflowSuperObject>(this._dataflows);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a <b>copy</b> of the KeyFamilyBaseObjects Set.  Gets an empty set if no KeyFamilyBaseObjects are stored in
+        ///     this container
+        /// </summary>
+        /// <value> </value>
+        public ISet<IDataStructureSuperObject> DataStructures
+        {
+            get
+            {
+                return new HashSet<IDataStructureSuperObject>(this._dataStructures);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a <b>copy</b> of the IHierarchicalCodelistSuperObject Set.  Gets an empty set if no
+        ///     HierarchicalCodelistBaseObjects are stored in this container
+        /// </summary>
+        /// <value> </value>
+        public ISet<IHierarchicalCodelistSuperObject> HierarchicalCodelists
+        {
+            get
+            {
+                return new HashSet<IHierarchicalCodelistSuperObject>(this._hcls);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a <b>copy</b> of the IProcessSuperObject Set.  Gets an empty set if no ProcessBaseObjects are stored in this
+        ///     container
+        /// </summary>
+        /// <value> </value>
+        public ISet<IProcessSuperObject> Processes
+        {
+            get
+            {
+                return new HashSet<IProcessSuperObject>(this._processes);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a <b>copy</b> of the IProvisionAgreementSuperObject Set.  Gets an empty set if no
+        ///     ProvisionAgreementBaseObjects are stored in this container
+        /// </summary>
+        /// <value> </value>
+        public ISet<IProvisionAgreementSuperObject> Provisions
+        {
+            get
+            {
+                return new HashSet<IProvisionAgreementSuperObject>(this._provisionAgreement);
+            }
+        }
+
+        /// <summary>
+        ///     Gets a <b>copy</b> of the IRegistrationSuperObject Set.  Gets an empty set if no RegistrationBaseObjects are stored
+        ///     in this container
+        /// </summary>
+        /// <value> </value>
+        public ISet<IRegistrationSuperObject> Registartions
+        {
+            get
+            {
+                return new HashSet<IRegistrationSuperObject>(this._registrations);
+            }
+        }
+
+        /// <summary>
+        ///     Add a ICategorySchemeSuperObject to this container, overwrite if one already exists with the same URN
         /// </summary>
         /// <param name="categorySchemeObject">The object. </param>
-	    public void AddCategoryScheme(ICategorySchemeSuperObject categorySchemeObject)
+        public void AddCategoryScheme(ICategorySchemeSuperObject categorySchemeObject)
         {
-		    if(categorySchemeObject != null)
+            if (categorySchemeObject != null)
             {
-			    this._categorySchemes.Remove(categorySchemeObject);
-			    this._categorySchemes.Add(categorySchemeObject);
-		    }
-	    }
+                this._categorySchemes.Remove(categorySchemeObject);
+                this._categorySchemes.Add(categorySchemeObject);
+            }
+        }
 
         /// <summary>
-        /// Add a ICodelistSuperObject to this container, overwrite if one already exists with the same URN
+        ///     Add a ICodelistSuperObject to this container, overwrite if one already exists with the same URN
         /// </summary>
         /// <param name="codelistObject">Codelist object. </param>
-	    public void AddCodelist(ICodelistSuperObject codelistObject)
+        public void AddCodelist(ICodelistSuperObject codelistObject)
         {
-		    if(codelistObject != null)
+            if (codelistObject != null)
             {
-			    this._codelists.Remove(codelistObject);
-			    this._codelists.Add(codelistObject);
-		    }
-	    }
+                this._codelists.Remove(codelistObject);
+                this._codelists.Add(codelistObject);
+            }
+        }
 
-	    /// <summary>
-        /// Add a IConceptSchemeSuperObject to this container, overwrite if one already exists with the same URN
+        /// <summary>
+        ///     Add a IConceptSchemeSuperObject to this container, overwrite if one already exists with the same URN
         /// </summary>
         /// <param name="conceptSchemeObject"> ConceptScheme object </param>
-	    public void AddConceptScheme(IConceptSchemeSuperObject conceptSchemeObject)
+        public void AddConceptScheme(IConceptSchemeSuperObject conceptSchemeObject)
         {
-		    if(conceptSchemeObject != null)
+            if (conceptSchemeObject != null)
             {
-			    this._conceptSchemes.Remove(conceptSchemeObject);
-			    this._conceptSchemes.Add(conceptSchemeObject);
-		    }
-	    }
+                this._conceptSchemes.Remove(conceptSchemeObject);
+                this._conceptSchemes.Add(conceptSchemeObject);
+            }
+        }
 
         /// <summary>
-        /// Add a IDataStructureSuperObject to this container, overwrite if one already exists with the same URN
-        /// </summary>
-        /// <param name="dataStructureObject">Datastructure object. </param>
-	    public void AddDataStructure(IDataStructureSuperObject dataStructureObject)
-        {
-		    if(dataStructureObject != null)
-            {
-			    this._dataStructures.Remove(dataStructureObject);
-			    this._dataStructures.Add(dataStructureObject);
-		    }
-	    }
-
-	    /// <summary>
-        /// Add a IDataflowSuperObject to this container, overwrite if one already exists with the same URN
+        ///     Add a IDataflowSuperObject to this container, overwrite if one already exists with the same URN
         /// </summary>
         /// <param name="dataflowObject">Dataflow Object </param>
-	    public void AddDataflow(IDataflowSuperObject dataflowObject)
+        public void AddDataflow(IDataflowSuperObject dataflowObject)
         {
-		    if(dataflowObject != null)
+            if (dataflowObject != null)
             {
-			    this._dataflows.Remove(dataflowObject);
-			    this._dataflows.Add(dataflowObject);
-		    }
-	    }
+                this._dataflows.Remove(dataflowObject);
+                this._dataflows.Add(dataflowObject);
+            }
+        }
 
-	    /// <summary>
-        /// Add a IHierarchicalCodelistSuperObject to this container, overwrite if one already exists with the same URN
+        /// <summary>
+        ///     Add a IDataStructureSuperObject to this container, overwrite if one already exists with the same URN
+        /// </summary>
+        /// <param name="dataStructureObject">Datastructure object. </param>
+        public void AddDataStructure(IDataStructureSuperObject dataStructureObject)
+        {
+            if (dataStructureObject != null)
+            {
+                this._dataStructures.Remove(dataStructureObject);
+                this._dataStructures.Add(dataStructureObject);
+            }
+        }
+
+        /// <summary>
+        ///     Add a IHierarchicalCodelistSuperObject to this container, overwrite if one already exists with the same URN
         /// </summary>
         /// <param name="hierarchicalCodelistObject"> HierarchicalCodelist Object </param>
-	    public void AddHierarchicalCodelist(IHierarchicalCodelistSuperObject hierarchicalCodelistObject)
+        public void AddHierarchicalCodelist(IHierarchicalCodelistSuperObject hierarchicalCodelistObject)
         {
-		    if(hierarchicalCodelistObject != null)
+            if (hierarchicalCodelistObject != null)
             {
-			    this._hcls.Remove(hierarchicalCodelistObject);
-			    this._hcls.Add(hierarchicalCodelistObject);
-		    }
-	    }
-	
+                this._hcls.Remove(hierarchicalCodelistObject);
+                this._hcls.Add(hierarchicalCodelistObject);
+            }
+        }
+
         /// <summary>
-        /// The add maintainable.
+        ///     The add maintainable.
         /// </summary>
         /// <param name="maintainableObject">
-        /// The categorySchemeObject.
+        ///     The categorySchemeObject.
         /// </param>
-	    public void AddMaintainable(IMaintainableSuperObject maintainableObject)
+        public void AddMaintainable(IMaintainableSuperObject maintainableObject)
         {
-		    switch(maintainableObject.BuiltFrom.StructureType.EnumType) 
+            switch (maintainableObject.BuiltFrom.StructureType.EnumType)
             {
-		        case SdmxStructureEnumType.CategoryScheme : 
+                case SdmxStructureEnumType.CategoryScheme:
                     AddCategoryScheme((ICategorySchemeSuperObject)maintainableObject);
-		            break;
+                    break;
 
-		        case SdmxStructureEnumType.CodeList : 
+                case SdmxStructureEnumType.CodeList:
                     AddCodelist((ICodelistSuperObject)maintainableObject);
-		            break;
+                    break;
 
-		        case SdmxStructureEnumType.ConceptScheme : 
+                case SdmxStructureEnumType.ConceptScheme:
                     AddConceptScheme((IConceptSchemeSuperObject)maintainableObject);
-		            break;
+                    break;
 
-		        case SdmxStructureEnumType.Dataflow : 
+                case SdmxStructureEnumType.Dataflow:
                     AddDataflow((IDataflowSuperObject)maintainableObject);
-		            break;
+                    break;
 
-		        case SdmxStructureEnumType.HierarchicalCodelist : 
+                case SdmxStructureEnumType.HierarchicalCodelist:
                     AddHierarchicalCodelist((IHierarchicalCodelistSuperObject)maintainableObject);
-		            break;
+                    break;
 
-		        case SdmxStructureEnumType.Dsd : 
+                case SdmxStructureEnumType.Dsd:
                     AddDataStructure((IDataStructureSuperObject)maintainableObject);
-		            break;
+                    break;
 
-		        case SdmxStructureEnumType.Process : 
+                case SdmxStructureEnumType.Process:
                     AddProcess((IProcessSuperObject)maintainableObject);
-		            break;
+                    break;
 
-		        case SdmxStructureEnumType.ProvisionAgreement : 
+                case SdmxStructureEnumType.ProvisionAgreement:
                     AddHierarchicalCodelist((IHierarchicalCodelistSuperObject)maintainableObject);
-		            break;
+                    break;
 
-		        case SdmxStructureEnumType.Registration : 
+                case SdmxStructureEnumType.Registration:
                     AddRegistration((IRegistrationSuperObject)maintainableObject);
-		            break;
+                    break;
 
-		        default: 
-                    throw new SdmxNotImplementedException("SuperBeansImpl.addMaintainable of type : " + maintainableObject.BuiltFrom.StructureType.StructureType);
-		    }
-	    }
+                default:
+                    throw new SdmxNotImplementedException(
+                        "SuperBeansImpl.addMaintainable of type : "
+                        + maintainableObject.BuiltFrom.StructureType.StructureType);
+            }
+        }
 
-	    /// <summary>
-        /// Add a IProcessSuperObject to this container, overwrite if one already exists with the same URN
+        /// <summary>
+        ///     Add a IProcessSuperObject to this container, overwrite if one already exists with the same URN
         /// </summary>
         /// <param name="processObject"> Process Object </param>
-	    public void AddProcess(IProcessSuperObject processObject)
+        public void AddProcess(IProcessSuperObject processObject)
         {
-		    if(processObject != null)
+            if (processObject != null)
             {
-			    this._processes.Remove(processObject);	
-			    this._processes.Add(processObject);	
-		    }
-	    }
+                this._processes.Remove(processObject);
+                this._processes.Add(processObject);
+            }
+        }
 
         /// <summary>
-        /// Add a IProvisionAgreementSuperObject to this container, overwrite if one already exists with the same URN
+        ///     Add a IProvisionAgreementSuperObject to this container, overwrite if one already exists with the same URN
         /// </summary>
         /// <param name="provisionAgreementObject"> ProvisionAgreement Object </param>
-	    public void AddProvision(IProvisionAgreementSuperObject provisionAgreementObject)
+        public void AddProvision(IProvisionAgreementSuperObject provisionAgreementObject)
         {
-		    if(provisionAgreementObject != null)
+            if (provisionAgreementObject != null)
             {
-			    this._provisionAgreement.Remove(provisionAgreementObject);	
-			    this._provisionAgreement.Add(provisionAgreementObject);	
-		    }
-	    }
-	
-	    /// <summary>
-        /// Add a IRegistrationSuperObject to this container, overwrite if one already exists with the same URN
+                this._provisionAgreement.Remove(provisionAgreementObject);
+                this._provisionAgreement.Add(provisionAgreementObject);
+            }
+        }
+
+        /// <summary>
+        ///     Add a IRegistrationSuperObject to this container, overwrite if one already exists with the same URN
         /// </summary>
         /// <param name="registrationObject">Registration Object </param>
-	    public void AddRegistration(IRegistrationSuperObject registrationObject)
+        public void AddRegistration(IRegistrationSuperObject registrationObject)
         {
-		    if(registrationObject != null)
+            if (registrationObject != null)
             {
-			    this._registrations.Remove(registrationObject);
-			    this._registrations.Add(registrationObject);	
-		    }
-	    }
+                this._registrations.Remove(registrationObject);
+                this._registrations.Add(registrationObject);
+            }
+        }
 
         /// <summary>
-        /// Merges the super
+        ///     Merges the super
         /// </summary>
         /// <param name="superObjects"> objects Base </param>
-	    public void Merge(ISuperObjects superObjects) 
+        public void Merge(ISuperObjects superObjects)
         {
-		    foreach(IMaintainableSuperObject currentObjectBase in superObjects.AllMaintainables) 
+            foreach (IMaintainableSuperObject currentObjectBase in superObjects.AllMaintainables)
             {
-			    AddMaintainable(currentObjectBase);
-		    }
-	    }
+                AddMaintainable(currentObjectBase);
+            }
+        }
 
         /// <summary>
-        /// Remove the given ICategorySchemeSuperObject from this container, do nothing if it is not in this container
+        ///     Remove the given ICategorySchemeSuperObject from this container, do nothing if it is not in this container
         /// </summary>
         /// <param name="categorySchemeObject">CategoryScheme Object </param>
-	    public void RemoveCategoryScheme(ICategorySchemeSuperObject categorySchemeObject)
+        public void RemoveCategoryScheme(ICategorySchemeSuperObject categorySchemeObject)
         {
-		    this._categorySchemes.Remove(categorySchemeObject);
-	    }
+            this._categorySchemes.Remove(categorySchemeObject);
+        }
 
-	    /// <summary>
-        /// Remove the given ICategorySchemeSuperObject from this container, do nothing if it is not in this container
+        /// <summary>
+        ///     Remove the given ICategorySchemeSuperObject from this container, do nothing if it is not in this container
         /// </summary>
         /// <param name="codelistObject">codelist Object </param>
-	    public void RemoveCodelist(ICodelistSuperObject codelistObject)
+        public void RemoveCodelist(ICodelistSuperObject codelistObject)
         {
-		    this._codelists.Remove(codelistObject);
-	    }
+            this._codelists.Remove(codelistObject);
+        }
 
-	    /// <summary>
-        /// Remove the given ICategorySchemeSuperObject from this container, do nothing if it is not in this container
+        /// <summary>
+        ///     Remove the given ICategorySchemeSuperObject from this container, do nothing if it is not in this container
         /// </summary>
         /// <param name="conceptSchemeObject">ConceptScheme Object </param>
-	    public void RemoveConceptScheme(IConceptSchemeSuperObject conceptSchemeObject)
+        public void RemoveConceptScheme(IConceptSchemeSuperObject conceptSchemeObject)
         {
-		    this._conceptSchemes.Remove(conceptSchemeObject);
-	    }
+            this._conceptSchemes.Remove(conceptSchemeObject);
+        }
 
         /// <summary>
-        /// Remove the given IDataStructureSuperObject from this container, do nothing if it is not in this container
-        /// </summary>
-        /// <param name="dataStructureObject">DataStructure Object </param>
-	    public void RemoveDataStructure(IDataStructureSuperObject dataStructureObject)
-        {
-		    this._dataStructures.Remove(dataStructureObject);
-	    }
-
-	    /// <summary>
-        /// Remove the given IDataflowSuperObject from this container, do nothing if it is not in this container
+        ///     Remove the given IDataflowSuperObject from this container, do nothing if it is not in this container
         /// </summary>
         /// <param name="dataflowObject"> Dataflow Object </param>
-	    public void RemoveDataflow(IDataflowSuperObject dataflowObject)
+        public void RemoveDataflow(IDataflowSuperObject dataflowObject)
         {
-		    this._dataflows.Remove(dataflowObject);
-	    }
+            this._dataflows.Remove(dataflowObject);
+        }
 
-	    /// <summary>
-        /// Remove the given IHierarchicalCodelistSuperObject from this container, do nothing if it is not in this container
+        /// <summary>
+        ///     Remove the given IDataStructureSuperObject from this container, do nothing if it is not in this container
+        /// </summary>
+        /// <param name="dataStructureObject">DataStructure Object </param>
+        public void RemoveDataStructure(IDataStructureSuperObject dataStructureObject)
+        {
+            this._dataStructures.Remove(dataStructureObject);
+        }
+
+        /// <summary>
+        ///     Remove the given IHierarchicalCodelistSuperObject from this container, do nothing if it is not in this container
         /// </summary>
         /// <param name="hierarchicalCodelistObject">HierarchicalCodelist Object </param>
-	    public void RemoveHierarchicalCodelist(IHierarchicalCodelistSuperObject hierarchicalCodelistObject)
+        public void RemoveHierarchicalCodelist(IHierarchicalCodelistSuperObject hierarchicalCodelistObject)
         {
-		    this._hcls.Remove(hierarchicalCodelistObject);
-	    }
+            this._hcls.Remove(hierarchicalCodelistObject);
+        }
 
         /// <summary>
-        /// Remove the given IProcessSuperObject from this container, do nothing if it is not in this container
+        ///     Remove the given IProcessSuperObject from this container, do nothing if it is not in this container
         /// </summary>
         /// <param name="processObject">Process Object </param>
-	    public void RemoveProcess(IProcessSuperObject processObject)
+        public void RemoveProcess(IProcessSuperObject processObject)
         {
-		    this._processes.Remove(processObject);
-	    }
-
-	    /// <summary>
-        /// Remove the given IProvisionAgreementSuperObject from this container, do nothing if it is not in this container
-        /// </summary>
-        /// <param name="provisionAgreementObject">ProvisionAgreement Object </param>
-	    public void RemoveProvision(IProvisionAgreementSuperObject provisionAgreementObject)
-        {
-		    this._provisionAgreement.Remove(provisionAgreementObject);
-	    }
+            this._processes.Remove(processObject);
+        }
 
         /// <summary>
-        /// Remove the given IRegistrationSuperObject from this container, do nothing if it is not in this container
+        ///     Remove the given IProvisionAgreementSuperObject from this container, do nothing if it is not in this container
+        /// </summary>
+        /// <param name="provisionAgreementObject">ProvisionAgreement Object </param>
+        public void RemoveProvision(IProvisionAgreementSuperObject provisionAgreementObject)
+        {
+            this._provisionAgreement.Remove(provisionAgreementObject);
+        }
+
+        /// <summary>
+        ///     Remove the given IRegistrationSuperObject from this container, do nothing if it is not in this container
         /// </summary>
         /// <param name="registrationObject">Registration Object </param>
         public void RemoveRegistration(IRegistrationSuperObject registrationObject)
         {
             this._registrations.Remove(registrationObject);
-	    }
-
-        #endregion
+        }
     }
 }

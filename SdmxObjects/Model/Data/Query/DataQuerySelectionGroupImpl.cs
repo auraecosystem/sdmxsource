@@ -1,30 +1,21 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataQuerySelectionGroupImpl.cs" company="EUROSTAT">
-//   Date Created : 2013-01-29
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxObjects.
-// 
-//     SdmxObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
@@ -38,55 +29,48 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query;
 
     /// <summary>
-    ///   The data query selection group impl.
+    ///     The data query selection group impl.
     /// </summary>
     [Serializable]
     public class DataQuerySelectionGroupImpl : IDataQuerySelectionGroup
     {
-        #region Fields
-
         /// <summary>
-        ///   The _date from.
+        ///     The _date from.
         /// </summary>
         private readonly ISdmxDate _dateFrom;
 
         /// <summary>
-        ///   The _date to.
+        ///     The _date to.
         /// </summary>
         private readonly ISdmxDate _dateTo;
 
         /// <summary>
-        ///   The _selection for concept.
+        ///     The _selection for concept.
         /// </summary>
         private readonly IDictionary<string, IDataQuerySelection> _selectionForConcept;
 
         /// <summary>
-        ///   The _selections.
+        ///     The _selections.
         /// </summary>
         private readonly ISet<IDataQuerySelection> _selections;
 
-        #endregion
-
-        #region Constructors and Destructors
-
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataQuerySelectionGroupImpl"/> class.
+        ///     Initializes a new instance of the <see cref="DataQuerySelectionGroupImpl" /> class.
         /// </summary>
         /// <param name="selections">
-        /// The selections. 
+        ///     The selections.
         /// </param>
         /// <param name="dateFrom">
-        /// The date from. 
+        ///     The date from.
         /// </param>
         /// <param name="dateTo">
-        /// The date to. 
+        ///     The date to.
         /// </param>
         /// ///
         /// <exception cref="ArgumentException">
-        /// Throws ArgumentException.
+        ///     Throws ArgumentException.
         /// </exception>
-        public DataQuerySelectionGroupImpl(
-            ISet<IDataQuerySelection> selections, ISdmxDate dateFrom, ISdmxDate dateTo)
+        public DataQuerySelectionGroupImpl(ISet<IDataQuerySelection> selections, ISdmxDate dateFrom, ISdmxDate dateTo)
         {
             this._selections = new HashSet<IDataQuerySelection>();
             this._selectionForConcept = new Dictionary<string, IDataQuerySelection>();
@@ -114,15 +98,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             }
         }
 
-        #endregion
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////GETTERS                                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        #region Public Properties
-
         /// <summary>
-        ///   Gets the date from.
+        ///     Gets the date from.
         /// </summary>
         public virtual ISdmxDate DateFrom
         {
@@ -133,7 +110,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        ///   Gets the date to.
+        ///     Gets the date to.
         /// </summary>
         public virtual ISdmxDate DateTo
         {
@@ -144,7 +121,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        ///   Gets the selections.
+        ///     Gets the selections.
         /// </summary>
         public virtual ISet<IDataQuerySelection> Selections
         {
@@ -154,18 +131,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             }
         }
 
-        #endregion
-
-        #region Public Methods and Operators
-
         /// <summary>
-        /// The get selections for concept.
+        ///     The get selections for concept.
         /// </summary>
         /// <param name="dimensionId">
-        /// The conept id. 
+        ///     The conept id.
         /// </param>
         /// <returns>
-        /// The <see cref="IDataQuerySelection"/> . 
+        ///     The <see cref="IDataQuerySelection" /> .
         /// </returns>
         public virtual IDataQuerySelection GetSelectionsForConcept(string dimensionId)
         {
@@ -179,13 +152,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        /// The has selection for concept.
+        ///     The has selection for concept.
         /// </summary>
         /// <param name="dimensionId">
-        /// The concept id. 
+        ///     The concept id.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> . 
+        ///     The <see cref="bool" /> .
         /// </returns>
         public virtual bool HasSelectionForConcept(string dimensionId)
         {
@@ -193,7 +166,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        ///   The to string.
+        ///     The to string.
         /// </summary>
         /// <returns> The <see cref="string" /> . </returns>
         public override string ToString()
@@ -217,7 +190,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
             if (this._dateFrom != null)
             {
-                sb.AppendFormat(CultureInfo.InvariantCulture, "{0} Date >= {1}", concat, this._dateFrom.DateInSdmxFormat);
+                sb.AppendFormat(
+                    CultureInfo.InvariantCulture, 
+                    "{0} Date >= {1}", 
+                    concat, 
+                    this._dateFrom.DateInSdmxFormat);
                 concat = " AND ";
             }
 
@@ -229,6 +206,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             return sb.ToString();
         }
 
-        #endregion
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////GETTERS                                 //////////////////////////////////////////////////
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

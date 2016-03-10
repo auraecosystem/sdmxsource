@@ -1,92 +1,75 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="IContact.cs" company="EUROSTAT">
-//   Date Created : 2013-02-20
-//   Copyright (c) 2012, 2015 by the European Union. 
-// 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-// 
-//     This file is part of SdmxAPI.
-// 
-//     SdmxAPI is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-// 
-//     SdmxAPI is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-// 
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
-//     
-//     Contributors:
-//     Metadata Technology - initial API and implementation
+//   Date Created : 2016-03-10
+//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
+// Licensed under the EUPL, Version 1.1 or – as soon they
+// will be approved by the European Commission - subsequent
+// versions of the EUPL (the "Licence");
+// You may not use this work except in compliance with the
+// Licence.
+// You may obtain a copy of the Licence at:
+// https://joinup.ec.europa.eu/software/page/eupl 
+// Unless required by applicable law or agreed to in
+// writing, software distributed under the Licence is
+// distributed on an "AS IS" basis,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+// express or implied.
+// See the Licence for the specific language governing
+// permissions and limitations under the Licence.
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Base
 {
-    using System;
     using System.Collections.Generic;
-    using System.Linq;
-    using System.Text;
 
     /// <summary>
-    /// Represents a contact (individual or organisation)
+    ///     Represents a contact (individual or organisation)
     /// </summary>
     public interface IContact : ISdmxObject
     {
         /// <summary>
-        /// Gets the id of the contact the id, or null if there is no id
+        ///     Gets the departments of the contact
         /// </summary>
-        string Id{ get; }
+        IList<ITextTypeWrapper> Departments { get; }
 
         /// <summary>
-        /// Gets the names of the contact list of names, or an empty list if none exist
+        ///     Gets the email of the contact
         /// </summary>
-        IList<ITextTypeWrapper> Name{ get; }
-
-       
-        /// <summary>
-        /// Gets the roles of the contact
-        /// </summary>
-        IList<ITextTypeWrapper> Role{ get; }
+        IList<string> Email { get; }
 
         /// <summary>
-        /// Gets the departments of the contact
+        ///     Gets the fax of the contact
         /// </summary>
-        IList<ITextTypeWrapper> Departments{ get; }
+        IList<string> Fax { get; }
 
-     
         /// <summary>
-        /// Gets the email of the contact
+        ///     Gets the id of the contact the id, or null if there is no id
         /// </summary>
-        IList<string> Email{ get; }
+        string Id { get; }
 
-    
         /// <summary>
-        /// Gets the fax of the contact
+        ///     Gets the names of the contact list of names, or an empty list if none exist
         /// </summary>
-        IList<string> Fax{ get; }
+        IList<ITextTypeWrapper> Name { get; }
 
-     
         /// <summary>
-        /// Gets the telephone of the contact
+        ///     Gets the roles of the contact
         /// </summary>
-        IList<string> Telephone{ get; }
-      
-        /// <summary>
-        /// Gets the uris of the contact
-        /// </summary>
-        IList<string> Uri{ get; }
+        IList<ITextTypeWrapper> Role { get; }
 
-    
         /// <summary>
-        /// Gets the x400 of the contact
+        ///     Gets the telephone of the contact
         /// </summary>
-        IList<string> X400{ get; }
+        IList<string> Telephone { get; }
+
+        /// <summary>
+        ///     Gets the uris of the contact
+        /// </summary>
+        IList<string> Uri { get; }
+
+        /// <summary>
+        ///     Gets the x400 of the contact
+        /// </summary>
+        IList<string> X400 { get; }
     }
 }
