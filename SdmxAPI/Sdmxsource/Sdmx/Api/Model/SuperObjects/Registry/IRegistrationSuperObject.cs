@@ -36,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry
     public interface IRegistrationSuperObject : IMaintainableSuperObject
     {
         /// <summary>
-        ///     Gets the BuidlFrom object
+        ///     Gets the Build From object
         /// </summary>
         new IRegistrationObject BuiltFrom { get; }
 
@@ -46,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry
         IDataSource DataSource { get; }
 
         /// <summary>
-        ///     Gets the index attribtues.
+        ///     Gets the index attributes.
         /// </summary>
         TertiaryBool IndexAttribtues { get; }
 

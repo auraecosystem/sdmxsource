@@ -36,13 +36,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
     public interface IConstraintAttachment : ISdmxStructure
     {
         /// <summary>
-        ///     Gets the data provider and dataset id  If this constraint is built from a dataset/metadataset.
+        ///     Gets the data provider and dataset id  If this constraint is built from a dataset/meta dataset.
         /// </summary>
         /// <value> </value>
         IDataAndMetadataSetReference DataOrMetadataSetReference { get; }
 
         /// <summary>
-        ///     Gets the datasource(s) that this constraint is built from
+        ///     Gets the data source(s) that this constraint is built from
         /// </summary>
         /// <value> not null </value>
         IList<IDataSource> DataSources { get; }

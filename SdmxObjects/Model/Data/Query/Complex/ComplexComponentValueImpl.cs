@@ -26,14 +26,34 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
 
+    /// <summary>
+    /// The complex component value class
+    /// </summary>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex.IComplexComponentValue" />
     public class ComplexComponentValueImpl : IComplexComponentValue
     {
+        /// <summary>
+        /// The _ordered operator
+        /// </summary>
         private readonly OrderedOperator _orderedOperator;
 
+        /// <summary>
+        /// The _text operator
+        /// </summary>
         private readonly TextSearch _textOperator;
 
+        /// <summary>
+        /// The _value
+        /// </summary>
         private readonly string _value;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ComplexComponentValueImpl"/> class.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        /// <param name="textOperator">The text operator.</param>
+        /// <param name="componentType">Type of the component.</param>
+        /// <exception cref="SdmxSemmanticException">The query selection illegal operator exception</exception>
         public ComplexComponentValueImpl(string value, TextSearch textOperator, SdmxStructureEnumType componentType)
         {
             if (componentType.Equals(SdmxStructureEnumType.Dimension)
@@ -53,6 +73,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
             }
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ComplexComponentValueImpl"/> class.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        /// <param name="orderedOperator">The ordered operator.</param>
+        /// <param name="componentType">Type of the component.</param>
+        /// <exception cref="SdmxSemmanticException">The query selection illegal operator exception</exception>
         public ComplexComponentValueImpl(
             string value, 
             OrderedOperator orderedOperator, 
@@ -75,27 +102,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
             }
         }
 
+        /// <summary>
+        /// Gets the operator to apply.
+        /// </summary>
         public OrderedOperator OrderedOperator
         {
             get
             {
-                return _orderedOperator;
+                return this._orderedOperator;
             }
         }
 
+        /// <summary>
+        /// Gets the operator to apply. Does not concern a dimension or time value
+        /// </summary>
         public TextSearch TextSearchOperator
         {
             get
             {
-                return _textOperator;
+                return this._textOperator;
             }
         }
 
+        /// <summary>
+        /// Gets the value of the dimension or attribute
+        /// </summary>
         public string Value
         {
             get
             {
-                return _value;
+                return this._value;
             }
         }
 
@@ -152,7 +188,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
             }
 
             sb.Append("applied upon ");
-            sb.Append(_value);
+            sb.Append(this._value);
             return sb.ToString();
         }
     }

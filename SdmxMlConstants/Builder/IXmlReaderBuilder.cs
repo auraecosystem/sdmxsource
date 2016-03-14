@@ -23,6 +23,9 @@ namespace Estat.Sri.SdmxXmlConstants.Builder
     using System.IO;
     using System.Xml;
 
+    /// <summary>
+    /// The XML reader builder class
+    /// </summary>
     public interface IXmlReaderBuilder
     {
         /// <summary>

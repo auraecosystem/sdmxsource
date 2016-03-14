@@ -134,9 +134,9 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects
         void AddDataflow(IDataflowSuperObject dataflowObject);
 
         /// <summary>
-        ///     Add a IDataStructureSuperObject to this container, overwrite if one already exists with the same URN
+        ///     Add a data structure object to this container, overwrite if one already exists with the same URN
         /// </summary>
-        /// <param name="dataStructureObject">Datastructure object. </param>
+        /// <param name="dataStructureObject">Data structure object. </param>
         void AddDataStructure(IDataStructureSuperObject dataStructureObject);
 
         /// <summary>

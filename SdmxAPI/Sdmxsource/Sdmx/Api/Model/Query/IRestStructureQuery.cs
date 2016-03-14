@@ -32,12 +32,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
     public interface IRestStructureQuery
     {
         /// <summary>
-        ///     Returns information about the response detail, and which referenced artefacts should be  referneced in the response
+        ///     Gets information about the response detail, and which referenced artefacts should be  referenced in the response
         /// </summary>
         IStructureQueryMetadata StructureQueryMetadata { get; }
 
         /// <summary>
-        ///     Returns the structure reference, which defines the agency, id, version and structure type of the structure being
+        ///     Gets the structure reference, which defines the agency, id, version and structure type of the structure being
         ///     queried
         /// </summary>
         IStructureReference StructureReference { get; }

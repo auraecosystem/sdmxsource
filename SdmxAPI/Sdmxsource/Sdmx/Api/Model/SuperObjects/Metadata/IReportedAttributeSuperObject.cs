@@ -58,10 +58,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata
         bool HasCodedRepresentation { get; }
 
         /// <summary>
-        ///     Gets a value indicating whether the IReportedAttributeObject has a simple value, in which case getSimpleValue will
-        ///     return a not null value
+        /// Gets a value indicating whether the IReportedAttributeObject has a simple value, in which case getSimpleValue will
+        /// return a not null value
         /// </summary>
-        /// <value> The &lt; see cref= &quot; bool &quot; / &gt; . </value>
+        /// <value>
+        /// <c>true</c> if this instance has simple value; otherwise, <c>false</c>.
+        /// </value>
         bool HasSimpleValue { get; }
 
         /// <summary>

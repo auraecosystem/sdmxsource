@@ -35,7 +35,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata
     public interface IMetadataReportSuperObject : ISuperObject
     {
         /// <summary>
-        ///     Gets the IMetadataReport that was used to build this base object - verride from parent
+        ///     Gets the IMetadataReport that was used to build this base object - derive from parent
         /// </summary>
         new IMetadataReport BuiltFrom { get; }
 

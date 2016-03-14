@@ -71,6 +71,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         /// </summary>
         private readonly string obsValue;
 
+        /// <summary>
+        /// The _series key
+        /// </summary>
         private readonly IKeyable _seriesKey;
 
         /// <summary>
@@ -84,23 +87,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         private TimeFormat timeFormat;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ObservationImpl" /> class.
+        /// Initializes a new instance of the <see cref="ObservationImpl" /> class.
         /// </summary>
-        /// <param name="obsTime">
-        ///     The obs time 0.
-        /// </param>
-        /// <param name="obsValue">
-        ///     The obs value 1.
-        /// </param>
-        /// <param name="attributes">
-        ///     The attributes 2.
-        /// </param>
-        /// <param name="crossSectionValue">
-        ///     The cross section value 3.
-        /// </param>
-        /// <param name="annotations">
-        ///     The cross section value 3.
-        /// </param>
+        /// <param name="seriesKey">The series key.</param>
+        /// <param name="obsTime">The obs time 0.</param>
+        /// <param name="obsValue">The obs value 1.</param>
+        /// <param name="attributes">The attributes 2.</param>
+        /// <param name="crossSectionValue">The cross section value 3.</param>
+        /// <param name="annotations">The annotaions.</param>
+        /// <exception cref="ArgumentException">Series Key can not be null</exception>
         public ObservationImpl(
             IKeyable seriesKey, 
             string obsTime, 
@@ -141,17 +136,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ObservationImpl" /> class.
+        /// Initializes a new instance of the <see cref="ObservationImpl" /> class.
         /// </summary>
-        /// <param name="obsTime">
-        ///     The obs time 0.
-        /// </param>
-        /// <param name="obsValue">
-        ///     The obs value 1.
-        /// </param>
-        /// <param name="attributes">
-        ///     The attributes 2.
-        /// </param>
+        /// <param name="seriesKey">The series key.</param>
+        /// <param name="obsTime">The obs time 0.</param>
+        /// <param name="obsValue">The obs value 1.</param>
+        /// <param name="attributes">The attributes 2.</param>
+        /// <param name="annotations">The annotations.</param>
+        /// <exception cref="ArgumentException">
+        /// Series Key can not be null
+        /// or
+        /// Observation for Key ' + seriesKey + ' does not specify the observation time
+        /// or
+        /// Observation for Key ' + seriesKey + ' does not specify the observation concept: 
+        ///                     + seriesKey.CrossSectionConcept
+        /// </exception>
         public ObservationImpl(
             IKeyable seriesKey, 
             string obsTime, 
@@ -208,7 +207,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         {
             get
             {
-                return new List<IAnnotation>(annotations);
+                return new List<IAnnotation>(this.annotations);
             }
         }
 
@@ -299,11 +298,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             }
         }
 
+        /// <summary>
+        /// Gets the parent series key for this observation.  The returned object can not be null.
+        /// </summary>
         public virtual IKeyable SeriesKey
         {
             get
             {
-                return _seriesKey;
+                return this._seriesKey;
             }
         }
 
@@ -347,6 +349,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             return -1;
         }
 
+        /// <summary>
+        /// Determines whether the specified <see cref="System.Object" />, is equal to this instance.
+        /// </summary>
+        /// <param name="obj">The <see cref="System.Object" /> to compare with this instance.</param>
+        /// <returns>
+        ///   <c>true</c> if the specified <see cref="System.Object" /> is equal to this instance; otherwise, <c>false</c>.
+        /// </returns>
         public override bool Equals(object obj)
         {
             return obj.ToString().Equals(this.ToString());
@@ -366,6 +375,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             return this.attributeMap[concept];
         }
 
+        /// <summary>
+        /// Returns a hash code for this instance.
+        /// </summary>
+        /// <returns>
+        /// A hash code for this instance, suitable for use in hashing algorithms and data structures like a hash table. 
+        /// </returns>
         public override int GetHashCode()
         {
             return this.ToString().GetHashCode();

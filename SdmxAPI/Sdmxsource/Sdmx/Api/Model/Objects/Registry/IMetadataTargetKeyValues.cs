@@ -30,13 +30,19 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
     public interface IMetadataTargetKeyValues : IKeyValues
     {
         /// <summary>
+        /// Gets the dataset references.
         /// </summary>
-        /// <returns></returns>
+        /// <value>
+        /// The dataset references.
+        /// </value>
         IList<IDataSetReference> DatasetReferences { get; }
 
         /// <summary>
+        /// Gets the object references.
         /// </summary>
-        /// <returns></returns>
+        /// <value>
+        /// The object references.
+        /// </value>
         IList<ICrossReference> ObjectReferences { get; }
     }
 }

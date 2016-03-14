@@ -42,12 +42,12 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         IList<IDataAndMetadataSetReference> DataOrMetadataSetReference { get; }
 
         /// <summary>
-        ///     Gets the datasources.
+        ///     Gets the data sources.
         /// </summary>
         IList<IDataSource> Datasources { get; }
 
         /// <summary>
-        ///     Gets the structure references that this contstraint is referencing
+        ///     Gets the structure references that this constraint is referencing
         /// </summary>
         /// <value> </value>
         IList<ICrossReference> StructureReferences { get; }

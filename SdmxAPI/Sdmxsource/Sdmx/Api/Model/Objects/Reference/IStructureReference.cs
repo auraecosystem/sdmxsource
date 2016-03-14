@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference
         ///     If the referenced structure is a Sub-Agency then this will include the parent Agency ids, and the id of the target
         ///     agency.  If this reference
         ///     is referencing a maintainable then null will be returned.  If there is only one child identifiable, then the id of
-        ///     that identifable will be returned, with no '.' seperators.
+        ///     that identifiable will be returned, with no '.' separators.
         /// </summary>
         /// <value> </value>
         string FullId { get; }
@@ -139,12 +139,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference
         bool HasTargetUrn();
 
         /// <summary>
-        ///     Gets a value indicating whether the reference matches the IMaintainableObject, or one of its indentifiable
+        ///     Gets a value indicating whether the reference matches the IMaintainableObject, or one of its identifiable
         ///     composites.
-        ///     <p />
         ///     This @object does not require all reference parameters to be set, this method will return true if all the
         ///     parameters that are set match
-        ///     the @object passed in.  If this reference is referencing an Identifiable composite, then the maintainable's
+        ///     the @object passed in.  If this reference is referencing an Identifiable composite, then the maintainables
         ///     identifiable composites will also be
         ///     checked to determine if this is a match.
         /// </summary>

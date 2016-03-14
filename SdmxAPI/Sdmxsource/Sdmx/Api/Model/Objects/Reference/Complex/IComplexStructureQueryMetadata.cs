@@ -42,23 +42,24 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
         bool IsProcessConstraints { get; }
 
         /// <summary>
+        ///     Gets reference specific structures
         ///     If STRUCTURE_REFERENCE_DETAIL == SPECIFIC, this method will return the specific structures for getting references,
         ///     returns null otherwise
         /// </summary>
         IList<SdmxStructureType> ReferenceSpecificStructures { get; }
 
         /// <summary>
-        ///     Returns the query details for the resolved references, can not be null
+        ///     Gets the query details for the resolved references, can not be null
         /// </summary>
         ComplexMaintainableQueryDetail ReferencesQueryDetail { get; }
 
         /// <summary>
-        ///     Returns the query detail for this structure query, can not be null
+        ///     Gets the query detail for this structure query, can not be null
         /// </summary>
         ComplexStructureQueryDetail StructureQueryDetail { get; }
 
         /// <summary>
-        ///     Returns the reference detail for this structure query, can not be null
+        ///     Gets the reference detail for this structure query, can not be null
         /// </summary>
         StructureReferenceDetail StructureReferenceDetail { get; }
 

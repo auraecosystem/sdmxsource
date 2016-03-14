@@ -29,18 +29,17 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Query
     #endregion
 
     /// <summary>
-    ///     Defines a schema query that contains information defined by the RESTful API
+    ///     Defines a schema query that contains information defined by the REST API
     /// </summary>
     public interface IRestSchemaQuery : IDisposable
     {
         /// <summary>
-        ///     Returns the dimension at observation
+        ///     Gets the dimension at observation
         /// </summary>
         string DimAtObs { get; }
 
         /// <summary>
-        ///     Returns the reference to the structure the query is for, this can be:
-        ///     <ul>
+        ///     Gets the reference to the structure the query is for, this can be:
         ///         <li>Data Structure</li>
         ///         <li>Dataflow</li>
         ///         <li>Provision Agreement</li>

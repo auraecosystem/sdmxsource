@@ -48,7 +48,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure
         IList<IAttributeSuperObject> Attributes { get; }
 
         /// <summary>
+        /// Gets the built from.
         /// </summary>
+        /// <value>
+        /// The built from.
+        /// </value>
         new IDataStructureObject BuiltFrom { get; }
 
         /// <summary>

@@ -25,8 +25,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.ConceptSchem
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
     /// <summary>
-    ///     ConceptMutableSuperObject
+    /// The ConceptMutableSuperObject class
     /// </summary>
+    /// <seealso cref="Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base.NameableMutableSuperObject" />
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.ConceptScheme.IConceptMutableSuperObject" />
     public class ConceptMutableSuperObject : NameableMutableSuperObject, IConceptMutableSuperObject
     {
         /// <summary>

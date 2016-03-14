@@ -34,13 +34,25 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
 
     using Xml.Schema.Linq;
 
+    /// <summary>
+    /// XML object builder class
+    /// </summary>
     public abstract class XmlObjectBuilder
     {
+        /// <summary>
+        /// The schema location writer
+        /// </summary>
         private readonly SchemaLocationWriter schemaLocationWriter = new SchemaLocationWriter();
 
+        /// <summary>
+        /// Writes the schema location.
+        /// </summary>
+        /// <param name="doc">The document.</param>
+        /// <param name="schemaVersion">The schema version.</param>
+        /// <exception cref="SdmxNotImplementedException">Schema Version  + schemaVersion</exception>
         protected void WriteSchemaLocation(XTypedElement doc, SdmxSchemaEnumType schemaVersion)
         {
-            if (schemaLocationWriter != null)
+            if (this.schemaLocationWriter != null)
             {
                 List<string> schemaUri = new List<string>();
                 switch (schemaVersion)
@@ -60,10 +72,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Builder.XmlSerialization
                             "Schema Version " + schemaVersion);
                 }
 
-                schemaLocationWriter.WriteSchemaLocation(doc, schemaUri.ToArray());
+                this.schemaLocationWriter.WriteSchemaLocation(doc, schemaUri.ToArray());
             }
         }
     }
-
-    #endregion
 }

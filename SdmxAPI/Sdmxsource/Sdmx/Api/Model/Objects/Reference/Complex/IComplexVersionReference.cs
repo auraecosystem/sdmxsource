@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
     public interface IComplexVersionReference
     {
         /// <summary>
+        ///     Gets whether is return latest or not
         ///     If true then start date and end date both have a value, and the range is between the start and end dates.
         ///     If false, then only the start date or end date will be populated, if the start date is populated then it this
         ///     period refers

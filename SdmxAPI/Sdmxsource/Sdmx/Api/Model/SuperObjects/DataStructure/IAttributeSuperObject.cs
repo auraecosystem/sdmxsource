@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure
         ///     Gets the ATTRIBUTE_ATTACHMENT_LEVEL attribute indicating the level to which the attribute is attached in
         ///     time-series formats
         ///     (generic, compact, utility data formats).
-        ///     Attributes with an attachment level of Group are only available if the data is organised in groups,
+        ///     Attributes with an attachment level of Group are only available if the data is organized in groups,
         ///     and should be used appropriately, as the values may not be communicated if the data is not grouped.
         /// </summary>
         /// <value> </value>
@@ -69,7 +69,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure
         IList<string> DimensionReferences { get; }
 
         /// <summary>
-        ///     Gets a value indicating whether the attribute is mandayory
+        ///     Gets a value indicating whether the attribute is mandatory
         /// </summary>
         /// <value> </value>
         bool Mandatory { get; }

@@ -29,7 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
     #endregion
 
     /// <summary>
-    ///     Represents an SDMX Rererence Period
+    ///     Represents an SDMX Reference Period
     /// </summary>
     public interface IReferencePeriod : ISdmxStructure
     {

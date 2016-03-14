@@ -65,11 +65,11 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference
         SdmxStructureType StructureEnumType { get; }
 
         /// <summary>
-        ///     Gets the matched identifiable @object, from the given identifiable - returns null if no match is found
+        /// Gets the matched identifiable @object, from the given identifiable - returns null if no match is found
         /// </summary>
-        /// <param name="reference">The referemce. </param>
+        /// <param name="reference">The reference.</param>
         /// <returns>
-        ///     The <see cref="IIdentifiableObject" /> .
+        /// The <see cref="IIdentifiableObject" /> .
         /// </returns>
         IIdentifiableObject GetMatch(IIdentifiableObject reference);
     }

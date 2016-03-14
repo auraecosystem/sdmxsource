@@ -29,7 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base
     #endregion
 
     /// <summary>
-    ///     A component is something that can be conceptualised and where the values of the component
+    ///     A component is something that can be conceptualized and where the values of the component
     ///     can also be taken from a Codelist, an example is a Dimensions
     /// </summary>
     public interface IComponentSuperObject : IIdentifiableSuperObject

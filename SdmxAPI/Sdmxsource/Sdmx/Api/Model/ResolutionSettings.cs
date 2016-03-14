@@ -100,10 +100,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
         ///     Constructor, all settings provided here, immutable hereafter.
         /// </summary>
         /// <param name="resolveExternal">
-        ///     The Resolve External Setting enum
+        ///     The Resolve External Setting enumeration
         /// </param>
         /// <param name="resolveCrossRef">
-        ///     The Resolve Cross References enum
+        ///     The Resolve Cross References enumeration
         /// </param>
         /// <param name="resolutionDepth">
         ///     - required if resolving references. 0 indicates resolve all, any other positive integer is the level of recursion
@@ -124,10 +124,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
         ///     Constructor, all settings provided here, immutable hereafter.
         /// </summary>
         /// <param name="resolveExternal">
-        ///     The Resolve External Setting enum
+        ///     The Resolve External Setting enumeration
         /// </param>
         /// <param name="resolveCrossRef">
-        ///     The Resolve Cross References enum
+        ///     The Resolve Cross References enumeration
         /// </param>
         public ResolutionSettings(ResolveExternalSetting resolveExternal, ResolveCrossReferences resolveCrossRef)
         {
@@ -242,12 +242,16 @@ namespace Org.Sdmxsource.Sdmx.Api.Model
             return new ResolutionSettings(this._resolveExternal, this._resolveCrossRef, this._resolutionDepth);
         }
 
+        /// <summary>
+        /// Returns a <see cref="System.String" /> that represents this instance.
+        /// </summary>
+        /// <returns>
+        /// A <see cref="System.String" /> that represents this instance.
+        /// </returns>
         public override string ToString()
         {
-            return "Resolve external=" + _resolveExternal + ", resolve cross references=" + _resolveCrossRef
-                   + ", resolution depth=" + _resolutionDepth;
+            return "Resolve external=" + this._resolveExternal + ", resolve cross references=" + this._resolveCrossRef
+                   + ", resolution depth=" + this._resolutionDepth;
         }
-
-        // public virtual ResolutionSettings Clone() {
     }
 }

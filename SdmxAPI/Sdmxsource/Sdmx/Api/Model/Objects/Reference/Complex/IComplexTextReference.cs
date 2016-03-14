@@ -28,7 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
     public interface IComplexTextReference
     {
         /// <summary>
-        ///     Gets the language to seach, this can be null
+        ///     Gets the language to search, this can be null
         /// </summary>
         string Language { get; }
 
@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex
         TextSearch Operator { get; }
 
         /// <summary>
-        ///     Gets the seach String, can not be null or empty
+        ///     Gets the search String, can not be null or empty
         /// </summary>
         string SearchParameter { get; }
     }

@@ -118,6 +118,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether the more then one value exists for this dimension
+        /// </summary>
         public virtual bool HasMultipleValues
         {
             get

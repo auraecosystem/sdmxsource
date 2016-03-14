@@ -28,16 +28,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     /// <summary>
-    ///     TODO: Update summary.
+    /// The footer message core
     /// </summary>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.IFooterMessage" />
     public class FooterMessageCore : IFooterMessage
     {
+        /// <summary>
+        /// The _code
+        /// </summary>
         private readonly string _code;
 
+        /// <summary>
+        /// The _footer text
+        /// </summary>
         private readonly IList<ITextTypeWrapper> _footerText;
 
+        /// <summary>
+        /// The _severity
+        /// </summary>
         private readonly Severity _severity;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FooterMessageCore"/> class.
+        /// </summary>
+        /// <param name="code">The code.</param>
+        /// <param name="severity">The severity.</param>
+        /// <param name="textType">Type of the text.</param>
+        /// <exception cref="ArgumentException">
+        /// FooterMessage - Code is mandatory
+        /// or
+        /// FooterMessage - At least on e text is required
+        /// </exception>
         public FooterMessageCore(string code, Severity severity, ITextTypeWrapper textType)
         {
             this._code = code;
@@ -56,6 +77,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             this._footerText.Add(textType);
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FooterMessageCore"/> class.
+        /// </summary>
+        /// <param name="code">The code.</param>
+        /// <param name="severity">The severity.</param>
+        /// <param name="textType">Type of the text.</param>
+        /// <exception cref="ArgumentException">
+        /// FooterMessage - Code is mandatory
+        /// or
+        /// FooterMessage - At least on e text is required
+        /// </exception>
         public FooterMessageCore(string code, Severity severity, IList<ITextTypeWrapper> textType)
         {
             this._code = code;
@@ -72,6 +104,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             }
         }
 
+        /// <summary>
+        /// Gets the code. Mandatory Field - use to describe the error/warning
+        /// </summary>
         public string Code
         {
             get
@@ -80,6 +115,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             }
         }
 
+        /// <summary>
+        /// Gets the footer text. Any text associated with the footer, there must be at least one text message
+        /// </summary>
         public IList<ITextTypeWrapper> FooterText
         {
             get
@@ -88,6 +126,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             }
         }
 
+        /// <summary>
+        /// Gets the severity. Optional - describes severity of problem
+        /// </summary>
         public Severity Severity
         {
             get

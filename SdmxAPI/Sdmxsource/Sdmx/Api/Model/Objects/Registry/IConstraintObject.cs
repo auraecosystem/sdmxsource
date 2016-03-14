@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
     public interface IConstraintObject : IMaintainableObject
     {
         /// <summary>
-        ///     Gets the structure(s) that this contraint is constraining
+        ///     Gets the structure(s) that this constraint is constraining
         /// </summary>
         /// <value> </value>
         IConstraintAttachment ConstraintAttachment { get; }

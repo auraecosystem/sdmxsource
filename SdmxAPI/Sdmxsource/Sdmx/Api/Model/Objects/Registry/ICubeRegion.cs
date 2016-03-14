@@ -48,7 +48,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry
         ///     given component
         /// </summary>
         /// <param name="componentId">The component Id.</param>
-        /// <returns></returns>
+        /// <returns>The set of values</returns>
         ISet<string> GetValues(string componentId);
     }
 }

@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata
         bool ContentConstriantReference { get; }
 
         /// <summary>
-        ///     Gets a value indicating whether the the reference value is a datakey reference, if true getDataKeys() will return 1
+        ///     Gets a value indicating whether the the reference value is a data key reference, if true getDataKeys() will return 1
         ///     or more items
         /// </summary>
         /// <value> </value>

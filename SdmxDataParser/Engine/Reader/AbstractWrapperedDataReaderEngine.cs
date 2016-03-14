@@ -161,7 +161,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
         }
 
         /// <summary>
-        ///     Gets the header of the datasource that this reader engine is reading data for.  The header is related to the
+        ///     Gets the header of the data source that this reader engine is reading data for.  The header is related to the
         ///     message and not an individual dataset
         /// </summary>
         /// <value> </value>

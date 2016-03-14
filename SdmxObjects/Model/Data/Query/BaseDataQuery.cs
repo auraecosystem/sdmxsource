@@ -28,18 +28,42 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 
+    /// <summary>
+    /// The base data query class
+    /// </summary>
     public abstract class BaseDataQuery
     {
+        /// <summary>
+        /// The _dataflow
+        /// </summary>
         private IDataflowObject _dataflow;
 
+        /// <summary>
+        /// The _data structure
+        /// </summary>
         private IDataStructureObject _dataStructure;
 
+        /// <summary>
+        /// The _dimension at observation
+        /// </summary>
         private string _dimensionAtObservation;
 
+        /// <summary>
+        /// The _first n obs
+        /// </summary>
         private int? _firstNObs;
 
+        /// <summary>
+        /// The _last n obs
+        /// </summary>
         private int? _lastNObs;
 
+        /// <summary>
+        /// Gets or sets the dataflow.
+        /// </summary>
+        /// <value>
+        /// The dataflow.
+        /// </value>
         public IDataflowObject Dataflow
         {
             get
@@ -53,6 +77,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             }
         }
 
+        /// <summary>
+        /// Gets or sets the data structure.
+        /// </summary>
+        /// <value>
+        /// The data structure.
+        /// </value>
         public IDataStructureObject DataStructure
         {
             get
@@ -67,16 +97,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        ///     Gets or sets the dimension at observation.
+        /// Gets or sets the dimension at observation.
         /// </summary>
         /// <value>
-        ///     The dimension at observation.
+        /// The dimension at observation.
         /// </value>
         public string DimensionAtObservation
         {
             get
             {
-                return _dimensionAtObservation;
+                return this._dimensionAtObservation;
             }
 
             protected set
@@ -85,6 +115,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             }
         }
 
+        /// <summary>
+        /// Gets or sets the first n observations.
+        /// </summary>
+        /// <value>
+        /// The first n observations.
+        /// </value>
         public int? FirstNObservations
         {
             get
@@ -98,6 +134,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             }
         }
 
+        /// <summary>
+        /// Gets or sets the last n observations.
+        /// </summary>
+        /// <value>
+        /// The last n observations.
+        /// </value>
         public int? LastNObservations
         {
             get
@@ -111,64 +153,71 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             }
         }
 
-        /**
-	     * Returns a set of strings which represent the component ids that are being queried on
-	     * @return
-	     */
+        /// <summary>
+        /// Gets a set of strings which represent the component ids that are being queried on
+        /// </summary>
+        /// <returns>The set of components</returns>
         protected abstract ISet<string> GetQueryComponentIds();
 
+        /// <summary>
+        /// Validates the query.
+        /// </summary>
+        /// <exception cref="ArgumentException">
+        /// Can not create DataQuery, Dataflow is required
+        /// or
+        /// Can not create DataQuery, DataStructure is required
+        /// </exception>
         protected void ValidateQuery()
         {
-            if (_dataflow == null)
+            if (this._dataflow == null)
             {
                 throw new ArgumentException("Can not create DataQuery, Dataflow is required");
             }
 
-            if (_dataStructure == null)
+            if (this._dataStructure == null)
             {
                 throw new ArgumentException("Can not create DataQuery, DataStructure is required");
             }
 
-            ValidateQueryComponents();
-            ValidateDimensionAtObservation();
+            this.ValidateQueryComponents();
+            this.ValidateDimensionAtObservation();
         }
 
-        /**
-	     * If no dimension at observation is set, then the following rules apply in the order specified:
-	     * <ol>
-	     *  <li>Set to Time Dimension (if it exists)</li>
-	     *  <li>Set to the first Measure Dimension (if one exists)</li>
-	     *  <li>Set to AllDimensions</li>
-	     * </ol>  
-	     * 
-	     * If the dimension at observation is set, then it is validated to exist
-	     */
+        /// <summary>
+        /// Validates the dimension at observation.
+        /// If no dimension at observation is set, then the following rules apply in the order specified:
+        /// <li>Set to Time Dimension (if it exists)</li>
+        /// <li>Set to the first Measure Dimension (if one exists)</li>
+        /// <li>Set to AllDimensions</li>
+        /// </summary>
+        /// <exception cref="SdmxSemmanticException">Can not create DataQuery, The dimension at observation ' + _dimensionAtObservation
+        /// + ' is not included in the Dimension list of the DSD.  Allowed values are  + sb</exception>
         private void ValidateDimensionAtObservation()
         {
-            if (_dimensionAtObservation == null)
+            if (this._dimensionAtObservation == null)
             {
-                if (_dataStructure.TimeDimension != null)
+                if (this._dataStructure.TimeDimension != null)
                 {
-                    _dimensionAtObservation = _dataStructure.TimeDimension.Id;
+                    this._dimensionAtObservation = this._dataStructure.TimeDimension.Id;
                 }
-                else if (_dataStructure.GetDimensions(SdmxStructureEnumType.MeasureDimension).Count > 0)
+                else if (this._dataStructure.GetDimensions(SdmxStructureEnumType.MeasureDimension).Count > 0)
                 {
-                    _dimensionAtObservation = _dataStructure.GetDimensions(SdmxStructureEnumType.MeasureDimension)[0].Id;
+                    this._dimensionAtObservation = this._dataStructure.GetDimensions(SdmxStructureEnumType.MeasureDimension)[0].Id;
                 }
                 else
                 {
-                    _dimensionAtObservation = "AllDimensions";
+                    this._dimensionAtObservation = "AllDimensions";
                 }
             }
-            else if (!_dimensionAtObservation.Equals("AllDimensions"))
+            else if (!this._dimensionAtObservation.Equals("AllDimensions"))
             {
-                IDimension dimension = _dataStructure.GetDimension(_dimensionAtObservation);
+                IDimension dimension = this._dataStructure.GetDimension(this._dimensionAtObservation);
                 if (dimension == null)
                 {
                     StringBuilder sb = new StringBuilder();
                     foreach (
                         IDimension dim in
-                            _dataStructure.GetDimensions(
+                            this._dataStructure.GetDimensions(
                                 SdmxStructureEnumType.Dimension, 
                                 SdmxStructureEnumType.MeasureDimension, 
                                 SdmxStructureEnumType.TimeDimension))
@@ -179,23 +228,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                     // Changed from ArgumentException in order for Web Service to produce the correct error (semantic).
                     // This is different than in SdmxSource Java where it throws the equivalent of ArgumentException. 
                     throw new SdmxSemmanticException(
-                        "Can not create DataQuery, The dimension at observation '" + _dimensionAtObservation
+                        "Can not create DataQuery, The dimension at observation '" + this._dimensionAtObservation
                         + "' is not included in the Dimension list of the DSD.  Allowed values are " + sb);
                 }
             }
         }
 
-        /**
-	     * Validates that the queried components (e.g. dimension/attributes) exist on the data structure
-	     */
+        /// <summary>
+        /// Validates the query components (e.g. dimension/attributes) exist on the data structure
+        /// </summary>
+        /// <exception cref="SdmxSemmanticException">Data Structure ' + _dataStructure.Urn + ' does not contain component with id: 
+        /// + currentComponetId</exception>
         private void ValidateQueryComponents()
         {
-            foreach (string currentComponetId in GetQueryComponentIds())
+            foreach (string currentComponetId in this.GetQueryComponentIds())
             {
-                if (_dataStructure.GetComponent(currentComponetId) == null)
+                if (this._dataStructure.GetComponent(currentComponetId) == null)
                 {
                     throw new SdmxSemmanticException(
-                        "Data Structure '" + _dataStructure.Urn + "' does not contain component with id: "
+                        "Data Structure '" + this._dataStructure.Urn + "' does not contain component with id: "
                         + currentComponetId);
                 }
             }

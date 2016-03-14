@@ -44,7 +44,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base
 
         /// <summary>
         ///     Gets the parent Object of this object, a null object reference will be
-        ///     returned if rther is no parent
+        ///     returned if there is no parent
         /// </summary>
         /// <value> </value>
         T Parent { get; }
