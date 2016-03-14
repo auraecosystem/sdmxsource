@@ -107,7 +107,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _annotationRef;
+                return this._annotationRef;
             }
         }
 
@@ -118,7 +118,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _descriptionRef;
+                return this._descriptionRef;
             }
         }
 
@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _nameRef;
+                return this._nameRef;
             }
         }
 
@@ -140,7 +140,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _structureType;
+                return this._structureType;
             }
         }
     }

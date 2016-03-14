@@ -26,7 +26,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     DataflowSuperObject
+    ///     DataflowSuperObject class
     /// </summary>
     /// <seealso cref="MaintainableSuperObject" />
     /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure.IDataflowSuperObject" />

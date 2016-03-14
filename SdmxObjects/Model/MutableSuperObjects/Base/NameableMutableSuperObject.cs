@@ -29,7 +29,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 
     /// <summary>
-    ///     NameableMutableSuperObject
+    ///     NameableMutableSuperObject class
     /// </summary>
     public class NameableMutableSuperObject : IdentifiableMutableObject, INameableMutableSuperObject
     {
@@ -47,12 +47,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
             {
                 foreach (var culture in identifiable.Descriptions.Keys)
                 {
-                    var mBean = new TextTypeWrapperMutableCore
+                    var mmean = new TextTypeWrapperMutableCore
                                     {
                                         Locale = culture.TwoLetterISOLanguageName, 
                                         Value = identifiable.Descriptions[culture]
                                     };
-                    Descriptions.Add(mBean);
+                    Descriptions.Add(mmean);
                 }
             }
 
@@ -60,12 +60,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
             {
                 foreach (var cultureInfo in identifiable.Names.Keys)
                 {
-                    var mBean = new TextTypeWrapperMutableCore
+                    var mbean = new TextTypeWrapperMutableCore
                                     {
                                         Locale = cultureInfo.TwoLetterISOLanguageName, 
                                         Value = identifiable.Names[cultureInfo]
                                     };
-                    Names.Add(mBean);
+                    Names.Add(mbean);
                 }
             }
         }
@@ -106,8 +106,17 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
             Names = new List<ITextTypeWrapperMutableObject>();
         }
 
+        /// <summary>
+        /// Gets the descriptions.
+        /// </summary>
         public IList<ITextTypeWrapperMutableObject> Descriptions { get; private set; }
 
+        /// <summary>
+        /// Gets the name.
+        /// </summary>
+        /// <value>
+        /// The name.
+        /// </value>
         public string Name
         {
             get
@@ -121,6 +130,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the names.
+        /// </summary>
         public IList<ITextTypeWrapperMutableObject> Names { get; private set; }
     }
 }

@@ -29,10 +29,13 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    ///     AnnotableSuperObject
+    ///     AnnotableSuperObject class
     /// </summary>
     public abstract class AnnotableSuperObject : SuperObject, IAnnotableSuperObject
     {
+        /// <summary>
+        /// The annotation by type
+        /// </summary>
         private readonly IDictionary<string, IAnnotationSuperObject> annotationByType =
             new Dictionary<string, IAnnotationSuperObject>();
 
@@ -64,8 +67,20 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             }
         }
 
+        /// <summary>
+        /// Gets or sets a list of annotations that exist for this Annotable Object
+        /// </summary>
         public ISet<IAnnotationSuperObject> Annotations { get; set; }
 
+        /// <summary>
+        /// Gets an annotations with the given title, this returns null if no annotation exists with
+        /// the given type
+        /// </summary>
+        /// <param name="title">The title.</param>
+        /// <returns>
+        /// The annotations with the given title, this returns null if no annotation exists with
+        /// the given type
+        /// </returns>
         public ISet<IAnnotationSuperObject> GetAnnotationByTitle(string title)
         {
             ISet<IAnnotationSuperObject> returnSet = new HashSet<IAnnotationSuperObject>();
@@ -83,11 +98,28 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             return returnSet;
         }
 
+        /// <summary>
+        /// Gets an annotation with the given type, this returns null if no annotation exists with
+        /// the given type
+        /// </summary>
+        /// <param name="type">The type.</param>
+        /// <returns>
+        /// The <see cref="IAnnotationSuperObject" /> .
+        /// </returns>
         public IAnnotationSuperObject GetAnnotationByType(string type)
         {
             return annotationByType[type];
         }
 
+        /// <summary>
+        /// Gets an annotations with the given url, this returns null if no annotation exists with
+        /// the given type
+        /// </summary>
+        /// <param name="url">The url.</param>
+        /// <returns>
+        /// The annotations with the given url, this returns null if no annotation exists with
+        /// the given type
+        /// </returns>
         public ISet<IAnnotationSuperObject> GetAnnotationByUrl(Uri url)
         {
             ISet<IAnnotationSuperObject> returnSet = new HashSet<IAnnotationSuperObject>();
@@ -104,6 +136,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             return returnSet;
         }
 
+        /// <summary>
+        /// Gets a value indicating whether the annotations exist for this Annotable Object
+        /// </summary>
+        /// <returns>
+        /// The <see cref="bool" /> .
+        /// </returns>
         public bool HasAnnotations()
         {
             return Annotations != null && Annotations.Count > 0;

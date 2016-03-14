@@ -56,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         private readonly string _version;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ComplexAnnotationReferenceCore" /> class.
+        ///     Initializes a new instance of the <see cref="ComplexVersionReferenceCore" /> class.
         /// </summary>
         /// <param name="returnLatest">
         ///     The return latest.
@@ -93,7 +93,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _returnLatest;
+                return this._returnLatest;
             }
         }
 
@@ -104,7 +104,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _version;
+                return this._version;
             }
         }
 
@@ -115,7 +115,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _validFrom;
+                return this._validFrom;
             }
         }
 
@@ -126,7 +126,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _validTo;
+                return this._validTo;
             }
         }
     }

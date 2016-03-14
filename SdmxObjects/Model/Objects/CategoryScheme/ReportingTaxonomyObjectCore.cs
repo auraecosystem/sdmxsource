@@ -40,8 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
     /// </summary>
     [Serializable]
     public class ReportingTaxonomyObjectCore :
-        ItemSchemeObjectCore
-            <IReportingCategoryObject, IReportingTaxonomyObject, IReportingTaxonomyMutableObject, 
+        ItemSchemeObjectCore<IReportingCategoryObject, IReportingTaxonomyObject, IReportingTaxonomyMutableObject, 
             IReportingCategoryMutableObject>, 
         IReportingTaxonomyObject
     {
@@ -259,7 +258,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <param name="sdmxObject">
         ///     The agencyScheme.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>

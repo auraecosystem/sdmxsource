@@ -21,6 +21,7 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
 {
     using System;
+    using System.Collections.Generic;
     using System.Globalization;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
@@ -58,6 +59,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         ///     The structure reference.
         /// </summary>
         private readonly ICrossReference structureReference;
+
+        /// <summary>
+        /// The name
+        /// </summary>
+        private IList<ITextTypeWrapper> name;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CategorisationObjectCore" /> class.
@@ -127,9 +133,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="CategorisationObjectCore"/> class.
         /// </summary>
-        /// <param name="category"></param>
-        /// <param name="mdf"></param>
+        /// <param name="category">The category.</param>
+        /// <param name="mdf">The MDF.</param>
+        /// <exception cref="SdmxSemmanticException">SDMX Semantic exception
+        /// </exception>
+        /// <exception cref="SdmxException">SDMX exception
+        /// </exception>
         public CategorisationObjectCore(ICategoryObject category, MetadataflowRefType mdf)
             : base(
                 null, 
@@ -381,7 +392,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <param name="sdmxObject">
         ///     The agencyScheme.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
@@ -439,6 +450,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             // Do nothing yet, not yet fully built
         }
 
+        /// <summary>
+        /// The validate nameable attributes.
+        /// </summary>
         protected override void ValidateNameableAttributes()
         {
             // Do nothing yet, not yet fully built

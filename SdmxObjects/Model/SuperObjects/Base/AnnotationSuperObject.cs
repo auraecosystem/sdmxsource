@@ -29,7 +29,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
     using Org.Sdmxsource.Sdmx.Util.Objects;
 
     /// <summary>
-    ///     AnnotationSuperObject
+    ///     AnnotationSuperObject class
     /// </summary>
     public class AnnotationSuperObject : IAnnotationSuperObject
     {
@@ -39,25 +39,47 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <param name="annotation">The annotation.</param>
         public AnnotationSuperObject(IAnnotation annotation)
         {
-            Title = annotation.Title;
-            Url = annotation.Uri;
-            Type = annotation.Type;
-            Texts = LocaleUtil.BuildLocalMap(annotation.Text);
+            this.Title = annotation.Title;
+            this.Url = annotation.Uri;
+            this.Type = annotation.Type;
+            this.Texts = LocaleUtil.BuildLocalMap(annotation.Text);
         }
 
+        /// <summary>
+        /// Gets the text of the annotation in the default locale
+        /// </summary>
         public string Text { get; private set; }
 
+        /// <summary>
+        /// Gets the text of the annotation in the default locale
+        /// </summary>
         public IDictionary<CultureInfo, string> Texts { get; private set; }
 
+        /// <summary>
+        /// Gets the title of the annotation
+        /// </summary>
         public string Title { get; private set; }
 
+        /// <summary>
+        /// Gets the type of the annotation
+        /// </summary>
         public string Type { get; private set; }
 
+        /// <summary>
+        /// Gets the Uri of the annotation
+        /// </summary>
         public Uri Url { get; private set; }
 
+        /// <summary>
+        /// Gets the text of the annotation in the given locale
+        /// </summary>
+        /// <param name="locale">The locale</param>
+        /// <returns>
+        /// The <see cref="string" /> .
+        /// </returns>
         public string GetText(CultureInfo locale)
         {
-            return Title;
+            return this.Title;
         }
     }
 }

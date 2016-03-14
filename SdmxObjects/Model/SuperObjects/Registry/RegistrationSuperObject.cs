@@ -27,11 +27,11 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
     using Org.Sdmxsource.Util.Extensions;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     RegistrationSuperObject
+    ///     RegistrationSuperObject class
     /// </summary>
     public class RegistrationSuperObject : MaintainableSuperObject, IRegistrationSuperObject
     {
@@ -47,8 +47,20 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
             BuiltFrom = reigstrationbean;
         }
 
+        /// <summary>
+        /// Gets the built from.
+        /// </summary>
+        /// <value>
+        /// The built from.
+        /// </value>
         public IRegistrationObject BuiltFrom { get; private set; }
 
+        /// <summary>
+        /// Gets the composite objects that were used to build this object base.
+        /// </summary>
+        /// <value>
+        /// The composite objects.
+        /// </value>
         public ISet<IMaintainableObject> CompositeObjects
         {
             get
@@ -60,6 +72,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the data source.
+        /// </summary>
         public IDataSource DataSource
         {
             get
@@ -68,6 +83,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the index attributes.
+        /// </summary>
         public TertiaryBool IndexAttribtues
         {
             get
@@ -76,6 +94,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the index dataset.
+        /// </summary>
         public TertiaryBool IndexDataset
         {
             get
@@ -84,6 +105,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the index reporting period.
+        /// </summary>
         public TertiaryBool IndexReportingPeriod
         {
             get
@@ -92,6 +116,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the index time series.
+        /// </summary>
         public TertiaryBool IndexTimeSeries
         {
             get
@@ -100,6 +127,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the last updated.
+        /// </summary>
         public ISdmxDate LastUpdated
         {
             get
@@ -108,8 +138,14 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the provision agreement that this registration is referencing
+        /// </summary>
         public IProvisionAgreementSuperObject ProvisionAgreement { get; private set; }
 
+        /// <summary>
+        /// Gets the valid from.
+        /// </summary>
         public ISdmxDate ValidFrom
         {
             get
@@ -118,6 +154,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the valid to.
+        /// </summary>
         public ISdmxDate ValidTo
         {
             get

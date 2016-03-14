@@ -25,7 +25,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
     /// <summary>
-    ///     PrimaryMeasureMutableSuperObject
+    ///     PrimaryMeasureMutableSuperObject class
     /// </summary>
     public class PrimaryMeasureMutableSuperObject : ComponentMutableSuperObject, IPrimaryMeasureMutableSuperObject
     {

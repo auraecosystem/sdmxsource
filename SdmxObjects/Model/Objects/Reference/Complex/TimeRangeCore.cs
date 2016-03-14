@@ -62,7 +62,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         private readonly bool _startInclusive = true;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ComplexAnnotationReferenceCore" /> class.
+        ///     Initializes a new instance of the <see cref="TimeRangeCore" /> class.
         /// </summary>
         /// <param name="range">
         ///     The range.
@@ -116,51 +116,63 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _endDate;
+                return this._endDate;
             }
         }
 
         /// <summary>
-        ///     Gets the is end inclusive.
+        /// Gets a value indicating whether this instance is end inclusive.
         /// </summary>
+        /// <value>
+        /// <c>true</c> if this instance is end inclusive; otherwise, <c>false</c>.
+        /// </value>
         public virtual bool IsEndInclusive
         {
             get
             {
-                return _endInclusive;
+                return this._endInclusive;
             }
         }
 
         /// <summary>
-        ///     Gets the range.
+        /// Gets a value indicating whether the start date is in range
+        /// If true then start date and end date both have a value, and the range is between the start and end dates.
+        /// If false, then only the start date or end date will be populated, if the start date is populated then it this period refers
+        /// to dates before the start date. If the end date is populated then it refers to dates after the end date.
         /// </summary>
         public virtual bool IsRange
         {
             get
             {
-                return _range;
+                return this._range;
             }
         }
 
         /// <summary>
-        ///     Gets the is start inclusive.
+        /// Gets a value indicating whether this instance is start inclusive.
         /// </summary>
+        /// <value>
+        /// <c>true</c> if this instance is start inclusive; otherwise, <c>false</c>.
+        /// </value>
         public virtual bool IsStartInclusive
         {
             get
             {
-                return _startInclusive;
+                return this._startInclusive;
             }
         }
 
         /// <summary>
-        ///     Gets the start date.
+        /// Gets the start date.
         /// </summary>
+        /// <value>
+        /// The start date.
+        /// </value>
         public virtual ISdmxDate StartDate
         {
             get
             {
-                return _startDate;
+                return this._startDate;
             }
         }
     }

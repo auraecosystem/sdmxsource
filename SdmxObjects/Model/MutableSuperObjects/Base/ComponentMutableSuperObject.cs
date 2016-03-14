@@ -28,7 +28,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.ConceptScheme;
 
     /// <summary>
-    ///     ComponentMutableSuperObject
+    /// The ComponentMutableSuperObject class
     /// </summary>
     public abstract class ComponentMutableSuperObject : IdentifiableMutableObject, IComponentMutableSuperObject
     {
@@ -57,8 +57,14 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         {
         }
 
+        /// <summary>
+        /// Gets or sets the codelist object.
+        /// </summary>
         public ICodelistMutableSuperObject CodelistObject { get; set; }
 
+        /// <summary>
+        /// Gets or sets the concept object base.
+        /// </summary>
         public IConceptMutableSuperObject ConceptSuperObject { get; set; }
     }
 }

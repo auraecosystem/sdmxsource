@@ -31,22 +31,13 @@ namespace Org.Sdmxsource.Util
     /// </summary>
     public class ObjectUtil
     {
-        // <summary>
-        /// Returns true if:
-        /// <ul>
-        ///     <li>Both objects are null</li>
-        ///     <li>The first collection contains all elements of the 2nd and the 2nd contains all elements of the 1st</li>
-        /// </ul>
+        /// <summary>
+        /// Determines whether the specified c1 contains all.
         /// </summary>
-        /// <param name="c1">
-        ///     First collection
-        /// </param>
-        /// <param name="c2">
-        ///     Second collection
-        /// </param>
-        /// <returns>
-        ///     The <see cref="bool" /> .
-        /// </returns>
+        /// <typeparam name="T">generic type</typeparam>
+        /// <param name="c1">The c1.</param>
+        /// <param name="c2">The c2.</param>
+        /// <returns>True if all</returns>
         public static bool ContainsAll<T>(ICollection<T> c1, ICollection<T> c2)
         {
             if (c1 == null && c2 == null)

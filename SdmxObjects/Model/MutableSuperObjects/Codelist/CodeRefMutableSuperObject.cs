@@ -30,7 +30,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
     /// <summary>
-    ///     CodeRefMutableSuperObject
+    ///     CodeRefMutableSuperObject class
     /// </summary>
     public class CodeRefMutableSuperObject : IdentifiableMutableObject, ICodeRefMutableSuperObject
     {
@@ -57,6 +57,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
             }
         }
 
+        /// <summary>
+        /// Gets or sets the code.
+        /// </summary>
         public ICodeMutableObject Code { get; set; }
 
         /// <summary>
@@ -67,6 +70,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
         /// </value>
         public IMaintainableRefObject CodelistRef { get; set; }
 
+        /// <summary>
+        /// Gets the code refs.
+        /// </summary>
         public IList<ICodeRefMutableSuperObject> CodeRefs { get; private set; }
     }
 }

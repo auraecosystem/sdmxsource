@@ -27,7 +27,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.CategorySche
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
     /// <summary>
-    ///     CategoryMutableSuperObject
+    ///     CategoryMutableSuperObject class
     /// </summary>
     public class CategoryMutableSuperObject :
         ItemMutableSuperObject<ICategorySchemeMutableSuperObject, ICategorySchemeSuperObject>, 
@@ -63,8 +63,14 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.CategorySche
         {
         }
 
+        /// <summary>
+        /// Gets the children.
+        /// </summary>
         public IList<ICategoryMutableSuperObject> Children { get; private set; }
 
+        /// <summary>
+        /// Gets or sets the parent.
+        /// </summary>
         public ICategoryMutableSuperObject Parent { get; set; }
     }
 }

@@ -69,6 +69,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
         }
 
+        /// <summary>
+        /// Creates the item.
+        /// </summary>
+        /// <param name="id">The identifier.</param>
+        /// <param name="name">The name.</param>
+        /// <returns>The data provider object</returns>
         public override IDataProviderMutableObject CreateItem(string id, string name)
         {
             IDataProviderMutableObject dataProviderMutableCore = new DataProviderMutableCore();

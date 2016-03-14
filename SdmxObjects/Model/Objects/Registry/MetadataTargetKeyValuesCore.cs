@@ -36,14 +36,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     #endregion
 
     /// <summary>
-    ///     TODO: Update summary.
+    /// MetadataTargetKeyValuesCore class
     /// </summary>
     public class MetadataTargetKeyValuesCore : KeyValuesCore, IMetadataTargetKeyValues
     {
+        /// <summary>
+        /// The _dataset references
+        /// </summary>
         private readonly IList<IDataSetReference> _datasetReferences;
 
+        /// <summary>
+        /// The _object references
+        /// </summary>
         private readonly IList<ICrossReference> _objectReferences;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MetadataTargetKeyValuesCore"/> class.
+        /// </summary>
+        /// <param name="mutable">The mutable.</param>
+        /// <param name="parent">The parent.</param>
         public MetadataTargetKeyValuesCore(IMetadataTargetKeyValuesMutable mutable, IMetadataTargetRegion parent)
             : base(mutable, parent)
         {
@@ -52,9 +63,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (mutable.ObjectReferences != null)
             {
-                foreach (IStructureReference sRef in mutable.ObjectReferences)
+                foreach (IStructureReference sref in mutable.ObjectReferences)
                 {
-                    this._objectReferences.Add(new CrossReferenceImpl(this, sRef));
+                    this._objectReferences.Add(new CrossReferenceImpl(this, sref));
                 }
             }
 
@@ -67,6 +78,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MetadataTargetKeyValuesCore"/> class.
+        /// </summary>
+        /// <param name="keyValueType">Type of the key value.</param>
+        /// <param name="parent">The parent.</param>
         public MetadataTargetKeyValuesCore(ComponentValueSetType keyValueType, IMetadataTargetRegion parent)
             : base(keyValueType, parent)
         {
@@ -90,6 +106,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the dataset references.
+        /// </summary>
+        /// <value>
+        /// The dataset references.
+        /// </value>
         public IList<IDataSetReference> DatasetReferences
         {
             get
@@ -98,6 +120,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the object references.
+        /// </summary>
+        /// <value>
+        /// The object references.
+        /// </value>
         public IList<ICrossReference> ObjectReferences
         {
             get
@@ -106,6 +134,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject">The sdmxObject.</param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <returns>
+        /// The <see cref="bool" /> .
+        /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject == null)
@@ -132,13 +168,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             return false;
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES				 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
         /// <summary>
-        ///     The get composites internal.
+        /// The get composites internal.
         /// </summary>
+        /// <returns>
+        /// The composites
+        /// </returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();

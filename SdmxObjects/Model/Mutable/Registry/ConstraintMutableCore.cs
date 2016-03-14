@@ -28,8 +28,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 
     /// <summary>
-    ///     The constraint mutable core.
+    /// The constraint mutable core.
     /// </summary>
+    /// <typeparam name="T">The generic type</typeparam>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base.MaintainableMutableCore{T}" />
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.Mutable.Registry.IConstraintMutableObject" />
     [Serializable]
     public abstract class ConstraintMutableCore<T> : MaintainableMutableCore<T>, IConstraintMutableObject
         where T : IConstraintObject
@@ -39,6 +42,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// </summary>
         private IConstraintAttachmentMutableObject _contentConstraintAttachment;
 
+        /// <summary>
+        /// The _excluded metadata keys
+        /// </summary>
         private IConstraintDataKeySetMutableObject _excludedMetadataKeys;
 
         /// <summary>
@@ -46,6 +52,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// </summary>
         private IConstraintDataKeySetMutableObject _excludedSeriesKeys;
 
+        /// <summary>
+        /// The _included metadata keys
+        /// </summary>
         private IConstraintDataKeySetMutableObject _includedMetadataKeys;
 
         /// <summary>
@@ -54,11 +63,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         private IConstraintDataKeySetMutableObject _includedSeriesKeys;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ConstraintMutableCore" /> class.
+        /// Initializes a new instance of the <see cref="ConstraintMutableCore{T}"/> class.
         /// </summary>
-        /// <param name="objTarget">
-        ///     The agencySchemeMutable target.
-        /// </param>
+        /// <param name="objTarget">The object target.</param>
         public ConstraintMutableCore(IConstraintObject objTarget)
             : base(objTarget)
         {
@@ -80,11 +87,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ConstraintMutableCore" /> class.
+        /// Initializes a new instance of the <see cref="ConstraintMutableCore{T}" /> class.
         /// </summary>
-        /// <param name="structureType">
-        ///     The structure type.
-        /// </param>
+        /// <param name="structureType">The structure type.</param>
         public ConstraintMutableCore(SdmxStructureType structureType)
             : base(structureType)
         {
@@ -107,6 +112,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             }
         }
 
+        /// <summary>
+        /// Gets or sets the metadata keys that this constraint defines at ones that either do not have data, or are not
+        /// allowed to have data (depending on IsDefiningActualDataPresent value)
+        /// </summary>
         public IConstraintDataKeySetMutableObject ExcludedMetadataKeys
         {
             get
@@ -136,6 +145,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             }
         }
 
+        /// <summary>
+        /// Gets or sets the metadata keys that this constraint defines at ones that either have data, or are allowed to have
+        /// data (depending on IsDefiningActualDataPresent value)
+        /// </summary>
         public IConstraintDataKeySetMutableObject IncludedMetadataKeys
         {
             get

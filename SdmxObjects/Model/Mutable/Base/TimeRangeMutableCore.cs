@@ -61,6 +61,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </summary>
         private DateTime? startDate;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TimeRangeMutableCore"/> class.
+        /// </summary>
         public TimeRangeMutableCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.TimeRange))
         {

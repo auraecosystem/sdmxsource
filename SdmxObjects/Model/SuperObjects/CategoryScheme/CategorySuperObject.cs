@@ -24,10 +24,11 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.CategoryScheme;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
     using Org.Sdmxsource.Util;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
+    /// CategorySuperObject class
     /// </summary>
     public class CategorySuperObject : ItemSuperObject<ICategorySchemeSuperObject>, ICategorySuperObject
     {
@@ -56,15 +57,35 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
             }
         }
 
+        /// <summary>
+        /// Gets the children.
+        /// </summary>
+        /// <value>
+        /// The children.
+        /// </value>
         public IList<ICategorySuperObject> Children { get; private set; }
 
+        /// <summary>
+        /// Gets the parent.
+        /// </summary>
+        /// <value>
+        /// The parent.
+        /// </value>
         public ICategorySuperObject Parent { get; private set; }
 
+        /// <summary>
+        /// Determines whether this instance has children.
+        /// </summary>
+        /// <returns>True if it has children</returns>
         public bool HasChildren()
         {
             return Children != null && Children.Count > 0;
         }
 
+        /// <summary>
+        /// Determines whether this instance has parent.
+        /// </summary>
+        /// <returns>true if it has parents</returns>
         public bool HasParent()
         {
             return Parent != null;

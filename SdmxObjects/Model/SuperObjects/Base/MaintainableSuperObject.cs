@@ -24,7 +24,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     MaintainableSuperObject
+    ///     MaintainableSuperObject class
     /// </summary>
     public abstract class MaintainableSuperObject : NameableSuperObject, IMaintainableSuperObject
     {
@@ -42,12 +42,27 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             Final = maintainable.IsFinal != null && maintainable.IsFinal.IsTrue;
         }
 
+        /// <summary>
+        /// Gets the agency id of the agency maintaining this object
+        /// </summary>
         public string AgencyId { get; private set; }
 
+        /// <summary>
+        /// Gets the built from.
+        /// </summary>
+        /// <value>
+        /// The built from.
+        /// </value>
         public IMaintainableObject BuiltFrom { get; private set; }
 
+        /// <summary>
+        /// Gets a value indicating whether the maintainable is final
+        /// </summary>
         public bool Final { get; private set; }
 
+        /// <summary>
+        /// Gets the version of this maintainable object
+        /// </summary>
         public string Version { get; private set; }
     }
 }

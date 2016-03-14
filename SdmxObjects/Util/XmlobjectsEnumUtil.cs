@@ -330,7 +330,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         ///     Gets the type of the SDMX representation.
         /// </summary>
         /// <param name="enumType">Type of The enumeration.</param>
-        /// <returns></returns>
+        /// <returns>The representation type</returns>
         /// <exception cref="SdmxNotImplementedException"><paramref name="enumType" /> not supported.</exception>
         public static SdmxStructureType GetSdmxRepresentationType(string enumType)
         {

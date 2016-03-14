@@ -27,7 +27,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     PrimaryMeasureSuperObject
+    ///     PrimaryMeasureSuperObject class
     /// </summary>
     public class PrimaryMeasureSuperObject : ComponentSuperObject, IPrimaryMeasureSuperObject
     {

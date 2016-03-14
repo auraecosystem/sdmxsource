@@ -28,10 +28,13 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     CategorySchemeSuperObject
+    ///     CategorySchemeSuperObject class
     /// </summary>
     public class CategorySchemeSuperObject : MaintainableSuperObject, ICategorySchemeSuperObject
     {
+        /// <summary>
+        /// The built from
+        /// </summary>
         private readonly ICategorySchemeObject builtFrom;
 
         /// <summary>
@@ -53,6 +56,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
             }
         }
 
+        /// <summary>
+        /// Gets the built from.
+        /// </summary>
+        /// <value>
+        /// The built from.
+        /// </value>
         public ICategorySchemeObject BuiltFrom
         {
             get
@@ -61,8 +70,20 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
             }
         }
 
+        /// <summary>
+        /// Gets a list of all the categories contained within this scheme
+        /// </summary>
+        /// <value>
+        /// list of categories
+        /// </value>
         public IList<ICategorySuperObject> Categories { get; private set; }
 
+        /// <summary>
+        /// Gets the composite objects that were used to build this object base.
+        /// </summary>
+        /// <value>
+        /// The composite objects.
+        /// </value>
         public ISet<IMaintainableObject> CompositeObjects
         {
             get

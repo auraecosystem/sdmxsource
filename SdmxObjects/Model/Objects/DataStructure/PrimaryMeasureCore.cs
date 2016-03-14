@@ -128,8 +128,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         public PrimaryMeasureCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.PrimaryMeasureType primaryMeasure, 
             IMeasureList parent)
-            : base(primaryMeasure, _primaryMeasureType, primaryMeasure.Annotations, null, primaryMeasure.concept, parent
-                )
+            : base(primaryMeasure, _primaryMeasureType, primaryMeasure.Annotations, null, primaryMeasure.concept, parent)
         {
             this.Validate();
         }
@@ -151,7 +150,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="sdmxObject">
         ///     The sdmxObject.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>

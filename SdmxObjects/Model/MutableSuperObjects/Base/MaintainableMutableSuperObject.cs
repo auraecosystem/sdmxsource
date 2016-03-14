@@ -25,7 +25,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     MaintainableMutableSuperObject
+    ///     MaintainableMutableSuperObject class
     /// </summary>
     public abstract class MaintainableMutableSuperObject : NameableMutableSuperObject, IMaintainableMutableSuperObject
     {
@@ -60,8 +60,14 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         {
         }
 
+        /// <summary>
+        /// Gets or sets the agency id of the agency maintaining this object
+        /// </summary>
         public string AgencyId { get; set; }
 
+        /// <summary>
+        /// Gets or sets a value indicating whether this maintainable is final
+        /// </summary>
         public bool IsFinal { get; set; }
 
         /// <summary>
@@ -72,6 +78,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         /// </value>
         public bool IsStub { get; set; }
 
+        /// <summary>
+        /// Gets or sets the version of this maintainable object
+        /// </summary>
         public string Version { get; set; }
     }
 }

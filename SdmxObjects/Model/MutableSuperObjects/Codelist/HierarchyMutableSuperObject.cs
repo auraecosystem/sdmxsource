@@ -29,7 +29,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
     /// <summary>
-    ///     HierarchyMutableSuperObject
+    ///     HierarchyMutableSuperObject class
     /// </summary>
     public class HierarchyMutableSuperObject : NameableMutableSuperObject, IHierarchyMutableSuperObject
     {
@@ -43,30 +43,45 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
         /// <summary>
         ///     Initializes a new instance of the <see cref="HierarchyMutableSuperObject" /> class.
         /// </summary>
-        /// <param name="hSuperBean">The h super bean.</param>
-        public HierarchyMutableSuperObject(IHierarchySuperObject<IHierarchicalCodelistSuperObject> hSuperBean)
-            : base(hSuperBean)
+        /// <param name="hsuperBean">The h super bean.</param>
+        public HierarchyMutableSuperObject(IHierarchySuperObject<IHierarchicalCodelistSuperObject> hsuperBean)
+            : base(hsuperBean)
         {
             CodeRefs = new List<ICodeRefMutableSuperObject>();
-            foreach (var hierarchicalCodeSuperObject in hSuperBean.Codes)
+            foreach (var hierarchicalCodeSuperObject in hsuperBean.Codes)
             {
                 CodeRefs.Add(new CodeRefMutableSuperObject(hierarchicalCodeSuperObject));
             }
 
-            if (hSuperBean.Level != null)
+            if (hsuperBean.Level != null)
             {
-                ChildLevel = new LevelMutableCore(hSuperBean.Level);
+                ChildLevel = new LevelMutableCore(hsuperBean.Level);
             }
 
-            FormalLevels = hSuperBean.HasFormalLevels();
+            FormalLevels = hsuperBean.HasFormalLevels();
         }
 
+        /// <summary>
+        /// Gets or sets the child level.
+        /// </summary>
         public ILevelMutableObject ChildLevel { get; set; }
 
+        /// <summary>
+        /// Gets the code refs.
+        /// </summary>
         public IList<ICodeRefMutableSuperObject> CodeRefs { get; private set; }
 
+        /// <summary>
+        /// Gets or sets a value indicating whether the formal levels are set.
+        /// </summary>
         public bool FormalLevels { get; set; }
 
+        /// <summary>
+        /// The has formal levels.
+        /// </summary>
+        /// <returns>
+        /// The <see cref="bool" /> .
+        /// </returns>
         public bool HasFormalLevels()
         {
             return FormalLevels;

@@ -40,7 +40,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
      */
 
     /// <summary>
-    ///     ReferenceValueSuperObject
+    ///     ReferenceValueSuperObject class
     /// </summary>
     public class ReferenceValueSuperObject : SuperObject, IReferenceValueSuperObject
     {

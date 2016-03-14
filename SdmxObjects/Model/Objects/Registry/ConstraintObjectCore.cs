@@ -48,12 +48,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         where T : IMaintainableObject where K : IMaintainableMutableObject
     {
         /// <summary>
-        ///     The _constraint attachment.
+        /// The _constraint attachment.
         /// </summary>
         private readonly IConstraintAttachment _constraintAttachment;
 
+        /// <summary>
+        /// The _excluded metadata keys
+        /// </summary>
         private readonly IConstraintDataKeySet _excludedMetadataKeys;
 
+        /// <summary>
+        /// The _included metadata keys
+        /// </summary>
         private readonly IConstraintDataKeySet _includedMetadataKeys;
 
         /// <summary>
@@ -193,6 +199,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the Metadata keys that this constraint defines as ones that either
+        /// do not have data, or are not allowed to have data (depending on isDefiningActualDataPresent() value)
+        /// </summary>
         public IConstraintDataKeySet ExcludedMetadataKeys
         {
             get
@@ -212,6 +222,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the Metadata keys that this constraint defines as ones that either
+        /// have data, or are allowed to have data (depending on isDefiningActualDataPresent() value)
+        /// </summary>
         public IConstraintDataKeySet IncludedMetadataKeys
         {
             get
@@ -235,7 +249,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///     The deep equals internal.
         /// </summary>
         /// <param name="constraintObject"> The agencySchemeMutable. </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns> The <see cref="bool" /> . </returns>
         protected internal bool DeepEqualsInternal(IConstraintObject constraintObject, bool includeFinalProperties)
         {
@@ -268,13 +282,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             return false;
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES				 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
         /// <summary>
-        ///     The get composites internal.
+        /// The get composites internal.
         /// </summary>
+        /// <returns>
+        /// The composites
+        /// </returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
@@ -286,6 +299,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             return composites;
         }
 
+        /// <summary>
+        /// Populates the key sets.
+        /// </summary>
+        /// <param name="allKeys">All keys.</param>
+        /// <param name="includedKeySet">The included key set.</param>
+        /// <param name="excludedKeySet">The excluded key set.</param>
         private void PopulateKeySets(
             IList<DataKeySetType> allKeys, 
             DataKeySetType includedKeySet, 
@@ -330,6 +349,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// Populates the metadata key sets.
+        /// </summary>
+        /// <param name="allKeys">All keys.</param>
+        /// <param name="includedKeySet">The included key set.</param>
+        /// <param name="excludedKeySet">The excluded key set.</param>
         private void PopulateMetadataKeySets(
             IList<MetadataKeySetType> allKeys, 
             DataKeySetType includedKeySet, 
@@ -368,6 +393,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// Validates this instance.
+        /// </summary>
         private void Validate()
         {
             if (_includedSeriesKeys != null && !ObjectUtil.ValidCollection(_includedSeriesKeys.ConstrainedDataKeys))

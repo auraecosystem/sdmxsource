@@ -30,7 +30,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     CategorisationSuperObject
+    ///     CategorisationSuperObject class
     /// </summary>
     public class CategorisationSuperObject : MaintainableSuperObject, ICategorisationSuperObject
     {
@@ -56,10 +56,25 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
             }
         }
 
+        /// <summary>
+        /// Gets the built from.
+        /// </summary>
+        /// <value>
+        /// The built from.
+        /// </value>
         public new ICategorisationObject BuiltFrom { get; private set; }
 
+        /// <summary>
+        /// Gets the category that is categorising the structure - this can not be null
+        /// </summary>
         public ICategoryObject Category { get; private set; }
 
+        /// <summary>
+        /// Gets the composite objects that were used to build this object base.
+        /// </summary>
+        /// <value>
+        /// The composite objects.
+        /// </value>
         public new ISet<IMaintainableObject> CompositeObjects
         {
             get
@@ -72,6 +87,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
             }
         }
 
+        /// <summary>
+        /// Gets a the structure that this is categorising - this can not be null
+        /// </summary>
         public IIdentifiableObject Structure { get; private set; }
     }
 }

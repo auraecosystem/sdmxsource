@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="CodelistMutableSuperBeanImpl.cs" company="EUROSTAT">
+// <copyright file="CodelistMutableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2016-03-10
 //   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
 // Licensed under the EUPL, Version 1.1 or – as soon they
@@ -27,7 +27,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
     /// <summary>
-    ///     CodelistMutableSuperObject
+    ///     CodelistMutableSuperObject class
     /// </summary>
     public class CodelistMutableSuperObject : MaintainableMutableSuperObject, ICodelistMutableSuperObject
     {
@@ -55,6 +55,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
         {
         }
 
+        /// <summary>
+        /// Gets the codes.
+        /// </summary>
         public IList<ICodeMutableSuperObject> Codes { get; private set; }
     }
 }

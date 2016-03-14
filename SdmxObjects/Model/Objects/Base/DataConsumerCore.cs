@@ -97,6 +97,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
         }
 
+        /// <summary>
+        /// Gets the maintainable parent.
+        /// </summary>
         public new IDataConsumerScheme MaintainableParent
         {
             get
@@ -106,14 +109,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///     The deep equals.
+        /// The deep equals.
         /// </summary>
-        /// <param name="sdmxObject">
-        ///     The sdmxObject.
-        /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="sdmxObject">The sdmxObject.</param>
+        /// <param name="includeFinalProperties">the include final properties flag.</param>
         /// <returns>
-        ///     The <see cref="bool" /> .
+        /// The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
@@ -124,13 +125,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             return false;
         }
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP VALIDATION                         //////////////////////////////////////////////////
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

@@ -183,7 +183,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="sdmxObject">
         ///     The sdmxObject.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
@@ -208,26 +208,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             return false;
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES				 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
         /// <summary>
-        ///     The get composites internal.
+        /// The get composites internal.
         /// </summary>
+        /// <returns>
+        /// The composites
+        /// </returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
             this.AddToCompositeSet(this.attributes, composites);
             return composites;
         }
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECTS              //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

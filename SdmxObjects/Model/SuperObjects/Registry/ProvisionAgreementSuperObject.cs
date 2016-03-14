@@ -27,11 +27,11 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Registry;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
     using Org.Sdmxsource.Util.Extensions;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     ProvisionAgreementSuperObject
+    ///     ProvisionAgreementSuperObject class
     /// </summary>
     public class ProvisionAgreementSuperObject : MaintainableSuperObject, IProvisionAgreementSuperObject
     {
@@ -63,8 +63,20 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the built from.
+        /// </summary>
+        /// <value>
+        /// The built from.
+        /// </value>
         public IProvisionAgreementObject BuiltFrom { get; private set; }
 
+        /// <summary>
+        /// Gets the composite objects that were used to build this object base.
+        /// </summary>
+        /// <value>
+        /// The composite objects.
+        /// </value>
         public ISet<IMaintainableObject> CompositeObjects
         {
             get
@@ -77,10 +89,24 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the dataflow super @object that this provision agreement references
+        /// </summary>
         public IDataflowSuperObject DataflowSuperObject { get; private set; }
 
+        /// <summary>
+        /// Gets the data provider @object that this provision agreement references
+        /// </summary>
         public IDataProvider DataProvider { get; private set; }
 
+        /// <summary>
+        /// Validates this instance.
+        /// </summary>
+        /// <exception cref="SdmxSemmanticException">
+        /// Madatory Dataflow not provided
+        /// or
+        /// Madatory Dataflow not provided
+        /// </exception>
         private void Validate()
         {
             if (DataflowSuperObject == null)

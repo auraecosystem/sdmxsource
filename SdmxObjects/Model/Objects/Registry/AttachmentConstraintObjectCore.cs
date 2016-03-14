@@ -38,6 +38,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ConstraintObjectCore<IAttachmentConstraintObject, IMaintainableMutableObject>, 
         IAttachmentConstraintObject
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AttachmentConstraintObjectCore"/> class.
+        /// </summary>
+        /// <param name="attachment">The attachment.</param>
         public AttachmentConstraintObjectCore(IAttachmentConstraintMutableObject attachment)
             : base(attachment)
         {
@@ -99,7 +103,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="sdmxObject">
         ///     The sdmxObject.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>

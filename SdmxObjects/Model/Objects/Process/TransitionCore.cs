@@ -203,7 +203,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <param name="sdmxObject">
         ///     The sdmxObject.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
@@ -248,13 +248,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
             this.SetTargetStep(parentProcess.ProcessSteps, this.targetStep.Split('.'), 0);
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES		                     //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
         /// <summary>
-        ///     Get composites internal.
+        /// Get composites internal.
         /// </summary>
+        /// <returns>
+        /// The composites
+        /// </returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();

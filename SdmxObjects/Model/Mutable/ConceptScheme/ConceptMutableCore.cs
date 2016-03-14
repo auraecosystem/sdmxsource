@@ -162,14 +162,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme
         }
 
         /// <summary>
-        ///     Creates a new instance with an id and an english name
+        /// Creates a new instance with an id and an english name
         /// </summary>
-        /// <param name="id">
-        ///     The id.
-        /// </param>
-        /// <param name="name">
-        ///     The name.
-        /// </param>
+        /// <param name="id">The id.</param>
+        /// <param name="name">The name.</param>
+        /// <returns>The concept mutable object</returns>
         public static IConceptMutableObject GetInstance(string id, string name)
         {
             IConceptMutableObject newInstance = new ConceptMutableCore();

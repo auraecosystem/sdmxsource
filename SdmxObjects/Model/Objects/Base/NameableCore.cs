@@ -51,15 +51,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         private static readonly ILog _log = LogManager.GetLogger(typeof(NameableCore));
 
         /// <summary>
-        ///     The name.
-        /// </summary>
-        protected IList<ITextTypeWrapper> name;
-
-        /// <summary>
         ///     The description.
         /// </summary>
         private readonly IList<ITextTypeWrapper> description;
-
+        
+        /// <summary>
+        ///     The name.
+        /// </summary>
+        private IList<ITextTypeWrapper> name;
+ 
         /// <summary>
         ///     Initializes a new instance of the <see cref="NameableCore" /> class.
         /// </summary>
@@ -368,13 +368,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return this.DeepEqualsInternal(nameableObject, includeFinalProperties);
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES								 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////	
-
         /// <summary>
-        ///     The get composites internal.
+        /// The get composites internal.
         /// </summary>
+        /// <returns>
+        /// The composites
+        /// </returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();

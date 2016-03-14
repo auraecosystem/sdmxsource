@@ -23,9 +23,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
 
     /// <summary>
+    /// ItemMutableSuperObject class
     /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <typeparam name="TV">The type of the v.</typeparam>
+    /// <typeparam name="T">The generic type</typeparam>
+    /// <typeparam name="TV">The TV type</typeparam>
     public abstract class ItemMutableSuperObject<T, TV> : NameableMutableSuperObject
         where T : IMaintainableMutableSuperObject
     {

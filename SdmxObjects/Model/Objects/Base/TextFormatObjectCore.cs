@@ -532,9 +532,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///     The is sequence.
+        /// Gets whether the values are intended to be ordered, and it may work in combination with the interval attribute
+        /// If null, then interpret as N/A
         /// </summary>
-        /// <value> The &lt; see cref= &quot; TertiaryBool &quot; / &gt; . </value>
+        /// <value>
+        /// The sequence
+        /// </value>
         public virtual TertiaryBool Sequence
         {
             get
@@ -593,7 +596,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="sdmxObject">
         ///     The dataStructureObject.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
@@ -689,8 +692,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///     The get composites internal.
+        /// The get composites internal.
         /// </summary>
+        /// <returns>
+        /// The composites
+        /// </returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             return new HashSet<ISdmxObject>();

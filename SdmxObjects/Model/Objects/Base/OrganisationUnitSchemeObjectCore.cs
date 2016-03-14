@@ -38,8 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     /// </summary>
     [Serializable]
     public class OrganisationUnitSchemeObjectCore :
-        ItemSchemeObjectCore
-            <IOrganisationUnit, IOrganisationUnitSchemeObject, IOrganisationUnitSchemeMutableObject, 
+        ItemSchemeObjectCore<IOrganisationUnit, IOrganisationUnitSchemeObject, IOrganisationUnitSchemeMutableObject, 
             IOrganisationUnitMutableObject>, 
         IOrganisationUnitSchemeObject
     {
@@ -117,22 +116,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new SdmxSemmanticException(e, ExceptionCode.FailValidation, this);
             }
         }
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
+   
         /// <summary>
-        ///     Initializes a new instance of the <see cref="OrganisationUnitSchemeObjectCore" /> class.
+        /// Initializes a new instance of the <see cref="OrganisationUnitSchemeObjectCore" /> class.
         /// </summary>
-        /// <param name="agencyScheme">
-        ///     The sdmxObject.
-        /// </param>
-        /// <param name="actualLocation">
-        ///     The actual location.
-        /// </param>
-        /// <param name="isServiceUrl">
-        ///     The is service url.
-        /// </param>
+        /// <param name="agencyScheme">The sdmxObject.</param>
+        /// <param name="actualLocation">The actual location.</param>
+        /// <param name="isServiceUrl">The is service url.</param>
+        /// <exception cref="SdmxSemmanticException">The fail validation exception</exception>
         private OrganisationUnitSchemeObjectCore(
             IOrganisationUnitSchemeObject agencyScheme, 
             Uri actualLocation, 
@@ -178,7 +169,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="sdmxObject">
         ///     The sdmxObject.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
@@ -218,6 +209,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return new OrganisationUnitSchemeObjectCore(this, actualLocation, isServiceUrl);
         }
 
+        /// <summary>
+        /// Gets the unit.
+        /// </summary>
+        /// <param name="id">The identifier.</param>
+        /// <returns>The organisation unit</returns>
+        /// <exception cref="SdmxSemmanticException">The Cannot resolve parent exception</exception>
         private IOrganisationUnit GetUnit(string id)
         {
             foreach (IOrganisationUnit organisationUnitBean in this.Items)
@@ -231,6 +228,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             throw new SdmxSemmanticException(ExceptionCode.CannotResolveParent, id);
         }
 
+        /// <summary>
+        /// Recurses the parent map.
+        /// </summary>
+        /// <param name="children">The children.</param>
+        /// <param name="parentBean">The parent bean.</param>
+        /// <param name="parentChildMap">The parent child map.</param>
+        /// <exception cref="SdmxSemmanticException">The parent recursive loop exception</exception>
         private void RecurseParentMap(
             ISet<IOrganisationUnit> children, 
             IOrganisationUnit parentBean, 
@@ -255,9 +259,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION							 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        /// <summary>
+        /// Validates this instance.
+        /// </summary>
         private void Validate()
         {
             // CHECK FOR DUPLICATION OF URN & ILLEGAL PARENTING
@@ -293,13 +297,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
             }
         }
-
-        ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP VALIDATION                         //////////////////////////////////////////////////
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

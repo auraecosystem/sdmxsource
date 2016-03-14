@@ -66,6 +66,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </summary>
         private readonly IReleaseCalendar releaseCalendar;
 
+        /// <summary>
+        /// The _metadata target region bean
+        /// </summary>
         private readonly IMetadataTargetRegion _metadataTargetRegionBean;
 
         /// <summary>
@@ -257,6 +260,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the metadata target region, or null if this is undefined.
+        /// </summary>
         public virtual IMetadataTargetRegion MetadataTargetRegion
         {
             get
@@ -304,7 +310,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="sdmxObject">
         ///     The sdmxObject.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
@@ -366,13 +372,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             return new ContentConstraintObjectCore(this, actualLocation, isServiceUrl);
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES		                     //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
         /// <summary>
-        ///     The get composites internal.
+        /// The get composites internal.
         /// </summary>
+        /// <returns>
+        /// The composites
+        /// </returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
@@ -434,6 +439,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// Determines whether the specified cube region contains key.
+        /// </summary>
+        /// <param name="cubeRegion">The cube region.</param>
+        /// <param name="kv">The key value</param>
+        /// <returns>true if contains the key.</returns>
         private bool ContainsKey(ICubeRegion cubeRegion, IKeyValue kv)
         {
             if (cubeRegion != null)

@@ -70,23 +70,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         private readonly bool _returnMatchedArtefact;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ComplexAnnotationReferenceCore" /> class.
+        /// Initializes a new instance of the <see cref="ComplexStructureQueryMetadataCore" /> class.
         /// </summary>
-        /// <param name="returnMatchedArtefact">
-        ///     The return matched artefatc.
-        /// </param>
-        /// <param name="queryDetail">
-        ///     The query detail.
-        /// </param>
-        /// <param name="referencesQueryDetail">
-        ///     The references query detail.
-        /// </param>
-        /// <param name="referenceDetail">
-        ///     The reference detail.
-        /// </param>
-        /// <param name="referenceSpecificStructures">
-        ///     The reference specific structures.
-        /// </param>
+        /// <param name="returnMatchedArtefact">The return matched artefatc.</param>
+        /// <param name="queryDetail">The query detail.</param>
+        /// <param name="referencesQueryDetail">The references query detail.</param>
+        /// <param name="referenceDetail">The reference detail.</param>
+        /// <param name="referenceSpecificStructures">The reference specific structures.</param>
+        /// <exception cref="SdmxSemmanticException">Reference Detail cannot be null.</exception>
         public ComplexStructureQueryMetadataCore(
             bool returnMatchedArtefact, 
             ComplexStructureQueryDetail queryDetail, 
@@ -115,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ComplexAnnotationReferenceCore" /> class.
+        ///     Initializes a new instance of the <see cref="ComplexStructureQueryMetadataCore" /> class.
         /// </summary>
         /// <param name="returnMatchedArtefact">The return matched artefact.</param>
         /// <param name="processConstraints">if set to <c>true</c> [process constraints].</param>
@@ -160,7 +151,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _referenceSpecificStructures;
+                return this._referenceSpecificStructures;
             }
         }
 
@@ -171,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _referencesQueryDetail;
+                return this._referencesQueryDetail;
             }
         }
 
@@ -182,7 +173,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _queryDetail;
+                return this._queryDetail;
             }
         }
 
@@ -193,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _referenceDetail;
+                return this._referenceDetail;
             }
         }
 
@@ -203,7 +194,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         /// <returns> The <see cref="bool" /> . </returns>
         public virtual bool IsReturnedMatchedArtefact()
         {
-            return _returnMatchedArtefact;
+            return this._returnMatchedArtefact;
         }
     }
 }

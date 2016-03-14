@@ -62,7 +62,7 @@
     <Compile Include="Model\Data\Query\Complex\ComplexDataQuerySelectionImpl.cs" />
     <Compile Include="Model\Data\Query\DataQueryFluentBuilder.cs" />
     <Compile Include="Model\Data\SdmxDataFormatCore.cs" />
-    <Compile Include="Model\MutableSuperObjects\Base\AnnotableMutableSuperBeanImpl.cs" />
+    <Compile Include="Model\MutableSuperObjects\Base\AnnotableMutableSuperObject.cs" />
     <Compile Include="Model\MutableSuperObjects\Base\AnnotationMutableSuperObject.cs" />
     <Compile Include="Model\MutableSuperObjects\Base\ComponentMutableSuperObject.cs" />
     <Compile Include="Model\MutableSuperObjects\Base\IdentifiableMutableObject.cs" />
@@ -71,7 +71,7 @@
     <Compile Include="Model\MutableSuperObjects\Base\NameableMutableSuperObject.cs" />
     <Compile Include="Model\MutableSuperObjects\CategoryScheme\CategoryMutableSuperObject.cs" />
     <Compile Include="Model\MutableSuperObjects\CategoryScheme\CategorySchemeMutableSuperObject.cs" />
-    <Compile Include="Model\MutableSuperObjects\Codelist\CodelistMutableSuperBeanImpl.cs" />
+    <Compile Include="Model\MutableSuperObjects\Codelist\CodelistMutableSuperObject.cs" />
     <Compile Include="Model\MutableSuperObjects\Codelist\CodeMutableSuperObject.cs" />
     <Compile Include="Model\MutableSuperObjects\Codelist\CodeRefMutableSuperObject.cs" />
     <Compile Include="Model\MutableSuperObjects\Codelist\HierarchicalCodelistMutableSuperObject.cs" />

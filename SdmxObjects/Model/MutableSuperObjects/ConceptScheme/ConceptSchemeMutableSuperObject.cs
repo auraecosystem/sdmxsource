@@ -27,7 +27,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.ConceptSchem
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
     /// <summary>
-    ///     ConceptSchemeMutableSuperObject
+    ///     ConceptSchemeMutableSuperObject class
     /// </summary>
     public class ConceptSchemeMutableSuperObject : MaintainableMutableSuperObject, IConceptSchemeMutableSuperObject
     {
@@ -55,6 +55,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.ConceptSchem
         {
         }
 
+        /// <summary>
+        /// Gets the concepts.
+        /// </summary>
         public ISet<IConceptMutableSuperObject> Concepts { get; private set; }
     }
 }

@@ -80,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _queryMetadata;
+                return this._queryMetadata;
             }
         }
 
@@ -91,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _structuRef;
+                return this._structuRef;
             }
         }
     }

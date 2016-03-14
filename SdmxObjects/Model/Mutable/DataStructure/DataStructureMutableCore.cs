@@ -116,6 +116,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             }
         }
 
+        /// <summary>
+        /// Gets the attributes.this may return null or an empty list if none exist
+        /// </summary>
+        /// <value>
+        /// The attributes.
+        /// </value>
         public virtual IList<IAttributeMutableObject> Attributes
         {
             get
@@ -242,6 +248,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             this._attributeList.AddAttribute(attribute);
         }
 
+        /// <summary>
+        /// Adds the attribute.
+        /// </summary>
+        /// <param name="conceptRef">The concept reference</param>
+        /// <param name="codelistRef">The code list reference</param>
+        /// <returns>
+        /// The attribute
+        /// </returns>
         public IAttributeMutableObject AddAttribute(IStructureReference conceptRef, IStructureReference codelistRef)
         {
             IAttributeMutableObject newAttribute = new AttributeMutableCore();
@@ -273,6 +287,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             this._dimensionList.AddDimension(dimension);
         }
 
+        /// <summary>
+        /// Adds the dimension.
+        /// </summary>
+        /// <param name="conceptRef">The concept preference.</param>
+        /// <param name="codelistRef">The codelist preference.</param>
+        /// <returns>
+        /// The dimension that was created.
+        /// </returns>
         public IDimensionMutableObject AddDimension(IStructureReference conceptRef, IStructureReference codelistRef)
         {
             IDimensionMutableObject newDimension = new DimensionMutableCore();
@@ -299,6 +321,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             this._groups.Add(group);
         }
 
+        /// <summary>
+        /// Adds the primary measure.
+        /// </summary>
+        /// <param name="conceptRef">The concept preference.</param>
+        /// <returns>
+        /// The primary measure created.
+        /// </returns>
         public IPrimaryMeasureMutableObject AddPrimaryMeasure(IStructureReference conceptRef)
         {
             IPrimaryMeasureMutableObject primaryMeasure = new PrimaryMeasureMutableCore();
@@ -307,16 +336,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             return primaryMeasure;
         }
 
+        /// <summary>
+        /// Gets the attribute.
+        /// </summary>
+        /// <param name="id">The unique identifier.</param>
+        /// <returns>
+        /// Returns the attribute with the given id, or null if there is no match.
+        /// </returns>
         public virtual IAttributeMutableObject GetAttribute(string id)
         {
             return GetComponentById(this.Attributes, id);
         }
 
+        /// <summary>
+        /// Gets the dimension.
+        /// </summary>
+        /// <param name="id">The unique identifier.</param>
+        /// <returns>
+        /// Returns the dimension with the given id, or null if there is no match.
+        /// </returns>
         public virtual IDimensionMutableObject GetDimension(string id)
         {
             return GetComponentById(this.Dimensions, id);
         }
 
+        /// <summary>
+        /// Removes the component  (dimension or attribute) with the given id
+        /// </summary>
+        /// <param name="id">The unique identifier.</param>
+        /// <returns>
+        /// this instance
+        /// </returns>
         public virtual IDataStructureMutableObject RemoveComponent(string id)
         {
             RemoveComponent(this.Dimensions, id);
@@ -324,6 +374,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             return this;
         }
 
+        /// <summary>
+        /// Gets the component by identifier.
+        /// </summary>
+        /// <typeparam name="T">The generic type</typeparam>
+        /// <param name="comps">The comps.</param>
+        /// <param name="removeId">The remove identifier.</param>
+        /// <returns>The component</returns>
         private T GetComponentById<T>(IList<T> comps, string removeId) where T : IComponentMutableObject
         {
             if (comps == null)
@@ -342,6 +399,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             return default(T);
         }
 
+        /// <summary>
+        /// Removes the component.
+        /// </summary>
+        /// <typeparam name="T">The generic type</typeparam>
+        /// <param name="comps">The comps.</param>
+        /// <param name="removeId">The remove identifier.</param>
         private void RemoveComponent<T>(IList<T> comps, string removeId) where T : IComponentMutableObject
         {
             if (comps == null)

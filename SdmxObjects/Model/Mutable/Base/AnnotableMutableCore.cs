@@ -97,6 +97,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             this._annotations.Add(annotation);
         }
 
+        /// <summary>
+        /// Adds an annotation and returns it
+        /// </summary>
+        /// <param name="title">The title</param>
+        /// <param name="type">The type</param>
+        /// <param name="url">The URL</param>
+        /// <returns>
+        /// The annotation mutable object
+        /// </returns>
         public IAnnotationMutableObject AddAnnotation(string title, string type, string url)
         {
             IAnnotationMutableObject mutable = new AnnotationMutableCore();

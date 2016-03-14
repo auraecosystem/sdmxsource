@@ -130,17 +130,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ComponentCore" /> class.
+        /// Initializes a new instance of the <see cref="ComponentCore" /> class.
         /// </summary>
-        /// <param name="createdFrom">
-        ///     The created from.
-        /// </param>
-        /// <param name="structureType">
-        ///     The structure type.
-        /// </param>
-        /// <param name="parent">
-        ///     The parent.
-        /// </param>
+        /// <param name="createdFrom">The created from.</param>
+        /// <param name="structureType">The structure type.</param>
+        /// <param name="parent">The parent.</param>
+        /// <param name="shouldValidate">if set to <c>true</c> [should validate].</param>
         protected internal ComponentCore(
             ComponentType createdFrom, 
             SdmxStructureType structureType, 
@@ -166,10 +161,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 this.ValidateComponentAttributes();
             }
         }
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM V2 SCHEMA                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ComponentCore" /> class.
@@ -386,13 +377,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///     The deep equals internal.
+        /// The deep equals internal.
         /// </summary>
-        /// <param name="component">
-        ///     The agencyScheme.
-        /// </param>
+        /// <param name="component">The agencyScheme.</param>
+        /// <param name="includeFinalProperties">if set to <c>true</c> [include final properties].</param>
         /// <returns>
-        ///     The <see cref="bool" /> .
+        /// The <see cref="bool" /> .
         /// </returns>
         protected internal bool DeepEqualsInternal(IComponent component, bool includeFinalProperties)
         {
@@ -413,10 +403,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             return this.DeepEqualsInternal(component, includeFinalProperties);
         }
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
         ///     The validate component attributes.
@@ -439,13 +425,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             // Do nothing yet, not yet fully built
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES                           //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
         /// <summary>
-        ///     The get composites internal.
+        /// The get composites internal.
         /// </summary>
+        /// <returns>
+        /// The composites
+        /// </returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
@@ -453,6 +438,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return composites;
         }
 
+        /// <summary>
+        /// Validates the componet reference.
+        /// </summary>
+        /// <exception cref="SdmxSemmanticException">
+        /// conceptRef
+        /// or
+        /// Component reference is invalid, expected 
+        ///                     + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept).GetType() +  reference, got 
+        ///                     + this._conceptRef.TargetReference.GetType() +  reference
+        /// </exception>
         protected void ValidateComponetReference()
         {
             if (this._conceptRef == null)
@@ -471,14 +466,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     + this._conceptRef.TargetReference.GetType() + " reference");
             }
         }
-
-        ////////////BUILD FROM MUTABLE OBJECTS              //////////////////////////////////////////////////
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

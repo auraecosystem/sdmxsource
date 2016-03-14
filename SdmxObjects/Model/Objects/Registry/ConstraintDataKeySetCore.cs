@@ -97,12 +97,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
-        public ConstraintDataKeySetCore(MetadataKeySetType mdKeySetType, IConstraintObject parent)
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ConstraintDataKeySetCore"/> class.
+        /// </summary>
+        /// <param name="keySetType">Type of the meta data key set.</param>
+        /// <param name="parent">The parent.</param>
+        public ConstraintDataKeySetCore(MetadataKeySetType keySetType, IConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKeyset), parent)
         {
-            if (mdKeySetType.Key != null)
+            if (keySetType.Key != null)
             {
-                foreach (DistinctKeyType currentKey in mdKeySetType.Key)
+                foreach (DistinctKeyType currentKey in keySetType.Key)
                 {
                     IConstrainedDataKey cdk = new ConstrainedDataKeyCore(currentKey, this);
                     if (ObjectUtil.ValidCollection(cdk.KeyValues))
@@ -130,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="sdmxObject">
         ///     The dataStructureObject.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
@@ -155,26 +160,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             return false;
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES		                     //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
         /// <summary>
-        ///     The get composites internal.
+        /// The get composites internal.
         /// </summary>
+        /// <returns>
+        /// The composites
+        /// </returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
             this.AddToCompositeSet(this.contstrainedKeys, composites);
             return composites;
         }
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

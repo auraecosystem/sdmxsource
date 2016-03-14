@@ -28,10 +28,13 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
     using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
-    ///     SuperObject
+    ///     SuperObject class
     /// </summary>
     public abstract class SuperObject : ISuperObject
     {
+        /// <summary>
+        /// The _built from
+        /// </summary>
         private readonly ISdmxObject _builtFrom;
 
         /// <summary>
@@ -46,17 +49,26 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
                 throw new SdmxSemmanticException("Super Bean missing the required SDMXBean that it is built from");
             }
 
-            _builtFrom = builtFrom;
+            this._builtFrom = builtFrom;
         }
 
+        /// <summary>
+        /// Gets the object that was used to build this object base.
+        /// </summary>
         public ISdmxObject BuiltFrom
         {
             get
             {
-                return _builtFrom;
+                return this._builtFrom;
             }
         }
 
+        /// <summary>
+        /// Gets the composite objects that were used to build this object base.
+        /// </summary>
+        /// <value>
+        /// The composite objects.
+        /// </value>
         public virtual ISet<IMaintainableObject> CompositeObjects
         {
             get

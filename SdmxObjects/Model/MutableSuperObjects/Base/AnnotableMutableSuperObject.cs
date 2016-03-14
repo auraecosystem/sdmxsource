@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------
-// <copyright file="AnnotableMutableSuperBeanImpl.cs" company="EUROSTAT">
+// <copyright file="AnnotableMutableSuperObject.cs" company="EUROSTAT">
 //   Date Created : 2016-03-10
 //   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
 // Licensed under the EUPL, Version 1.1 or – as soon they
@@ -27,7 +27,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     AnnotableMutableSuperObject
+    ///  The AnnotableMutableSuperObject class
     /// </summary>
     public abstract class AnnotableMutableSuperObject : IAnnotableMutableSuperObject
     {
@@ -39,10 +39,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         {
             if (superBean.Annotations != null)
             {
-                Annotations = new HashSet<IAnnotationMutableSuperObject>();
+                this.Annotations = new HashSet<IAnnotationMutableSuperObject>();
                 foreach (var annotation in superBean.Annotations)
                 {
-                    Annotations.Add(new AnnotationMutableSuperObject(annotation));
+                    this.Annotations.Add(new AnnotationMutableSuperObject(annotation));
                 }
             }
         }
@@ -55,10 +55,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         {
             if (superBean.Annotations != null)
             {
-                Annotations = new HashSet<IAnnotationMutableSuperObject>();
+                this.Annotations = new HashSet<IAnnotationMutableSuperObject>();
                 foreach (var annotationSuperObject in superBean.Annotations)
                 {
-                    Annotations.Add(new AnnotationMutableSuperObject(annotationSuperObject));
+                    this.Annotations.Add(new AnnotationMutableSuperObject(annotationSuperObject));
                 }
             }
         }
@@ -70,6 +70,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         {
         }
 
+        /// <summary>
+        /// Gets a list of annotations that exist for this Annotable Object
+        /// </summary>
         public ISet<IAnnotationMutableSuperObject> Annotations { get; private set; }
     }
 }

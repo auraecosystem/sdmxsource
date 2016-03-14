@@ -25,11 +25,11 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
     using Org.Sdmxsource.Util.Extensions;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     HierarchicalCodelistSuperObject
+    ///     HierarchicalCodelistSuperObject class
     /// </summary>
     public class HierarchicalCodelistSuperObject : MaintainableSuperObject, IHierarchicalCodelistSuperObject
     {
@@ -50,6 +50,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             }
         }
 
+        /// <summary>
+        /// Gets the composite objects that were used to build this object base.
+        /// </summary>
+        /// <value>
+        /// The composite objects.
+        /// </value>
         public ISet<IMaintainableObject> CompositeObjects
         {
             get
@@ -64,6 +70,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             }
         }
 
+        /// <summary>
+        /// Gets the set of hierarchies that this hierarchical codelist
+        /// has reference to
+        /// </summary>
         public ISet<IHierarchySuperObject<IHierarchicalCodelistSuperObject>> Hierarchies { get; private set; }
     }
 }

@@ -26,21 +26,31 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry;
 
     /// <summary>
-    ///     TODO: Update summary.
+    /// The attachement constraint class
     /// </summary>
     public class AttachmentConstraintMutableObjectCore : ConstraintMutableCore<IAttachmentConstraintObject>, 
                                                          IAttachmentConstraintMutableObject
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AttachmentConstraintMutableObjectCore"/> class.
+        /// </summary>
+        /// <param name="objTarget">The object target.</param>
         public AttachmentConstraintMutableObjectCore(IAttachmentConstraintObject objTarget)
             : base(objTarget)
         {
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AttachmentConstraintMutableObjectCore"/> class.
+        /// </summary>
         public AttachmentConstraintMutableObjectCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AttachmentConstraint))
         {
         }
 
+        /// <summary>
+        /// Gets ImmutableInstance
+        /// </summary>
         public override IAttachmentConstraintObject ImmutableInstance
         {
             get

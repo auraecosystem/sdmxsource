@@ -635,7 +635,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="sdmxObject">
         ///     The agencyScheme.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
@@ -756,22 +756,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///     The get dimensions.
+        /// The get dimensions.
         /// </summary>
-        /// <param name="includeTypes">
-        ///     The include types.
-        /// </param>
+        /// <param name="include">The include.</param>
         /// <returns>
-        ///     The <see cref="IList{T}" /> .
-        /// </returns>
-        /// <summary>
-        ///     The get dimensions.
-        /// </summary>
-        /// <param name="include">
-        ///     The include.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="IList{T}" /> .
+        /// The <see cref="IList{T}" /> .
         /// </returns>
         public IList<IDimension> GetDimensions(params SdmxStructureEnumType[] include)
         {
@@ -869,14 +858,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
 
-            foreach (IAttributeObject cuAttributeBean in DimensionGroupAttributes)
+            foreach (IAttributeObject attributeBean in DimensionGroupAttributes)
             {
-                IList<string> attrDimRefs = cuAttributeBean.DimensionReferences;
+                IList<string> attrDimRefs = attributeBean.DimensionReferences;
                 IList<string> grpDimRefs = group.DimensionRefs;
 
                 if (attrDimRefs.ContainsAll(grpDimRefs) && grpDimRefs.ContainsAll(attrDimRefs))
                 {
-                    returnList.Add(cuAttributeBean);
+                    returnList.Add(attributeBean);
                 }
             }
 
@@ -993,11 +982,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         }
 
         /// <summary>
-        ///     The is compatible.
+        /// The is compatible.
         /// </summary>
-        /// <param name="schemaVersion">
-        /// </param>
+        /// <param name="schemaVersion">The schema version</param>
         /// <returns>
+        /// The boolean
         /// </returns>
         public virtual bool IsCompatible(SdmxSchema schemaVersion)
         {
@@ -1043,13 +1032,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             return true;
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES				             //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
         /// <summary>
-        ///     Gets composites internal.
+        /// Gets composites internal.
         /// </summary>
+        /// <returns>
+        /// The composites
+        /// </returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();

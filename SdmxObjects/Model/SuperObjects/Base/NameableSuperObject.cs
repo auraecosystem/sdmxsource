@@ -29,7 +29,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
     using Org.Sdmxsource.Sdmx.Util.Objects;
 
     /// <summary>
-    ///     NameableSuperObject
+    ///     NameableSuperObject class
     /// </summary>
     public abstract class NameableSuperObject : IdentifiableSuperObject, INameableSuperObject
     {
@@ -44,6 +44,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             Descriptions = LocaleUtil.BuildLocalMap(identifiable.Descriptions);
         }
 
+        /// <summary>
+        /// Gets the Description of the Identifiable object for a the default Locale
+        /// </summary>
         public string Description
         {
             get
@@ -63,8 +66,14 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the descriptions.
+        /// </summary>
         public IDictionary<CultureInfo, string> Descriptions { get; private set; }
 
+        /// <summary>
+        /// Gets the Name of the Identifiable object for a the default Locale
+        /// </summary>
         public string Name
         {
             get
@@ -84,8 +93,18 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the names.
+        /// </summary>
         public IDictionary<CultureInfo, string> Names { get; private set; }
 
+        /// <summary>
+        /// Gets the description of the Identifiable Object for the given Locale
+        /// </summary>
+        /// <param name="loc">The locale</param>
+        /// <returns>
+        /// The <see cref="string" /> .
+        /// </returns>
         public string GetDescription(CultureInfo loc)
         {
             var returnStr = Descriptions[loc];
@@ -97,6 +116,13 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             return returnStr;
         }
 
+        /// <summary>
+        /// Gets the Name of the Identifiable object for a given Locale
+        /// </summary>
+        /// <param name="loc">The locale</param>
+        /// <returns>
+        /// The <see cref="string" /> .
+        /// </returns>
         public string GetName(CultureInfo loc)
         {
             return Names[loc];

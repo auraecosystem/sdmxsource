@@ -113,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         }
 
         /// <summary>
-        ///     Gets the provisioning metadata.
+        /// Gets or sets the provisioning metadata.
         /// </summary>
         public IList<IStructureReference> ProvisioningMetadata
         {
@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         }
 
         /// <summary>
-        ///     Gets the structural metadata.
+        ///     Gets or sets the structural metadata.
         /// </summary>
         public IList<IStructureReference> StructuralMetadata
         {

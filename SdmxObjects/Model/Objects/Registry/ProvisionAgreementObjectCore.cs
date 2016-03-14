@@ -266,10 +266,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     this.OriginalId = Guid.NewGuid().ToString();
                 }
 
-                if (this.name == null)
+                if (this.Names == null)
                 {
-                    this.name = new List<ITextTypeWrapper>();
-                    this.name.Add(
+                    this.Names = new List<ITextTypeWrapper>();
+                    this.Names.Add(
                         new TextTypeWrapperImpl(
                             "en", 
                             _dataproviderRef.ChildReference.Id + " provising for " + _structureUseage.MaintainableId, 
@@ -376,7 +376,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="sdmxObject">
         ///     The agencyScheme.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
@@ -447,11 +447,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             // Do nothing yet, not yet fully built
         }
 
+        /// <summary>
+        /// The validate identifiable attributes.
+        /// </summary>
         protected internal override void ValidateIdentifiableAttributes()
         {
             // Do nothing yet, not yet fully built
         }
 
+        /// <summary>
+        /// The validate nameable attributes.
+        /// </summary>
         protected override void ValidateNameableAttributes()
         {
             // Do nothing yet, not yet fully built

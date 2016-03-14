@@ -36,20 +36,41 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     #endregion
 
     /// <summary>
-    ///     TODO: Update summary.
+    /// MetadataTargetRegionCore class
     /// </summary>
     public class MetadataTargetRegionCore : SdmxStructureCore, IMetadataTargetRegion
     {
+        /// <summary>
+        /// The _attributes
+        /// </summary>
         private readonly IList<IKeyValues> _attributes;
 
+        /// <summary>
+        /// The _is include
+        /// </summary>
         private readonly bool _isInclude;
 
+        /// <summary>
+        /// The _key
+        /// </summary>
         private readonly IList<IMetadataTargetKeyValues> _key;
 
+        /// <summary>
+        /// The _metadata target
+        /// </summary>
         private readonly string _metadataTarget;
 
+        /// <summary>
+        /// The _report
+        /// </summary>
         private readonly string _report;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MetadataTargetRegionCore"/> class.
+        /// </summary>
+        /// <param name="mutable">The mutable.</param>
+        /// <param name="parent">The parent.</param>
+        /// <exception cref="SdmxSemmanticException">Semantic exception</exception>
         public MetadataTargetRegionCore(IMetadataTargetRegionMutableObject mutable, IContentConstraintObject parent)
             : base(mutable, parent)
         {
@@ -84,6 +105,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MetadataTargetRegionCore"/> class.
+        /// </summary>
+        /// <param name="type">The type.</param>
+        /// <param name="parent">The parent.</param>
+        /// <exception cref="SdmxSemmanticException">Semantic exception</exception>
         public MetadataTargetRegionCore(MetadataTargetRegionType type, IContentConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataTargetRegion), parent)
         {
@@ -121,6 +148,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the attributes restrictions for the metadata target region
+        /// </summary>
         public IList<IKeyValues> Attributes
         {
             get
@@ -129,6 +159,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether the information reported is to be included or excluded
+        /// </summary>
         public bool IsInclude
         {
             get
@@ -137,6 +170,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the key values restrictions for the metadata target region
+        /// </summary>
         public IList<IMetadataTargetKeyValues> Key
         {
             get
@@ -145,6 +181,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the metadata target
+        /// </summary>
         public string MetadataTarget
         {
             get
@@ -153,6 +192,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the report
+        /// </summary>
         public string Report
         {
             get
@@ -161,6 +203,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject">The sdmxObject.</param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <returns>
+        /// The <see cref="bool" /> .
+        /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject == null)
@@ -201,13 +251,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             return false;
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES		                     //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
         /// <summary>
-        ///     The get composites internal.
+        /// The get composites internal.
         /// </summary>
+        /// <returns>
+        /// The composites
+        /// </returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
@@ -216,6 +265,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             return composites;
         }
 
+        /// <summary>
+        /// Validates this instance.
+        /// </summary>
+        /// <exception cref="SdmxSemmanticException">
+        /// Metadata Target Region missing mandatory 'report' identifier
+        /// or
+        /// Metadata Target Region missing mandatory 'metadata target' identifier
+        /// </exception>
         private void Validate()
         {
             if (!ObjectUtil.ValidString(_report))

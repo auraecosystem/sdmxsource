@@ -25,19 +25,31 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
     using Org.Sdmxsource.Util.Extensions;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     HierarchySuperObject
+    ///     HierarchySuperObject class
     /// </summary>
     public class HierarchySuperObject : ItemSuperObject<IHierarchicalCodelistSuperObject>, 
                                         IHierarchySuperObject<IHierarchicalCodelistSuperObject>
     {
+        /// <summary>
+        /// The _code refs
+        /// </summary>
         private readonly List<IHierarchicalCodeSuperObject> _codeRefs = new List<IHierarchicalCodeSuperObject>();
 
+        /// <summary>
+        /// The _hierarchy bean
+        /// </summary>
         private readonly IHierarchy _hierarchyBean;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="HierarchySuperObject"/> class.
+        /// </summary>
+        /// <param name="hierarchyBean">The hierarchy bean.</param>
+        /// <param name="itemScheme">The item scheme.</param>
+        /// <param name="codelists">The codelists.</param>
         public HierarchySuperObject(
             IHierarchy hierarchyBean, 
             IHierarchicalCodelistSuperObject itemScheme, 
@@ -51,6 +63,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             }
         }
 
+        /// <summary>
+        /// Gets the codes in this codelist
+        /// </summary>
         public IList<IHierarchicalCodeSuperObject> Codes
         {
             get
@@ -59,6 +74,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             }
         }
 
+        /// <summary>
+        /// Gets the composite objects that were used to build this object base.
+        /// </summary>
+        /// <value>
+        /// The composite objects.
+        /// </value>
         public ISet<IMaintainableObject> CompositeObjects
         {
             get
@@ -74,6 +95,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             }
         }
 
+        /// <summary>
+        /// Gets the level.
+        /// </summary>
+        /// <value>
+        /// the level for this hierarchy, returns null if there is no level
+        /// </value>
         public ILevelObject Level
         {
             get
@@ -82,11 +109,28 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             }
         }
 
+        /// <summary>
+        /// Gets the ILevelObject at the position indicated, by walking the ILevelObject hierarchy of this Hierarchy Object,
+        /// returns null if there is no level
+        /// </summary>
+        /// <param name="levelPos">The level position</param>
+        /// <returns>
+        /// the level at the given hierarchical position (0 indexed) - returns null if there is no level at that position
+        /// </returns>
         public ILevelObject GetLevelAtPosition(int levelPos)
         {
             return _hierarchyBean.GetLevelAtPosition(levelPos);
         }
 
+        /// <summary>
+        /// If true this indicates that the hierarchy has formal levels. In this case, every code should have a level
+        /// associated with it.
+        /// If false this does not have formal levels.  This hierarchy may still have levels, getLevel() may still return a
+        /// value, the levels are not formal and the call to a code for its level may return null.
+        /// </summary>
+        /// <returns>
+        /// The <see cref="bool" /> .
+        /// </returns>
         public bool HasFormalLevels()
         {
             return _hierarchyBean.HasFormalLevels();

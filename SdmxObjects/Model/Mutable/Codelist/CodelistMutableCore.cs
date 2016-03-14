@@ -106,6 +106,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             }
         }
 
+        /// <summary>
+        /// Creates an item and adds it to the scheme
+        /// </summary>
+        /// <param name="id">The id to set</param>
+        /// <param name="name">The name to set in the 'en' lang</param>
+        /// <returns>
+        /// The created item
+        /// </returns>
         public override ICodeMutableObject CreateItem(string id, string name)
         {
             ICodeMutableObject code = new CodeMutableCore();
@@ -115,6 +123,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
             return code;
         }
 
+        /// <summary>
+        /// Returns the code with the given id, returns null if no such code exists
+        /// </summary>
+        /// <param name="id">The identifier.</param>
+        /// <returns>
+        /// The code mutable object
+        /// </returns>
         public ICodeMutableObject GetCodeById(string id)
         {
             return this.Items.FirstOrDefault(currentCode => currentCode.Id.Equals(id));

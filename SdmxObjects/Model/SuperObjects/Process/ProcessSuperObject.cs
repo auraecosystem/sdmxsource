@@ -29,7 +29,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     ProcessSuperObject
+    ///     ProcessSuperObject class
     /// </summary>
     public class ProcessSuperObject : MaintainableSuperObject, IProcessSuperObject
     {
@@ -45,6 +45,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process
             this.ProcessSteps = processSteps;
         }
 
+        /// <summary>
+        /// Gets the composite objects that were used to build this object base.
+        /// </summary>
+        /// <value>
+        /// The composite objects.
+        /// </value>
         public override ISet<IMaintainableObject> CompositeObjects
         {
             get
@@ -56,8 +62,14 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process
             }
         }
 
+        /// <summary>
+        /// Gets the process.
+        /// </summary>
         public IProcessObject Process { get; private set; }
 
+        /// <summary>
+        /// Gets the process steps.
+        /// </summary>
         public IList<IProcessStepSuperObject> ProcessSteps { get; private set; }
     }
 }

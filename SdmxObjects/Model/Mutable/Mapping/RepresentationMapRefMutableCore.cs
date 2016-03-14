@@ -39,6 +39,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
     public class RepresentationMapRefMutableCore : MutableCore, IRepresentationMapRefMutableObject
     {
         /// <summary>
+        /// The value mappings.
+        /// </summary>
+        private readonly IDictionaryOfSets<string, string> valueMappings;
+
+        /// <summary>
         ///     The codelist map.
         /// </summary>
         private IStructureReference codelistMap;
@@ -52,11 +57,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         ///     The to value type.
         /// </summary>
         private ToValue toValueType;
-
-        /// <summary>
-        ///     The value mappings.
-        /// </summary>
-        private readonly IDictionaryOfSets<string, string> valueMappings;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="RepresentationMapRefMutableCore" /> class.
@@ -150,6 +150,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
             }
         }
 
+        /// <summary>
+        /// Maps the component id to the component with the given value
+        /// </summary>
+        /// <param name="componentId">The component unique identifier.</param>
+        /// <param name="componentValue">The component value.</param>
         public virtual void AddMapping(string componentId, string componentValue)
         {
             ISet<string> mappings = valueMappings[componentId];

@@ -37,14 +37,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     #endregion
 
     /// <summary>
-    ///     TODO: Update summary.
+    /// DataSetReferenceCore class
     /// </summary>
     public class DataSetReferenceCore : SdmxStructureCore, IDataSetReference
     {
+        /// <summary>
+        /// The _data provider reference
+        /// </summary>
         private readonly ICrossReference _dataProviderReference;
 
+        /// <summary>
+        /// The _dataset identifier
+        /// </summary>
         private readonly string _datasetId;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataSetReferenceCore"/> class.
+        /// </summary>
+        /// <param name="mutableObject">The mutable object.</param>
+        /// <param name="parent">The parent.</param>
+        /// <exception cref="SdmxSemmanticException">Semantic exception</exception>
         public DataSetReferenceCore(IDataSetReferenceMutableObject mutableObject, IMetadataTargetKeyValues parent)
             : base(mutableObject, parent)
         {
@@ -63,11 +75,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
-        public DataSetReferenceCore(SetReferenceType sRefType, IMetadataTargetKeyValues parent)
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataSetReferenceCore"/> class.
+        /// </summary>
+        /// <param name="refType">Type of the reference.</param>
+        /// <param name="parent">The parent.</param>
+        /// <exception cref="SdmxSemmanticException">Semantic exception</exception>
+        public DataSetReferenceCore(SetReferenceType refType, IMetadataTargetKeyValues parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DatasetReference), parent)
         {
-            this._datasetId = sRefType.ID;
-            this._dataProviderReference = RefUtil.CreateReference(this, sRefType.DataProvider);
+            this._datasetId = refType.ID;
+            this._dataProviderReference = RefUtil.CreateReference(this, refType.DataProvider);
             try
             {
                 Validate();
@@ -78,6 +96,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the Data Provider Reference
+        /// </summary>
         public ICrossReference DataProviderReference
         {
             get
@@ -86,6 +107,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// Gets the dataset id
+        /// </summary>
         public string DatasetId
         {
             get
@@ -94,6 +118,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             }
         }
 
+        /// <summary>
+        /// The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject">The sdmxObject.</param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <returns>
+        /// The <see cref="bool" /> .
+        /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject == null)
@@ -118,6 +150,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             return false;
         }
 
+        /// <summary>
+        /// Validates this instance.
+        /// </summary>
+        /// <exception cref="SdmxSemmanticException">
+        /// Dataset Reference missing mandatory 'id' identifier
+        /// or
+        /// Dataset Reference missing mandatory 'data provider reference'
+        /// </exception>
         private void Validate()
         {
             if (!ObjectUtil.ValidString(_datasetId))

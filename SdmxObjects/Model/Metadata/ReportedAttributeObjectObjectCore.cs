@@ -156,9 +156,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS							 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        /// <summary>
+        /// The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject">The sdmxObject.</param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <returns>
+        /// The <see cref="bool" /> .
+        /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject == null)
@@ -204,13 +209,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             return this.simpleValue != null;
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES		                     //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
         /// <summary>
-        ///     Gets the internal composites.
+        /// Gets the internal composites.
         /// </summary>
+        /// <returns>The set of SDMX objects</returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();

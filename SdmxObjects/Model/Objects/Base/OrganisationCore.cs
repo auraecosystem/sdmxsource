@@ -34,16 +34,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
 
     /// <summary>
-    ///     TODO: Update summary.
+    /// OrganisationCore class
     /// </summary>
+    /// <typeparam name="TItem">The type of the item.</typeparam>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base.ItemCore" />
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.Objects.Base.IOrganisation" />
     public class OrganisationCore<TItem> : ItemCore, IOrganisation
         where TItem : IItemObject
     {
+        /// <summary>
+        /// The contacts
+        /// </summary>
         private readonly List<IContact> contacts = new List<IContact>();
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE BEANS			 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        /// <summary>
+        /// Initializes a new instance of the <see cref="OrganisationCore{TItem}"/> class.
+        /// </summary>
+        /// <param name="organisationMutableObject">The organisation mutable object.</param>
+        /// <param name="parent">The parent.</param>
         public OrganisationCore(IOrganisationMutableObject organisationMutableObject, IItemSchemeObject<TItem> parent)
             : base(organisationMutableObject, parent)
         {
@@ -53,9 +61,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM V2.1 SCHEMA				 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        /// <summary>
+        /// Initializes a new instance of the <see cref="OrganisationCore{TItem}"/> class.
+        /// </summary>
+        /// <param name="type">The type.</param>
+        /// <param name="structureType">Type of the structure.</param>
+        /// <param name="parent">The parent.</param>
         public OrganisationCore(OrganisationType type, SdmxStructureType structureType, IItemSchemeObject<TItem> parent)
             : base(type, structureType, parent)
         {
@@ -65,9 +76,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM V2 SCHEMA				 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        /// <summary>
+        /// Initializes a new instance of the <see cref="OrganisationCore{TItem}"/> class.
+        /// </summary>
+        /// <param name="createdFrom">The created from.</param>
+        /// <param name="structureType">Type of the structure.</param>
+        /// <param name="contact">The contact.</param>
+        /// <param name="id">The identifier.</param>
+        /// <param name="uri">The URI.</param>
+        /// <param name="name">The name.</param>
+        /// <param name="description">The description.</param>
+        /// <param name="annotationsType">Type of the annotations.</param>
+        /// <param name="parent">The parent.</param>
         public OrganisationCore(
             IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 
@@ -82,9 +102,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM V1 SCHEMA				 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        /// <summary>
+        /// Initializes a new instance of the <see cref="OrganisationCore{TItem}"/> class.
+        /// </summary>
+        /// <param name="createdFrom">The created from.</param>
+        /// <param name="structureType">Type of the structure.</param>
+        /// <param name="contact">The contact.</param>
+        /// <param name="id">The identifier.</param>
+        /// <param name="uri">The URI.</param>
+        /// <param name="name">The name.</param>
+        /// <param name="description">The description.</param>
+        /// <param name="annotationsType">Type of the annotations.</param>
+        /// <param name="parent">The parent.</param>
         public OrganisationCore(
             IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 
@@ -99,6 +128,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
         }
 
+        /// <summary>
+        /// Gets a list of contacts for the organisation
+        /// </summary>
         public IList<IContact> Contacts
         {
             get
@@ -108,10 +140,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
+        /// Deeps the equals internal.
         /// </summary>
-        /// <param name="organisation"></param>
-        /// <param name="includeFinalProperties"></param>
-        /// <returns></returns>
+        /// <param name="organisation">The organisation.</param>
+        /// <param name="includeFinalProperties">if set to <c>true</c> [include final properties].</param>
+        /// <returns>The internal equal</returns>
         public bool DeepEqualsInternal(IOrganisation organisation, bool includeFinalProperties)
         {
             if (!this.Equivalent(this.contacts, organisation.Contacts, includeFinalProperties))
@@ -122,9 +155,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return this.DeepEqualsNameable(organisation, includeFinalProperties);
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES				 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        /// <summary>
+        /// The get composites internal.
+        /// </summary>
+        /// <returns>
+        /// The composites
+        /// </returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();

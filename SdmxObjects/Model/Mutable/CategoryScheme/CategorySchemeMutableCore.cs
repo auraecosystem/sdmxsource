@@ -74,6 +74,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
             }
         }
 
+        /// <summary>
+        /// Creates an item and adds it to the scheme
+        /// </summary>
+        /// <param name="id">The id to set</param>
+        /// <param name="name">The name to set in the 'en' lang</param>
+        /// <returns>
+        /// The created item
+        /// </returns>
         public override ICategoryMutableObject CreateItem(string id, string name)
         {
             ICategoryMutableObject cat = new CategoryMutableCore();
@@ -82,32 +90,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
             AddItem(cat);
             return cat;
         }
-
-        // public void setItems(List<ICategoryMutableObject> items) {
-
-        /*public ICategorySchemeObject ImmutableInstance {
-          get {
-                return new CategorySchemeObjectCore(this);
-            }
-        }*/
-        // this.items = items;
-        // }
-        // // interface specifies ICategoryObject type so change to mutable inside add() 
-        // public void addItem(ICategoryMutableObject item) {
-        // this.items.add((ICategoryMutableObject)item);
-        // }
-        // public List<ICategoryMutableObject> getItems() {
-        // return items;
-        // }
-        /* ^^^
-        ICategorySchemeObject ICategorySchemeMutableObject.ImmutableInstance
-        {
-            get { return new CategorySchemeObjectCore(this);}
-        }*/
-
-        /* public override ICategorySchemeObject ImmutableInstance
-        {
-            get { return new CategorySchemeObjectCore(this); }
-        }*/
     }
 }

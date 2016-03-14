@@ -91,7 +91,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _lang;
+                return this._lang;
             }
         }
 
@@ -102,7 +102,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _operator;
+                return this._operator;
             }
         }
 
@@ -113,7 +113,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
         {
             get
             {
-                return _searchParam;
+                return this._searchParam;
             }
         }
     }

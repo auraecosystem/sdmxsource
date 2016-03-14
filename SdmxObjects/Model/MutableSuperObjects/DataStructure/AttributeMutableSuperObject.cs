@@ -28,7 +28,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
     /// <summary>
-    ///     AttributeMutableSuperObject
+    ///     AttributeMutableSuperObject class
     /// </summary>
     public class AttributeMutableSuperObject : ComponentMutableSuperObject, IAttributeMutableSuperObject
     {

@@ -28,7 +28,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     GroupSuperObject
+    ///     GroupSuperObject class
     /// </summary>
     public class GroupSuperObject : IdentifiableSuperObject, IGroupSuperObject
     {

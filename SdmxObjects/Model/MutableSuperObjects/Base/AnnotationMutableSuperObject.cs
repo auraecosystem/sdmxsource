@@ -30,10 +30,13 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 
     /// <summary>
-    ///     AnnotationMutableSuperObject
+    ///     Annotation Mutable Super Object class
     /// </summary>
     public class AnnotationMutableSuperObject : IAnnotationMutableSuperObject
     {
+        /// <summary>
+        /// The texts
+        /// </summary>
         private List<ITextTypeWrapperMutableObject> texts;
 
         /// <summary>
@@ -42,20 +45,13 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         /// <param name="annotation">The annotation.</param>
         public AnnotationMutableSuperObject(IAnnotationSuperObject annotation)
         {
-            Title = annotation.Title;
+            this.Title = annotation.Title;
             if (annotation.Url != null)
             {
-                Url = annotation.Url;
+                this.Url = annotation.Url;
             }
 
-            Type = annotation.Type;
-
-            // HACK This is a hack
-            // 		if(annotation.getTexts() != null) {
-            // 			for (TextTypeWrapper currentTextType : annotation.getTexts()) {
-            // 				this.texts.add(new TextTypeWrapperMutableBeanImpl(currentTextType));
-            // 			}
-            // 		}
+            this.Type = annotation.Type;
         }
 
         /// <summary>
@@ -64,19 +60,19 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         /// <param name="annotation">The annotation.</param>
         public AnnotationMutableSuperObject(IAnnotation annotation)
         {
-            Title = annotation.Title;
+            this.Title = annotation.Title;
             if (annotation.Uri != null)
             {
-                Url = annotation.Uri;
+                this.Url = annotation.Uri;
             }
 
-            Type = annotation.Type;
+            this.Type = annotation.Type;
             if (annotation.Text != null)
             {
-                Texts = new List<ITextTypeWrapperMutableObject>();
+                this.Texts = new List<ITextTypeWrapperMutableObject>();
                 foreach (var text in annotation.Text)
                 {
-                    Texts.Add(new TextTypeWrapperMutableCore(text));
+                    this.Texts.Add(new TextTypeWrapperMutableCore(text));
                 }
             }
         }
@@ -88,12 +84,24 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         {
         }
 
+        /// <summary>
+        /// Gets the texts.
+        /// </summary>
         public IList<ITextTypeWrapperMutableObject> Texts { get; private set; }
 
+        /// <summary>
+        /// Gets the title of the annotation
+        /// </summary>
         public string Title { get; private set; }
 
+        /// <summary>
+        /// Gets the type of the annotation
+        /// </summary>
         public string Type { get; private set; }
 
+        /// <summary>
+        /// Gets the Uri of the annotation
+        /// </summary>
         public Uri Url { get; private set; }
     }
 }

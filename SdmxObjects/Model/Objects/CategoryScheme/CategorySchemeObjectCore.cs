@@ -40,8 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
     /// </summary>
     [Serializable]
     public class CategorySchemeObjectCore :
-        ItemSchemeObjectCore
-            <ICategoryObject, ICategorySchemeObject, ICategorySchemeMutableObject, ICategoryMutableObject>, 
+        ItemSchemeObjectCore<ICategoryObject, ICategorySchemeObject, ICategorySchemeMutableObject, ICategoryMutableObject>, 
         ICategorySchemeObject
     {
         /// <summary>
@@ -267,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <param name="sdmxObject">
         ///     The agencyScheme.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>

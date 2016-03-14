@@ -25,7 +25,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
     /// <summary>
-    ///     DimensionMutableSuperObject
+    ///     DimensionMutableSuperObject class
     /// </summary>
     public class DimensionMutableSuperObject : ComponentMutableSuperObject, IDimensionMutableSuperObject
     {

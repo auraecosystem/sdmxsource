@@ -47,6 +47,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// </summary>
         private readonly ICrossReference dataProviderReference;
 
+        /// <summary>
+        /// The names
+        /// </summary>
         private readonly IList<ITextTypeWrapper> names = new List<ITextTypeWrapper>();
 
         /// <summary>
@@ -74,6 +77,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// </summary>
         private readonly IList<IMetadataReport> reports = new List<IMetadataReport>();
 
+        /// <summary>
+        /// The set identifier
+        /// </summary>
         private readonly string setId;
 
         /// <summary>
@@ -176,6 +182,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             this.Validate();
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MetadataSetObjectCore"/> class.
+        /// </summary>
+        /// <param name="metadataSet">The metadata set.</param>
+        /// <param name="report">The report.</param>
         private MetadataSetObjectCore(MetadataSetObjectCore metadataSet, IMetadataReport report)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataSet), null)
         {
@@ -218,6 +229,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
+        /// <summary>
+        /// Gets a list of names for this component - will return an empty list if no Names exist.
+        /// <remarks>
+        /// The list is a copy so modifying the returned list will not be reflected in the IdentifiableBean instance
+        /// </remarks>
+        /// </summary>
         public IList<ITextTypeWrapper> Names
         {
             get
@@ -281,6 +298,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
+        /// <summary>
+        /// Gets an identification for the metadata set
+        /// </summary>
         public string SetId
         {
             get
@@ -289,6 +309,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
+        /// <summary>
+        /// Gets a list of metadata sets, built from this metadata set and metadata reports.  Each metadata set has one
+        /// metadata report in it.
+        /// </summary>
         public IList<IMetadataSet> SplitReports
         {
             get
@@ -325,6 +349,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
+        /// <summary>
+        /// The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject">The sdmxObject.</param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <returns>
+        /// The <see cref="bool" /> .
+        /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject == null)
@@ -396,9 +428,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             return false;
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES		                     //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        /// <summary>
+        /// Determines whether the specified <see cref="System.Object" />, is equal to this instance.
+        /// </summary>
+        /// <param name="obj">The <see cref="System.Object" /> to compare with this instance.</param>
+        /// <returns>
+        ///   <c>true</c> if the specified <see cref="System.Object" /> is equal to this instance; otherwise, <c>false</c>.
+        /// </returns>
         public override bool Equals(object obj)
         {
             if (obj is IMetadataSet)
@@ -409,10 +445,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
 
             return false;
         }
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS							 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
         ///     Serves as a hash function for a particular type.
@@ -442,16 +474,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
+        /// <summary>
+        /// Returns a <see cref="System.String" /> that represents this instance.
+        /// </summary>
+        /// <returns>
+        /// A <see cref="System.String" /> that represents this instance.
+        /// </returns>
         public override string ToString()
         {
             return setId;
         }
 
         /// <summary>
-        ///     Equals the specified other.
+        /// Equals the specified other.
         /// </summary>
         /// <param name="other">The other.</param>
-        /// <returns></returns>
+        /// <returns>True if equals.</returns>
         protected bool Equals(MetadataSetObjectCore other)
         {
             return string.Equals(this.setId, other.setId)
@@ -466,8 +504,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         }
 
         /// <summary>
-        ///     Gets the internal composites.
+        /// Gets the internal composites.
         /// </summary>
+        /// <returns>The set of SDMX objects</returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();

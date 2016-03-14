@@ -67,18 +67,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         private readonly IList<TItem> items = new List<TItem>();
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
-        ///     class.
+        /// Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        /// class.
         /// </summary>
-        /// <param name="agencyScheme">
-        ///     The dataStructureObject.
-        /// </param>
-        /// <param name="actualLocation">
-        ///     The actual location.
-        /// </param>
-        /// <param name="isServiceUrl">
-        ///     The is service url.
-        /// </param>
+        /// <param name="agencyScheme">The dataStructureObject.</param>
+        /// <param name="actualLocation">The actual location.</param>
+        /// <param name="isServiceUrl">The is service url.</param>
         protected internal ItemSchemeObjectCore(
             IItemSchemeObject<TItem> agencyScheme, 
             Uri actualLocation, 
@@ -88,29 +82,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this._isPartial = agencyScheme.Partial;
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM READER                    //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-        // public ItemSchemeObjectCore(SdmxStructureType structure, SdmxReader reader) {
-        // super(structure, reader);
-        // string partial = reader.getAttributeValue("isPartial", false);
-        // if(partial != null) {
-        // isPartial = Boolean.parseBoolean(partial);
-        // }
-        // }
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-        /* @SuppressWarnings("rawtypes")*/
-
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
-        ///     class.
+        /// Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        /// class.
         /// </summary>
-        /// <param name="itemMutableObject">
-        ///     The dataStructureObject.
-        /// </param>
+        /// <param name="itemMutableObject">The dataStructureObject.</param>
         protected internal ItemSchemeObjectCore(IItemSchemeMutableObject<TItemMutable> itemMutableObject)
             : base(itemMutableObject)
         {
@@ -122,15 +98,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
-        ///     class.
+        /// Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        /// class.
         /// </summary>
-        /// <param name="createdFrom">
-        ///     The created from.
-        /// </param>
-        /// <param name="structureType">
-        ///     The structure type.
-        /// </param>
+        /// <param name="createdFrom">The created from.</param>
+        /// <param name="structureType">The structure type.</param>
         protected internal ItemSchemeObjectCore(ItemSchemeType createdFrom, SdmxStructureType structureType)
             : base(createdFrom, structureType)
         {
@@ -142,48 +114,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
-        ///     class.
+        /// Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        /// class.
         /// </summary>
-        /// <param name="createdFrom">
-        ///     The created from.
-        /// </param>
-        /// <param name="structureType">
-        ///     The structure type.
-        /// </param>
-        /// <param name="endDate">
-        ///     The end date.
-        /// </param>
-        /// <param name="startDate">
-        ///     The start date.
-        /// </param>
-        /// <param name="version">
-        ///     The version.
-        /// </param>
-        /// <param name="isFinal">
-        ///     The is final.
-        /// </param>
-        /// <param name="agencyId">
-        ///     The agency id.
-        /// </param>
-        /// <param name="id">
-        ///     The id.
-        /// </param>
-        /// <param name="uri">
-        ///     The uri.
-        /// </param>
-        /// <param name="name">
-        ///     The name.
-        /// </param>
-        /// <param name="description">
-        ///     The description.
-        /// </param>
-        /// <param name="isExternalReference">
-        ///     The is external reference.
-        /// </param>
-        /// <param name="annotationsType">
-        ///     The annotations type.
-        /// </param>
+        /// <param name="createdFrom">The created from.</param>
+        /// <param name="structureType">The structure type.</param>
+        /// <param name="endDate">The end date.</param>
+        /// <param name="startDate">The start date.</param>
+        /// <param name="version">The version.</param>
+        /// <param name="isFinal">The is final.</param>
+        /// <param name="agencyId">The agency id.</param>
+        /// <param name="id">The id.</param>
+        /// <param name="uri">The uri.</param>
+        /// <param name="name">The name.</param>
+        /// <param name="description">The description.</param>
+        /// <param name="isExternalReference">The is external reference.</param>
+        /// <param name="annotationsType">The annotations type.</param>
         protected internal ItemSchemeObjectCore(
             IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 
@@ -221,36 +167,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
-        ///     class.
+        /// Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        /// class.
         /// </summary>
-        /// <param name="createdFrom">
-        ///     The created from.
-        /// </param>
-        /// <param name="structureType">
-        ///     The structure type.
-        /// </param>
-        /// <param name="version">
-        ///     The version.
-        /// </param>
-        /// <param name="agencyId">
-        ///     The agency id.
-        /// </param>
-        /// <param name="id">
-        ///     The id.
-        /// </param>
-        /// <param name="uri">
-        ///     The uri.
-        /// </param>
-        /// <param name="name">
-        ///     The name.
-        /// </param>
-        /// <param name="isExternalReference">
-        ///     The is external reference.
-        /// </param>
-        /// <param name="annotationsType">
-        ///     The annotations type.
-        /// </param>
+        /// <param name="createdFrom">The created from.</param>
+        /// <param name="structureType">The structure type.</param>
+        /// <param name="version">The version.</param>
+        /// <param name="agencyId">The agency id.</param>
+        /// <param name="id">The id.</param>
+        /// <param name="uri">The uri.</param>
+        /// <param name="name">The name.</param>
+        /// <param name="isExternalReference">The is external reference.</param>
+        /// <param name="annotationsType">The annotations type.</param>
         protected internal ItemSchemeObjectCore(
             IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 
@@ -304,6 +232,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        /// <summary>
+        /// Filters the items.
+        /// </summary>
+        /// <param name="filterIds">The filter ids.</param>
+        /// <param name="isKeepSet">if set to <c>true</c> [is keep set].</param>
+        /// <returns>
+        /// A new <see cref="IItemSchemeObject{T}" /> with filtered items
+        /// </returns>
         public virtual IItemSchemeObject<TItem> FilterItems(ICollection<string> filterIds, bool isKeepSet)
         {
             IItemSchemeMutableObject<IItemMutableObject> mutableScheme =
@@ -341,14 +277,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///     The deep equals internal.
+        /// The deep equals internal.
         /// </summary>
-        /// <param name="itemSchemeObject">
-        ///     The dataStructureObject.
-        /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="itemSchemeObject">The dataStructureObject.</param>
+        /// <param name="includeFinalProperties">if set to <c>true</c> [include final properties].</param>
         /// <returns>
-        ///     The <see cref="bool" /> .
+        /// The <see cref="bool" /> .
         /// </returns>
         protected internal bool DeepEqualsInternal(
             IItemSchemeObject<TItem> itemSchemeObject, 
@@ -383,31 +317,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this.items.Add(item);
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES								 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////	
-
         /// <summary>
-        ///     Get composites internal.
+        /// Get composites internal.
         /// </summary>
-        //// NOTE In Java it is public. It is probably a bug in Java. Do not make this method "public new" else it will break a lot of things. 
-        //// It should be an "override" method.
+        /// <returns>the composites</returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
             this.AddToCompositeSet(items, composites);
             return composites;
-        }
-
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
-        // public  MutableInstance { get; }
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
+        }   
     }
 }

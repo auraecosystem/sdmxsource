@@ -186,6 +186,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
             }
         }
 
+        /// <summary>
+        /// Adds a concept Role to the existing list of concept roles
+        /// </summary>
+        /// <param name="structureReference">The structure reference.</param>
         public void AddConceptRole(IStructureReference structureReference)
         {
             _conceptRoles.Add(structureReference);

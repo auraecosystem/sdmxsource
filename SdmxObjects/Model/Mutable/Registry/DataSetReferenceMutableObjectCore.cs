@@ -28,19 +28,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>
-    ///     TODO: Update summary.
+    ///  The data set reference class
     /// </summary>
     public class DataSetReferenceMutableObjectCore : MutableCore, IDataSetReferenceMutableObject
     {
+        /// <summary>
+        /// The data provider reference
+        /// </summary>
         private IStructureReference dataProviderRef;
 
+        /// <summary>
+        /// The dataset identifier
+        /// </summary>
         private string datasetId;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataSetReferenceMutableObjectCore"/> class.
+        /// </summary>
         public DataSetReferenceMutableObjectCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DatasetReference))
         {
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataSetReferenceMutableObjectCore"/> class.
+        /// </summary>
+        /// <param name="createdFrom">The created from.</param>
         public DataSetReferenceMutableObjectCore(IDataSetReference createdFrom)
             : base(createdFrom)
         {
@@ -52,6 +65,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             this.datasetId = createdFrom.DatasetId;
         }
 
+        /// <summary>
+        /// Gets or sets the data provider reference.
+        /// </summary>
+        /// <value>
+        /// The data provider reference.
+        /// </value>
         public IStructureReference DataProviderReference
         {
             get
@@ -65,6 +84,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             }
         }
 
+        /// <summary>
+        /// Gets or sets the dataset identifier.
+        /// </summary>
+        /// <value>
+        /// The dataset identifier.
+        /// </value>
         public string DatasetId
         {
             get

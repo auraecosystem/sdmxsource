@@ -36,11 +36,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
     public class ProcessStepMutableCore : NameableMutableCore, IProcessStepMutableObject
     {
         /// <summary>
-        ///     The _computation.
-        /// </summary>
-        private IComputationMutableObject _computation;
-
-        /// <summary>
         ///     The _input.
         /// </summary>
         private readonly IList<IInputOutputMutableObject> _input;
@@ -59,6 +54,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         ///     The _transitions.
         /// </summary>
         private readonly IList<ITransitionMutableObject> _transitions;
+
+        /// <summary>
+        ///     The _computation.
+        /// </summary>
+        private IComputationMutableObject _computation;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ProcessStepMutableCore" /> class.
@@ -126,7 +126,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Process
         }
 
         /// <summary>
-        ///     Gets the computation.
+        /// Gets or sets the computation.
         /// </summary>
         public IComputationMutableObject Computation
         {

@@ -29,7 +29,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     ProcessStepSuperObject
+    ///     ProcessStepSuperObject class
     /// </summary>
     public class ProcessStepSuperObject : NameableSuperObject, IProcessStepSuperObject
     {
@@ -59,8 +59,17 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process
             ProcessSteps = processSteps;
         }
 
+        /// <summary>
+        /// Gets the object that was used to build this object base.
+        /// </summary>
         public IProcessStepObject BuiltFrom { get; private set; }
 
+        /// <summary>
+        /// Gets the composite objects that were used to build this object base.
+        /// </summary>
+        /// <value>
+        /// The composite objects.
+        /// </value>
         public override ISet<IMaintainableObject> CompositeObjects
         {
             get
@@ -75,14 +84,29 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process
             }
         }
 
+        /// <summary>
+        /// Gets the computation.
+        /// </summary>
         public IComputationObject Computation { get; private set; }
 
+        /// <summary>
+        /// Gets the input.
+        /// </summary>
         public IList<IInputOutputSuperObject> Input { get; private set; }
 
+        /// <summary>
+        /// Gets the output.
+        /// </summary>
         public IList<IInputOutputSuperObject> Output { get; private set; }
 
+        /// <summary>
+        /// Gets the process steps.
+        /// </summary>
         public IList<IProcessStepSuperObject> ProcessSteps { get; private set; }
 
+        /// <summary>
+        /// Gets the transitions.
+        /// </summary>
         public IList<ITransition> Transitions { get; private set; }
     }
 }

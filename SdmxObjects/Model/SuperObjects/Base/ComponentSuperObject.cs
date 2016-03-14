@@ -29,14 +29,23 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
     using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
-    ///     ComponentSuperObject
+    ///     ComponentSuperObject class
     /// </summary>
     public abstract class ComponentSuperObject : IdentifiableSuperObject, IComponentSuperObject
     {
+        /// <summary>
+        /// The _codelist bean
+        /// </summary>
         private readonly ICodelistSuperObject _codelistBean;
 
+        /// <summary>
+        /// The _component bean
+        /// </summary>
         private readonly IComponent _componentBean;
 
+        /// <summary>
+        /// The _concept super bean
+        /// </summary>
         private readonly IConceptSuperObject _conceptSuperBean;
 
         /// <summary>
@@ -61,6 +70,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             _conceptSuperBean = conceptSuperBean;
         }
 
+        /// <summary>
+        /// Gets the built from.
+        /// </summary>
+        /// <value>
+        /// The built from.
+        /// </value>
         public IComponent BuiltFrom
         {
             get
@@ -69,6 +84,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the composite objects.
+        /// </summary>
+        /// <value>
+        /// The composite objects.
+        /// </value>
         public ISet<IMaintainableObject> CompositeObjects
         {
             get
@@ -89,6 +110,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the concept, this is mandatory and will always return a value
+        /// </summary>
         public IConceptSuperObject Concept
         {
             get
@@ -97,6 +121,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the text format, this may be null if there is none
+        /// </summary>
         public ITextFormat TextFormat
         {
             get
@@ -110,6 +137,14 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the codelist, this may be null if there is none
+        /// </summary>
+        /// <param name="useConceptIfRequired">if the representation is uncoded, but the concept has default representation, then the codelist for the concept
+        /// will be returned if this parameter is set to true</param>
+        /// <returns>
+        /// The <see cref="ICodelistSuperObject" /> .
+        /// </returns>
         public ICodelistSuperObject GetCodelist(bool useConceptIfRequired)
         {
             if (_codelistBean == null)
@@ -121,9 +156,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         }
 
         /// <summary>
-        ///     Gets the codelist.
+        /// Gets the codelist.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>The code list super object</returns>
         public ICodelistSuperObject GetCodelist()
         {
             return GetCodelist(true);

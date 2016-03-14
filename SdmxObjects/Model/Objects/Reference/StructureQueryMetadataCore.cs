@@ -32,20 +32,44 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     #endregion
 
     /// <summary>
-    ///     TODO: Update summary.
+    /// StructureQueryMetadataCore class
     /// </summary>
     public class StructureQueryMetadataCore : IStructureQueryMetadata
     {
+        /// <summary>
+        /// The is return latest
+        /// </summary>
         private bool isReturnLatest;
 
+        /// <summary>
+        /// The specific structure reference
+        /// </summary>
         private SdmxStructureType specificStructureReference;
 
+        /// <summary>
+        /// The structure query detail
+        /// </summary>
         private StructureQueryDetail structureQueryDetail =
             StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full);
 
+        /// <summary>
+        /// The structure reference detail
+        /// </summary>
         private StructureReferenceDetail structureReferenceDetail =
             StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None);
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StructureQueryMetadataCore"/> class.
+        /// </summary>
+        /// <param name="structureQueryDetail">The structure query detail.</param>
+        /// <param name="structureReferenceDetail">The structure reference detail.</param>
+        /// <param name="specificStructureReference">The specific structure reference.</param>
+        /// <param name="isReturnLatest">if set to <c>true</c> [is return latest].</param>
+        /// <exception cref="SdmxSemmanticException">
+        /// SpecificStructureReference is null and specific reference detail was requested
+        /// or
+        /// SpecificStructureReference is not maintainable
+        /// </exception>
         public StructureQueryMetadataCore(
             StructureQueryDetail structureQueryDetail, 
             StructureReferenceDetail structureReferenceDetail, 
@@ -83,44 +107,72 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             this.isReturnLatest = isReturnLatest;
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StructureQueryMetadataCore"/> class.
+        /// </summary>
+        /// <param name="querystring">The querystring.</param>
+        /// <param name="queryParameters">The query parameters.</param>
         public StructureQueryMetadataCore(string[] querystring, IDictionary<string, string> queryParameters)
         {
-            ParserQuerystring(querystring);
-            ParserQueryParameters(queryParameters);
+            this.ParserQuerystring(querystring);
+            this.ParserQueryParameters(queryParameters);
         }
 
+        /// <summary>
+        /// Gets a value indicating whether this is a query for all of the latest versions of the given artefacts
+        /// </summary>
         public bool IsReturnLatest
         {
             get
             {
-                return isReturnLatest;
+                return this.isReturnLatest;
             }
         }
 
+        /// <summary>
+        /// Gets the specific structure reference if STRUCTURE_REFERENCE_DETAIL == SPECIFIC, otherwise null
+        /// </summary>
         public SdmxStructureType SpecificStructureReference
         {
             get
             {
-                return specificStructureReference;
+                return this.specificStructureReference;
             }
         }
 
+        /// <summary>
+        /// Gets the query detail for this structure query, can not be null
+        /// </summary>
         public StructureQueryDetail StructureQueryDetail
         {
             get
             {
-                return structureQueryDetail;
+                return this.structureQueryDetail;
             }
         }
 
+        /// <summary>
+        /// Gets the reference detail for this structure query, can not be null
+        /// </summary>
         public StructureReferenceDetail StructureReferenceDetail
         {
             get
             {
-                return structureReferenceDetail;
+                return this.structureReferenceDetail;
             }
         }
 
+        /// <summary>
+        /// Parsers the query parameters.
+        /// </summary>
+        /// <param name="queryParameters">The query parameters.</param>
+        /// <exception cref="SdmxSemmanticException">
+        /// unable to parse value for key  + key
+        /// or
+        /// unable to parse value for key  + key
+        /// or
+        /// Unknown query parameter :  + key
+        /// </exception>
         private void ParserQueryParameters(IDictionary<string, string> queryParameters)
         {
             if (queryParameters != null)
@@ -133,21 +185,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                         var structureQueryDetailEnum = StructureQueryDetailEnumType.Full;
                         if (!Enum.TryParse(value, true, out structureQueryDetailEnum))
                         {
-                            structureQueryDetail = StructureQueryDetail.GetFromEnum(structureQueryDetailEnum);
+                            this.structureQueryDetail = StructureQueryDetail.GetFromEnum(structureQueryDetailEnum);
                             throw new SdmxSemmanticException("unable to parse value for key " + key);
                         }
 
-                        structureQueryDetail = StructureQueryDetail.GetFromEnum(structureQueryDetailEnum);
+                        this.structureQueryDetail = StructureQueryDetail.GetFromEnum(structureQueryDetailEnum);
                     }
                     else if (key.Equals("references", StringComparison.OrdinalIgnoreCase))
                     {
                         try
                         {
-                            structureReferenceDetail = StructureReferenceDetail.ParseString(value);
+                            this.structureReferenceDetail = StructureReferenceDetail.ParseString(value);
 
-                            if (structureReferenceDetail.EnumType == StructureReferenceDetailEnumType.Specific)
+                            if (this.structureReferenceDetail.EnumType == StructureReferenceDetailEnumType.Specific)
                             {
-                                specificStructureReference = SdmxStructureType.ParseClass(value);
+                                this.specificStructureReference = SdmxStructureType.ParseClass(value);
                             }
                         }
                         catch (SdmxSemmanticException e)
@@ -163,6 +215,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             }
         }
 
+        /// <summary>
+        /// Parsers the querystring.
+        /// </summary>
+        /// <param name="querystring">The querystring.</param>
         private void ParserQuerystring(string[] querystring)
         {
             if (querystring.Length >= 4)

@@ -245,9 +245,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///     The as reference.
+        /// Gets the as reference.
         /// </summary>
-        /// <value> The &lt; see cref= &quot; IStructureReference &quot; / &gt; . </value>
+        /// <value>
+        /// The structure reference.
+        /// </value>
         public virtual IStructureReference AsReference
         {
             get
@@ -449,7 +451,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="identifiableObject">
         ///     The agencySchemeMutable.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>

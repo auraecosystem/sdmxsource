@@ -67,7 +67,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             this._structureReference = structureReference;
             if (structureReference.Version != null)
             {
-                _structureQueryMetadata =
+                this._structureQueryMetadata =
                     new StructureQueryMetadataCore(
                         StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Null), 
                         null, 
@@ -158,8 +158,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 
             string[] args = queryString.Split('/');
 
-            ParserQueryString(args);
-            _structureQueryMetadata = new StructureQueryMetadataCore(args, queryParameters);
+            this.ParserQueryString(args);
+            this._structureQueryMetadata = new StructureQueryMetadataCore(args, queryParameters);
         }
 
         /// <summary>
@@ -173,8 +173,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </param>
         public RESTStructureQueryCore(string[] queryString, IDictionary<string, string> queryParameters)
         {
-            ParserQueryString(queryString);
-            _structureQueryMetadata = new StructureQueryMetadataCore(queryString, queryParameters);
+            this.ParserQueryString(queryString);
+            this._structureQueryMetadata = new StructureQueryMetadataCore(queryString, queryParameters);
         }
 
         /// <summary>
@@ -184,7 +184,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return _structureQueryMetadata;
+                return this._structureQueryMetadata;
             }
         }
 
@@ -195,27 +195,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return _structureReference;
+                return this._structureReference;
             }
         }
 
         /// <summary>
-        ///     The to string.
+        /// The to string.
         /// </summary>
+        /// <returns>
+        /// A <see cref="System.String" /> that represents this instance.
+        /// </returns>
         public override string ToString()
         {
-            return "ref: " + _structureReference + "-detail:" + _structureQueryMetadata.StructureQueryDetail
-                   + "-references:" + _structureReference + "-specific"
-                   + _structureQueryMetadata.SpecificStructureReference + "latest"
-                   + _structureQueryMetadata.IsReturnLatest;
+            return "ref: " + this._structureReference + "-detail:" + this._structureQueryMetadata.StructureQueryDetail
+                   + "-references:" + this._structureReference + "-specific"
+                   + this._structureQueryMetadata.SpecificStructureReference + "latest"
+                   + this._structureQueryMetadata.IsReturnLatest;
         }
 
         /// <summary>
-        ///     The get structure type.
+        /// The get structure type.
         /// </summary>
-        /// <param name="str">
-        ///     The str.
-        /// </param>
+        /// <param name="str">The structure.</param>
+        /// <returns>the SDMX structure type</returns>
         private static SdmxStructureType GetStructureType(string str)
         {
             if (str.Equals("structure", StringComparison.InvariantCultureIgnoreCase))
@@ -232,11 +234,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        ///     The parse query string.
+        /// The parse query string.
         /// </summary>
-        /// <param name="query">
-        ///     The query.
-        /// </param>
+        /// <param name="query">The query.</param>
+        /// <returns>The parsed query string</returns>
         private string ParseQueryString(string query)
         {
             if (!ObjectUtil.ValidString(query))
@@ -276,17 +277,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             string version = null;
             if (queryString.Length >= 2)
             {
-                agencyId = ParseQueryString(queryString[1]);
+                agencyId = this.ParseQueryString(queryString[1]);
             }
 
             if (queryString.Length >= 3)
             {
-                id = ParseQueryString(queryString[2]);
+                id = this.ParseQueryString(queryString[2]);
             }
 
             if (queryString.Length >= 4)
             {
-                version = ParseQueryString(queryString[3]);
+                version = this.ParseQueryString(queryString[3]);
             }
 
             this._structureReference = new StructureReferenceImpl(agencyId, id, version, structureType);

@@ -31,7 +31,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     ConceptSchemeSuperObject
+    ///     ConceptSchemeSuperObject class
     /// </summary>
     public class ConceptSchemeSuperObject : MaintainableSuperObject, IConceptSchemeSuperObject
     {
@@ -50,7 +50,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
         /// </summary>
         /// <param name="conceptSchemeType">Type of the concept scheme.</param>
         /// <param name="representations">The representations.</param>
-        /// <exception cref="SdmxSemmanticException"></exception>
+        /// <exception cref="SdmxSemmanticException">Semantic exception</exception>
         public ConceptSchemeSuperObject(
             IConceptSchemeObject conceptSchemeType, 
             IDictionary<IConceptObject, ICodelistSuperObject> representations)
@@ -58,10 +58,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
         {
             if (conceptSchemeType == null)
             {
-                throw new ArgumentException(
-
-                    // .JAVA_REQUIRED_OBJECT_NULL,
-                    typeof(IConceptSchemeObject).FullName);
+                throw new ArgumentException(typeof(IConceptSchemeObject).FullName);
             }
 
             conceptSchemeBean = conceptSchemeType;
@@ -106,9 +103,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
                 returnSet.Add(conceptSchemeBean);
                 foreach (IConceptSuperObject concept in concepts)
                 {
-                    foreach (IMaintainableObject obConcept in concept.CompositeObjects)
+                    foreach (IMaintainableObject obconcept in concept.CompositeObjects)
                     {
-                        returnSet.Add(obConcept);
+                        returnSet.Add(obconcept);
                     }
                 }
 

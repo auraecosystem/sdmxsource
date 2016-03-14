@@ -40,6 +40,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
     [Serializable]
     public class PartyCore : IParty
     {
+        /// <summary>
+        /// The _time zone regex
+        /// </summary>
         private static readonly Regex _timeZoneRegex = new Regex(
             "^(\\+|\\-)(14:00|((0[0-9]|1[0-3]):[0-5][0-9]))$", 
             RegexOptions.Compiled);

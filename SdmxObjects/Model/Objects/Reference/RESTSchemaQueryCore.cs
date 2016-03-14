@@ -76,11 +76,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </summary>
         private string _version;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RESTSchemaQueryCore"/> class.
+        /// </summary>
+        /// <param name="reference">The reference.</param>
+        /// <param name="dimAtObs">The dim at obs.</param>
         public RESTSchemaQueryCore(IStructureReference reference, string dimAtObs)
             : this(reference, dimAtObs, true)
         {
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RESTSchemaQueryCore"/> class.
+        /// </summary>
+        /// <param name="reference">The reference.</param>
+        /// <param name="dimAtObs">The dim at obs.</param>
+        /// <param name="explicitMeasure">if set to <c>true</c> [explicit measure].</param>
         public RESTSchemaQueryCore(IStructureReference reference, string dimAtObs, bool explicitMeasure)
         {
             this._reference = reference;
@@ -107,16 +118,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="RESTSchemaQueryCore" /> class.
-        ///     Constructs a schema query from a full or partial REST URL.
-        ///     The URL must start before the Schema segment and be complete, example input:
-        ///     /schema/provision/IMF/PGI/1.0?dimensionAtObservation=freq
+        /// Initializes a new instance of the <see cref="RESTSchemaQueryCore" /> class.
+        /// Constructs a schema query from a full or partial REST URL.
+        /// The URL must start before the Schema segment and be complete, example input:
+        /// /schema/provision/IMF/PGI/1.0?dimensionAtObservation=freq
         /// </summary>
-        /// <param name="restString">
-        ///     REst Uri
-        /// </param>
-        /// <param name="queryParameters">
-        /// </param>
+        /// <param name="restString">REst Uri</param>
+        /// <param name="queryParameters">The query parameters.</param>
         public RESTSchemaQueryCore(string restString, IDictionary<string, string> queryParameters)
         {
             // Construct a String[] for the queryString
@@ -140,7 +148,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 }
             }
 
-            Evaluate(queryStringArr, queryParameters);
+            this.Evaluate(queryStringArr, queryParameters);
         }
 
         /// <summary>
@@ -154,7 +162,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </param>
         public RESTSchemaQueryCore(string[] queryString, IDictionary<string, string> queryParameters)
         {
-            Evaluate(queryString, queryParameters);
+            this.Evaluate(queryString, queryParameters);
         }
 
         /// <summary>
@@ -164,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return _dimAtObs;
+                return this._dimAtObs;
             }
         }
 
@@ -175,20 +183,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         {
             get
             {
-                return _reference;
+                return this._reference;
             }
         }
 
+        /// <summary>
+        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        /// </summary>
         public void Dispose()
         {
         }
 
         /// <summary>
-        ///     The is explicit measure.
+        /// The is explicit measure.
         /// </summary>
+        /// <returns>
+        /// The boolean
+        /// </returns>
         public bool IsExplicitMeasure()
         {
-            return _explicitMeasure;
+            return this._explicitMeasure;
         }
 
         /// <summary>
@@ -202,10 +216,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// </param>
         private void Evaluate(string[] queryString, IDictionary<string, string> queryParameters)
         {
-            ParseQueryString(queryString);
-            ParseQueryParameters(queryParameters);
+            this.ParseQueryString(queryString);
+            this.ParseQueryParameters(queryParameters);
 
-            SdmxStructureType referencedStructure = SdmxStructureType.ParseClass(_context);
+            SdmxStructureType referencedStructure = SdmxStructureType.ParseClass(this._context);
 
             if (referencedStructure != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd)
                 && referencedStructure != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow)
@@ -216,8 +230,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new SdmxSemmanticException("The referenced structure is not a legitimate type!");
             }
 
-            IMaintainableRefObject maintainableRef = new MaintainableRefObjectImpl(_agencyId, _id, _version);
-            _reference = new StructureReferenceImpl(maintainableRef, referencedStructure);
+            IMaintainableRefObject maintainableRef = new MaintainableRefObjectImpl(this._agencyId, this._id, this._version);
+            this._reference = new StructureReferenceImpl(maintainableRef, referencedStructure);
         }
 
         /// <summary>
@@ -234,12 +248,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 {
                     if (key.Equals("dimensionAtObservation", StringComparison.InvariantCultureIgnoreCase))
                     {
-                        _dimAtObs = parameters[key];
+                        this._dimAtObs = parameters[key];
                     }
                     else if (key.Equals("explicitMeasure", StringComparison.InvariantCultureIgnoreCase))
                     {
                         string val = parameters[key];
-                        _explicitMeasure = bool.Parse(val);
+                        this._explicitMeasure = bool.Parse(val);
                     }
                     else
                     {
@@ -264,28 +278,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new SdmxSemmanticException("Schema query expected to contain context as the second argument");
             }
 
-            _context = queryString[1];
+            this._context = queryString[1];
 
             if (queryString.Length < 3)
             {
                 throw new SdmxSemmanticException("Schema query expected to contain Agency ID as the third argument");
             }
 
-            _agencyId = queryString[2];
+            this._agencyId = queryString[2];
 
             if (queryString.Length < 4)
             {
                 throw new SdmxSemmanticException("Schema query expected to contain Resource ID as the fourth argument");
             }
 
-            _id = queryString[3];
+            this._id = queryString[3];
 
             if (queryString.Length > 4)
             {
-                _version = queryString[4];
-                if (_version.Equals("latest", StringComparison.InvariantCultureIgnoreCase))
+                this._version = queryString[4];
+                if (this._version.Equals("latest", StringComparison.InvariantCultureIgnoreCase))
                 {
-                    _version = null;
+                    this._version = null;
                 }
             }
 

@@ -27,7 +27,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
     /// <summary>
-    ///     DataStructureMutableSuperObject
+    ///     DataStructureMutableSuperObject class
     /// </summary>
     public class DataStructureMutableSuperObject : MaintainableMutableSuperObject, IDataStructureMutableSuperObject
     {
@@ -78,12 +78,24 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
         {
         }
 
+        /// <summary>
+        /// Gets the attributes.
+        /// </summary>
         public IList<IAttributeMutableSuperObject> Attributes { get; private set; }
 
+        /// <summary>
+        /// Gets the dimensions.
+        /// </summary>
         public IList<IDimensionMutableSuperObject> Dimensions { get; private set; }
 
+        /// <summary>
+        /// Gets the groups.
+        /// </summary>
         public IList<IGroupMutableSuperObject> Groups { get; private set; }
 
+        /// <summary>
+        /// Gets or sets the primary measure.
+        /// </summary>
         public IPrimaryMeasureMutableSuperObject PrimaryMeasure { get; set; }
     }
 }

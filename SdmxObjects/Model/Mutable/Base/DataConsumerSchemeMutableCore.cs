@@ -69,6 +69,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
         }
 
+        /// <summary>
+        /// Creates the item.
+        /// </summary>
+        /// <param name="id">The identifier.</param>
+        /// <param name="name">The name.</param>
+        /// <returns>The data consumer.</returns>
         public override IDataConsumerMutableObject CreateItem(string id, string name)
         {
             IDataConsumerMutableObject consumerMutableCore = new DataConsumerMutableCore();

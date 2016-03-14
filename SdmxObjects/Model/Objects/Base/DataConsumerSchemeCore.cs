@@ -42,8 +42,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     /// </summary>
     [Serializable]
     public sealed class DataConsumerSchemeCore :
-        OrganisationSchemeCore
-            <IDataConsumer, IDataConsumerScheme, IDataConsumerSchemeMutableObject, IDataConsumerMutableObject>, 
+        OrganisationSchemeCore<IDataConsumer, IDataConsumerScheme, IDataConsumerSchemeMutableObject, IDataConsumerMutableObject>, 
         IDataConsumerScheme
     {
         /// <summary>
@@ -213,14 +212,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///     The deep equals.
+        /// The deep equals.
         /// </summary>
-        /// <param name="sdmxObject">
-        ///     The agencyScheme.
-        /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="sdmxObject">The agencyScheme.</param>
+        /// <param name="includeFinalProperties">the include final properties flag.</param>
         /// <returns>
-        ///     The <see cref="bool" /> .
+        /// The <see cref="bool" /> .
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {

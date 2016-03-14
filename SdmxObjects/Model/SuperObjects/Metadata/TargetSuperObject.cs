@@ -35,7 +35,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     TargetSuperObject
+    ///     TargetSuperObject class
     /// </summary>
     public class TargetSuperObject : SuperObject, ITargetSuperObject
     {
@@ -58,9 +58,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             : base(builtFrom)
         {
             this._builtFrom = builtFrom;
-            foreach (IReferenceValue rvBean in builtFrom.ReferenceValues)
+            foreach (IReferenceValue rvbean in builtFrom.ReferenceValues)
             {
-                _referenceValues.Add(new ReferenceValueSuperObject(rvBean, retrievalManager));
+                _referenceValues.Add(new ReferenceValueSuperObject(rvbean, retrievalManager));
             }
         }
 

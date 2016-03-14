@@ -52,6 +52,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         /// </summary>
         private static readonly ILog Log = LogManager.GetLogger(typeof(IConceptSchemeObject));
 
+        /// <summary>
+        /// The item by identifier
+        /// </summary>
         [NonSerialized]
         private IDictionary<string, IConceptObject> itemById = new Dictionary<string, IConceptObject>();
 
@@ -449,7 +452,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         /// <param name="sdmxObject">
         ///     The agencyScheme.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
@@ -469,11 +472,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         }
 
         /// <summary>
-        ///     Get item by id.
+        /// Get item by id.
         /// </summary>
-        /// <param name="id">
-        ///     The id.
-        /// </param>
+        /// <param name="id">The id.</param>
+        /// <returns>
+        /// Returns the concept by id, or null if there is no concept with the given id
+        /// </returns>
         public IConceptObject GetItemById(string id)
         {
             if (itemById == null || itemById.Count == 0)
@@ -587,10 +591,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             {
                 if (!this.Version.Equals(ConceptSchemeObject.DefaultSchemeVersion))
                 {
-                    throw new SdmxSemmanticException(
-                        ExceptionCode.FailValidation, 
-                        ConceptSchemeObject.DefaultSchemeId + " can only be version "
-                        + ConceptSchemeObject.DefaultSchemeVersion);
+                    throw new SdmxSemmanticException(ExceptionCode.FailValidation, ConceptSchemeObject.DefaultSchemeId + " can only be version " + ConceptSchemeObject.DefaultSchemeVersion);
                 }
 
                 if (this.IsFinal.IsTrue)

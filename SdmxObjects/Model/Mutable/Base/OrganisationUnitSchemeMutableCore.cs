@@ -71,6 +71,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
         }
 
+        /// <summary>
+        /// Creates an item and adds it to the scheme
+        /// </summary>
+        /// <param name="id">The id to set</param>
+        /// <param name="name">The name to set in the 'en' lang</param>
+        /// <returns>
+        /// The created item
+        /// </returns>
         public override IOrganisationUnitMutableObject CreateItem(string id, string name)
         {
             IOrganisationUnitMutableObject orgUnit = new OrganisationUnitMutableCore();

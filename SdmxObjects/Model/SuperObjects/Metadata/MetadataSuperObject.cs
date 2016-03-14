@@ -29,7 +29,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     MetadataSuperObject
+    ///     MetadataSuperObject class
     /// </summary>
     public class MetadataSuperObject : SuperObject, IMetadataSuperObject
     {

@@ -131,7 +131,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 if (this._composites == null)
                 {
-                    this._composites = GetCompositesInternal();
+                    this._composites = this.GetCompositesInternal();
                 }
 
                 return new HashSet<ISdmxObject>(this._composites);
@@ -247,7 +247,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="sdmxObject">
         ///     The sdmxObject.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
@@ -342,20 +342,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///     The equivalent.
+        /// The equivalent.
         /// </summary>
-        /// <param name="list1">
-        ///     The list 1.
-        /// </param>
-        /// <param name="list2">
-        ///     The list 2.
-        /// </param>
-        /// <param name="includeFinalProperties"> </param>
-        /// <typeparam name="T">
-        ///     Generic type param of type ISdmxObject
-        /// </typeparam>
+        /// <typeparam name="T">Generic type param of type ISdmxObject</typeparam>
+        /// <param name="list1">The list 1.</param>
+        /// <param name="list2">The list 2.</param>
+        /// <param name="includeFinalProperties">if set to <c>true</c> [include final properties].</param>
         /// <returns>
-        ///     The <see cref="bool" /> .
+        /// The <see cref="bool" /> .
         /// </returns>
         protected internal bool Equivalent<T>(IList<T> list1, IList<T> list2, bool includeFinalProperties)
             where T : ISdmxObject
@@ -385,17 +379,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///     The equivalent.
+        /// The equivalent.
         /// </summary>
-        /// <param name="obj1">
-        ///     The obj 1.
-        /// </param>
-        /// <param name="obj2">
-        ///     The obj 2.
-        /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="obj1">The obj 1.</param>
+        /// <param name="obj2">The obj 2.</param>
+        /// <param name="includeFinalProperties">if set to <c>true</c> [include final properties].</param>
         /// <returns>
-        ///     The <see cref="bool" /> .
+        /// The <see cref="bool" /> .
         /// </returns>
         protected internal bool Equivalent(ISdmxObject obj1, ISdmxObject obj2, bool includeFinalProperties)
         {
@@ -439,46 +429,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return crossRef2.TargetUrn.Equals(crossRef1.TargetUrn);
         }
 
-        ///// <summary>
-        ///// The generate sdmx sdmxObject composites.
-        ///// </summary>
-        ///// <param name="ignoreMethods">
-        ///// The ignore methods. 
-        ///// </param>
-        // protected internal void GenerateSdmxObjectComposites(params PropertyInfo[] ignoreMethods)
-        // {
-        // if (this._composites == null)
-        // {
-        // var reflectUtil = new ReflectUtil<ISdmxObject>();
-        // ISet<ISdmxObject> compositeSet = reflectUtil.GetCompositeObjects(this, ignoreMethods);
-        // ISet<ISdmxObject> mergeSet = new HashSet<ISdmxObject>();
-        // foreach (ISdmxObject currentComposite in compositeSet)
-        // {
-        // if (!ReferenceEquals(this, currentComposite))
-        // {
-        // mergeSet.AddAll(currentComposite.Composites);
-        // }
-        // }
-
-        // compositeSet.AddAll(mergeSet);
-        // this._composites = compositeSet;
-        // }
-        // }
-
         /// <summary>
-        ///     The add to composite set.
+        /// The add to composite set.
         /// </summary>
+        /// <typeparam name="T">Generic type</typeparam>
+        /// <param name="comp">The comp.</param>
+        /// <param name="compositesSet">The composites set.</param>
         protected void AddToCompositeSet<T>(ICollection<T> comp, ISet<ISdmxObject> compositesSet) where T : ISdmxObject
         {
             foreach (T composite in comp)
             {
-                AddToCompositeSet(composite, compositesSet);
+                this.AddToCompositeSet(composite, compositesSet);
             }
         }
 
         /// <summary>
-        ///     The add to composite set.
+        /// The add to composite set.
         /// </summary>
+        /// <param name="composite">The composite.</param>
+        /// <param name="composites">The composites.</param>
         protected void AddToCompositeSet(ISdmxObject composite, ISet<ISdmxObject> composites)
         {
             if (composite != null)
@@ -497,6 +466,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        /// <summary>
+        /// Deeps the equals internal.
+        /// </summary>
+        /// <param name="bean">The bean.</param>
+        /// <param name="includeFinalProperties">if set to <c>true</c> [include final properties].</param>
+        /// <returns>True if equals</returns>
         protected bool DeepEqualsInternal(ISdmxObject bean, bool includeFinalProperties)
         {
             if (bean.StructureType == this.StructureType)
@@ -508,13 +483,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///     The get composites internal.
+        /// The get composites internal.
         /// </summary>
+        /// <returns>The composites</returns>
         protected abstract ISet<ISdmxObject> GetCompositesInternal();
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
     }
 }

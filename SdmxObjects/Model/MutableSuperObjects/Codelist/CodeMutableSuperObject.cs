@@ -27,7 +27,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
     /// <summary>
-    ///     CodeMutableSuperObject
+    ///     CodeMutableSuperObject class
     /// </summary>
     public class CodeMutableSuperObject : ItemMutableSuperObject<CodelistMutableSuperObject, ICodelistSuperObject>, 
                                           ICodeMutableSuperObject
@@ -64,10 +64,19 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
         {
         }
 
+        /// <summary>
+        /// Gets the children.
+        /// </summary>
         public IList<ICodeMutableSuperObject> Children { get; private set; }
 
+        /// <summary>
+        /// Gets or sets the parent.
+        /// </summary>
         public ICodeMutableSuperObject Parent { get; set; }
 
+        /// <summary>
+        /// Gets or sets the value.
+        /// </summary>
         public string Value { get; set; }
     }
 }

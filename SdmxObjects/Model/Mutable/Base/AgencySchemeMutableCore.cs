@@ -68,6 +68,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
         }
 
+        /// <summary>
+        /// Creates the item.
+        /// </summary>
+        /// <param name="id">The identifier.</param>
+        /// <param name="name">The name.</param>
+        /// <returns>The agency mutable object</returns>
         public override IAgencyMutableObject CreateItem(string id, string name)
         {
             IAgencyMutableObject acy = new AgencyMutableCore();
@@ -76,18 +82,5 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             this.AddItem(acy);
             return acy;
         }
-
-        /*
-         public override IAgencyScheme ImmutableInstance {
-          get {
-                return new AgencySchemeCore(this);
-            }
-        }
-
-
-         IMaintainableObject IMaintainableObject.ImmutableInstance
-        {
-            get { return ImmutableInstance; }
-        } ^^^ */
     }
 }

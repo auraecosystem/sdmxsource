@@ -28,7 +28,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     InputOutputSuperObject
+    ///     InputOutputSuperObject class
     /// </summary>
     public class InputOutputSuperObject : AnnotableSuperObject, IInputOutputSuperObject
     {
@@ -53,6 +53,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process
         /// </value>
         public IInputOutputObject BuiltFrom { get; private set; }
 
+        /// <summary>
+        /// Gets the composite objects that were used to build this object base.
+        /// </summary>
+        /// <value>
+        /// The composite objects.
+        /// </value>
         public override ISet<IMaintainableObject> CompositeObjects
         {
             get
@@ -67,8 +73,14 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process
             }
         }
 
+        /// <summary>
+        /// Gets the localID attribute is an optional identification for the input or output within the process.
+        /// </summary>
         public string LocalId { get; private set; }
 
+        /// <summary>
+        /// Gets the structure.
+        /// </summary>
         public IIdentifiableObject Structure { get; private set; }
     }
 }

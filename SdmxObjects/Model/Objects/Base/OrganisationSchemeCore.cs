@@ -58,18 +58,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         where TItemMutable : IItemMutableObject
     {
         /// <summary>
-        ///     Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
-        ///     class.
+        /// Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        /// class.
         /// </summary>
-        /// <param name="agencyScheme">
-        ///     The itemMutableObject.
-        /// </param>
-        /// <param name="actualLocation">
-        ///     The actual location.
-        /// </param>
-        /// <param name="isServiceUrl">
-        ///     The is service url.
-        /// </param>
+        /// <param name="agencyScheme">The itemMutableObject.</param>
+        /// <param name="actualLocation">The actual location.</param>
+        /// <param name="isServiceUrl">The is service url.</param>
         protected internal OrganisationSchemeCore(
             IItemSchemeObject<TItem> agencyScheme, 
             Uri actualLocation, 
@@ -79,20 +73,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this.ValidateOrganisationSchemeAttributes();
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM MUTABLE OBJECT                 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
-        /* @SuppressWarnings("rawtypes")*/
-
         /// <summary>
-        ///     Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
-        ///     class.
-        ///     The organisation scheme object core.
+        /// Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem, TMaint, TMaintMutable, TItemMutable}"/> class.
         /// </summary>
-        /// <param name="itemMutableObject">
-        ///     The itemMutableObject.
-        /// </param>
-        /// $$$ ??? IItemSchemeMutableObject whitout T?
+        /// <param name="itemMutableObject">The mutable object</param>
         protected internal OrganisationSchemeCore(IItemSchemeMutableObject<TItemMutable> itemMutableObject)
             : base(itemMutableObject)
         {
@@ -104,15 +88,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
-        ///     class.
+        /// Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        /// class.
         /// </summary>
-        /// <param name="createdFrom">
-        ///     The created from.
-        /// </param>
-        /// <param name="structureType">
-        ///     The structure type.
-        /// </param>
+        /// <param name="createdFrom">The created from.</param>
+        /// <param name="structureType">The structure type.</param>
         protected internal OrganisationSchemeCore(OrganisationSchemeType createdFrom, SdmxStructureType structureType)
             : base(createdFrom, structureType)
         {
@@ -124,48 +104,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
-        ///     class.
+        /// Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        /// class.
         /// </summary>
-        /// <param name="createdFrom">
-        ///     The created from.
-        /// </param>
-        /// <param name="structureType">
-        ///     The structure type.
-        /// </param>
-        /// <param name="endDate">
-        ///     The end date.
-        /// </param>
-        /// <param name="startDate">
-        ///     The start date.
-        /// </param>
-        /// <param name="version">
-        ///     The version.
-        /// </param>
-        /// <param name="isFinal">
-        ///     The is final.
-        /// </param>
-        /// <param name="agencyId">
-        ///     The agency id.
-        /// </param>
-        /// <param name="id">
-        ///     The id.
-        /// </param>
-        /// <param name="uri">
-        ///     The uri.
-        /// </param>
-        /// <param name="name">
-        ///     The name.
-        /// </param>
-        /// <param name="description">
-        ///     The description.
-        /// </param>
-        /// <param name="isExternalReference">
-        ///     The is external reference.
-        /// </param>
-        /// <param name="annotationsType">
-        ///     The annotations type.
-        /// </param>
+        /// <param name="createdFrom">The created from.</param>
+        /// <param name="structureType">The structure type.</param>
+        /// <param name="endDate">The end date.</param>
+        /// <param name="startDate">The start date.</param>
+        /// <param name="version">The version.</param>
+        /// <param name="isFinal">The is final.</param>
+        /// <param name="agencyId">The agency id.</param>
+        /// <param name="id">The id.</param>
+        /// <param name="uri">The uri.</param>
+        /// <param name="name">The name.</param>
+        /// <param name="description">The description.</param>
+        /// <param name="isExternalReference">The is external reference.</param>
+        /// <param name="annotationsType">The annotations type.</param>
         protected internal OrganisationSchemeCore(
             IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 
@@ -203,36 +157,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
-        ///     class.
+        /// Initializes a new instance of the <see cref="OrganisationSchemeCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
+        /// class.
         /// </summary>
-        /// <param name="createdFrom">
-        ///     The created from.
-        /// </param>
-        /// <param name="structureType">
-        ///     The structure type.
-        /// </param>
-        /// <param name="version">
-        ///     The version.
-        /// </param>
-        /// <param name="agencyId">
-        ///     The agency id.
-        /// </param>
-        /// <param name="id">
-        ///     The id.
-        /// </param>
-        /// <param name="uri">
-        ///     The uri.
-        /// </param>
-        /// <param name="name">
-        ///     The name.
-        /// </param>
-        /// <param name="isExternalReference">
-        ///     The is external reference.
-        /// </param>
-        /// <param name="annotationsType">
-        ///     The annotations type.
-        /// </param>
+        /// <param name="createdFrom">The created from.</param>
+        /// <param name="structureType">The structure type.</param>
+        /// <param name="version">The version.</param>
+        /// <param name="agencyId">The agency id.</param>
+        /// <param name="id">The id.</param>
+        /// <param name="uri">The uri.</param>
+        /// <param name="name">The name.</param>
+        /// <param name="isExternalReference">The is external reference.</param>
+        /// <param name="annotationsType">The annotations type.</param>
         protected internal OrganisationSchemeCore(
             IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 
@@ -248,8 +184,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             this.ValidateOrganisationSchemeAttributes();
         }
 
+        /// <summary>
+        /// Gets the mutable instance.
+        /// </summary>
+        /// <value>
+        /// The mutable instance.
+        /// </value>
         public abstract override TMaintMutable MutableInstance { get; }
 
+        /// <summary>
+        /// Gets the mutable instance.
+        /// </summary>
+        /// <value>
+        /// The mutable instance.
+        /// </value>
         IOrganisationSchemeMutableObject<IOrganisationScheme<TItem>, IOrganisationMutableObject> IOrganisationScheme<TItem>.MutableInstance
         {
             get
@@ -271,16 +219,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 throw new SdmxSemmanticException("Organisation Schemes can not be set to final");
             }
-        }
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
-        // public abstract IOrganisationSchemeMutableObject<IOrganisationMutableObject> MutableInstance { get; }
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
+        }    
     }
 }

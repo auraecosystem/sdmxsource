@@ -31,10 +31,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     #endregion
 
     /// <summary>
-    ///     TODO: Update summary.
+    ///  The organisation mutable object
     /// </summary>
     public abstract class OrganisationMutableObjectCore : ItemMutableCore, IOrganisationMutableObject
     {
+        /// <summary>
+        /// The _contacts
+        /// </summary>
         private readonly IList<IContactMutableObject> _contacts = new List<IContactMutableObject>();
 
         /// <summary>
@@ -50,11 +53,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="OrganisationMutableObjectCore"/> class.
+        /// </summary>
+        /// <param name="structureType">The structure type.</param>
         protected OrganisationMutableObjectCore(SdmxStructureType structureType)
             : base(structureType)
         {
         }
 
+        /// <summary>
+        /// Gets all the contacts for this organisation, this might return empty collection.
+        /// </summary>
         public IList<IContactMutableObject> Contacts
         {
             get
@@ -63,6 +73,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             }
         }
 
+        /// <summary>
+        /// Add a new contact to the list
+        /// </summary>
+        /// <param name="contact">The contact.</param>
         public void AddContact(IContactMutableObject contact)
         {
             this._contacts.Add(contact);

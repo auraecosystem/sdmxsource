@@ -24,9 +24,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     ItemSuperObject
+    ///     ItemSuperObject class
     /// </summary>
-    /// <typeparam name="T"></typeparam>
+    /// <typeparam name="T">The generic type</typeparam>
     public abstract class ItemSuperObject<T> : NameableSuperObject, IItemSuperObject<T>
         where T : IMaintainableSuperObject
     {
@@ -41,6 +41,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             ItemScheme = itemScheme;
         }
 
+        /// <summary>
+        /// Gets the Item Scheme that this item lives inside
+        /// </summary>
         public T ItemScheme { get; private set; }
     }
 }

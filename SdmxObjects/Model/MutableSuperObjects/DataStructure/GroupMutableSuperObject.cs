@@ -25,11 +25,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
     /// <summary>
-    ///     GroupMutableSuperObject
+    ///     GroupMutableSuperObject class
     /// </summary>
     public class GroupMutableSuperObject : IdentifiableMutableObject, IGroupMutableSuperObject
     {
-        // TODO implement
         /// <summary>
         ///     Initializes a new instance of the <see cref="GroupMutableSuperObject" /> class.
         /// </summary>

@@ -123,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="sdmxObject">
         ///     The agencySchemeMutable.
         /// </param>
-        /// <param name="includeFinalProperties"> </param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
@@ -214,6 +214,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             return this._keyValues != null ? this._keyValues.GetHashCode() : 0;
         }
 
+        /// <summary>
+        /// Gets the key value.
+        /// </summary>
+        /// <param name="dimensionId">The dimension identifier.</param>
+        /// <returns>The key value.</returns>
         public IKeyValue GetKeyValue(string dimensionId)
         {
             return this.KeyValues.FirstOrDefault(kv => kv.Concept.Equals(dimensionId));

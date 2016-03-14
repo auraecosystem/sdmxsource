@@ -72,6 +72,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// </summary>
         private readonly ICrossReference identifiableReference;
 
+        /// <summary>
+        /// The report period
+        /// </summary>
         private readonly ISdmxDate reportPeriod;
 
         /// <summary>
@@ -215,6 +218,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
+        /// <summary>
+        /// Gets the date for which this report is relevant
+        /// </summary>
         public ISdmxDate ReportPeriod
         {
             get
@@ -223,6 +229,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
+        /// <summary>
+        /// Gets an enumeration defining what this reference value is referencing
+        /// </summary>
+        /// <value>
+        /// The type of the target.
+        /// </value>
+        /// <exception cref="Exception">Reference value is not referencing anything</exception>
         public TargetType TargetType
         {
             get
@@ -257,9 +270,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS							 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        /// <summary>
+        /// The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject">The sdmxObject.</param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <returns>
+        /// The <see cref="bool" /> .
+        /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject == null)
@@ -306,18 +324,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             return false;
         }
 
+        /// <summary>
+        /// Returns a <see cref="System.String" /> that represents this instance.
+        /// </summary>
+        /// <returns>
+        /// A <see cref="System.String" /> that represents this instance.
+        /// </returns>
         public override string ToString()
         {
             return "Metadata Target Reference " + Id;
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES		                     //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-
         /// <summary>
-        ///     Gets the internal composites.
+        /// Gets the internal composites.
         /// </summary>
+        /// <returns>The set of SDMX objects</returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();

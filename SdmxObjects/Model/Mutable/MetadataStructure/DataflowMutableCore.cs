@@ -48,6 +48,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
         {
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataflowMutableCore"/> class.
+        /// </summary>
+        /// <param name="dataStructure">The data structure.</param>
         public DataflowMutableCore(IDataStructureObject dataStructure)
             : base(dataStructure)
         {

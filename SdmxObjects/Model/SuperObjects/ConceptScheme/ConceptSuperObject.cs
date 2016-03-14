@@ -27,7 +27,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     ConceptSuperObject
+    ///     ConceptSuperObject class
     /// </summary>
     public class ConceptSuperObject : NameableSuperObject, IConceptSuperObject
     {

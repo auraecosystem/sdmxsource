@@ -123,11 +123,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         }
 
         /// <summary>
-        ///     The add key value.
+        /// The add key value.
         /// </summary>
-        /// <param name="keyvalue">
-        ///     The keyvalue.
-        /// </param>
+        /// <param name="inputValue">The input value.</param>
         public virtual void AddKeyValue(IKeyValuesMutable inputValue)
         {
             if (inputValue == null)
@@ -158,18 +156,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
                 {
                     foundKvm.AddValue(itm);
                 }
-
-                /*foreach (String val in inputValue.KeyValues) {
-				
-                    foreach (String str in foundKvm.KeyValues) {
-                        if (str.Equals(val))
-                        {
-                            break;
-                        }
-				
-                    foundKvm.AddValue(val);
-                }
-            }*/
             }
         }
 

@@ -32,11 +32,11 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.MetadataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Metadata;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     ReportedAttributeSuperObject
+    ///     ReportedAttributeSuperObject class
     /// </summary>
     public class ReportedAttributeSuperObject : SuperObject, IReportedAttributeSuperObject
     {
@@ -86,10 +86,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             {
                 foreach (IReportedAttributeObject currentRA in builtFrom.ReportedAttributes)
                 {
-                    IMetadataAttributeObject maBean = GetMetadataAttributeForReportedAttribute(
+                    IMetadataAttributeObject mabean = GetMetadataAttributeForReportedAttribute(
                         currentRA, 
                         correspondingMA.MetadataAttributes);
-                    _reportedAttributes.Add(new ReportedAttributeSuperObject(maBean, currentRA, retrievalManager));
+                    _reportedAttributes.Add(new ReportedAttributeSuperObject(mabean, currentRA, retrievalManager));
                 }
             }
         }
@@ -225,6 +225,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             }
         }
 
+        /// <summary>
+        /// Gets the reported attributes.
+        /// </summary>
         public IList<IReportedAttributeSuperObject> ReportedAttributes
         {
             get
@@ -248,14 +251,14 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         ///     Gets the metadata attribute for reported attribute.
         /// </summary>
         /// <param name="reportedAttribute">The reported attribute.</param>
-        /// <param name="mAttributeBeans">The m attribute beans.</param>
-        /// <returns></returns>
-        /// <exception cref="SdmxReferenceException"></exception>
+        /// <param name="attributeBeans">The m attribute beans.</param>
+        /// <returns>The attribute object</returns>
+        /// <exception cref="SdmxReferenceException">SDMX Reference exception</exception>
         private IMetadataAttributeObject GetMetadataAttributeForReportedAttribute(
             IReportedAttributeObject reportedAttribute, 
-            IList<IMetadataAttributeObject> mAttributeBeans)
+            IList<IMetadataAttributeObject> attributeBeans)
         {
-            foreach (IMetadataAttributeObject currentMAttribute in mAttributeBeans)
+            foreach (IMetadataAttributeObject currentMAttribute in attributeBeans)
             {
                 if (currentMAttribute.Id.Equals(reportedAttribute.Id))
                 {
@@ -267,11 +270,11 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
 
             IList<string> ids = new List<string>();
             ids.Add(reportedAttribute.Id);
-            IStructureReference sRef = new StructureReferenceImpl(
+            IStructureReference sref = new StructureReferenceImpl(
                 maint, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataAttribute), 
                 ids);
-            throw new SdmxReferenceException(maint, sRef);
+            throw new SdmxReferenceException(maint, sref);
         }
     }
 }

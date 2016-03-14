@@ -37,6 +37,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         /// </summary>
         private readonly IList<ICrossReferenceTreeMutable> _referencingObjects;
 
+        /// <summary>
+        /// The _maintainable mutable object
+        /// </summary>
         private IMaintainableMutableObject _maintainableMutableObject;
 
         /// <summary>
@@ -88,6 +91,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
             }
         }
 
+        /// <summary>
+        /// Gets or sets the maintainable object.
+        /// </summary>
+        /// <value>
+        /// The maintainable object.
+        /// </value>
         public virtual IMaintainableMutableObject MaintainableObject
         {
             get
@@ -102,11 +111,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         }
 
         /// <summary>
-        ///     Gets or sets the maintianable.
+        /// Gets the maintianable.
         /// </summary>
-        /// <summary>
-        ///     Gets or sets the referencing objectList.
-        /// </summary>
+        /// <value>
+        /// The referencing objects.
+        /// </value>
         public IList<ICrossReferenceTreeMutable> ReferencingObjects
         {
             get

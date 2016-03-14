@@ -25,7 +25,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base;
 
     /// <summary>
-    ///     DataflowMutableSuperObject
+    ///     DataflowMutableSuperObject class
     /// </summary>
     public class DataflowMutableSuperObject : MaintainableMutableSuperObject, IDataflowMutableSuperObject
     {
@@ -49,6 +49,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
         {
         }
 
+        /// <summary>
+        /// Gets or sets the data structure.
+        /// </summary>
         public IDataStructureMutableSuperObject DataStructure { get; set; }
     }
 }

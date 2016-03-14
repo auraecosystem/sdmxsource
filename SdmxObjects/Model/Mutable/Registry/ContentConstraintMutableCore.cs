@@ -49,6 +49,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// </summary>
         private bool _isDefiningActualDataPresent; // Default Value
 
+        /// <summary>
+        /// The _metadata target region bean
+        /// </summary>
         private IMetadataTargetRegionMutableObject _metadataTargetRegionBean;
 
         /// <summary>
@@ -176,6 +179,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
             }
         }
 
+        /// <summary>
+        /// Gets or sets the metadata target region
+        /// </summary>
         public IMetadataTargetRegionMutableObject MetadataTargetRegion
         {
             get

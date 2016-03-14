@@ -37,33 +37,71 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     #endregion
 
     /// <summary>
-    ///     TODO: Update summary.
+    /// The SDMX Object core class
     /// </summary>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base.SdmxObjectCore" />
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.Objects.Base.IContact" />
     public class ContactCore : SdmxObjectCore, IContact
     {
+        /// <summary>
+        /// The departments
+        /// </summary>
         private readonly IList<ITextTypeWrapper> departments = new List<ITextTypeWrapper>();
 
+        /// <summary>
+        /// The email
+        /// </summary>
         private readonly IList<string> email = new List<string>();
 
+        /// <summary>
+        /// The fax
+        /// </summary>
         private readonly IList<string> fax = new List<string>();
 
+        /// <summary>
+        /// The identifier
+        /// </summary>
         private readonly string id;
 
+        /// <summary>
+        /// The name
+        /// </summary>
         private readonly IList<ITextTypeWrapper> name = new List<ITextTypeWrapper>();
 
+        /// <summary>
+        /// The role
+        /// </summary>
         private readonly IList<ITextTypeWrapper> role = new List<ITextTypeWrapper>();
 
+        /// <summary>
+        /// The telephone
+        /// </summary>
         private readonly IList<string> telephone = new List<string>();
 
+        /// <summary>
+        /// The URI
+        /// </summary>
         private readonly IList<string> uri = new List<string>();
 
+        /// <summary>
+        /// The X400
+        /// </summary>
         private readonly IList<string> x400 = new List<string>();
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ContactCore"/> class.
+        /// </summary>
+        /// <param name="mutableBean">The mutable bean.</param>
         public ContactCore(IContactMutableObject mutableBean)
             : this(mutableBean, null)
         {
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ContactCore"/> class.
+        /// </summary>
+        /// <param name="mutableBean">The mutable bean.</param>
+        /// <param name="parent">The parent.</param>
         public ContactCore(IContactMutableObject mutableBean, ISdmxObject parent)
             : base(mutableBean, parent)
         {
@@ -98,9 +136,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ATTRIBUTES			   ////////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ContactCore"/> class.
+        /// </summary>
+        /// <param name="name">The name.</param>
+        /// <param name="role">The role.</param>
+        /// <param name="departments">The departments.</param>
+        /// <param name="email">The email.</param>
+        /// <param name="fax">The fax.</param>
+        /// <param name="telephone">The telephone.</param>
+        /// <param name="uri">The URI.</param>
+        /// <param name="x400">The X400.</param>
         public ContactCore(
             IList<ITextTypeWrapper> name, 
             IList<ITextTypeWrapper> role, 
@@ -153,9 +199,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM V2.1 SCHEMA			///////////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ContactCore"/> class.
+        /// </summary>
+        /// <param name="contactType">Type of the contact.</param>
         public ContactCore(ContactType contactType)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Contact), null)
         {
@@ -209,9 +256,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM V2.1 SCHEMA			///////////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ContactCore"/> class.
+        /// </summary>
+        /// <param name="contactType">Type of the contact.</param>
+        /// <param name="parent">The parent.</param>
         public ContactCore(Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.ContactType contactType, ISdmxObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Contact), parent)
         {
@@ -265,9 +314,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM V2.0 SCHEMA			///////////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ContactCore"/> class.
+        /// </summary>
+        /// <param name="contactType">Type of the contact.</param>
         public ContactCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.ContactType contactType)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Contact), null)
         {
@@ -333,9 +383,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM V1.0 SCHEMA			///////////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ContactCore"/> class.
+        /// </summary>
+        /// <param name="contactType">Type of the contact.</param>
         public ContactCore(Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.ContactType contactType)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Contact), null)
         {
@@ -389,6 +440,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the departments of the contact
+        /// </summary>
         public IList<ITextTypeWrapper> Departments
         {
             get
@@ -397,6 +451,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the email of the contact
+        /// </summary>
         public IList<string> Email
         {
             get
@@ -405,6 +462,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the fax of the contact
+        /// </summary>
         public IList<string> Fax
         {
             get
@@ -413,6 +473,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the id of the contact the id, or null if there is no id
+        /// </summary>
         public string Id
         {
             get
@@ -421,6 +484,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the names of the contact list of names, or an empty list if none exist
+        /// </summary>
         public IList<ITextTypeWrapper> Name
         {
             get
@@ -429,6 +495,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the roles of the contact
+        /// </summary>
         public IList<ITextTypeWrapper> Role
         {
             get
@@ -437,6 +506,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the telephone of the contact
+        /// </summary>
         public IList<string> Telephone
         {
             get
@@ -445,6 +517,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the uris of the contact
+        /// </summary>
         public IList<string> Uri
         {
             get
@@ -453,6 +528,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        /// <summary>
+        /// Gets X400 
+        /// </summary>
         public IList<string> X400
         {
             get
@@ -461,6 +539,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        /// <summary>
+        /// The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject">The sdmxObject.</param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <returns>
+        /// The <see cref="bool" /> equals.
+        /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             var contact = sdmxObject as IContact;
@@ -512,9 +598,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return false;
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES				 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////	
+        /// <summary>
+        /// The get composites internal.
+        /// </summary>
+        /// <returns>A set of SDMX objects</returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();
@@ -524,6 +611,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return composites;
         }
 
+        /// <summary>
+        /// Copies the text types.
+        /// </summary>
+        /// <param name="copyTo">The copy to.</param>
+        /// <param name="mutable">The mutable.</param>
         private void CopyTextTypes(IList<ITextTypeWrapper> copyTo, IList<ITextTypeWrapperMutableObject> mutable)
         {
             if (mutable != null)

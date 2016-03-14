@@ -85,13 +85,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
             this.AddItem(category);
         }
 
+        /// <summary>
+        /// Creates an item and adds it to the scheme
+        /// </summary>
+        /// <param name="id">The id to set</param>
+        /// <param name="name">The name to set in the 'en' lang</param>
+        /// <returns>
+        /// The created item
+        /// </returns>
         public override IReportingCategoryMutableObject CreateItem(string id, string name)
         {
-            IReportingCategoryMutableObject rcMut = new ReportingCategoryMutableCore();
-            rcMut.Id = id;
-            rcMut.AddName("en", name);
-            AddItem(rcMut);
-            return rcMut;
+            IReportingCategoryMutableObject mutableObject = new ReportingCategoryMutableCore();
+            mutableObject.Id = id;
+            mutableObject.AddName("en", name);
+            AddItem(mutableObject);
+            return mutableObject;
         }
     }
 }

@@ -122,8 +122,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             this._items.Add(item);
         }
 
+        /// <summary>
+        /// Creates an item and adds it to the scheme
+        /// </summary>
+        /// <param name="id">The id to set</param>
+        /// <param name="name">The name to set in the 'en' lang</param>
+        /// <returns>
+        /// The created item
+        /// </returns>
         public abstract TItemMutable CreateItem(string id, string name);
 
+        /// <summary>
+        /// Removes the item with the given id, if it exists.
+        /// </summary>
+        /// <param name="id">The unique identifier.</param>
+        /// <returns>
+        /// true if the item was successfully removed, false otherwise
+        /// </returns>
         public virtual bool RemoveItem(string id)
         {
             if (_items != null && id != null)
@@ -148,13 +163,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        ///     The set items.
+        /// The set items.
         /// </summary>
+        /// <param name="list">The list.</param>
         public virtual void SetItems(IList<TItemMutable> list)
         {
             this._items = list;
         }
-
-        /* @SuppressWarnings("rawtypes")*/
     }
 }

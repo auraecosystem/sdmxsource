@@ -29,10 +29,13 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
 
     /// <summary>
-    ///     AttributeSuperObject
+    ///     AttributeSuperObject class
     /// </summary>
     public class AttributeSuperObject : ComponentSuperObject, IAttributeSuperObject
     {
+        /// <summary>
+        /// The _attribute bean
+        /// </summary>
         private readonly IAttributeObject _attributeBean;
 
         /// <summary>
@@ -50,6 +53,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             _attributeBean = attributeBean;
         }
 
+        /// <summary>
+        /// Gets the assignmentStatus attribute indicates whether a
+        /// value must be provided for the attribute when sending documentation along with the data.
+        /// </summary>
         public string AssignmentStatus
         {
             get
@@ -58,6 +65,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the attachment group.
+        /// </summary>
         public string AttachmentGroup
         {
             get
@@ -66,6 +76,13 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the ATTRIBUTE_ATTACHMENT_LEVEL attribute indicating the level to which the attribute is attached in
+        /// time-series formats
+        /// (generic, compact, utility data formats).
+        /// Attributes with an attachment level of Group are only available if the data is organized in groups,
+        /// and should be used appropriately, as the values may not be communicated if the data is not grouped.
+        /// </summary>
         public AttributeAttachmentLevel AttachmentLevel
         {
             get
@@ -74,6 +91,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the built from.
+        /// </summary>
+        /// <value>
+        /// The built from.
+        /// </value>
         public IAttributeObject BuiltFrom
         {
             get
@@ -82,6 +105,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the dimension reference.
+        /// </summary>
         public IList<string> DimensionReferences
         {
             get
@@ -90,6 +116,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             }
         }
 
+        /// <summary>
+        /// Gets a value indicating whether the attribute is mandatory
+        /// </summary>
         public bool Mandatory
         {
             get
@@ -98,6 +127,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             }
         }
 
+        /// <summary>
+        /// Gets the primary measure reference.
+        /// </summary>
         public string PrimaryMeasureReference
         {
             get

@@ -69,11 +69,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         private readonly bool _orderAsc;
 
         /// <summary>
-        ///     Build from a REST query and a bean retrival manager
+        /// Initializes a new instance of the <see cref="DataQueryImpl"/> class.
         /// </summary>
-        /// <param name="dataQuery"></param>
-        /// <param name="retrievalManager"></param>
-        /// <exception cref="SdmxSemmanticException"></exception>
+        /// <param name="dataQuery">The data query.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <exception cref="SdmxNoResultsException">Data Flow could not be found for query :  + dataQuery.FlowRef
+        /// or
+        /// DSD could not be found for query :  + this.Dataflow.DataStructureRef</exception>
+        /// <exception cref="SdmxSemmanticException">Not enough key values in query, expecting
+        /// + this.DataStructure.GetDimensions(
+        /// SdmxStructureEnumType.Dimension,
+        /// SdmxStructureEnumType.MeasureDimension).Count +  got  + dataQuery.QueryList.Count</exception>
         public DataQueryImpl(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager)
         {
             this._lastUpdated = dataQuery.UpdatedAfter;
@@ -242,6 +248,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             ValidateQuery();
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataQueryImpl"/> class.
+        /// </summary>
+        /// <param name="dataStructure">The data structure.</param>
+        /// <param name="lastUpdated">The last updated.</param>
+        /// <param name="dataQueryDetail">The data query detail.</param>
+        /// <param name="maxObs">The maximum obs.</param>
+        /// <param name="orderAsc">if set to <c>true</c> [order asc].</param>
+        /// <param name="dataProviders">The data providers.</param>
+        /// <param name="dataflow">The dataflow.</param>
+        /// <param name="dimensionAtObservation">The dimension at observation.</param>
+        /// <param name="selections">The selections.</param>
+        /// <param name="dateFrom">The date from.</param>
+        /// <param name="dateTo">The date to.</param>
         public DataQueryImpl(
             IDataStructureObject dataStructure, 
             ISdmxDate lastUpdated, 
@@ -422,6 +442,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             ValidateQuery();
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataQueryImpl"/> class.
+        /// </summary>
+        /// <param name="dataStructure">The data structure.</param>
+        /// <param name="dataflow">The dataflow.</param>
+        /// <param name="dataQueryDetail">The data query detail.</param>
         private DataQueryImpl(
             IDataStructureObject dataStructure, 
             IDataflowObject dataflow, 
@@ -477,6 +503,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             }
         }
 
+        /// <summary>
+        /// Builds the empty query.
+        /// </summary>
+        /// <param name="dataStructure">The data structure.</param>
+        /// <param name="dataflow">The dataflow.</param>
+        /// <param name="dataQueryDetail">The data query detail.</param>
+        /// <returns>The data query.</returns>
         public static IDataQuery BuildEmptyQuery(
             IDataStructureObject dataStructure, 
             IDataflowObject dataflow, 
@@ -485,6 +518,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             return new DataQueryImpl(dataStructure, dataflow, dataQueryDetail);
         }
 
+        /// <summary>
+        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        /// </summary>
         public void Dispose()
         {
         }
@@ -540,6 +576,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             return sb.ToString();
         }
 
+        /// <summary>
+        /// Gets a set of strings which represent the component ids that are being queried on
+        /// </summary>
+        /// <returns>
+        /// The set of components
+        /// </returns>
         protected override ISet<string> GetQueryComponentIds()
         {
             ISet<string> returnSet = new HashSet<string>();

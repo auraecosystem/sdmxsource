@@ -124,6 +124,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
+        /// <summary>
+        /// Gets the reference to the content constraint, if there is one
+        /// This will search the Target.IReportedAttribute for any that contain a constraint reference, and will return null if
+        /// none do.
+        /// </summary>
         public ICrossReference TargetContentConstraintReference
         {
             get
@@ -140,6 +145,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
+        /// <summary>
+        /// Gets a list of data keys, will return an empty list if IsDatasetReference is false
+        /// This will search the Target.IReportedAttribute for any that contain data keys, and will return null if none do.
+        /// </summary>
         public IList<IDataKey> TargetDataKeys
         {
             get
@@ -156,6 +165,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
+        /// <summary>
+        /// Gets the id of the dataset this bean is referencing, returns null if this is not a dataset reference.
+        /// This will search the Target.ReportedAttribute for any that contain a dataset id, and will return null if none do.
+        /// <remarks>
+        /// This is to be used in conjunction with the IdentifiableReference which will return the data provider reference
+        /// </remarks>
+        /// </summary>
         public string TargetDatasetId
         {
             get
@@ -172,6 +188,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
+        /// <summary>
+        /// Gets null if there is no reference to an identifiable structure
+        /// This will search the Target.IReportedAttribute for any that contain a reportPeriod, and will return null if none
+        /// do.
+        /// </summary>
         public ICrossReference TargetIdentifiableReference
         {
             get
@@ -188,6 +209,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
+        /// <summary>
+        /// Gets the date for which this report is relevant
+        /// This will search the Target.IReportedAttribute for any that contain a report Period, and will return null if none
+        /// do.
+        /// </summary>
         public ISdmxDate TargetReportPeriod
         {
             get
@@ -204,6 +230,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
+        /// <summary>
+        /// Gets the targets that exist in the target object
+        /// </summary>
         public ISet<TargetType> Targets
         {
             get
@@ -218,9 +247,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
             }
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS							 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        /// <summary>
+        /// The deep equals.
+        /// </summary>
+        /// <param name="sdmxObject">The sdmxObject.</param>
+        /// <param name="includeFinalProperties">The include final properties flag.</param>
+        /// <returns>
+        /// The <see cref="bool" /> .
+        /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
             if (sdmxObject == null)
@@ -253,8 +287,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         }
 
         /// <summary>
-        ///     Gets the internal composites.
+        /// Gets the internal composites.
         /// </summary>
+        /// <returns>The set of SDMX objects</returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = new HashSet<ISdmxObject>();

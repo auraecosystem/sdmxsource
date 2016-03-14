@@ -27,16 +27,22 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
     using Org.Sdmxsource.Util;
+    using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     CodelistSuperObject
+    ///     CodelistSuperObject class
     /// </summary>
     public class CodelistSuperObject : MaintainableSuperObject, ICodelistSuperObject
     {
+        /// <summary>
+        /// The _log
+        /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(CodelistSuperObject));
 
+        /// <summary>
+        /// The _code value map
+        /// </summary>
         private readonly IDictionary<string, ICodeSuperObject> _codeValueMap =
             new Dictionary<string, ICodeSuperObject>();
 
@@ -91,10 +97,29 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             BuildCodeValueMap(Codes);
         }
 
+        /// <summary>
+        /// Gets the built from.
+        /// </summary>
+        /// <value>
+        /// The built from.
+        /// </value>
         public ICodelistObject BuiltFrom { get; private set; }
 
+        /// <summary>
+        /// Gets the codes in this codelist. As codes are hierarchical only the top level codes, with no parents, will be
+        /// returned.
+        /// </summary>
+        /// <value>
+        /// the codes in this codelist.
+        /// </value>
         public IList<ICodeSuperObject> Codes { get; private set; }
 
+        /// <summary>
+        /// Gets the composite objects that were used to build this object base.
+        /// </summary>
+        /// <value>
+        /// The composite objects.
+        /// </value>
         public ISet<IMaintainableObject> CompositeObjects
         {
             get
@@ -105,11 +130,22 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             }
         }
 
+        /// <summary>
+        /// Iterates through the code hierarchy and returns the ICodeSuperObject that has the same id as that supplied.
+        /// </summary>
+        /// <param name="id">the id of a ICodeSuperObject to search for.</param>
+        /// <returns>
+        /// the matching ICodeSuperObject or null if there was no match.
+        /// </returns>
         public ICodeSuperObject GetCodeByValue(string id)
         {
             return _codeValueMap[id];
         }
 
+        /// <summary>
+        /// Builds the code value map.
+        /// </summary>
+        /// <param name="codes">The codes.</param>
         private void BuildCodeValueMap(IList<ICodeSuperObject> codes)
         {
             foreach (var currentCode in codes)

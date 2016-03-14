@@ -27,7 +27,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     CodeSuperObject
+    ///     CodeSuperObject class
     /// </summary>
     public class CodeSuperObject : ItemSuperObject<ICodelistSuperObject>, ICodeSuperObject
     {
@@ -60,6 +60,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             this.Parent = parent;
         }
 
+        /// <summary>
+        /// Gets the object that was used to build this object base.
+        /// </summary>
         public ICode BuiltFrom
         {
             get
@@ -68,15 +71,40 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             }
         }
 
+        /// <summary>
+        /// Gets any children of this object.  If there are no children
+        /// then a <c>null</c> will be returned.
+        /// </summary>
+        /// <value>
+        /// child categories
+        /// </value>
         public IList<ICodeSuperObject> Children { get; private set; }
 
+        /// <summary>
+        /// Gets the parent Object of this object, a null object reference will be
+        /// returned if there is no parent
+        /// </summary>
         public ICodeSuperObject Parent { get; private set; }
 
+        /// <summary>
+        /// Gets <c>true</c> if this Object contains children,
+        /// if this is the case the method call <c>getChildren()</c> is
+        /// guaranteed to return a Set with length greater then 0.
+        /// </summary>
+        /// <returns>
+        /// true if this IHierarchical Object contains children
+        /// </returns>
         public bool HasChildren()
         {
             return this.Children != null && this.Children.Count > 0;
         }
 
+        /// <summary>
+        /// Gets <c>true</c> if this Object has a parent, false otherwise.
+        /// </summary>
+        /// <returns>
+        /// true if this Object has a parent
+        /// </returns>
         public bool HasParent()
         {
             return this.Parent != null;

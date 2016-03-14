@@ -32,7 +32,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     MetadataSetSuperObject
+    ///     MetadataSetSuperObject class
     /// </summary>
     public class MetadataSetSuperObject : SuperObject, IMetadataSetSuperObject
     {
@@ -197,6 +197,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
             }
         }
 
+        /// <summary>
+        /// Gets the reports.
+        /// </summary>
         public IList<IMetadataReportSuperObject> Reports
         {
             get
@@ -228,11 +231,11 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Metadata
         }
 
         /// <summary>
-        ///     Gets the report structure.
+        /// Gets the report structure.
         /// </summary>
-        /// <param name="currentMR">The current mr.</param>
+        /// <param name="currentMR">The current report.</param>
         /// <param name="reportStructures">The report structures.</param>
-        /// <returns></returns>
+        /// <returns>The report structure</returns>
         /// <exception cref="SdmxSemmanticException">Can not find reference to report structure with id  + currentMR.id</exception>
         private IReportStructure GetReportStructure(IMetadataReport currentMR, IList<IReportStructure> reportStructures)
         {

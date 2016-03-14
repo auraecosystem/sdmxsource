@@ -164,21 +164,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="HeaderImpl" /> class.
-        ///     Minimal Constructor
+        /// Initializes a new instance of the <see cref="HeaderImpl" /> class.
+        /// Minimal Constructor
         /// </summary>
-        /// <param name="id">
-        ///     Id string
-        /// </param>
-        /// <param name="prepared">
-        ///     DateTime parameter
-        /// </param>
-        /// <param name="receiver">
-        ///     Reciever list
-        /// </param>
-        /// <param name="sender">
-        ///     Sender list
-        /// </param>
+        /// <param name="id">Id string</param>
+        /// <param name="prepared">DateTime parameter</param>
+        /// <param name="reportingBegin">The reporting begin.</param>
+        /// <param name="reportingEnd">The reporting end.</param>
+        /// <param name="receiver">Reciever list</param>
+        /// <param name="sender">Sender list</param>
+        /// <param name="isTest">if set to <c>true</c> [is test].</param>
         public HeaderImpl(
             string id, 
             DateTime prepared, 
@@ -757,7 +752,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///     Gets the action.
+        /// Gets or sets the action.
         /// </summary>
         public virtual DatasetAction Action
         {
@@ -784,8 +779,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///     Gets the data provider reference.
+        /// Gets or sets the data provider reference.
         /// </summary>
+        /// <exception cref="SdmxSemmanticException">
+        /// Header.setDataProviderReference - structure type does not reference a data provider, it references a 
+        ///                             + value.TargetReference.StructureType
+        /// or
+        /// Header.setDataProviderReference - data provider reference incomplete
+        /// </exception>
         public virtual IStructureReference DataProviderReference
         {
             get
@@ -990,7 +991,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         }
 
         /// <summary>
-        ///     Gets a value indicating whether test.
+        ///     Gets or sets a value indicating whether test.
         /// </summary>
         public virtual bool Test
         {
@@ -1005,21 +1006,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             }
         }
 
+        /// <summary>
+        /// Adds a name to the list of names
+        /// </summary>
+        /// <param name="name">The name.</param>
         public void AddName(ITextTypeWrapper name)
         {
             this._name.Add(name);
         }
 
+        /// <summary>
+        /// Adds a receiver to the list of receivers
+        /// </summary>
+        /// <param name="recevier">The receiver.</param>
         public void AddReciever(IParty recevier)
         {
             this._receiver.Add(recevier);
         }
 
+        /// <summary>
+        /// Adds a source to the list of sources
+        /// </summary>
+        /// <param name="source">The source.</param>
         public void AddSource(ITextTypeWrapper source)
         {
             this._source.Add(source);
         }
 
+        /// <summary>
+        /// Adds a dataset structure reference to the list
+        /// </summary>
+        /// <param name="datasetStructureReference">The dataset structure reference.</param>
         public void AddStructure(IDatasetStructureReference datasetStructureReference)
         {
             this._structureReferences.Add(datasetStructureReference);

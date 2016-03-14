@@ -33,7 +33,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
+    /// DataStructureSuperObject class
     /// </summary>
+    /// <seealso cref="Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base.MaintainableSuperObject" />
     /// <seealso cref="MaintainableSuperObject" />
     /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure.IDataStructureSuperObject" />
     public class DataStructureSuperObject : MaintainableSuperObject, IDataStructureSuperObject
@@ -224,9 +226,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
                     }
                 }
 
-                foreach (var pmOb in _primaryMeasure.CompositeObjects)
+                foreach (var pmob in _primaryMeasure.CompositeObjects)
                 {
-                    returnSet.Add(pmOb);
+                    returnSet.Add(pmob);
                 }
 
                 return returnSet;
@@ -576,10 +578,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         }
 
         /// <summary>
-        ///     Gets the attribute.
+        /// Gets the attribute.
         /// </summary>
         /// <param name="type">The type.</param>
-        /// <returns></returns>
+        /// <returns>The list of attribute super objects</returns>
         private IList<IAttributeSuperObject> GetAttribute(AttributeAttachmentLevel type)
         {
             return _attributes.Where(currentAttribute => currentAttribute.AttachmentLevel.Equals(type)).ToList();

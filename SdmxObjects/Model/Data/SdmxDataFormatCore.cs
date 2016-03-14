@@ -26,12 +26,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     using Org.Sdmxsource.Sdmx.Api.Model.Data;
 
     /// <summary>
-    ///     TODO: Update summary.
+    /// The SDMX data format core
     /// </summary>
     public class SdmxDataFormatCore : IDataFormat
     {
+        /// <summary>
+        /// The _data type
+        /// </summary>
         private readonly DataType _dataType;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SdmxDataFormatCore"/> class.
+        /// </summary>
+        /// <param name="dataType">Type of the data.</param>
+        /// <exception cref="ArgumentException">Data Type can not be null for SdmxDataFormat</exception>
         public SdmxDataFormatCore(DataType dataType)
         {
             if (dataType == null)
@@ -42,14 +50,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             this._dataType = dataType;
         }
 
+        /// <summary>
+        /// Gets a string representation of the format, that can be used for auditing and debugging purposes.
+        /// <p />
+        /// This is expected to return a not null response.
+        /// </summary>
         public virtual string FormatAsString
         {
             get
             {
-                return ToString();
+                return this.ToString();
             }
         }
 
+        /// <summary>
+        /// Gets the sdmx data format that this interface is describing.
+        /// If this is not describing an SDMX message then this will return null and the implementation class will be expected
+        /// to expose additional methods to understand the data
+        /// </summary>
         public DataType SdmxDataFormat
         {
             get
@@ -58,9 +76,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
             }
         }
 
+        /// <summary>
+        /// Returns a <see cref="System.String" /> that represents this instance.
+        /// </summary>
+        /// <returns>
+        /// A <see cref="System.String" /> that represents this instance.
+        /// </returns>
         public override string ToString()
         {
-            return _dataType.ToString();
+            return this._dataType.ToString();
         }
     }
 }

@@ -197,6 +197,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
         }
 
+        /// <summary>
+        /// Returns the annotations with the given title, returns an empty Set is no annotations exist that have a type which
+        /// matches the given string
+        /// </summary>
+        /// <param name="title">The title.</param>
+        /// <returns>
+        /// A set of annotations
+        /// </returns>
         public ISet<IAnnotation> GetAnnotationsByTitle(string title)
         {
             ISet<IAnnotation> returnSet = new HashSet<IAnnotation>();
@@ -212,9 +220,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
+        /// Returns the annotations with the given type, returns an empty Set is no annotations exist that have a type which
+        /// matches the given string
         /// </summary>
-        /// <param name="type"> </param>
-        /// <returns> </returns>
+        /// <param name="type">The type.</param>
+        /// <returns>
+        /// A set of annotations
+        /// </returns>
         public ISet<IAnnotation> GetAnnotationsByType(string type)
         {
             ISet<IAnnotation> returnSet = new HashSet<IAnnotation>();
@@ -240,10 +252,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///     The deep equals internal.
+        /// The deep equals internal.
         /// </summary>
-        /// <param name="annotableObject"> The agencyScheme. </param>
-        /// <returns> The <see cref="bool" /> . </returns>
+        /// <param name="annotableObject">The agencyScheme.</param>
+        /// <param name="includeFinalProperties">if set to <c>true</c> [include final properties].</param>
+        /// <returns>
+        /// The <see cref="bool" /> .
+        /// </returns>
         protected internal bool DeepEqualsInternalAnnotable(
             IAnnotableObject annotableObject, 
             bool includeFinalProperties)
@@ -260,26 +275,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             return true;
         }
 
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////COMPOSITES								 //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////	
-
         /// <summary>
-        ///     The get composites internal.
+        /// The get composites internal.
         /// </summary>
+        /// <returns>The composites</returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
             this.AddToCompositeSet(annotations, composites);
             return composites;
         }
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////DEEP EQUALS                             //////////////////////////////////////////////////
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////BUILD FROM ITSELF, CREATES STUB OBJECT //////////////////////////////////////////////////
-        ///////////////////////////////////////////////////////////////////////////////////////////////////    
     }
 }

@@ -31,7 +31,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
 
     /// <summary>
-    ///     DimensionSuperObject
+    ///     DimensionSuperObject class
     /// </summary>
     public class DimensionSuperObject : ComponentSuperObject, IDimensionSuperObject
     {
@@ -41,6 +41,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         private readonly IDimension dimensionBean;
 
         /// <summary>
+        /// The hierarchical code list
         /// </summary>
         private readonly ISet<IHierarchicalCodelistSuperObject> hcls;
 
@@ -72,13 +73,13 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="DimensionSuperObject" /> class.
+        /// Initializes a new instance of the <see cref="DimensionSuperObject" /> class.
         /// </summary>
         /// <param name="dimension">The dimension.</param>
         /// <param name="codelist">The codelist.</param>
         /// <param name="concept">The concept.</param>
         /// <param name="hcls">The HCLS.</param>
-        /// <exception cref="SdmxSemmanticException"></exception>
+        /// <exception cref="SdmxSemmanticException">Semantic exception</exception>
         public DimensionSuperObject(
             IDimension dimension, 
             ICodelistSuperObject codelist, 

@@ -40,11 +40,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
     public class ContentConstraintAttachmentMutableCore : MutableCore, IConstraintAttachmentMutableObject
     {
         /// <summary>
-        ///     The _data or metadata set reference.
-        /// </summary>
-        private IDataAndMetadataSetMutableReference _dataOrMetadataSetReference;
-
-        /// <summary>
         ///     The _data sources.
         /// </summary>
         private readonly IList<IDataSourceMutableObject> _dataSources;
@@ -53,6 +48,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         ///     The _structure reference.
         /// </summary>
         private ISet<IStructureReference> _structureReference;
+
+        /// <summary>
+        ///     The _data or metadata set reference.
+        /// </summary>
+        private IDataAndMetadataSetMutableReference _dataOrMetadataSetReference;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ContentConstraintAttachmentMutableCore" /> class.
