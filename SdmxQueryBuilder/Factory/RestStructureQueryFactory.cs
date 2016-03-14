@@ -35,20 +35,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
     /// </summary>
     public class RestStructureQueryFactory : IStructureQueryFactory
     {
+        /// <summary>
+        /// The _structure query builder rest
+        /// </summary>
         private readonly StructureQueryBuilderRest _structureQueryBuilderRest = new StructureQueryBuilderRest();
 
         /// <summary>
-        ///     Returns a StructureQueryBuilder only if this factory understands the StructureQueryFormat.  If the format is
-        ///     unknown, null will be returned
+        /// Returns a StructureQueryBuilder only if this factory understands the StructureQueryFormat.  If the format is
+        /// unknown, null will be returned
         /// </summary>
         /// <typeparam name="T">generic type parameter</typeparam>
-        /// <param name="format">Format</param>
-        /// <returns>StructureQueryBuilder is this factory knows how to build this query format, or null if it doesn't</returns>
+        /// <param name="format">the format</param>
+        /// <returns>
+        /// StructureQueryBuilder is this factory knows how to build this query format, or null if it doesn't
+        /// </returns>
         public IStructureQueryBuilder<T> GetStructureQueryBuilder<T>(IStructureQueryFormat<T> format)
         {
             if (format is RestQueryFormat)
             {
-                return (IStructureQueryBuilder<T>)_structureQueryBuilderRest;
+                return (IStructureQueryBuilder<T>)this._structureQueryBuilderRest;
             }
 
             return null;

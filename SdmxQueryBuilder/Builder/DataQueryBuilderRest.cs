@@ -36,17 +36,20 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
     #endregion
 
     /// <summary>
-    ///     TODO
+    /// DataQueryBuilderRest class
     /// </summary>
     public class DataQueryBuilderRest : IDataQueryBuilder<string>
     {
         /// <summary>
-        ///     Get a string based DataQuery
+        /// Get a string based DataQuery
         /// </summary>
-        /// <param name="dataQuery">
-        ///     The data query
-        /// </param>
-        /// <returns></returns>
+        /// <param name="dataQuery">The data query</param>
+        /// <returns>the data query</returns>
+        /// <exception cref="ArgumentNullException">
+        /// dataQuery
+        /// or
+        /// dataQuery
+        /// </exception>
         public string BuildDataQuery(IDataQuery dataQuery)
         {
             if (dataQuery == null)
@@ -173,25 +176,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
             bool firstAppend = true;
             if (dataQuery.FirstNObservations != null && dataQuery.FirstNObservations != 0)
             {
-                AppendParam(firstAppend, "firstNObservations", dataQuery.FirstNObservations, sb);
+                this.AppendParam(firstAppend, "firstNObservations", dataQuery.FirstNObservations, sb);
                 firstAppend = false;
             }
 
             if (dataQuery.LastNObservations != null && dataQuery.LastNObservations != 0)
             {
-                AppendParam(firstAppend, "lastNObservations", dataQuery.LastNObservations, sb);
+                this.AppendParam(firstAppend, "lastNObservations", dataQuery.LastNObservations, sb);
                 firstAppend = false;
             }
 
             if (dataQuery.DataQueryDetail != null)
             {
-                AppendParam(firstAppend, "detail", dataQuery.DataQueryDetail.RestParam, sb);
+                this.AppendParam(firstAppend, "detail", dataQuery.DataQueryDetail.RestParam, sb);
                 firstAppend = false;
             }
 
             if (dateFrom != null)
             {
-                AppendParam(
+                this.AppendParam(
                     firstAppend, 
                     "startPeriod", 
                     DateUtil.FormatDate(dateFrom.Value, TimeFormatEnumType.Date), 
@@ -201,13 +204,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
 
             if (dateTo != null)
             {
-                AppendParam(firstAppend, "endPeriod", DateUtil.FormatDate(dateTo.Value, TimeFormatEnumType.Date), sb);
+                this.AppendParam(firstAppend, "endPeriod", DateUtil.FormatDate(dateTo.Value, TimeFormatEnumType.Date), sb);
                 firstAppend = false;
             }
 
             if (dataQuery.DimensionAtObservation != null)
             {
-                AppendParam(firstAppend, "dimensionAtObservation", dataQuery.DimensionAtObservation, sb);
+                this.AppendParam(firstAppend, "dimensionAtObservation", dataQuery.DimensionAtObservation, sb);
                 firstAppend = false;
             }
 
@@ -215,20 +218,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
         }
 
         /// <summary>
-        ///     Append param and value to stringbuilder
+        /// Append parameter and value to string builder
         /// </summary>
-        /// <param name="firstAppend">
-        ///     The first append
-        /// </param>
-        /// <param name="param">
-        ///     The param
-        /// </param>
-        /// <param name="value">
-        ///     The value
-        /// </param>
-        /// <param name="sb">
-        ///     The stringbuilder
-        /// </param>
+        /// <param name="firstAppend">The first append</param>
+        /// <param name="param">The parameter</param>
+        /// <param name="value">The value</param>
+        /// <param name="sb">The string builder</param>
         private void AppendParam(bool firstAppend, string param, object value, StringBuilder sb)
         {
             if (firstAppend)

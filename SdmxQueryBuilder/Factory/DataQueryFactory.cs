@@ -45,6 +45,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
         /// </summary>
         private const string UnknownId = "UNKNOWN";
 
+        /// <summary>
+        /// The _data query builder rest
+        /// </summary>
         private readonly DataQueryBuilderRest _dataQueryBuilderRest = new DataQueryBuilderRest();
 
         /// <summary>
@@ -71,23 +74,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Factory
         }
 
         /// <summary>
-        ///     Returns a DataQueryBuilder only if this factory understands the DataQueryFormat.  If the format is unknown, null
-        ///     will be returned
+        /// Returns a DataQueryBuilder only if this factory understands the DataQueryFormat.  If the format is unknown, null
+        /// will be returned
         /// </summary>
-        /// <typeparam name="T">
-        ///     Generic type parameter
-        /// </typeparam>
-        /// <param name="format">
-        ///     Format
-        /// </param>
+        /// <typeparam name="T">Generic type parameter</typeparam>
+        /// <param name="format">The Format</param>
         /// <returns>
-        ///     DataQueryBuilder is this factory knows how to build this query format, or null if it doesn't
+        /// DataQueryBuilder is this factory knows how to build this query format, or null if it doesn't
         /// </returns>
         public IDataQueryBuilder<T> GetDataQueryBuilder<T>(IDataQueryFormat<T> format)
         {
             if (format is RestQueryFormat)
             {
-                return (IDataQueryBuilder<T>)_dataQueryBuilderRest;
+                return (IDataQueryBuilder<T>)this._dataQueryBuilderRest;
             }
 
             if (format is QueryMessageV2Format)

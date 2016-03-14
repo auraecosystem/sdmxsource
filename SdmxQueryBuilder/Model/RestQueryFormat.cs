@@ -27,7 +27,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model
     #endregion
 
     /// <summary>
-    ///     TODO
+    ///     RestQueryFormat class
     /// </summary>
     public class RestQueryFormat : IStructureQueryFormat<string>, IDataQueryFormat<string>
     {

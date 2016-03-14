@@ -32,18 +32,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Manager
     #endregion
 
     /// <summary>
-    ///     TODO
+    /// DataQueryBuilderManager class
     /// </summary>
     public class DataQueryBuilderManager : IDataQueryBuilderManager
     {
+        /// <summary>
+        /// The _data data query factory
+        /// </summary>
         private readonly IDataQueryFactory[] _dataDataQueryFactory;
 
         /// <summary>
-        ///     Set the data query factory
+        /// Initializes a new instance of the <see cref="DataQueryBuilderManager"/> class.
         /// </summary>
-        /// <param name="dataQueryFactory">
-        ///     The data query factory
-        /// </param>
+        /// <param name="dataQueryFactory">The data query factory</param>
         public DataQueryBuilderManager(params IDataQueryFactory[] dataQueryFactory)
         {
             this._dataDataQueryFactory = ObjectUtil.ValidArray(dataQueryFactory)

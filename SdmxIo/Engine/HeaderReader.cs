@@ -645,21 +645,37 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 }
             }
 
+            /// <summary>
+            /// Adds a name to the list of names
+            /// </summary>
+            /// <param name="name">The name.</param>
             public void AddName(ITextTypeWrapper name)
             {
                 this._name.Add(name);
             }
 
+            /// <summary>
+            /// Adds a receiver to the list of receivers
+            /// </summary>
+            /// <param name="recevier">The receiver.</param>
             public void AddReciever(IParty recevier)
             {
                 this._receiver.Add(recevier);
             }
 
+            /// <summary>
+            /// Adds a source to the list of sources
+            /// </summary>
+            /// <param name="source">The source.</param>
             public void AddSource(ITextTypeWrapper source)
             {
                 this._source.Add(source);
             }
 
+            /// <summary>
+            /// Adds a dataset structure reference to the list
+            /// </summary>
+            /// <param name="datasetStructureReference">The dataset structure reference.</param>
             public void AddStructure(IDatasetStructureReference datasetStructureReference)
             {
                 this._structureReferences.Add(datasetStructureReference);

@@ -30,21 +30,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model
     #endregion
 
     /// <summary>
-    ///     TODO
+    /// SdmxDataQueryFormat class
     /// </summary>
     /// <typeparam name="T">
     ///     The type of the output
     /// </typeparam>
     public class SdmxDataQueryFormat<T> : IDataQueryFormat<T>
     {
+        /// <summary>
+        /// The _version
+        /// </summary>
         private readonly SdmxSchema _version;
 
         /// <summary>
-        ///     Creates SdmxData query format from a version
+        /// Initializes a new instance of the <see cref="SdmxDataQueryFormat{T}"/> class.
         /// </summary>
-        /// <param name="version">
-        ///     The version
-        /// </param>
+        /// <param name="version">The version</param>
+        /// <exception cref="ArgumentNullException">the version exception</exception>
         public SdmxDataQueryFormat(SdmxSchema version)
         {
             this._version = version;
@@ -62,7 +64,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Model
         {
             get
             {
-                return _version;
+                return this._version;
             }
         }
 

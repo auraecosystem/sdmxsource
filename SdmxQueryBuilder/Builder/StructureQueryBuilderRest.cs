@@ -33,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxQueryBuilder.Builder
     #endregion
 
     /// <summary>
-    ///     TODO
+    /// StructureQueryBuilderRest class
     /// </summary>
     public class StructureQueryBuilderRest : IStructureQueryBuilder<string>
     {
