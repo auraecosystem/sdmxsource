@@ -130,7 +130,6 @@
     <Compile Include="Sdmxsource\Sdmx\Api\Engine\ISchemaWriterEngine.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Engine\IStructureWriterEngine.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Engine\IWriterEngine.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Api\Exception\BaseCheckedException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\CrossReferenceException.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\IExceptionHandler.cs" />
     <Compile Include="Sdmxsource\Sdmx\Api\Exception\MaintainableObjectException.cs" />
