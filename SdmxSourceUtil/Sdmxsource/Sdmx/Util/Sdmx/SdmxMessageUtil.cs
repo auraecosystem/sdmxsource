@@ -502,6 +502,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             }
         }
 
+        /// <summary>
+        /// Parses the SDMX error message.
+        /// </summary>
+        /// <param name="dataLocation">The data location.</param>
+        /// <exception cref="SdmxNoResultsException">No results exception</exception>
+        /// <exception cref="SdmxNotImplementedException">Not implemented exception</exception>
+        /// <exception cref="SdmxSemmanticException">Semantic exception</exception>
+        /// <exception cref="SdmxUnauthorisedException">Unauthorized exception</exception>
+        /// <exception cref="SdmxServiceUnavailableException">service unavailable exeption</exception>
+        /// <exception cref="SdmxSyntaxException">Sintax exception</exception>
+        /// <exception cref="SdmxResponseSizeExceedsLimitException">Response Size Exceeds Limit Exception</exception>
+        /// <exception cref="SdmxResponseTooLargeException">Response Too Large Exception</exception>
+        /// <exception cref="SdmxInternalServerException">Internal Server Exception</exception>
+        /// <exception cref="SdmxException">General exception</exception>
         public static void ParseSdmxErrorMessage(IReadableDataLocation dataLocation)
         {
             using (var stream = dataLocation.InputStream)

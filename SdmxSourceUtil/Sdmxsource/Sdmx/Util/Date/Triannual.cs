@@ -55,8 +55,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         private readonly GesmesPeriod _noGesmes;
 
         /// <summary>
+        ///     Initializes a new instance of the <see cref="TriAnnual" /> class
         ///     Prevents a default instance of the <see cref="TriAnnual" /> class from being created.
-        ///     Initialize a new instance of the <see cref="TriAnnual" /> class
         /// </summary>
         public TriAnnual()
             : base(TimeFormatEnumType.ThirdOfYear)

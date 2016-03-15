@@ -20,6 +20,9 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Objects.Annotation
 {
+    /// <summary>
+    /// AnnotationConstant class
+    /// </summary>
     public static class AnnotationConstant
     {
         /// <summary>

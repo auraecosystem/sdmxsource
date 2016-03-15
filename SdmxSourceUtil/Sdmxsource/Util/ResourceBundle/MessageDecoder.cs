@@ -36,17 +36,23 @@ namespace Org.Sdmxsource.Util.ResourceBundle
     #endregion
 
     /// <summary>
-    ///     TODO
+    /// MessageDecoder class
     /// </summary>
     public class MessageDecoder : IMessageResolver
     {
         /// <summary>
-        ///     The _log
+        /// The _log
         /// </summary>
         private static readonly ILog _log = LogManager.GetLogger(typeof(MessageDecoder));
 
+        /// <summary>
+        /// The _loc
+        /// </summary>
         private static readonly CultureInfo _loc = new CultureInfo("en");
 
+        /// <summary>
+        /// The _message source
+        /// </summary>
         private static ResourceManager _messageSource;
 
         /// <summary>
@@ -60,8 +66,11 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         }
 
         /// <summary>
-        ///     The _messageSource
+        /// Gets the message source.
         /// </summary>
+        /// <value>
+        /// The message source.
+        /// </value>
         public static ResourceManager MessageSource
         {
             get
@@ -81,17 +90,11 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         }
 
         /// <summary>
-        ///     TODO
+        /// Decodes the message.
         /// </summary>
-        /// <param name="id">
-        ///     The id
-        /// </param>
-        /// <param name="args">
-        ///     The args
-        /// </param>
-        /// <returns>
-        ///     The message
-        /// </returns>
+        /// <param name="id">The identifier.</param>
+        /// <param name="args">The arguments.</param>
+        /// <returns>The decoded message</returns>
         public static string DecodeMessage(string id, params object[] args)
         {
             if (_messageSource == null)
@@ -103,37 +106,23 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         }
 
         /// <summary>
-        ///     TODO
+        /// Decodes the message default locale.
         /// </summary>
-        /// <param name="id">
-        ///     The id
-        /// </param>
-        /// <param name="args">
-        ///     The args
-        /// </param>
-        /// <returns>
-        ///     The message
-        /// </returns>
+        /// <param name="id">The identifier.</param>
+        /// <param name="args">The arguments.</param>
+        /// <returns>The decoded message</returns>
         public static string DecodeMessageDefaultLocale(string id, params object[] args)
         {
             return string.Format(GetString(id, _loc), args);
         }
 
         /// <summary>
-        ///     TODO
+        /// Decodes the message given locale.
         /// </summary>
-        /// <param name="id">
-        ///     The id
-        /// </param>
-        /// <param name="lang">
-        ///     The lang
-        /// </param>
-        /// <param name="args">
-        ///     The args
-        /// </param>
-        /// <returns>
-        ///     The message
-        /// </returns>
+        /// <param name="id">The identifier.</param>
+        /// <param name="lang">The language.</param>
+        /// <param name="args">The arguments.</param>
+        /// <returns>The decoded message</returns>
         public static string DecodeMessageGivenLocale(string id, string lang, params object[] args)
         {
             if (_messageSource == null)
@@ -146,19 +135,15 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         }
 
         /// <summary>
-        ///     TODO
+        /// Resolves the message against a resource which contains code-&gt;string mappings, inserting any args
+        /// where there are placeholders.  If there is no resource found, or no mapping could be found
+        /// for the messageCode, then the original messageCode will be returned.
         /// </summary>
-        /// <param name="messageCode">
-        ///     The message code
-        /// </param>
-        /// <param name="locale">
-        ///     The locale
-        /// </param>
-        /// <param name="args">
-        ///     The args
-        /// </param>
+        /// <param name="messageCode">The message Code.</param>
+        /// <param name="locale">- the locale to resolve the message in</param>
+        /// <param name="args">The args.</param>
         /// <returns>
-        ///     The message
+        /// the resolved message, or the original if could not be resolved
         /// </returns>
         public string ResolveMessage(string messageCode, CultureInfo locale, params object[] args)
         {

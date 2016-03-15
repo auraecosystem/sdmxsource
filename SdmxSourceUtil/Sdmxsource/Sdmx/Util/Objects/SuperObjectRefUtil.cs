@@ -57,40 +57,30 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
 
-    /**
-    * This class provides utility methods that can be performed on a MaintainableSuperBean
-    */
+    /// <summary>
+    /// SuperObjectRefUtil CLASS
+    /// </summary>
+    /// <typeparam name="T">generic type</typeparam>
     public class SuperObjectRefUtil<T>
         where T : IMaintainableSuperObject
     {
-        /**
-	 * For a set of maintainables, this method will return the maintainable that has the same agencyId, Id and version as the reference bean.
-	 * <p/>
-	 * If the ref bean does not have a agency id, id and then it will result in an error.  If version information is missing, then the latest version
-	 * will be assumed.
-	 * <p/>
-	 * This method will stop at the first match and return it, no checks are performed on the type of maintainables in the set.
-	 * <p/>
-	 * If no match is found null is returned.  
-	 *  
-	 * @param maintainables
-	 * @param ref
-	 * @return
-	 */
-
         /// <summary>
-        ///     Resolves the reference.
+        /// Resolves the reference.
         /// </summary>
+        /// <typeparam name="TV">The type of the v.</typeparam>
         /// <param name="maintainables">The maintainables.</param>
         /// <param name="bean">The bean.</param>
-        /// <returns></returns>
-        /// <exception cref="System.ArgumentException">
-        ///     Ref is null
-        ///     or
-        ///     Ref is mising AgencyId
-        ///     or
-        ///     Ref is mising Id
-        /// </exception>
+        /// <returns>The maintainable object</returns>
+        /// <exception cref="ArgumentException">Ref is null
+        /// or
+        /// Ref is mising AgencyId
+        /// or
+        /// Ref is mising Id</exception>
+        /// <exception cref="System.ArgumentException">Ref is null
+        /// or
+        /// Ref is mising AgencyId
+        /// or
+        /// Ref is mising Id</exception>
         public static IMaintainableSuperObject ResolveReference<TV>(
             IEnumerable<TV> maintainables, 
             IMaintainableRefObject bean) where TV : IMaintainableSuperObject
@@ -144,7 +134,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// </summary>
         /// <param name="maintainables">The maintainables.</param>
         /// <param name="bean">The bean.</param>
-        /// <returns></returns>
+        /// <returns>The set of references</returns>
         public ISet<T> ResolveReferences(IEnumerable<T> maintainables, IMaintainableRefObject bean)
         {
             var returnSet = new HashSet<T>();

@@ -302,8 +302,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             string version, 
             SdmxStructureEnumType targetStructureEnum, 
             params string[] identfiableIds)
-            : this(agencyId, maintainableId, version, SdmxStructureType.GetFromEnum(targetStructureEnum), identfiableIds
-                )
+            : this(agencyId, maintainableId, version, SdmxStructureType.GetFromEnum(targetStructureEnum), identfiableIds)
         {
         }
 
@@ -364,7 +363,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 
                 string concat = string.Empty;
 
-                foreach (string currentId in IdentifiableIds)
+                foreach (string currentId in this.IdentifiableIds)
                 {
                     returnString += concat + currentId;
                     concat = ".";
@@ -682,9 +681,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                     // If the AgencyId has the wildcard character then we will use Java's matches method to see if the value matches
                     // otherwise just use the equals method. Only use 'matches' when the wildcard is present to avoid any other side-effects
                     // of RegEx (e.g. the dot character)
-                    if (AgencyId.Contains("*"))
+                    if (this.AgencyId.Contains("*"))
                     {
-                        string y = Regex.Replace(AgencyId, "\\*", ".*");
+                        string y = Regex.Replace(this.AgencyId, "\\*", ".*");
                         if (!Regex.IsMatch(maintainableObject.AgencyId, y))
                         {
                             return null;
@@ -701,9 +700,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 
                 if (ObjectUtil.ValidString(this.MaintainableId))
                 {
-                    if (MaintainableId.Contains("*"))
+                    if (this.MaintainableId.Contains("*"))
                     {
-                        string y = Regex.Replace(MaintainableId, "\\*", ".*");
+                        string y = Regex.Replace(this.MaintainableId, "\\*", ".*");
                         if (!Regex.IsMatch(maintainableObject.Id, y))
                         {
                             return null;
@@ -720,9 +719,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 
                 if (ObjectUtil.ValidString(this.Version))
                 {
-                    if (!Version.Equals("*"))
+                    if (!this.Version.Equals("*"))
                     {
-                        if (!Version.Equals(maintainableObject.Version))
+                        if (!this.Version.Equals(maintainableObject.Version))
                         {
                             return null;
                         }
@@ -757,7 +756,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// </returns>
         public bool HasAgencyId()
         {
-            return ObjectUtil.ValidString(_agencyId);
+            return ObjectUtil.ValidString(this._agencyId);
         }
 
         /// <summary>
@@ -777,7 +776,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// </returns>
         public bool HasMaintainableId()
         {
-            return ObjectUtil.ValidString(_maintainableId);
+            return ObjectUtil.ValidString(this._maintainableId);
         }
 
         /// <summary>
@@ -806,7 +805,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// </returns>
         public bool HasVersion()
         {
-            return ObjectUtil.ValidString(_version);
+            return ObjectUtil.ValidString(this._version);
         }
 
         /// <summary>

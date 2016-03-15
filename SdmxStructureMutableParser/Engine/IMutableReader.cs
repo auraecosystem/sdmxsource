@@ -31,21 +31,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine
     public interface IMutableReader
     {
         /// <summary>
-        ///     Parses the reader opened against the stream containing the contents of a SDMX-ML Structure message or
-        ///     RegistryInterface structure contents and populates the given IMutableObjects object.
+        /// Parses the reader opened against the stream containing the contents of a SDMX-ML Structure message or
+        /// RegistryInterface structure contents and populates the given IMutableObjects object.
         /// </summary>
-        /// <exception cref="System.ArgumentNullException">
-        ///     <paramref name="reader" /> is null
-        /// </exception>
-        /// <exception cref="ParseException">
-        ///     SDMX structure message parsing error
-        /// </exception>
-        /// <param name="reader">
-        ///     The xml reader opened against the stream containing the structure contents
-        /// </param>
-        /// <param name="structure">
-        ///     The IMutableObjects object to populate
-        /// </param>
+        /// <param name="reader">The xml reader opened against the stream containing the structure contents</param>
+        /// <param name="structure">The IMutableObjects object to populate</param>
+        /// <returns>The read</returns>
+        /// <exception cref="System.ArgumentNullException"><paramref name="reader" /> is null</exception>
+        /// <exception cref="ParseException">SDMX structure message parsing error</exception>
         IMutableObjects Read(XmlReader reader, IMutableObjects structure);
     }
 }

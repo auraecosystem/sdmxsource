@@ -92,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             this._maintainableParent = maintainableParent;
             this._id = id;
 
-            Validate();
+            this.Validate();
         }
 
         /// <summary>
@@ -138,7 +138,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                 this._childReference = new IdentifiableRefObjetcImpl(this, idArr, 1, targetStructureEnumType);
             }
 
-            Validate();
+            this.Validate();
         }
 
         /// <summary>
@@ -171,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
                 this._childReference = new IdentifiableRefObjetcImpl(this, id, currentDepth, targetStructureEnumType);
             }
 
-            Validate();
+            this.Validate();
         }
 
         /// <summary>

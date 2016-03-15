@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
     #endregion
 
     /// <summary>
-    ///     TODO
+    ///  SuperObjects class
     /// </summary>
     public class SuperObjects : ISuperObjects
     {
@@ -401,39 +401,39 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             switch (maintainableObject.BuiltFrom.StructureType.EnumType)
             {
                 case SdmxStructureEnumType.CategoryScheme:
-                    AddCategoryScheme((ICategorySchemeSuperObject)maintainableObject);
+                    this.AddCategoryScheme((ICategorySchemeSuperObject)maintainableObject);
                     break;
 
                 case SdmxStructureEnumType.CodeList:
-                    AddCodelist((ICodelistSuperObject)maintainableObject);
+                    this.AddCodelist((ICodelistSuperObject)maintainableObject);
                     break;
 
                 case SdmxStructureEnumType.ConceptScheme:
-                    AddConceptScheme((IConceptSchemeSuperObject)maintainableObject);
+                    this.AddConceptScheme((IConceptSchemeSuperObject)maintainableObject);
                     break;
 
                 case SdmxStructureEnumType.Dataflow:
-                    AddDataflow((IDataflowSuperObject)maintainableObject);
+                    this.AddDataflow((IDataflowSuperObject)maintainableObject);
                     break;
 
                 case SdmxStructureEnumType.HierarchicalCodelist:
-                    AddHierarchicalCodelist((IHierarchicalCodelistSuperObject)maintainableObject);
+                    this.AddHierarchicalCodelist((IHierarchicalCodelistSuperObject)maintainableObject);
                     break;
 
                 case SdmxStructureEnumType.Dsd:
-                    AddDataStructure((IDataStructureSuperObject)maintainableObject);
+                    this.AddDataStructure((IDataStructureSuperObject)maintainableObject);
                     break;
 
                 case SdmxStructureEnumType.Process:
-                    AddProcess((IProcessSuperObject)maintainableObject);
+                    this.AddProcess((IProcessSuperObject)maintainableObject);
                     break;
 
                 case SdmxStructureEnumType.ProvisionAgreement:
-                    AddHierarchicalCodelist((IHierarchicalCodelistSuperObject)maintainableObject);
+                    this.AddHierarchicalCodelist((IHierarchicalCodelistSuperObject)maintainableObject);
                     break;
 
                 case SdmxStructureEnumType.Registration:
-                    AddRegistration((IRegistrationSuperObject)maintainableObject);
+                    this.AddRegistration((IRegistrationSuperObject)maintainableObject);
                     break;
 
                 default:
@@ -490,7 +490,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             foreach (IMaintainableSuperObject currentObjectBase in superObjects.AllMaintainables)
             {
-                AddMaintainable(currentObjectBase);
+                this.AddMaintainable(currentObjectBase);
             }
         }
 

@@ -39,7 +39,7 @@ namespace Estat.Sri.SdmxStructureMutableParser.Model
         }
 
         /// <summary>
-        ///     Gets  a value indicating whether the <see cref="IRegistryInfo.QueryStructureResponse" /> is set.
+        /// Gets a value indicating whether the <see cref="IRegistryInfo.QueryStructureResponse" /> is set.
         /// </summary>
         public bool HasQueryStructureResponse
         {

@@ -62,12 +62,17 @@ namespace Org.Sdmxsource.Util.Extensions
         }
 
         /// <summary>
+        /// Determines whether the specified items contains all.
         /// </summary>
-        /// <param name="collection"></param>
-        /// <param name="items"></param>
-        /// <typeparam name="T"></typeparam>
-        /// <returns></returns>
-        /// <exception cref="ArgumentNullException"></exception>
+        /// <typeparam name="T">Generic type</typeparam>
+        /// <param name="collection">The collection.</param>
+        /// <param name="items">The items.</param>
+        /// <returns>True if all</returns>
+        /// <exception cref="ArgumentNullException">
+        /// items;New collection cannot be null
+        /// or
+        /// collection;Parameter cannot be null
+        /// </exception>
         public static bool ContainsAll<T>(this ICollection<T> collection, IEnumerable<T> items)
         {
             if (items == null)

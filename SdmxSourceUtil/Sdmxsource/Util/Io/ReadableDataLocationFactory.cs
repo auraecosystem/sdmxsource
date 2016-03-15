@@ -26,53 +26,67 @@ namespace Org.Sdmxsource.Util.Io
     using Org.Sdmxsource.Sdmx.Api.Factory;
     using Org.Sdmxsource.Sdmx.Api.Util;
 
+    /// <summary>
+    /// ReadableDataLocationFactory class
+    /// </summary>
+    /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Factory.IReadableDataLocationFactory" />
     public class ReadableDataLocationFactory : IReadableDataLocationFactory
     {
         /// <summary>
-        ///     Create a readable data location from a String, this may represent a URI (file or URL)
+        /// Create a readable data location from a String, this may represent a URI (file or URL)
         /// </summary>
-        /// <param name="uriStr"></param>
-        /// <returns></returns>
+        /// <param name="uriStr">The URI string.</param>
+        /// <returns>
+        /// The readable data location
+        /// </returns>
         public IReadableDataLocation GetReadableDataLocation(string uriStr)
         {
             return new ReadableDataLocationTmp(uriStr);
         }
 
         /// <summary>
-        ///     Create a readable data location from a String, this may represent a URI (file or URL)
+        /// Create a readable data location from a String, this may represent a URI (file or URL)
         /// </summary>
-        /// <param name="bytes"></param>
-        /// <returns></returns>
+        /// <param name="bytes">The bytes.</param>
+        /// <returns>
+        /// The readable data location
+        /// </returns>
         public IReadableDataLocation GetReadableDataLocation(byte[] bytes)
         {
             return new MemoryReadableLocation(bytes);
         }
 
         /// <summary>
-        ///     Create a readable data location from a String, this may represent a URI (file or URL)
+        /// Create a readable data location from a String, this may represent a URI (file or URL)
         /// </summary>
-        /// <param name="file"></param>
-        /// <returns></returns>
+        /// <param name="file">The file.</param>
+        /// <returns>
+        /// The readable data location
+        /// </returns>
         public IReadableDataLocation GetReadableDataLocation(FileInfo file)
         {
             return new FileReadableDataLocation(file);
         }
 
         /// <summary>
-        ///     Create a readable data location from a String, this may represent a URI (file or URL)
+        /// Create a readable data location from a String, this may represent a URI (file or URL)
         /// </summary>
-        /// <param name="url"></param>
-        /// <returns></returns>
+        /// <param name="url">The URL.</param>
+        /// <returns>
+        /// The readable data location
+        /// </returns>
         public IReadableDataLocation GetReadableDataLocation(Uri url)
         {
             return new ReadableDataLocationTmp(url);
         }
 
         /// <summary>
-        ///     Create a readable data location from a String, this may represent a URI (file or URL)
+        /// Create a readable data location from a String, this may represent a URI (file or URL)
         /// </summary>
-        /// <param name="streamReader"></param>
-        /// <returns></returns>
+        /// <param name="streamReader">The stream reader.</param>
+        /// <returns>
+        /// The readable data location
+        /// </returns>
         public IReadableDataLocation GetReadableDataLocation(Stream streamReader)
         {
             return new ReadableDataLocationTmp(streamReader);

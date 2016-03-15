@@ -90,16 +90,12 @@ namespace Org.Sdmxsource.Util
         }
 
         /// <summary>
-        ///     Returns true if <paramref name="version1" /> has a higher version than <paramref name="version2" />
+        /// Returns true if <paramref name="version1" /> has a higher version than <paramref name="version2" />
         /// </summary>
-        /// <param name="version1">
-        ///     a String representing a valid SDMX version
-        /// </param>
-        /// <param name="version2">
-        ///     a String representing a valid SDMX version
-        /// </param>
+        /// <param name="version1">a String representing a valid SDMX version 1</param>
+        /// <param name="version2">a String representing a valid SDMX version 2</param>
         /// <returns>
-        ///     true if <paramref name="version1" /> has a higher version then <paramref name="version2" />
+        /// true if <paramref name="version1" /> has a higher version then <paramref name="version2" />
         /// </returns>
         public static bool IsHigherVersion(string version1, string version2)
         {

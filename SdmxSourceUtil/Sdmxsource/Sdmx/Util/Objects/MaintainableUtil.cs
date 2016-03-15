@@ -39,11 +39,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         where T : IMaintainableObject
     {
         /// <summary>
-        ///     Returns a collection keeping only the latest versions of each maintainable passed in.
-        ///     Note, the returned Set is a new Set, no changes are made to the passed in collection.
+        /// Filters the collection get latest.
         /// </summary>
-        /// <param name="maintianables"></param>
-        /// <returns></returns>
+        /// <param name="maintianables">The maintianables.</param>
+        /// <returns>The maintainables objects</returns>
         public static ISet<IMaintainableObject> FilterCollectionGetLatest(
             ICollection<IMaintainableObject> maintianables)
         {
@@ -161,23 +160,26 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        ///     For a set of maintainables, this method will return the maintainable that matches the parameters of the ref bean.
-        ///     <p />
-        ///     If the ref bean does not have a urn, then it will return the maintainable that has the same agency id, id and
-        ///     version
-        ///     as the ref bean.
-        ///     <p />
-        ///     If the ref bean does not have a urn OR agency id, id and version set then it will result in an error.
-        ///     <p />
-        ///     This method will stop at the first match and return it, no checks are performed on the type of maintainables in the
-        ///     set.
-        ///     <p />
-        ///     If no match is found null is returned.
+        /// For a set of maintainables, this method will return the maintainable that matches the parameters of the ref bean.
+        /// <p />
+        /// If the ref bean does not have a urn, then it will return the maintainable that has the same agency id, id and
+        /// version
+        /// as the ref bean.
+        /// <p />
+        /// If the ref bean does not have a urn OR agency id, id and version set then it will result in an error.
+        /// <p />
+        /// This method will stop at the first match and return it, no checks are performed on the type of maintainables in the
+        /// set.
+        /// <p />
+        /// If no match is found null is returned.
         /// </summary>
-        /// <typeparam name="TMaint"> Genric type param - IMaintainableObject </typeparam>
-        /// <param name="maintianables"> Collection of maintianables objects </param>
-        /// <param name="structureReference"> The structure reference object. </param>
-        /// <returns> The <see cref="IMaintainableObject" /> . </returns>
+        /// <param name="maintianables">Collection of maintianables objects</param>
+        /// <param name="structureReference">The structure reference object.</param>
+        /// <returns>
+        /// The <see cref="IMaintainableObject" /> .
+        /// </returns>
+        /// <exception cref="ArgumentNullException">the structure Reference exception</exception>
+        /// <exception cref="ArgumentException">Ref requires a URN or AgencyId, Maintainable Id and Version</exception>
         public static IMaintainableObject ResolveReference(
             ICollection<T> maintianables, 
             IStructureReference structureReference)

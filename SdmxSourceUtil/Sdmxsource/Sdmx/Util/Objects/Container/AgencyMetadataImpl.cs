@@ -465,9 +465,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        /// Sets the structure.
         /// </summary>
-        /// <param name="structureType"></param>
-        /// <param name="num"></param>
+        /// <param name="structureType">Type of the structure.</param>
+        /// <param name="num">The number.</param>
         public void SetStructure(SdmxStructureEnumType structureType, int num)
         {
             this._structureMap.Add(structureType, num);

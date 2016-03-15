@@ -478,14 +478,14 @@ namespace Org.Sdmxsource.Util.Io
         /// <summary>
         ///     returns an array of lines from the file
         /// </summary>
-        /// <param name="file">
+        /// <param name="f">
         ///     The a file.
         /// </param>
         /// <param name="charset">
         ///     The encoding type.
         /// </param>
         /// <returns>
-        ///     The <see cref="IList<string>"/> .
+        ///     The lines
         /// </returns>
         public static IList<string> GetAllLines(FileInfo f, Encoding charset)
         {

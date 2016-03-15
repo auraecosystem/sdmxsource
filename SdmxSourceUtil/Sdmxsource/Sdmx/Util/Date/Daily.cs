@@ -61,8 +61,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         private readonly GesmesPeriod _gesmesPeriod;
 
         /// <summary>
+        ///     Initializes a new instance of the <see cref="Daily" /> class
         ///     Prevents a default instance of the <see cref="Daily" /> class from being created.
-        ///     Initialize a new instance of the <see cref="Daily" /> class
         /// </summary>
         public Daily()
             : base(TimeFormatEnumType.Date)

@@ -212,21 +212,21 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         {
             string returnString = string.Empty;
             string concat = string.Empty;
-            if (_agencyId != null)
+            if (this._agencyId != null)
             {
-                returnString += "agency: " + _agencyId;
+                returnString += "agency: " + this._agencyId;
                 concat = ", ";
             }
 
-            if (_id != null)
+            if (this._id != null)
             {
-                returnString += concat + "id: " + _id;
+                returnString += concat + "id: " + this._id;
                 concat = ", ";
             }
 
-            if (_version != null)
+            if (this._version != null)
             {
-                returnString += concat + "version: " + _version;
+                returnString += concat + "version: " + this._version;
             }
 
             if (returnString.Length > 0)

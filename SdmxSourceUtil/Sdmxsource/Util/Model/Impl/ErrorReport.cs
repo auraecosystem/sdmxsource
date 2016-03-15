@@ -47,6 +47,11 @@ namespace Org.Sdmxsource.Util.Model.Impl
         private readonly List<string> errorMessage;
 
         /// <summary>
+        ///     The exception.
+        /// </summary>
+        private readonly Exception ex;
+
+        /// <summary>
         ///     The error messages as byte array.
         /// </summary>
         private IList<byte[]> errorMessagesAsByteArray;
@@ -55,11 +60,6 @@ namespace Org.Sdmxsource.Util.Model.Impl
         ///     The error type.
         /// </summary>
         private string errorType;
-
-        /// <summary>
-        ///     The exception.
-        /// </summary>
-        private readonly Exception ex;
 
         /// <summary>
         ///     The id.

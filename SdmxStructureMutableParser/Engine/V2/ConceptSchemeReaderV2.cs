@@ -48,15 +48,14 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        ///     Handles the Structure top level elements
-        ///     This includes Concept Scheme
+        /// Handles the Structure top level elements
+        /// This includes Concept Scheme
         /// </summary>
-        /// <param name="parent">
-        ///     The parent <see cref="IMutableObjects" />
-        /// </param>
-        /// <param name="localName">
-        ///     The name of the current xml element
-        /// </param>
+        /// <param name="parent">The parent <see cref="IMutableObjects" /></param>
+        /// <param name="localName">The name of the current xml element</param>
+        /// <returns>
+        /// The <see cref="ElementActions" />.
+        /// </returns>
         protected override ElementActions HandleTopLevel(IMutableObjects parent, object localName)
         {
             ElementActions actions = null;
@@ -72,14 +71,11 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        ///     Handles the ConceptScheme element child elements
+        /// Handles the ConceptScheme element child elements
         /// </summary>
-        /// <param name="parent">
-        ///     The parent IConceptSchemeMutableObject object
-        /// </param>
-        /// <param name="localName">
-        ///     The name of the current xml element
-        /// </param>
+        /// <param name="parent">The parent IConceptSchemeMutableObject object</param>
+        /// <param name="localName">The name of the current xml element</param>
+        /// <returns>The child element</returns>
         private ElementActions HandleChildElements(IConceptSchemeMutableObject parent, object localName)
         {
             ElementActions actions = null;
@@ -127,14 +123,11 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
         }
 
         /// <summary>
-        ///     Handles the Concept element child elements
+        /// Handles the Concept element child elements
         /// </summary>
-        /// <param name="parent">
-        ///     The parent IConceptMutableObject object
-        /// </param>
-        /// <param name="localName">
-        ///     The name of the current xml element
-        /// </param>
+        /// <param name="parent">The parent IConceptMutableObject object</param>
+        /// <param name="localName">The name of the current xml element</param>
+        /// <returns>The child element</returns>
         private ElementActions HandleChildElements(IConceptMutableObject parent, object localName)
         {
             if (NameTableCache.IsElement(localName, ElementNameTable.TextFormat))
@@ -149,24 +142,5 @@ namespace Estat.Sri.SdmxStructureMutableParser.Engine.V2
 
             return null;
         }
-
-        //////private void InitializeTypeSwitch()
-        ///////// </summary>
-        /////////     Initialize handlers based on parent type for Elements and element text
-
-        ///////// <summary>
-        //////{
-        //////    // add element text handlers
-        //////    this.AddHandleText<IAnnotationMutableObject>(this.HandleTextChildElement);
-        //////    this.AddHandleText<INameableMutableObject>(
-        //////        (parent, localName) => this.HandleCommonTextChildElement(parent, localName));
-
-        //////    // add element handlers
-        //////    this.AddHandleElement<IConceptMutableObject>(this.HandleChildElements);
-        //////    this.AddHandleElement<IConceptSchemeMutableObject>(this.HandleChildElements);
-        //////    this.AddHandleElement<IMutableObjects>(this.HandleTopLevel);
-        //////    this.AddHandleElement<ICollection<IAnnotationMutableObject>>(HandleChildElements);
-        //////    this.AddHandleElement<IdentifiableMutableCore>(HandleChildElements); // super type move last
-        //////}
     }
 }

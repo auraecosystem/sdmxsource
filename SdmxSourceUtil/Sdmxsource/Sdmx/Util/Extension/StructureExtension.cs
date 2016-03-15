@@ -30,9 +30,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Extension
     public static class StructureExtension
     {
         /// <summary>
-        ///     Changes the stars <c>*</c>  to null.
+        /// Changes the stars <c>*</c>  to null.
         /// </summary>
         /// <param name="reference">The reference.</param>
+        /// <returns>the structure reference</returns>
         public static IStructureReference ChangeStarsToNull(this IStructureReference reference)
         {
             if (reference == null)

@@ -228,9 +228,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="SdmxObjectsImpl"/> class.
         /// </summary>
-        /// <param name="header"></param>
-        /// <param name="action"></param>
+        /// <param name="header">The header.</param>
+        /// <param name="action">The action.</param>
         public SdmxObjectsImpl(IHeader header, DatasetAction action)
             : this()
         {
@@ -292,7 +293,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        ///     Gets and sets the action.
+        ///     Gets or sets the action.
         /// </summary>
         public DatasetAction Action
         {
@@ -479,7 +480,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(_agencySchemes);
+                return ObjectUtil.ValidCollection(this._agencySchemes);
             }
         }
 
@@ -490,7 +491,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(_attachmentConstraints);
+                return ObjectUtil.ValidCollection(this._attachmentConstraints);
             }
         }
 
@@ -501,7 +502,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(_categorisation);
+                return ObjectUtil.ValidCollection(this._categorisation);
             }
         }
 
@@ -512,7 +513,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(_categorySchemes);
+                return ObjectUtil.ValidCollection(this._categorySchemes);
             }
         }
 
@@ -523,7 +524,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(_codelists);
+                return ObjectUtil.ValidCollection(this._codelists);
             }
         }
 
@@ -534,7 +535,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(_conceptSchemes);
+                return ObjectUtil.ValidCollection(this._conceptSchemes);
             }
         }
 
@@ -545,7 +546,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(_contentConstraints);
+                return ObjectUtil.ValidCollection(this._contentConstraints);
             }
         }
 
@@ -556,7 +557,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(_dataConsumerSchemes);
+                return ObjectUtil.ValidCollection(this._dataConsumerSchemes);
             }
         }
 
@@ -567,7 +568,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(_dataflows);
+                return ObjectUtil.ValidCollection(this._dataflows);
             }
         }
 
@@ -578,7 +579,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(_dataProviderSchemes);
+                return ObjectUtil.ValidCollection(this._dataProviderSchemes);
             }
         }
 
@@ -589,7 +590,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(_dataStructures);
+                return ObjectUtil.ValidCollection(this._dataStructures);
             }
         }
 
@@ -600,7 +601,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(_hcls);
+                return ObjectUtil.ValidCollection(this._hcls);
             }
         }
 
@@ -611,7 +612,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(_metadataflows);
+                return ObjectUtil.ValidCollection(this._metadataflows);
             }
         }
 
@@ -622,7 +623,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(_metadataStructures);
+                return ObjectUtil.ValidCollection(this._metadataStructures);
             }
         }
 
@@ -633,7 +634,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(_organisationUnitSchemes);
+                return ObjectUtil.ValidCollection(this._organisationUnitSchemes);
             }
         }
 
@@ -644,7 +645,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(_processes);
+                return ObjectUtil.ValidCollection(this._processes);
             }
         }
 
@@ -655,7 +656,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(_provisionAgreement);
+                return ObjectUtil.ValidCollection(this._provisionAgreement);
             }
         }
 
@@ -666,7 +667,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(_reportingTaxonomy);
+                return ObjectUtil.ValidCollection(this._reportingTaxonomy);
             }
         }
 
@@ -677,7 +678,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         {
             get
             {
-                return ObjectUtil.ValidCollection(_structureSet);
+                return ObjectUtil.ValidCollection(this._structureSet);
             }
         }
 
@@ -709,7 +710,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        ///     Get the Id
+        ///     Gets the Id
         /// </summary>
         public string Id
         {
@@ -1395,7 +1396,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public IAgencyScheme GetAgenciesScheme(string agencyId)
         {
-            foreach (IAgencyScheme acyScheme in _agencySchemes)
+            foreach (IAgencyScheme acyScheme in this._agencySchemes)
             {
                 if (acyScheme.AgencyId.Equals(agencyId))
                 {
@@ -1642,7 +1643,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public IDataConsumerScheme GetDataConsumerScheme(string agencyId)
         {
-            foreach (IDataConsumerScheme scheme in _dataConsumerSchemes)
+            foreach (IDataConsumerScheme scheme in this._dataConsumerSchemes)
             {
                 if (scheme.AgencyId.Equals(agencyId))
                 {
@@ -1712,7 +1713,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </returns>
         public IDataProviderScheme GetDataProviderScheme(string agencyId)
         {
-            foreach (IDataProviderScheme scheme in _dataProviderSchemes)
+            foreach (IDataProviderScheme scheme in this._dataProviderSchemes)
             {
                 if (scheme.AgencyId.Equals(agencyId))
                 {

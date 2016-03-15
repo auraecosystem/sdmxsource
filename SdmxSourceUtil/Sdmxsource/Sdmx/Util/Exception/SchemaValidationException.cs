@@ -41,6 +41,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         /// </summary>
         private const long SerialVersionUid = 1L;
 
+        /// <summary>
+        /// The _validation errors
+        /// </summary>
         private readonly IList<string> _validationErrors = new List<string>();
 
         /// <summary>

@@ -32,77 +32,76 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
     #endregion
 
-    /*
-     * Class provided to perform date operations 
-     */
-    // TODO: Timezone + UTC
     /// <summary>
     ///     The date util.
     /// </summary>
     public class DateUtil
     {
         /// <summary>
-        ///     The xml date pattern string.
+        ///     The XML date pattern string.
         /// </summary>
         private const string XMLDatePatternString =
             "^[0-9][0-9][0-9][0-9]-" + "((01|03|05|07|08|10|12)-((0[1-9])|(1[0-9])|(2[0-9])|3[0-1])"
             + "|02-((0[1-9])|(1[0-9])|(2[0-9]))" + "|(04|06|09|11)-((0[1-9])|(1[0-9])|(2[0-9])|30))";
 
+        /// <summary>
+        /// The XML hour pattern string
+        /// </summary>
         private const string XMLHourPatternString = "([0-1][0-9]|2[0-3])";
 
         /// <summary>
-        ///     The xml time pattern string.
+        ///     The XML time pattern string.
         /// </summary>
         private const string XMLTimePatternString =
             XMLHourPatternString + ":([0-5][0-9])(:[0-5][0-9])?(.[0-9]*)?(Z|((\\+|-)([0-1][0-9]|2[0-3]):([0-5][0-9])))?";
 
         /// <summary>
-        ///     The _xml daily pattern.
+        ///     The XML daily pattern.
         /// </summary>
         private static readonly Regex _xmlDailyPattern = new Regex(XMLDatePatternString + "$", RegexOptions.Compiled);
 
         /// <summary>
-        ///     The xml hourly pattern.
+        ///     The XML hourly pattern.
         /// </summary>
         private static readonly Regex _xmlHourlyPattern =
             new Regex(XMLDatePatternString + "T" + XMLHourPatternString + "$", RegexOptions.Compiled);
 
         /// <summary>
-        ///     The xml minutely pattern.
+        ///     The XML minutely pattern.
         /// </summary>
         private static readonly Regex _xmlMinutelyPattern =
             new Regex(XMLDatePatternString + "T" + XMLTimePatternString + "$", RegexOptions.Compiled);
 
         /// <summary>
-        ///     The _xml monthly pattern.
+        ///     The XML monthly pattern.
         /// </summary>
         private static readonly Regex _xmlMonthlyPattern = new Regex(
             "^[0-9][0-9][0-9][0-9]-(0[1-9]|1[0-2])$", 
             RegexOptions.Compiled);
 
         /// <summary>
-        ///     The _xml quarterly pattern.
+        ///     The XML quarterly pattern.
         /// </summary>
         private static readonly Regex _xmlQuarterlyPattern = new Regex(
             "^[0-9][0-9][0-9][0-9]-Q[1-4]$", 
             RegexOptions.Compiled);
 
         /// <summary>
-        ///     The _xml semi annual pattern.
+        ///     The XML semi annual pattern.
         /// </summary>
         private static readonly Regex _xmlSemiAnnualPattern = new Regex(
             "^[0-9][0-9][0-9][0-9]-B[1-2]$", 
             RegexOptions.Compiled);
 
         /// <summary>
-        ///     The _xml weekly pattern.
+        ///     The XML weekly pattern.
         /// </summary>
         private static readonly Regex _xmlWeeklyPattern = new Regex(
             "^[0-9][0-9][0-9][0-9]-W([1-9]|[1-4][0-9]|5[0-3])$", 
             RegexOptions.Compiled);
 
         /// <summary>
-        ///     The _xml yearly pattern.
+        ///     The XML yearly pattern.
         /// </summary>
         private static readonly Regex _xmlYearlyPattern = new Regex("^[0-9][0-9][0-9][0-9]$", RegexOptions.Compiled);
 
@@ -608,11 +607,11 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        ///     Moves to end of the specified period.
+        /// Moves to end of the specified period.
         /// </summary>
         /// <param name="date">The date.</param>
         /// <param name="timeFormat">The time format.</param>
-        /// <returns></returns>
+        /// <returns>the date at the end</returns>
         public static DateTime MoveToEndofPeriod(DateTime date, TimeFormat timeFormat)
         {
             string dateAsString = FormatDate(date, timeFormat);

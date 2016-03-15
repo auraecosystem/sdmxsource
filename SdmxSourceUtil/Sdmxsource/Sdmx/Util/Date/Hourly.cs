@@ -71,7 +71,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         private readonly GesmesPeriod _gesmesPeriod;
 
         /// <summary>
-        ///     Prevents a default instance of the <see cref="Hourly" /> class from being created.
+        /// Initializes a new instance of the <see cref="Hourly"/> class.
+        /// Prevents a default instance of the <see cref="Hourly" /> class from being created.
         /// </summary>
         public Hourly()
             : base(TimeFormatEnumType.Hour)
