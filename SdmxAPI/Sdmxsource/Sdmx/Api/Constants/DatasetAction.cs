@@ -70,7 +70,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <summary>
         ///     The _instances.
         /// </summary>
-        private static readonly Dictionary<DatasetActionEnumType, DatasetAction> Instances =
+        private static readonly Dictionary<DatasetActionEnumType, DatasetAction> _instances =
             new Dictionary<DatasetActionEnumType, DatasetAction>
                 {
                     {
@@ -122,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         {
             get
             {
-                return Instances.Values;
+                return _instances.Values;
             }
         }
 
@@ -146,6 +146,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <returns>
         ///     The <see cref="DatasetAction" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="action"/> is <see langword="null" />.</exception>
+        /// <exception cref="ArgumentException">Unknown dataset action.</exception>
         public static DatasetAction GetAction(string action)
         {
             if (action == null)
@@ -191,7 +193,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         public static DatasetAction GetFromEnum(DatasetActionEnumType enumType)
         {
             DatasetAction output;
-            if (Instances.TryGetValue(enumType, out output))
+            if (_instances.TryGetValue(enumType, out output))
             {
                 return output;
             }
@@ -209,6 +211,25 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         public static implicit operator DatasetAction(DatasetActionEnumType enumType)
         {
             return GetFromEnum(enumType);
+        }
+
+        /// <summary>
+        /// From the <see cref="DatasetActionEnumType"/>
+        /// </summary>
+        /// <param name="enumType">The <see cref="DatasetActionEnumType"/>.</param>
+        /// <returns>The <see cref="DatasetAction"/>.</returns>
+        public static DatasetAction FromDatasetActionEnumType(DatasetActionEnumType enumType)
+        {
+            return GetFromEnum(enumType);
+        }
+
+        /// <summary>
+        /// To the <see cref="DatasetActionEnumType"/>.
+        /// </summary>
+        /// <returns>The <see cref="DatasetActionEnumType"/>.</returns>
+        public DatasetActionEnumType ToDatasetActionEnumType()
+        {
+            return this.EnumType;
         }
     }
 }
