@@ -1,21 +1,24 @@
 // -----------------------------------------------------------------------
 // <copyright file="AnnotationObjectCore.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
@@ -374,11 +377,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// Determines whether the specified <see cref="System.Object" />, is equal to this instance.
+        ///     Determines whether the specified <see cref="System.Object" />, is equal to this instance.
         /// </summary>
         /// <param name="obj">The <see cref="System.Object" /> to compare with this instance.</param>
         /// <returns>
-        ///   <c>true</c> if the specified <see cref="System.Object" /> is equal to this instance; otherwise, <c>false</c>.
+        ///     <c>true</c> if the specified <see cref="System.Object" /> is equal to this instance; otherwise, <c>false</c>.
         /// </returns>
         public override bool Equals(object obj)
         {
@@ -401,10 +404,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// Returns a hash code for this instance.
+        ///     Returns a hash code for this instance.
         /// </summary>
         /// <returns>
-        /// A hash code for this instance, suitable for use in hashing algorithms and data structures like a hash table. 
+        ///     A hash code for this instance, suitable for use in hashing algorithms and data structures like a hash table.
         /// </returns>
         public override int GetHashCode()
         {
@@ -425,10 +428,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// Returns a <see cref="System.String" /> that represents this instance.
+        ///     Returns a <see cref="System.String" /> that represents this instance.
         /// </summary>
         /// <returns>
-        /// A <see cref="System.String" /> that represents this instance.
+        ///     A <see cref="System.String" /> that represents this instance.
         /// </returns>
         public override string ToString()
         {
@@ -441,7 +444,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// The equals.
+        ///     The equals.
         /// </summary>
         /// <param name="other">The annotationObject.</param>
         /// <returns>True if equals</returns>
@@ -482,7 +485,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        /// The get composites internal.
+        ///     The get composites internal.
         /// </summary>
         /// <returns>set of composites</returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()

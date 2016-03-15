@@ -1,21 +1,24 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="SdmxStructureFormat.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
@@ -26,17 +29,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
     using Org.Sdmxsource.Sdmx.Api.Model.Format;
 
     /// <summary>
-    /// SdmxStructureFormat class
+    ///     SdmxStructureFormat class
     /// </summary>
     public class SdmxStructureFormat : IStructureFormat
     {
         /// <summary>
-        /// The _structure format
+        ///     The _structure format
         /// </summary>
         private readonly StructureOutputFormat _structureFormat;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxStructureFormat"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxStructureFormat" /> class.
         /// </summary>
         /// <param name="structureFormat">The structure format.</param>
         /// <exception cref="ArgumentException">STRUCTURE_OUTPUT_FORMAT can not be null</exception>
@@ -51,9 +54,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         }
 
         /// <summary>
-        /// Gets a string representation of the format, that can be used for auditing and debugging purposes.
-        /// <p />
-        /// This is expected to return a not null response.
+        ///     Gets a string representation of the format, that can be used for auditing and debugging purposes.
+        ///     <p />
+        ///     This is expected to return a not null response.
         /// </summary>
         public string FormatAsString
         {
@@ -64,10 +67,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         }
 
         /// <summary>
-        /// Gets the SDMX Structure Output Type that this interface is describing.
-        /// If this is not describing an SDMX message then this will return null and the implementation class will be expected
-        /// to expose additional methods
-        /// to describe the output format
+        ///     Gets the SDMX Structure Output Type that this interface is describing.
+        ///     If this is not describing an SDMX message then this will return null and the implementation class will be expected
+        ///     to expose additional methods
+        ///     to describe the output format
         /// </summary>
         public StructureOutputFormat SdmxOutputFormat
         {
@@ -78,10 +81,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model
         }
 
         /// <summary>
-        /// Returns a <see cref="System.String" /> that represents this instance.
+        ///     Returns a <see cref="System.String" /> that represents this instance.
         /// </summary>
         /// <returns>
-        /// A <see cref="System.String" /> that represents this instance.
+        ///     A <see cref="System.String" /> that represents this instance.
         /// </returns>
         public override string ToString()
         {

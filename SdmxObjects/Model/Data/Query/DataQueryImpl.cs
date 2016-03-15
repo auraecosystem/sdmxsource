@@ -1,21 +1,24 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataQueryImpl.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
@@ -69,17 +72,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         private readonly bool _orderAsc;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataQueryImpl"/> class.
+        ///     Initializes a new instance of the <see cref="DataQueryImpl" /> class.
         /// </summary>
         /// <param name="dataQuery">The data query.</param>
         /// <param name="retrievalManager">The retrieval manager.</param>
-        /// <exception cref="SdmxNoResultsException">Data Flow could not be found for query :  + dataQuery.FlowRef
-        /// or
-        /// DSD could not be found for query :  + this.Dataflow.DataStructureRef</exception>
-        /// <exception cref="SdmxSemmanticException">Not enough key values in query, expecting
-        /// + this.DataStructure.GetDimensions(
-        /// SdmxStructureEnumType.Dimension,
-        /// SdmxStructureEnumType.MeasureDimension).Count +  got  + dataQuery.QueryList.Count</exception>
+        /// <exception cref="SdmxNoResultsException">
+        ///     Data Flow could not be found for query :  + dataQuery.FlowRef
+        ///     or
+        ///     DSD could not be found for query :  + this.Dataflow.DataStructureRef
+        /// </exception>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Not enough key values in query, expecting
+        ///     + this.DataStructure.GetDimensions(
+        ///     SdmxStructureEnumType.Dimension,
+        ///     SdmxStructureEnumType.MeasureDimension).Count +  got  + dataQuery.QueryList.Count
+        /// </exception>
         public DataQueryImpl(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager)
         {
             this._lastUpdated = dataQuery.UpdatedAfter;
@@ -129,11 +136,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
             if (dataQuery.QueryList.Count > 0)
             {
                 int i = 0;
-                foreach (
-                    IDimension dimension in
-                        this.DataStructure.GetDimensions(
-                            SdmxStructureEnumType.Dimension, 
-                            SdmxStructureEnumType.MeasureDimension).OrderBy(dimension => dimension.Position))
+                foreach (IDimension dimension in
+                    this.DataStructure.GetDimensions(
+                        SdmxStructureEnumType.Dimension, 
+                        SdmxStructureEnumType.MeasureDimension).OrderBy(dimension => dimension.Position))
                 {
                     if (dataQuery.QueryList.Count <= i)
                     {
@@ -249,7 +255,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataQueryImpl"/> class.
+        ///     Initializes a new instance of the <see cref="DataQueryImpl" /> class.
         /// </summary>
         /// <param name="dataStructure">The data structure.</param>
         /// <param name="lastUpdated">The last updated.</param>
@@ -443,7 +449,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataQueryImpl"/> class.
+        ///     Initializes a new instance of the <see cref="DataQueryImpl" /> class.
         /// </summary>
         /// <param name="dataStructure">The data structure.</param>
         /// <param name="dataflow">The dataflow.</param>
@@ -504,7 +510,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        /// Builds the empty query.
+        ///     Builds the empty query.
         /// </summary>
         /// <param name="dataStructure">The data structure.</param>
         /// <param name="dataflow">The dataflow.</param>
@@ -519,7 +525,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
         /// </summary>
         public void Dispose()
         {
@@ -577,10 +583,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        /// Gets a set of strings which represent the component ids that are being queried on
+        ///     Gets a set of strings which represent the component ids that are being queried on
         /// </summary>
         /// <returns>
-        /// The set of components
+        ///     The set of components
         /// </returns>
         protected override ISet<string> GetQueryComponentIds()
         {

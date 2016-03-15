@@ -1,21 +1,24 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="ComplexDataQuerySelectionImpl.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
@@ -31,23 +34,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
     using Org.Sdmxsource.Util;
 
     /// <summary>
-    /// The complex data query selection class
+    ///     The complex data query selection class
     /// </summary>
     /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex.IComplexDataQuerySelection" />
     public class ComplexDataQuerySelectionImpl : IComplexDataQuerySelection
     {
         /// <summary>
-        /// The _component identifier
+        ///     The _component identifier
         /// </summary>
         private readonly string _componentId;
 
         /// <summary>
-        /// The _values
+        ///     The _values
         /// </summary>
         private readonly ISet<IComplexComponentValue> _values = new HashSet<IComplexComponentValue>();
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComplexDataQuerySelectionImpl"/> class.
+        ///     Initializes a new instance of the <see cref="ComplexDataQuerySelectionImpl" /> class.
         /// </summary>
         /// <param name="componentId">The component identifier.</param>
         /// <param name="value">The value.</param>
@@ -74,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComplexDataQuerySelectionImpl"/> class.
+        ///     Initializes a new instance of the <see cref="ComplexDataQuerySelectionImpl" /> class.
         /// </summary>
         /// <param name="componentId">The component identifier.</param>
         /// <param name="values">The values.</param>
@@ -97,9 +100,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets the component Id that the code selection(s) are for.  The component Id is either a reference to a
-        /// dimension
-        /// or an attribute
+        ///     Gets the component Id that the code selection(s) are for.  The component Id is either a reference to a
+        ///     dimension
+        ///     or an attribute
         /// </summary>
         public string ComponentId
         {
@@ -110,10 +113,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets the component value of the code that has been selected for the component.
-        /// <p />
-        /// If more then one value exists then calling this method will result in a exception.
-        /// Check that hasMultipleValues() returns false before calling this method
+        ///     Gets the component value of the code that has been selected for the component.
+        ///     <p />
+        ///     If more then one value exists then calling this method will result in a exception.
+        ///     Check that hasMultipleValues() returns false before calling this method
         /// </summary>
         /// <exception cref="ArgumentException">More than one value exists for this selection</exception>
         public IComplexComponentValue Value
@@ -130,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets all the code values that have been selected for this component
+        ///     Gets all the code values that have been selected for this component
         /// </summary>
         public ISet<IComplexComponentValue> Values
         {
@@ -141,7 +144,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Adds the value.
+        ///     Adds the value.
         /// </summary>
         /// <param name="value">The value.</param>
         public void AddValue(IComplexComponentValue value)
@@ -150,18 +153,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
         /// </summary>
         public void Dispose()
         {
         }
 
         /// <summary>
-        /// Determines whether the specified <see cref="System.Object" />, is equal to this instance.
+        ///     Determines whether the specified <see cref="System.Object" />, is equal to this instance.
         /// </summary>
         /// <param name="obj">The <see cref="System.Object" /> to compare with this instance.</param>
         /// <returns>
-        ///   <c>true</c> if the specified <see cref="System.Object" /> is equal to this instance; otherwise, <c>false</c>.
+        ///     <c>true</c> if the specified <see cref="System.Object" /> is equal to this instance; otherwise, <c>false</c>.
         /// </returns>
         public override bool Equals(object obj)
         {
@@ -171,10 +174,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Returns a hash code for this instance.
+        ///     Returns a hash code for this instance.
         /// </summary>
         /// <returns>
-        /// A hash code for this instance, suitable for use in hashing algorithms and data structures like a hash table. 
+        ///     A hash code for this instance, suitable for use in hashing algorithms and data structures like a hash table.
         /// </returns>
         public override int GetHashCode()
         {
@@ -182,10 +185,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Returns true if more then one value exists for this component
+        ///     Returns true if more then one value exists for this component
         /// </summary>
         /// <returns>
-        /// The boolean
+        ///     The boolean
         /// </returns>
         public bool HasMultipleValues()
         {
@@ -193,10 +196,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Returns a <see cref="System.String" /> that represents this instance.
+        ///     Returns a <see cref="System.String" /> that represents this instance.
         /// </summary>
         /// <returns>
-        /// A <see cref="System.String" /> that represents this instance.
+        ///     A <see cref="System.String" /> that represents this instance.
         /// </returns>
         public override string ToString()
         {

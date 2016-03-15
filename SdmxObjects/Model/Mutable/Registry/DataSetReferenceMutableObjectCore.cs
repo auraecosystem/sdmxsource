@@ -1,21 +1,24 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="DataSetReferenceMutableObjectCore.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
@@ -28,22 +31,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
 
     /// <summary>
-    ///  The data set reference class
+    ///     The data set reference class
     /// </summary>
     public class DataSetReferenceMutableObjectCore : MutableCore, IDataSetReferenceMutableObject
     {
         /// <summary>
-        /// The data provider reference
+        ///     The data provider reference
         /// </summary>
         private IStructureReference dataProviderRef;
 
         /// <summary>
-        /// The dataset identifier
+        ///     The dataset identifier
         /// </summary>
         private string datasetId;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataSetReferenceMutableObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataSetReferenceMutableObjectCore" /> class.
         /// </summary>
         public DataSetReferenceMutableObjectCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DatasetReference))
@@ -51,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="DataSetReferenceMutableObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="DataSetReferenceMutableObjectCore" /> class.
         /// </summary>
         /// <param name="createdFrom">The created from.</param>
         public DataSetReferenceMutableObjectCore(IDataSetReference createdFrom)
@@ -66,10 +69,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         }
 
         /// <summary>
-        /// Gets or sets the data provider reference.
+        ///     Gets or sets the data provider reference.
         /// </summary>
         /// <value>
-        /// The data provider reference.
+        ///     The data provider reference.
         /// </value>
         public IStructureReference DataProviderReference
         {
@@ -85,10 +88,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         }
 
         /// <summary>
-        /// Gets or sets the dataset identifier.
+        ///     Gets or sets the dataset identifier.
         /// </summary>
         /// <value>
-        /// The dataset identifier.
+        ///     The dataset identifier.
         /// </value>
         public string DatasetId
         {

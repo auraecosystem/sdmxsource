@@ -1,21 +1,24 @@
 // -----------------------------------------------------------------------
 // <copyright file="IDataWriterEngine.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxAPI.
+//     SdmxAPI is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxAPI is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Engine
@@ -47,14 +50,15 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
     public interface IDataWriterEngine : IWriterEngine
     {
         /// <summary>
-        /// Writes the footer message (if supported by the writer implementation), and then completes the XML document, closes
-        /// off all the tags, closes any resources.
-        /// <b>NOTE</b> It is very important to close off a completed DataWriterEngine,
-        /// as this ensures any output is written to the given location, and any resources are closed.  If this call
-        /// is not made, the output document may be incomplete.
-        /// <p><b> NOTE: </b> If writing a footer is not supported, then the footer will be silently ignored
-        /// </p>
-        /// Close also validates that the last series key or group key has been completed.
+        ///     Writes the footer message (if supported by the writer implementation), and then completes the XML document, closes
+        ///     off all the tags, closes any resources.
+        ///     <b>NOTE</b> It is very important to close off a completed DataWriterEngine,
+        ///     as this ensures any output is written to the given location, and any resources are closed.  If this call
+        ///     is not made, the output document may be incomplete.
+        ///     <p>
+        ///         <b> NOTE: </b> If writing a footer is not supported, then the footer will be silently ignored
+        ///     </p>
+        ///     Close also validates that the last series key or group key has been completed.
         /// </summary>
         /// <param name="footer">The footer.</param>
         void Close(params IFooterMessage[] footer);
@@ -169,7 +173,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
         ///     Writes an Observation value against the current series.
         ///     <p />
         ///     The current series is determined by the latest writeKeyValue call,
-        ///     If this is a cross sectional dataset, then the observation Concept is expected to be the cross sectional concept value - for
+        ///     If this is a cross sectional dataset, then the observation Concept is expected to be the cross sectional concept
+        ///     value - for
         ///     example if this is cross sectional on Country the id may be "FR"
         ///     If this is a time series dataset then the observation Concept is expected to be the observation time - for example
         ///     2006-12-12
@@ -199,12 +204,14 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
             params IAnnotation[] annotations);
 
         /// <summary>
-        /// Writes an Observation value against the current series
-        /// <p />
-        /// The date is formatted as a string, the format rules are determined by the TIME_FORMAT argument
-        /// <p />
-        /// Validates the following:
-        /// <ul><li>The observation Time does not replicate a previously reported observation Time for the current series</li></ul>
+        ///     Writes an Observation value against the current series
+        ///     <p />
+        ///     The date is formatted as a string, the format rules are determined by the TIME_FORMAT argument
+        ///     <p />
+        ///     Validates the following:
+        ///     <ul>
+        ///         <li>The observation Time does not replicate a previously reported observation Time for the current series</li>
+        ///     </ul>
         /// </summary>
         /// <param name="obsTime">the time of the observation</param>
         /// <param name="obsValue">the observation value - can be numerical</param>
@@ -217,10 +224,10 @@ namespace Org.Sdmxsource.Sdmx.Api.Engine
             params IAnnotation[] annotations);
 
         /// <summary>
-        /// Writes a series key value.  This will have the effect of closing off any observation, or attribute values if they
-        /// are any present
-        /// <p />
-        /// If this method is called after calling writeAttribute or writeObservation, then the engine will start a new series.
+        ///     Writes a series key value.  This will have the effect of closing off any observation, or attribute values if they
+        ///     are any present
+        ///     <p />
+        ///     If this method is called after calling writeAttribute or writeObservation, then the engine will start a new series.
         /// </summary>
         /// <param name="id">the id of the value for example 'Country'</param>
         /// <param name="value_ren">The value.</param>

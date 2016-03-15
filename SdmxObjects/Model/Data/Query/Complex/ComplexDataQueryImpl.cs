@@ -1,21 +1,24 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="ComplexDataQueryImpl.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
@@ -38,65 +41,65 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
     using ITimeRange = Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference.Complex.ITimeRange;
 
     /// <summary>
-    /// The complex data query class
+    ///     The complex data query class
     /// </summary>
     /// <seealso cref="Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.BaseDataQuery" />
     /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex.IComplexDataQuery" />
     public class ComplexDataQueryImpl : BaseDataQuery, IComplexDataQuery
     {
         /// <summary>
-        /// The _all dimensions
+        ///     The _all dimensions
         /// </summary>
         private static readonly string _allDimensions;
 
         /// <summary>
-        /// The _complex data query selection groups
+        ///     The _complex data query selection groups
         /// </summary>
         private readonly IList<IComplexDataQuerySelectionGroup> _complexDataQuerySelectionGroups =
             new List<IComplexDataQuerySelectionGroup>();
 
         /// <summary>
-        /// The _data providers
+        ///     The _data providers
         /// </summary>
         private readonly ISet<IDataProvider> _dataProviders = new HashSet<IDataProvider>();
 
         /// <summary>
-        /// The _dataset identifier
+        ///     The _dataset identifier
         /// </summary>
         private readonly string _datasetId;
 
         /// <summary>
-        /// The _dataset identifier operator
+        ///     The _dataset identifier operator
         /// </summary>
         private readonly TextSearch _datasetIdOperator;
 
         /// <summary>
-        /// The _default limit
+        ///     The _default limit
         /// </summary>
         private readonly int? _defaultLimit;
 
         /// <summary>
-        /// The _has explicit measures
+        ///     The _has explicit measures
         /// </summary>
         private readonly bool _hasExplicitMeasures;
 
         /// <summary>
-        /// The _last updated date
+        ///     The _last updated date
         /// </summary>
         private readonly IList<ITimeRange> _lastUpdatedDate = new List<ITimeRange>();
 
         /// <summary>
-        /// The _obs action
+        ///     The _obs action
         /// </summary>
         private readonly ObservationAction _obsAction;
 
         /// <summary>
-        /// The _provision agreement
+        ///     The _provision agreement
         /// </summary>
         private readonly IProvisionAgreementObject _provisionAgreement;
 
         /// <summary>
-        /// The _query detail
+        ///     The _query detail
         /// </summary>
         private readonly DataQueryDetail _queryDetail;
 
@@ -109,7 +112,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComplexDataQueryImpl"/> class.
+        ///     Initializes a new instance of the <see cref="ComplexDataQueryImpl" /> class.
         /// </summary>
         /// <param name="datasetId">The dataset identifier.</param>
         /// <param name="datasetIdOperator">The dataset identifier operator.</param>
@@ -237,7 +240,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComplexDataQueryImpl"/> class.
+        ///     Initializes a new instance of the <see cref="ComplexDataQueryImpl" /> class.
         /// </summary>
         /// <param name="datasetId">The dataset identifier.</param>
         /// <param name="datasetIdOperator">The dataset identifier operator.</param>
@@ -355,7 +358,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComplexDataQueryImpl"/> class.
+        ///     Initializes a new instance of the <see cref="ComplexDataQueryImpl" /> class.
         /// </summary>
         /// <param name="datasetId">The dataset identifier.</param>
         /// <param name="datasetIdOperator">The dataset identifier operator.</param>
@@ -480,7 +483,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComplexDataQueryImpl"/> class.
+        ///     Initializes a new instance of the <see cref="ComplexDataQueryImpl" /> class.
         /// </summary>
         /// <param name="datasetId">The dataset identifier.</param>
         /// <param name="datasetIdOperator">The dataset identifier operator.</param>
@@ -628,7 +631,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComplexDataQueryImpl"/> class.
+        ///     Initializes a new instance of the <see cref="ComplexDataQueryImpl" /> class.
         /// </summary>
         /// <param name="datasetId">The dataset identifier.</param>
         /// <param name="datasetIdOperator">The dataset identifier operator.</param>
@@ -760,7 +763,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets the data provider(s) that the query is for, an empty list represents ALL
+        ///     Gets the data provider(s) that the query is for, an empty list represents ALL
         /// </summary>
         public ISet<IDataProvider> DataProvider
         {
@@ -771,10 +774,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets the detail of the query.  The detail specifies whether to return just the series keys, just the data or
-        /// everything.
-        /// <p />
-        /// Defaults to FULL (everything)
+        ///     Gets the detail of the query.  The detail specifies whether to return just the series keys, just the data or
+        ///     everything.
+        ///     <p />
+        ///     Defaults to FULL (everything)
         /// </summary>
         public DataQueryDetail DataQueryDetail
         {
@@ -785,7 +788,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets the id of the dataset from which data will be returned or null if unspecified
+        ///     Gets the id of the dataset from which data will be returned or null if unspecified
         /// </summary>
         public string DatasetId
         {
@@ -796,12 +799,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets theId.
-        /// The Id id of the dataset requested should satisfy the condition implied by the operator this method returns.
-        /// For instance if the operator is starts_with then data from a dataset with id that starts with the
-        /// getDatasetId() result
-        /// should be returned.
-        /// Defaults to EQUAL
+        ///     Gets theId.
+        ///     The Id id of the dataset requested should satisfy the condition implied by the operator this method returns.
+        ///     For instance if the operator is starts_with then data from a dataset with id that starts with the
+        ///     getDatasetId() result
+        ///     should be returned.
+        ///     Defaults to EQUAL
         /// </summary>
         public TextSearch DatasetIdOperator
         {
@@ -812,7 +815,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets the suggested maximum response size or null if unspecified
+        ///     Gets the suggested maximum response size or null if unspecified
         /// </summary>
         public int? DefaultLimit
         {
@@ -823,8 +826,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets the type of observations to be returned.
-        /// Defaults to ACTIVE
+        ///     Gets the type of observations to be returned.
+        ///     Defaults to ACTIVE
         /// </summary>
         public ObservationAction ObservationAction
         {
@@ -835,7 +838,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets the Provision Agreement that the query is returning data for or null if unspecified
+        ///     Gets the Provision Agreement that the query is returning data for or null if unspecified
         /// </summary>
         public IProvisionAgreementObject ProvisionAgreement
         {
@@ -846,7 +849,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets a list of selection groups. The list is empty if no selection groups have been added.
+        ///     Gets a list of selection groups. The list is empty if no selection groups have been added.
         /// </summary>
         public IList<IComplexDataQuerySelectionGroup> SelectionGroups
         {
@@ -857,11 +860,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets the last updated time range.
-        /// This method accomplishes the following criteria :match data based on when they were last updated
-        /// The date points to the start date or the range that the queried date must occur within and/ or to the end
-        /// period of the range
-        /// It returns null if unspecified.
+        ///     Gets the last updated time range.
+        ///     This method accomplishes the following criteria :match data based on when they were last updated
+        ///     The date points to the start date or the range that the queried date must occur within and/ or to the end
+        ///     period of the range
+        ///     It returns null if unspecified.
         /// </summary>
         IList<ITimeRange> IComplexDataQuery.LastUpdatedDateTimeRange
         {
@@ -872,18 +875,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
         /// </summary>
         public void Dispose()
         {
         }
 
         /// <summary>
-        /// Gets true or false depending on the existence of explicit measures
-        /// Defaults to false
+        ///     Gets true or false depending on the existence of explicit measures
+        ///     Defaults to false
         /// </summary>
         /// <returns>
-        /// The boolean
+        ///     The boolean
         /// </returns>
         public bool HasExplicitMeasures()
         {
@@ -891,10 +894,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets a value indicating whether this query has one or more selection groups on it, false means the query is a query for all.
+        ///     Gets a value indicating whether this query has one or more selection groups on it, false means the query is a query
+        ///     for all.
         /// </summary>
         /// <returns>
-        /// The boolean
+        ///     The boolean
         /// </returns>
         public bool HasSelections()
         {
@@ -902,10 +906,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets a set of strings which represent the component ids that are being queried on
+        ///     Gets a set of strings which represent the component ids that are being queried on
         /// </summary>
         /// <returns>
-        /// The set of components
+        ///     The set of components
         /// </returns>
         protected override ISet<string> GetQueryComponentIds()
         {
@@ -922,13 +926,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Checks the dimension existence.
-        /// It checks for the existence of the provided dimensionAtObs in the data structure definition.
-        /// If it is not included an error is thrown.
+        ///     Checks the dimension existence.
+        ///     It checks for the existence of the provided dimensionAtObs in the data structure definition.
+        ///     If it is not included an error is thrown.
         /// </summary>
         /// <param name="dimensionAtObs">The dimension at obs.</param>
         /// <param name="dataStructure">The data structure.</param>
-        /// <exception cref="SdmxSemmanticException">Can not create DataQuery, The dimension at observation is not included in the Dimension list of the DSD </exception>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Can not create DataQuery, The dimension at observation is not included in the
+        ///     Dimension list of the DSD
+        /// </exception>
         private void CheckDimensionExistence(string dimensionAtObs, IDataStructureObject dataStructure)
         {
             IDimension dimension = dataStructure.GetDimension(dimensionAtObs);
@@ -942,9 +949,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets the dimension at observation level.
-        /// It returns the default value for the dimension at observation in accordance with the DSD.
-        /// For a time series DSD, the return value Equals to the Time Dimension. For a crossX DSD it returns the measure dimension value.
+        ///     Gets the dimension at observation level.
+        ///     It returns the default value for the dimension at observation in accordance with the DSD.
+        ///     For a time series DSD, the return value Equals to the Time Dimension. For a crossX DSD it returns the measure
+        ///     dimension value.
         /// </summary>
         /// <param name="dataStructure">The data structure.</param>
         /// <returns>The dimension at observation level</returns>
@@ -968,14 +976,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Validates the provision agreement.
-        /// It performs validation upon the provision agreement information. If the current dataflow is not referenced
-        /// by the provision agreement then an exception occurs.
+        ///     Validates the provision agreement.
+        ///     It performs validation upon the provision agreement information. If the current dataflow is not referenced
+        ///     by the provision agreement then an exception occurs.
         /// </summary>
         /// <exception cref="SdmxException">
-        /// Can not create DataQuery, Dataflow is required
-        /// or
-        /// Can not create DataQuery, Dataflow provided is not referenced by the Provision Agreement
+        ///     Can not create DataQuery, Dataflow is required
+        ///     or
+        ///     Can not create DataQuery, Dataflow provided is not referenced by the Provision Agreement
         /// </exception>
         private void ValidateProvisionAgreement()
         {

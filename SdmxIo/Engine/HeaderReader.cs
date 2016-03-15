@@ -1,21 +1,24 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="HeaderReader.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxParseBase.
+//     SdmxParseBase is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxParseBase is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxParseBase.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Estat.Sri.SdmxParseBase.Engine
@@ -328,7 +331,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 {
                     partyType.Name.Add(new TextTypeWrapperImpl(this._lang, this._text, null));
 
-                        // TODO: check if sending null is correct
+                    // TODO: check if sending null is correct
                 }
             }
             else if (this.HandleChildText(parent as IContactMutableObject, localName))
@@ -646,7 +649,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
 
             /// <summary>
-            /// Adds a name to the list of names
+            ///     Adds a name to the list of names
             /// </summary>
             /// <param name="name">The name.</param>
             public void AddName(ITextTypeWrapper name)
@@ -655,7 +658,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
 
             /// <summary>
-            /// Adds a receiver to the list of receivers
+            ///     Adds a receiver to the list of receivers
             /// </summary>
             /// <param name="recevier">The receiver.</param>
             public void AddReciever(IParty recevier)
@@ -664,7 +667,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
 
             /// <summary>
-            /// Adds a source to the list of sources
+            ///     Adds a source to the list of sources
             /// </summary>
             /// <param name="source">The source.</param>
             public void AddSource(ITextTypeWrapper source)
@@ -673,7 +676,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
             }
 
             /// <summary>
-            /// Adds a dataset structure reference to the list
+            ///     Adds a dataset structure reference to the list
             /// </summary>
             /// <param name="datasetStructureReference">The dataset structure reference.</param>
             public void AddStructure(IDatasetStructureReference datasetStructureReference)

@@ -1,21 +1,24 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="ComplexComponentValueImpl.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
@@ -27,28 +30,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
 
     /// <summary>
-    /// The complex component value class
+    ///     The complex component value class
     /// </summary>
     /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex.IComplexComponentValue" />
     public class ComplexComponentValueImpl : IComplexComponentValue
     {
         /// <summary>
-        /// The _ordered operator
+        ///     The _ordered operator
         /// </summary>
         private readonly OrderedOperator _orderedOperator;
 
         /// <summary>
-        /// The _text operator
+        ///     The _text operator
         /// </summary>
         private readonly TextSearch _textOperator;
 
         /// <summary>
-        /// The _value
+        ///     The _value
         /// </summary>
         private readonly string _value;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComplexComponentValueImpl"/> class.
+        ///     Initializes a new instance of the <see cref="ComplexComponentValueImpl" /> class.
         /// </summary>
         /// <param name="value">The value.</param>
         /// <param name="textOperator">The text operator.</param>
@@ -74,7 +77,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComplexComponentValueImpl"/> class.
+        ///     Initializes a new instance of the <see cref="ComplexComponentValueImpl" /> class.
         /// </summary>
         /// <param name="value">The value.</param>
         /// <param name="orderedOperator">The ordered operator.</param>
@@ -103,7 +106,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets the operator to apply.
+        ///     Gets the operator to apply.
         /// </summary>
         public OrderedOperator OrderedOperator
         {
@@ -114,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets the operator to apply. Does not concern a dimension or time value
+        ///     Gets the operator to apply. Does not concern a dimension or time value
         /// </summary>
         public TextSearch TextSearchOperator
         {
@@ -125,7 +128,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets the value of the dimension or attribute
+        ///     Gets the value of the dimension or attribute
         /// </summary>
         public string Value
         {

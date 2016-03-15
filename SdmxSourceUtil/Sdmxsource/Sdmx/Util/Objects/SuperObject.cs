@@ -1,21 +1,24 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="SuperObject.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxSourceUtil.
+//     SdmxSourceUtil is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxSourceUtil is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Objects
@@ -41,60 +44,60 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
     public class SuperObject : ISuperObjects
     {
         /// <summary>
-        /// The _category schemes
+        ///     The _category schemes
         /// </summary>
         private readonly ISet<ICategorySchemeSuperObject> _categorySchemes = new HashSet<ICategorySchemeSuperObject>();
 
         /// <summary>
-        /// The _codelists
+        ///     The _codelists
         /// </summary>
         private readonly ISet<ICodelistSuperObject> _codelists = new HashSet<ICodelistSuperObject>();
 
         /// <summary>
-        /// The _concept schemes
+        ///     The _concept schemes
         /// </summary>
         private readonly ISet<IConceptSchemeSuperObject> _conceptSchemes = new HashSet<IConceptSchemeSuperObject>();
 
         /// <summary>
-        /// The _dataflows
+        ///     The _dataflows
         /// </summary>
         private readonly ISet<IDataflowSuperObject> _dataflows = new HashSet<IDataflowSuperObject>();
 
         /// <summary>
-        /// The _data structures
+        ///     The _data structures
         /// </summary>
         private readonly ISet<IDataStructureSuperObject> _dataStructures = new HashSet<IDataStructureSuperObject>();
 
         /// <summary>
-        /// The hierarchical code list
+        ///     The hierarchical code list
         /// </summary>
         private readonly ISet<IHierarchicalCodelistSuperObject> _hcls = new HashSet<IHierarchicalCodelistSuperObject>();
 
         /// <summary>
-        /// The _processes
+        ///     The _processes
         /// </summary>
         private readonly ISet<IProcessSuperObject> _processes = new HashSet<IProcessSuperObject>();
 
         /// <summary>
-        /// The _provision agreement
+        ///     The _provision agreement
         /// </summary>
         private readonly ISet<IProvisionAgreementSuperObject> _provisionAgreement =
             new HashSet<IProvisionAgreementSuperObject>();
 
         /// <summary>
-        /// The _registrations
+        ///     The _registrations
         /// </summary>
         private readonly ISet<IRegistrationSuperObject> _registrations = new HashSet<IRegistrationSuperObject>();
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="SuperObject" /> class.
         /// </summary>
         public SuperObject()
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="SuperObject" /> class.
         /// </summary>
         /// <param name="allBeans">All beans.</param>
         public SuperObject(Collection<IMaintainableSuperObject> allBeans)
@@ -164,8 +167,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Gets a <b>copy</b> of the IMaintainableSuperObject Set.  Gets an empty set if no MaintainableBaseObjects are stored
-        /// in this container
+        ///     Gets a <b>copy</b> of the IMaintainableSuperObject Set.  Gets an empty set if no MaintainableBaseObjects are stored
+        ///     in this container
         /// </summary>
         public ISet<IMaintainableSuperObject> AllMaintainables
         {
@@ -186,8 +189,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Gets a <b>copy</b> of the ICategorySchemeSuperObject Set.  Gets an empty set if no CategorySchemeBaseObjects are
-        /// stored in this container
+        ///     Gets a <b>copy</b> of the ICategorySchemeSuperObject Set.  Gets an empty set if no CategorySchemeBaseObjects are
+        ///     stored in this container
         /// </summary>
         public ISet<ICategorySchemeSuperObject> CategorySchemes
         {
@@ -198,8 +201,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Gets a <b>copy</b> of the ICodelistSuperObject Set.  Gets an empty set if no CodelistBaseObjects are stored in this
-        /// container
+        ///     Gets a <b>copy</b> of the ICodelistSuperObject Set.  Gets an empty set if no CodelistBaseObjects are stored in this
+        ///     container
         /// </summary>
         public ISet<ICodelistSuperObject> Codelists
         {
@@ -210,8 +213,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Gets a <b>copy</b> of the IConceptSchemeSuperObject Set.  Gets an empty set if no ConceptSchemeBaseObjects are
-        /// stored in this container
+        ///     Gets a <b>copy</b> of the IConceptSchemeSuperObject Set.  Gets an empty set if no ConceptSchemeBaseObjects are
+        ///     stored in this container
         /// </summary>
         public ISet<IConceptSchemeSuperObject> ConceptSchemes
         {
@@ -222,8 +225,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Gets a <b>copy</b> of the IDataflowSuperObject Set.  Gets an empty set if no DataflowBaseObjects are stored in this
-        /// container
+        ///     Gets a <b>copy</b> of the IDataflowSuperObject Set.  Gets an empty set if no DataflowBaseObjects are stored in this
+        ///     container
         /// </summary>
         public ISet<IDataflowSuperObject> Dataflows
         {
@@ -234,8 +237,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Gets a <b>copy</b> of the KeyFamilyBaseObjects Set.  Gets an empty set if no KeyFamilyBaseObjects are stored in
-        /// this container
+        ///     Gets a <b>copy</b> of the KeyFamilyBaseObjects Set.  Gets an empty set if no KeyFamilyBaseObjects are stored in
+        ///     this container
         /// </summary>
         public ISet<IDataStructureSuperObject> DataStructures
         {
@@ -246,8 +249,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Gets a <b>copy</b> of the IHierarchicalCodelistSuperObject Set.  Gets an empty set if no
-        /// HierarchicalCodelistBaseObjects are stored in this container
+        ///     Gets a <b>copy</b> of the IHierarchicalCodelistSuperObject Set.  Gets an empty set if no
+        ///     HierarchicalCodelistBaseObjects are stored in this container
         /// </summary>
         public ISet<IHierarchicalCodelistSuperObject> HierarchicalCodelists
         {
@@ -258,8 +261,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Gets a <b>copy</b> of the IProcessSuperObject Set.  Gets an empty set if no ProcessBaseObjects are stored in this
-        /// container
+        ///     Gets a <b>copy</b> of the IProcessSuperObject Set.  Gets an empty set if no ProcessBaseObjects are stored in this
+        ///     container
         /// </summary>
         public ISet<IProcessSuperObject> Processes
         {
@@ -270,8 +273,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Gets a <b>copy</b> of the IProvisionAgreementSuperObject Set.  Gets an empty set if no
-        /// ProvisionAgreementBaseObjects are stored in this container
+        ///     Gets a <b>copy</b> of the IProvisionAgreementSuperObject Set.  Gets an empty set if no
+        ///     ProvisionAgreementBaseObjects are stored in this container
         /// </summary>
         public ISet<IProvisionAgreementSuperObject> Provisions
         {
@@ -282,8 +285,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Gets a <b>copy</b> of the IRegistrationSuperObject Set.  Gets an empty set if no RegistrationBaseObjects are stored
-        /// in this container
+        ///     Gets a <b>copy</b> of the IRegistrationSuperObject Set.  Gets an empty set if no RegistrationBaseObjects are stored
+        ///     in this container
         /// </summary>
         public ISet<IRegistrationSuperObject> Registartions
         {
@@ -294,7 +297,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Adds the category scheme.
+        ///     Adds the category scheme.
         /// </summary>
         /// <param name="bean">The bean.</param>
         public void AddCategoryScheme(ICategorySchemeSuperObject bean)
@@ -307,7 +310,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Adds the codelist.
+        ///     Adds the codelist.
         /// </summary>
         /// <param name="bean">The bean.</param>
         public void AddCodelist(ICodelistSuperObject bean)
@@ -320,7 +323,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Adds the concept scheme.
+        ///     Adds the concept scheme.
         /// </summary>
         /// <param name="bean">The bean.</param>
         public void AddConceptScheme(IConceptSchemeSuperObject bean)
@@ -333,7 +336,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Adds the dataflow.
+        ///     Adds the dataflow.
         /// </summary>
         /// <param name="bean">The bean.</param>
         public void AddDataflow(IDataflowSuperObject bean)
@@ -346,7 +349,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Adds the data structure.
+        ///     Adds the data structure.
         /// </summary>
         /// <param name="bean">The bean.</param>
         public void AddDataStructure(IDataStructureSuperObject bean)
@@ -359,7 +362,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Adds the hierarchical codelist.
+        ///     Adds the hierarchical codelist.
         /// </summary>
         /// <param name="bean">The bean.</param>
         public void AddHierarchicalCodelist(IHierarchicalCodelistSuperObject bean)
@@ -372,10 +375,13 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Adds the maintainable.
+        ///     Adds the maintainable.
         /// </summary>
         /// <param name="bean">The bean.</param>
-        /// <exception cref="SdmxNotImplementedException">SuperBeansImpl.addMaintainable of type :  + bean.BuiltFrom.StructureType.StructureType</exception>
+        /// <exception cref="SdmxNotImplementedException">
+        ///     SuperBeansImpl.addMaintainable of type :  +
+        ///     bean.BuiltFrom.StructureType.StructureType
+        /// </exception>
         public void AddMaintainable(IMaintainableSuperObject bean)
         {
             switch (bean.BuiltFrom.StructureType.EnumType)
@@ -414,7 +420,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Adds the process.
+        ///     Adds the process.
         /// </summary>
         /// <param name="bean">The bean.</param>
         public void AddProcess(IProcessSuperObject bean)
@@ -427,7 +433,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Adds the provision.
+        ///     Adds the provision.
         /// </summary>
         /// <param name="bean">The bean.</param>
         public void AddProvision(IProvisionAgreementSuperObject bean)
@@ -440,7 +446,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Adds the registration.
+        ///     Adds the registration.
         /// </summary>
         /// <param name="bean">The bean.</param>
         public void AddRegistration(IRegistrationSuperObject bean)
@@ -453,7 +459,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Merges the specified super beans.
+        ///     Merges the specified super beans.
         /// </summary>
         /// <param name="superBeans">The super beans.</param>
         public void Merge(ISuperObjects superBeans)
@@ -465,7 +471,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Removes the category scheme.
+        ///     Removes the category scheme.
         /// </summary>
         /// <param name="bean">The bean.</param>
         public void RemoveCategoryScheme(ICategorySchemeSuperObject bean)
@@ -474,7 +480,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Removes the codelist.
+        ///     Removes the codelist.
         /// </summary>
         /// <param name="bean">The bean.</param>
         public void RemoveCodelist(ICodelistSuperObject bean)
@@ -483,7 +489,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Removes the concept scheme.
+        ///     Removes the concept scheme.
         /// </summary>
         /// <param name="bean">The bean.</param>
         public void RemoveConceptScheme(IConceptSchemeSuperObject bean)
@@ -492,7 +498,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Removes the dataflow.
+        ///     Removes the dataflow.
         /// </summary>
         /// <param name="bean">The bean.</param>
         public void RemoveDataflow(IDataflowSuperObject bean)
@@ -501,7 +507,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Removes the data structure.
+        ///     Removes the data structure.
         /// </summary>
         /// <param name="bean">The bean.</param>
         public void RemoveDataStructure(IDataStructureSuperObject bean)
@@ -510,7 +516,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Removes the hierarchical codelist.
+        ///     Removes the hierarchical codelist.
         /// </summary>
         /// <param name="bean">The bean.</param>
         public void RemoveHierarchicalCodelist(IHierarchicalCodelistSuperObject bean)
@@ -519,7 +525,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Removes the process.
+        ///     Removes the process.
         /// </summary>
         /// <param name="bean">The bean.</param>
         public void RemoveProcess(IProcessSuperObject bean)
@@ -528,7 +534,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Removes the provision.
+        ///     Removes the provision.
         /// </summary>
         /// <param name="bean">The bean.</param>
         public void RemoveProvision(IProvisionAgreementSuperObject bean)
@@ -537,7 +543,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// Removes the registration.
+        ///     Removes the registration.
         /// </summary>
         /// <param name="bean">The bean.</param>
         public void RemoveRegistration(IRegistrationSuperObject bean)

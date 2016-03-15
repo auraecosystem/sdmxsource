@@ -1,21 +1,24 @@
 // -----------------------------------------------------------------------
 // <copyright file="DataStructureMutableCore.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
@@ -117,10 +120,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        /// Gets the attributes.this may return null or an empty list if none exist
+        ///     Gets the attributes.this may return null or an empty list if none exist
         /// </summary>
         /// <value>
-        /// The attributes.
+        ///     The attributes.
         /// </value>
         public virtual IList<IAttributeMutableObject> Attributes
         {
@@ -249,12 +252,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        /// Adds the attribute.
+        ///     Adds the attribute.
         /// </summary>
         /// <param name="conceptRef">The concept reference</param>
         /// <param name="codelistRef">The code list reference</param>
         /// <returns>
-        /// The attribute
+        ///     The attribute
         /// </returns>
         public IAttributeMutableObject AddAttribute(IStructureReference conceptRef, IStructureReference codelistRef)
         {
@@ -288,12 +291,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        /// Adds the dimension.
+        ///     Adds the dimension.
         /// </summary>
         /// <param name="conceptRef">The concept preference.</param>
         /// <param name="codelistRef">The codelist preference.</param>
         /// <returns>
-        /// The dimension that was created.
+        ///     The dimension that was created.
         /// </returns>
         public IDimensionMutableObject AddDimension(IStructureReference conceptRef, IStructureReference codelistRef)
         {
@@ -322,11 +325,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        /// Adds the primary measure.
+        ///     Adds the primary measure.
         /// </summary>
         /// <param name="conceptRef">The concept preference.</param>
         /// <returns>
-        /// The primary measure created.
+        ///     The primary measure created.
         /// </returns>
         public IPrimaryMeasureMutableObject AddPrimaryMeasure(IStructureReference conceptRef)
         {
@@ -337,11 +340,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        /// Gets the attribute.
+        ///     Gets the attribute.
         /// </summary>
         /// <param name="id">The unique identifier.</param>
         /// <returns>
-        /// Returns the attribute with the given id, or null if there is no match.
+        ///     Returns the attribute with the given id, or null if there is no match.
         /// </returns>
         public virtual IAttributeMutableObject GetAttribute(string id)
         {
@@ -349,11 +352,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        /// Gets the dimension.
+        ///     Gets the dimension.
         /// </summary>
         /// <param name="id">The unique identifier.</param>
         /// <returns>
-        /// Returns the dimension with the given id, or null if there is no match.
+        ///     Returns the dimension with the given id, or null if there is no match.
         /// </returns>
         public virtual IDimensionMutableObject GetDimension(string id)
         {
@@ -361,11 +364,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        /// Removes the component  (dimension or attribute) with the given id
+        ///     Removes the component  (dimension or attribute) with the given id
         /// </summary>
         /// <param name="id">The unique identifier.</param>
         /// <returns>
-        /// this instance
+        ///     this instance
         /// </returns>
         public virtual IDataStructureMutableObject RemoveComponent(string id)
         {
@@ -375,7 +378,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        /// Gets the component by identifier.
+        ///     Gets the component by identifier.
         /// </summary>
         /// <typeparam name="T">The generic type</typeparam>
         /// <param name="comps">The comps.</param>
@@ -400,7 +403,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         }
 
         /// <summary>
-        /// Removes the component.
+        ///     Removes the component.
         /// </summary>
         /// <typeparam name="T">The generic type</typeparam>
         /// <param name="comps">The comps.</param>

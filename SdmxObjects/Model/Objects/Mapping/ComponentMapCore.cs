@@ -1,21 +1,24 @@
 // -----------------------------------------------------------------------
 // <copyright file="ComponentMapCore.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
@@ -254,10 +257,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         }
 
         /// <summary>
-        /// Get composites internal.
+        ///     Get composites internal.
         /// </summary>
         /// <returns>
-        /// The composites
+        ///     The composites
         /// </returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
@@ -299,21 +302,22 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             // verifyTypes(allowedTypes, mapTargetConceptRef.getTargetReference());
         }
 
+        // }
+        // throw new SdmxSemmanticException("Version 2.0 ComponentMap expecting conceptRef to be a reference to the component in the format 'Class@ComponentId'   Exmaple:Dimensions@FREQ");
+        // if(split.length != 2) {
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+        ////////////VALIDATION                             //////////////////////////////////////////////////
+        ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        // //Dimensions@MT@DsdIn@10@A
+        // private ICrossReference getCrossReferenceFromV2Ref(ICrossReference dsdRef, string ref) {
+        // string[] split = ref.split("@");
+
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-        // string[] split = ref.split("@");
-        // private ICrossReference getCrossReferenceFromV2Ref(ICrossReference dsdRef, string ref) {
-
-        // //Dimensions@MT@DsdIn@10@A
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        ////////////VALIDATION                             //////////////////////////////////////////////////
-
-        ///////////////////////////////////////////////////////////////////////////////////////////////////
-        // if(split.length != 2) {
-        // throw new SdmxSemmanticException("Version 2.0 ComponentMap expecting conceptRef to be a reference to the component in the format 'Class@ComponentId'   Exmaple:Dimensions@FREQ");
-        // }
         // SdmxStructureType structureType = SdmxStructureType.parseClass(split[0]);
         // string agencyId = dsdRef.getMaintainableReference().getAgencyId();
         // string id = dsdRef.getMaintainableReference().getMaintainableId();

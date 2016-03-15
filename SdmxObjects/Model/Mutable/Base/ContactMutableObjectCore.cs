@@ -1,21 +1,24 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="ContactMutableObjectCore.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
@@ -31,57 +34,57 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     #endregion
 
     /// <summary>
-    /// The contact mutable object class
+    ///     The contact mutable object class
     /// </summary>
     public class ContactMutableObjectCore : MutableCore, IContactMutableObject
     {
         /// <summary>
-        /// The _departments
+        ///     The _departments
         /// </summary>
         private readonly IList<ITextTypeWrapperMutableObject> _departments = new List<ITextTypeWrapperMutableObject>();
 
         /// <summary>
-        /// The _email
+        ///     The _email
         /// </summary>
         private readonly IList<string> _email = new List<string>();
 
         /// <summary>
-        /// The _fax
+        ///     The _fax
         /// </summary>
         private readonly IList<string> _fax = new List<string>();
 
         /// <summary>
-        /// The _names
+        ///     The _names
         /// </summary>
         private readonly IList<ITextTypeWrapperMutableObject> _names = new List<ITextTypeWrapperMutableObject>();
 
         /// <summary>
-        /// The _roles
+        ///     The _roles
         /// </summary>
         private readonly IList<ITextTypeWrapperMutableObject> _roles = new List<ITextTypeWrapperMutableObject>();
 
         /// <summary>
-        /// The _telephone
+        ///     The _telephone
         /// </summary>
         private readonly IList<string> _telephone = new List<string>();
 
         /// <summary>
-        /// The _uri
+        ///     The _uri
         /// </summary>
         private readonly IList<string> _uri = new List<string>();
 
         /// <summary>
-        /// The X400
+        ///     The X400
         /// </summary>
         private readonly IList<string> _x400 = new List<string>();
 
         /// <summary>
-        /// The _id
+        ///     The _id
         /// </summary>
         private string _id;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ContactMutableObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="ContactMutableObjectCore" /> class.
         /// </summary>
         public ContactMutableObjectCore()
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Contact))
@@ -89,7 +92,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ContactMutableObjectCore"/> class.
+        ///     Initializes a new instance of the <see cref="ContactMutableObjectCore" /> class.
         /// </summary>
         /// <param name="contact">The contact.</param>
         public ContactMutableObjectCore(IContact contact)
@@ -108,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Gets the departments of the contact
+        ///     Gets the departments of the contact
         /// </summary>
         public IList<ITextTypeWrapperMutableObject> Departments
         {
@@ -119,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Gets the email of the contact
+        ///     Gets the email of the contact
         /// </summary>
         public IList<string> Email
         {
@@ -130,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Gets the fax of the contact
+        ///     Gets the fax of the contact
         /// </summary>
         public IList<string> Fax
         {
@@ -141,7 +144,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Gets or sets the id of the contact
+        ///     Gets or sets the id of the contact
         /// </summary>
         public string Id
         {
@@ -157,10 +160,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Gets the names of the contact.
+        ///     Gets the names of the contact.
         /// </summary>
         /// <value>
-        /// list of names, or an empty list if none exist
+        ///     list of names, or an empty list if none exist
         /// </value>
         public virtual IList<ITextTypeWrapperMutableObject> Names
         {
@@ -171,10 +174,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Gets the roles of the contact
+        ///     Gets the roles of the contact
         /// </summary>
         /// <value>
-        /// The roles.
+        ///     The roles.
         /// </value>
         public virtual IList<ITextTypeWrapperMutableObject> Roles
         {
@@ -185,7 +188,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Gets the telephone of the contact
+        ///     Gets the telephone of the contact
         /// </summary>
         public IList<string> Telephone
         {
@@ -196,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Gets the uris of the contact = list of uris, or an empty list if none exist
+        ///     Gets the uris of the contact = list of uris, or an empty list if none exist
         /// </summary>
         public IList<string> Uri
         {
@@ -207,7 +210,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Gets the X400 list
+        ///     Gets the X400 list
         /// </summary>
         public IList<string> X400
         {
@@ -218,7 +221,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Adds a new department to the list, creates a new list if it is null
+        ///     Adds a new department to the list, creates a new list if it is null
         /// </summary>
         /// <param name="dept">The department.</param>
         public void AddDepartment(ITextTypeWrapperMutableObject dept)
@@ -227,7 +230,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Adds a new email to the list, creates a new list if it is null
+        ///     Adds a new email to the list, creates a new list if it is null
         /// </summary>
         /// <param name="email">The email.</param>
         public void AddEmail(string email)
@@ -236,7 +239,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Adds a new fax to the list, creates a new list if it is null
+        ///     Adds a new fax to the list, creates a new list if it is null
         /// </summary>
         /// <param name="fax">The fax.</param>
         public void AddFax(string fax)
@@ -245,7 +248,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Adds a new name to the list, creates a new list if it is null
+        ///     Adds a new name to the list, creates a new list if it is null
         /// </summary>
         /// <param name="name">The name.</param>
         public void AddName(ITextTypeWrapperMutableObject name)
@@ -254,7 +257,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Adds a new role to the list, creates a new list if it is null
+        ///     Adds a new role to the list, creates a new list if it is null
         /// </summary>
         /// <param name="role">The role.</param>
         public void AddRole(ITextTypeWrapperMutableObject role)
@@ -263,7 +266,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Adds a new telephone to the list, creates a new list if it is null
+        ///     Adds a new telephone to the list, creates a new list if it is null
         /// </summary>
         /// <param name="telephone">The telephone.</param>
         public void AddTelephone(string telephone)
@@ -272,7 +275,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Adds a new uri to the list, creates a new list if it is null
+        ///     Adds a new uri to the list, creates a new list if it is null
         /// </summary>
         /// <param name="uri">The URI.</param>
         public void AddUri(string uri)
@@ -281,7 +284,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Adds a new X400 to the list, creates a new list if it is null
+        ///     Adds a new X400 to the list, creates a new list if it is null
         /// </summary>
         /// <param name="x400">The X400.</param>
         public void AddX400(string x400)
@@ -290,7 +293,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         }
 
         /// <summary>
-        /// Copies the text types.
+        ///     Copies the text types.
         /// </summary>
         /// <param name="textType">Type of the text.</param>
         /// <param name="copyTo">The copy to.</param>

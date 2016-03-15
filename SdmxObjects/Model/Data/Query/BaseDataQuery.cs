@@ -1,21 +1,24 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="BaseDataQuery.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
@@ -29,40 +32,40 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
 
     /// <summary>
-    /// The base data query class
+    ///     The base data query class
     /// </summary>
     public abstract class BaseDataQuery
     {
         /// <summary>
-        /// The _dataflow
+        ///     The _dataflow
         /// </summary>
         private IDataflowObject _dataflow;
 
         /// <summary>
-        /// The _data structure
+        ///     The _data structure
         /// </summary>
         private IDataStructureObject _dataStructure;
 
         /// <summary>
-        /// The _dimension at observation
+        ///     The _dimension at observation
         /// </summary>
         private string _dimensionAtObservation;
 
         /// <summary>
-        /// The _first n obs
+        ///     The _first n obs
         /// </summary>
         private int? _firstNObs;
 
         /// <summary>
-        /// The _last n obs
+        ///     The _last n obs
         /// </summary>
         private int? _lastNObs;
 
         /// <summary>
-        /// Gets or sets the dataflow.
+        ///     Gets or sets the dataflow.
         /// </summary>
         /// <value>
-        /// The dataflow.
+        ///     The dataflow.
         /// </value>
         public IDataflowObject Dataflow
         {
@@ -78,10 +81,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        /// Gets or sets the data structure.
+        ///     Gets or sets the data structure.
         /// </summary>
         /// <value>
-        /// The data structure.
+        ///     The data structure.
         /// </value>
         public IDataStructureObject DataStructure
         {
@@ -97,10 +100,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        /// Gets or sets the dimension at observation.
+        ///     Gets or sets the dimension at observation.
         /// </summary>
         /// <value>
-        /// The dimension at observation.
+        ///     The dimension at observation.
         /// </value>
         public string DimensionAtObservation
         {
@@ -116,10 +119,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        /// Gets or sets the first n observations.
+        ///     Gets or sets the first n observations.
         /// </summary>
         /// <value>
-        /// The first n observations.
+        ///     The first n observations.
         /// </value>
         public int? FirstNObservations
         {
@@ -135,10 +138,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        /// Gets or sets the last n observations.
+        ///     Gets or sets the last n observations.
         /// </summary>
         /// <value>
-        /// The last n observations.
+        ///     The last n observations.
         /// </value>
         public int? LastNObservations
         {
@@ -154,18 +157,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        /// Gets a set of strings which represent the component ids that are being queried on
+        ///     Gets a set of strings which represent the component ids that are being queried on
         /// </summary>
         /// <returns>The set of components</returns>
         protected abstract ISet<string> GetQueryComponentIds();
 
         /// <summary>
-        /// Validates the query.
+        ///     Validates the query.
         /// </summary>
         /// <exception cref="ArgumentException">
-        /// Can not create DataQuery, Dataflow is required
-        /// or
-        /// Can not create DataQuery, DataStructure is required
+        ///     Can not create DataQuery, Dataflow is required
+        ///     or
+        ///     Can not create DataQuery, DataStructure is required
         /// </exception>
         protected void ValidateQuery()
         {
@@ -184,14 +187,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        /// Validates the dimension at observation.
-        /// If no dimension at observation is set, then the following rules apply in the order specified:
-        /// <li>Set to Time Dimension (if it exists)</li>
-        /// <li>Set to the first Measure Dimension (if one exists)</li>
-        /// <li>Set to AllDimensions</li>
+        ///     Validates the dimension at observation.
+        ///     If no dimension at observation is set, then the following rules apply in the order specified:
+        ///     <li>Set to Time Dimension (if it exists)</li>
+        ///     <li>Set to the first Measure Dimension (if one exists)</li>
+        ///     <li>Set to AllDimensions</li>
         /// </summary>
-        /// <exception cref="SdmxSemmanticException">Can not create DataQuery, The dimension at observation ' + _dimensionAtObservation
-        /// + ' is not included in the Dimension list of the DSD.  Allowed values are  + sb</exception>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Can not create DataQuery, The dimension at observation ' + _dimensionAtObservation
+        ///     + ' is not included in the Dimension list of the DSD.  Allowed values are  + sb
+        /// </exception>
         private void ValidateDimensionAtObservation()
         {
             if (this._dimensionAtObservation == null)
@@ -202,7 +207,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 }
                 else if (this._dataStructure.GetDimensions(SdmxStructureEnumType.MeasureDimension).Count > 0)
                 {
-                    this._dimensionAtObservation = this._dataStructure.GetDimensions(SdmxStructureEnumType.MeasureDimension)[0].Id;
+                    this._dimensionAtObservation =
+                        this._dataStructure.GetDimensions(SdmxStructureEnumType.MeasureDimension)[0].Id;
                 }
                 else
                 {
@@ -215,12 +221,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 if (dimension == null)
                 {
                     StringBuilder sb = new StringBuilder();
-                    foreach (
-                        IDimension dim in
-                            this._dataStructure.GetDimensions(
-                                SdmxStructureEnumType.Dimension, 
-                                SdmxStructureEnumType.MeasureDimension, 
-                                SdmxStructureEnumType.TimeDimension))
+                    foreach (IDimension dim in
+                        this._dataStructure.GetDimensions(
+                            SdmxStructureEnumType.Dimension, 
+                            SdmxStructureEnumType.MeasureDimension, 
+                            SdmxStructureEnumType.TimeDimension))
                     {
                         sb.Append(dim.Id + "\r\n");
                     }
@@ -235,10 +240,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         }
 
         /// <summary>
-        /// Validates the query components (e.g. dimension/attributes) exist on the data structure
+        ///     Validates the query components (e.g. dimension/attributes) exist on the data structure
         /// </summary>
-        /// <exception cref="SdmxSemmanticException">Data Structure ' + _dataStructure.Urn + ' does not contain component with id: 
-        /// + currentComponetId</exception>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Data Structure ' + _dataStructure.Urn + ' does not contain component with id:
+        ///     + currentComponetId
+        /// </exception>
         private void ValidateQueryComponents()
         {
             foreach (string currentComponetId in this.GetQueryComponentIds())

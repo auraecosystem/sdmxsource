@@ -1,21 +1,24 @@
 // -----------------------------------------------------------------------
 // <copyright file="ConstraintMutableCore.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
@@ -28,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
 
     /// <summary>
-    /// The constraint mutable core.
+    ///     The constraint mutable core.
     /// </summary>
     /// <typeparam name="T">The generic type</typeparam>
     /// <seealso cref="Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base.MaintainableMutableCore{T}" />
@@ -43,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         private IConstraintAttachmentMutableObject _contentConstraintAttachment;
 
         /// <summary>
-        /// The _excluded metadata keys
+        ///     The _excluded metadata keys
         /// </summary>
         private IConstraintDataKeySetMutableObject _excludedMetadataKeys;
 
@@ -53,7 +56,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         private IConstraintDataKeySetMutableObject _excludedSeriesKeys;
 
         /// <summary>
-        /// The _included metadata keys
+        ///     The _included metadata keys
         /// </summary>
         private IConstraintDataKeySetMutableObject _includedMetadataKeys;
 
@@ -63,7 +66,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         private IConstraintDataKeySetMutableObject _includedSeriesKeys;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConstraintMutableCore{T}"/> class.
+        ///     Initializes a new instance of the <see cref="ConstraintMutableCore{T}" /> class.
         /// </summary>
         /// <param name="objTarget">The object target.</param>
         public ConstraintMutableCore(IConstraintObject objTarget)
@@ -87,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ConstraintMutableCore{T}" /> class.
+        ///     Initializes a new instance of the <see cref="ConstraintMutableCore{T}" /> class.
         /// </summary>
         /// <param name="structureType">The structure type.</param>
         public ConstraintMutableCore(SdmxStructureType structureType)
@@ -113,8 +116,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         }
 
         /// <summary>
-        /// Gets or sets the metadata keys that this constraint defines at ones that either do not have data, or are not
-        /// allowed to have data (depending on IsDefiningActualDataPresent value)
+        ///     Gets or sets the metadata keys that this constraint defines at ones that either do not have data, or are not
+        ///     allowed to have data (depending on IsDefiningActualDataPresent value)
         /// </summary>
         public IConstraintDataKeySetMutableObject ExcludedMetadataKeys
         {
@@ -146,8 +149,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         }
 
         /// <summary>
-        /// Gets or sets the metadata keys that this constraint defines at ones that either have data, or are allowed to have
-        /// data (depending on IsDefiningActualDataPresent value)
+        ///     Gets or sets the metadata keys that this constraint defines at ones that either have data, or are allowed to have
+        ///     data (depending on IsDefiningActualDataPresent value)
         /// </summary>
         public IConstraintDataKeySetMutableObject IncludedMetadataKeys
         {

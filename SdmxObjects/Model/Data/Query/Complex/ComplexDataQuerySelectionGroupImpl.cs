@@ -1,21 +1,24 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="ComplexDataQuerySelectionGroupImpl.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
@@ -29,49 +32,49 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
     using Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex;
 
     /// <summary>
-    /// The complex data query selection group class
+    ///     The complex data query selection group class
     /// </summary>
     /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.Data.Query.Complex.IComplexDataQuerySelectionGroup" />
     public class ComplexDataQuerySelectionGroupImpl : IComplexDataQuerySelectionGroup
     {
         /// <summary>
-        /// The _complex selection for concept
+        ///     The _complex selection for concept
         /// </summary>
         private readonly IDictionary<string, IComplexDataQuerySelection> _complexSelectionForConcept =
             new Dictionary<string, IComplexDataQuerySelection>();
 
         /// <summary>
-        /// The _complex selections
+        ///     The _complex selections
         /// </summary>
         private readonly ISet<IComplexDataQuerySelection> _complexSelections = new HashSet<IComplexDataQuerySelection>();
 
         /// <summary>
-        /// The _date from
+        ///     The _date from
         /// </summary>
         private readonly ISdmxDate _dateFrom;
 
         /// <summary>
-        /// The _date from operator
+        ///     The _date from operator
         /// </summary>
         private readonly OrderedOperator _dateFromOperator;
 
         /// <summary>
-        /// The _date to
+        ///     The _date to
         /// </summary>
         private readonly ISdmxDate _dateTo;
 
         /// <summary>
-        /// The _date to operator
+        ///     The _date to operator
         /// </summary>
         private readonly OrderedOperator _dateToOperator;
 
         /// <summary>
-        /// The _primary measure values
+        ///     The _primary measure values
         /// </summary>
         private readonly ISet<IComplexComponentValue> _primaryMeasureValues = new HashSet<IComplexComponentValue>();
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ComplexDataQuerySelectionGroupImpl"/> class.
+        ///     Initializes a new instance of the <see cref="ComplexDataQuerySelectionGroupImpl" /> class.
         /// </summary>
         /// <param name="complexSelections">The complex selections.</param>
         /// <param name="dateFrom">The date from.</param>
@@ -122,7 +125,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets the "date from" in this selection group.
+        ///     Gets the "date from" in this selection group.
         /// </summary>
         public ISdmxDate DateFrom
         {
@@ -133,8 +136,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets the operator for the dateFrom
-        /// The operator cannot take the 'NOT_EQUAL' value
+        ///     Gets the operator for the dateFrom
+        ///     The operator cannot take the 'NOT_EQUAL' value
         /// </summary>
         public OrderedOperator DateFromOperator
         {
@@ -145,7 +148,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets the "date to" in this selection group.
+        ///     Gets the "date to" in this selection group.
         /// </summary>
         public ISdmxDate DateTo
         {
@@ -156,8 +159,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets the operator for the dateTo
-        /// The operator cannot take the 'NOT_EQUAL' value
+        ///     Gets the operator for the dateTo
+        ///     The operator cannot take the 'NOT_EQUAL' value
         /// </summary>
         public OrderedOperator DateToOperator
         {
@@ -168,7 +171,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets the component value (s) for a primary measure value.
+        ///     Gets the component value (s) for a primary measure value.
         /// </summary>
         public ISet<IComplexComponentValue> PrimaryMeasureValue
         {
@@ -179,7 +182,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Gets the set of selections for this group. These DataQuerySelections are implicitly ANDED together.
+        ///     Gets the set of selections for this group. These DataQuerySelections are implicitly ANDED together.
         /// </summary>
         public ISet<IComplexDataQuerySelection> Selections
         {
@@ -190,19 +193,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
         /// </summary>
         public void Dispose()
         {
         }
 
         /// <summary>
-        /// Returns the selection(s) for the given component id (dimension or attribute) or returns null if no selection exists
-        /// for the component id.
+        ///     Returns the selection(s) for the given component id (dimension or attribute) or returns null if no selection exists
+        ///     for the component id.
         /// </summary>
         /// <param name="componentId">The component id</param>
         /// <returns>
-        /// The selection(s)
+        ///     The selection(s)
         /// </returns>
         public IComplexDataQuerySelection GetSelectionsForConcept(string componentId)
         {
@@ -210,11 +213,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         }
 
         /// <summary>
-        /// Returns true if selections exist for this dimension Id.
+        ///     Returns true if selections exist for this dimension Id.
         /// </summary>
         /// <param name="componentId">The dimension id</param>
         /// <returns>
-        /// The boolean
+        ///     The boolean
         /// </returns>
         public bool HasSelectionForConcept(string componentId)
         {

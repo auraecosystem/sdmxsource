@@ -1,21 +1,24 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="MessageDecoder.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxSourceUtil.
+//     SdmxSourceUtil is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxSourceUtil is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Util.ResourceBundle
@@ -36,22 +39,22 @@ namespace Org.Sdmxsource.Util.ResourceBundle
     #endregion
 
     /// <summary>
-    /// MessageDecoder class
+    ///     MessageDecoder class
     /// </summary>
     public class MessageDecoder : IMessageResolver
     {
         /// <summary>
-        /// The _log
-        /// </summary>
-        private static readonly ILog _log = LogManager.GetLogger(typeof(MessageDecoder));
-
-        /// <summary>
-        /// The _loc
+        ///     The _loc
         /// </summary>
         private static readonly CultureInfo _loc = new CultureInfo("en");
 
         /// <summary>
-        /// The _message source
+        ///     The _log
+        /// </summary>
+        private static readonly ILog _log = LogManager.GetLogger(typeof(MessageDecoder));
+
+        /// <summary>
+        ///     The _message source
         /// </summary>
         private static ResourceManager _messageSource;
 
@@ -66,10 +69,10 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         }
 
         /// <summary>
-        /// Gets the message source.
+        ///     Gets the message source.
         /// </summary>
         /// <value>
-        /// The message source.
+        ///     The message source.
         /// </value>
         public static ResourceManager MessageSource
         {
@@ -90,7 +93,7 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         }
 
         /// <summary>
-        /// Decodes the message.
+        ///     Decodes the message.
         /// </summary>
         /// <param name="id">The identifier.</param>
         /// <param name="args">The arguments.</param>
@@ -106,7 +109,7 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         }
 
         /// <summary>
-        /// Decodes the message default locale.
+        ///     Decodes the message default locale.
         /// </summary>
         /// <param name="id">The identifier.</param>
         /// <param name="args">The arguments.</param>
@@ -117,7 +120,7 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         }
 
         /// <summary>
-        /// Decodes the message given locale.
+        ///     Decodes the message given locale.
         /// </summary>
         /// <param name="id">The identifier.</param>
         /// <param name="lang">The language.</param>
@@ -135,15 +138,15 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         }
 
         /// <summary>
-        /// Resolves the message against a resource which contains code-&gt;string mappings, inserting any args
-        /// where there are placeholders.  If there is no resource found, or no mapping could be found
-        /// for the messageCode, then the original messageCode will be returned.
+        ///     Resolves the message against a resource which contains code-&gt;string mappings, inserting any args
+        ///     where there are placeholders.  If there is no resource found, or no mapping could be found
+        ///     for the messageCode, then the original messageCode will be returned.
         /// </summary>
         /// <param name="messageCode">The message Code.</param>
         /// <param name="locale">- the locale to resolve the message in</param>
         /// <param name="args">The args.</param>
         /// <returns>
-        /// the resolved message, or the original if could not be resolved
+        ///     the resolved message, or the original if could not be resolved
         /// </returns>
         public string ResolveMessage(string messageCode, CultureInfo locale, params object[] args)
         {

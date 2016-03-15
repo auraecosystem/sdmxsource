@@ -1,21 +1,24 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="StructureQueryMetadataCore.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
@@ -32,43 +35,43 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
     #endregion
 
     /// <summary>
-    /// StructureQueryMetadataCore class
+    ///     StructureQueryMetadataCore class
     /// </summary>
     public class StructureQueryMetadataCore : IStructureQueryMetadata
     {
         /// <summary>
-        /// The is return latest
+        ///     The is return latest
         /// </summary>
         private bool isReturnLatest;
 
         /// <summary>
-        /// The specific structure reference
+        ///     The specific structure reference
         /// </summary>
         private SdmxStructureType specificStructureReference;
 
         /// <summary>
-        /// The structure query detail
+        ///     The structure query detail
         /// </summary>
         private StructureQueryDetail structureQueryDetail =
             StructureQueryDetail.GetFromEnum(StructureQueryDetailEnumType.Full);
 
         /// <summary>
-        /// The structure reference detail
+        ///     The structure reference detail
         /// </summary>
         private StructureReferenceDetail structureReferenceDetail =
             StructureReferenceDetail.GetFromEnum(StructureReferenceDetailEnumType.None);
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureQueryMetadataCore"/> class.
+        ///     Initializes a new instance of the <see cref="StructureQueryMetadataCore" /> class.
         /// </summary>
         /// <param name="structureQueryDetail">The structure query detail.</param>
         /// <param name="structureReferenceDetail">The structure reference detail.</param>
         /// <param name="specificStructureReference">The specific structure reference.</param>
         /// <param name="isReturnLatest">if set to <c>true</c> [is return latest].</param>
         /// <exception cref="SdmxSemmanticException">
-        /// SpecificStructureReference is null and specific reference detail was requested
-        /// or
-        /// SpecificStructureReference is not maintainable
+        ///     SpecificStructureReference is null and specific reference detail was requested
+        ///     or
+        ///     SpecificStructureReference is not maintainable
         /// </exception>
         public StructureQueryMetadataCore(
             StructureQueryDetail structureQueryDetail, 
@@ -108,7 +111,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="StructureQueryMetadataCore"/> class.
+        ///     Initializes a new instance of the <see cref="StructureQueryMetadataCore" /> class.
         /// </summary>
         /// <param name="querystring">The querystring.</param>
         /// <param name="queryParameters">The query parameters.</param>
@@ -119,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        /// Gets a value indicating whether this is a query for all of the latest versions of the given artefacts
+        ///     Gets a value indicating whether this is a query for all of the latest versions of the given artefacts
         /// </summary>
         public bool IsReturnLatest
         {
@@ -130,7 +133,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        /// Gets the specific structure reference if STRUCTURE_REFERENCE_DETAIL == SPECIFIC, otherwise null
+        ///     Gets the specific structure reference if STRUCTURE_REFERENCE_DETAIL == SPECIFIC, otherwise null
         /// </summary>
         public SdmxStructureType SpecificStructureReference
         {
@@ -141,7 +144,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        /// Gets the query detail for this structure query, can not be null
+        ///     Gets the query detail for this structure query, can not be null
         /// </summary>
         public StructureQueryDetail StructureQueryDetail
         {
@@ -152,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        /// Gets the reference detail for this structure query, can not be null
+        ///     Gets the reference detail for this structure query, can not be null
         /// </summary>
         public StructureReferenceDetail StructureReferenceDetail
         {
@@ -163,15 +166,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        /// Parsers the query parameters.
+        ///     Parsers the query parameters.
         /// </summary>
         /// <param name="queryParameters">The query parameters.</param>
         /// <exception cref="SdmxSemmanticException">
-        /// unable to parse value for key  + key
-        /// or
-        /// unable to parse value for key  + key
-        /// or
-        /// Unknown query parameter :  + key
+        ///     unable to parse value for key  + key
+        ///     or
+        ///     unable to parse value for key  + key
+        ///     or
+        ///     Unknown query parameter :  + key
         /// </exception>
         private void ParserQueryParameters(IDictionary<string, string> queryParameters)
         {
@@ -216,7 +219,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        /// Parsers the querystring.
+        ///     Parsers the querystring.
         /// </summary>
         /// <param name="querystring">The querystring.</param>
         private void ParserQuerystring(string[] querystring)

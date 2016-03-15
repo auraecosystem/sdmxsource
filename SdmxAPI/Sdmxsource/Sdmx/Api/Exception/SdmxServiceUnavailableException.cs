@@ -1,21 +1,24 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="SdmxServiceUnavailableException.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxAPI.
+//     SdmxAPI is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxAPI is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Exception
@@ -37,13 +40,13 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
     public class SdmxServiceUnavailableException : SdmxException
     {
         /// <summary>
-        /// The _SDMX error code
+        ///     The _SDMX error code
         /// </summary>
         private static readonly SdmxErrorCode _sdmxErrorCode =
             SdmxErrorCode.GetFromEnum(SdmxErrorCodeEnumType.ServiceUnavailable);
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxServiceUnavailableException" /> class.
+        ///     Initializes a new instance of the <see cref="SdmxServiceUnavailableException" /> class.
         /// </summary>
         public SdmxServiceUnavailableException()
             : base(_sdmxErrorCode.ErrorString, _sdmxErrorCode)
@@ -51,7 +54,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxServiceUnavailableException"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxServiceUnavailableException" /> class.
         /// </summary>
         /// <param name="errorMessage">The error message.</param>
         public SdmxServiceUnavailableException(string errorMessage)
@@ -60,7 +63,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxServiceUnavailableException"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxServiceUnavailableException" /> class.
         /// </summary>
         /// <param name="code">The code.</param>
         /// <param name="args">The arguments.</param>
@@ -70,7 +73,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Exception
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SdmxServiceUnavailableException"/> class.
+        ///     Initializes a new instance of the <see cref="SdmxServiceUnavailableException" /> class.
         /// </summary>
         /// <param name="exception">The exception</param>
         /// <param name="code">The exception code</param>

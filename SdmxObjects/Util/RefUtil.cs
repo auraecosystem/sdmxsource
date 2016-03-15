@@ -1,21 +1,24 @@
 // -----------------------------------------------------------------------
 // <copyright file="RefUtil.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
@@ -54,537 +57,704 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
     public static class RefUtil
     {
         /// <summary>
-        /// The _ref type map
+        ///     The _ref type map
         /// </summary>
         private static readonly Dictionary<Type, Type> _refTypeMap = new Dictionary<Type, Type>
                                                                          {
                                                                              {
                                                                                  typeof(
-                                                                                 ObjectReferenceType), 
+                                                                                 ObjectReferenceType
+                                                                                 ), 
                                                                                  typeof(
                                                                                  ObjectRefType)
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 MaintainableReferenceType), 
+                                                                                 MaintainableReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 MaintainableRefType)
+                                                                                 MaintainableRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 StructureReferenceType), 
+                                                                                 StructureReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 StructureRefType)
+                                                                                 StructureRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 StructureUsageReferenceType), 
+                                                                                 StructureUsageReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 StructureUsageRefType)
+                                                                                 StructureUsageRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 ItemSchemeReferenceType), 
+                                                                                 ItemSchemeReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 ItemSchemeRefType)
+                                                                                 ItemSchemeRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalComponentListComponentReferenceType), 
+                                                                                 LocalComponentListComponentReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalComponentListComponentRefType)
+                                                                                 LocalComponentListComponentRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalComponentReferenceType), 
+                                                                                 LocalComponentReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalComponentRefType)
+                                                                                 LocalComponentRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 StructureOrUsageReferenceType), 
+                                                                                 StructureOrUsageReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 StructureOrUsageRefType)
+                                                                                 StructureOrUsageRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 CategorisationReferenceType), 
+                                                                                 CategorisationReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 CategorisationRefType)
+                                                                                 CategorisationRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 CategorySchemeReferenceType), 
+                                                                                 CategorySchemeReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 CategorySchemeRefType)
+                                                                                 CategorySchemeRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 CategoryReferenceType), 
+                                                                                 CategoryReferenceType
+                                                                                 ), 
                                                                                  typeof(
                                                                                  CategoryRefType)
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalCategoryReferenceType), 
+                                                                                 LocalCategoryReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalCategoryRefType)
+                                                                                 LocalCategoryRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 CodelistReferenceType), 
+                                                                                 CodelistReferenceType
+                                                                                 ), 
                                                                                  typeof(
                                                                                  CodelistRefType)
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 CodeReferenceType), 
+                                                                                 CodeReferenceType
+                                                                                 ), 
                                                                                  typeof(
                                                                                  CodeRefType)
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalCodeReferenceType), 
+                                                                                 LocalCodeReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalCodeRefType)
+                                                                                 LocalCodeRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 AnyCodelistReferenceType), 
+                                                                                 AnyCodelistReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 AnyCodelistRefType)
+                                                                                 AnyCodelistRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 AnyLocalCodeReferenceType), 
+                                                                                 AnyLocalCodeReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 AnyLocalCodeRefType)
+                                                                                 AnyLocalCodeRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 ConceptSchemeReferenceType), 
+                                                                                 ConceptSchemeReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 ConceptSchemeRefType)
+                                                                                 ConceptSchemeRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 ConceptReferenceType), 
+                                                                                 ConceptReferenceType
+                                                                                 ), 
                                                                                  typeof(
                                                                                  ConceptRefType)
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalConceptReferenceType), 
+                                                                                 LocalConceptReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalConceptRefType)
+                                                                                 LocalConceptRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 OrganisationSchemeReferenceType), 
+                                                                                 OrganisationSchemeReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 OrganisationSchemeRefType)
+                                                                                 OrganisationSchemeRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 OrganisationReferenceType), 
+                                                                                 OrganisationReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 OrganisationRefType)
+                                                                                 OrganisationRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalOrganisationReferenceType), 
+                                                                                 LocalOrganisationReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalOrganisationRefType)
+                                                                                 LocalOrganisationRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 OrganisationUnitSchemeReferenceType), 
+                                                                                 OrganisationUnitSchemeReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 OrganisationUnitSchemeRefType)
+                                                                                 OrganisationUnitSchemeRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 OrganisationUnitReferenceType), 
+                                                                                 OrganisationUnitReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 OrganisationUnitRefType)
+                                                                                 OrganisationUnitRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalOrganisationUnitReferenceType), 
+                                                                                 LocalOrganisationUnitReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalOrganisationUnitRefType)
+                                                                                 LocalOrganisationUnitRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 AgencySchemeReferenceType), 
+                                                                                 AgencySchemeReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 AgencySchemeRefType)
+                                                                                 AgencySchemeRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 AgencyReferenceType), 
+                                                                                 AgencyReferenceType
+                                                                                 ), 
                                                                                  typeof(
                                                                                  AgencyRefType)
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalAgencyReferenceType), 
+                                                                                 LocalAgencyReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalAgencyRefType)
+                                                                                 LocalAgencyRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 DataConsumerSchemeReferenceType), 
+                                                                                 DataConsumerSchemeReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 DataConsumerSchemeRefType)
+                                                                                 DataConsumerSchemeRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 DataConsumerReferenceType), 
+                                                                                 DataConsumerReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 DataConsumerRefType)
+                                                                                 DataConsumerRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalDataConsumerReferenceType), 
+                                                                                 LocalDataConsumerReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalDataConsumerRefType)
+                                                                                 LocalDataConsumerRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 DataProviderSchemeReferenceType), 
+                                                                                 DataProviderSchemeReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 DataProviderSchemeRefType)
+                                                                                 DataProviderSchemeRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 DataProviderReferenceType), 
+                                                                                 DataProviderReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 DataProviderRefType)
+                                                                                 DataProviderRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalDataProviderReferenceType), 
+                                                                                 LocalDataProviderReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalDataProviderRefType)
+                                                                                 LocalDataProviderRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 ReportingTaxonomyReferenceType), 
+                                                                                 ReportingTaxonomyReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 ReportingTaxonomyRefType)
+                                                                                 ReportingTaxonomyRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 ReportingCategoryReferenceType), 
+                                                                                 ReportingCategoryReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 ReportCategoryRefType)
+                                                                                 ReportCategoryRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalReportingCategoryReferenceType), 
+                                                                                 LocalReportingCategoryReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalReportingCategoryRefType)
+                                                                                 LocalReportingCategoryRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 HierarchicalCodelistReferenceType), 
+                                                                                 HierarchicalCodelistReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 HierarchicalCodelistRefType)
+                                                                                 HierarchicalCodelistRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 HierarchyReferenceType), 
+                                                                                 HierarchyReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 HierarchyRefType)
+                                                                                 HierarchyRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LevelReferenceType), 
+                                                                                 LevelReferenceType
+                                                                                 ), 
                                                                                  typeof(
                                                                                  LevelRefType)
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalLevelReferenceType), 
+                                                                                 LocalLevelReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalLevelRefType)
+                                                                                 LocalLevelRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 HierarchicalCodeReferenceType), 
+                                                                                 HierarchicalCodeReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 HierarchicalCodeRefType)
+                                                                                 HierarchicalCodeRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 ConstraintReferenceType), 
+                                                                                 ConstraintReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 ConstraintRefType)
+                                                                                 ConstraintRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 AttachmentConstraintReferenceType), 
+                                                                                 AttachmentConstraintReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 AttachmentConstraintRefType)
+                                                                                 AttachmentConstraintRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 ContentConstraintReferenceType), 
+                                                                                 ContentConstraintReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 ContentConstraintRefType)
+                                                                                 ContentConstraintRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 DataflowReferenceType), 
+                                                                                 DataflowReferenceType
+                                                                                 ), 
                                                                                  typeof(
                                                                                  DataflowRefType)
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 MetadataflowReferenceType), 
+                                                                                 MetadataflowReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 MetadataflowRefType)
+                                                                                 MetadataflowRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 DataStructureReferenceType), 
+                                                                                 DataStructureReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 DataStructureRefType)
+                                                                                 DataStructureRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 KeyDescriptorReferenceType), 
+                                                                                 KeyDescriptorReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 KeyDescriptorRefType)
+                                                                                 KeyDescriptorRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 AttributeDescriptorReferenceType), 
+                                                                                 AttributeDescriptorReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 AttributeDescriptorRefType)
+                                                                                 AttributeDescriptorRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 MeasureDescriptorReferenceType), 
+                                                                                 MeasureDescriptorReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 MeasureDescriptorRefType)
+                                                                                 MeasureDescriptorRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 GroupKeyDescriptorReferenceType), 
+                                                                                 GroupKeyDescriptorReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 GroupKeyDescriptorRefType)
+                                                                                 GroupKeyDescriptorRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalGroupKeyDescriptorReferenceType), 
+                                                                                 LocalGroupKeyDescriptorReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalGroupKeyDescriptorRefType)
+                                                                                 LocalGroupKeyDescriptorRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 DimensionReferenceType), 
+                                                                                 DimensionReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 DimensionRefType)
+                                                                                 DimensionRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 MeasureDimensionReferenceType), 
+                                                                                 MeasureDimensionReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 MeasureDimensionRefType)
+                                                                                 MeasureDimensionRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 TimeDimensionReferenceType), 
+                                                                                 TimeDimensionReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 TimeDimensionRefType)
+                                                                                 TimeDimensionRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalDimensionReferenceType), 
+                                                                                 LocalDimensionReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalDimensionRefType)
+                                                                                 LocalDimensionRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 AttributeReferenceType), 
+                                                                                 AttributeReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 AttributeRefType)
+                                                                                 AttributeRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 PrimaryMeasureReferenceType), 
+                                                                                 PrimaryMeasureReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 PrimaryMeasureRefType)
+                                                                                 PrimaryMeasureRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalPrimaryMeasureReferenceType), 
+                                                                                 LocalPrimaryMeasureReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalPrimaryMeasureRefType)
+                                                                                 LocalPrimaryMeasureRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalDataStructureComponentReferenceType), 
+                                                                                 LocalDataStructureComponentReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalDataStructureComponentRefType)
+                                                                                 LocalDataStructureComponentRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 DataStructureEnumerationSchemeReferenceType), 
+                                                                                 DataStructureEnumerationSchemeReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 DataStructureEnumerationSchemeRefType)
+                                                                                 DataStructureEnumerationSchemeRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 MetadataStructureReferenceType), 
+                                                                                 MetadataStructureReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 MetadataStructureRefType)
+                                                                                 MetadataStructureRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 MetadataTargetReferenceType), 
+                                                                                 MetadataTargetReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 MetadataTargetRefType)
+                                                                                 MetadataTargetRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalMetadataTargetReferenceType), 
+                                                                                 LocalMetadataTargetReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalMetadataTargetRefType)
+                                                                                 LocalMetadataTargetRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 ConstraintTargetReferenceType), 
+                                                                                 ConstraintTargetReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 ConstraintTargetRefType)
+                                                                                 ConstraintTargetRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 DataSetTargetReferenceType), 
+                                                                                 DataSetTargetReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 DataSetTargetRefType)
+                                                                                 DataSetTargetRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 KeyDescriptorValuesTargetReferenceType), 
+                                                                                 KeyDescriptorValuesTargetReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 KeyDescriptorValuesTargetRefType)
+                                                                                 KeyDescriptorValuesTargetRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 ReportPeriodTargetReferenceType), 
+                                                                                 ReportPeriodTargetReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 ReportPeriodTargetRefType)
+                                                                                 ReportPeriodTargetRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 IdentifiableObjectTargetReferenceType), 
+                                                                                 IdentifiableObjectTargetReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 IdentifiableObjectTargetRefType)
+                                                                                 IdentifiableObjectTargetRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalTargetObjectReferenceType), 
+                                                                                 LocalTargetObjectReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalTargetObjectRefType)
+                                                                                 LocalTargetObjectRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 ReportStructureReferenceType), 
+                                                                                 ReportStructureReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 ReportStructureRefType)
+                                                                                 ReportStructureRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalReportStructureReferenceType), 
+                                                                                 LocalReportStructureReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalReportStructureRefType)
+                                                                                 LocalReportStructureRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 MetadataAttributeReferenceType), 
+                                                                                 MetadataAttributeReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 MetadataAttributeRefType)
+                                                                                 MetadataAttributeRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalMetadataStructureComponentReferenceType), 
+                                                                                 LocalMetadataStructureComponentReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalMetadataStructureComponentRefType)
+                                                                                 LocalMetadataStructureComponentRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 ProvisionAgreementReferenceType), 
+                                                                                 ProvisionAgreementReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 ProvisionAgreementRefType)
+                                                                                 ProvisionAgreementRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 ProcessReferenceType), 
+                                                                                 ProcessReferenceType
+                                                                                 ), 
                                                                                  typeof(
                                                                                  ProcessRefType)
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 ProcessStepReferenceType), 
+                                                                                 ProcessStepReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 ProcessStepRefType)
+                                                                                 ProcessStepRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalProcessStepReferenceType), 
+                                                                                 LocalProcessStepReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalProcessStepRefType)
+                                                                                 LocalProcessStepRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 TransitionReferenceType), 
+                                                                                 TransitionReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 TransitionRefType)
+                                                                                 TransitionRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 StructureSetReferenceType), 
+                                                                                 StructureSetReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 StructureSetRefType)
+                                                                                 StructureSetRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 StructureMapReferenceType), 
+                                                                                 StructureMapReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 StructureMapRefType)
+                                                                                 StructureMapRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 CategorySchemeMapReferenceType), 
+                                                                                 CategorySchemeMapReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 CategorySchemeMapRefType)
+                                                                                 CategorySchemeMapRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 CodelistMapReferenceType), 
+                                                                                 CodelistMapReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 CodelistMapRefType)
+                                                                                 CodelistMapRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 LocalCodelistMapReferenceType), 
+                                                                                 LocalCodelistMapReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 LocalCodelistMapRefType)
+                                                                                 LocalCodelistMapRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 ConceptSchemeMapReferenceType), 
+                                                                                 ConceptSchemeMapReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 ConceptSchemeMapRefType)
+                                                                                 ConceptSchemeMapRefType
+                                                                                 )
                                                                              }, 
                                                                              {
                                                                                  typeof(
-                                                                                 OrganisationSchemeMapReferenceType), 
+                                                                                 OrganisationSchemeMapReferenceType
+                                                                                 ), 
                                                                                  typeof(
-                                                                                 OrganisationSchemeMapRefType)
+                                                                                 OrganisationSchemeMapRefType
+                                                                                 )
                                                                              }
                                                                          };
 

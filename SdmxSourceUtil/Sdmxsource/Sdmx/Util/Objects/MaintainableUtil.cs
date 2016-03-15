@@ -1,21 +1,24 @@
 // -----------------------------------------------------------------------
 // <copyright file="MaintainableUtil.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxSourceUtil.
+//     SdmxSourceUtil is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxSourceUtil is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxSourceUtil.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Objects
@@ -39,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         where T : IMaintainableObject
     {
         /// <summary>
-        /// Filters the collection get latest.
+        ///     Filters the collection get latest.
         /// </summary>
         /// <param name="maintianables">The maintianables.</param>
         /// <returns>The maintainables objects</returns>
@@ -160,23 +163,23 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         }
 
         /// <summary>
-        /// For a set of maintainables, this method will return the maintainable that matches the parameters of the ref bean.
-        /// <p />
-        /// If the ref bean does not have a urn, then it will return the maintainable that has the same agency id, id and
-        /// version
-        /// as the ref bean.
-        /// <p />
-        /// If the ref bean does not have a urn OR agency id, id and version set then it will result in an error.
-        /// <p />
-        /// This method will stop at the first match and return it, no checks are performed on the type of maintainables in the
-        /// set.
-        /// <p />
-        /// If no match is found null is returned.
+        ///     For a set of maintainables, this method will return the maintainable that matches the parameters of the ref bean.
+        ///     <p />
+        ///     If the ref bean does not have a urn, then it will return the maintainable that has the same agency id, id and
+        ///     version
+        ///     as the ref bean.
+        ///     <p />
+        ///     If the ref bean does not have a urn OR agency id, id and version set then it will result in an error.
+        ///     <p />
+        ///     This method will stop at the first match and return it, no checks are performed on the type of maintainables in the
+        ///     set.
+        ///     <p />
+        ///     If no match is found null is returned.
         /// </summary>
         /// <param name="maintianables">Collection of maintianables objects</param>
         /// <param name="structureReference">The structure reference object.</param>
         /// <returns>
-        /// The <see cref="IMaintainableObject" /> .
+        ///     The <see cref="IMaintainableObject" /> .
         /// </returns>
         /// <exception cref="ArgumentNullException">the structure Reference exception</exception>
         /// <exception cref="ArgumentException">Ref requires a URN or AgencyId, Maintainable Id and Version</exception>

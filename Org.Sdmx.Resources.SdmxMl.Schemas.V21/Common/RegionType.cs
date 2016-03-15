@@ -1,21 +1,24 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="RegionType.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of Org.Sdmx.Resources.SdmxMl.Schemas.V21.
+//     Org.Sdmx.Resources.SdmxMl.Schemas.V21 is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     Org.Sdmx.Resources.SdmxMl.Schemas.V21 is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with Org.Sdmx.Resources.SdmxMl.Schemas.V21.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common
@@ -28,7 +31,7 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common
     using Xml.Schema.Linq;
 
     /// <summary>
-    /// The region type class
+    ///     The region type class
     /// </summary>
     /// <seealso cref="Xml.Schema.Linq.XTypedElement" />
     public partial class RegionType
@@ -110,29 +113,29 @@ namespace Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common
         }
 
         /// <summary>
-        /// <para>
-        /// KeyValue contains a reference to a component which disambiguates the data or metadata (i.e. a dimension or
-        /// target object) and provides a collection of values for the component. The collection of values can be flagged
-        /// as being inclusive or exclusive to the region being defined. Any key component that is not included is assumed
-        /// to be wild carded, which is to say that the cube includes all possible values for the un-referenced key
-        /// components. Further, this assumption applies to the values of the components as well. The values for any given
-        /// component can only be subset in the region by explicit inclusion or exclusion. For example, a dimension X
-        /// which has the possible values of 1, 2, 3 is assumed to have all of these values if a key value is not defined.
-        /// If a key value is defined with an inclusion attribute of true and the values of 1 and 2, the only the values of
-        /// 1 and 2 for dimension X are included in the definition of the region. If the key value is defined with an
-        /// inclusion attribute of false and the value of 1, then the values of 2 and 3 for dimension X are included in the
-        /// definition of the region. Note that any given key component must only be referenced once in the region.
-        /// </para>
-        /// <para>
-        /// Occurrence: optional, repeating
-        /// </para>
-        /// <para>
-        /// Regular expression: (KeyValue*, Attribute*)
-        /// </para>
+        ///     <para>
+        ///         KeyValue contains a reference to a component which disambiguates the data or metadata (i.e. a dimension or
+        ///         target object) and provides a collection of values for the component. The collection of values can be flagged
+        ///         as being inclusive or exclusive to the region being defined. Any key component that is not included is assumed
+        ///         to be wild carded, which is to say that the cube includes all possible values for the un-referenced key
+        ///         components. Further, this assumption applies to the values of the components as well. The values for any given
+        ///         component can only be subset in the region by explicit inclusion or exclusion. For example, a dimension X
+        ///         which has the possible values of 1, 2, 3 is assumed to have all of these values if a key value is not defined.
+        ///         If a key value is defined with an inclusion attribute of true and the values of 1 and 2, the only the values of
+        ///         1 and 2 for dimension X are included in the definition of the region. If the key value is defined with an
+        ///         inclusion attribute of false and the value of 1, then the values of 2 and 3 for dimension X are included in the
+        ///         definition of the region. Note that any given key component must only be referenced once in the region.
+        ///     </para>
+        ///     <para>
+        ///         Occurrence: optional, repeating
+        ///     </para>
+        ///     <para>
+        ///         Regular expression: (KeyValue*, Attribute*)
+        ///     </para>
         /// </summary>
         /// <typeparam name="T">The <see cref="ComponentValueSetType" /> based class.</typeparam>
         /// <returns>
-        /// The KeyValues
+        ///     The KeyValues
         /// </returns>
         public IList<T> GetTypedKeyValue<T>() where T : ComponentValueSetType
         {

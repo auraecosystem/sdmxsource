@@ -1,21 +1,24 @@
 // -----------------------------------------------------------------------
 // <copyright file="TextType.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxAPI.
+//     SdmxAPI is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxAPI is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxAPI.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Api.Constants
@@ -295,7 +298,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .Alpha, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Alpha, 
                                                                                            false)
@@ -303,7 +307,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .Alphanumeric, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Alphanumeric, 
                                                                                            false)
@@ -311,7 +316,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .AttachmentConstraintReference, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .AttachmentConstraintReference, 
                                                                                            false)
@@ -319,7 +325,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .BasicTimePeriod, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .BasicTimePeriod, 
                                                                                            true)
@@ -327,7 +334,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .String, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .String, 
                                                                                            false)
@@ -336,7 +344,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                            // ALPHA
                                                                                            TextEnumType
                                                                                            .BigInteger, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .BigInteger, 
                                                                                            false)
@@ -345,7 +354,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                            // NUM
                                                                                            TextEnumType
                                                                                            .Integer, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Integer, 
                                                                                            false)
@@ -354,7 +364,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                            // NUM
                                                                                            TextEnumType
                                                                                            .Long, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Long, 
                                                                                            false)
@@ -363,7 +374,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                            // NUM
                                                                                            TextEnumType
                                                                                            .Short, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Short, 
                                                                                            false)
@@ -372,7 +384,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                            // NUM
                                                                                            TextEnumType
                                                                                            .Decimal, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Decimal, 
                                                                                            false)
@@ -381,7 +394,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                            // NUM
                                                                                            TextEnumType
                                                                                            .Float, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Float, 
                                                                                            false)
@@ -390,7 +404,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                            // NUM
                                                                                            TextEnumType
                                                                                            .Double, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Double, 
                                                                                            false)
@@ -399,7 +414,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                            // NUM
                                                                                            TextEnumType
                                                                                            .Boolean, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Boolean, 
                                                                                            false)
@@ -407,7 +423,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .DateTime, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .DateTime, 
                                                                                            true)
@@ -415,7 +432,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .Date, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Date, 
                                                                                            false)
@@ -423,7 +441,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .Time, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Time, 
                                                                                            false)
@@ -431,7 +450,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .Year, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Year, 
                                                                                            false)
@@ -439,7 +459,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .Month, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Month, 
                                                                                            false)
@@ -447,7 +468,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .Numeric, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Numeric, 
                                                                                            false)
@@ -455,7 +477,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .Day, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Day, 
                                                                                            false)
@@ -463,7 +486,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .MonthDay, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .MonthDay, 
                                                                                            false)
@@ -471,7 +495,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .YearMonth, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .YearMonth, 
                                                                                            false)
@@ -479,7 +504,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .Duration, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Duration, 
                                                                                            false)
@@ -487,7 +513,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .Uri, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Uri, 
                                                                                            false)
@@ -495,7 +522,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .Timespan, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Timespan, 
                                                                                            false)
@@ -503,7 +531,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .Count, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Count, 
                                                                                            false)
@@ -511,7 +540,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .DataSetReference, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .DataSetReference, 
                                                                                            false)
@@ -519,7 +549,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .InclusiveValueRange, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .InclusiveValueRange, 
                                                                                            false)
@@ -527,7 +558,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .ExclusiveValueRange, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .ExclusiveValueRange, 
                                                                                            false)
@@ -535,7 +567,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .Incremental, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Incremental, 
                                                                                            false)
@@ -543,7 +576,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .ObservationalTimePeriod, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .ObservationalTimePeriod, 
                                                                                            true)
@@ -551,7 +585,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .KeyValues, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .KeyValues, 
                                                                                            false)
@@ -559,7 +594,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .TimePeriod, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .TimePeriod, 
                                                                                            false)
@@ -567,7 +603,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .GregorianDay, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .GregorianDay, 
                                                                                            true)
@@ -575,7 +612,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .GregorianTimePeriod, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .GregorianTimePeriod, 
                                                                                            true)
@@ -583,7 +621,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .GregorianYear, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .GregorianYear, 
                                                                                            true)
@@ -591,7 +630,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .GregorianYearMonth, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .GregorianYearMonth, 
                                                                                            true)
@@ -599,7 +639,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .ReportingDay, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .ReportingDay, 
                                                                                            true)
@@ -607,7 +648,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .ReportingMonth, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .ReportingMonth, 
                                                                                            true)
@@ -615,7 +657,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .ReportingQuarter, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .ReportingQuarter, 
                                                                                            true)
@@ -623,7 +666,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .ReportingSemester, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .ReportingSemester, 
                                                                                            true)
@@ -631,7 +675,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .ReportingTimePeriod, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .ReportingTimePeriod, 
                                                                                            true)
@@ -639,7 +684,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .ReportingTrimester, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .ReportingTrimester, 
                                                                                            true)
@@ -647,7 +693,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .ReportingWeek, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .ReportingWeek, 
                                                                                            true)
@@ -655,7 +702,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .ReportingYear, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .ReportingYear, 
                                                                                            true)
@@ -663,7 +711,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .StandardTimePeriod, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .StandardTimePeriod, 
                                                                                            true)
@@ -671,7 +720,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .TimesRange, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .TimesRange, 
                                                                                            true)
@@ -679,7 +729,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .IdentifiableReference, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .IdentifiableReference, 
                                                                                            false)
@@ -687,7 +738,8 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
                                                                                        {
                                                                                            TextEnumType
                                                                                            .Xhtml, 
-                                                                                           new TextType(
+                                                                                           new TextType
+                                                                                           (
                                                                                            TextEnumType
                                                                                            .Xhtml, 
                                                                                            false)

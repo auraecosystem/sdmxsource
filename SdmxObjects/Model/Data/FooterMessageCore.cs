@@ -1,21 +1,24 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="FooterMessageCore.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
@@ -28,36 +31,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
 
     /// <summary>
-    /// The footer message core
+    ///     The footer message core
     /// </summary>
     /// <seealso cref="Org.Sdmxsource.Sdmx.Api.Model.IFooterMessage" />
     public class FooterMessageCore : IFooterMessage
     {
         /// <summary>
-        /// The _code
+        ///     The _code
         /// </summary>
         private readonly string _code;
 
         /// <summary>
-        /// The _footer text
+        ///     The _footer text
         /// </summary>
         private readonly IList<ITextTypeWrapper> _footerText;
 
         /// <summary>
-        /// The _severity
+        ///     The _severity
         /// </summary>
         private readonly Severity _severity;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="FooterMessageCore"/> class.
+        ///     Initializes a new instance of the <see cref="FooterMessageCore" /> class.
         /// </summary>
         /// <param name="code">The code.</param>
         /// <param name="severity">The severity.</param>
         /// <param name="textType">Type of the text.</param>
         /// <exception cref="ArgumentException">
-        /// FooterMessage - Code is mandatory
-        /// or
-        /// FooterMessage - At least on e text is required
+        ///     FooterMessage - Code is mandatory
+        ///     or
+        ///     FooterMessage - At least on e text is required
         /// </exception>
         public FooterMessageCore(string code, Severity severity, ITextTypeWrapper textType)
         {
@@ -78,15 +81,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="FooterMessageCore"/> class.
+        ///     Initializes a new instance of the <see cref="FooterMessageCore" /> class.
         /// </summary>
         /// <param name="code">The code.</param>
         /// <param name="severity">The severity.</param>
         /// <param name="textType">Type of the text.</param>
         /// <exception cref="ArgumentException">
-        /// FooterMessage - Code is mandatory
-        /// or
-        /// FooterMessage - At least on e text is required
+        ///     FooterMessage - Code is mandatory
+        ///     or
+        ///     FooterMessage - At least on e text is required
         /// </exception>
         public FooterMessageCore(string code, Severity severity, IList<ITextTypeWrapper> textType)
         {
@@ -105,7 +108,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        /// Gets the code. Mandatory Field - use to describe the error/warning
+        ///     Gets the code. Mandatory Field - use to describe the error/warning
         /// </summary>
         public string Code
         {
@@ -116,7 +119,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        /// Gets the footer text. Any text associated with the footer, there must be at least one text message
+        ///     Gets the footer text. Any text associated with the footer, there must be at least one text message
         /// </summary>
         public IList<ITextTypeWrapper> FooterText
         {
@@ -127,7 +130,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
         }
 
         /// <summary>
-        /// Gets the severity. Optional - describes severity of problem
+        ///     Gets the severity. Optional - describes severity of problem
         /// </summary>
         public Severity Severity
         {

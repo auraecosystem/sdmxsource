@@ -1,21 +1,24 @@
 ﻿// -----------------------------------------------------------------------
 // <copyright file="RESTSchemaQueryCore.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
@@ -77,7 +80,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         private string _version;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RESTSchemaQueryCore"/> class.
+        ///     Initializes a new instance of the <see cref="RESTSchemaQueryCore" /> class.
         /// </summary>
         /// <param name="reference">The reference.</param>
         /// <param name="dimAtObs">The dim at obs.</param>
@@ -87,7 +90,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RESTSchemaQueryCore"/> class.
+        ///     Initializes a new instance of the <see cref="RESTSchemaQueryCore" /> class.
         /// </summary>
         /// <param name="reference">The reference.</param>
         /// <param name="dimAtObs">The dim at obs.</param>
@@ -118,10 +121,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RESTSchemaQueryCore" /> class.
-        /// Constructs a schema query from a full or partial REST URL.
-        /// The URL must start before the Schema segment and be complete, example input:
-        /// /schema/provision/IMF/PGI/1.0?dimensionAtObservation=freq
+        ///     Initializes a new instance of the <see cref="RESTSchemaQueryCore" /> class.
+        ///     Constructs a schema query from a full or partial REST URL.
+        ///     The URL must start before the Schema segment and be complete, example input:
+        ///     /schema/provision/IMF/PGI/1.0?dimensionAtObservation=freq
         /// </summary>
         /// <param name="restString">REst Uri</param>
         /// <param name="queryParameters">The query parameters.</param>
@@ -188,17 +191,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         }
 
         /// <summary>
-        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+        ///     Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
         /// </summary>
         public void Dispose()
         {
         }
 
         /// <summary>
-        /// The is explicit measure.
+        ///     The is explicit measure.
         /// </summary>
         /// <returns>
-        /// The boolean
+        ///     The boolean
         /// </returns>
         public bool IsExplicitMeasure()
         {
@@ -230,7 +233,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 throw new SdmxSemmanticException("The referenced structure is not a legitimate type!");
             }
 
-            IMaintainableRefObject maintainableRef = new MaintainableRefObjectImpl(this._agencyId, this._id, this._version);
+            IMaintainableRefObject maintainableRef = new MaintainableRefObjectImpl(
+                this._agencyId, 
+                this._id, 
+                this._version);
             this._reference = new StructureReferenceImpl(maintainableRef, referencedStructure);
         }
 

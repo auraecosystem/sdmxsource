@@ -1,21 +1,24 @@
 // -----------------------------------------------------------------------
 // <copyright file="HierarchySuperObject.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
@@ -25,8 +28,8 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Codelist;
-    using Org.Sdmxsource.Util.Extensions;
     using Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     HierarchySuperObject class
@@ -35,17 +38,17 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
                                         IHierarchySuperObject<IHierarchicalCodelistSuperObject>
     {
         /// <summary>
-        /// The _code refs
+        ///     The _code refs
         /// </summary>
         private readonly List<IHierarchicalCodeSuperObject> _codeRefs = new List<IHierarchicalCodeSuperObject>();
 
         /// <summary>
-        /// The _hierarchy bean
+        ///     The _hierarchy bean
         /// </summary>
         private readonly IHierarchy _hierarchyBean;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="HierarchySuperObject"/> class.
+        ///     Initializes a new instance of the <see cref="HierarchySuperObject" /> class.
         /// </summary>
         /// <param name="hierarchyBean">The hierarchy bean.</param>
         /// <param name="itemScheme">The item scheme.</param>
@@ -64,7 +67,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         }
 
         /// <summary>
-        /// Gets the codes in this codelist
+        ///     Gets the codes in this codelist
         /// </summary>
         public IList<IHierarchicalCodeSuperObject> Codes
         {
@@ -75,10 +78,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         }
 
         /// <summary>
-        /// Gets the composite objects that were used to build this object base.
+        ///     Gets the composite objects that were used to build this object base.
         /// </summary>
         /// <value>
-        /// The composite objects.
+        ///     The composite objects.
         /// </value>
         public ISet<IMaintainableObject> CompositeObjects
         {
@@ -96,10 +99,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         }
 
         /// <summary>
-        /// Gets the level.
+        ///     Gets the level.
         /// </summary>
         /// <value>
-        /// the level for this hierarchy, returns null if there is no level
+        ///     the level for this hierarchy, returns null if there is no level
         /// </value>
         public ILevelObject Level
         {
@@ -110,12 +113,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         }
 
         /// <summary>
-        /// Gets the ILevelObject at the position indicated, by walking the ILevelObject hierarchy of this Hierarchy Object,
-        /// returns null if there is no level
+        ///     Gets the ILevelObject at the position indicated, by walking the ILevelObject hierarchy of this Hierarchy Object,
+        ///     returns null if there is no level
         /// </summary>
         /// <param name="levelPos">The level position</param>
         /// <returns>
-        /// the level at the given hierarchical position (0 indexed) - returns null if there is no level at that position
+        ///     the level at the given hierarchical position (0 indexed) - returns null if there is no level at that position
         /// </returns>
         public ILevelObject GetLevelAtPosition(int levelPos)
         {
@@ -123,13 +126,13 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         }
 
         /// <summary>
-        /// If true this indicates that the hierarchy has formal levels. In this case, every code should have a level
-        /// associated with it.
-        /// If false this does not have formal levels.  This hierarchy may still have levels, getLevel() may still return a
-        /// value, the levels are not formal and the call to a code for its level may return null.
+        ///     If true this indicates that the hierarchy has formal levels. In this case, every code should have a level
+        ///     associated with it.
+        ///     If false this does not have formal levels.  This hierarchy may still have levels, getLevel() may still return a
+        ///     value, the levels are not formal and the call to a code for its level may return null.
         /// </summary>
         /// <returns>
-        /// The <see cref="bool" /> .
+        ///     The <see cref="bool" /> .
         /// </returns>
         public bool HasFormalLevels()
         {

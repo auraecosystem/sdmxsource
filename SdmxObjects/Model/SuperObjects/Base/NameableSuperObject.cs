@@ -1,21 +1,24 @@
 // -----------------------------------------------------------------------
 // <copyright file="NameableSuperObject.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
@@ -45,7 +48,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         }
 
         /// <summary>
-        /// Gets the Description of the Identifiable object for a the default Locale
+        ///     Gets the Description of the Identifiable object for a the default Locale
         /// </summary>
         public string Description
         {
@@ -67,12 +70,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         }
 
         /// <summary>
-        /// Gets the descriptions.
+        ///     Gets the descriptions.
         /// </summary>
         public IDictionary<CultureInfo, string> Descriptions { get; private set; }
 
         /// <summary>
-        /// Gets the Name of the Identifiable object for a the default Locale
+        ///     Gets the Name of the Identifiable object for a the default Locale
         /// </summary>
         public string Name
         {
@@ -94,16 +97,16 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         }
 
         /// <summary>
-        /// Gets the names.
+        ///     Gets the names.
         /// </summary>
         public IDictionary<CultureInfo, string> Names { get; private set; }
 
         /// <summary>
-        /// Gets the description of the Identifiable Object for the given Locale
+        ///     Gets the description of the Identifiable Object for the given Locale
         /// </summary>
         /// <param name="loc">The locale</param>
         /// <returns>
-        /// The <see cref="string" /> .
+        ///     The <see cref="string" /> .
         /// </returns>
         public string GetDescription(CultureInfo loc)
         {
@@ -117,11 +120,11 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         }
 
         /// <summary>
-        /// Gets the Name of the Identifiable object for a given Locale
+        ///     Gets the Name of the Identifiable object for a given Locale
         /// </summary>
         /// <param name="loc">The locale</param>
         /// <returns>
-        /// The <see cref="string" /> .
+        ///     The <see cref="string" /> .
         /// </returns>
         public string GetName(CultureInfo loc)
         {

@@ -1,21 +1,24 @@
 // -----------------------------------------------------------------------
 // <copyright file="ComponentSuperObject.cs" company="EUROSTAT">
-//   Date Created : 2016-03-10
-//   Copyright (c) 2009, 2016 by the European Commission, represented by Eurostat.   All rights reserved.
-// Licensed under the EUPL, Version 1.1 or – as soon they
-// will be approved by the European Commission - subsequent
-// versions of the EUPL (the "Licence");
-// You may not use this work except in compliance with the
-// Licence.
-// You may obtain a copy of the Licence at:
-// https://joinup.ec.europa.eu/software/page/eupl 
-// Unless required by applicable law or agreed to in
-// writing, software distributed under the Licence is
-// distributed on an "AS IS" basis,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
-// express or implied.
-// See the Licence for the specific language governing
-// permissions and limitations under the Licence.
+//   Date Created : 2016-03-15
+//   Copyright (c) 2012, 2016 by the European Union. 
+//     All rights reserved. This program and the accompanying materials are made
+//    available under the terms of the GNU Lesser General Public License v 3.0
+//    which accompanies this distribution, and is available at
+//    http://www.gnu.org/licenses/lgpl.html
+//     This file is part of SdmxObjects.
+//     SdmxObjects is free software: you can redistribute it and/or modify
+//     it under the terms of the GNU Lesser General Public License as published by
+//     the Free Software Foundation, either version 3 of the License, or
+//     (at your option) any later version.
+//     SdmxObjects is distributed in the hope that it will be useful,
+//     but WITHOUT ANY WARRANTY; without even the implied warranty of
+//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//     GNU Lesser General Public License for more details.
+//     You should have received a copy of the GNU Lesser General Public License
+//     along with SdmxObjects.  If not, see <http://www.gnu.org/licenses/>.
+//     Contributors:
+//     Metadata Technology - initial API and implementation
 // </copyright>
 // -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
@@ -34,17 +37,17 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
     public abstract class ComponentSuperObject : IdentifiableSuperObject, IComponentSuperObject
     {
         /// <summary>
-        /// The _codelist bean
+        ///     The _codelist bean
         /// </summary>
         private readonly ICodelistSuperObject _codelistBean;
 
         /// <summary>
-        /// The _component bean
+        ///     The _component bean
         /// </summary>
         private readonly IComponent _componentBean;
 
         /// <summary>
-        /// The _concept super bean
+        ///     The _concept super bean
         /// </summary>
         private readonly IConceptSuperObject _conceptSuperBean;
 
@@ -71,10 +74,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         }
 
         /// <summary>
-        /// Gets the built from.
+        ///     Gets the built from.
         /// </summary>
         /// <value>
-        /// The built from.
+        ///     The built from.
         /// </value>
         public IComponent BuiltFrom
         {
@@ -85,10 +88,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         }
 
         /// <summary>
-        /// Gets the composite objects.
+        ///     Gets the composite objects.
         /// </summary>
         /// <value>
-        /// The composite objects.
+        ///     The composite objects.
         /// </value>
         public ISet<IMaintainableObject> CompositeObjects
         {
@@ -111,7 +114,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         }
 
         /// <summary>
-        /// Gets the concept, this is mandatory and will always return a value
+        ///     Gets the concept, this is mandatory and will always return a value
         /// </summary>
         public IConceptSuperObject Concept
         {
@@ -122,7 +125,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         }
 
         /// <summary>
-        /// Gets the text format, this may be null if there is none
+        ///     Gets the text format, this may be null if there is none
         /// </summary>
         public ITextFormat TextFormat
         {
@@ -138,12 +141,14 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         }
 
         /// <summary>
-        /// Gets the codelist, this may be null if there is none
+        ///     Gets the codelist, this may be null if there is none
         /// </summary>
-        /// <param name="useConceptIfRequired">if the representation is uncoded, but the concept has default representation, then the codelist for the concept
-        /// will be returned if this parameter is set to true</param>
+        /// <param name="useConceptIfRequired">
+        ///     if the representation is uncoded, but the concept has default representation, then the codelist for the concept
+        ///     will be returned if this parameter is set to true
+        /// </param>
         /// <returns>
-        /// The <see cref="ICodelistSuperObject" /> .
+        ///     The <see cref="ICodelistSuperObject" /> .
         /// </returns>
         public ICodelistSuperObject GetCodelist(bool useConceptIfRequired)
         {
@@ -156,7 +161,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         }
 
         /// <summary>
-        /// Gets the codelist.
+        ///     Gets the codelist.
         /// </summary>
         /// <returns>The code list super object</returns>
         public ICodelistSuperObject GetCodelist()
