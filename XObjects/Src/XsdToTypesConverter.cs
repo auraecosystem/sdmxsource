@@ -1,64 +1,37 @@
-// -----------------------------------------------------------------------
-// <copyright file="XsdToTypesConverter.cs" company="EUROSTAT">
-//   Date Created : 2016-03-15
-//   Copyright (c) 2012, 2016 by the European Union. 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-//     This file is part of XObjects.
-//     XObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-//     XObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with XObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     Contributors:
-//     Metadata Technology - initial API and implementation
-// </copyright>
-// -----------------------------------------------------------------------
+//Copyright (c) Microsoft Corporation.  All rights reserved.
 
+using System;
+using System.Xml;
+using System.Xml.Schema;
+using System.Collections;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Reflection;
+using System.Text;
+using System.Linq;
 // using Xml.Fxt;
+using System.Globalization;
+
 namespace Xml.Schema.Linq.CodeGen
 {
-    using System;
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Diagnostics;
-    using System.Text;
-    using System.Xml;
-    using System.Xml.Schema;
-
-    using Xml.Fxt;
-
     public class XsdToTypesConverter
     {
-        private readonly ClrMappingInfo binding;
+        XmlSchemaSet schemas;
+        int schemaErrorCount;
+        LinqToXsdSettings configSettings;
+        GlobalSymbolTable symbolTable;
+        LocalSymbolTable localSymbolTable;
+        ClrMappingInfo binding;
 
-        private readonly LinqToXsdSettings configSettings;
+        //Particle traversal tables
+        Stack<ParticleData> particleStack;
+        Dictionary<string, ClrPropertyInfo> propertyNameTypeTable;
 
-        private readonly LocalSymbolTable localSymbolTable;
+        //The data structure keeping track of inheritance relationaship between
+        //properties in an object derivation hierary.(Virtual OR Override)
+        Dictionary<XmlSchemaType, ClrPropertyInfo> textPropInheritanceTracker;
 
-        // Particle traversal tables
-        private Stack<ParticleData> particleStack;
-
-        private Dictionary<string, ClrPropertyInfo> propertyNameTypeTable;
-
-        private int schemaErrorCount;
-
-        private XmlSchemaSet schemas;
-
-        private readonly Dictionary<XmlQualifiedName, ArrayList> substitutionGroups;
-
-        private readonly GlobalSymbolTable symbolTable;
-
-        // The data structure keeping track of inheritance relationaship between
-        // properties in an object derivation hierary.(Virtual OR Override)
-        private readonly Dictionary<XmlSchemaType, ClrPropertyInfo> textPropInheritanceTracker;
+        Dictionary<XmlQualifiedName, ArrayList> substitutionGroups;
 
         public XsdToTypesConverter(bool nameMangler2)
             : this(new LinqToXsdSettings(nameMangler2))
@@ -81,8 +54,7 @@ namespace Xml.Schema.Linq.CodeGen
             {
                 throw new ArgumentNullException("schemas");
             }
-
-            schemas.ValidationEventHandler += this.Validationcallback;
+            schemas.ValidationEventHandler += new ValidationEventHandler(Validationcallback);
             schemas.Compile();
 
             this.schemas = schemas;
@@ -95,43 +67,25 @@ namespace Xml.Schema.Linq.CodeGen
             // Execute transformations
             try
             {
-                FxtLinq2XsdInterpreter.Run(schemas, configSettings.trafo);
+                Xml.Fxt.FxtLinq2XsdInterpreter.Run(schemas, configSettings.trafo);
             }
-            catch (FxtException)
+            catch (Xml.Fxt.FxtException)
             {
                 Console.WriteLine("Schema cannot be transformed. Class generation aborted");
                 return null;
             }
-
             return GenerateMetaModel();
         }
 
-        internal void AddSimpleType(XmlQualifiedName name, XmlSchemaSimpleType simpleType)
+        private ClrMappingInfo GenerateMetaModel()
         {
-            SymbolEntry symbol = symbolTable.AddType(name, simpleType);
-            string xsdNamespace = simpleType.QualifiedName.Namespace;
-
-            // Create corresponding simple type info objects
-            ClrSimpleTypeInfo typeInfo = ClrSimpleTypeInfo.CreateSimpleTypeInfo(simpleType);
-            typeInfo.IsAbstract = false;
-            typeInfo.clrtypeName = symbol.identifierName;
-            typeInfo.clrtypeNs = symbol.clrNamespace;
-            typeInfo.schemaName = symbol.symbolName;
-            typeInfo.schemaNs = xsdNamespace;
-            typeInfo.typeOrigin = SchemaOrigin.Fragment;
-            BuildAnnotationInformation(typeInfo, simpleType);
-            this.binding.Types.Add(typeInfo);
-        }
-
-        internal void AttributesToTypes()
-        {
-            foreach (XmlSchemaAttribute a in schemas.GlobalAttributes.Values)
-            {
-                if (a.AttributeSchemaType.QualifiedName.IsEmpty && a.AttributeSchemaType.IsOrHasUnion())
-                {
-                    this.AddSimpleType(a.QualifiedName, a.AttributeSchemaType);
-                }
-            }
+            BuildSubstitutionGroups();
+            ElementsToTypes();
+            AttributesToTypes();
+            TypesToTypes();
+            this.binding.NameMappings = 
+                this.symbolTable.schemaNameToIdentifiers;
+            return this.binding;
         }
 
         internal void BuildSubstitutionGroups()
@@ -143,6 +97,27 @@ namespace Xml.Schema.Linq.CodeGen
                     WalkSubstitutionGroup(element, element);
                 }
             }
+        }
+
+        private void WalkSubstitutionGroup(XmlSchemaElement element, XmlSchemaElement leafElement)
+        {
+            //assuming there is no circular reference between substitutionGroups since we already compiled SchemaSet.
+            XmlQualifiedName subsName = element.SubstitutionGroup;
+            XmlSchemaElement head = schemas.GlobalElements[subsName] as XmlSchemaElement;
+            if((head.Block & XmlSchemaDerivationMethod.Substitution) == 0)
+            {
+                ArrayList groupMembers = null;
+                if(!substitutionGroups.TryGetValue(subsName, out groupMembers))
+                {
+                    groupMembers = new ArrayList();
+                    groupMembers.Add(head);
+                    substitutionGroups.Add(subsName, groupMembers);
+                }
+                groupMembers.Add(leafElement);
+
+            }
+            if(!head.SubstitutionGroup.IsEmpty)
+                WalkSubstitutionGroup(head,leafElement);
         }
 
         internal void ElementsToTypes()
@@ -157,31 +132,34 @@ namespace Xml.Schema.Linq.CodeGen
 
                 ClrTypeInfo typeInfo = null;
                 XmlSchemaElement headElement = null;
-
+                
                 if (!elem.SubstitutionGroup.IsEmpty)
                 {
-                    headElement = (XmlSchemaElement)schemas.GlobalElements[elem.SubstitutionGroup];
+                    headElement = 
+                        (XmlSchemaElement)schemas.GlobalElements[
+                            elem.SubstitutionGroup];
                 }
-
+                
                 if (schemaType.IsGlobal())
-                {
-                    // Global elem with global type, generate wrapper class for the element
-                    bool hasBaseContentType = headElement != null && headElement.ElementSchemaType == schemaType;
-                    ClrWrapperTypeInfo wtypeInfo = new ClrWrapperTypeInfo(hasBaseContentType);
-                    ClrTypeReference typeDef = BuildTypeReference(schemaType, schemaType.QualifiedName, false, true);
-
-                    // Save the fixed/default value of the element                    
+                { 
+                    //Global elem with global type, generate wrapper class for the element
+                    bool hasBaseContentType = 
+                        headElement != null && 
+                        headElement.ElementSchemaType == schemaType;
+                    ClrWrapperTypeInfo wtypeInfo = new ClrWrapperTypeInfo(
+                        hasBaseContentType);
+                    ClrTypeReference typeDef = BuildTypeReference(
+                        schemaType, schemaType.QualifiedName, false, true);
+                    //Save the fixed/default value of the element                    
                     wtypeInfo.InnerType = typeDef;
                     typeInfo = wtypeInfo;
-
-                    // If element is member of substitutionGroup, add derivation step
-                    typeInfo.baseType = headElement;
+                    //If element is member of substitutionGroup, add derivation step
+                    typeInfo.baseType = headElement;                    
                 }
                 else
                 {
                     ClrContentTypeInfo ctypeInfo = new ClrContentTypeInfo();
                     localSymbolTable.Init(symbol.identifierName);
-
                     // If element is member of substitutionGroup, add derivation step                    
                     ctypeInfo.baseType = headElement;
                     BuildProperties(elem, schemaType, ctypeInfo);
@@ -212,12 +190,33 @@ namespace Xml.Schema.Linq.CodeGen
             }
         }
 
-        internal void TypesToTypes()
+        internal void AttributesToTypes()
         {
-            foreach (XmlSchemaType st in schemas.GlobalTypes.Values)
+            foreach (XmlSchemaAttribute a in schemas.GlobalAttributes.Values)
             {
-                this.TypeToType(st);
+                if (
+                    a.AttributeSchemaType.QualifiedName.IsEmpty && 
+                    a.AttributeSchemaType.IsOrHasUnion())
+                {
+                    this.AddSimpleType(a.QualifiedName, a.AttributeSchemaType);
+                }
             }
+        }
+
+        internal void AddSimpleType(XmlQualifiedName name, XmlSchemaSimpleType simpleType)
+        {
+            SymbolEntry symbol = symbolTable.AddType(name, simpleType);
+            string xsdNamespace = simpleType.QualifiedName.Namespace;
+            // Create corresponding simple type info objects
+            ClrSimpleTypeInfo typeInfo = ClrSimpleTypeInfo.CreateSimpleTypeInfo(simpleType);
+            typeInfo.IsAbstract = false;
+            typeInfo.clrtypeName = symbol.identifierName;
+            typeInfo.clrtypeNs = symbol.clrNamespace;
+            typeInfo.schemaName = symbol.symbolName;
+            typeInfo.schemaNs = xsdNamespace;
+            typeInfo.typeOrigin = SchemaOrigin.Fragment;
+            BuildAnnotationInformation(typeInfo, simpleType);
+            this.binding.Types.Add(typeInfo);
         }
 
         internal void TypeToType(XmlSchemaType st)
@@ -255,16 +254,193 @@ namespace Xml.Schema.Linq.CodeGen
             }
         }
 
-        private void AppendCardinalityInformation(
-            List<ClrAnnotation> annotations, 
-            ClrBasePropertyInfo basePropertyInfo, 
-            XmlSchemaObject schemaObject, 
-            bool isInChoice, 
-            bool isInNestedGroup)
+        internal void TypesToTypes()
         {
+            foreach (XmlSchemaType st in schemas.GlobalTypes.Values)
+            {
+                this.TypeToType(st);
+            }
+        }
+
+        private void BuildProperties(XmlSchemaElement parentElement, XmlSchemaType schemaType, ClrContentTypeInfo typeInfo)
+        {
+            XmlSchemaComplexType ct = schemaType as XmlSchemaComplexType;
+            if (ct != null)
+            {
+                if (ct.TypeCode == XmlTypeCode.Item)
+                {
+                    return;
+                }
+                XmlSchemaParticle particleToProperties = ct.ContentTypeParticle;
+                XmlSchemaComplexType baseType = ct.BaseXmlSchemaType as XmlSchemaComplexType;
+                if (schemaType.GetContentType() == XmlSchemaContentType.TextOnly)
+                {
+                    //Try to create a text property for the simple content
+                    ClrPropertyInfo property = BuildComplexTypeTextProperty(parentElement, ct);
+                    if (property != null)
+                    {
+                        typeInfo.AddMember(property);
+                    }
+                    if (baseType == null)
+                    { //Derived from Simple type, first step simpleContent extension
+                        TraverseAttributes(ct.AttributeUses, typeInfo);
+                    }
+                    else
+                    { //Derived from another complex type simple content, generate the content only if there are additional restrictions
+                        if (!ct.IsDerivedByRestriction()) //process attributes only if not derived by restriction
+                            TraverseAttributes(ct.AttributeUses, baseType.AttributeUses, typeInfo);
+                    }
+                }
+                else
+                {
+                    Debug.Assert(baseType != null); //ComplexType with complexContent is always derived from another complexType
+                    if (ct.IsDerivedByRestriction())
+                    {//Do not handle restrictions on complex content?
+                        return;
+                    }
+                    if (particleToProperties.GetParticleType() != ParticleType.Empty)
+                    {
+                        TraverseParticle(particleToProperties, baseType, typeInfo, ct.DerivedBy);
+                    }
+                    TraverseAttributes(ct.AttributeUses, baseType.AttributeUses, typeInfo);
+                }
+            }
+            else
+            {
+                typeInfo.AddMember(BuildSimpleTypeTextProperty(parentElement, schemaType as XmlSchemaSimpleType));
+            }
+        }
+
+
+
+        private void BuildNestedTypes(ClrContentTypeInfo typeInfo)
+        {
+            List<AnonymousType> anonymousTypes = localSymbolTable.GetAnonymousTypes();
+            foreach (AnonymousType at in anonymousTypes)
+            {
+
+                XmlQualifiedName qname = null;
+                XmlSchemaComplexType complexType = null;
+
+                XmlSchemaElement elem = at.parentElement;
+                if (elem == null)
+                {//case 1: "dummy" type for text content in a complex type, with restrictions
+                    complexType = at.wrappingType;
+                    qname = complexType.QualifiedName;
+                }
+                else
+                {//case 2: anonymous type can also be nested under an element
+                    qname = elem.QualifiedName;
+                    complexType = elem.ElementSchemaType as XmlSchemaComplexType;
+                }
+                if (complexType != null)
+                {
+                    if (complexType.GetContentType() == XmlSchemaContentType.TextOnly
+                        && complexType.IsDerivedByRestriction())
+                    {
+                        //In this case, we take care of the content/text part only. No nesting types exist.
+                        ClrSimpleTypeInfo nestedTypeInfo = ClrSimpleTypeInfo.CreateSimpleTypeInfo(complexType);//Generate its "simple type" version to save restrictions
+                        nestedTypeInfo.clrtypeName = at.identifier;
+                        nestedTypeInfo.clrtypeNs = configSettings.GetClrNamespace(qname.Namespace);
+                        nestedTypeInfo.schemaName = qname.Name;
+                        nestedTypeInfo.schemaNs = qname.Namespace;
+                        nestedTypeInfo.typeOrigin = SchemaOrigin.Fragment;
+                        nestedTypeInfo.IsNested = true;
+                        BuildAnnotationInformation(nestedTypeInfo, complexType);
+                        typeInfo.NestedTypes.Add(nestedTypeInfo);
+                    }
+                    else
+                    {
+                        ClrContentTypeInfo nestedTypeInfo = new ClrContentTypeInfo();
+                        localSymbolTable.Init(at.identifier);
+                        nestedTypeInfo.clrtypeName = at.identifier;
+                        nestedTypeInfo.clrtypeNs = configSettings.GetClrNamespace(qname.Namespace);
+                        nestedTypeInfo.schemaName = qname.Name;
+                        nestedTypeInfo.schemaNs = qname.Namespace;
+                        nestedTypeInfo.typeOrigin = SchemaOrigin.Fragment;
+                        nestedTypeInfo.IsNested = true;
+                        nestedTypeInfo.baseType = BaseType(complexType);
+                        BuildProperties(elem, complexType, nestedTypeInfo);
+                        BuildNestedTypes(nestedTypeInfo);
+                        BuildAnnotationInformation(nestedTypeInfo, complexType);
+                        typeInfo.NestedTypes.Add(nestedTypeInfo);
+                    }
+                }
+
+                //Also handle simple types
+                XmlSchemaSimpleType simpleType = null;
+                if (elem != null) simpleType = elem.ElementSchemaType as XmlSchemaSimpleType;
+
+                if (simpleType != null)
+                {
+                    ClrSimpleTypeInfo nestedTypeInfo = ClrSimpleTypeInfo.CreateSimpleTypeInfo(simpleType);
+                    nestedTypeInfo.clrtypeName = at.identifier;
+                    nestedTypeInfo.clrtypeNs = configSettings.GetClrNamespace(qname.Namespace);
+                    nestedTypeInfo.schemaName = qname.Name;
+                    nestedTypeInfo.schemaNs = qname.Namespace;
+                    nestedTypeInfo.typeOrigin = SchemaOrigin.Fragment;
+                    nestedTypeInfo.IsNested = true;
+                    BuildAnnotationInformation(nestedTypeInfo, simpleType);
+                    typeInfo.NestedTypes.Add(nestedTypeInfo);
+                }
+            }
+        }
+
+
+        private void AppendMessage(List<ClrAnnotation> annotations, string section, string message)
+        {
+            Debug.Assert(message.Length != 0 && section.Length != 0);
+            ClrAnnotation clrAnn = new ClrAnnotation();
+            clrAnn.Section = section;
+            clrAnn.Text = message;
+            annotations.Add(clrAnn);
+        }
+
+        private void AppendXsdDocumentationInformation(List<ClrAnnotation> annotations, XmlSchemaObject schemaObject)
+        {
+            XmlSchemaAnnotated annotatedObject = schemaObject as XmlSchemaAnnotated;
+
+            if (annotatedObject != null &&
+                annotatedObject.Annotation != null)
+            {
+
+                XmlNode[] markup;
+                foreach (XmlSchemaObject annot in annotatedObject.Annotation.Items)
+                {
+                    XmlSchemaDocumentation doc = annot as XmlSchemaDocumentation;
+                    if (doc != null)
+                    {
+                        markup = doc.Markup;
+                    }
+                    else
+                    {
+                        markup = ((XmlSchemaAppInfo)annot).Markup;
+                    }
+                    string text = String.Empty;
+                    foreach (XmlNode xn in markup)
+                    {
+                        text += xn.InnerText;
+                    }
+
+                    if (text.Length > 0)
+                    {
+                        AppendMessage(annotations, "summary", text);
+                    }
+                }
+            }
+
+        }
+
+        private void AppendCardinalityInformation(List<ClrAnnotation> annotations,
+                                                    ClrBasePropertyInfo basePropertyInfo,
+                                                    XmlSchemaObject schemaObject,
+                                                    bool isInChoice,
+                                                    bool isInNestedGroup)
+        {
+
             ClrPropertyInfo propertyInfo = basePropertyInfo as ClrPropertyInfo;
 
-            string text = string.Empty;
+            string text = String.Empty;
 
             text += "Occurrence: ";
 
@@ -277,7 +453,9 @@ namespace Xml.Schema.Linq.CodeGen
                 text += "required";
             }
 
-            if (propertyInfo.IsStar || propertyInfo.IsPlus)
+
+            if (propertyInfo.IsStar ||
+                propertyInfo.IsPlus)
             {
                 text += ", repeating";
             }
@@ -317,85 +495,14 @@ namespace Xml.Schema.Linq.CodeGen
             }
         }
 
-        private void AppendMessage(List<ClrAnnotation> annotations, string section, string message)
-        {
-            Debug.Assert(message.Length != 0 && section.Length != 0);
-            ClrAnnotation clrAnn = new ClrAnnotation();
-            clrAnn.Section = section;
-            clrAnn.Text = message;
-            annotations.Add(clrAnn);
-        }
-
-        private void AppendOccurenceToRegex(ContentInfo contentInfo, StringBuilder regEx)
-        {
-            if (contentInfo.IsStar)
-            {
-                regEx.Append("*");
-            }
-            else if (contentInfo.IsPlus)
-            {
-                regEx.Append("+");
-            }
-            else if (contentInfo.IsQMark)
-            {
-                regEx.Append("?");
-            }
-        }
-
         private void AppendRegExInformation(ClrTypeInfo typeInfo)
         {
-            if (typeInfo.ContentModelRegEx != null && typeInfo.ContentModelRegEx.Length > 0)
+            if (typeInfo.ContentModelRegEx != null &&
+                typeInfo.ContentModelRegEx.Length > 0)
             {
                 string text = "Regular expression: " + typeInfo.ContentModelRegEx;
                 AppendMessage(typeInfo.Annotations, "summaryRegEx", text);
             }
-        }
-
-        private void AppendXsdDocumentationInformation(List<ClrAnnotation> annotations, XmlSchemaObject schemaObject)
-        {
-            XmlSchemaAnnotated annotatedObject = schemaObject as XmlSchemaAnnotated;
-
-            if (annotatedObject != null && annotatedObject.Annotation != null)
-            {
-                XmlNode[] markup;
-                foreach (XmlSchemaObject annot in annotatedObject.Annotation.Items)
-                {
-                    XmlSchemaDocumentation doc = annot as XmlSchemaDocumentation;
-                    if (doc != null)
-                    {
-                        markup = doc.Markup;
-                    }
-                    else
-                    {
-                        markup = ((XmlSchemaAppInfo)annot).Markup;
-                    }
-
-                    string text = string.Empty;
-                    foreach (XmlNode xn in markup)
-                    {
-                        text += xn.InnerText;
-                    }
-
-                    if (text.Length > 0)
-                    {
-                        AppendMessage(annotations, "summary", text);
-                    }
-                }
-            }
-        }
-
-        private XmlSchemaType BaseType(XmlSchemaComplexType ct)
-        {
-            XmlSchemaType baseType = ct.BaseXmlSchemaType;
-            XmlQualifiedName baseTypeName = baseType.QualifiedName;
-            if (baseType.TypeCode == XmlTypeCode.Item || baseTypeName.Equals(ct.QualifiedName)
-                || baseType is XmlSchemaSimpleType)
-            {
-                // Dont add inheritance hierarchy if deriving from schema simple types or anyType
-                return null;
-            }
-
-            return baseType;
         }
 
         private void BuildAnnotationInformation(ClrTypeInfo typeInfo, XmlSchemaObject schemaObject)
@@ -404,555 +511,27 @@ namespace Xml.Schema.Linq.CodeGen
             AppendRegExInformation(typeInfo);
         }
 
-        private void BuildAnnotationInformation(
-            ClrBasePropertyInfo propertyInfo, 
-            XmlSchemaObject schemaObject, 
-            bool isInChoice, 
-            bool isInNestedGroup)
+        private void BuildAnnotationInformation(ClrBasePropertyInfo propertyInfo, XmlSchemaObject schemaObject, bool isInChoice, bool isInNestedGroup)
         {
             AppendXsdDocumentationInformation(propertyInfo.Annotations, schemaObject);
-            AppendCardinalityInformation(
-                propertyInfo.Annotations, 
-                propertyInfo, 
-                schemaObject, 
-                isInChoice, 
-                isInNestedGroup);
+            AppendCardinalityInformation(propertyInfo.Annotations, propertyInfo, schemaObject, isInChoice, isInNestedGroup);
         }
 
-        private ClrWildCardPropertyInfo BuildAnyProperty(XmlSchemaAny any, bool addToTypeDef)
+        struct ParticleData
         {
-            ClrWildCardPropertyInfo property = new ClrWildCardPropertyInfo(
-                any.Namespace, 
-                any.GetTargetNS(), 
-                addToTypeDef, 
-                GetOccurence(any));
-            property.PropertyName = Constants.Any;
+            internal XmlSchemaGroupBase currentGroupBase;
+            internal GroupingInfo currentGroupingInfo;
+            internal int currentIndex;
 
-            return property;
-        }
-
-        private ClrPropertyInfo BuildComplexTypeTextProperty(
-            XmlSchemaElement parentElement, 
-            XmlSchemaComplexType schemaType)
-        {
-            Debug.Assert(schemaType != null);
-            Debug.Assert(schemaType.GetContentType() == XmlSchemaContentType.TextOnly);
-
-            ClrPropertyInfo textProperty = new ClrPropertyInfo(
-                Constants.SInnerTypePropertyName, 
-                string.Empty, 
-                Constants.SInnerTypePropertyName, 
-                Occurs.One);
-
-            textProperty.Origin = SchemaOrigin.Text;
-            ClrTypeReference typeRef = null;
-            bool anonymous = false;
-
-            // Could be derived by restriction or extension
-            // If first time extension, make the base simple type as the type reference
-            XmlSchemaType baseType = schemaType.BaseXmlSchemaType;
-            if (baseType is XmlSchemaSimpleType)
+            public ParticleData(XmlSchemaGroupBase groupBase, GroupingInfo gInfo, int index)
             {
-                typeRef = BuildTypeReference(baseType, baseType.QualifiedName, false, true);
-                anonymous = false;
-                if (!textPropInheritanceTracker.ContainsKey(schemaType))
-                {
-                    textPropInheritanceTracker.Add(schemaType, textProperty);
-                }
-            }
-            else if (schemaType.HasFacetRestrictions())
-            {
-                // Derived by restriction, represents the content type with restrictions as a local type
-                // Make the base simple type as the type reference so that we know if it is a list, union or atomic
-                XmlSchemaSimpleType st = schemaType.GetBaseSimpleType();
-                Debug.Assert(st != null);
-                typeRef = BuildTypeReference(st, st.QualifiedName, true, true);
-                typeRef.Validate = true;
-                anonymous = true;
-
-                // Also get its base complex type and see if we need to override the content property
-                ClrPropertyInfo baseProp = null;
-                if (textPropInheritanceTracker.TryGetValue(baseType, out baseProp))
-                {
-                    textProperty.IsOverride = true;
-                    if (!baseProp.IsOverride)
-                    {
-                        baseProp.IsVirtual = true;
-                    }
-                }
-            }
-            else
-            {
-                return null;
-            }
-
-            if (anonymous)
-            {
-                // anonymous type, fixed up the name later, treat complex type with restrictions as an anonymous type
-                // because we need to generate a type to encapsualte these restrictions
-                if (parentElement != null)
-                {
-                    string identifier = localSymbolTable.AddLocalElement(parentElement);
-                    localSymbolTable.AddAnonymousType(identifier, parentElement, typeRef);
-                }
-                else
-                {
-                    localSymbolTable.AddComplexRestrictedContentType(schemaType, typeRef);
-                }
-            }
-
-            textProperty.TypeReference = typeRef;
-
-            return textProperty;
-        }
-
-        private void BuildNestedTypes(ClrContentTypeInfo typeInfo)
-        {
-            List<AnonymousType> anonymousTypes = localSymbolTable.GetAnonymousTypes();
-            foreach (AnonymousType at in anonymousTypes)
-            {
-                XmlQualifiedName qname = null;
-                XmlSchemaComplexType complexType = null;
-
-                XmlSchemaElement elem = at.parentElement;
-                if (elem == null)
-                {
-                    // case 1: "dummy" type for text content in a complex type, with restrictions
-                    complexType = at.wrappingType;
-                    qname = complexType.QualifiedName;
-                }
-                else
-                {
-                    // case 2: anonymous type can also be nested under an element
-                    qname = elem.QualifiedName;
-                    complexType = elem.ElementSchemaType as XmlSchemaComplexType;
-                }
-
-                if (complexType != null)
-                {
-                    if (complexType.GetContentType() == XmlSchemaContentType.TextOnly
-                        && complexType.IsDerivedByRestriction())
-                    {
-                        // In this case, we take care of the content/text part only. No nesting types exist.
-                        ClrSimpleTypeInfo nestedTypeInfo = ClrSimpleTypeInfo.CreateSimpleTypeInfo(complexType);
-
-                            // Generate its "simple type" version to save restrictions
-                        nestedTypeInfo.clrtypeName = at.identifier;
-                        nestedTypeInfo.clrtypeNs = configSettings.GetClrNamespace(qname.Namespace);
-                        nestedTypeInfo.schemaName = qname.Name;
-                        nestedTypeInfo.schemaNs = qname.Namespace;
-                        nestedTypeInfo.typeOrigin = SchemaOrigin.Fragment;
-                        nestedTypeInfo.IsNested = true;
-                        BuildAnnotationInformation(nestedTypeInfo, complexType);
-                        typeInfo.NestedTypes.Add(nestedTypeInfo);
-                    }
-                    else
-                    {
-                        ClrContentTypeInfo nestedTypeInfo = new ClrContentTypeInfo();
-                        localSymbolTable.Init(at.identifier);
-                        nestedTypeInfo.clrtypeName = at.identifier;
-                        nestedTypeInfo.clrtypeNs = configSettings.GetClrNamespace(qname.Namespace);
-                        nestedTypeInfo.schemaName = qname.Name;
-                        nestedTypeInfo.schemaNs = qname.Namespace;
-                        nestedTypeInfo.typeOrigin = SchemaOrigin.Fragment;
-                        nestedTypeInfo.IsNested = true;
-                        nestedTypeInfo.baseType = BaseType(complexType);
-                        BuildProperties(elem, complexType, nestedTypeInfo);
-                        BuildNestedTypes(nestedTypeInfo);
-                        BuildAnnotationInformation(nestedTypeInfo, complexType);
-                        typeInfo.NestedTypes.Add(nestedTypeInfo);
-                    }
-                }
-
-                // Also handle simple types
-                XmlSchemaSimpleType simpleType = null;
-                if (elem != null)
-                {
-                    simpleType = elem.ElementSchemaType as XmlSchemaSimpleType;
-                }
-
-                if (simpleType != null)
-                {
-                    ClrSimpleTypeInfo nestedTypeInfo = ClrSimpleTypeInfo.CreateSimpleTypeInfo(simpleType);
-                    nestedTypeInfo.clrtypeName = at.identifier;
-                    nestedTypeInfo.clrtypeNs = configSettings.GetClrNamespace(qname.Namespace);
-                    nestedTypeInfo.schemaName = qname.Name;
-                    nestedTypeInfo.schemaNs = qname.Namespace;
-                    nestedTypeInfo.typeOrigin = SchemaOrigin.Fragment;
-                    nestedTypeInfo.IsNested = true;
-                    BuildAnnotationInformation(nestedTypeInfo, simpleType);
-                    typeInfo.NestedTypes.Add(nestedTypeInfo);
-                }
+                currentGroupBase = groupBase;
+                currentGroupingInfo = gInfo;
+                currentIndex = index;
             }
         }
 
-        private void BuildProperties(
-            XmlSchemaElement parentElement, 
-            XmlSchemaType schemaType, 
-            ClrContentTypeInfo typeInfo)
-        {
-            XmlSchemaComplexType ct = schemaType as XmlSchemaComplexType;
-            if (ct != null)
-            {
-                if (ct.TypeCode == XmlTypeCode.Item)
-                {
-                    return;
-                }
-
-                XmlSchemaParticle particleToProperties = ct.ContentTypeParticle;
-                XmlSchemaComplexType baseType = ct.BaseXmlSchemaType as XmlSchemaComplexType;
-                if (schemaType.GetContentType() == XmlSchemaContentType.TextOnly)
-                {
-                    // Try to create a text property for the simple content
-                    ClrPropertyInfo property = BuildComplexTypeTextProperty(parentElement, ct);
-                    if (property != null)
-                    {
-                        typeInfo.AddMember(property);
-                    }
-
-                    if (baseType == null)
-                    {
-                        // Derived from Simple type, first step simpleContent extension
-                        TraverseAttributes(ct.AttributeUses, typeInfo);
-                    }
-                    else
-                    {
-                        // Derived from another complex type simple content, generate the content only if there are additional restrictions
-                        if (!ct.IsDerivedByRestriction())
-                        {
-                            // process attributes only if not derived by restriction
-                            TraverseAttributes(ct.AttributeUses, baseType.AttributeUses, typeInfo);
-                        }
-                    }
-                }
-                else
-                {
-                    Debug.Assert(baseType != null);
-
-                        // ComplexType with complexContent is always derived from another complexType
-                    if (ct.IsDerivedByRestriction())
-                    {
-                        // Do not handle restrictions on complex content?
-                        return;
-                    }
-
-                    if (particleToProperties.GetParticleType() != ParticleType.Empty)
-                    {
-                        TraverseParticle(particleToProperties, baseType, typeInfo, ct.DerivedBy);
-                    }
-
-                    TraverseAttributes(ct.AttributeUses, baseType.AttributeUses, typeInfo);
-                }
-            }
-            else
-            {
-                typeInfo.AddMember(BuildSimpleTypeTextProperty(parentElement, schemaType as XmlSchemaSimpleType));
-            }
-        }
-
-        private ClrPropertyInfo BuildProperty(XmlSchemaElement elem, bool fromBaseType)
-        {
-            string identifierName = localSymbolTable.AddLocalElement(elem);
-
-            XmlSchemaType schemaType = elem.ElementSchemaType;
-            XmlQualifiedName schemaTypeName = schemaType.QualifiedName;
-            string schemaName = elem.QualifiedName.Name;
-            string schemaNs = elem.QualifiedName.Namespace;
-            string clrNs = elem.FormResolved() == XmlSchemaForm.Qualified
-                               ? configSettings.GetClrNamespace(schemaNs)
-                               : string.Empty;
-
-            SchemaOrigin typeRefOrigin = SchemaOrigin.Fragment;
-            bool isTypeRef = false;
-            bool anonymousType = schemaTypeName.IsEmpty;
-            XmlSchemaObject schemaObject = schemaType;
-
-            ArrayList substitutionMembers = null;
-            if (elem.IsGlobal())
-            {
-                substitutionMembers = IsSubstitutionGroupHead(elem);
-                schemaTypeName = elem.QualifiedName;
-                isTypeRef = true;
-                typeRefOrigin = SchemaOrigin.Element;
-
-                // For ref, get the element decl SOM object, as nameMappings are 
-                // keyed off the SOM object
-                schemaObject = schemas.GlobalElements[schemaTypeName];
-                anonymousType = false;
-            }
-
-            ClrTypeReference typeRef = BuildTypeReference(schemaObject, schemaTypeName, anonymousType, true);
-            typeRef.Origin = typeRefOrigin;
-            typeRef.IsTypeRef = isTypeRef;
-            if (anonymousType && !fromBaseType)
-            {
-                // to fixup later.
-                localSymbolTable.AddAnonymousType(identifierName, elem, typeRef);
-            }
-
-            ClrPropertyInfo propertyInfo = new ClrPropertyInfo(identifierName, schemaNs, schemaName, GetOccurence(elem));
-            propertyInfo.Origin = SchemaOrigin.Element;
-            propertyInfo.FromBaseType = fromBaseType;
-            propertyInfo.TypeReference = typeRef;
-
-            // SetFixedDefaultValue(elem, propertyInfo);
-            if (substitutionMembers != null)
-            {
-                propertyInfo.SubstitutionMembers = substitutionMembers;
-            }
-
-            // BuildAnnotationInformation(propertyInfo, elem);
-            return propertyInfo;
-
-            // Place it in the element's namespace, maybe element's parent type's namespace?
-        }
-
-        private ClrPropertyInfo BuildProperty(XmlSchemaAttribute attribute, bool fromBaseType, bool isNew)
-        {
-            string schemaName = attribute.QualifiedName.Name;
-            string schemaNs = attribute.QualifiedName.Namespace;
-
-            string propertyName = localSymbolTable.AddAttribute(attribute);
-            Occurs attrPropertyOccurs = attribute.Use == XmlSchemaUse.Required ? Occurs.One : Occurs.ZeroOrOne;
-            ClrPropertyInfo propertyInfo = new ClrPropertyInfo(propertyName, schemaNs, schemaName, attrPropertyOccurs);
-            propertyInfo.Origin = SchemaOrigin.Attribute;
-            propertyInfo.FromBaseType = fromBaseType;
-            propertyInfo.IsNew = isNew;
-            propertyInfo.VerifyRequired = configSettings.VerifyRequired;
-
-            XmlSchemaSimpleType schemaType = attribute.AttributeSchemaType;
-            var qName = schemaType.QualifiedName;
-            if (qName.IsEmpty)
-            {
-                qName = attribute.QualifiedName;
-            }
-
-            // http://linqtoxsd.codeplex.com/WorkItem/View.aspx?WorkItemId=4106
-            ClrTypeReference typeRef = BuildTypeReference(schemaType, qName, false, true);
-            propertyInfo.TypeReference = typeRef;
-            Debug.Assert(schemaType.Datatype != null);
-            SetFixedDefaultValue(attribute, propertyInfo);
-            return propertyInfo;
-        }
-
-        private ClrPropertyInfo BuildSimpleTypeTextProperty(
-            XmlSchemaElement parentElement, 
-            XmlSchemaSimpleType schemaType)
-        {
-            Debug.Assert(schemaType != null);
-            var textProperty = new ClrPropertyInfo(
-                Constants.SInnerTypePropertyName, 
-                string.Empty, 
-                Constants.SInnerTypePropertyName, 
-                Occurs.One);
-            textProperty.Origin = SchemaOrigin.Text;
-
-            bool anonymous = schemaType.QualifiedName.IsEmpty;
-            ClrTypeReference typeRef = BuildTypeReference(schemaType, schemaType.QualifiedName, anonymous, true);
-            textProperty.TypeReference = typeRef;
-
-            if (anonymous && parentElement != null)
-            {
-                // anonymous type, fixed up the name later
-                string idenfitier = localSymbolTable.AddLocalElement(parentElement);
-                localSymbolTable.AddAnonymousType(idenfitier, parentElement, typeRef);
-            }
-
-            return textProperty;
-        }
-
-        private ClrTypeReference BuildTypeReference(
-            XmlSchemaObject schemaObject, 
-            XmlQualifiedName typeQName, 
-            bool anonymousType, 
-            bool setVariety)
-        {
-            string typeName = typeQName.Name;
-            string typeNs = typeQName.Namespace;
-            if (!anonymousType)
-            {
-                typeNs = configSettings.GetClrNamespace(typeNs);
-            }
-
-            ClrTypeReference typeRef = new ClrTypeReference(typeName, typeNs, schemaObject, anonymousType, setVariety);
-            return typeRef;
-        }
-
-        private bool CheckUnhandledAttributes(XmlSchemaAnnotated annotated)
-        {
-            if (annotated.UnhandledAttributes != null)
-            {
-                foreach (XmlAttribute att in annotated.UnhandledAttributes)
-                {
-                    if (att.LocalName == "root" && att.NamespaceURI == Constants.TypedXLinqNs)
-                    {
-                        return true;
-                    }
-                }
-            }
-
-            return false;
-        }
-
-        private bool ElementExists(XmlQualifiedName name)
-        {
-            return schemas.GlobalElements[name] != null;
-        }
-
-        private ClrMappingInfo GenerateMetaModel()
-        {
-            BuildSubstitutionGroups();
-            ElementsToTypes();
-            AttributesToTypes();
-            TypesToTypes();
-            this.binding.NameMappings = this.symbolTable.schemaNameToIdentifiers;
-            return this.binding;
-        }
-
-        private Occurs GetOccurence(XmlSchemaParticle particle)
-        {
-            if (particle.MinOccurs == 1)
-            {
-                if (particle.MaxOccurs == 1)
-                {
-                    return Occurs.One;
-                }
-
-                // maxOccurs cannot be 0
-                return Occurs.OneOrMore;
-            }
-
-            if (particle.MinOccurs == 0)
-            {
-                if (particle.MaxOccurs == 1)
-                {
-                    return Occurs.ZeroOrOne;
-                }
-
-                // maxOccurs cannot be 0
-                return Occurs.ZeroOrMore;
-            }
-
-            Debug.Assert(particle.MinOccurs > 1);
-            return Occurs.OneOrMore;
-        }
-
-        private ArrayList IsSubstitutionGroupHead(XmlSchemaElement element)
-        {
-            XmlQualifiedName elementName = element.QualifiedName;
-            ArrayList memberList;
-            substitutionGroups.TryGetValue(elementName, out memberList);
-            return memberList;
-        }
-
-        private void SetFixedDefaultValue(XmlSchemaAttribute attribute, ClrPropertyInfo propertyInfo)
-        {
-            // saves fixed/default value in the corresponding property
-            // Currently only consider fixed/default values for simple types
-            if (attribute.RefName != null && !attribute.RefName.IsEmpty)
-            {
-                XmlSchemaAttribute globalAtt = (XmlSchemaAttribute)this.schemas.GlobalAttributes[attribute.RefName];
-                propertyInfo.FixedValue = globalAtt.FixedValue;
-                propertyInfo.DefaultValue = globalAtt.DefaultValue;
-            }
-            else
-            {
-                propertyInfo.FixedValue = attribute.FixedValue;
-                propertyInfo.DefaultValue = attribute.DefaultValue;
-            }
-
-            if (attribute.AttributeSchemaType.DerivedBy == XmlSchemaDerivationMethod.Union)
-            {
-                string value = propertyInfo.FixedValue;
-                if (value == null)
-                {
-                    value = propertyInfo.DefaultValue;
-                }
-
-                if (value != null)
-                {
-                    propertyInfo.unionDefaultType =
-                        attribute.AttributeSchemaType.Datatype.ParseValue(value, new NameTable(), null).GetType();
-                }
-            }
-        }
-
-        private void SetPropertyFlags(
-            ClrPropertyInfo propertyInfo, 
-            GroupingInfo currentGroupingInfo, 
-            XmlSchemaType propertyType)
-        {
-            propertyInfo.IsNullable |= currentGroupingInfo.ContentModelType == ContentModelType.Choice
-                                       || currentGroupingInfo.IsOptional;
-            propertyInfo.VerifyRequired = configSettings.VerifyRequired;
-
-            if (currentGroupingInfo.IsRepeating)
-            {
-                propertyInfo.IsList = true;
-            }
-
-            string propertyName = propertyInfo.PropertyName;
-            ClrPropertyInfo prevProperty = null;
-            if (propertyNameTypeTable.TryGetValue(propertyName, out prevProperty))
-            {
-                currentGroupingInfo.HasRecurrentElements = true;
-                propertyInfo.IsDuplicate = true;
-                prevProperty.IsList = true; // Change the first one to list
-            }
-            else
-            {
-                propertyNameTypeTable.Add(propertyName, propertyInfo);
-            }
-        }
-
-        private void TraverseAttributes(XmlSchemaObjectTable derivedAttributes, ClrContentTypeInfo typeInfo)
-        {
-            foreach (XmlSchemaAttribute derivedAttribute in derivedAttributes.Values)
-            {
-                Debug.Assert(derivedAttribute.AttributeSchemaType != null);
-
-                    // For use=prohibited, without derivation it doesnt mean anything, hence attribute should be compiled
-                ClrBasePropertyInfo propertyInfo = BuildProperty(derivedAttribute, false, false);
-                BuildAnnotationInformation(propertyInfo, derivedAttribute, false, false);
-                typeInfo.AddMember(propertyInfo);
-            }
-        }
-
-        private void TraverseAttributes(
-            XmlSchemaObjectTable derivedAttributes, 
-            XmlSchemaObjectTable baseAttributes, 
-            ClrContentTypeInfo typeInfo)
-        {
-            foreach (XmlSchemaAttribute derivedAttribute in derivedAttributes.Values)
-            {
-                if (derivedAttribute.Use == XmlSchemaUse.Prohibited)
-                {
-                    continue;
-                }
-
-                XmlSchemaAttribute baseAttribute = baseAttributes[derivedAttribute.QualifiedName] as XmlSchemaAttribute;
-                if (baseAttribute != null && baseAttribute == derivedAttribute)
-                {
-                    // Its the one copied from the base
-                    // http://linqtoxsd.codeplex.com/WorkItem/View.aspx?WorkItemId=3064
-                    ClrBasePropertyInfo propertyInfo = BuildProperty(derivedAttribute, typeInfo.IsDerived, false);
-                    BuildAnnotationInformation(propertyInfo, derivedAttribute, false, false);
-                    typeInfo.AddMember(propertyInfo);
-                }
-                else
-                {
-                    ClrBasePropertyInfo propertyInfo = BuildProperty(derivedAttribute, false, baseAttribute != null);
-                    BuildAnnotationInformation(propertyInfo, derivedAttribute, false, false);
-                    typeInfo.AddMember(propertyInfo);
-                }
-            }
-        }
-
-        private void TraverseParticle(
-            XmlSchemaParticle particle, 
-            XmlSchemaComplexType baseType, 
-            ClrContentTypeInfo typeInfo, 
-            XmlSchemaDerivationMethod derivationMethod)
+        private void TraverseParticle(XmlSchemaParticle particle, XmlSchemaComplexType baseType, ClrContentTypeInfo typeInfo, XmlSchemaDerivationMethod derivationMethod)
         {
             if (particleStack == null)
             {
@@ -962,7 +541,6 @@ namespace Xml.Schema.Linq.CodeGen
             {
                 particleStack.Clear();
             }
-
             if (propertyNameTypeTable == null)
             {
                 propertyNameTypeTable = new Dictionary<string, ClrPropertyInfo>();
@@ -984,6 +562,7 @@ namespace Xml.Schema.Linq.CodeGen
 
             while (true)
             {
+
                 // dont interrogate a particle if we are past the end of the list
                 if (currentGroupBase == null || currentIndex <= currentGroupBase.Items.Count)
                 {
@@ -1005,33 +584,27 @@ namespace Xml.Schema.Linq.CodeGen
                                     {
                                         typeInfo.InlineBaseType = true;
                                     }
-                                }
 
+                                }
                                 propertyInfo = BuildProperty(elem, fromBaseType);
                                 regEx.Append(propertyInfo.PropertyName);
                                 AppendOccurenceToRegex(propertyInfo, regEx);
-
-                                // Add to parent
+                                //Add to parent
                                 if (currentGroupingInfo == null)
                                 {
-                                    // Not adding property to propertyNameTypeTable as this case will occur only for pointless groups, so they have just one property
+                                    //Not adding property to propertyNameTypeTable as this case will occur only for pointless groups, so they have just one property
                                     BuildAnnotationInformation(propertyInfo, elem, false, false);
                                     typeInfo.AddMember(propertyInfo);
                                 }
                                 else
                                 {
-                                    BuildAnnotationInformation(
-                                        propertyInfo, 
-                                        elem, 
-                                        currentGroupingInfo.ContentModelType == ContentModelType.Choice, 
-                                        currentGroupingInfo.IsNested);
+                                    BuildAnnotationInformation(propertyInfo, elem, currentGroupingInfo.ContentModelType == ContentModelType.Choice, currentGroupingInfo.IsNested);
                                     currentGroupingInfo.AddChild(propertyInfo);
                                     SetPropertyFlags(propertyInfo, currentGroupingInfo, elem.ElementSchemaType);
                                 }
-
                                 break;
-                            }
 
+                            }
                         case ParticleType.Any:
                             {
                                 regEx.Append("any");
@@ -1041,20 +614,17 @@ namespace Xml.Schema.Linq.CodeGen
                                 {
                                     if (baseParticle.ContainsWildCard(any))
                                     {
-                                        typeInfo.HasElementWildCard = true;
-
-                                            // ANY property in the base type will be reused
+                                        typeInfo.HasElementWildCard = true;//ANY property in the base type will be reused
                                     }
                                 }
 
-                                // Note we always create a property info object to keep the original nesting structure in the schema
-                                // so it can be used to create a correct FSM; on the other hand, typeInfo.HasElementWildCard will indicate whether
-                                // we need to create a property in the resulting object type.
-                                ClrWildCardPropertyInfo wcPropertyInfo = BuildAnyProperty(
-                                    any, 
-                                    !typeInfo.HasElementWildCard);
+                                //Note we always create a property info object to keep the original nesting structure in the schema
+                                //so it can be used to create a correct FSM; on the other hand, typeInfo.HasElementWildCard will indicate whether
+                                //we need to create a property in the resulting object type.
+                                ClrWildCardPropertyInfo wcPropertyInfo = BuildAnyProperty(any, !typeInfo.HasElementWildCard);
 
-                                // Add to parent
+
+                                //Add to parent
                                 if (currentGroupingInfo == null)
                                 {
                                     typeInfo.AddMember(wcPropertyInfo);
@@ -1063,12 +633,7 @@ namespace Xml.Schema.Linq.CodeGen
                                 {
                                     currentGroupingInfo.AddChild(wcPropertyInfo);
                                 }
-
-                                if (!typeInfo.HasElementWildCard)
-                                {
-                                    typeInfo.HasElementWildCard = true;
-                                }
-
+                                if (!typeInfo.HasElementWildCard) typeInfo.HasElementWildCard = true;
                                 break;
                             }
 
@@ -1078,24 +643,20 @@ namespace Xml.Schema.Linq.CodeGen
                             regEx.Append("(");
                             if (currentGroupBase != null)
                             {
-                                // already there is a group that we are processing, push it on stack to process sub-group
-                                particleStack.Push(
-                                    new ParticleData(currentGroupBase, currentGroupingInfo, currentIndex));
-                                currentIndex = 0; // Re-start index for new group base
+                                //already there is a group that we are processing, push it on stack to process sub-group
+                                particleStack.Push(new ParticleData(currentGroupBase, currentGroupingInfo, currentIndex));
+                                currentIndex = 0; //Re-start index for new group base
                             }
-
-                            parentGroupInfo = currentGroupingInfo; // Assign parent before creating child groupInfo
+                            parentGroupInfo = currentGroupingInfo; //Assign parent before creating child groupInfo
                             currentGroupBase = particle as XmlSchemaGroupBase;
                             Debug.Assert(currentGroupBase != null);
-                            currentGroupingInfo = new GroupingInfo(
-                                (ContentModelType)((int)particleType), 
-                                GetOccurence(currentGroupBase));
+                            currentGroupingInfo = new GroupingInfo((ContentModelType)((int)particleType), GetOccurence(currentGroupBase));
 
-                            // Add to parent
+                            //Add to parent
                             if (parentGroupInfo == null)
                             {
                                 typeInfo.AddMember(currentGroupingInfo);
-                                parentGroupInfo = currentGroupingInfo; // Assign first time
+                                parentGroupInfo = currentGroupingInfo; //Assign first time
                             }
                             else
                             {
@@ -1106,18 +667,16 @@ namespace Xml.Schema.Linq.CodeGen
                                 {
                                     currentGroupingInfo.IsRepeating = true;
                                 }
-
                                 if (currentGroupingInfo.IsRepeating)
                                 {
                                     parentGroupInfo.HasRepeatingGroups = true;
                                 }
                             }
-
                             break;
+
                     }
                 }
-
-                // Drill down into items
+                //Drill down into items
                 if (currentGroupBase != null && currentIndex < currentGroupBase.Items.Count)
                 {
                     // if this isnt the first, then we need a seperator
@@ -1125,7 +684,6 @@ namespace Xml.Schema.Linq.CodeGen
                     {
                         regEx.Append(currentGroupingInfo.ContentModelType == ContentModelType.Choice ? " | " : ", ");
                     }
-
                     particle = (XmlSchemaParticle)currentGroupBase.Items[currentIndex++];
                 }
                 else
@@ -1157,21 +715,377 @@ namespace Xml.Schema.Linq.CodeGen
                         else
                         {
                             // we were already at the end of the parent group, so just continue
-                            currentIndex++; // we are off the end of this list
+                            currentIndex++; //we are off the end of this list
                         }
                     }
                     else
-                    {
-                        // No more particles to process
+                    { //No more particles to process
                         break;
                     }
                 }
             }
-
             if (regEx.Length != 0)
             {
                 typeInfo.ContentModelRegEx = regEx.ToString();
             }
+        }
+
+        private void SetPropertyFlags(ClrPropertyInfo propertyInfo, GroupingInfo currentGroupingInfo, XmlSchemaType propertyType)
+        {
+            propertyInfo.IsNullable |= currentGroupingInfo.ContentModelType == ContentModelType.Choice || currentGroupingInfo.IsOptional;
+            propertyInfo.VerifyRequired = configSettings.VerifyRequired;
+
+            if (currentGroupingInfo.IsRepeating)
+            {
+                propertyInfo.IsList = true;
+            }
+            string propertyName = propertyInfo.PropertyName;
+            ClrPropertyInfo prevProperty = null;
+            if (propertyNameTypeTable.TryGetValue(propertyName, out prevProperty))
+            {
+                currentGroupingInfo.HasRecurrentElements = true;
+                propertyInfo.IsDuplicate = true;
+                prevProperty.IsList = true; //Change the first one to list
+            }
+            else
+            {
+                propertyNameTypeTable.Add(propertyName, propertyInfo);
+            }
+        }
+
+        private void AppendOccurenceToRegex(ContentInfo contentInfo, StringBuilder regEx)
+        {
+            if (contentInfo.IsStar)
+            {
+                regEx.Append("*");
+            }
+            else if (contentInfo.IsPlus)
+            {
+                regEx.Append("+");
+            }
+            else if (contentInfo.IsQMark)
+            {
+                regEx.Append("?");
+            }
+        }
+
+        private void TraverseAttributes(XmlSchemaObjectTable derivedAttributes, ClrContentTypeInfo typeInfo)
+        {
+            foreach (XmlSchemaAttribute derivedAttribute in derivedAttributes.Values)
+            {
+                Debug.Assert(derivedAttribute.AttributeSchemaType != null); //For use=prohibited, without derivation it doesnt mean anything, hence attribute should be compiled
+                ClrBasePropertyInfo propertyInfo = BuildProperty(derivedAttribute, false, false);
+                BuildAnnotationInformation(propertyInfo, derivedAttribute, false, false);
+                typeInfo.AddMember(propertyInfo);
+            }
+        }
+
+        private void TraverseAttributes(XmlSchemaObjectTable derivedAttributes, XmlSchemaObjectTable baseAttributes, ClrContentTypeInfo typeInfo)
+        {
+            foreach (XmlSchemaAttribute derivedAttribute in derivedAttributes.Values)
+            {
+                if (derivedAttribute.Use == XmlSchemaUse.Prohibited)
+                {
+                    continue;
+                }
+                XmlSchemaAttribute baseAttribute = baseAttributes[derivedAttribute.QualifiedName] as XmlSchemaAttribute;
+                if (baseAttribute != null && baseAttribute == derivedAttribute)
+                { 
+                    // Its the one copied from the base
+                    // http://linqtoxsd.codeplex.com/WorkItem/View.aspx?WorkItemId=3064
+                    ClrBasePropertyInfo propertyInfo = BuildProperty(
+                        derivedAttribute, typeInfo.IsDerived, false);
+                    BuildAnnotationInformation(propertyInfo, derivedAttribute, false, false);
+                    typeInfo.AddMember(propertyInfo);
+                }
+                else
+                {
+                    ClrBasePropertyInfo propertyInfo = BuildProperty(derivedAttribute, false, baseAttribute != null);
+                    BuildAnnotationInformation(propertyInfo, derivedAttribute, false, false);
+                    typeInfo.AddMember(propertyInfo);
+                }
+            }
+        }
+
+        private XmlSchemaType BaseType(XmlSchemaComplexType ct)
+        {
+            XmlSchemaType baseType = ct.BaseXmlSchemaType;
+            XmlQualifiedName baseTypeName = baseType.QualifiedName;
+            if (baseType.TypeCode == XmlTypeCode.Item || baseTypeName.Equals(ct.QualifiedName) || baseType is XmlSchemaSimpleType)
+            { //Dont add inheritance hierarchy if deriving from schema simple types or anyType
+                return null;
+            }
+            return baseType;
+        }
+
+        private ClrPropertyInfo BuildComplexTypeTextProperty(XmlSchemaElement parentElement, XmlSchemaComplexType schemaType)
+        {
+            Debug.Assert(schemaType != null);
+            Debug.Assert(schemaType.GetContentType() == XmlSchemaContentType.TextOnly);
+
+            ClrPropertyInfo textProperty = new ClrPropertyInfo(Constants.SInnerTypePropertyName, string.Empty, Constants.SInnerTypePropertyName, Occurs.One);
+
+            textProperty.Origin = SchemaOrigin.Text;
+            ClrTypeReference typeRef = null;
+            bool anonymous = false;
+
+            //Could be derived by restriction or extension
+            //If first time extension, make the base simple type as the type reference
+            XmlSchemaType baseType = schemaType.BaseXmlSchemaType;
+            if (baseType is XmlSchemaSimpleType)
+            {
+                typeRef = BuildTypeReference(baseType, baseType.QualifiedName, false, true);
+                anonymous = false;
+                if (!textPropInheritanceTracker.ContainsKey(schemaType))
+                {
+                    textPropInheritanceTracker.Add(schemaType, textProperty);
+                }
+            }
+            else if (schemaType.HasFacetRestrictions())
+            {//Derived by restriction, represents the content type with restrictions as a local type
+                //Make the base simple type as the type reference so that we know if it is a list, union or atomic
+                XmlSchemaSimpleType st = schemaType.GetBaseSimpleType();
+                Debug.Assert(st != null);
+                typeRef = BuildTypeReference(st, st.QualifiedName, true, true);
+                typeRef.Validate = true;
+                anonymous = true;
+
+                //Also get its base complex type and see if we need to override the content property
+                ClrPropertyInfo baseProp = null;
+                if (textPropInheritanceTracker.TryGetValue(baseType, out baseProp))
+                {
+                    textProperty.IsOverride = true;
+                    if (!baseProp.IsOverride)
+                    {
+                        baseProp.IsVirtual = true;
+                    }
+                }
+            }
+            else
+            {
+                return null;
+            }
+
+            if (anonymous)
+            { //anonymous type, fixed up the name later, treat complex type with restrictions as an anonymous type
+                //because we need to generate a type to encapsualte these restrictions
+                if (parentElement != null)
+                {
+                    string identifier = localSymbolTable.AddLocalElement(parentElement);
+                    localSymbolTable.AddAnonymousType(identifier, parentElement, typeRef);
+                }
+                else
+                {
+                    localSymbolTable.AddComplexRestrictedContentType(schemaType, typeRef);
+                }
+            }
+
+            textProperty.TypeReference = typeRef;
+
+            return textProperty;
+        }
+
+        private ClrPropertyInfo BuildSimpleTypeTextProperty(
+            XmlSchemaElement parentElement, XmlSchemaSimpleType schemaType)
+        {
+            Debug.Assert(schemaType != null);
+            var textProperty = 
+                new ClrPropertyInfo(
+                    Constants.SInnerTypePropertyName, 
+                    string.Empty, 
+                    Constants.SInnerTypePropertyName, 
+                    Occurs.One);
+            textProperty.Origin = SchemaOrigin.Text;
+
+            bool anonymous = schemaType.QualifiedName.IsEmpty;
+            ClrTypeReference typeRef = BuildTypeReference(schemaType, schemaType.QualifiedName, anonymous, true);
+            textProperty.TypeReference = typeRef;
+
+            if (anonymous && parentElement != null)
+            { //anonymous type, fixed up the name later
+                string idenfitier = localSymbolTable.AddLocalElement(parentElement);
+                localSymbolTable.AddAnonymousType(idenfitier, parentElement, typeRef);
+            }
+
+            return textProperty;
+        }
+
+
+        private ClrPropertyInfo BuildProperty(XmlSchemaElement elem, bool fromBaseType)
+        {
+            string identifierName = localSymbolTable.AddLocalElement(elem);
+
+            XmlSchemaType schemaType = elem.ElementSchemaType;
+            XmlQualifiedName schemaTypeName = schemaType.QualifiedName;
+            string schemaName = elem.QualifiedName.Name;
+            string schemaNs = elem.QualifiedName.Namespace;
+            string clrNs = 
+                elem.FormResolved() == XmlSchemaForm.Qualified ? 
+                    configSettings.GetClrNamespace(schemaNs) : string.Empty;
+
+
+
+            SchemaOrigin typeRefOrigin = SchemaOrigin.Fragment;
+            bool isTypeRef = false;
+            bool anonymousType = schemaTypeName.IsEmpty;
+            XmlSchemaObject schemaObject = schemaType;
+
+            ArrayList substitutionMembers = null;
+            if (elem.IsGlobal())
+            {
+                substitutionMembers = IsSubstitutionGroupHead(elem);
+                schemaTypeName = elem.QualifiedName;
+                isTypeRef = true;
+                typeRefOrigin = SchemaOrigin.Element;
+                // For ref, get the element decl SOM object, as nameMappings are 
+                // keyed off the SOM object
+                schemaObject = schemas.GlobalElements[schemaTypeName]; 
+                anonymousType = false;
+            }
+
+            ClrTypeReference typeRef = BuildTypeReference(
+                schemaObject, schemaTypeName, anonymousType, true);
+            typeRef.Origin = typeRefOrigin;
+            typeRef.IsTypeRef = isTypeRef;
+            if (anonymousType && !fromBaseType)
+            {
+                //to fixup later.
+                localSymbolTable.AddAnonymousType(identifierName, elem, typeRef);
+            }
+            ClrPropertyInfo propertyInfo = 
+                new ClrPropertyInfo(
+                    identifierName, schemaNs, schemaName, GetOccurence(elem));
+            propertyInfo.Origin = SchemaOrigin.Element;
+            propertyInfo.FromBaseType = fromBaseType;
+            propertyInfo.TypeReference = typeRef;
+
+            //SetFixedDefaultValue(elem, propertyInfo);
+
+            if (substitutionMembers != null)
+            {
+                propertyInfo.SubstitutionMembers = substitutionMembers;
+            }
+            //BuildAnnotationInformation(propertyInfo, elem);
+            return propertyInfo;
+            //Place it in the element's namespace, maybe element's parent type's namespace?
+        }
+
+        private ClrPropertyInfo BuildProperty(XmlSchemaAttribute attribute, bool fromBaseType, bool isNew)
+        {
+
+            string schemaName = attribute.QualifiedName.Name;
+            string schemaNs = attribute.QualifiedName.Namespace;
+
+            string propertyName = localSymbolTable.AddAttribute(attribute);
+            Occurs attrPropertyOccurs = attribute.Use == XmlSchemaUse.Required ? Occurs.One : Occurs.ZeroOrOne;
+            ClrPropertyInfo propertyInfo = new ClrPropertyInfo(propertyName, schemaNs, schemaName, attrPropertyOccurs);
+            propertyInfo.Origin = SchemaOrigin.Attribute;
+            propertyInfo.FromBaseType = fromBaseType;
+            propertyInfo.IsNew = isNew;
+            propertyInfo.VerifyRequired = configSettings.VerifyRequired;
+
+            XmlSchemaSimpleType schemaType = attribute.AttributeSchemaType;
+            var qName = schemaType.QualifiedName;
+            if(qName.IsEmpty)
+            {
+                qName = attribute.QualifiedName;
+            }
+            // http://linqtoxsd.codeplex.com/WorkItem/View.aspx?WorkItemId=4106
+            ClrTypeReference typeRef = BuildTypeReference(
+                schemaType,
+                qName,
+                false, 
+                true);
+            propertyInfo.TypeReference = typeRef;
+            Debug.Assert(schemaType.Datatype != null);
+            SetFixedDefaultValue(attribute, propertyInfo);
+            return propertyInfo;
+        }
+
+        private ClrWildCardPropertyInfo BuildAnyProperty(XmlSchemaAny any, bool addToTypeDef)
+        {
+
+            ClrWildCardPropertyInfo property = new ClrWildCardPropertyInfo(any.Namespace, any.GetTargetNS(), addToTypeDef, GetOccurence(any));
+            property.PropertyName = Constants.Any;
+
+            return property;
+        }
+
+        private ClrTypeReference BuildTypeReference(
+            XmlSchemaObject schemaObject, 
+            XmlQualifiedName typeQName, 
+            bool anonymousType, 
+            bool setVariety)
+        {
+            string typeName = typeQName.Name;
+            string typeNs = typeQName.Namespace;
+            if (!anonymousType)
+            {
+                typeNs = configSettings.GetClrNamespace(typeNs);
+            }
+            ClrTypeReference typeRef = new ClrTypeReference(
+                typeName, typeNs, schemaObject, anonymousType, setVariety);
+            return typeRef;
+        }
+
+        private bool ElementExists(XmlQualifiedName name)
+        {
+            return schemas.GlobalElements[name] != null;
+        }
+
+        private bool CheckUnhandledAttributes(XmlSchemaAnnotated annotated)
+        {
+            if (annotated.UnhandledAttributes != null)
+            {
+                foreach (XmlAttribute att in annotated.UnhandledAttributes)
+                {
+                    if (att.LocalName == "root" && att.NamespaceURI == Constants.TypedXLinqNs)
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        private Occurs GetOccurence(XmlSchemaParticle particle)
+        {
+            if (particle.MinOccurs == 1)
+            {
+                if (particle.MaxOccurs == 1)
+                {
+                    return Occurs.One;
+                }
+                else
+                { //maxOccurs cannot be 0
+                    return Occurs.OneOrMore;
+                }
+
+            }
+            else if (particle.MinOccurs == 0)
+            {
+                if (particle.MaxOccurs == 1)
+                {
+                    return Occurs.ZeroOrOne;
+                }
+                else
+                { //maxOccurs cannot be 0
+                    return Occurs.ZeroOrMore;
+                }
+            }
+            else
+            {
+                Debug.Assert(particle.MinOccurs > 1);
+                return Occurs.OneOrMore;
+            }
+        }
+
+        private ArrayList IsSubstitutionGroupHead(XmlSchemaElement element)
+        {
+            XmlQualifiedName elementName = element.QualifiedName;
+            ArrayList memberList;
+            substitutionGroups.TryGetValue(elementName, out memberList);
+            return memberList;
         }
 
         private void Validationcallback(object sender, ValidationEventArgs args)
@@ -1180,49 +1094,38 @@ namespace Xml.Schema.Linq.CodeGen
             {
                 schemaErrorCount++;
             }
-
             Console.WriteLine("Exception Severity: " + args.Severity);
             Console.WriteLine(args.Message);
         }
 
-        private void WalkSubstitutionGroup(XmlSchemaElement element, XmlSchemaElement leafElement)
+        private void SetFixedDefaultValue(XmlSchemaAttribute attribute, ClrPropertyInfo propertyInfo)
         {
-            // assuming there is no circular reference between substitutionGroups since we already compiled SchemaSet.
-            XmlQualifiedName subsName = element.SubstitutionGroup;
-            XmlSchemaElement head = schemas.GlobalElements[subsName] as XmlSchemaElement;
-            if ((head.Block & XmlSchemaDerivationMethod.Substitution) == 0)
+            //saves fixed/default value in the corresponding property
+            //Currently only consider fixed/default values for simple types
+            if (attribute.RefName != null && !attribute.RefName.IsEmpty)
             {
-                ArrayList groupMembers = null;
-                if (!substitutionGroups.TryGetValue(subsName, out groupMembers))
+                XmlSchemaAttribute globalAtt = (XmlSchemaAttribute)this.schemas.GlobalAttributes[attribute.RefName];
+                propertyInfo.FixedValue = globalAtt.FixedValue;
+                propertyInfo.DefaultValue = globalAtt.DefaultValue;
+            }
+            else
+            {
+                propertyInfo.FixedValue = attribute.FixedValue;
+                propertyInfo.DefaultValue = attribute.DefaultValue;
+            }
+            if (attribute.AttributeSchemaType.DerivedBy == XmlSchemaDerivationMethod.Union)
+            {
+                string value = propertyInfo.FixedValue;
+                if (value == null)
+                    value = propertyInfo.DefaultValue;
+                if (value != null)
                 {
-                    groupMembers = new ArrayList();
-                    groupMembers.Add(head);
-                    substitutionGroups.Add(subsName, groupMembers);
+                    propertyInfo.unionDefaultType = attribute.AttributeSchemaType.Datatype.ParseValue(value, new NameTable(), null).GetType();
                 }
-
-                groupMembers.Add(leafElement);
             }
 
-            if (!head.SubstitutionGroup.IsEmpty)
-            {
-                WalkSubstitutionGroup(head, leafElement);
-            }
         }
 
-        private struct ParticleData
-        {
-            internal readonly XmlSchemaGroupBase currentGroupBase;
 
-            internal readonly GroupingInfo currentGroupingInfo;
-
-            internal readonly int currentIndex;
-
-            public ParticleData(XmlSchemaGroupBase groupBase, GroupingInfo gInfo, int index)
-            {
-                currentGroupBase = groupBase;
-                currentGroupingInfo = gInfo;
-                currentIndex = index;
-            }
-        }
     }
 }

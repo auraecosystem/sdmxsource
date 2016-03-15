@@ -1,90 +1,36 @@
-// -----------------------------------------------------------------------
-// <copyright file="CompiledFacets.cs" company="EUROSTAT">
-//   Date Created : 2016-03-15
-//   Copyright (c) 2012, 2016 by the European Union. 
-//     All rights reserved. This program and the accompanying materials are made
-//    available under the terms of the GNU Lesser General Public License v 3.0
-//    which accompanies this distribution, and is available at
-//    http://www.gnu.org/licenses/lgpl.html
-//     This file is part of XObjects.
-//     XObjects is free software: you can redistribute it and/or modify
-//     it under the terms of the GNU Lesser General Public License as published by
-//     the Free Software Foundation, either version 3 of the License, or
-//     (at your option) any later version.
-//     XObjects is distributed in the hope that it will be useful,
-//     but WITHOUT ANY WARRANTY; without even the implied warranty of
-//     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//     GNU Lesser General Public License for more details.
-//     You should have received a copy of the GNU Lesser General Public License
-//     along with XObjects.  If not, see <http://www.gnu.org/licenses/>.
-//     Contributors:
-//     Metadata Technology - initial API and implementation
-// </copyright>
-// -----------------------------------------------------------------------
+//Copyright (c) Microsoft Corporation.  All rights reserved.
+
+using System;
+using System.Collections;
+using System.IO;
+using System.Text;
+using System.Xml;
+using System.Xml.Schema;
+using System.Reflection;
+using Xml.Schema.Linq.CodeGen;
+
 namespace Xml.Schema.Linq
 {
-    using System;
-    using System.Collections;
-    using System.Xml;
-    using System.Xml.Schema;
-
-    using Xml.Schema.Linq.CodeGen;
-
     internal class CompiledFacets
     {
-        private ArrayList enumerations;
+        RestrictionFlags flags;
 
-        private RestrictionFlags flags;
-
-        private int fractionDigits;
-
-        private int length;
-
-        private object maxExclusive;
-
-        private object maxInclusive;
-
-        private int maxLength;
-
-        private object minExclusive;
-
-        private object minInclusive;
-
-        private int minLength;
-
-        private ArrayList patterns;
-
-        private int totalDigits;
-
-        private XmlSchemaWhiteSpace whiteSpace;
+        int     length;
+        int     minLength;
+        int     maxLength;
+        object  maxInclusive;
+        object  maxExclusive;
+        object  minInclusive;
+        object  minExclusive;
+        int     totalDigits;
+        int     fractionDigits;
+        ArrayList           patterns;
+        ArrayList           enumerations;
+        XmlSchemaWhiteSpace whiteSpace;
 
         public CompiledFacets(XmlSchemaDatatype dt)
         {
             whiteSpace = dt.GetBuiltInWSFacet();
-        }
-
-        public ArrayList Enumeration
-        {
-            get
-            {
-                return enumerations;
-            }
-        }
-
-        public RestrictionFlags Flags
-        {
-            get
-            {
-                return flags;
-            }
-        }
-
-        public int FractionDigits
-        {
-            get
-            {
-                return fractionDigits;
-            }
         }
 
         public int Length
@@ -92,46 +38,6 @@ namespace Xml.Schema.Linq
             get
             {
                 return length;
-            }
-        }
-
-        public object MaxExclusive
-        {
-            get
-            {
-                return maxExclusive;
-            }
-        }
-
-        public object MaxInclusive
-        {
-            get
-            {
-                return maxInclusive;
-            }
-        }
-
-        public int MaxLength
-        {
-            get
-            {
-                return maxLength;
-            }
-        }
-
-        public object MinExclusive
-        {
-            get
-            {
-                return minExclusive;
-            }
-        }
-
-        public object MinInclusive
-        {
-            get
-            {
-                return minInclusive;
             }
         }
 
@@ -143,11 +49,63 @@ namespace Xml.Schema.Linq
             }
         }
 
+        public int MaxLength
+        {
+            get
+            {
+                return maxLength;
+            }
+        }
+
         public ArrayList Patterns
         {
             get
             {
                 return patterns;
+            }
+        }
+
+        public ArrayList Enumeration
+        {
+            get
+            {
+                return enumerations;
+            }
+        }
+        public XmlSchemaWhiteSpace WhiteSpace
+        {
+            get
+            {
+                return whiteSpace;
+            }
+        }
+
+        public object MaxInclusive
+        {
+            get
+            {
+                return maxInclusive;
+            }
+        }
+        public object MaxExclusive
+        {
+            get
+            {
+                return maxExclusive;
+            }
+        }
+        public object MinInclusive
+        {
+            get
+            {
+                return minInclusive;
+            }
+        }
+        public object MinExclusive
+        {
+            get
+            {
+                return minExclusive;
             }
         }
 
@@ -158,21 +116,27 @@ namespace Xml.Schema.Linq
                 return totalDigits;
             }
         }
-
-        public XmlSchemaWhiteSpace WhiteSpace
+        public int FractionDigits
         {
             get
             {
-                return whiteSpace;
+                return fractionDigits;
+            }
+        }
+        public RestrictionFlags Flags
+        {
+            get
+            {
+                return flags;
             }
         }
 
         public void compileFacets(XmlSchemaSimpleType simpleType)
         {
             XmlSchemaSimpleType type = simpleType;
-            XmlSchemaSimpleType enumSimpleType = null; // simpletype that has most restricted enums.
+            XmlSchemaSimpleType enumSimpleType = null; //simpletype that has most restricted enums.
             flags = 0;
-            while (type != null && !string.Equals(type.QualifiedName.Namespace, Constants.XSD, StringComparison.Ordinal))
+            while (type != null && !String.Equals(type.QualifiedName.Namespace, Constants.XSD, StringComparison.Ordinal))
             {
                 XmlSchemaSimpleTypeRestriction simpleTypeRestriction = type.Content as XmlSchemaSimpleTypeRestriction;
                 if (simpleTypeRestriction != null)
@@ -215,7 +179,6 @@ namespace Xml.Schema.Linq
                             {
                                 continue;
                             }
-
                             enumerations.Add(type.BaseXmlSchemaType.Datatype.ParseValue(facet.Value, null, null));
                         }
                         else if (facet is XmlSchemaPatternFacet)
@@ -225,7 +188,6 @@ namespace Xml.Schema.Linq
                                 patterns = new ArrayList();
                                 flags |= RestrictionFlags.Pattern;
                             }
-
                             patterns.Add(facet.Value);
                         }
                         else if (facet is XmlSchemaMaxInclusiveFacet)
@@ -292,16 +254,15 @@ namespace Xml.Schema.Linq
                                 {
                                     whiteSpace = XmlSchemaWhiteSpace.Collapse;
                                 }
-
                                 flags |= RestrictionFlags.WhiteSpace;
                             }
                         }
                         else
                         {
+                            continue;
                         }
                     }
                 }
-
                 type = type.BaseXmlSchemaType as XmlSchemaSimpleType;
             }
         }
