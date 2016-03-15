@@ -75,7 +75,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure
         /// <summary>
         ///     Gets the i data structure object.
         /// </summary>
-        [Obsolete]
+        [Obsolete("Depreciated in SdmxSource.Java")]
         IDataStructureObject DataStructureObject { get; }
 
         /// <summary>
