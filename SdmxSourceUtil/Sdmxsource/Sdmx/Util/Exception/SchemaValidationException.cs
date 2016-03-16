@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
 
     using System;
     using System.Collections.Generic;
+    using System.Runtime.Serialization;
     using System.Text;
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -40,14 +41,45 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
     public class SchemaValidationException : SdmxSyntaxException
     {
         /// <summary>
-        ///     The serial version1 uid.
-        /// </summary>
-        private const long SerialVersionUid = 1L;
-
-        /// <summary>
         ///     The _validation errors
         /// </summary>
         private readonly IList<string> _validationErrors = new List<string>();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SchemaValidationException"/> class.
+        /// </summary>
+        public SchemaValidationException()
+        {
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="SchemaValidationException" /> class.
+        ///     Creates Exception from an error Message
+        /// </summary>
+        /// <param name="errorMessage">
+        ///     the error message
+        /// </param>
+        public SchemaValidationException(string errorMessage)
+            : base(errorMessage)
+        {
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="SchemaValidationException" /> class.
+        ///     If the <paramref name="innerException" /> is a SdmxException - then the
+        ///     error code will be used, if it is not, then InternalServerError will be used
+        /// </summary>
+        /// <param name="errorMessage">
+        ///     The error message that explains the reason for the exception.
+        /// </param>
+        /// <param name="innerException">
+        ///     The exception that is the cause of the current exception, or a null reference (Nothing in Visual Basic) if no inner
+        ///     exception is specified.
+        /// </param>
+        public SchemaValidationException(string errorMessage, Exception innerException)
+            : base(errorMessage, innerException)
+        {
+        }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SchemaValidationException" /> class.
@@ -71,8 +103,29 @@ namespace Org.Sdmxsource.Sdmx.Util.Exception
         {
             foreach (string currentError in errors)
             {
-                _validationErrors.Add(currentError);
+                this._validationErrors.Add(currentError);
             }
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="SchemaValidationException" /> class with serialized data.
+        /// </summary>
+        /// <param name="info">
+        ///     The <see cref="T:System.Runtime.Serialization.SerializationInfo" /> that holds the serialized object
+        ///     data about the exception being thrown.
+        /// </param>
+        /// <param name="context">
+        ///     The <see cref="T:System.Runtime.Serialization.StreamingContext" /> that contains contextual
+        ///     information about the source or destination.
+        /// </param>
+        /// <exception cref="T:System.ArgumentNullException">The <paramref name="info" /> parameter is null. </exception>
+        /// <exception cref="T:System.Runtime.Serialization.SerializationException">
+        ///     The class name is null or
+        ///     <see cref="P:System.Exception.HResult" /> is zero (0).
+        /// </exception>
+        protected SchemaValidationException(SerializationInfo info, StreamingContext context)
+            : base(info, context)
+        {
         }
 
         /// <summary>

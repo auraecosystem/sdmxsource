@@ -44,11 +44,6 @@ namespace Org.Sdmxsource.Util.Io
         bool HasReader { get; }
 
         /// <summary>
-        ///     Gets a value indicating whether it has writer.
-        /// </summary>
-        bool HasWriter { get; }
-
-        /// <summary>
         ///     Gets the message type.
         /// </summary>
         MessageEnumType MessageType { get; }
@@ -72,10 +67,5 @@ namespace Org.Sdmxsource.Util.Io
         ///     Gets the schema enum type.
         /// </summary>
         SdmxSchemaEnumType SdmxVersion { get; }
-
-        /// <summary>
-        ///     Gets the writer.
-        /// </summary>
-        XmlWriter Writer { get; }
     }
 }

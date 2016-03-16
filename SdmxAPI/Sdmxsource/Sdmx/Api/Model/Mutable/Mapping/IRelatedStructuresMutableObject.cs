@@ -38,33 +38,33 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping
     public interface IRelatedStructuresMutableObject : IMutableObject
     {
         /// <summary>
-        ///     Gets or sets  the category scheme ref.
+        ///     Gets  the category scheme reference
         /// </summary>
-        IList<IStructureReference> CategorySchemeRef { get; set; }
+        IList<IStructureReference> CategorySchemeRef { get; }
 
         /// <summary>
-        ///     Gets or sets the concept scheme ref.
+        ///     Gets the concept scheme reference
         /// </summary>
-        IList<IStructureReference> ConceptSchemeRef { get; set; }
+        IList<IStructureReference> ConceptSchemeRef { get; }
 
         /// <summary>
-        ///     Gets or sets the data structure ref.
+        ///     Gets the data structure reference
         /// </summary>
-        IList<IStructureReference> DataStructureRef { get; set; }
+        IList<IStructureReference> DataStructureRef { get; }
 
         /// <summary>
-        ///     Gets or sets the hierarchical codelist ref.
+        ///     Gets the hierarchical codelist reference
         /// </summary>
-        IList<IStructureReference> HierCodelistRef { get; set; }
+        IList<IStructureReference> HierCodelistRef { get; }
 
         /// <summary>
-        ///     Gets or sets the metadata structure ref.
+        ///     Gets the metadata structure reference
         /// </summary>
-        IList<IStructureReference> MetadataStructureRef { get; set; }
+        IList<IStructureReference> MetadataStructureRef { get; }
 
         /// <summary>
-        ///     Gets or sets the org scheme ref.
+        ///     Gets the organization scheme reference
         /// </summary>
-        IList<IStructureReference> OrgSchemeRef { get; set; }
+        IList<IStructureReference> OrgSchemeRef { get; }
     }
 }

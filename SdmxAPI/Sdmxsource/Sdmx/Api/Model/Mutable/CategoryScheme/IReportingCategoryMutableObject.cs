@@ -33,18 +33,18 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme
     #endregion
 
     /// <summary>
-    ///     The ReportingCategoryMutableObject interface.
+    ///     The ReportingCategory Mutable Object interface.
     /// </summary>
     public interface IReportingCategoryMutableObject : IHierarchicalItemMutableObject<IReportingCategoryMutableObject>
     {
         /// <summary>
-        ///     Gets or sets the provisioning metadata.
+        ///     Gets the provisioning metadata.
         /// </summary>
-        IList<IStructureReference> ProvisioningMetadata { get; set; }
+        IList<IStructureReference> ProvisioningMetadata { get; }
 
         /// <summary>
-        ///     Gets or sets the structural metadata.
+        ///     Gets the structural metadata.
         /// </summary>
-        IList<IStructureReference> StructuralMetadata { get; set; }
+        IList<IStructureReference> StructuralMetadata { get; }
     }
 }

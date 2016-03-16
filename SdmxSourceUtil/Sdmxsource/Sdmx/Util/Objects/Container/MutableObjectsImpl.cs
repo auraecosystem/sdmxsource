@@ -818,16 +818,21 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         }
 
         /// <summary>
-        ///     The add identifiables.
+        /// Adds an identifiable to the SdmxObjects container.  If the agencySchemeMutableObject is a maintainable
+        /// then it will be added directly into the container.  If the agencySchemeMutableObject is an identifiable that
+        /// has a maintainable ancestor, then the maintainable ancestor will be added to the container,
+        /// and will be retrievable through the respective getter method.
         /// </summary>
-        /// <param name="collection">
-        ///     The collection.
-        /// </param>
-        /// <typeparam name="T">
-        ///     Generic type param
-        /// </typeparam>
+        /// <typeparam name="T">The generic type parameter.</typeparam>
+        /// <param name="collection">The collection.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="collection" /> is <see langword="null" />.</exception>
         public void AddIdentifiables<T>(ICollection<T> collection) where T : IIdentifiableMutableObject
         {
+            if (collection == null)
+            {
+                throw new ArgumentNullException("collection");
+            }
+
             foreach (T identifiable in collection)
             {
                 this.AddIdentifiable(identifiable);
@@ -979,8 +984,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <returns>
         ///     The <see cref="ISet{T}" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="structureType"/> is <see langword="null" />.</exception>
         public ISet<IMaintainableMutableObject> GetMaintainables(SdmxStructureType structureType)
         {
+            if (structureType == null)
+            {
+                throw new ArgumentNullException("structureType");
+            }
+
             SdmxStructureEnumType sdmxStructureEnumType = structureType.EnumType;
             switch (sdmxStructureEnumType)
             {

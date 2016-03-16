@@ -273,9 +273,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         public SdmxObjectsImpl(params ISdmxObjects[] beans)
             : this()
         {
-            foreach (ISdmxObjects currentBean in beans)
+            if (beans != null)
             {
-                this.Merge(currentBean);
+                foreach (ISdmxObjects currentBean in beans)
+                {
+                    this.Merge(currentBean);
+                }
             }
         }
 
@@ -1230,8 +1233,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <typeparam name="T">
         ///     Generic type param
         /// </typeparam>
+        /// <exception cref="ArgumentNullException"><paramref name="identifiableObjectCollection"/> is <see langword="null" />.</exception>
         public void AddIdentifiables<T>(ICollection<T> identifiableObjectCollection) where T : IIdentifiableObject
         {
+            if (identifiableObjectCollection == null)
+            {
+                throw new ArgumentNullException("identifiableObjectCollection");
+            }
+
             foreach (T identifiable in identifiableObjectCollection)
             {
                 this.AddIdentifiable(identifiable);
@@ -2306,8 +2315,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="sdmxObjects">
         ///     The sdmx objects.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="sdmxObjects"/> is <see langword="null" />.</exception>
         public void Merge(ISdmxObjects sdmxObjects)
         {
+            if (sdmxObjects == null)
+            {
+                throw new ArgumentNullException("sdmxObjects");
+            }
+
             if (sdmxObjects.Header != null)
             {
                 this._header = sdmxObjects.Header;

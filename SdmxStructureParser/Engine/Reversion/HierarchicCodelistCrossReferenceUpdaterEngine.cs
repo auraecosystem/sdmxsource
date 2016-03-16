@@ -32,31 +32,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     /// <summary>
-    ///     TODO: Update summary.
+    /// The Hierarchic Codelist CrossReference Updater Engine.
     /// </summary>
     public class HierarchicCodelistCrossReferenceUpdaterEngine : IHierarchicCodelistCrossReferenceUpdaterEngine
     {
         /// <summary>
-        ///     The update references.
+        /// Updates the references.
         /// </summary>
-        /// <param name="maintianable">
-        ///     The maintianable.
-        /// </param>
-        /// <param name="updateReferences">
-        ///     The update references.
-        /// </param>
-        /// <param name="newVersionNumber">
-        ///     The new version number.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="IHierarchicalCodelistObject" />.
-        /// </returns>
+        /// <param name="maintainable">The maintainable.</param>
+        /// <param name="updateReferences">The update references.</param>
+        /// <param name="newVersionNumber">The new version number.</param>
+        /// <returns>The <see cref="IHierarchicalCodelistObject" />.</returns>
         public IHierarchicalCodelistObject UpdateReferences(
-            IHierarchicalCodelistObject maintianable, 
+            IHierarchicalCodelistObject maintainable, 
             IDictionary<IStructureReference, IStructureReference> updateReferences, 
             string newVersionNumber)
         {
-            IHierarchicalCodelistMutableObject codelistMutableObject = maintianable.MutableInstance;
+            IHierarchicalCodelistMutableObject codelistMutableObject = maintainable.MutableInstance;
             codelistMutableObject.Version = newVersionNumber;
 
             if (codelistMutableObject.CodelistRef != null)

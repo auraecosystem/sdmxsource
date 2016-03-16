@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Util.Io
 {
+    using System;
     using System.IO;
     using System.Text;
     using System.Xml;
@@ -45,8 +46,15 @@ namespace Org.Sdmxsource.Util.Io
         /// <param name="document">
         ///     The input <see cref="XmlNode" /> or <see cref="XmlDocument" /> document.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="document"/> is <see langword="null" />.</exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1059:MembersShouldNotExposeCertainConcreteTypes", MessageId = "System.Xml.XmlNode", Justification = "We expect as input an XmlNode.")]
         public XmlDocReadableDataLocation(XmlNode document)
         {
+            if (document == null)
+            {
+                throw new ArgumentNullException("document");
+            }
+
             this._document = Encoding.UTF8.GetBytes(document.OuterXml);
         }
 

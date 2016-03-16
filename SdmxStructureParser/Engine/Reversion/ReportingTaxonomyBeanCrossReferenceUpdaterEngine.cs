@@ -28,33 +28,26 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
-    ///     TODO: Update summary.
+    /// The Reporting Taxonomy CrossReference Updater Engine.
     /// </summary>
     public class ReportingTaxonomyBeanCrossReferenceUpdaterEngine : IReportingTaxonomyBeanCrossReferenceUpdaterEngine
     {
         /// <summary>
-        ///     The update references.
+        /// Updates the references.
         /// </summary>
-        /// <param name="maintianable">
-        ///     The maintianable.
-        /// </param>
-        /// <param name="updateReferences">
-        ///     The update references.
-        /// </param>
-        /// <param name="newVersionNumber">
-        ///     The new version number.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="IReportingTaxonomyObject" />.
-        /// </returns>
+        /// <param name="maintainable">The maintainable.</param>
+        /// <param name="updateReferences">The update references.</param>
+        /// <param name="newVersionNumber">The new version number.</param>
+        /// <returns>The <see cref="IReportingTaxonomyObject" />.</returns>
         public IReportingTaxonomyObject UpdateReferences(
-            IReportingTaxonomyObject maintianable, 
+            IReportingTaxonomyObject maintainable, 
             IDictionary<IStructureReference, IStructureReference> updateReferences, 
             string newVersionNumber)
         {
-            IReportingTaxonomyMutableObject reportingTaxonomy = maintianable.MutableInstance;
+            IReportingTaxonomyMutableObject reportingTaxonomy = maintainable.MutableInstance;
             reportingTaxonomy.Version = newVersionNumber;
 
             this.UpdateReportingCategories(reportingTaxonomy.Items, updateReferences);
@@ -63,25 +56,18 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         }
 
         /// <summary>
-        ///     The update related structures.
+        /// Updates the related structures.
         /// </summary>
-        /// <param name="sRefList">
-        ///     The s ref list.
-        /// </param>
-        /// <param name="updateReferences">
-        ///     The update references.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="IList" />.
-        /// </returns>
-        private IList<IStructureReference> UpdateRelatedStructures(
-            IList<IStructureReference> sRefList, 
+        /// <param name="references">The references.</param>
+        /// <param name="updateReferences">The update references.</param>
+        private static void UpdateRelatedStructures(
+            ICollection<IStructureReference> references, 
             IDictionary<IStructureReference, IStructureReference> updateReferences)
         {
             IList<IStructureReference> newReferences = new List<IStructureReference>();
-            if (sRefList != null)
+            if (references != null)
             {
-                foreach (IStructureReference currentSRef in sRefList)
+                foreach (IStructureReference currentSRef in references)
                 {
                     IStructureReference updatedRef = updateReferences[currentSRef];
                     if (updatedRef != null)
@@ -93,9 +79,10 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
                         newReferences.Add(currentSRef);
                     }
                 }
-            }
 
-            return newReferences;
+                references.Clear();
+                references.AddAll(newReferences);
+            }
         }
 
         /// <summary>
@@ -116,10 +103,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
                 foreach (IReportingCategoryMutableObject reportingCategory in reportingCategories)
                 {
                     this.UpdateReportingCategories(reportingCategory.Items, updateReferences);
-                    reportingCategory.ProvisioningMetadata =
-                        this.UpdateRelatedStructures(reportingCategory.ProvisioningMetadata, updateReferences);
-                    reportingCategory.StructuralMetadata =
-                        this.UpdateRelatedStructures(reportingCategory.StructuralMetadata, updateReferences);
+                    UpdateRelatedStructures(reportingCategory.ProvisioningMetadata, updateReferences);
+                    UpdateRelatedStructures(reportingCategory.StructuralMetadata, updateReferences);
                 }
             }
         }

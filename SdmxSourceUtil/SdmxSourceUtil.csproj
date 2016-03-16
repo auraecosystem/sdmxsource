@@ -24,6 +24,7 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <DocumentationFile>bin\Debug\SdmxSourceUtil.XML</DocumentationFile>
+    <CodeAnalysisRuleSet>..\codeanalysis.sdmxsource.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -99,7 +100,6 @@
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Reference\MaintainableRefObjectImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\Reference\StructureReferenceImpl.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\SDMXObjectUtil.cs" />
-    <Compile Include="Sdmxsource\Sdmx\Util\Objects\SuperObject.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\SuperObjectRefUtil.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\UrnUtil.cs" />
     <Compile Include="Sdmxsource\Sdmx\Util\Objects\ValidationUtil.cs" />

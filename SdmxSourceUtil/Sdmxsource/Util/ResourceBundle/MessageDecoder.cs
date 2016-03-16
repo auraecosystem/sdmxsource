@@ -161,8 +161,7 @@ namespace Org.Sdmxsource.Util.ResourceBundle
                         return string.Format(format, args);
                     }
 
-                    return messageCode + " - "
-                           + string.Join(" - ", args.Where(o => o != null).Select(o => o.ToString()));
+                    return messageCode + " - " + string.Join(" - ", args.Where(o => o != null).Select(o => o.ToString()));
                 }
 
                 if (format != null)
@@ -174,38 +173,41 @@ namespace Org.Sdmxsource.Util.ResourceBundle
             }
             catch (FormatException th)
             {
-                _log.ErrorFormat(
-                    CultureInfo.InvariantCulture, 
-                    "{0} - {1} - {2} - {3}", 
-                    messageCode, 
-                    format, 
-                    locale, 
-                    args);
+                _log.ErrorFormat(CultureInfo.InvariantCulture, "{0} - {1} - {2} - {3}", messageCode, format, locale, args);
                 _log.Error("While ResolveMessage", th);
                 return string.Format("{0} - {1}", messageCode, format ?? string.Empty);
             }
-            catch (Exception th)
+            catch (CultureNotFoundException th)
             {
-                _log.ErrorFormat(
-                    CultureInfo.InvariantCulture, 
-                    "{0} - {1} - {2} - {3}", 
-                    messageCode, 
-                    format, 
-                    locale, 
-                    args);
-                _log.Error("While ResolveMessage", th);
-                return messageCode;
+                _log.ErrorFormat("Unable to find culture {0}", th.InvalidCultureName);
+                return HandleException(messageCode, locale, args, format, th);
+            }
+            catch (MissingManifestResourceException th)
+            {
+                _log.Error("Missing Manifest. Please consult https://msdn.microsoft.com/query/dev12.query?appId=Dev12IDEF1&l=EN-US&k=k%28System.Resources.ResourceManager%29;k%28TargetFrameworkMoniker-.NETFramework#exception");
+                return HandleException(messageCode, locale, args, format, th);
+            }
+            catch (MissingSatelliteAssemblyException th)
+            {
+                _log.Error("Missing Manifest. Please consult https://msdn.microsoft.com/query/dev12.query?appId=Dev12IDEF1&l=EN-US&k=k%28System.Resources.ResourceManager%29;k%28TargetFrameworkMoniker-.NETFramework#exception");
+                return HandleException(messageCode, locale, args, format, th);
             }
         }
 
         /// <summary>
-        ///     Add new basenames in the basename list
+        /// Handles the exception.
         /// </summary>
-        /// <param name="basenames">
-        ///     The base names
-        /// </param>
-        public void SetBasenames(ISet<string> basenames)
+        /// <param name="messageCode">The message code.</param>
+        /// <param name="locale">The locale.</param>
+        /// <param name="args">The arguments.</param>
+        /// <param name="format">The format.</param>
+        /// <param name="th">The th.</param>
+        /// <returns>The <see cref="System.String"/>.</returns>
+        private static string HandleException(string messageCode, CultureInfo locale, object[] args, string format, Exception th)
         {
+            _log.ErrorFormat(CultureInfo.InvariantCulture, "{0} - {1} - {2} - {3}", messageCode, format, locale, args);
+            _log.Error("While ResolveMessage", th);
+            return messageCode;
         }
 
         /// <summary>

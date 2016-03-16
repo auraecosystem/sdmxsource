@@ -43,7 +43,7 @@ namespace Org.Sdmxsource.XmlHelper
     /// <summary>
     ///     The xml parser.
     /// </summary>
-    public class XMLParser
+    public static class XMLParser
     {
         /// <summary>
         ///     The log.
@@ -83,14 +83,12 @@ namespace Org.Sdmxsource.XmlHelper
         }
 
         /// <summary>
-        ///     Sets a value indicating whether enable validation.
+        /// Sets a value indicating whether enable validation.
         /// </summary>
-        public bool EnableValidation
+        /// <param name="value">if set to <c>true</c> validation is enabled (default); otherwise disable.</param>
+        public static void ChangeValidationState(bool value)
         {
-            set
-            {
-                _enableValidation = value;
-            }
+            _enableValidation = value;
         }
 
         /// <summary>
@@ -154,6 +152,7 @@ namespace Org.Sdmxsource.XmlHelper
         /// <param name="schemaVersion">
         ///     The schema version.
         /// </param>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
         public static void ValidateXml(Stream sourceData, SdmxSchemaEnumType schemaVersion)
         {
             XmlReaderSettings settings = GetSdmxXmlReaderSettings(schemaVersion);
@@ -176,140 +175,16 @@ namespace Org.Sdmxsource.XmlHelper
         /// <param name="schemaVersion">
         ///     The schema version.
         /// </param>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="sourceData"/> is <see langword="null" />.</exception>
         public static void ValidateXml(IReadableDataLocation sourceData, SdmxSchemaEnumType schemaVersion)
         {
-            ValidateXml(sourceData.InputStream, schemaVersion);
-        }
-
-        /// <summary>
-        ///     Validates the XML against the schema version.  Throws a validation exception if any schema errors are found.
-        ///     <p />
-        ///     <b>NOTE :</b>In order for this method to work, the schema location must be set, and be accessible via a uri.
-        /// </summary>
-        /// <param name="sourceData">
-        ///     The source Data.
-        /// </param>
-        /// <param name="schemaVersion">
-        ///     - the schema version to validate against
-        /// </param>
-        /// <param name="extraLocations">
-        ///     - any extra schemas required for validation
-        /// </param>
-        /// <exception cref="SdmxSyntaxException">
-        ///     Throws Validation Exception
-        /// </exception>
-        public static void ValidateXml(
-            IReadableDataLocation sourceData, 
-            SdmxSchemaEnumType schemaVersion, 
-            params IReadableDataLocation[] extraLocations)
-        {
-            ValidateXml(sourceData.InputStream, schemaVersion, extraLocations);
-        }
-
-        /// <summary>
-        ///     The validate xml.
-        /// </summary>
-        /// <param name="xml">
-        ///     The xml.
-        /// </param>
-        /// <param name="schemaVersion">
-        ///     The schema version.
-        /// </param>
-        /// <param name="extraLocations">
-        ///     The extra locations.
-        /// </param>
-        /// <exception cref="NotImplementedException">
-        ///     Throws NotImplementedException
-        /// </exception>
-        public static void ValidateXml(
-            Stream xml, 
-            SdmxSchemaEnumType schemaVersion, 
-            params IReadableDataLocation[] extraLocations)
-        {
-            throw new NotImplementedException("Not implememented. Not used in SDMX-RI");
-
-            ////LoggingUtil.Debug(_log, "Validate XML Enabled :" + _enableValidation);
-            ////if (!enableValidation) {
-            ////  LoggingUtil.Warn(_log, "Validation disabled");
-            ////  return;
-            ////}
-            ////if (!_schemaLocations.ContainsKey(schemaVersion)) {
-            ////  throw new ArgumentException(
-            ////          "Schema location has not been set for schema : "
-            ////                  + schemaVersion);
-            ////}
-            ////
-            ////if(extraLocations == null) {
-            ////    Uri schema = _schemaLocations[schemaVersion];
-            ////    ValidateXML(xml, schema, schemaURI);
-            ////} else {
-            ////    ValidateXML(xml, _schemaLocations[schemaVersion]);
-            ////}
-        }
-
-        /// <summary>
-        ///     The validate xml.
-        /// </summary>
-        /// <param name="xmlLocation">
-        ///     The xml location.
-        /// </param>
-        /// <param name="schemaLocation">
-        ///     The schema location.
-        /// </param>
-        /// <exception cref="NotImplementedException">
-        ///     Throws NotImplementedException
-        /// </exception>
-        public static void ValidateXml(Stream xmlLocation, params IReadableDataLocation[] schemaLocation)
-        {
-            _log.Debug("Validate XML Enabled :" + _enableValidation);
-            if (!_enableValidation)
+            if (sourceData == null)
             {
-                _log.Warn("Validation disabled");
-                return;
+                throw new ArgumentNullException("sourceData");
             }
 
-            ////if (log.IsDebugEnabled) {
-            ////  log.Debug("Validate XML : " + xmlLocation.ToString()
-            ////          + " against schema in location(s):");
-            ////  for (int i = 0; i < schemaLocation.Length; i++) {
-            ////      log.Debug(schemaLocation[i].ToString());
-            ////  }
-            ////}
-            throw new NotImplementedException("Not implememented. Not used in SDMX-RI");
-
-            ////try {
-            ////SchemaFactory schemaFactory = Javax.Xml.Validation.SchemaFactory
-            ////      .NewInstance("http://www.w3.org/2001/XMLSchema");
-
-            ////Source[] schemaSource = new Source[schemaLocation.Length];
-            ////for (int i_0 = 0; i_0 < schemaLocation.Length; i_0++) {
-            ////  schemaSource[i_0] = new XmlReader(schemaLocation[i_0].ToString());
-            ////}
-            ////Schema schema = schemaFactory.NewSchema(schemaSource);
-            ////Validator schemaValidator = schema.NewValidator();
-
-            ////XMLParser.ErrorHandler  eh = new XMLParser.ErrorHandler ();
-            ////schemaValidator.SetErrorHandler(eh);
-
-            ////XmlReader source = XmlReader.Create(xmlLocation);
-            ////schemaValidator.Validate(source);
-            ////if (eh.Errors.Count > 0) {
-            ////  // Create a "report" for all of the errors that occurred
-            ////  StringBuilder buffer = new StringBuilder();
-            ////  /* foreach */
-            ////  foreach (SAXParseException ex in eh.Errors) {
-            ////      String message = ex.Message + "line/column: "
-            ////              + ex.GetLineNumber() + "/" + ex.GetColumnNumber();
-            ////      buffer.Append(message);
-            ////      buffer.Append(System.Console.GetProperties().GetProperty(
-            ////              "line.separator"));
-            ////  }
-
-            ////  throw new SdmxSemmanticException(buffer.ToString());
-            ////}
-            ////} catch (Exception th) {
-            ////  throw new SchemaValidationException(th.Message);
-            ////}
+            ValidateXml(sourceData.InputStream, schemaVersion);
         }
 
         /// <summary>

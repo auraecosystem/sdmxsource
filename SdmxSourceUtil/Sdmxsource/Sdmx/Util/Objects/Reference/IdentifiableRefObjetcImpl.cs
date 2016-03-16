@@ -110,11 +110,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <param name="targetStructureEnumType">
         ///     The target structure enum type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="idArr"/> is <see langword="null" />.</exception>
         public IdentifiableRefObjetcImpl(
             IStructureReference maintainableParent, 
             IList<string> idArr, 
             SdmxStructureType targetStructureEnumType)
         {
+            if (idArr == null)
+            {
+                throw new ArgumentNullException("idArr");
+            }
+
             this._structureEnumType = SetStructureType(targetStructureEnumType, 0);
             this._maintainableParent = maintainableParent;
 
@@ -298,8 +304,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <returns>
         ///     The <see cref="IIdentifiableObject" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="reference"/> is <see langword="null" />.</exception>
         public IIdentifiableObject GetMatch(IIdentifiableObject reference)
         {
+            if (reference == null)
+            {
+                throw new ArgumentNullException("reference");
+            }
+
             if (this._structureEnumType != reference.StructureType)
             {
                 return null;

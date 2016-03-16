@@ -87,8 +87,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <returns>
         ///     The concepts of all the dimensions and attributes that are not attached at the observation level.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dataStructureObject"/> is <see langword="null" />.</exception>
         public static IList<string> GetGroupAttribtueConcepts(IDataStructureObject dataStructureObject)
         {
+            if (dataStructureObject == null)
+            {
+                throw new ArgumentNullException("dataStructureObject");
+            }
+
             IList<string> keyConcepts = new List<string>();
             foreach (IAttributeObject currentBean in dataStructureObject.GroupAttributes)
             {
@@ -107,8 +113,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <returns>
         ///     The group id, along with a list of concepts that belong to the group key.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dataStructureObject"/> is <see langword="null" />.</exception>
         public static IDictionary<string, IList<string>> GetGroupConcepts(IDataStructureObject dataStructureObject)
         {
+            if (dataStructureObject == null)
+            {
+                throw new ArgumentNullException("dataStructureObject");
+            }
+
             IDictionary<string, IList<string>> returnMap = new Dictionary<string, IList<string>>();
             if (dataStructureObject.Groups != null)
             {
@@ -130,8 +142,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <returns>
         ///     The measure concept.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dataStructureObject"/> is <see langword="null" />.</exception>
         public static string GetMeasureConcept(IDataStructureObject dataStructureObject)
         {
+            if (dataStructureObject == null)
+            {
+                throw new ArgumentNullException("dataStructureObject");
+            }
+
             return dataStructureObject.PrimaryMeasure.Id;
         }
 
@@ -147,8 +165,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <returns>
         ///     The observation concepts.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dataStructureObject"/> is <see langword="null" />.</exception>
         public static IList<string> GetObservationConcepts(IDataStructureObject dataStructureObject)
         {
+            if (dataStructureObject == null)
+            {
+                throw new ArgumentNullException("dataStructureObject");
+            }
+
             IList<string> obsConcepts = new List<string>();
             obsConcepts.Add(GetMeasureConcept(dataStructureObject));
             if (dataStructureObject.Attributes != null)
@@ -183,8 +207,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <returns>
         ///     The concept id's.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dataStructureObject"/> is <see langword="null" />.</exception>
         public static IList<string> GetSeriesAndGroupAttributeConcepts(IDataStructureObject dataStructureObject)
         {
+            if (dataStructureObject == null)
+            {
+                throw new ArgumentNullException("dataStructureObject");
+            }
+
             IList<string> attributeConcepts = new List<string>();
             if (dataStructureObject.DimensionGroupAttributes != null)
             {
@@ -214,8 +244,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <returns>
         ///     The concepts of all the dimensions and attributes that are not attached at the observation level.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dataStructureObject"/> is <see langword="null" />.</exception>
         public static IList<string> GetSeriesAttribtueConcepts(IDataStructureObject dataStructureObject)
         {
+            if (dataStructureObject == null)
+            {
+                throw new ArgumentNullException("dataStructureObject");
+            }
+
             IList<string> keyConcepts = new List<string>();
 
             foreach (IAttributeObject currentBean in dataStructureObject.DimensionGroupAttributes)
@@ -235,8 +271,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <returns>
         ///     The series key concepts.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dataStructureObject"/> is <see langword="null" />.</exception>
         public static IList<string> GetSeriesKeyConcepts(IDataStructureObject dataStructureObject)
         {
+            if (dataStructureObject == null)
+            {
+                throw new ArgumentNullException("dataStructureObject");
+            }
+
             IList<string> keyConcepts = new List<string>();
             foreach (IDimension currentDimension in
                 dataStructureObject.GetDimensions(
@@ -258,8 +300,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <returns>
         ///     The time concept.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="dataStructureObject"/> is <see langword="null" />.</exception>
         public static string GetTimeConcept(IDataStructureObject dataStructureObject)
         {
+            if (dataStructureObject == null)
+            {
+                throw new ArgumentNullException("dataStructureObject");
+            }
+
             if (dataStructureObject.TimeDimension != null)
             {
                 return dataStructureObject.TimeDimension.ConceptRef.ChildReference.Id;

@@ -37,8 +37,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <summary>
         ///     The update references.
         /// </summary>
-        /// <param name="maintianable">
-        ///     The maintianable.
+        /// <param name="maintainable">
+        ///     The maintainable.
         /// </param>
         /// <param name="updateReferences">
         ///     The update references.
@@ -50,11 +50,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         ///     The <see cref="IProcessObject" />.
         /// </returns>
         public IProcessObject UpdateReferences(
-            IProcessObject maintianable, 
+            IProcessObject maintainable, 
             IDictionary<IStructureReference, IStructureReference> updateReferences, 
             string newVersionNumber)
         {
-            IProcessMutableObject processMutableBean = maintianable.MutableInstance;
+            IProcessMutableObject processMutableBean = maintainable.MutableInstance;
             processMutableBean.Version = newVersionNumber;
             this.UpdateProcessSteps(processMutableBean.ProcessSteps, updateReferences);
             return processMutableBean.ImmutableInstance;

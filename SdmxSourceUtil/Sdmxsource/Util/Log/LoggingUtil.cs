@@ -29,7 +29,7 @@ namespace Org.Sdmxsource.Util.Log
     ///     The logging util.
     /// </summary>
     /// TODO remove this as direct use of log4net is better.
-    public class LoggingUtil
+    public static class LoggingUtil
     {
         /// <summary>
         ///     The debug.

@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
     /// <summary>
     ///     The validation util.
     /// </summary>
-    public class ValidationUtil
+    public static class ValidationUtil
     {
         /// <summary>
         ///     The _id pattern.

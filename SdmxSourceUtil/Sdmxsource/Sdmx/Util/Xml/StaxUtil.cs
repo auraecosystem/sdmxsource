@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
     /// <summary>
     ///     The stax util.
     /// </summary>
-    public class StaxUtil
+    public static class StaxUtil
     {
         /// <summary>
         ///     The xml ns.
@@ -375,8 +375,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
         /// <returns>
         ///     The <see cref="bool" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="parser"/> is <see langword="null" />.</exception>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
         public static bool JumpToNode(XmlReader parser, string findNodeName, string doNotProcessPastNodeName)
         {
+            if (parser == null)
+            {
+                throw new ArgumentNullException("parser");
+            }
+
             while (parser.Read())
             {
                 string nodeName;
@@ -418,9 +425,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
         ///     The <see cref="string" />.
         /// </returns>
         /// <exception cref="XmlException">The XML was not well-formed, or an error occurred while parsing the XML.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="parser"/> is <see langword="null" />.</exception>
         [Obsolete("This just calls XmlReader.ReadOuterXml(). Use XmlReader.ReadOuterXml() instead.")]
         public static string ParseString(XmlReader parser)
         {
+            if (parser == null)
+            {
+                throw new ArgumentNullException("parser");
+            }
+
             return parser.ReadOuterXml();
         }
 
@@ -431,9 +444,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
         /// <param name="parser">
         ///     The Xml Reader
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="parser"/> is <see langword="null" />.</exception>
         [Obsolete("This just calls XmlReader.Skip(). Use XmlReader.Skip() instead.")]
         public static void SkipNode(XmlReader parser)
         {
+            if (parser == null)
+            {
+                throw new ArgumentNullException("parser");
+            }
+
             parser.Skip();
         }
 
@@ -449,8 +468,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
         /// <returns>
         ///     The <see cref="bool" />.
         /// </returns>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="parser"/> is <see langword="null" />.</exception>
         public static bool SkipToEndNode(XmlReader parser, string nodeName)
         {
+            if (parser == null)
+            {
+                throw new ArgumentNullException("parser");
+            }
+
             while (parser.Read())
             {
                 switch (parser.NodeType)
@@ -490,8 +516,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
         /// <returns>
         ///     True if the <paramref name="nodeName" /> was found; otherwise false
         /// </returns>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="parser"/> is <see langword="null" />.</exception>
         public static bool SkipToNode(XmlReader parser, string nodeName)
         {
+            if (parser == null)
+            {
+                throw new ArgumentNullException("parser");
+            }
+
             while (parser.Read())
             {
                 switch (parser.NodeType)
@@ -521,8 +554,24 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
         /// <param name="senderId">
         ///     The sender id.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="writer"/> is <see langword="null" />.</exception>
         public static void WriteHeader(XmlWriter writer, string id, string senderId)
         {
+            if (writer == null)
+            {
+                throw new ArgumentNullException("writer");
+            }
+
+            if (id == null)
+            {
+                throw new ArgumentNullException("id");
+            }
+
+            if (senderId == null)
+            {
+                throw new ArgumentNullException("senderId");
+            }
+
             writer.WriteStartElement("Header");
 
             // WRITE ID

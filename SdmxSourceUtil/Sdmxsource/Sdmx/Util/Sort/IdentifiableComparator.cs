@@ -46,6 +46,21 @@ namespace Org.Sdmxsource.Sdmx.Util.Sort
         /// <param name="y">The second IIdentifiableObject to compare.</param>
         public int Compare(IIdentifiableObject x, IIdentifiableObject y)
         {
+            if (x == null && y == null)
+            {
+                return 0;
+            }
+
+            if (x == null)
+            {
+                return -1;
+            }
+
+            if (y == null)
+            {
+                return 1;
+            }
+
             string id1 = x.Id;
             string id2 = y.Id;
 

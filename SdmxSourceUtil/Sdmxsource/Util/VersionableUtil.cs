@@ -73,8 +73,14 @@ namespace Org.Sdmxsource.Util
         /// <returns>
         ///     The <see cref="string" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="version"/> is <see langword="null" />.</exception>
         public static string IncrementVersion(string version, bool majorIncrement)
         {
+            if (version == null)
+            {
+                throw new ArgumentNullException("version");
+            }
+
             string[] itemsV1 = version.Split(new[] { '.' }, StringSplitOptions.RemoveEmptyEntries);
             int majorVersion = int.Parse(itemsV1[0]);
             if (majorIncrement)

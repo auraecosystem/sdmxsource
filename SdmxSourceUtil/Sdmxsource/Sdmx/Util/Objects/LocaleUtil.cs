@@ -94,8 +94,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <exception cref="ArgumentException">
         ///     Throws ArgumentException
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="localToStringMap"/> is <see langword="null" />.</exception>
         public static string GetStringByDefaultLocale(IDictionary<CultureInfo, string> localToStringMap)
         {
+            if (localToStringMap == null)
+            {
+                throw new ArgumentNullException("localToStringMap");
+            }
+
             if (!ObjectUtil.ValidCollection(DefaultLocales))
             {
                 throw new ArgumentException("No Default Locale found");

@@ -194,7 +194,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         ///     The <see cref="IIdentifiableObject" /> to reference
         /// </param>
         public StructureReferenceImpl(IIdentifiableObject identifiable)
-            : this(identifiable.Urn)
+            : this(identifiable != null ? identifiable.Urn : null)
         {
         }
 
@@ -210,11 +210,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <param name="identfiableIds">
         ///     The identifiable ids.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="parentMaint"/> is <see langword="null" />.</exception>
         public StructureReferenceImpl(
             IMaintainableObject parentMaint, 
             SdmxStructureType targetStructure, 
             IList<string> identfiableIds)
         {
+            if (parentMaint == null)
+            {
+                throw new ArgumentNullException("parentMaint");
+            }
+
             this.SetInformationFromList(
                 parentMaint.AgencyId, 
                 parentMaint.Id, 
@@ -251,6 +257,27 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             this._hashcode = -1;
             this.SetInformationFromList(agencyId, maintainableId, version, targetStructureEnum, identfiableIds);
         }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StructureReferenceImpl"/> class.
+        /// this constructor creates a copy of the structure reference
+        /// </summary>
+        /// <param name="structureReference">The structure reference.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="structureReference"/> is <see langword="null" />.</exception>
+        public StructureReferenceImpl(IStructureReference structureReference)
+        {
+            if (structureReference == null)
+            {
+                throw new ArgumentNullException("structureReference");
+            }
+            this._hashcode = -1;
+            this.SetInformationFromList(
+                structureReference.MaintainableReference.AgencyId,
+                structureReference.MaintainableReference.MaintainableId,
+                structureReference.MaintainableReference.Version,
+                structureReference.TargetReference,
+                structureReference.IdentifiableIds);
+        } 
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="StructureReferenceImpl" /> class.
@@ -429,7 +456,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <summary>
         ///     Gets the maintainable reference.
         /// </summary>
-        public virtual IMaintainableRefObject MaintainableReference
+        public IMaintainableRefObject MaintainableReference
         {
             get
             {
@@ -440,6 +467,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <summary>
         ///     Gets or sets the maintainable structure type.
         /// </summary>
+        /// <exception cref="ArgumentNullException" accessor="set"><paramref name="value"/> is <see langword="null" />.</exception>
         public virtual SdmxStructureType MaintainableStructureEnumType
         {
             get
@@ -449,27 +477,31 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 
             set
             {
-                this._structureEnumType = value;
-
-                if (!value.IsIdentifiable)
+                if (value != null)
                 {
-                    throw new SdmxException(
-                        "Can not set maintainable structure type to '" + value
-                        + "' as it is not identifiable or maintainable ");
-                }
-
-                if (value != null && !value.IsMaintainable)
-                {
-                    SdmxStructureType targetStructureEnum = value;
-                    while (true)
+                    this._structureEnumType = value;
+                    if (!value.IsIdentifiable)
                     {
-                        targetStructureEnum = targetStructureEnum.ParentStructureType;
-                        if (targetStructureEnum.IsMaintainable)
+                        throw new SdmxException("Can not set maintainable structure type to '" + value + "' as it is not identifiable or maintainable ");
+                    }
+
+                    if (!value.IsMaintainable)
+                    {
+                        SdmxStructureType targetStructureEnum = value;
+                        while (true)
                         {
-                            this._structureEnumType = targetStructureEnum;
-                            break;
+                            targetStructureEnum = targetStructureEnum.ParentStructureType;
+                            if (targetStructureEnum.IsMaintainable)
+                            {
+                                this._structureEnumType = targetStructureEnum;
+                                break;
+                            }
                         }
                     }
+                }
+                else
+                {
+                    throw new ArgumentNullException("value");
                 }
             }
         }
@@ -494,7 +526,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <summary>
         ///     Gets the target reference.
         /// </summary>
-        public virtual SdmxStructureType TargetReference
+        public SdmxStructureType TargetReference
         {
             get
             {
@@ -676,8 +708,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <returns>
         ///     The <see cref="IIdentifiableObject" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainableObject"/> is <see langword="null" />.</exception>
         public virtual IIdentifiableObject GetMatch(IMaintainableObject maintainableObject)
         {
+            if (maintainableObject == null)
+            {
+                throw new ArgumentNullException("maintainableObject");
+            }
+
             if (this.MaintainableStructureEnumType == maintainableObject.StructureType)
             {
                 if (ObjectUtil.ValidString(this.AgencyId))

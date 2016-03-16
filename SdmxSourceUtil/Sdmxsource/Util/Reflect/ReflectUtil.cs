@@ -53,8 +53,14 @@ namespace Org.Sdmxsource.Util.Reflect
         ///     Returns a <see cref="ISet{T}" /> of the composite objects from the properties of <paramref name="inputObject" />
         ///     excluding <paramref name="ignoreProperties" />
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="inputObject"/> is <see langword="null" />.</exception>
         public ISet<T> GetCompositeObjects(object inputObject, params PropertyInfo[] ignoreProperties)
         {
+            if (inputObject == null)
+            {
+                throw new ArgumentNullException("inputObject");
+            }
+
             ISet<T> returnSet = new HashSet<T>();
             Type referencedClass = typeof(T);
 

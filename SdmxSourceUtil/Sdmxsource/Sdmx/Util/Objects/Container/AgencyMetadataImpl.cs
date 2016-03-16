@@ -62,8 +62,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="objects">
         ///     The objects.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="objects"/> is <see langword="null" />.</exception>
         public AgencyMetadataImpl(string agencyId, ISdmxObjects objects)
         {
+            if (objects == null)
+            {
+                throw new ArgumentNullException("objects");
+            }
+
             this._structureMap = new Dictionary<SdmxStructureEnumType, int>();
             this._agencyId = agencyId;
             this._structureMap.Add(

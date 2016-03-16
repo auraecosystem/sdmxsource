@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Util.Io
     /// <summary>
     ///     The writeable data location tmp.
     /// </summary>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1063:ImplementIDisposableCorrectly", Justification = "Disposables are added to AddDisposable")]
     public class WriteableDataLocationTmp : ReadableDataLocationTmp, IWriteableDataLocation
     {
         /// <summary>
@@ -38,7 +39,7 @@ namespace Org.Sdmxsource.Util.Io
         public WriteableDataLocationTmp()
             : base(URIUtil.TempUriUtil.GetTempFile())
         {
-            DeleteOnClose = true;
+            this.DeleteOnClose = true;
         }
 
         /// <summary>

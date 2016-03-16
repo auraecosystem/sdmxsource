@@ -72,8 +72,15 @@ namespace Org.Sdmxsource.Util.Xml
         /// </summary>
         /// <param name="sourceData">The source data.</param>
         /// <returns>The root node</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="sourceData"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxSyntaxException">XML exception.</exception>
         public static string GetRootNode(IReadableDataLocation sourceData)
         {
+            if (sourceData == null)
+            {
+                throw new ArgumentNullException("sourceData");
+            }
+
             try
             {
                 var xmlReaderSettings = new XmlReaderSettings
@@ -114,8 +121,14 @@ namespace Org.Sdmxsource.Util.Xml
         /// <returns>
         ///     true if the specified ReadableDataLocation contains valid XML.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="sourceData"/> is <see langword="null" />.</exception>
         public static bool IsXML(IReadableDataLocation sourceData)
         {
+            if (sourceData == null)
+            {
+                throw new ArgumentNullException("sourceData");
+            }
+
             try
             {
                 var settings = new XmlReaderSettings();

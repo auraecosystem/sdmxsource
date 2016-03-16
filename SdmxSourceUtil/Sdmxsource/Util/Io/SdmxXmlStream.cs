@@ -26,9 +26,11 @@ namespace Org.Sdmxsource.Util.Io
     using System;
     using System.Collections.Generic;
     using System.IO;
+    using System.Security;
     using System.Xml;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Util;
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
     using Org.Sdmxsource.XmlHelper;
@@ -42,6 +44,7 @@ namespace Org.Sdmxsource.Util.Io
     ///     A sample implementation in C# of <see cref="SdmxXmlStream" />.
     ///     <code source="..\ReUsingExamples\Structure\ReUsingStructureParsingManagerFast.cs" lang="cs" />
     /// </example>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1063:ImplementIDisposableCorrectly", Justification = "Disposables are added to AddDisposable")]
     public class SdmxXmlStream : BaseReadableDataLocation, IWriteableDataLocation, ISdmxXmlStream
     {
         /// <summary>
@@ -70,11 +73,6 @@ namespace Org.Sdmxsource.Util.Io
         private readonly SdmxSchemaEnumType _sdmxVersion;
 
         /// <summary>
-        ///     The _writer.
-        /// </summary>
-        private readonly XmlWriter _writer;
-
-        /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxXmlStream" /> class.
         /// </summary>
         /// <param name="reader">
@@ -89,6 +87,7 @@ namespace Org.Sdmxsource.Util.Io
         /// <param name="registryType">
         ///     The registry type.
         /// </param>
+        /// <exception cref="ArgumentException">Input not an SDMX-ML file</exception>
         public SdmxXmlStream(
             XmlReader reader, 
             MessageEnumType messageType, 
@@ -109,108 +108,23 @@ namespace Org.Sdmxsource.Util.Io
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxXmlStream" /> class.
         /// </summary>
-        /// <param name="node">
-        ///     The node.
-        /// </param>
-        /// <param name="messageType">
-        ///     The message type.
-        /// </param>
-        /// <param name="sdmxVersion">
-        ///     The schema enum type.
-        /// </param>
-        /// <param name="registryType">
-        ///     The registry type.
-        /// </param>
-        public SdmxXmlStream(
-            XmlNode node, 
-            MessageEnumType messageType, 
-            SdmxSchemaEnumType sdmxVersion, 
-            RegistryMessageEnumType registryType)
-        {
-            if (!SdmxSchema.GetFromEnum(sdmxVersion).IsXmlFormat())
-            {
-                throw new ArgumentException("Input not an SDMX-ML file", "sdmxVersion");
-            }
-
-            this._reader = new XmlNodeReader(node);
-            this.AddDisposable(this._reader);
-            this._messageType = messageType;
-            this._sdmxVersion = sdmxVersion;
-            this._registryType = registryType;
-        }
-
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="SdmxXmlStream" /> class.
-        /// </summary>
-        /// <param name="writer">
-        ///     The writer.
-        /// </param>
-        public SdmxXmlStream(XmlWriter writer)
-        {
-            this._writer = writer;
-        }
-
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="SdmxXmlStream" /> class.
-        /// </summary>
-        /// <param name="writer">
-        ///     The writer.
-        /// </param>
-        /// <param name="prettify">
-        ///     Prettify output.
-        /// </param>
-        public SdmxXmlStream(IWriteableDataLocation writer, bool prettify)
-        {
-            var xmlStream = writer as ISdmxXmlStream;
-            if (xmlStream != null)
-            {
-                this._writer = xmlStream.Writer;
-            }
-            else
-            {
-                var settings = new XmlWriterSettings();
-                if (prettify)
-                {
-                    settings.Indent = true;
-                    settings.NamespaceHandling = NamespaceHandling.OmitDuplicates;
-                }
-
-                this._writer = XmlWriter.Create(writer.OutputStream);
-                this.AddDisposable(this._writer);
-            }
-        }
-
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="SdmxXmlStream" /> class.
-        /// </summary>
-        /// <param name="writer">
-        ///     The writer.
-        /// </param>
-        /// <param name="prettify">Prettify output</param>
-        public SdmxXmlStream(Stream writer, bool prettify)
-        {
-            var settings = new XmlWriterSettings();
-            if (prettify)
-            {
-                settings.Indent = true;
-                settings.NamespaceHandling = NamespaceHandling.OmitDuplicates;
-            }
-
-            this._writer = XmlWriter.Create(writer);
-            this.AddDisposable(this._writer);
-        }
-
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="SdmxXmlStream" /> class.
-        /// </summary>
         /// <param name="readableDataLocation">
         ///     The readable data location.
         /// </param>
         /// <exception cref="ArgumentException">
         ///     Input not an SDMX-ML file
         /// </exception>
+        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="readableDataLocation"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxSyntaxException">Can not get Scheme Version from SDMX message.  Unable to determine structure type from Namespaces- please ensure this is a valid SDMX document</exception>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
         public SdmxXmlStream(IReadableDataLocation readableDataLocation)
         {
+            if (readableDataLocation == null)
+            {
+                throw new ArgumentNullException("readableDataLocation");
+            }
+
             var xmlStream = readableDataLocation as ISdmxXmlStream;
             if (xmlStream != null)
             {
@@ -250,17 +164,6 @@ namespace Org.Sdmxsource.Util.Io
             get
             {
                 return this._reader != null;
-            }
-        }
-
-        /// <summary>
-        ///     Gets a value indicating whether has writer.
-        /// </summary>
-        public bool HasWriter
-        {
-            get
-            {
-                return this._writer != null;
             }
         }
 
@@ -335,34 +238,12 @@ namespace Org.Sdmxsource.Util.Io
         }
 
         /// <summary>
-        ///     Gets the writer.
-        /// </summary>
-        public XmlWriter Writer
-        {
-            get
-            {
-                return this._writer;
-            }
-        }
-
-        /// <summary>
-        ///     Gets the input stream.
-        /// </summary>
-        Stream IReadableDataLocation.InputStream
-        {
-            get
-            {
-                return this.InputStream;
-            }
-        }
-
-        /// <summary>
         ///     Gets the output stream.
         /// </summary>
         /// <exception cref="NotSupportedException">
         ///     This implementation does not support a re-Readable Stream. Use Writer instead.
         /// </exception>
-        Stream IWriteableDataLocation.OutputStream
+        public Stream OutputStream
         {
             get
             {

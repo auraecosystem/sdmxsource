@@ -202,7 +202,8 @@ namespace Org.Sdmxsource.Util.Model.Impl
             {
                 this.errorMessagesAsByteArray = value;
 
-                if (this.errorMessagesAsByteArray.Count > 0)
+                var messagesAsByteArray = this.errorMessagesAsByteArray;
+                if (messagesAsByteArray != null && messagesAsByteArray.Count > 0)
                 {
                     // TODO errorMessage = su.DeSerializeChunkedByteArray(value);
                 }
@@ -261,16 +262,18 @@ namespace Org.Sdmxsource.Util.Model.Impl
         }
 
         /// <summary>
-        ///     The build.
+        /// Builds the <see cref="ErrorReport"/> specified <paramref name="msg"/>
         /// </summary>
-        /// <param name="msg">
-        ///     The msgs.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="ErrorReport" />.
-        /// </returns>
+        /// <param name="msg">The message.</param>
+        /// <returns>The <see cref="ErrorReport" />.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="msg" /> is <see langword="null" />.</exception>
         public static ErrorReport Build(IList<string> msg)
         {
+            if (msg == null)
+            {
+                throw new ArgumentNullException("msg");
+            }
+
             var report = new ErrorReport();
 
             foreach (string currentMsg in msg)

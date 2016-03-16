@@ -46,6 +46,21 @@ namespace Org.Sdmxsource.Sdmx.Util.Sort
         /// <param name="y">The second INameableObject to compare.</param>
         public int Compare(INameableObject x, INameableObject y)
         {
+            if (ReferenceEquals(x, y))
+            {
+                return 0;
+            }
+
+            if (x == null)
+            {
+                return -1;
+            }
+
+            if (y == null)
+            {
+                return 1;
+            }
+
             string id1 = x.Id;
             string id2 = y.Id;
 

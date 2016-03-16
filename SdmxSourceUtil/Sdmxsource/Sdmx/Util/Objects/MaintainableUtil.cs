@@ -46,9 +46,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// </summary>
         /// <param name="maintianables">The maintianables.</param>
         /// <returns>The maintainables objects</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="maintianables"/> is <see langword="null" />.</exception>
         public static ISet<IMaintainableObject> FilterCollectionGetLatest(
             ICollection<IMaintainableObject> maintianables)
         {
+            if (maintianables == null)
+            {
+                throw new ArgumentNullException("maintianables");
+            }
+
             IDictionary<string, IMaintainableObject> resultMap = new Dictionary<string, IMaintainableObject>();
             bool filteredResponse = false;
             foreach (IMaintainableObject currentMaint in maintianables)
@@ -92,14 +98,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <param name="populateCollection"> The populate Collection. </param>
         /// <param name="maintianables"> Collection of maintainable objects </param>
         /// <param name="structureReference"> The structure Reference. </param>
+        /// <exception cref="ArgumentNullException"><paramref name="populateCollection"/> is <see langword="null" />.</exception>
         public static void FindMatches<TMaint>(
             ICollection<IMaintainableObject> populateCollection, 
             ICollection<TMaint> maintianables, 
             IStructureReference structureReference) where TMaint : IMaintainableObject
         {
-            if (structureReference == null)
+            if (populateCollection == null)
             {
-                throw new ArgumentNullException("structureReference");
+                throw new ArgumentNullException("populateCollection");
             }
 
             if (maintianables != null)
@@ -223,11 +230,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <typeparam name="TMaint"> Generic type param </typeparam>
         /// <returns> The <see cref="IMaintainableObject" /> . </returns>
         /// <exception cref="ArgumentException">Throws ArgumentException</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="Can not resolve reference, more then one bean supplied and no reference parameters passed in"/> is <see langword="null" />.</exception>
         public static IMaintainableObject ResolveReference<TMaint>(
             ICollection<TMaint> maintainables, 
             IMaintainableRefObject maintainableRef) where TMaint : IMaintainableObject
         {
-            if (!ObjectUtil.ValidCollection(maintainables))
+            if (maintainables == null || maintainables.Count == 0)
             {
                 return null;
             }
@@ -239,25 +247,18 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
                     return maintainables.GetEnumerator().Current;
                 }
 
-                throw new ArgumentNullException(
-                    "Can not resolve reference, more then one bean supplied and no reference parameters passed in");
+                throw new ArgumentNullException("maintainableRef", "Can not resolve reference, more then one bean supplied and no reference parameters passed in");
             }
 
-            if (maintainables != null)
+            foreach (TMaint currentMaintainable in maintainables)
             {
-                foreach (TMaint currentMaintainable in maintainables)
+                if (maintainableRef.AgencyId == null || currentMaintainable.AgencyId.Equals(maintainableRef.AgencyId))
                 {
-                    if (maintainableRef.AgencyId == null
-                        || currentMaintainable.AgencyId.Equals(maintainableRef.AgencyId))
+                    if (maintainableRef.MaintainableId == null || currentMaintainable.Id.Equals(maintainableRef.MaintainableId))
                     {
-                        if (maintainableRef.MaintainableId == null
-                            || currentMaintainable.Id.Equals(maintainableRef.MaintainableId))
+                        if (maintainableRef.Version == null || currentMaintainable.Version.Equals(maintainableRef.Version))
                         {
-                            if (maintainableRef.Version == null
-                                || currentMaintainable.Version.Equals(maintainableRef.Version))
-                            {
-                                return currentMaintainable;
-                            }
+                            return currentMaintainable;
                         }
                     }
                 }
@@ -272,8 +273,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <param name="superSet"> The super set reference </param>
         /// <param name="subSet"> The sub set reference </param>
         /// <returns> The true if the <paramref name="superSet" /> is a subset of <paramref name="subSet" /> ; otherwise false </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="superSet"/> is <see langword="null" />.</exception>
         public static bool SubsetOf(IMaintainableRefObject superSet, IMaintainableRefObject subSet)
         {
+            if (superSet == null)
+            {
+                throw new ArgumentNullException("superSet");
+            }
+
+            if (subSet == null)
+            {
+                throw new ArgumentNullException("subSet");
+            }
+
             bool match = true;
 
             if (string.IsNullOrWhiteSpace(superSet.AgencyId))
@@ -311,8 +323,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <param name="maintianables"> The maintianables. </param>
         /// <param name="maintainableRef"> The maintainable reference. Null is consindered to be a wild card </param>
         /// <returns> The a subset of <paramref name="maintianables" /> that match <paramref name="maintainableRef" /> </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="maintianables"/> is <see langword="null" />.</exception>
         public ISet<T> FilterCollection(ICollection<T> maintianables, IMaintainableRefObject maintainableRef)
         {
+            if (maintianables == null)
+            {
+                throw new ArgumentNullException("maintianables");
+            }
+
             ISet<T> returnSet = new HashSet<T>();
 
             string agencyId = null;
@@ -354,8 +372,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <returns>
         ///     The a subset of <paramref name="maintainables" /> that match <paramref name="maintainableRef" />
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainables"/> is <see langword="null" />.</exception>
         public ISet<T> FilterCollectionGetLatestOfType(ICollection<T> maintainables)
         {
+            if (maintainables == null)
+            {
+                throw new ArgumentNullException("maintainables");
+            }
+
             IDictionary<string, T> resultMap = new Dictionary<string, T>();
 
             bool filteredResponse = false;

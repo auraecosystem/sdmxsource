@@ -37,8 +37,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <summary>
         ///     The update references.
         /// </summary>
-        /// <param name="maintianable">
-        ///     The maintianable.
+        /// <param name="maintainable">
+        ///     The maintainable.
         /// </param>
         /// <param name="updateReferences">
         ///     The update references.
@@ -50,11 +50,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         ///     The <see cref="ICategorisationObject" />.
         /// </returns>
         public ICategorisationObject UpdateReferences(
-            ICategorisationObject maintianable, 
+            ICategorisationObject maintainable, 
             IDictionary<IStructureReference, IStructureReference> updateReferences, 
             string newVersionNumber)
         {
-            ICategorisationMutableObject categorisationMutable = maintianable.MutableInstance;
+            ICategorisationMutableObject categorisationMutable = maintainable.MutableInstance;
 
             IStructureReference target = updateReferences[categorisationMutable.CategoryReference];
             if (target != null)

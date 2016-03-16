@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Util.Io
     using System;
     using System.IO;
     using System.Net;
+    using System.Security;
 
     using log4net;
 
@@ -95,8 +96,15 @@ namespace Org.Sdmxsource.Util.Io
         /// <returns>
         ///     The <see cref="Uri" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="file"/> is <see langword="null" />.</exception>
+        /// <exception cref="SecurityException">The caller does not have the required permission. </exception>
         public static Uri GetUriFromFile(FileInfo file)
         {
+            if (file == null)
+            {
+                throw new ArgumentNullException("file");
+            }
+
             return new Uri(file.FullName);
         }
 

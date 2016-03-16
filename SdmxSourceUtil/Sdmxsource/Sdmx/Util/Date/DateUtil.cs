@@ -38,7 +38,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
     /// <summary>
     ///     The date util.
     /// </summary>
-    public class DateUtil
+    public static class DateUtil
     {
         /// <summary>
         ///     The XML date pattern string.
@@ -241,8 +241,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         /// <returns>
         ///     The <see cref="IList{String}" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="format"/> is <see langword="null" />.</exception>
         public static IList<string> CreateTimeValues(DateTime dateFrom, DateTime dateTo, TimeFormat format)
         {
+            if (format == null)
+            {
+                throw new ArgumentNullException("format");
+            }
+
             IList<string> returnList = new List<string>();
 
             switch (format.EnumType)

@@ -30,7 +30,7 @@ namespace Org.Sdmxsource.Util.Random
     /// <summary>
     ///     The random util.
     /// </summary>
-    public class RandomUtil
+    public static class RandomUtil
     {
         /// <summary>
         ///     The password set.

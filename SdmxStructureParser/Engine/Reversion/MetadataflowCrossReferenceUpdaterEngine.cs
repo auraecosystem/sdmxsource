@@ -30,16 +30,23 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     /// <summary>
-    ///     TODO: Update summary.
+    /// The default implementation of the <see cref="IMetadataflowCrossReferenceUpdaterEngine"/>
     /// </summary>
     public class MetadataflowCrossReferenceUpdaterEngine : IMetadataflowCrossReferenceUpdaterEngine
     {
+        /// <summary>
+        /// Updates the references.
+        /// </summary>
+        /// <param name="maintainable">The maintainable.</param>
+        /// <param name="updateReferences">The update references.</param>
+        /// <param name="newVersionNumber">The new version number.</param>
+        /// <returns>The <see cref="IMetadataFlow"/>.</returns>
         public IMetadataFlow UpdateReferences(
-            IMetadataFlow maintianable, 
+            IMetadataFlow maintainable, 
             IDictionary<IStructureReference, IStructureReference> updateReferences, 
             string newVersionNumber)
         {
-            IMetadataFlowMutableObject mdf = maintianable.MutableInstance;
+            IMetadataFlowMutableObject mdf = maintainable.MutableInstance;
             mdf.Version = newVersionNumber;
 
             IStructureReference newTarget = updateReferences[mdf.MetadataStructureRef];

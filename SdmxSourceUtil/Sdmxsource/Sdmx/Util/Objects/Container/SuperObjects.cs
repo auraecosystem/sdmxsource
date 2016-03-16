@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
 {
     #region Using directives
 
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -159,17 +160,20 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// </param>
         public SuperObjects(params ISuperObjects[] superObjects)
         {
-            foreach (ISuperObjects currentObjectBase in superObjects)
+            if (superObjects != null)
             {
-                this._categorySchemes.UnionWith(currentObjectBase.CategorySchemes);
-                this._codelists.UnionWith(currentObjectBase.Codelists);
-                this._conceptSchemes.UnionWith(currentObjectBase.ConceptSchemes);
-                this._dataflows.UnionWith(currentObjectBase.Dataflows);
-                this._hcls.UnionWith(currentObjectBase.HierarchicalCodelists);
-                this._dataStructures.UnionWith(currentObjectBase.DataStructures);
-                this._provisionAgreement.UnionWith(currentObjectBase.Provisions);
-                this._processes.UnionWith(currentObjectBase.Processes);
-                this._registrations.UnionWith(currentObjectBase.Registartions);
+                foreach (ISuperObjects currentObjectBase in superObjects)
+                {
+                    this._categorySchemes.UnionWith(currentObjectBase.CategorySchemes);
+                    this._codelists.UnionWith(currentObjectBase.Codelists);
+                    this._conceptSchemes.UnionWith(currentObjectBase.ConceptSchemes);
+                    this._dataflows.UnionWith(currentObjectBase.Dataflows);
+                    this._hcls.UnionWith(currentObjectBase.HierarchicalCodelists);
+                    this._dataStructures.UnionWith(currentObjectBase.DataStructures);
+                    this._provisionAgreement.UnionWith(currentObjectBase.Provisions);
+                    this._processes.UnionWith(currentObjectBase.Processes);
+                    this._registrations.UnionWith(currentObjectBase.Registartions);
+                }
             }
         }
 
@@ -399,8 +403,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <param name="maintainableObject">
         ///     The categorySchemeObject.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="maintainableObject"/> is <see langword="null" />.</exception>
         public void AddMaintainable(IMaintainableSuperObject maintainableObject)
         {
+            if (maintainableObject == null)
+            {
+                throw new ArgumentNullException("maintainableObject");
+            }
+
             switch (maintainableObject.BuiltFrom.StructureType.EnumType)
             {
                 case SdmxStructureEnumType.CategoryScheme:
@@ -489,8 +499,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         ///     Merges the super
         /// </summary>
         /// <param name="superObjects"> objects Base </param>
+        /// <exception cref="ArgumentNullException"><paramref name="superObjects"/> is <see langword="null" />.</exception>
         public void Merge(ISuperObjects superObjects)
         {
+            if (superObjects == null)
+            {
+                throw new ArgumentNullException("superObjects");
+            }
+
             foreach (IMaintainableSuperObject currentObjectBase in superObjects.AllMaintainables)
             {
                 this.AddMaintainable(currentObjectBase);

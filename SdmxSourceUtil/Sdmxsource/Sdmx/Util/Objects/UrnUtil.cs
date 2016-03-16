@@ -39,7 +39,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
     /// <summary>
     ///     The urn util.
     /// </summary>
-    public class UrnUtil
+    public static class UrnUtil
     {
         /// <summary>
         ///     The log.
@@ -260,8 +260,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <exception cref="SdmxSemmanticException">
         ///     Throws SdmxSemmanticException
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="structureEnumType"/> is <see langword="null" />.</exception>
         public static void ValidateURN(string urn, SdmxStructureType structureEnumType)
         {
+            if (urn == null)
+            {
+                throw new ArgumentNullException("urn");
+            }
+
+            if (structureEnumType == null)
+            {
+                throw new ArgumentNullException("structureEnumType");
+            }
+
             string[] splitUrn = SplitUrn(urn);
             if (splitUrn.Length == 0)
             {

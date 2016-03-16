@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
     /// <summary>
     ///     The concept ref util.
     /// </summary>
-    public class ConceptRefUtil
+    public static class ConceptRefUtil
     {
         /// <summary>
         ///     The build concept ref.
@@ -122,8 +122,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validation Exception
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="structureReference"/> is <see langword="null" />.</exception>
         public static string GetConceptId(IStructureReference structureReference)
         {
+            if (structureReference == null)
+            {
+                throw new ArgumentNullException("structureReference");
+            }
+
             if (structureReference.TargetReference.EnumType == SdmxStructureEnumType.Concept)
             {
                 return structureReference.ChildReference.Id;

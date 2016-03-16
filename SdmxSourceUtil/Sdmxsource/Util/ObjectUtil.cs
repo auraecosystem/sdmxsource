@@ -32,7 +32,7 @@ namespace Org.Sdmxsource.Util
     /// <summary>
     ///     Utility class providing helper methods for generic Objects.
     /// </summary>
-    public class ObjectUtil
+    public static class ObjectUtil
     {
         /// <summary>
         ///     Determines whether the specified c1 contains all.
@@ -127,6 +127,11 @@ namespace Org.Sdmxsource.Util
             if (ReferenceEquals(c1, c2))
             {
                 return true;
+            }
+
+            if (c1 == null || c2 == null)
+            {
+                return false;
             }
 
             if (!ContainsAll(c1, c2))

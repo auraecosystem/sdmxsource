@@ -28,7 +28,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects
     /// <summary>
     ///     The sdmx object util.
     /// </summary>
-    public class SdmxObjectUtil
+    public static class SdmxObjectUtil
     {
         /// <summary>
         ///     The _false value.

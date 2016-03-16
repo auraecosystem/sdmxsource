@@ -30,7 +30,7 @@ namespace Org.Sdmxsource.Util.Email
     /// <summary>
     ///     The email validation.
     /// </summary>
-    public class EmailValidation
+    public static class EmailValidation
     {
         /// <summary>
         ///     The e-mail validator

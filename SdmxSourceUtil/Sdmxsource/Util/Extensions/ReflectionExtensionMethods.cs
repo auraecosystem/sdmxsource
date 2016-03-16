@@ -39,8 +39,14 @@ namespace Org.Sdmxsource.Util.Extensions
         /// <param name="type">The type.</param>
         /// <returns>The public properties of <paramref name="type" /></returns>
         /// <remarks>Credit goes to <a href="http://stackoverflow.com/a/2444090">An answer at SO</a></remarks>
+        /// <exception cref="ArgumentNullException"><paramref name="type"/> is <see langword="null" />.</exception>
         public static PropertyInfo[] GetPublicProperties(this Type type)
         {
+            if (type == null)
+            {
+                throw new ArgumentNullException("type");
+            }
+
             if (type.IsInterface)
             {
                 var propertyInfos = new HashSet<PropertyInfo>();

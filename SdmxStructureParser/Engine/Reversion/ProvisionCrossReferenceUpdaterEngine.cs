@@ -37,8 +37,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <summary>
         ///     The update references.
         /// </summary>
-        /// <param name="maintianable">
-        ///     The maintianable.
+        /// <param name="maintainable">
+        ///     The maintainable.
         /// </param>
         /// <param name="updateReferences">
         ///     The update references.
@@ -50,11 +50,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         ///     The <see cref="IProvisionAgreementObject" />.
         /// </returns>
         public IProvisionAgreementObject UpdateReferences(
-            IProvisionAgreementObject maintianable, 
+            IProvisionAgreementObject maintainable, 
             IDictionary<IStructureReference, IStructureReference> updateReferences, 
             string newVersionNumber)
         {
-            IProvisionAgreementMutableObject provision = maintianable.MutableInstance;
+            IProvisionAgreementMutableObject provision = maintainable.MutableInstance;
             provision.Version = newVersionNumber;
 
             IStructureReference newTarget = updateReferences[provision.DataproviderRef];

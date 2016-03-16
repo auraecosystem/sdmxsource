@@ -55,13 +55,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <param name="structureReference">
         ///     The structure reference
         /// </param>
+        /// <exception cref="SdmxSemmanticException">
+        ///     <see cref="_referencedFrom" />
+        ///     is null
+        /// </exception>
         public CrossReferenceImpl(ISdmxObject referencedFrom, IStructureReference structureReference)
-            : base(
-                structureReference.MaintainableReference.AgencyId, 
-                structureReference.MaintainableReference.MaintainableId, 
-                structureReference.MaintainableReference.Version, 
-                structureReference.TargetReference, 
-                structureReference.IdentifiableIds)
+            : base(structureReference)
         {
             this._referencedFrom = referencedFrom;
             this.ValidateReference();
@@ -217,25 +216,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         }
 
         /// <summary>
-        ///     Sets the maintainable structure type.
-        /// </summary>
-        /// <exception cref="SdmxNotImplementedException">
-        ///     <see cref="MaintainableStructureType" />
-        ///     -
-        ///     <see cref="CrossReferenceImpl" />
-        ///     is immutable
-        /// </exception>
-        public SdmxStructureType MaintainableStructureType
-        {
-            set
-            {
-                throw new SdmxNotImplementedException(
-                    ExceptionCode.Unsupported, 
-                    "CrossReferenceImpl.MaintainableStructureType -  CrossReferenceImpl is immutable");
-            }
-        }
-
-        /// <summary>
         ///     Gets the referenced from.
         /// </summary>
         public virtual ISdmxObject ReferencedFrom
@@ -327,8 +307,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="identifiableObject"/> is <see langword="null" />.</exception>
         public virtual bool IsMatch(IIdentifiableObject identifiableObject)
         {
+            if (identifiableObject == null)
+            {
+                throw new ArgumentNullException("identifiableObject");
+            }
+
             if (identifiableObject.StructureType.EnumType == this.TargetReference.EnumType)
             {
                 return this.TargetUrn.Equals(identifiableObject.Urn);

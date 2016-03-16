@@ -57,10 +57,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Extension
         /// <param name="dataLocation">The data location.</param>
         /// <param name="parsingManager">The parsing manager.</param>
         /// <returns>The <see cref="ISdmxObjects" />.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="parsingManager"/> is <see langword="null" />.</exception>
         public static ISdmxObjects GetSdmxObjects(
             this IReadableDataLocation dataLocation, 
             IStructureParsingManager parsingManager)
         {
+            if (parsingManager == null)
+            {
+                throw new ArgumentNullException("parsingManager");
+            }
+
             IStructureWorkspace structureWorkspace = parsingManager.ParseStructures(dataLocation);
             return structureWorkspace.GetStructureObjects(false);
         }

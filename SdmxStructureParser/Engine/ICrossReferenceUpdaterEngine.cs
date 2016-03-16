@@ -29,7 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
     /// <summary>
-    ///     TODO: Update summary.
+    /// A common interface for cross-reference updates. 
     /// </summary>
     /// <typeparam name="T">
     ///     The Maintainable Object
@@ -42,7 +42,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
         ///     corresponding value in the Map, the version
         ///     of the maintainable is also changed to the newVersionNumber.
         /// </summary>
-        /// <param name="maintianable">
+        /// <param name="maintainable">
         ///     The maintainable to alter
         /// </param>
         /// <param name="updateReferences">
@@ -55,7 +55,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine
         ///     The <see cref="T" /> newly created maintainable.
         /// </returns>
         T UpdateReferences(
-            T maintianable, 
+            T maintainable, 
             IDictionary<IStructureReference, IStructureReference> updateReferences, 
             string newVersionNumber);
     }

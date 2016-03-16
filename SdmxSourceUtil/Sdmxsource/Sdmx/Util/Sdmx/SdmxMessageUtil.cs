@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
     using System.Collections.Generic;
     using System.IO;
     using System.Linq;
+    using System.Security;
     using System.Xml;
     using System.Xml.Linq;
 
@@ -42,7 +43,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
     /// <summary>
     ///     The <c>SDMX</c> message utility class
     /// </summary>
-    public class SdmxMessageUtil
+    public static class SdmxMessageUtil
     {
         /// <summary>
         ///     Find SDMX message. Moves to the first SDMX element.
@@ -50,8 +51,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         /// <param name="reader">
         ///     The reader.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="reader"/> is <see langword="null" />.</exception>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
         public static void FindSdmx(XmlReader reader)
         {
+            if (reader == null)
+            {
+                throw new ArgumentNullException("reader");
+            }
+
             while (reader.Read())
             {
                 switch (reader.NodeType)
@@ -81,8 +89,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         /// <returns>
         ///     The <see cref="XElement" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="document"/> is <see langword="null" />.</exception>
         public static XElement FindSdmx(XDocument document)
         {
+            if (document == null)
+            {
+                throw new ArgumentNullException("document");
+            }
+
             var sdmxNamespaces = new[]
                                      {
                                         SdmxConstants.MessageNs10, SdmxConstants.MessageNs20, SdmxConstants.MessageNs21 
@@ -99,8 +113,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         /// <returns>
         ///     The <see cref="DatasetActionEnumType" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="sourceData"/> is <see langword="null" />.</exception>
+        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
         public static DatasetActionEnumType GetDataSetAction(IReadableDataLocation sourceData)
         {
+            if (sourceData == null)
+            {
+                throw new ArgumentNullException("sourceData");
+            }
+
             MessageEnumType message = GetMessageType(sourceData);
             bool continueToSubmitStructureRequest = false;
             if (message == MessageEnumType.RegistryInterface)
@@ -188,8 +210,17 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         /// <returns>
         ///     The <see cref="MessageEnumType" /> of the <c>SDMX</c> message in
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="sourceData"/> is <see langword="null" />.</exception>
+        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        /// <exception cref="ArgumentException">No root node found</exception>
         public static MessageEnumType GetMessageType(IReadableDataLocation sourceData)
         {
+            if (sourceData == null)
+            {
+                throw new ArgumentNullException("sourceData");
+            }
+
             if (IsEdi(sourceData))
             {
                 return MessageEnumType.SdmxEdi;
@@ -225,8 +256,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         /// <exception cref="ArgumentException">
         ///     "Can not determine query type
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="sourceData"/> is <see langword="null" />.</exception>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
         public static IList<QueryMessageEnumType> GetQueryMessageTypes(IReadableDataLocation sourceData)
         {
+            if (sourceData == null)
+            {
+                throw new ArgumentNullException("sourceData");
+            }
+
             MessageEnumType messageType = GetMessageType(sourceData);
             if (messageType != MessageEnumType.Query)
             {
@@ -236,80 +275,64 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             IList<QueryMessageEnumType> returnList = new List<QueryMessageEnumType>();
 
             using (Stream stream = sourceData.InputStream)
+            using (XmlReader reader = XmlReader.Create(stream, new XmlReaderSettings { IgnoreComments = true, IgnoreWhitespace = true, IgnoreProcessingInstructions = true }))
             {
-                using (
-                    XmlReader reader = XmlReader.Create(
-                        stream, 
-                        new XmlReaderSettings
-                            {
-                                IgnoreComments = true, 
-                                IgnoreWhitespace = true, 
-                                IgnoreProcessingInstructions = true
-                            }))
+                reader.MoveToContent();
+
+                // Determine by the root node if it is a v2.1 DataQuery
+                var rootStartEvent = reader.NodeType;
+                if (rootStartEvent != XmlNodeType.Element)
                 {
-                    reader.MoveToContent();
+                    throw new ArgumentException("Could not get root start element!");
+                }
 
-                    // Determine by the root node if it is a v2.1 DataQuery
-                    var rootStartEvent = reader.NodeType;
-                    if (rootStartEvent != XmlNodeType.Element)
+                string rootNode = reader.LocalName;
+
+                if (rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.GenericDataQuery).NodeName)
+                    || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.StructureSpecificDataQuery).NodeName)
+                    || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.GenericTimeseriesDataQuery).NodeName)
+                    || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.StructureSpecificTimeseriesDataQuery).NodeName)
+                    || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.GenericMetadataQuery).NodeName)
+                    || rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.StructureSpecificMetadataQuery).NodeName))
+                {
+                    // don't like but checking with parsingString exception is worse. May be boolean isQueryMessageType() in enum
+                    returnList.Add(QueryMessageType.ParseString(rootNode).EnumType);
+                    return returnList;
+                }
+
+                StaxUtil.SkipToNode(reader, "Query");
+
+                // continue determine type by  Where elements after Query 
+                bool getOut = false;
+                while (!getOut && reader.Read())
+                {
+                    string nodeName;
+                    switch (reader.NodeType)
                     {
-                        throw new ArgumentException("Could not get root start element!");
-                    }
+                        case XmlNodeType.Element:
+                            nodeName = reader.LocalName;
 
-                    string rootNode = reader.LocalName;
-
-                    if (rootNode.Equals(QueryMessageType.GetFromEnum(QueryMessageEnumType.GenericDataQuery).NodeName)
-                        || rootNode.Equals(
-                            QueryMessageType.GetFromEnum(QueryMessageEnumType.StructureSpecificDataQuery).NodeName)
-                        || rootNode.Equals(
-                            QueryMessageType.GetFromEnum(QueryMessageEnumType.GenericTimeseriesDataQuery).NodeName)
-                        || rootNode.Equals(
-                            QueryMessageType.GetFromEnum(QueryMessageEnumType.StructureSpecificTimeseriesDataQuery)
-                               .NodeName)
-                        || rootNode.Equals(
-                            QueryMessageType.GetFromEnum(QueryMessageEnumType.GenericMetadataQuery).NodeName)
-                        || rootNode.Equals(
-                            QueryMessageType.GetFromEnum(QueryMessageEnumType.StructureSpecificMetadataQuery).NodeName))
-                    {
-                        // don't like but checking with parsingString exception is worse. May be boolean isQueryMessageType() in enum
-                        returnList.Add(QueryMessageType.ParseString(rootNode).EnumType);
-                        return returnList;
-                    }
-
-                    StaxUtil.SkipToNode(reader, "Query");
-
-                    // continue determine type by  Where elements after Query 
-                    bool getOut = false;
-                    while (!getOut && reader.Read())
-                    {
-                        string nodeName;
-                        switch (reader.NodeType)
-                        {
-                            case XmlNodeType.Element:
-                                nodeName = reader.LocalName;
-
-                                if (nodeName.Equals("ReturnDetails"))
+                            if (nodeName.Equals("ReturnDetails"))
+                            {
+                                // Skip details of 2.1 queries
+                                StaxUtil.SkipToEndNode(reader, "ReturnDetails");
+                            }
+                            else
+                            {
+                                var queryMessageType = QueryMessageType.ParseString(nodeName);
+                                if (queryMessageType != null)
                                 {
-                                    // Skip details of 2.1 queries
-                                    StaxUtil.SkipToEndNode(reader, "ReturnDetails");
-                                }
-                                else
-                                {
-                                    var queryMessageType = QueryMessageType.ParseString(nodeName);
-                                    if (queryMessageType != null)
-                                    {
-                                        returnList.Add(queryMessageType.EnumType);
-                                    }
-
-                                    reader.Skip();
+                                    returnList.Add(queryMessageType.EnumType);
                                 }
 
-                                break;
-                            case XmlNodeType.EndElement:
-                                nodeName = reader.LocalName;
-                                getOut = "Query".Equals(nodeName);
-                                break;
-                        }
+                                reader.Skip();
+                            }
+
+                            break;
+                        case XmlNodeType.EndElement:
+                            nodeName = reader.LocalName;
+                            getOut = "Query".Equals(nodeName);
+                            break;
                     }
                 }
             }
@@ -345,6 +368,9 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         /// <returns>
         ///     The registry message type
         /// </returns>
+        /// <exception cref="ArgumentException">Header not found</exception>
+        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
         public static RegistryMessageEnumType GetRegistryMessageType(IReadableDataLocation sourceData)
         {
             if (sourceData == null)
@@ -390,8 +416,16 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         /// <returns>
         ///     The <see cref="SdmxSchemaEnumType" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="sourceData"/> is <see langword="null" />.</exception>
+        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
+        /// <exception cref="SdmxSyntaxException">Can not get Scheme Version from SDMX message.  Unable to determine structure type from Namespaces- please ensure this is a valid SDMX document</exception>
         public static SdmxSchemaEnumType GetSchemaVersion(IReadableDataLocation sourceData)
         {
+            if (sourceData == null)
+            {
+                throw new ArgumentNullException("sourceData");
+            }
+
             if (IsEdi(sourceData))
             {
                 return SdmxSchemaEnumType.Edi;
@@ -468,41 +502,25 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        /// <exception cref="ArgumentException">
-        ///     Throws ArgumentException
-        /// </exception>
-        /// <exception cref="Exception">
-        ///     Throws Exception
-        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="dataLocation"/> is <see langword="null" />.</exception>
+        /// <exception cref="IOException">An I/O error occurs. </exception>
         public static bool IsEcvDelete(IReadableDataLocation dataLocation)
         {
-            Stream stream = dataLocation.InputStream;
-            try
+            if (dataLocation == null)
             {
-                TextReader br = new StreamReader(stream);
-                var firstPortion = new char[100];
+                throw new ArgumentNullException("dataLocation");
+            }
+
+            char[] firstPortion;
+            using (Stream stream = dataLocation.InputStream)
+            using (TextReader br = new StreamReader(stream))
+            {
+                firstPortion = new char[100];
                 br.Read(firstPortion, 0, 10);
-                var str = new string(firstPortion);
+            }
+
+            var str = new string(firstPortion);
                 return str.ToUpper().StartsWith("ECV-");
-            }
-            catch (IOException e)
-            {
-                throw new ArgumentException("Error while trying to read dataLocation:" + dataLocation);
-            }
-            finally
-            {
-                if (stream != null)
-                {
-                    try
-                    {
-                        stream.Close();
-                    }
-                    catch (IOException e_0)
-                    {
-                        throw new Exception(e_0.Message, e_0);
-                    }
-                }
-            }
         }
 
         /// <summary>
@@ -519,14 +537,21 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         /// <exception cref="SdmxResponseTooLargeException">Response Too Large Exception</exception>
         /// <exception cref="SdmxInternalServerException">Internal Server Exception</exception>
         /// <exception cref="SdmxException">General exception</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="dataLocation"/> is <see langword="null" />.</exception>
+        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
         public static void ParseSdmxErrorMessage(IReadableDataLocation dataLocation)
         {
+            if (dataLocation == null)
+            {
+                throw new ArgumentNullException("dataLocation");
+            }
+
             using (var stream = dataLocation.InputStream)
             {
                 using (XmlReader reader = XmlReader.Create(stream))
                 {
                     SdmxErrorCode errorCode = null;
-                    string code = null;
                     while (reader.Read())
                     {
                         switch (reader.NodeType)
@@ -535,8 +560,12 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                                 string nodeName = reader.LocalName;
                                 if (nodeName.Equals("ErrorMessage"))
                                 {
-                                    code = reader.GetAttribute("code");
-                                    errorCode = SdmxErrorCode.ParseClientCode(int.Parse(code));
+                                    var code = reader.GetAttribute("code");
+                                    int clientCode;
+                                    if (int.TryParse(code, out clientCode))
+                                    {
+                                        errorCode = SdmxErrorCode.ParseClientCode(clientCode);
+                                    }
                                 }
                                 else if (nodeName.Equals("Text"))
                                 {
@@ -593,18 +622,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         {
             using (Stream stream = sourceData.InputStream)
             {
-                try
+                char[] firstPortion;
+                using (TextReader br = new StreamReader(stream))
                 {
-                    TextReader br = new StreamReader(stream);
-                    var firstPortion = new char[100];
+                    firstPortion = new char[100];
                     br.Read(firstPortion, 0, 100);
-                    var str = new string(firstPortion); // $$$ UTF encoding
-                    return str.ToUpper().StartsWith("ECV");
                 }
-                catch (IOException e)
-                {
-                    throw new ArgumentException("Error while trying to read source:" + sourceData);
-                }
+
+                var str = new string(firstPortion); // $$$ UTF encoding
+                return str.ToUpperInvariant().StartsWith("ECV");
             }
         }
 
@@ -617,41 +643,18 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        /// <exception cref="ArgumentException">
-        ///     Throws ArgumentException
-        /// </exception>
-        /// <exception cref="Exception">
-        ///     Throws Exception
-        /// </exception>
         private static bool IsEdi(IReadableDataLocation sourceData)
         {
-            Stream stream = sourceData.InputStream;
-            try
+            char[] firstPortion;
+            using (Stream stream = sourceData.InputStream)
+            using (TextReader br = new StreamReader(stream))
             {
-                TextReader br = new StreamReader(stream);
-                var firstPortion = new char[100];
+                firstPortion = new char[100];
                 br.Read(firstPortion, 0, 100);
-                var str = new string(firstPortion);
-                return str.ToUpper().StartsWith("UNA");
             }
-            catch (IOException e)
-            {
-                throw new ArgumentException("Error while trying to read source:" + sourceData);
-            }
-            finally
-            {
-                if (stream != null)
-                {
-                    try
-                    {
-                        stream.Close();
-                    }
-                    catch (IOException e)
-                    {
-                        throw new Exception(e.Message, e);
-                    }
-                }
-            }
+
+            var str = new string(firstPortion);
+            return str.ToUpperInvariant().StartsWith("UNA");
         }
     }
 }

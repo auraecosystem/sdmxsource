@@ -23,7 +23,9 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Xml
 {
+    using System;
     using System.IO;
+    using System.Security;
     using System.Xml;
 
     using Org.Sdmxsource.Sdmx.Util.Sdmx;
@@ -31,7 +33,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
     /// <summary>
     ///     The soap utils.
     /// </summary>
-    public class SoapUtils
+    public static class SoapUtils
     {
         /// <summary>
         ///     Extract message from soap
@@ -42,8 +44,21 @@ namespace Org.Sdmxsource.Sdmx.Util.Xml
         /// <param name="writer">
         ///     The writer
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="input"/> is <see langword="null" />.</exception>
+        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
         public static void ExtractSdmxMessage(Stream input, XmlWriter writer)
         {
+            if (input == null)
+            {
+                throw new ArgumentNullException("input");
+            }
+
+            if (writer == null)
+            {
+                throw new ArgumentNullException("writer");
+            }
+
             using (var reader = XmlReader.Create(input))
             {
                 SdmxMessageUtil.FindSdmx(reader);

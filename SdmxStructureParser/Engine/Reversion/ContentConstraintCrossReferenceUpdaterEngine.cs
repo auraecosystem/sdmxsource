@@ -36,8 +36,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <summary>
         ///     The update references.
         /// </summary>
-        /// <param name="maintianable">
-        ///     The maintianable.
+        /// <param name="maintainable">
+        ///     The maintainable.
         /// </param>
         /// <param name="updateReferences">
         ///     The update references.
@@ -49,7 +49,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         ///     The <see cref="IContentConstraintObject" />.
         /// </returns>
         public IContentConstraintObject UpdateReferences(
-            IContentConstraintObject maintianable, 
+            IContentConstraintObject maintainable, 
             IDictionary<IStructureReference, IStructureReference> updateReferences, 
             string newVersionNumber)
         {

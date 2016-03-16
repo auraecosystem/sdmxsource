@@ -38,8 +38,8 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         /// <summary>
         ///     The update references.
         /// </summary>
-        /// <param name="maintianable">
-        ///     The maintianable.
+        /// <param name="maintainable">
+        ///     The maintainable.
         /// </param>
         /// <param name="updateReferences">
         ///     The update references.
@@ -51,11 +51,11 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
         ///     The <see cref="IMetadataStructureDefinitionObject" />.
         /// </returns>
         public IMetadataStructureDefinitionObject UpdateReferences(
-            IMetadataStructureDefinitionObject maintianable, 
+            IMetadataStructureDefinitionObject maintainable, 
             IDictionary<IStructureReference, IStructureReference> updateReferences, 
             string newVersionNumber)
         {
-            IMetadataStructureDefinitionMutableObject msdMutable = maintianable.MutableInstance;
+            IMetadataStructureDefinitionMutableObject msdMutable = maintainable.MutableInstance;
             msdMutable.Version = newVersionNumber;
 
             if (msdMutable.MetadataTargets != null)

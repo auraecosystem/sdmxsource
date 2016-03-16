@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.Util.Io
     using System.IO.Compression;
     using System.Net;
     using System.Net.Sockets;
+    using System.Security;
 
     using log4net;
 
@@ -85,16 +86,22 @@ namespace Org.Sdmxsource.Util.Io
         ///     Returns true if the HTTP Status is 200 (ok) from the given URL <paramref name="surl" />.
         /// </summary>
         /// <param name="surl">
-        ///     The url string.
+        ///     The URL string.
         /// </param>
         /// <returns>
         ///     The <see cref="bool" />.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="surl"/> is <see langword="null" />.</exception>
         public static bool UrlExists(string surl)
         {
+            if (surl == null)
+            {
+                throw new ArgumentNullException("surl");
+            }
             try
             {
                 HttpWebRequest req = (HttpWebRequest)WebRequest.Create(surl);
+
                 req.AllowAutoRedirect = false;
                 req.Method = "HEAD";
 
@@ -107,13 +114,33 @@ namespace Org.Sdmxsource.Util.Io
                 }
 
                 _log.Warn("URL " + surl + " returns status code: " + resp.StatusCode);
-                return false;
             }
-            catch (Exception e)
+            catch (SecurityException securityException)
             {
-                Console.WriteLine(e.Message);
-                return false;
+                _log.Error("Security exception for URL" + surl, securityException);
             }
+            catch (NotSupportedException notSupportedException)
+            {
+                _log.Error("Not supported URL" + surl, notSupportedException);
+            }
+            catch (UriFormatException uriFormatException)
+            {
+                _log.Error("Format URL" + surl, uriFormatException);
+            }
+            catch (WebException webException)
+            {
+                _log.Error("Cannot retrieve URL" + surl, webException);
+            }
+            catch (ProtocolViolationException protocolViolationException)
+            {
+                _log.Error("Protocol violation for URL" + surl, protocolViolationException);
+            }
+            catch (InvalidOperationException invalidOperationException)
+            {
+                _log.Error("Invalid operation for URL" + surl, invalidOperationException);
+            }
+
+            return false;
         }
 
         /// <summary>
@@ -258,23 +285,19 @@ namespace Org.Sdmxsource.Util.Io
                     string split = e.Message.Split(':')[1];
                     split = split.Trim();
                     split = split.Substring(0, split.IndexOf(' '));
-
-                    try
+                    int responseCode;
+                    if (int.TryParse(split, out responseCode))
                     {
-                        int responseCode = int.Parse(split);
-
                         switch (responseCode)
                         {
                             case 400:
-                                message =
-                                    "Response Code 400 = The request could not be understood by the server due to malformed syntax";
+                                message = "Response Code 400 = The request could not be understood by the server due to malformed syntax";
                                 break;
                             case 401:
                                 message = "Response Code 401 = Authentication failure";
                                 break;
                             case 403:
-                                message =
-                                    "Response Code 403 = The server understood the request, but is refusing to fulfill it";
+                                message = "Response Code 403 = The server understood the request, but is refusing to fulfill it";
                                 break;
                             case 404:
                                 message = "Response Code 404 = Page not found";
@@ -282,13 +305,9 @@ namespace Org.Sdmxsource.Util.Io
 
                             // TODO Do others
                         }
+                    }
 
-                        Console.Out.Write(responseCode);
-                    }
-                    catch (Exception)
-                    {
-                        // DO NOTHING
-                    }
+                    Console.Out.Write(responseCode);
                 }
 
                 if (message != null)

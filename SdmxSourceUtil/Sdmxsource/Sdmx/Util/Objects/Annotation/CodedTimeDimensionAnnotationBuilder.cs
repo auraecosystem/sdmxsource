@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.Util.Objects.Annotation
 {
+    using System;
     using System.Globalization;
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -50,8 +51,14 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Annotation
         /// <exception cref="SdmxException">
         ///     - If anything goes wrong during the build process
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="buildFrom"/> is <see langword="null" />.</exception>
         public IAnnotationMutableObject Build(IMaintainableRefObject buildFrom)
         {
+            if (buildFrom == null)
+            {
+                throw new ArgumentNullException("buildFrom");
+            }
+
             var impl = new TImpl
                            {
                                Title = AnnotationConstant.CodeTimeDimensionTitle, 

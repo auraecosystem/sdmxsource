@@ -37,7 +37,7 @@ namespace Org.Sdmxsource.Util.Io
     ///     The file util.
     /// </summary>
     ///// TODO remove the unused methods after the migration of SDMX-RI
-    public class FileUtil
+    public static class FileUtil
     {
         /// <summary>
         ///     The log.
@@ -61,8 +61,19 @@ namespace Org.Sdmxsource.Util.Io
         /// <exception cref="IOException">
         ///     If anything goes wrong
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="srcDir"/> is <see langword="null" />.</exception>
         public static void CopyAllFilesInDir(DirectoryInfo srcDir, DirectoryInfo targetDir)
         {
+            if (srcDir == null)
+            {
+                throw new ArgumentNullException("srcDir");
+            }
+
+            if (targetDir == null)
+            {
+                throw new ArgumentNullException("targetDir");
+            }
+
             if (!srcDir.Exists)
             {
                 return;
@@ -105,8 +116,19 @@ namespace Org.Sdmxsource.Util.Io
         /// <param name="destFile">
         ///     The dest file.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="destFile"/> is <see langword="null" />.</exception>
         public static void CopyFile(FileInfo sourceFile, FileInfo destFile)
         {
+            if (sourceFile == null)
+            {
+                throw new ArgumentNullException("sourceFile");
+            }
+
+            if (destFile == null)
+            {
+                throw new ArgumentNullException("destFile");
+            }
+
             DirectoryInfo directoryInfo = destFile.Directory;
             if (directoryInfo != null)
             {
@@ -175,8 +197,14 @@ namespace Org.Sdmxsource.Util.Io
         ///     The file to create.
         /// </param>
         /// @throw IllegalStateException if the file or parent directories could not be created.
+        /// <exception cref="ArgumentNullException"><paramref name="file"/> is <see langword="null" />.</exception>
         public static void CreateFile(FileInfo file)
         {
+            if (file == null)
+            {
+                throw new ArgumentNullException("file");
+            }
+
             if (file.Exists)
             {
                 // Since the file already exists, there is nothing further to do.
@@ -268,8 +296,14 @@ namespace Org.Sdmxsource.Util.Io
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="path"/> is <see langword="null" />.</exception>
         public static bool DeleteDirectory(DirectoryInfo path)
         {
+            if (path == null)
+            {
+                throw new ArgumentNullException("path");
+            }
+
             if (path.Exists)
             {
                 Exception ex;
@@ -324,8 +358,14 @@ namespace Org.Sdmxsource.Util.Io
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="file"/> is <see langword="null" />.</exception>
         public static bool DeleteFile(FileInfo file)
         {
+            if (file == null)
+            {
+                throw new ArgumentNullException("file");
+            }
+
             if (!file.Exists)
             {
                 return false;
@@ -690,8 +730,14 @@ namespace Org.Sdmxsource.Util.Io
         ///     The file
         /// </param>
         /// TODO: Replace
+        /// <exception cref="ArgumentNullException"><paramref name="file"/> is <see langword="null" />.</exception>
         public static void WaitTillAvailableForWriting(FileInfo file)
         {
+            if (file == null)
+            {
+                throw new ArgumentNullException("file");
+            }
+
             // Ensure file actually exists. If it doesn't then exit immediately.
             if (!file.Exists)
             {

@@ -29,59 +29,62 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Mapping;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
-    ///     TODO: Update summary.
+    ///     The StructureSet CrossReference Updater Engine.
     /// </summary>
     public class StructureSetCrossReferenceUpdaterEngine : IStructureSetCrossReferenceUpdaterEngine
     {
-        public IStructureSetObject UpdateReferences(
-            IStructureSetObject maintianable, 
-            IDictionary<IStructureReference, IStructureReference> updateReferences, 
-            string newVersionNumber)
+        #region Public Methods and Operators
+
+        /// <summary>
+        ///     Updates the references.
+        /// </summary>
+        /// <param name="maintainable">The maintainable.</param>
+        /// <param name="updateReferences">The update references.</param>
+        /// <param name="newVersionNumber">The new version number.</param>
+        /// <returns>The <see cref="IStructureSetObject" />.</returns>
+        public IStructureSetObject UpdateReferences(IStructureSetObject maintainable, IDictionary<IStructureReference, IStructureReference> updateReferences, string newVersionNumber)
         {
-            IStructureSetMutableObject ss = maintianable.MutableInstance;
+            IStructureSetMutableObject ss = maintainable.MutableInstance;
             ss.Version = newVersionNumber;
 
-            this.UpdateSchemeMap(ss.CategorySchemeMapList, updateReferences);
-            this.UpdateSchemeMap(ss.CodelistMapList, updateReferences);
-            this.UpdateSchemeMap(ss.ConceptSchemeMapList, updateReferences);
-            this.UpdateSchemeMap(ss.OrganisationSchemeMapList, updateReferences);
-            this.UpdateSchemeMap(ss.StructureMapList, updateReferences);
+            UpdateSchemeMap(ss.CategorySchemeMapList, updateReferences);
+            UpdateSchemeMap(ss.CodelistMapList, updateReferences);
+            UpdateSchemeMap(ss.ConceptSchemeMapList, updateReferences);
+            UpdateSchemeMap(ss.OrganisationSchemeMapList, updateReferences);
+            UpdateSchemeMap(ss.StructureMapList, updateReferences);
 
             if (ss.RelatedStructures != null)
             {
                 IRelatedStructuresMutableObject relatedStructures = ss.RelatedStructures;
-                relatedStructures.CategorySchemeRef = this.UpdateRelatedStructures(
-                    relatedStructures.CategorySchemeRef, 
-                    updateReferences);
-                relatedStructures.ConceptSchemeRef = this.UpdateRelatedStructures(
-                    relatedStructures.ConceptSchemeRef, 
-                    updateReferences);
-                relatedStructures.HierCodelistRef = this.UpdateRelatedStructures(
-                    relatedStructures.HierCodelistRef, 
-                    updateReferences);
-                relatedStructures.DataStructureRef = this.UpdateRelatedStructures(
-                    relatedStructures.DataStructureRef, 
-                    updateReferences);
-                relatedStructures.MetadataStructureRef =
-                    this.UpdateRelatedStructures(relatedStructures.MetadataStructureRef, updateReferences);
-                relatedStructures.OrgSchemeRef = this.UpdateRelatedStructures(
-                    relatedStructures.OrgSchemeRef, 
-                    updateReferences);
+                UpdateRelatedStructures(relatedStructures.CategorySchemeRef, updateReferences);
+                UpdateRelatedStructures(relatedStructures.ConceptSchemeRef, updateReferences);
+                UpdateRelatedStructures(relatedStructures.HierCodelistRef, updateReferences);
+                UpdateRelatedStructures(relatedStructures.DataStructureRef, updateReferences);
+                UpdateRelatedStructures(relatedStructures.MetadataStructureRef, updateReferences);
+                UpdateRelatedStructures(relatedStructures.OrgSchemeRef, updateReferences);
             }
 
             return ss.ImmutableInstance;
         }
 
-        private IList<IStructureReference> UpdateRelatedStructures(
-            IList<IStructureReference> sRefList, 
-            IDictionary<IStructureReference, IStructureReference> updateReferences)
+        #endregion
+
+        #region Methods
+
+        /// <summary>
+        ///     Updates the related structures.
+        /// </summary>
+        /// <param name="references">The reference list.</param>
+        /// <param name="updateReferences">The update references.</param>
+        private static void UpdateRelatedStructures(ICollection<IStructureReference> references, IDictionary<IStructureReference, IStructureReference> updateReferences)
         {
             IList<IStructureReference> newReferences = new List<IStructureReference>();
-            if (sRefList != null)
+            if (references != null)
             {
-                foreach (IStructureReference currentSRef in sRefList)
+                foreach (IStructureReference currentSRef in references)
                 {
                     IStructureReference updatedRef;
                     if (updateReferences.TryGetValue(currentSRef, out updatedRef))
@@ -93,15 +96,19 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
                         newReferences.Add(currentSRef);
                     }
                 }
-            }
 
-            return newReferences;
+                references.Clear();
+                references.AddAll(newReferences);
+            }
         }
 
-        private void UpdateSchemeMap<T>(
-            IList<T> schemeMaps, 
-            IDictionary<IStructureReference, IStructureReference> updateReferences)
-            where T : class, ISchemeMapMutableObject
+        /// <summary>
+        ///     Updates the scheme map.
+        /// </summary>
+        /// <typeparam name="T">The <see cref="ISchemeMapMutableObject" /> based class</typeparam>
+        /// <param name="schemeMaps">The scheme maps.</param>
+        /// <param name="updateReferences">The update references.</param>
+        private static void UpdateSchemeMap<T>(IList<T> schemeMaps, IDictionary<IStructureReference, IStructureReference> updateReferences) where T : class, ISchemeMapMutableObject
         {
             if (schemeMaps != null)
             {
@@ -120,5 +127,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Engine.Reversion
                 }
             }
         }
+
+        #endregion
     }
 }

@@ -30,7 +30,7 @@ namespace Org.Sdmxsource.Util.Io
     /// <summary>
     ///     The stream util.
     /// </summary>
-    public class StreamUtil
+    public static class StreamUtil
     {
         /// <summary>
         ///     Closes all of the supplied InputStreams.
@@ -125,8 +125,15 @@ namespace Org.Sdmxsource.Util.Io
         /// <returns>
         ///     An array of <see cref="byte" />
         /// </returns>
+        /// <exception cref="IOException">An I/O error occurs. </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="inputStream"/> is <see langword="null" />.</exception>
         public static byte[] ToByteArray(Stream inputStream)
         {
+            if (inputStream == null)
+            {
+                throw new ArgumentNullException("inputStream");
+            }
+
             var bytes = new byte[1024];
             using (inputStream)
             using (var bos = new MemoryStream())
