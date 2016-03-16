@@ -108,7 +108,7 @@ namespace Org.Sdmxsource.Util.Io
                 HttpWebResponse resp = (HttpWebResponse)req.GetResponse();
 
                 // Does the HTTP Status start with 2, if so, it is okay
-                if (resp.StatusCode.ToString().StartsWith("2"))
+                if (resp.StatusCode.ToString().StartsWith("2", StringComparison.Ordinal))
                 {
                     return true;
                 }

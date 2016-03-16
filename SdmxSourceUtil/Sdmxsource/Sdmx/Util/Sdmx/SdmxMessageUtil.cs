@@ -520,7 +520,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             }
 
             var str = new string(firstPortion);
-                return str.ToUpper().StartsWith("ECV-");
+                return str.StartsWith("ECV-", StringComparison.OrdinalIgnoreCase);
         }
 
         /// <summary>
@@ -654,7 +654,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
             }
 
             var str = new string(firstPortion);
-            return str.ToUpperInvariant().StartsWith("UNA");
+            return str.ToUpperInvariant().StartsWith("UNA", StringComparison.Ordinal);
         }
     }
 }

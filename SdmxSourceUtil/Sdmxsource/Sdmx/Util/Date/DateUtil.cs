@@ -570,7 +570,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
 
             //// TODO Regex will be very slow.
             TimeFormatEnumType returnTimeFormatEnumType;
-            if (dateStr.EndsWith("Z"))
+            if (dateStr.EndsWith("Z", StringComparison.Ordinal))
             {
                 dateStr = dateStr.Substring(0, dateStr.Length - 1);
             }
