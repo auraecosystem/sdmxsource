@@ -25,18 +25,12 @@ namespace Org.Sdmxsource.Util.Email
 {
     using System;
     using System.Net.Mail;
-    using System.Text.RegularExpressions;
 
     /// <summary>
     ///     The email validation.
     /// </summary>
     public static class EmailValidation
     {
-        /// <summary>
-        ///     The e-mail validator
-        /// </summary>
-        private static readonly Regex _regex = new Regex("^.+@.+\\.[a-z]+$", RegexOptions.IgnoreCase);
-
         /// <summary>
         ///     The validate email.
         /// </summary>
@@ -46,6 +40,7 @@ namespace Org.Sdmxsource.Util.Email
         /// <returns>
         ///     The <see cref="bool" />.
         /// </returns>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Performance", "CA1804:RemoveUnusedLocals", MessageId = "mailAddress", Justification = "It is OK. Used for validation")]
         public static bool ValidateEmail(string email)
         {
             if (string.IsNullOrEmpty(email))

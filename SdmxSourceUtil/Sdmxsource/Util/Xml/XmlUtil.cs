@@ -24,7 +24,11 @@
 namespace Org.Sdmxsource.Util.Xml
 {
     using System;
+    using System.IO;
+    using System.Security;
+    using System.Text;
     using System.Xml;
+    using System.Xml.Linq;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -44,27 +48,67 @@ namespace Org.Sdmxsource.Util.Xml
         /// <returns>
         ///     a formatted version of the input XML.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="unformattedXml"/> is <see langword="null" />.</exception>
         public static string FormatXml(string unformattedXml)
         {
-            throw new NotImplementedException(
-                "in .NET XmlWriter can format output see XmlWriterSettings.Indent and XmlWriter.Create(,XmlWriterSettings)");
+            if (unformattedXml == null)
+            {
+                throw new ArgumentNullException("unformattedXml");
+            }
 
-            ////try {
-            ////  XslCompiledTransform transformer = ILOG.J2CsMapping.XML.XmlTransformerFactory.NewInstance().NewTransformer();
-            ////  transformer.SetOutputProperty(Javax.Xml.Transform.OutputKeys.INDENT, "yes");
-            ////  XmlWriter result = XmlWriter.Create(new StringWriter(System.Globalization.NumberFormatInfo.InvariantInfo));
+            XDocument doc = XDocument.Parse(unformattedXml);
+            return doc.ToString(SaveOptions.OmitDuplicateNamespaces);
+        }
 
-            ////  XmlDocumentBuilderFactory dbf = ILOG.J2CsMapping.XML.XmlDocumentBuilderFactory.NewInstance();
-            ////  XmlDocumentBuilder db = dbf.NewDocumentBuilder();
-            ////  XmlReader mask0 = XmlReader.Create(new StringReader(unformattedXml));
-            ////  XmlDocument doc = db.Parse(mask0);
+        /// <summary>
+        /// Formats the XML.
+        /// </summary>
+        /// <param name="reader">The reader.</param>
+        /// <param name="outputStream">The output stream.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="reader"/> is <see langword="null" />.</exception>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        public static void FormatXml(XmlReader reader, Stream outputStream)
+        {
+            if (reader == null)
+            {
+                throw new ArgumentNullException("reader");
+            }
 
-            ////  XmlDocument source = doc;
-            ////  transformer.Transform(source, result);
-            ////  return result.GetWriter().ToString();
-            ////} catch (Exception th) {
-            ////  throw new Exception(th.Message, th);
-            ////}
+            if (outputStream == null)
+            {
+                throw new ArgumentNullException("outputStream");
+            }
+
+            XmlWriterSettings settings = new XmlWriterSettings { Indent = true, NamespaceHandling = NamespaceHandling.OmitDuplicates, Encoding = new UTF8Encoding(false) };
+            using (XmlWriter writer = XmlWriter.Create(outputStream, settings))
+            {
+                CopyXml(reader, writer);
+            }
+        }
+
+        /// <summary>
+        /// Copies the XML.
+        /// </summary>
+        /// <param name="reader">The reader.</param>
+        /// <param name="writer">The writer.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="reader"/> is <see langword="null" />.</exception>
+        /// <exception cref="XmlException">An error occurred while parsing the XML. </exception>
+        public static void CopyXml(XmlReader reader, XmlWriter writer)
+        {
+            if (reader == null)
+            {
+                throw new ArgumentNullException("reader");
+            }
+
+            if (writer == null)
+            {
+                throw new ArgumentNullException("writer");
+            }
+
+            while (reader.Read())
+            {
+                writer.WriteNode(reader, true);
+            }
         }
 
         /// <summary>
@@ -122,6 +166,7 @@ namespace Org.Sdmxsource.Util.Xml
         ///     true if the specified ReadableDataLocation contains valid XML.
         /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="sourceData"/> is <see langword="null" />.</exception>
+        /// <exception cref="SecurityException">The <see cref="T:System.Xml.XmlReader" /> does not have sufficient permissions to access the location of the XML data.</exception>
         public static bool IsXML(IReadableDataLocation sourceData)
         {
             if (sourceData == null)

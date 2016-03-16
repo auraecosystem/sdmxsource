@@ -257,11 +257,12 @@ namespace Org.Sdmxsource.Util.Io
             }
             catch (IOException e)
             {
-                if (resp is HttpWebResponse)
+                var response = resp as HttpWebResponse;
+                if (response != null)
                 {
                     try
                     {
-                        if (((HttpWebResponse)resp).StatusCode == HttpStatusCode.Unauthorized /*401*/)
+                        if (response.StatusCode == HttpStatusCode.Unauthorized /*401*/)
                         {
                             throw new SdmxUnauthorisedException(e.Message);
                         }
@@ -271,7 +272,7 @@ namespace Org.Sdmxsource.Util.Io
                         Console.WriteLine(e1.StackTrace);
                     }
 
-                    HttpWebResponse httpConnection = (HttpWebResponse)resp;
+                    HttpWebResponse httpConnection = response;
                     Stream inputStream = httpConnection.GetResponseStream();
                     if (inputStream != null)
                     {

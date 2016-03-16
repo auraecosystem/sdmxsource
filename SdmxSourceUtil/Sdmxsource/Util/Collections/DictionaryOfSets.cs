@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Util.Collections
 {
+    using System;
     using System.Collections.Generic;
     using System.Runtime.Serialization;
 
@@ -37,6 +38,7 @@ namespace Org.Sdmxsource.Util.Collections
     /// <typeparam name="TValue">
     ///     The <see cref="ISet{T}" /> type
     /// </typeparam>
+    [Serializable]
     public class DictionaryOfSets<TKey, TValue> : Dictionary<TKey, ISet<TValue>>, IDictionaryOfSets<TKey, TValue>
     {
         /// <summary>

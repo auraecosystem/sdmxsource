@@ -54,7 +54,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
     /// <summary>
     ///     The sdmx objects impl.
     /// </summary>
-    [Serializable]
     public class SdmxObjectsImpl : ISdmxObjects
     {
         /// <summary>
@@ -844,7 +843,8 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     agencyMetadataList.Add(agencyMetadata);
                 }
 
-                info.AgencyMetadata = agencyMetadataList;
+                info.AgencyMetadata.Clear();
+                info.AgencyMetadata.AddAll(agencyMetadataList);
                 return info;
             }
         }
@@ -1862,6 +1862,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <exception cref="SdmxNotImplementedException">
         ///     <paramref name="structureType" /> is not supported
         /// </exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "Big switch statement. It is OK.")]
         public ISet<IMaintainableObject> GetMaintainables(SdmxStructureEnumType structureType)
         {
             ISet<IMaintainableObject> returnSet =

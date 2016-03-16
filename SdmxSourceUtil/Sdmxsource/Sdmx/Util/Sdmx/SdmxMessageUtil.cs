@@ -630,7 +630,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Sdmx
                 }
 
                 var str = new string(firstPortion); // $$$ UTF encoding
-                return str.ToUpperInvariant().StartsWith("ECV");
+                return str.ToUpperInvariant().StartsWith("ECV", StringComparison.Ordinal);
             }
         }
 

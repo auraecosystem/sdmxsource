@@ -28,18 +28,11 @@ namespace Org.Sdmxsource.Util.Io
     using System.Net;
     using System.Security;
 
-    using log4net;
-
     /// <summary>
     ///     The uri util.
     /// </summary>
     public class URIUtil
     {
-        /// <summary>
-        ///     The _log.
-        /// </summary>
-        private static readonly ILog _log = LogManager.GetLogger(typeof(URIUtil));
-
         /// <summary>
         ///     The temporary uri util.
         /// </summary>
@@ -111,19 +104,13 @@ namespace Org.Sdmxsource.Util.Io
         /// <summary>
         ///     The get uri util.
         /// </summary>
-        /// <param name="directoryName">
-        ///     The directory name.
-        /// </param>
         /// <param name="fileBaseName">
         ///     The file base name.
-        /// </param>
-        /// <param name="overwrite">
-        ///     The overwrite.
         /// </param>
         /// <returns>
         ///     The <see cref="URIUtil" />.
         /// </returns>
-        public static URIUtil GetUriUtil(string directoryName, string fileBaseName, bool overwrite)
+        public static URIUtil GetUriUtil(string fileBaseName)
         {
             return new URIUtil(fileBaseName);
         }

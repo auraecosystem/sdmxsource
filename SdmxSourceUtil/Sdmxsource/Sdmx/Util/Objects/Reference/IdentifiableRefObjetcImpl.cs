@@ -39,7 +39,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
     /// <summary>
     ///     The identifiable ref objetc impl.
     /// </summary>
-    [Serializable]
     public class IdentifiableRefObjetcImpl : IIdentifiableRefObject
     {
         /// <summary>

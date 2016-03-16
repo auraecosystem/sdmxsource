@@ -106,6 +106,7 @@ namespace Org.Sdmxsource.Util.Io
         ///     Gets a guaranteed new input stream on each Property call.
         ///     The input stream will be reading the same underlying data source.
         /// </summary>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Reliability", "CA2000:Dispose objects before losing scope", Justification = "It is OK. We want to return a Stream.")]
         public override Stream InputStream
         {
             get

@@ -40,42 +40,31 @@ namespace Org.Sdmxsource.Util.Model.Impl
     public class ErrorReport
     {
         /// <summary>
-        ///     The chun k_ size.
-        /// </summary>
-        private const int ChunkSize = 1024;
-
-        /// <summary>
         ///     The error message.
         /// </summary>
-        private readonly List<string> errorMessage;
+        private readonly List<string> _errorMessage;
 
         /// <summary>
         ///     The exception.
         /// </summary>
-        private readonly Exception ex;
-
-        /// <summary>
-        ///     The error messages as byte array.
-        /// </summary>
-        private IList<byte[]> errorMessagesAsByteArray;
+        private readonly Exception _ex;
 
         /// <summary>
         ///     The error type.
         /// </summary>
-        private string errorType;
+        private string _errorType;
 
         /// <summary>
         ///     The id.
         /// </summary>
-        private int id;
+        private int _id;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ErrorReport" /> class.
         /// </summary>
         public ErrorReport()
         {
-            this.errorMessagesAsByteArray = new List<byte[]>();
-            this.errorMessage = new List<string>();
+            this._errorMessage = new List<string>();
         }
 
         /// <summary>
@@ -86,11 +75,10 @@ namespace Org.Sdmxsource.Util.Model.Impl
         /// </param>
         private ErrorReport(Exception e)
         {
-            this.errorMessagesAsByteArray = new List<byte[]>();
-            this.errorMessage = new List<string>();
+            this._errorMessage = new List<string>();
             this.AddErrorMessage(e);
-            this.ex = e;
-            this.errorMessage.Reverse();
+            this._ex = e;
+            this._errorMessage.Reverse();
 
             // TODO errorMessagesAsByteArray = su.SerializeAsChunkedByteArray(errorMessage,
             // TODO         CHUNK_SIZE);
@@ -104,10 +92,9 @@ namespace Org.Sdmxsource.Util.Model.Impl
         /// </param>
         private ErrorReport(string msg)
         {
-            this.errorMessagesAsByteArray = new List<byte[]>();
-            this.errorMessage = new List<string>();
+            this._errorMessage = new List<string>();
             this.AddErrorMessage(msg);
-            this.errorMessage.Reverse();
+            this._errorMessage.Reverse();
 
             // TODO errorMessagesAsByteArray = su.SerializeAsChunkedByteArray(errorMessage,
             // TODO         CHUNK_SIZE);
@@ -124,11 +111,10 @@ namespace Org.Sdmxsource.Util.Model.Impl
         /// </param>
         private ErrorReport(string msg, Exception e)
         {
-            this.errorMessagesAsByteArray = new List<byte[]>();
-            this.errorMessage = new List<string>();
+            this._errorMessage = new List<string>();
             this.AddErrorMessage(msg, e);
-            this.ex = e;
-            this.errorMessage.Reverse();
+            this._ex = e;
+            this._errorMessage.Reverse();
 
             // TODO errorMessagesAsByteArray = su.SerializeAsChunkedByteArray(errorMessage,
             // TODO         CHUNK_SIZE);
@@ -141,7 +127,7 @@ namespace Org.Sdmxsource.Util.Model.Impl
         {
             get
             {
-                return this.errorMessage;
+                return this._errorMessage;
             }
         }
 
@@ -152,12 +138,12 @@ namespace Org.Sdmxsource.Util.Model.Impl
         {
             get
             {
-                return this.errorType;
+                return this._errorType;
             }
 
             set
             {
-                this.errorType = value;
+                this._errorType = value;
             }
         }
 
@@ -168,7 +154,7 @@ namespace Org.Sdmxsource.Util.Model.Impl
         {
             get
             {
-                return this.ex;
+                return this._ex;
             }
         }
 
@@ -179,34 +165,12 @@ namespace Org.Sdmxsource.Util.Model.Impl
         {
             get
             {
-                return this.id;
+                return this._id;
             }
 
             set
             {
-                this.id = value;
-            }
-        }
-
-        /// <summary>
-        ///     Gets or sets the serialized error message.
-        /// </summary>
-        public IList<byte[]> SerializedErrorMessage
-        {
-            get
-            {
-                return this.errorMessagesAsByteArray;
-            }
-
-            set
-            {
-                this.errorMessagesAsByteArray = value;
-
-                var messagesAsByteArray = this.errorMessagesAsByteArray;
-                if (messagesAsByteArray != null && messagesAsByteArray.Count > 0)
-                {
-                    // TODO errorMessage = su.DeSerializeChunkedByteArray(value);
-                }
+                this._id = value;
             }
         }
 
@@ -222,7 +186,7 @@ namespace Org.Sdmxsource.Util.Model.Impl
                 // valid characters.
                 var sb = new StringBuilder();
 
-                foreach (string currentMessage in this.errorMessage)
+                foreach (string currentMessage in this._errorMessage)
                 {
                     sb.Append("Caused By " + HttpUtility.HtmlEncode(currentMessage));
                 }
@@ -312,7 +276,7 @@ namespace Org.Sdmxsource.Util.Model.Impl
         {
             var sb = new StringBuilder();
 
-            foreach (string currentMessage in this.errorMessage)
+            foreach (string currentMessage in this._errorMessage)
             {
                 sb.Append(currentMessage);
             }
@@ -333,14 +297,14 @@ namespace Org.Sdmxsource.Util.Model.Impl
                 string errorMessageStr = e.Message;
                 if (string.IsNullOrEmpty(errorMessageStr))
                 {
-                    this.errorMessage.Add("Error message is empty");
+                    this._errorMessage.Add("Error message is empty");
                 }
                 else
                 {
                     string[] currentErrors = Regex.Split(errorMessageStr, Environment.NewLine);
                     foreach (string currentError in currentErrors)
                     {
-                        this.errorMessage.Add(currentError);
+                        this._errorMessage.Add(currentError);
                     }
                 }
 
@@ -356,7 +320,7 @@ namespace Org.Sdmxsource.Util.Model.Impl
         /// </param>
         private void AddErrorMessage(string msg)
         {
-            this.errorMessage.Add(msg);
+            this._errorMessage.Add(msg);
         }
 
         /// <summary>
@@ -372,7 +336,7 @@ namespace Org.Sdmxsource.Util.Model.Impl
         {
             if (e != null)
             {
-                this.errorMessage.Add(msg + ": " + e.Message);
+                this._errorMessage.Add(msg + ": " + e.Message);
                 this.AddErrorMessage(e.InnerException);
             }
         }

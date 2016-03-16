@@ -35,7 +35,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         /// <summary>
         ///     The _agency metadata.
         /// </summary>
-        private IList<IAgencyMetadata> _agencyMetadata;
+        private readonly IList<IAgencyMetadata> _agencyMetadata;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SdmxObjectsInfoImpl" /> class.
@@ -53,18 +53,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             get
             {
                 return this._agencyMetadata;
-            }
-
-            set
-            {
-                if (value == null)
-                {
-                    this._agencyMetadata = new List<IAgencyMetadata>();
-                }
-                else
-                {
-                    this._agencyMetadata = value;
-                }
             }
         }
 
@@ -84,11 +72,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                 }
 
                 return i;
-            }
-
-            set
-            {
-                // DO NOTHING - this is here for passing to external applications
             }
         }
     }

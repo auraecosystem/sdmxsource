@@ -84,6 +84,10 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <param name="structureType">
         ///     The structure type.
         /// </param>
+        /// <exception cref="SdmxSemmanticException">
+        ///     <see cref="_referencedFrom" />
+        ///     is null
+        /// </exception>
         public CrossReferenceImpl(
             ISdmxObject referencedFrom, 
             string agencyId, 
@@ -362,7 +366,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
 
             if (string.IsNullOrWhiteSpace(this.MaintainableReference.Version))
             {
-                base.Version = "1.0";
+                this.UpdateVersion("1.0");
             }
 
             if (!this.TargetReference.IsMaintainable)

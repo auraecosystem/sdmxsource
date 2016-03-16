@@ -83,16 +83,6 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         }
 
         /// <summary>
-        ///     Add a new base name
-        /// </summary>
-        /// <param name="baseName">
-        ///     The base name
-        /// </param>
-        public static void AddBaseName(string baseName)
-        {
-        }
-
-        /// <summary>
         ///     Decodes the message.
         /// </summary>
         /// <param name="id">The identifier.</param>
@@ -126,6 +116,7 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         /// <param name="lang">The language.</param>
         /// <param name="args">The arguments.</param>
         /// <returns>The decoded message</returns>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "lang", Justification = "It needs to have the same signature as SdmxSource.Java")]
         public static string DecodeMessageGivenLocale(string id, string lang, params object[] args)
         {
             if (_messageSource == null)

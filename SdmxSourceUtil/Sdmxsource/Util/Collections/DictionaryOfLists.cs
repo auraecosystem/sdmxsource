@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Util.Collections
 {
+    using System;
     using System.Collections.Generic;
     using System.Runtime.Serialization;
 
@@ -37,6 +38,7 @@ namespace Org.Sdmxsource.Util.Collections
     /// <typeparam name="TValue">
     ///     The value type
     /// </typeparam>
+    [Serializable]
     public class DictionaryOfLists<TKey, TValue> : Dictionary<TKey, IList<TValue>>, IDictionaryOfLists<TKey, TValue>
     {
         /// <summary>

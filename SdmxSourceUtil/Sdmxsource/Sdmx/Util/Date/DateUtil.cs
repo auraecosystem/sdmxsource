@@ -204,28 +204,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         }
 
         /// <summary>
-        ///     The create calendar.
-        /// </summary>
-        /// <param name="date">
-        ///     The date.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="Calendar" />.
-        /// </returns>
-        /// <exception cref="NotImplementedException">
-        ///     Throws NotImplementedException
-        /// </exception>
-        public static Calendar CreateCalendar(DateTime date)
-        {
-            throw new NotImplementedException(
-                "Java calendar is not the same as .NET calendar. We might not need to implement this.");
-
-            ////Calendar cal = CultureInfo.InvariantCulture.Calendar;
-            // . cal.setTime(date); // JAVA
-            ////return cal;
-        }
-
-        /// <summary>
         ///     Creates a list of all the date values between the from and to dates.  The dates are iterated by the
         ///     time format.  The format of the dates is also dependant on the time format.
         /// </summary>
@@ -275,7 +253,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
                     break;
 
                 default:
-                    throw new Exception("Unsupported time format : " + format);
+                    throw new SdmxException("Unsupported time format : " + format);
             }
 
             return returnList;

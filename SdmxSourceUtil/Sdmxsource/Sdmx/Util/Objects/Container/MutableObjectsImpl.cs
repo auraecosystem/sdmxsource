@@ -985,6 +985,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         ///     The <see cref="ISet{T}" /> .
         /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="structureType"/> is <see langword="null" />.</exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "Big switch statement. It is OK")]
         public ISet<IMaintainableMutableObject> GetMaintainables(SdmxStructureType structureType)
         {
             if (structureType == null)

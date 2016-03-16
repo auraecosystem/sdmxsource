@@ -43,7 +43,6 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
     ///     <p />
     ///     If this bean is constructed with no version information then version 1.0 is assumed
     /// </summary>
-    [Serializable]
     public class StructureReferenceImpl : IStructureReference
     {
         /// <summary>
@@ -370,7 +369,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
         /// <summary>
         ///     Gets the child reference.
         /// </summary>
-        public virtual IIdentifiableRefObject ChildReference
+        public IIdentifiableRefObject ChildReference
         {
             get
             {
@@ -880,6 +879,15 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Reference
             return "Target :" + this.TargetReference + " - " + "Agency Id: " + maintainableReference.AgencyId + " - "
                    + "Maintainable Id: " + maintainableReference.MaintainableId + " - " + "Version: "
                    + maintainableReference.Version + concat;
+        }
+
+        /// <summary>
+        /// Updates the version.
+        /// </summary>
+        /// <param name="version">The version.</param>
+        protected void UpdateVersion(string version)
+        {
+            this._version = version;
         }
 
         /// <summary>

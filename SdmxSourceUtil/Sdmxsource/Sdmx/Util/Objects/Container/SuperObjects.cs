@@ -38,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Process;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Registry;
+    using Org.Sdmxsource.Util.Extensions;
 
     #endregion
 
@@ -111,43 +112,19 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
             {
                 foreach (IMaintainableSuperObject currentMaintainable in maintainables)
                 {
-                    if (currentMaintainable is ICategorySchemeSuperObject)
+                    this._categorySchemes.AddIfOfType(currentMaintainable);
+                    this._codelists.AddIfOfType(currentMaintainable);
+                    this._conceptSchemes.AddIfOfType(currentMaintainable);
+                    this._dataflows.AddIfOfType(currentMaintainable);
+                    this._hcls.AddIfOfType(currentMaintainable);
+                    this._dataStructures.AddIfOfType(currentMaintainable);
+                    if (currentMaintainable.BuiltFrom.StructureType == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement))
                     {
-                        this._categorySchemes.Add((ICategorySchemeSuperObject)currentMaintainable);
+                        this._provisionAgreement.AddIfOfType(currentMaintainable);
                     }
-                    else if (currentMaintainable is ICodelistSuperObject)
-                    {
-                        this._codelists.Add((ICodelistSuperObject)currentMaintainable);
-                    }
-                    else if (currentMaintainable is IConceptSchemeSuperObject)
-                    {
-                        this._conceptSchemes.Add((IConceptSchemeSuperObject)currentMaintainable);
-                    }
-                    else if (currentMaintainable is IDataflowSuperObject)
-                    {
-                        this._dataflows.Add((IDataflowSuperObject)currentMaintainable);
-                    }
-                    else if (currentMaintainable is IHierarchicalCodelistSuperObject)
-                    {
-                        this._hcls.Add((IHierarchicalCodelistSuperObject)currentMaintainable);
-                    }
-                    else if (currentMaintainable is IDataStructureSuperObject)
-                    {
-                        this._dataStructures.Add((IDataStructureSuperObject)currentMaintainable);
-                    }
-                    else if (currentMaintainable.BuiltFrom.StructureType
-                             == SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement))
-                    {
-                        this._provisionAgreement.Add((IProvisionAgreementSuperObject)currentMaintainable);
-                    }
-                    else if (currentMaintainable is IProcessSuperObject)
-                    {
-                        this._processes.Add((IProcessSuperObject)currentMaintainable);
-                    }
-                    else if (currentMaintainable is IRegistrationSuperObject)
-                    {
-                        this._registrations.Add((IRegistrationSuperObject)currentMaintainable);
-                    }
+
+                    this._processes.AddIfOfType(currentMaintainable);
+                    this._registrations.AddIfOfType(currentMaintainable);
                 }
             }
         }
@@ -442,7 +419,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
                     break;
 
                 case SdmxStructureEnumType.ProvisionAgreement:
-                    this.AddHierarchicalCodelist((IHierarchicalCodelistSuperObject)maintainableObject);
+                    this.AddProvision((IProvisionAgreementSuperObject)maintainableObject);
                     break;
 
                 case SdmxStructureEnumType.Registration:

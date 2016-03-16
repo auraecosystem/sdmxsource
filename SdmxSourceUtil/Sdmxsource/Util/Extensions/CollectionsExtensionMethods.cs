@@ -32,6 +32,41 @@ namespace Org.Sdmxsource.Util.Extensions
     public static class CollectionsExtensionMethods
     {
         /// <summary>
+        /// Adds only if the <paramref name="item" /> is <typeparamref name="T" />
+        /// </summary>
+        /// <typeparam name="T">The item type</typeparam>
+        /// <param name="collection">The collection.</param>
+        /// <param name="item">The item.</param>
+        /// <returns><c>true</c> if <paramref name="item"/> is added, <c>false</c> otherwise.</returns>
+        /// <exception cref="System.ArgumentNullException">
+        /// collection
+        /// or
+        /// item
+        /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="collection" /> is <see langword="null" />.</exception>
+         public static bool AddIfOfType<T>(this ICollection<T> collection, object item) where T : class
+        {
+            if (collection == null)
+            {
+                throw new ArgumentNullException("collection");
+            }
+
+            if (item == null)
+            {
+                throw new ArgumentNullException("item");
+            }
+
+            T castItem = item as T;
+            if (castItem != null)
+            {
+                collection.Add(castItem);
+                return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
         ///     The add all.
         /// </summary>
         /// <param name="collection">
