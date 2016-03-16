@@ -11,6 +11,7 @@
     <Rule Id="CA1020" Action="None" />
     <Rule Id="CA1024" Action="None" />
     <Rule Id="CA1028" Action="None" />
+    <Rule Id="CA1036" Action="None" />
     <Rule Id="CA1040" Action="None" />
     <Rule Id="CA1054" Action="None" />
     <Rule Id="CA1055" Action="None" />
