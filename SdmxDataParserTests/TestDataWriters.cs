@@ -230,7 +230,7 @@ namespace SdmxDataParserTests
         [TestCase(DataEnumType.EdiTs)]
         public void TestDataWriterEngine(DataEnumType format)
         {
-            string outfile = string.Format("{0}.xml", format);
+            string outfile = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}.xml", format);
             DataType fromEnum = DataType.GetFromEnum(format);
             var objects = GetSdmxObjects();
             IDataStructureObject dataStructureObject = objects.DataStructures.First();
@@ -350,7 +350,7 @@ namespace SdmxDataParserTests
         [TestCase(DataEnumType.Generic21)]
         public void TestDataWriterEngineMultiDataset(DataEnumType format)
         {
-            string outfile = string.Format("{0}-multi.xml", format);
+            string outfile = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-multi.xml", format);
             DataType fromEnum = DataType.GetFromEnum(format);
             var objects = GetSdmxObjects();
             IDataStructureObject dataStructureObject = objects.DataStructures.First();
@@ -565,7 +565,7 @@ namespace SdmxDataParserTests
         [TestCase(DataEnumType.Generic21)]
         public void TestDataWriterEngineAllDimensions(DataEnumType format)
         {
-            string outfile = string.Format("{0}-alldim.xml", format);
+            string outfile = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-alldim.xml", format);
             DataType fromEnum = DataType.GetFromEnum(format);
             using (Stream writer = File.Create(outfile))
             {
@@ -735,7 +735,7 @@ namespace SdmxDataParserTests
         [TestCase(DataEnumType.Generic21, "FREQ")]
         public void TestDataWriterEngineDimensionAtObs(DataEnumType format, string dimAtObs)
         {
-            string outfile = string.Format("{0}-{1}.xml", format, dimAtObs);
+            string outfile = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-{1}.xml", format, dimAtObs);
             DataType fromEnum = DataType.GetFromEnum(format);
             using (Stream writer = File.Create(outfile))
             {

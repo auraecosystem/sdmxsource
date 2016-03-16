@@ -257,11 +257,11 @@ namespace Org.Sdmxsource.Util.Io
                 tmpDir.Create();
             }
 
-            string tempFile = string.Format("{0}{1}{2}", prefix, Path.GetRandomFileName(), suffix);
+            string tempFile = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}{1}{2}", prefix, Path.GetRandomFileName(), suffix);
             var file = new FileInfo(Path.Combine(tmpDir.FullName, tempFile));
             while (file.Exists)
             {
-                tempFile = string.Format("{0}{1}{2}", prefix, Path.GetRandomFileName(), suffix);
+                tempFile = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}{1}{2}", prefix, Path.GetRandomFileName(), suffix);
                 file = new FileInfo(Path.Combine(tmpDir.FullName, tempFile));
             }
 

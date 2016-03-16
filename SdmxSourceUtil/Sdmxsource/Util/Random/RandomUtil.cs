@@ -95,8 +95,8 @@ namespace Org.Sdmxsource.Util.Random
         {
             int r1 = RandomGenerator.Next();
             int r2 = RandomGenerator.Next();
-            string hash1 = string.Format("{0:x}", r1);
-            string hash2 = string.Format("{0:x}", r2);
+            string hash1 = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0:x}", r1);
+            string hash2 = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0:x}", r2);
             return hash1 + hash2;
         }
     }

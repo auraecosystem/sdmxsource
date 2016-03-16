@@ -26,6 +26,7 @@ namespace Org.Sdmxsource.Util
     #region Using directives
 
     using System;
+    using System.Globalization;
     using System.Text.RegularExpressions;
 
     #endregion
@@ -82,7 +83,7 @@ namespace Org.Sdmxsource.Util
             }
 
             string[] itemsV1 = version.Split(new[] { '.' }, StringSplitOptions.RemoveEmptyEntries);
-            int majorVersion = int.Parse(itemsV1[0]);
+            int majorVersion = int.Parse(itemsV1[0], CultureInfo.InvariantCulture);
             if (majorIncrement)
             {
                 return ++majorVersion + ".0";
@@ -91,7 +92,7 @@ namespace Org.Sdmxsource.Util
             int minorVersion = 0;
             if (itemsV1.Length > 1)
             {
-                minorVersion = int.Parse(itemsV1[1]);
+                minorVersion = int.Parse(itemsV1[1], CultureInfo.InvariantCulture);
             }
 
             minorVersion = minorVersion + 1;
@@ -117,8 +118,8 @@ namespace Org.Sdmxsource.Util
 
             for (int i = 0; i < limit; i++)
             {
-                decimal value1 = decimal.Parse(itemsV1[i]);
-                decimal value2 = decimal.Parse(itemsV2[i]);
+                decimal value1 = decimal.Parse(itemsV1[i], CultureInfo.InvariantCulture);
+                decimal value2 = decimal.Parse(itemsV2[i], CultureInfo.InvariantCulture);
                 int compare = value1.CompareTo(value2);
                 if (compare != 0)
                 {

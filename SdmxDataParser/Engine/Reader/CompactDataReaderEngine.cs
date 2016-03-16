@@ -415,7 +415,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
             catch (SdmxSemmanticException e)
             {
                 throw new SdmxSemmanticException(
-                    string.Format("Error while processing group attributes for group '{0}' ", this.GroupId), 
+                    string.Format(System.Globalization.CultureInfo.InvariantCulture, "Error while processing group attributes for group '{0}' ", this.GroupId), 
                     e);
             }
 
@@ -458,7 +458,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 if (this.CurrentKeyValue != null)
                 {
                     throw new SdmxSemmanticException(
-                        string.Format("Error while processing observation for key {0}", this.CurrentKeyValue));
+                        string.Format(System.Globalization.CultureInfo.InvariantCulture, "Error while processing observation for key {0}", this.CurrentKeyValue));
                 }
 
                 throw new SdmxSemmanticException("Error while processing observation", e);
@@ -531,7 +531,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                         if (this.IsTimeSeries || !this.CrossSectionConcept.Equals(dimensionConcept))
                         {
                             throw new SdmxSemmanticException(
-                                string.Format("Missing series key value for concept: {0}", dimensionConcept));
+                                string.Format(System.Globalization.CultureInfo.InvariantCulture, "Missing series key value for concept: {0}", dimensionConcept));
                         }
                     }
                 }
@@ -886,7 +886,7 @@ namespace Org.Sdmxsource.Sdmx.DataParser.Engine.Reader
                 if (this.CurrentKeyValue != null)
                 {
                     throw new SdmxSemmanticException(
-                        string.Format("Error while processing observation for key {0}", this.CurrentKeyValue), 
+                        string.Format(System.Globalization.CultureInfo.InvariantCulture, "Error while processing observation for key {0}", this.CurrentKeyValue), 
                         e);
                 }
 

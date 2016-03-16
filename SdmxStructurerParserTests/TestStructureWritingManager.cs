@@ -320,7 +320,7 @@ namespace SdmxStructureParserTests
 
             StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2RegistryQueryResponseDocument);
             var sdmxStructureFormat = new SdmxStructureFormat(format);
-            var outputFileName = string.Format("{0}-output.xml", fileInfo.Name);
+            var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output.xml", fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
                 this._writerManager.WriteStructures(objects, sdmxStructureFormat, stream);    
@@ -370,7 +370,7 @@ namespace SdmxStructureParserTests
 
             StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument);
             var sdmxStructureFormat = new SdmxStructureFormat(format);
-            var outputFileName = string.Format("{0}-output.xml", fileInfo.Name);
+            var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output.xml", fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
                 var settings = new XmlWriterSettings { Indent = true };
@@ -440,7 +440,7 @@ namespace SdmxStructureParserTests
 
             StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument);
             var sdmxStructureFormat = new SdmxStructureFormat(format);
-            var outputFileName = string.Format("{0}-output.xml", fileInfo.Name);
+            var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output.xml", fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
                 var settings = new XmlWriterSettings { Indent = true };
@@ -507,7 +507,7 @@ namespace SdmxStructureParserTests
 
             StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument);
             var sdmxStructureFormat = new SdmxStructureFormat(format);
-            var outputFileName = string.Format("{0}-output.xml", fileInfo.Name);
+            var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output.xml", fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
                 var settings = new XmlWriterSettings { Indent = true };
@@ -566,7 +566,7 @@ namespace SdmxStructureParserTests
 
             StructureOutputFormat format = StructureOutputFormat.GetFromEnum(StructureOutputFormatEnumType.SdmxV2StructureDocument);
             var sdmxStructureFormat = new SdmxStructureFormat(format);
-            var outputFileName = string.Format("{0}-output.xml", fileInfo.Name);
+            var outputFileName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}-output.xml", fileInfo.Name);
             using (var stream = File.Create(outputFileName))
             {
                 var settings = new XmlWriterSettings { Indent = true };

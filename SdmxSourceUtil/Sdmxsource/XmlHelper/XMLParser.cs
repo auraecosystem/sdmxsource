@@ -28,6 +28,7 @@ namespace Org.Sdmxsource.XmlHelper
     using System;
     using System.Collections.Generic;
     using System.Diagnostics;
+    using System.Globalization;
     using System.IO;
     using System.Xml;
     using System.Xml.Schema;
@@ -209,6 +210,7 @@ namespace Org.Sdmxsource.XmlHelper
 
             Trace.WriteLine(args.Exception);
             string message = string.Format(
+                CultureInfo.InvariantCulture,
                 "{0} Line: {1}. Column {2} Error:\n {3}", 
                 args.Exception.SourceUri, 
                 args.Exception.LineNumber, 

@@ -119,7 +119,7 @@ namespace Org.Sdmxsource.XmlHelper
                             resourceName = resourceName.Substring(1);
                         }
 
-                        resourceName = string.Format("{0}.{1}", this._rootDir, resourceName);
+                        resourceName = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0}.{1}", this._rootDir, resourceName);
                         stream = assembly.GetManifestResourceStream(resourceName);
                     }
                     catch (Exception e)

@@ -143,7 +143,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Date
         {
             get
             {
-                return DateTime.Now.ToString("yyyy-MM-dd'T'HH:mm:ss.SSS");
+                return DateTime.Now.ToString("yyyy-MM-dd'T'HH:mm:ss.SSS", System.Globalization.CultureInfo.InvariantCulture);
             }
         }
 

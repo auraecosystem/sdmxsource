@@ -91,7 +91,7 @@ namespace SdmxStructureMutableParserTests
             }
 
             Trace.WriteLine(args.Exception);
-            Trace.WriteLine(string.Format("{3}:{0} Column: {1}. Error:\n {2}", args.Exception.SourceUri, args.Exception.LineNumber, args.Exception.LinePosition, args.Exception.Message));
+            Trace.WriteLine(string.Format(System.Globalization.CultureInfo.InvariantCulture, "{3}:{0} Column: {1}. Error:\n {2}", args.Exception.SourceUri, args.Exception.LineNumber, args.Exception.LinePosition, args.Exception.Message));
             throw args.Exception;
         }
 

@@ -105,7 +105,7 @@ namespace Org.Sdmxsource.Util.ResourceBundle
                 return id;
             }
 
-            return string.Format(GetString(id, _loc), args);
+            return string.Format(CultureInfo.InvariantCulture, GetString(id, _loc), args);
         }
 
         /// <summary>
@@ -116,7 +116,7 @@ namespace Org.Sdmxsource.Util.ResourceBundle
         /// <returns>The decoded message</returns>
         public static string DecodeMessageDefaultLocale(string id, params object[] args)
         {
-            return string.Format(GetString(id, _loc), args);
+            return string.Format(CultureInfo.InvariantCulture, GetString(id, _loc), args);
         }
 
         /// <summary>
@@ -134,7 +134,7 @@ namespace Org.Sdmxsource.Util.ResourceBundle
             }
 
             var format = GetString(id, _loc);
-            return string.Format(format, args);
+            return string.Format(CultureInfo.InvariantCulture, format, args);
         }
 
         /// <summary>
@@ -158,7 +158,7 @@ namespace Org.Sdmxsource.Util.ResourceBundle
                 {
                     if (format != null)
                     {
-                        return string.Format(format, args);
+                        return string.Format(CultureInfo.InvariantCulture, format, args);
                     }
 
                     return messageCode + " - " + string.Join(" - ", args.Where(o => o != null).Select(o => o.ToString()));
@@ -175,7 +175,7 @@ namespace Org.Sdmxsource.Util.ResourceBundle
             {
                 _log.ErrorFormat(CultureInfo.InvariantCulture, "{0} - {1} - {2} - {3}", messageCode, format, locale, args);
                 _log.Error("While ResolveMessage", th);
-                return string.Format("{0} - {1}", messageCode, format ?? string.Empty);
+                return string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0} - {1}", messageCode, format ?? string.Empty);
             }
             catch (CultureNotFoundException th)
             {

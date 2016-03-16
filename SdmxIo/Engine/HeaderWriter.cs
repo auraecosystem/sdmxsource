@@ -143,7 +143,7 @@ namespace Estat.Sri.SdmxParseBase.Engine
                 header = this._retrievalManager != null
                              ? this._retrievalManager.Header
                              : new HeaderImpl(
-                                   string.Format("IDREF{0}", DateTime.Now.Ticks.ToString(CultureInfo.InvariantCulture)), 
+                                   string.Format(System.Globalization.CultureInfo.InvariantCulture, "IDREF{0}", DateTime.Now.Ticks.ToString(CultureInfo.InvariantCulture)), 
                                    DefaultSenderId);
             }
 
