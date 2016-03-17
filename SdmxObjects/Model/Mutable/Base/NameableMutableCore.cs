@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     using Org.Sdmxsource.Sdmx.Api.Model;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Attributes;
 
     /// <summary>
     ///     The nameable mutable core.
@@ -187,8 +188,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        protected internal override bool ProcessReader(ISdmxReader reader)
+        protected internal override bool ProcessReader([ValidatedNotNull]ISdmxReader reader)
         {
+            if (reader == null)
+            {
+                throw new ArgumentNullException("reader");
+            }
+
             if (base.ProcessReader(reader))
             {
                 return true;

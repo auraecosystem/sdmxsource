@@ -60,9 +60,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="objTarget">
         ///     The obj target.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="objTarget"/> is <see langword="null" />.</exception>
         protected AnnotableMutableCore(IAnnotableObject objTarget)
             : base(objTarget)
         {
+            if (objTarget == null)
+            {
+                throw new ArgumentNullException("objTarget");
+            }
+
             this._annotations = new List<IAnnotationMutableObject>();
             if (objTarget.Annotations != null)
             {
@@ -94,7 +100,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             if (annotation == null)
             {
-                _annotations = new List<IAnnotationMutableObject>();
+                this._annotations = new List<IAnnotationMutableObject>();
             }
 
             this._annotations.Add(annotation);
@@ -115,7 +121,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
             mutable.Title = title;
             mutable.Type = type;
             mutable.Uri = new Uri(url);
-            AddAnnotation(mutable);
+            this.AddAnnotation(mutable);
             return mutable;
         }
 
@@ -130,6 +136,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </returns>
         protected internal virtual bool ProcessReader(ISdmxReader reader)
         {
+            if (reader == null)
+            {
+                throw new ArgumentNullException("reader");
+            }
+
             if (reader.CurrentElement.Equals("Annotations"))
             {
                 reader.MoveNextElement();

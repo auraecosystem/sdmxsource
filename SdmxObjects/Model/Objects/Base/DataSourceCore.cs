@@ -104,9 +104,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="datasource"/> is <see langword="null" />.</exception>
         public DataSourceCore(DatasourceType datasource, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Datasource), parent)
         {
+            if (datasource == null)
+            {
+                throw new ArgumentNullException("datasource");
+            }
+
             if (datasource.SimpleDatasource != null)
             {
                 this._isSimpleDatasource = true;
@@ -140,9 +146,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="datasource"/> is <see langword="null" />.</exception>
         public DataSourceCore(QueryableDataSourceType datasource, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Datasource), parent)
         {
+            if (datasource == null)
+            {
+                throw new ArgumentNullException("datasource");
+            }
+            
             this._isSimpleDatasource = false;
             this._isRestDatasource = datasource.isRESTDatasource;
             this._isWebServiceDatasource = datasource.isWebServiceDatasource;
@@ -161,11 +173,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="datasource"/> is <see langword="null" />.</exception>
         public DataSourceCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common.QueryableDataSourceType datasource, 
             ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Datasource), parent)
         {
+            if (datasource == null)
+            {
+                throw new ArgumentNullException("datasource");
+            }
+
             this._isSimpleDatasource = false;
             this._isRestDatasource = datasource.isRESTDatasource;
             this._isWebServiceDatasource = datasource.isWebServiceDatasource;

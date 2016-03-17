@@ -169,9 +169,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <exception cref="SdmxException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="annotation"/> is <see langword="null" />.</exception>
         public AnnotationObjectCore(AnnotationType annotation, ISdmxObject parent)
             : base(_annotationType, parent)
         {
+            if (annotation == null)
+            {
+                throw new ArgumentNullException("annotation");
+            }
+
             this._text = new List<ITextTypeWrapper>();
             this._title = annotation.AnnotationTitle;
             this._type = annotation.AnnotationType1;
@@ -208,11 +214,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <exception cref="SdmxException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="annotation"/> is <see langword="null" />.</exception>
         public AnnotationObjectCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.AnnotationType annotation, 
             ISdmxObject parent)
             : base(_annotationType, parent)
         {
+            if (annotation == null)
+            {
+                throw new ArgumentNullException("annotation");
+            }
+
             this._text = new List<ITextTypeWrapper>();
             this._title = annotation.AnnotationTitle;
             this._type = annotation.AnnotationType1; // $$$ 1 ?
@@ -248,11 +260,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <exception cref="SdmxException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="annotation"/> is <see langword="null" />.</exception>
         public AnnotationObjectCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationType annotation, 
             ISdmxObject parent)
             : base(_annotationType, parent)
         {
+            if (annotation == null)
+            {
+                throw new ArgumentNullException("annotation");
+            }
+
             this._text = new List<ITextTypeWrapper>();
             this._title = annotation.AnnotationTitle;
             this._type = annotation.AnnotationType1;

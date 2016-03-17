@@ -40,8 +40,14 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         ///     Initializes a new instance of the <see cref="AnnotationSuperObject" /> class.
         /// </summary>
         /// <param name="annotation">The annotation.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="annotation"/> is <see langword="null" />.</exception>
         public AnnotationSuperObject(IAnnotation annotation)
         {
+            if (annotation == null)
+            {
+                throw new ArgumentNullException("annotation");
+            }
+
             this.Title = annotation.Title;
             this.Url = annotation.Uri;
             this.Type = annotation.Type;
@@ -51,7 +57,13 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <summary>
         ///     Gets the text of the annotation in the default locale
         /// </summary>
-        public string Text { get; private set; }
+        public string Text
+        {
+            get
+            {
+                return LocaleUtil.GetStringByDefaultLocale(this.Texts);
+            }
+        }
 
         /// <summary>
         ///     Gets the text of the annotation in the default locale

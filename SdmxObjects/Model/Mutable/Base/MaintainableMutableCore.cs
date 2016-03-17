@@ -105,9 +105,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="objTarget">
         ///     The obj target.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="objTarget"/> is <see langword="null" />.</exception>
         protected MaintainableMutableCore(IMaintainableObject objTarget)
             : base(objTarget)
         {
+            if (objTarget == null)
+            {
+                throw new ArgumentNullException("objTarget");
+            }
+
             this._agencyId = objTarget.AgencyId;
             if (objTarget.StartDate != null)
             {

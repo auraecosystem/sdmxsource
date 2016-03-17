@@ -41,7 +41,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process
         /// </summary>
         /// <param name="process">The process.</param>
         /// <param name="processSteps">The process steps.</param>
-        public ProcessSuperObject(IProcessObject process, List<IProcessStepSuperObject> processSteps)
+        public ProcessSuperObject(IProcessObject process, IList<IProcessStepSuperObject> processSteps)
             : base(process)
         {
             this.Process = process;

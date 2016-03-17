@@ -59,9 +59,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="mutable"/> is <see langword="null" />.</exception>
         public ConstrainedDataKeyCore(IConstrainedDataKeyMutableObject mutable, IConstraintDataKeySet parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKey), parent)
         {
+            if (mutable == null)
+            {
+                throw new ArgumentNullException("mutable");
+            }
+
             this._keyValues = new List<IKeyValue>();
 
             foreach (IKeyValue each in mutable.KeyValues)
@@ -88,9 +94,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="dataKeyType"/> is <see langword="null" />.</exception>
         public ConstrainedDataKeyCore(DistinctKeyType dataKeyType, IConstraintDataKeySet parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKey), parent)
         {
+            if (dataKeyType == null)
+            {
+                throw new ArgumentNullException("dataKeyType");
+            }
+
             this._keyValues = new List<IKeyValue>();
 
             foreach (DinstinctKeyValueType componentValueSet in dataKeyType.GetTypedKeyValue<DinstinctKeyValueType>())
@@ -169,24 +181,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <filterpriority>2</filterpriority>
         public override bool Equals(object obj)
         {
-            if (obj == this)
+            if (ReferenceEquals(obj, this))
             {
                 return true;
             }
 
             // Can match another of same type
-            if (!(obj is IConstrainedDataKey))
+            var key = obj as IConstrainedDataKey;
+            if (key == null)
             {
                 return false;
             }
 
-            var other = (IConstrainedDataKey)obj;
-            if (other.KeyValues.Count != this.KeyValues.Count)
+            if (key.KeyValues.Count != this.KeyValues.Count)
             {
                 return false;
             }
 
-            foreach (IKeyValue otherKv in other.KeyValues)
+            foreach (IKeyValue otherKv in key.KeyValues)
             {
                 bool found = false;
 
@@ -228,20 +240,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///     The equals.
-        /// </summary>
-        /// <param name="other">
-        ///     The other.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="bool" /> .
-        /// </returns>
-        protected bool Equals(ConstrainedDataKeyCore other)
-        {
-            return Equals(this._keyValues, other._keyValues);
-        }
-
-        /// <summary>
         ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
@@ -260,7 +258,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 }
 
                 idSet.Add(kv.Concept);
-                if (!kv.Code.Equals(ContentConstraintObject.WildcardCode, StringComparison.InvariantCultureIgnoreCase))
+                if (!kv.Code.Equals(ContentConstraintObject.WildcardCode, StringComparison.OrdinalIgnoreCase))
                 {
                     count++;
                 }

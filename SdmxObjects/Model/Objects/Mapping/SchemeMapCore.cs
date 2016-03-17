@@ -131,6 +131,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="createdFrom"/> is <see langword="null" />.</exception>
         internal SchemeMapCore(
             IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 
@@ -142,6 +143,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             IIdentifiableObject parent)
             : base(createdFrom, structureType, id, uri, name, description, annotationsType, parent)
         {
+            if (createdFrom == null)
+            {
+                throw new ArgumentNullException("createdFrom");
+            }
         }
 
         /// <summary>

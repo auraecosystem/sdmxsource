@@ -62,7 +62,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
             var allCodes = codelist.Items;
             if (allCodes != null)
             {
-                var codeChildMap = new Dictionary<ICode, List<ICode>>();
+                var codeChildMap = new Dictionary<ICode, IList<ICode>>();
                 _log.Debug("Create code Child Map");
                 foreach (var currentCode in allCodes)
                 {
@@ -71,7 +71,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
                         var parent = codelist.GetCodeById(currentCode.ParentCode);
 
                         // Add the child to the parent to the key, and the child to the value
-                        List<ICode> children;
+                        IList<ICode> children;
                         codeChildMap.TryGetValue(parent, out children);
                         if (children == null)
                         {

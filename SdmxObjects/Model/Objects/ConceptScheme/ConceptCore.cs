@@ -37,6 +37,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The concept core.
@@ -154,19 +155,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         /// <param name="concept">
         ///     The sdmxObject.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="parent"/> is <see langword="null" />.</exception>
         public ConceptCore(
             IConceptSchemeObject parent, 
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ConceptType concept)
             : base(
                 concept, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept), 
-                concept.id, 
-                concept.uri, 
-                concept.Name, 
-                concept.Description, 
-                concept.Annotations, 
+                concept.PassNoNull("concept").id, 
+                concept.PassNoNull("concept").uri, 
+                concept.PassNoNull("concept").Name, 
+                concept.PassNoNull("concept").Description, 
+                concept.PassNoNull("concept").Annotations, 
                 parent)
         {
+            if (parent == null)
+            {
+                throw new ArgumentNullException("parent");
+            }
+
             if (!string.IsNullOrWhiteSpace(concept.coreRepresentation))
             {
                 string representationAgency = concept.coreRepresentationAgency;
@@ -213,11 +220,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             : base(
                 concept, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept), 
-                concept.id, 
-                concept.uri, 
-                concept.Name, 
+                concept.PassNoNull("concept").id, 
+                concept.PassNoNull("concept").uri, 
+                concept.PassNoNull("concept").Name, 
                 null, 
-                concept.Annotations, 
+                concept.PassNoNull("concept").Annotations, 
                 parent)
         {
         }

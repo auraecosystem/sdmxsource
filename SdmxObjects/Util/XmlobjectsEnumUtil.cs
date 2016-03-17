@@ -31,15 +31,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
     /// <summary>
     ///     The xml objects enum util.
     /// </summary>
-    public class XmlobjectsEnumUtil
+    public static class XmlobjectsEnumUtil
     {
-        /// <summary>
-        ///     Prevents a default instance of the <see cref="XmlobjectsEnumUtil" /> class from being created.
-        /// </summary>
-        private XmlobjectsEnumUtil()
-        {
-        }
-
         /// <summary>
         ///     The build v 21.
         /// </summary>

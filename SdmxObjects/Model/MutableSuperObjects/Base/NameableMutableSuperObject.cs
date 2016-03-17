@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
@@ -40,9 +41,15 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         ///     Initializes a new instance of the <see cref="NameableMutableSuperObject" /> class.
         /// </summary>
         /// <param name="identifiable">The identifiable.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="identifiable"/> is <see langword="null" />.</exception>
         public NameableMutableSuperObject(INameableSuperObject identifiable)
             : base(identifiable)
         {
+            if (identifiable == null)
+            {
+                throw new ArgumentNullException("identifiable");
+            }
+
             // HACK This is a hack
             Descriptions = new List<ITextTypeWrapperMutableObject>();
             Names = new List<ITextTypeWrapperMutableObject>();

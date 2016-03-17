@@ -37,6 +37,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Util.Date;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Attributes;
 
     using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
 
@@ -186,6 +187,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected internal MaintainableObjectCore(IMaintainableMutableObject itemMutableObject)
             : base(itemMutableObject, null)
         {
+            if (itemMutableObject == null)
+            {
+                throw new ArgumentNullException("itemMutableObject");
+            }
+
             this._isFinal = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._isExternalReference = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._agencyId = itemMutableObject.AgencyId;
@@ -246,6 +252,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected internal MaintainableObjectCore(MaintainableType createdFrom, SdmxStructureType structureType)
             : base(createdFrom, structureType, null)
         {
+            if (createdFrom == null)
+            {
+                throw new ArgumentNullException("createdFrom");
+            }
+
             this._isFinal = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._isExternalReference = TertiaryBool.GetFromEnum(TertiaryBoolEnumType.Unset);
             this._agencyId = createdFrom.agencyID;

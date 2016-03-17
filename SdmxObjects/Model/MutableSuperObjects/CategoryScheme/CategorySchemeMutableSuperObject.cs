@@ -41,7 +41,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.CategorySche
         public CategorySchemeMutableSuperObject(ICategorySchemeSuperObject categoryScheme)
             : base(categoryScheme)
         {
-            Categories = new List<ICategoryMutableSuperObject>();
+            this.Categories = new List<ICategoryMutableSuperObject>();
 
             if (categoryScheme.Categories != null)
             {
@@ -57,6 +57,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.CategorySche
         /// </summary>
         public CategorySchemeMutableSuperObject()
         {
+            this.Categories = new List<ICategoryMutableSuperObject>();
         }
 
         /// <summary>

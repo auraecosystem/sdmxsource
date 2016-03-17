@@ -57,9 +57,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <param name="objTarget">
         ///     The agencySchemeMutable target.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="objTarget"/> is <see langword="null" />.</exception>
         public AttributeListMutableCore(IAttributeList objTarget)
             : base(objTarget)
         {
+            if (objTarget == null)
+            {
+                throw new ArgumentNullException("objTarget");
+            }
+
             this._attributes = new List<IAttributeMutableObject>();
             if (objTarget.Attributes != null)
             {

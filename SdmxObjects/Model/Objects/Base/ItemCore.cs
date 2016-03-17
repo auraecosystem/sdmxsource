@@ -50,9 +50,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
-        public ItemCore(IItemMutableObject itemMutableObject, IIdentifiableObject parent)
+        /// <exception cref="ArgumentNullException"><paramref name="itemMutableObject"/> is <see langword="null" />.</exception>
+        protected ItemCore(IItemMutableObject itemMutableObject, IIdentifiableObject parent)
             : base(itemMutableObject, parent)
         {
+            if (itemMutableObject == null)
+            {
+                throw new ArgumentNullException("itemMutableObject");
+            }
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -78,9 +83,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
-        public ItemCore(ItemType createdFrom, SdmxStructureType structureType, IIdentifiableObject parent)
+        /// <exception cref="ArgumentNullException"><paramref name="createdFrom"/> is <see langword="null" />.</exception>
+        protected ItemCore(ItemType createdFrom, SdmxStructureType structureType, IIdentifiableObject parent)
             : base(createdFrom, structureType, parent)
         {
+            if (createdFrom == null)
+            {
+                throw new ArgumentNullException("createdFrom");
+            }
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -114,7 +124,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
-        public ItemCore(
+        /// <exception cref="ArgumentNullException"><paramref name="createdFrom"/> is <see langword="null" />.</exception>
+        protected ItemCore(
             IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 
             string id, 
@@ -125,6 +136,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IIdentifiableObject parent)
             : base(createdFrom, structureType, id, uri, name, description, annotationsType, parent)
         {
+            if (createdFrom == null)
+            {
+                throw new ArgumentNullException("createdFrom");
+            }
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -158,7 +173,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
-        public ItemCore(
+        /// <exception cref="ArgumentNullException"><paramref name="createdFrom"/> is <see langword="null" />.</exception>
+        protected ItemCore(
             IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 
             string id, 
@@ -169,6 +185,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IIdentifiableObject parent)
             : base(createdFrom, structureType, id, uri, name, description, annotationsType, parent)
         {
+            if (createdFrom == null)
+            {
+                throw new ArgumentNullException("createdFrom");
+            }
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////

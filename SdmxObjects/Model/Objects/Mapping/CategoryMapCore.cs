@@ -127,6 +127,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryMap), parent)
         {
+            if (catType == null)
+            {
+                throw new ArgumentNullException("catType");
+            }
+
             this.sourceId = new List<string>();
             this.targetId = new List<string>();
             this.alias = catType.categoryAlias;

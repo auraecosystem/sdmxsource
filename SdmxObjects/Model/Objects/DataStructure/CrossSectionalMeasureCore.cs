@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The cross sectional measure core.
@@ -102,16 +103,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             : base(
                 createdFrom, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CrossSectionalMeasure), 
-                createdFrom.Annotations, 
-                createdFrom.TextFormat, 
-                createdFrom.codelistAgency, 
-                createdFrom.codelist, 
-                createdFrom.codelistVersion, 
-                createdFrom.conceptSchemeAgency, 
-                createdFrom.conceptSchemeRef, 
+                createdFrom.PassNoNull("createdFrom").Annotations, 
+                createdFrom.PassNoNull("createdFrom").TextFormat, 
+                createdFrom.PassNoNull("createdFrom").codelistAgency, 
+                createdFrom.PassNoNull("createdFrom").codelist, 
+                createdFrom.PassNoNull("createdFrom").codelistVersion, 
+                createdFrom.PassNoNull("createdFrom").conceptSchemeAgency, 
+                createdFrom.PassNoNull("createdFrom").conceptSchemeRef, 
                 GetConceptSchemeVersion(createdFrom), 
-                createdFrom.conceptAgency, 
-                createdFrom.conceptRef, 
+                createdFrom.PassNoNull("createdFrom").conceptAgency, 
+                createdFrom.PassNoNull("createdFrom").conceptRef, 
                 parent)
         {
             this.measureDimension = createdFrom.measureDimension;

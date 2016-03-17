@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
 {
     using System;
     using System.Collections.Generic;
+    using System.Diagnostics.Contracts;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
@@ -84,9 +85,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <param name="objTarget">
         ///     The agencySchemeMutable target.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="objTarget"/> is <see langword="null" />.</exception>
         public AttributeMutableCore(IAttributeObject objTarget)
             : base(objTarget)
         {
+            if (objTarget == null)
+            {
+                throw new ArgumentNullException("objTarget");
+            }
             this._dimensionReferences = new List<string>();
             this._conceptRoles = new List<IStructureReference>();
             this._attachmentLevel = objTarget.AttachmentLevel;

@@ -160,7 +160,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
                 return this.DeepEqualsInternal((IDataSetTarget)sdmxObject, includeFinalProperties);
             }

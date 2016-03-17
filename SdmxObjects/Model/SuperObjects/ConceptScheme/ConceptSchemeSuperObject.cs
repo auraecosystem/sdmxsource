@@ -54,6 +54,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
         /// <param name="conceptSchemeType">Type of the concept scheme.</param>
         /// <param name="representations">The representations.</param>
         /// <exception cref="SdmxSemmanticException">Semantic exception</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="conceptSchemeType"/> is <see langword="null" />.</exception>
         public ConceptSchemeSuperObject(
             IConceptSchemeObject conceptSchemeType, 
             IDictionary<IConceptObject, ICodelistSuperObject> representations)
@@ -61,7 +62,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.ConceptScheme
         {
             if (conceptSchemeType == null)
             {
-                throw new ArgumentException(typeof(IConceptSchemeObject).FullName);
+                throw new ArgumentNullException("conceptSchemeType");
+            }
+
+            if (representations == null)
+            {
+                throw new ArgumentNullException("representations");
             }
 
             conceptSchemeBean = conceptSchemeType;

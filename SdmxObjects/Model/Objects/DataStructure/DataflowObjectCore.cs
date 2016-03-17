@@ -40,6 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util.Extensions;
 
     using DataflowType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.DataflowType;
 
@@ -134,22 +135,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="dataflow">
         ///     The sdmxObject.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="dataflow"/> is <see langword="null" />.</exception>
         public DataflowObjectCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.DataflowType dataflow)
             : base(
                 dataflow, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow), 
-                dataflow.validTo, 
-                dataflow.validFrom, 
-                dataflow.version, 
-                CreateTertiary(dataflow.isFinal), 
-                dataflow.agencyID, 
-                dataflow.id, 
-                dataflow.uri, 
-                dataflow.Name, 
-                dataflow.Description, 
-                CreateTertiary(dataflow.isExternalReference), 
-                dataflow.Annotations)
+                dataflow.PassNoNull("dataflow").validTo, 
+                dataflow.PassNoNull("dataflow").validFrom, 
+                dataflow.PassNoNull("dataflow").version, 
+                CreateTertiary(dataflow.PassNoNull("dataflow").isFinal), 
+                dataflow.PassNoNull("dataflow").agencyID, 
+                dataflow.PassNoNull("dataflow").id, 
+                dataflow.PassNoNull("dataflow").uri, 
+                dataflow.PassNoNull("dataflow").Name, 
+                dataflow.PassNoNull("dataflow").Description, 
+                CreateTertiary(dataflow.PassNoNull("dataflow").isExternalReference), 
+                dataflow.PassNoNull("dataflow").Annotations)
         {
+            if (dataflow == null)
+            {
+                throw new ArgumentNullException("dataflow");
+            }
+
             Log.Debug("Building IDataflowObject from 2.0 SDMX");
             if (dataflow.KeyFamilyRef != null)
             {
@@ -264,7 +271,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
                 var that = (IDataflowObject)sdmxObject;
                 if (!this.Equivalent(this.keyFamilyRef, that.DataStructureRef))

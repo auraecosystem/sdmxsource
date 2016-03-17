@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Manager.Retrieval;
@@ -73,10 +74,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         /// <param name="serviceRetrievalManager">
         ///     The service retrieval manager.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="crossReferencingTree"/> is <see langword="null" />.</exception>
         public CrossReferenceTreeMutableCore(
             ICrossReferencingTree crossReferencingTree, 
             IServiceRetrievalManager serviceRetrievalManager)
         {
+            if (crossReferencingTree == null)
+            {
+                throw new ArgumentNullException("crossReferencingTree");
+            }
+
             this._referencingObjects = new List<ICrossReferenceTreeMutable>();
             if (serviceRetrievalManager != null)
             {

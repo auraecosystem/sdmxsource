@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     #region Using directives
 
+    using System;
     using System.Collections.Generic;
     using System.Linq;
 
@@ -206,9 +207,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     Initializes a new instance of the <see cref="ContactCore" /> class.
         /// </summary>
         /// <param name="contactType">Type of the contact.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="contactType"/> is <see langword="null" />.</exception>
         public ContactCore(ContactType contactType)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Contact), null)
         {
+            if (contactType == null)
+            {
+                throw new ArgumentNullException("contactType");
+            }
+
             if (ObjectUtil.ValidCollection(contactType.Department))
             {
                 foreach (TextType tt in contactType.Department)
@@ -264,9 +271,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         /// <param name="contactType">Type of the contact.</param>
         /// <param name="parent">The parent.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="contactType"/> is <see langword="null" />.</exception>
         public ContactCore(Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.ContactType contactType, ISdmxObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Contact), parent)
         {
+            if (contactType == null)
+            {
+                throw new ArgumentNullException("contactType");
+            }
             if (ObjectUtil.ValidCollection(contactType.Department))
             {
                 foreach (TextType tt in contactType.Department)
@@ -321,9 +333,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     Initializes a new instance of the <see cref="ContactCore" /> class.
         /// </summary>
         /// <param name="contactType">Type of the contact.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="contactType"/> is <see langword="null" />.</exception>
         public ContactCore(Org.Sdmx.Resources.SdmxMl.Schemas.V20.Message.ContactType contactType)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Contact), null)
         {
+            if (contactType == null)
+            {
+                throw new ArgumentNullException("contactType");
+            }
             if (ObjectUtil.ValidCollection(contactType.Department))
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType tt in contactType.Department)
@@ -390,9 +407,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     Initializes a new instance of the <see cref="ContactCore" /> class.
         /// </summary>
         /// <param name="contactType">Type of the contact.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="contactType"/> is <see langword="null" />.</exception>
         public ContactCore(Org.Sdmx.Resources.SdmxMl.Schemas.V10.message.ContactType contactType)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Contact), null)
         {
+            if (contactType == null)
+            {
+                throw new ArgumentNullException("contactType");
+            }
+
             if (ObjectUtil.ValidCollection(contactType.Department))
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.TextType tt in contactType.Department)

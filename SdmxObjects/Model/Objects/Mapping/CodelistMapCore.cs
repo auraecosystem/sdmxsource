@@ -35,6 +35,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     using CodeMap = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.CodeMap;
     using CodeMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CodeMapType;
@@ -176,11 +177,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             : base(
                 codeMapType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeListMap), 
-                codeMapType.id, 
+                codeMapType.PassNoNull("codeMapType").id, 
                 null, 
-                codeMapType.Name, 
-                codeMapType.Description, 
-                codeMapType.Annotations, 
+                codeMapType.PassNoNull("codeMapType").Name, 
+                codeMapType.PassNoNull("codeMapType").Description, 
+                codeMapType.PassNoNull("codeMapType").Annotations, 
                 parent)
         {
             try

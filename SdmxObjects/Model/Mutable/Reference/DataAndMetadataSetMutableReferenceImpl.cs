@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
 {
+    using System;
+
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
 
@@ -66,8 +68,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Reference
         /// <param name="immutable">
         ///     The immutable.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="immutable"/> is <see langword="null" />.</exception>
         public DataAndMetadataSetMutableReferenceImpl(IDataAndMetadataSetReference immutable)
         {
+            if (immutable == null)
+            {
+                throw new ArgumentNullException("immutable");
+            }
+
             this.dataSetReference = null;
             this.setId = null;
             this._isIsDataSetReference = false;

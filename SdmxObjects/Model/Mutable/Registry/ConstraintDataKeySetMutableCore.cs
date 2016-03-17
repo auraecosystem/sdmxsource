@@ -61,9 +61,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         /// <param name="immutable">
         ///     The immutable.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="immutable"/> is <see langword="null" />.</exception>
         public ConstraintDataKeySetMutableCore(IConstraintDataKeySet immutable)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKeyset))
         {
+            if (immutable == null)
+            {
+                throw new ArgumentNullException("immutable");
+            }
+
             this.constrainedKeys = new List<IConstrainedDataKeyMutableObject>();
 
             foreach (IConstrainedDataKey each in immutable.ConstrainedDataKeys)

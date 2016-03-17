@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
@@ -35,11 +36,17 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
     public abstract class AnnotableMutableSuperObject : IAnnotableMutableSuperObject
     {
         /// <summary>
-        ///     Initializes a new instance of the <see cref="AnnotableMutableSuperObject" /> class.
+        /// Initializes a new instance of the <see cref="AnnotableMutableSuperObject"/> class.
         /// </summary>
         /// <param name="superBean">The super bean.</param>
-        public AnnotableMutableSuperObject(IAnnotableSuperObject superBean)
+        /// <exception cref="ArgumentNullException"><paramref name="superBean"/> is <see langword="null" />.</exception>
+        protected AnnotableMutableSuperObject(IAnnotableSuperObject superBean)
         {
+            if (superBean == null)
+            {
+                throw new ArgumentNullException("superBean");
+            }
+
             if (superBean.Annotations != null)
             {
                 this.Annotations = new HashSet<IAnnotationMutableSuperObject>();
@@ -54,8 +61,14 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         ///     Initializes a new instance of the <see cref="AnnotableMutableSuperObject" /> class.
         /// </summary>
         /// <param name="superBean">The super bean.</param>
-        public AnnotableMutableSuperObject(IAnnotableObject superBean)
+        /// <exception cref="ArgumentNullException"><paramref name="superBean"/> is <see langword="null" />.</exception>
+        protected AnnotableMutableSuperObject(IAnnotableObject superBean)
         {
+            if (superBean == null)
+            {
+                throw new ArgumentNullException("superBean");
+            }
+
             if (superBean.Annotations != null)
             {
                 this.Annotations = new HashSet<IAnnotationMutableSuperObject>();
@@ -69,7 +82,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotableMutableSuperObject" /> class.
         /// </summary>
-        public AnnotableMutableSuperObject()
+        protected AnnotableMutableSuperObject()
         {
         }
 

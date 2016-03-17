@@ -48,6 +48,11 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         /// <param name="annotation">The annotation.</param>
         public AnnotationMutableSuperObject(IAnnotationSuperObject annotation)
         {
+            if (annotation == null)
+            {
+                throw new ArgumentNullException("annotation");
+            }
+
             this.Title = annotation.Title;
             if (annotation.Url != null)
             {
@@ -61,8 +66,14 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         ///     Initializes a new instance of the <see cref="AnnotationMutableSuperObject" /> class.
         /// </summary>
         /// <param name="annotation">The annotation.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="annotation"/> is <see langword="null" />.</exception>
         public AnnotationMutableSuperObject(IAnnotation annotation)
         {
+            if (annotation == null)
+            {
+                throw new ArgumentNullException("annotation");
+            }
+
             this.Title = annotation.Title;
             if (annotation.Uri != null)
             {

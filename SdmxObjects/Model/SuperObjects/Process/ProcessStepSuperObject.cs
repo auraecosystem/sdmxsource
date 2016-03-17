@@ -47,11 +47,11 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Process
         /// <param name="processSteps">The process steps.</param>
         public ProcessStepSuperObject(
             IProcessStepObject processStep, 
-            List<IInputOutputSuperObject> inputs, 
-            List<IInputOutputSuperObject> outputs, 
+            IList<IInputOutputSuperObject> inputs, 
+            IList<IInputOutputSuperObject> outputs, 
             IComputationObject computation, 
-            List<ITransition> transitions, 
-            List<IProcessStepSuperObject> processSteps)
+            IList<ITransition> transitions, 
+            IList<IProcessStepSuperObject> processSteps)
             : base(processStep)
         {
             BuiltFrom = processStep;

@@ -82,9 +82,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="mutableObject"/> is <see langword="null" />.</exception>
         public ComputationCore(IIdentifiableObject parent, IComputationMutableObject mutableObject)
             : base(mutableObject, parent)
         {
+            if (mutableObject == null)
+            {
+                throw new ArgumentNullException("mutableObject");
+            }
+
             this.description = new List<ITextTypeWrapper>();
             this.localId = mutableObject.LocalId;
             this.softwareLanguage = mutableObject.SoftwareLanguage;
@@ -131,9 +137,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="xmlType"/> is <see langword="null" />.</exception>
         public ComputationCore(IIdentifiableObject parent, ComputationType xmlType)
             : base(xmlType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Computation), parent)
         {
+            if (xmlType == null)
+            {
+                throw new ArgumentNullException("xmlType");
+            }
+
             this.description = new List<ITextTypeWrapper>();
             this.localId = xmlType.localID;
             this.softwareLanguage = xmlType.softwareLanguage;
@@ -170,9 +182,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Process
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="process"/> is <see langword="null" />.</exception>
         public ComputationCore(IIdentifiableObject parent, ProcessStepType process)
-            : base(null, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Computation), parent)
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Computation), parent)
         {
+            if (process == null)
+            {
+                throw new ArgumentNullException("process");
+            }
+
             this.description = new List<ITextTypeWrapper>();
             if (process.Computation != null)
             {

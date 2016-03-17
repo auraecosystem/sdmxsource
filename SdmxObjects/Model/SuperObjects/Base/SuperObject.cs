@@ -45,7 +45,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// </summary>
         /// <param name="builtFrom">The built from.</param>
         /// <exception cref="SdmxSemmanticException">Super Bean missing the required SDMXBean that it is built from</exception>
-        public SuperObject(ISdmxObject builtFrom)
+        protected SuperObject(ISdmxObject builtFrom)
         {
             if (builtFrom == null)
             {
@@ -86,7 +86,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <typeparam name="TV">The type of the v.</typeparam>
         /// <param name="returnSet">The return set.</param>
         /// <param name="superBeans">The super beans.</param>
-        protected void AddToSet<TV>(ISet<IMaintainableObject> returnSet, List<TV> superBeans) where TV : ISuperObject
+        protected void AddToSet<TV>(ISet<IMaintainableObject> returnSet, IList<TV> superBeans) where TV : ISuperObject
         {
             if (superBeans != null)
             {

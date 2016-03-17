@@ -39,24 +39,24 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         ///     Initializes a new instance of the <see cref="ComponentMutableSuperObject" /> class.
         /// </summary>
         /// <param name="componentBean">The component bean.</param>
-        public ComponentMutableSuperObject(IComponentSuperObject componentBean)
+        protected ComponentMutableSuperObject(IComponentSuperObject componentBean)
             : base(componentBean)
         {
             if (componentBean.GetCodelist(false) != null)
             {
-                CodelistObject = new CodelistMutableSuperObject(componentBean.GetCodelist(false));
+                this.CodelistObject = new CodelistMutableSuperObject(componentBean.GetCodelist(false));
             }
 
             if (componentBean.Concept != null)
             {
-                ConceptSuperObject = new ConceptMutableSuperObject(componentBean.Concept);
+                this.ConceptSuperObject = new ConceptMutableSuperObject(componentBean.Concept);
             }
         }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ComponentMutableSuperObject" /> class.
         /// </summary>
-        public ComponentMutableSuperObject()
+        protected ComponentMutableSuperObject()
         {
         }
 

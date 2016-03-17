@@ -35,6 +35,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Mapping;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util.Extensions;
 
     using CategoryMapType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategoryMapType;
 
@@ -61,9 +62,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="itemMutableObject"/> is <see langword="null" />.</exception>
         public CategorySchemeMapCore(ICategorySchemeMapMutableObject itemMutableObject, IStructureSetObject parent)
             : base(itemMutableObject, parent)
         {
+            if (itemMutableObject == null)
+            {
+                throw new ArgumentNullException("itemMutableObject");
+            }
+
             this.categoryMaps = new List<ICategoryMap>();
             if (itemMutableObject.CategoryMaps != null)
             {
@@ -102,9 +109,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="catMapType"/> is <see langword="null" />.</exception>
         public CategorySchemeMapCore(CategorySchemeMapType catMapType, IStructureSetObject parent)
             : base(catMapType, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategorySchemeMap), parent)
         {
+            if (catMapType == null)
+            {
+                throw new ArgumentNullException("catMapType");
+            }
+
             this.categoryMaps = new List<ICategoryMap>();
 
             this.SourceRef = RefUtil.CreateReference(this, catMapType.GetTypedSource<CategorySchemeReferenceType>());
@@ -151,11 +164,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             : base(
                 catMapType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategorySchemeMap), 
-                catMapType.id, 
+                catMapType.PassNoNull("catMapType").id, 
                 null, 
-                catMapType.Name, 
-                catMapType.Description, 
-                catMapType.Annotations, 
+                catMapType.PassNoNull("catMapType").Name, 
+                catMapType.PassNoNull("catMapType").Description, 
+                catMapType.PassNoNull("catMapType").Annotations, 
                 parent)
         {
             this.categoryMaps = new List<ICategoryMap>();

@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -42,9 +43,15 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
         /// </summary>
         /// <param name="categorisation">The categorisation.</param>
         /// <param name="retMan">The ret man.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="retMan"/> is <see langword="null" />.</exception>
         public CategorisationSuperObject(ICategorisationObject categorisation, IIdentifiableRetrievalManager retMan)
             : base(categorisation)
         {
+            if (retMan == null)
+            {
+                throw new ArgumentNullException("retMan");
+            }
+
             Category = retMan.GetIdentifiableObject<ICategoryObject>(categorisation.CategoryReference);
             Structure = retMan.GetIdentifiableObject(categorisation.StructureReference);
 

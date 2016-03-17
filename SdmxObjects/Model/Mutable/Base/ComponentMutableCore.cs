@@ -39,12 +39,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     The concept ref.
         /// </summary>
-        private IStructureReference conceptRef;
+        private IStructureReference _conceptRef;
 
         /// <summary>
         ///     The representation.
         /// </summary>
-        private IRepresentationMutableObject representation;
+        private IRepresentationMutableObject _representation;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ComponentMutableCore" /> class.
@@ -52,7 +52,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="structureType">
         ///     The structure type.
         /// </param>
-        public ComponentMutableCore(SdmxStructureType structureType)
+        protected ComponentMutableCore(SdmxStructureType structureType)
             : base(structureType)
         {
         }
@@ -63,17 +63,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="objTarget">
         ///     The obj target.
         /// </param>
-        public ComponentMutableCore(IComponent objTarget)
+        /// <exception cref="ArgumentNullException"><paramref name="objTarget"/> is <see langword="null" />.</exception>
+        protected ComponentMutableCore(IComponent objTarget)
             : base(objTarget)
         {
+            if (objTarget == null)
+            {
+                throw new ArgumentNullException("objTarget");
+            }
+
             if (objTarget.Representation != null)
             {
-                this.representation = new RepresentationMutableCore(objTarget.Representation);
+                this._representation = new RepresentationMutableCore(objTarget.Representation);
             }
 
             if (objTarget.ConceptRef != null)
             {
-                this.conceptRef = objTarget.ConceptRef.CreateMutableInstance();
+                this._conceptRef = objTarget.ConceptRef.CreateMutableInstance();
             }
         }
 
@@ -84,12 +90,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this.conceptRef;
+                return this._conceptRef;
             }
 
             set
             {
-                this.conceptRef = value;
+                this._conceptRef = value;
             }
         }
 
@@ -100,12 +106,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         {
             get
             {
-                return this.representation;
+                return this._representation;
             }
 
             set
             {
-                this.representation = value;
+                this._representation = value;
             }
         }
     }

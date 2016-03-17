@@ -33,6 +33,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The code core.
@@ -122,7 +123,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         ///     The sdmxObject.
         /// </param>
         public CodeCore(ICodelistObject parent, Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CodeType code)
-            : base(code, _codeType, code.value, null, code.Description, null, code.Annotations, parent)
+            : base(code, _codeType, code.PassNoNull("code").value, null, code.PassNoNull("code").Description, null, code.PassNoNull("code").Annotations, parent)
         {
             // In SDMX 2.0 it is perfectly valid for the XML to state a code has a parentCode which is blank. e.g.:
             // <str:Code value="aCode" parentCode="">
@@ -145,7 +146,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
         ///     The sdmxObject.
         /// </param>
         public CodeCore(ICodelistObject parent, Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.CodeType code)
-            : base(code, _codeType, code.value, null, code.Description, null, code.Annotations, parent)
+            : base(code, _codeType, code.PassNoNull("code").value, null, code.PassNoNull("code").Description, null, code.PassNoNull("code").Annotations, parent)
         {
         }
 

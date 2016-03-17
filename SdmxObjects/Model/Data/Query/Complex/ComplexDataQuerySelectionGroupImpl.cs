@@ -92,9 +92,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
             OrderedOperator dateToOperator, 
             ISet<IComplexComponentValue> primaryMeasureValues)
         {
+            if (dateFromOperator == null)
+            {
+                dateFromOperator = OrderedOperator.GetFromEnum(OrderedOperatorEnumType.Equal);
+            }
+
+            if (dateToOperator == null)
+            {
+                dateToOperator = OrderedOperator.GetFromEnum(OrderedOperatorEnumType.Equal);
+            }
+
             // check if the operator to be applied on the time has not the 'NOT_EQUAL' value
-            if (dateFromOperator.Equals(OrderedOperatorEnumType.NotEqual)
-                || dateToOperator.Equals(OrderedOperatorEnumType.NotEqual))
+            if (dateFromOperator == OrderedOperatorEnumType.NotEqual
+                || dateToOperator == OrderedOperatorEnumType.NotEqual)
             {
                 throw new SdmxSemmanticException(ExceptionCode.QuerySelectionIllegalOperator);
             }

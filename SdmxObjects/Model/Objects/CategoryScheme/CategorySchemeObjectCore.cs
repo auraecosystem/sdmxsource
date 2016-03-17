@@ -35,6 +35,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     using CategoryType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategoryType;
 
@@ -172,17 +173,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             : base(
                 categoryScheme, 
                 _sdmxStructure, 
-                categoryScheme.validTo, 
-                categoryScheme.validFrom, 
-                categoryScheme.version, 
-                CreateTertiary(categoryScheme.isFinal), 
-                categoryScheme.agencyID, 
-                categoryScheme.id, 
-                categoryScheme.uri, 
-                categoryScheme.Name, 
-                categoryScheme.Description, 
-                CreateTertiary(categoryScheme.isExternalReference), 
-                categoryScheme.Annotations)
+                categoryScheme.PassNoNull("categoryScheme").validTo, 
+                categoryScheme.PassNoNull("categoryScheme").validFrom, 
+                categoryScheme.PassNoNull("categoryScheme").version, 
+                CreateTertiary(categoryScheme.PassNoNull("categoryScheme").isFinal), 
+                categoryScheme.PassNoNull("categoryScheme").agencyID, 
+                categoryScheme.PassNoNull("categoryScheme").id, 
+                categoryScheme.PassNoNull("categoryScheme").uri, 
+                categoryScheme.PassNoNull("categoryScheme").Name, 
+                categoryScheme.PassNoNull("categoryScheme").Description, 
+                CreateTertiary(categoryScheme.PassNoNull("categoryScheme").isExternalReference), 
+                categoryScheme.PassNoNull("categoryScheme").Annotations)
         {
             try
             {

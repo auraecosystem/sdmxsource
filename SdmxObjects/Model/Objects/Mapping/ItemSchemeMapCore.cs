@@ -65,6 +65,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             IIdentifiableObject parent)
             : base(itemMutableObject, parent)
         {
+            if (itemMutableObject == null)
+            {
+                throw new ArgumentNullException("itemMutableObject");
+            }
+
             this._items = new List<IItemMap>();
             if (itemMutableObject.Items != null)
             {
@@ -91,12 +96,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="createdFrom"/> is <see langword="null" />.</exception>
         protected ItemSchemeMapCore(
             NameableType createdFrom, 
             SdmxStructureType structureType, 
             IIdentifiableObject parent)
             : base(createdFrom, structureType, parent)
         {
+            if (createdFrom == null)
+            {
+                throw new ArgumentNullException("createdFrom");
+            }
+
             this._items = new List<IItemMap>();
         }
 
@@ -131,6 +142,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="createdFrom"/> is <see langword="null" />.</exception>
         protected ItemSchemeMapCore(
             IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 
@@ -142,6 +154,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             IIdentifiableObject parent)
             : base(createdFrom, structureType, id, uri, name, description, annotationsType, parent)
         {
+            if (createdFrom == null)
+            {
+                throw new ArgumentNullException("createdFrom");
+            }
             this._items = new List<IItemMap>();
         }
 

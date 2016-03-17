@@ -40,12 +40,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <summary>
         ///     The source ref.
         /// </summary>
-        private IStructureReference sourceRef;
+        private IStructureReference _sourceRef;
 
         /// <summary>
         ///     The target ref.
         /// </summary>
-        private IStructureReference targetRef;
+        private IStructureReference _targetRef;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SchemeMapMutableCore" /> class.
@@ -53,7 +53,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <param name="structureType">
         ///     The structure type.
         /// </param>
-        public SchemeMapMutableCore(SdmxStructureType structureType)
+        protected SchemeMapMutableCore(SdmxStructureType structureType)
             : base(structureType)
         {
         }
@@ -64,17 +64,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <param name="objTarget">
         ///     The obj target.
         /// </param>
-        public SchemeMapMutableCore(ISchemeMapObject objTarget)
+        /// <exception cref="ArgumentNullException"><paramref name="objTarget"/> is <see langword="null" />.</exception>
+        protected SchemeMapMutableCore(ISchemeMapObject objTarget)
             : base(objTarget)
         {
+            if (objTarget == null)
+            {
+                throw new ArgumentNullException("objTarget");
+            }
+
             if (objTarget.SourceRef != null)
             {
-                this.sourceRef = objTarget.SourceRef.CreateMutableInstance();
+                this._sourceRef = objTarget.SourceRef.CreateMutableInstance();
             }
 
             if (objTarget.TargetRef != null)
             {
-                this.targetRef = objTarget.TargetRef.CreateMutableInstance();
+                this._targetRef = objTarget.TargetRef.CreateMutableInstance();
             }
         }
 
@@ -85,12 +91,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this.sourceRef;
+                return this._sourceRef;
             }
 
             set
             {
-                this.sourceRef = value;
+                this._sourceRef = value;
             }
         }
 
@@ -101,12 +107,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         {
             get
             {
-                return this.targetRef;
+                return this._targetRef;
             }
 
             set
             {
-                this.targetRef = value;
+                this._targetRef = value;
             }
         }
     }

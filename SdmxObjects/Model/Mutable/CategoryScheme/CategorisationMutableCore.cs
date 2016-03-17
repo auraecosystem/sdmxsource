@@ -66,6 +66,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         public CategorisationMutableCore(ICategorisationObject objTarget)
             : base(objTarget)
         {
+            if (objTarget == null)
+            {
+                throw new ArgumentNullException("objTarget");
+            }
+
             if (objTarget.CategoryReference != null)
             {
                 this.categoryRef = objTarget.CategoryReference.CreateMutableInstance();

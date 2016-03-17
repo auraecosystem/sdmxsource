@@ -72,9 +72,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="type"/> is <see langword="null" />.</exception>
         public AttachmentConstraintAttachmentCore(ConstraintAttachmentType type, IAttachmentConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AttachmentConstraintAttachment), parent)
         {
+            if (type == null)
+            {
+                throw new ArgumentNullException("type");
+            }
+
             this.dataOrMetadataSetReference = new List<IDataAndMetadataSetReference>();
             this.structureReferences = new List<ICrossReference>();
             this.dataSources = new List<IDataSource>();

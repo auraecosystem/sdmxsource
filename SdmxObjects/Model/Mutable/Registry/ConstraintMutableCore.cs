@@ -69,9 +69,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         ///     Initializes a new instance of the <see cref="ConstraintMutableCore{T}" /> class.
         /// </summary>
         /// <param name="objTarget">The object target.</param>
-        public ConstraintMutableCore(IConstraintObject objTarget)
+        /// <exception cref="ArgumentNullException"><paramref name="objTarget"/> is <see langword="null" />.</exception>
+        protected ConstraintMutableCore(IConstraintObject objTarget)
             : base(objTarget)
         {
+            if (objTarget == null)
+            {
+                throw new ArgumentNullException("objTarget");
+            }
+
             this._contentConstraintAttachment = null;
             if (objTarget.ConstraintAttachment != null)
             {
@@ -93,7 +99,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
         ///     Initializes a new instance of the <see cref="ConstraintMutableCore{T}" /> class.
         /// </summary>
         /// <param name="structureType">The structure type.</param>
-        public ConstraintMutableCore(SdmxStructureType structureType)
+        protected ConstraintMutableCore(SdmxStructureType structureType)
             : base(structureType)
         {
             this._contentConstraintAttachment = null;

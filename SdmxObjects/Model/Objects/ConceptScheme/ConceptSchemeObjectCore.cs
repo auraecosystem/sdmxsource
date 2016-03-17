@@ -38,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.ConceptScheme;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.ConceptScheme;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     using ConceptType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ConceptType;
     using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
@@ -190,17 +191,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
             : base(
                 conceptScheme, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme), 
-                conceptScheme.validTo, 
-                conceptScheme.validFrom, 
-                conceptScheme.version, 
-                CreateTertiary(conceptScheme.isFinal), 
-                conceptScheme.agencyID, 
-                conceptScheme.id, 
-                conceptScheme.uri, 
-                conceptScheme.Name, 
-                conceptScheme.Description, 
-                CreateTertiary(conceptScheme.isExternalReference), 
-                conceptScheme.Annotations)
+                conceptScheme.PassNoNull("conceptScheme").validTo, 
+                conceptScheme.PassNoNull("conceptScheme").validFrom, 
+                conceptScheme.PassNoNull("conceptScheme").version, 
+                CreateTertiary(conceptScheme.PassNoNull("conceptScheme").isFinal), 
+                conceptScheme.PassNoNull("conceptScheme").agencyID, 
+                conceptScheme.PassNoNull("conceptScheme").id, 
+                conceptScheme.PassNoNull("conceptScheme").uri, 
+                conceptScheme.PassNoNull("conceptScheme").Name, 
+                conceptScheme.PassNoNull("conceptScheme").Description, 
+                CreateTertiary(conceptScheme.PassNoNull("conceptScheme").isExternalReference), 
+                conceptScheme.PassNoNull("conceptScheme").Annotations)
         {
             Log.Debug("Building IConceptSchemeObject from 2.0 SDMX");
             try
@@ -248,9 +249,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         /// <param name="agencyId">
         ///     The agency Id.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="concepts"/> is <see langword="null" />.</exception>
         public ConceptSchemeObjectCore(IList<ConceptType> concepts, string agencyId)
             : base(
-                null, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme), 
                 null, 
                 null, 
@@ -264,6 +265,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                 TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False), 
                 null)
         {
+            if (concepts == null)
+            {
+                throw new ArgumentNullException("concepts");
+            }
+
             Log.Debug("Building IConceptSchemeObject from Stand Alone 2.0 Concepts");
             try
             {
@@ -327,11 +333,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
         /// <param name="concepts">
         ///     The concepts.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="concepts"/> is <see langword="null" />.</exception>
         public ConceptSchemeObjectCore(
             string agencyId, 
             IList<Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.ConceptType> concepts)
             : base(
-                null, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme), 
                 null, 
                 null, 
@@ -345,6 +351,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.ConceptScheme
                 TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False), 
                 null)
         {
+            if (concepts == null)
+            {
+                throw new ArgumentNullException("concepts");
+            }
             Log.Debug("Building IConceptSchemeObject from 1.0 SDMX");
             try
             {

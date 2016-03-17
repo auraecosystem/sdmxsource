@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Codelist;
@@ -48,9 +49,15 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Codelist
         ///     Initializes a new instance of the <see cref="CodeRefMutableSuperObject" /> class.
         /// </summary>
         /// <param name="codeRefSuperBean">The code reference super bean.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="codeRefSuperBean"/> is <see langword="null" />.</exception>
         public CodeRefMutableSuperObject(IHierarchicalCodeSuperObject codeRefSuperBean)
             : base(codeRefSuperBean)
         {
+            if (codeRefSuperBean == null)
+            {
+                throw new ArgumentNullException("codeRefSuperBean");
+            }
+
             Code = new CodeMutableCore(codeRefSuperBean.Code);
             CodelistRef = codeRefSuperBean.Code.MaintainableParent.AsReference.MaintainableReference;
             CodeRefs = new List<ICodeRefMutableSuperObject>();

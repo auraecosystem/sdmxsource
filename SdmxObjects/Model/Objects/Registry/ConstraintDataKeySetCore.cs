@@ -55,9 +55,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="mutable"/> is <see langword="null" />.</exception>
         public ConstraintDataKeySetCore(IConstraintDataKeySetMutableObject mutable, IConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKeyset), parent)
         {
+            if (mutable == null)
+            {
+                throw new ArgumentNullException("mutable");
+            }
             this.contstrainedKeys = new List<IConstrainedDataKey>();
 
             foreach (IConstrainedDataKeyMutableObject each in mutable.ConstrainedDataKeys)
@@ -83,9 +88,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="dataKeySetType"/> is <see langword="null" />.</exception>
         public ConstraintDataKeySetCore(DataKeySetType dataKeySetType, IConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKeyset), parent)
         {
+            if (dataKeySetType == null)
+            {
+                throw new ArgumentNullException("dataKeySetType");
+            }
             this.contstrainedKeys = new List<IConstrainedDataKey>();
             if (dataKeySetType.Key != null)
             {
@@ -108,6 +118,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public ConstraintDataKeySetCore(MetadataKeySetType keySetType, IConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConstrainedDataKeyset), parent)
         {
+            if (keySetType == null)
+            {
+                throw new ArgumentNullException("keySetType");
+            }
+
             if (keySetType.Key != null)
             {
                 foreach (DistinctKeyType currentKey in keySetType.Key)

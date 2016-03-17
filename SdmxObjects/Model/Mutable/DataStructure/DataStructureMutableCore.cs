@@ -75,9 +75,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.DataStructure
         /// <param name="objTarget">
         ///     The source immutable object
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="objTarget"/> is <see langword="null" />.</exception>
         public DataStructureMutableCore(IDataStructureObject objTarget)
             : base(objTarget)
         {
+            if (objTarget == null)
+            {
+                throw new ArgumentNullException("objTarget");
+            }
+
             this._groups = new List<IGroupMutableObject>();
             if (objTarget.Groups != null)
             {

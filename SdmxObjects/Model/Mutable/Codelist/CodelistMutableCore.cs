@@ -55,9 +55,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <param name="reader">
         ///     The reader.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="reader"/> is <see langword="null" />.</exception>
         public CodelistMutableCore(ISdmxReader reader)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList))
         {
+            if (reader == null)
+            {
+                throw new ArgumentNullException("reader");
+            }
+
             ValidateRootElement(reader);
             this.BuildMaintainableAttributes(reader);
 
@@ -147,7 +153,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        protected new bool ProcessReader(ISdmxReader reader)
+        protected internal override bool ProcessReader(ISdmxReader reader)
         {
             if (base.ProcessReader(reader))
             {

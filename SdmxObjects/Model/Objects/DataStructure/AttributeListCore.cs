@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant;
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.DataStructure;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.DataStructure;
@@ -58,9 +59,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="itemMutableObject"/> is <see langword="null" />.</exception>
         public AttributeListCore(IAttributeListMutableObject itemMutableObject, IDataStructureObject parent)
             : base(itemMutableObject, parent)
         {
+            if (itemMutableObject == null)
+            {
+                throw new ArgumentNullException("itemMutableObject");
+            }
+
             this.attributes = new List<IAttributeObject>();
             if (itemMutableObject.Attributes != null)
             {
@@ -84,9 +91,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="attributeList"/> is <see langword="null" />.</exception>
         public AttributeListCore(AttributeListType attributeList, IMaintainableObject parent)
             : base(attributeList, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AttributeDescriptor), parent)
         {
+            if (attributeList == null)
+            {
+                throw new ArgumentNullException("attributeList");
+            }
+
             this.attributes = new List<IAttributeObject>();
             if (attributeList.Attribute != null)
             {
@@ -110,12 +123,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="keyFamily"/> is <see langword="null" />.</exception>
         public AttributeListCore(KeyFamilyType keyFamily, IMaintainableObject parent)
             : base(
                 AttributeListObject.FixedId, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AttributeDescriptor), 
                 parent)
         {
+            if (keyFamily == null)
+            {
+                throw new ArgumentNullException("keyFamily");
+            }
+
             this.attributes = new List<IAttributeObject>();
             if (keyFamily.Components != null && keyFamily.Components.Attribute != null)
             {
@@ -139,6 +158,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="keyFamily"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws Validate exception.
+        /// </exception>
+        /// <exception cref="SdmxNotImplementedException">
+        ///     Throws Unsupported Exception.
+        /// </exception>
         public AttributeListCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.KeyFamilyType keyFamily, 
             IMaintainableObject parent)
@@ -147,6 +173,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AttributeDescriptor), 
                 parent)
         {
+            if (keyFamily == null)
+            {
+                throw new ArgumentNullException("keyFamily");
+            }
+
             this.attributes = new List<IAttributeObject>();
             if (keyFamily.Components != null && keyFamily.Components.Attribute != null)
             {

@@ -75,6 +75,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         public ConstraintAttachmentCore(IConstraintAttachmentMutableObject mutable, IConstraintObject constraint)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ContentConstraintAttachment), constraint)
         {
+            if (mutable == null)
+            {
+                throw new ArgumentNullException("mutable");
+            }
+
             this.crossReference = new HashSet<ICrossReference>();
             this.dataSources = new List<IDataSource>();
             if (mutable.DataOrMetadataSetReference != null)
@@ -115,9 +120,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="constraint">
         ///     The constraint.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="type"/> is <see langword="null" />.</exception>
         public ConstraintAttachmentCore(ConstraintAttachmentType type, IConstraintObject constraint)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ContentConstraintAttachment), constraint)
         {
+            if (type == null)
+            {
+                throw new ArgumentNullException("type");
+            }
             this.crossReference = new HashSet<ICrossReference>();
             this.dataSources = new List<IDataSource>();
             if (type.SimpleDataSource != null)

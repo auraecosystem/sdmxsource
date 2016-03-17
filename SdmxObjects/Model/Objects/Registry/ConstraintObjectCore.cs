@@ -90,9 +90,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ///     Initializes a new instance of the <see cref="ConstraintObjectCore{T,K}" /> class.
         /// </summary>
         /// <param name="itemMutableObject"> The agencySchemeMutable. </param>
+        /// <exception cref="ArgumentNullException"><paramref name="itemMutableObject"/> is <see langword="null" />.</exception>
         protected ConstraintObjectCore(IConstraintMutableObject itemMutableObject)
             : base(itemMutableObject)
         {
+            if (itemMutableObject == null)
+            {
+                throw new ArgumentNullException("itemMutableObject");
+            }
+
             if (this.MaintainableParent.IsExternalReference.IsTrue)
             {
                 return;
@@ -141,12 +147,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="structureType">The structure type.</param>
         /// <param name="constraintAttachmentType">Type of the constraint attachment.</param>
         /// <exception cref="SdmxNotImplementedException">Throws Unsupported Exception.</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="createdFrom"/> is <see langword="null" />.</exception>
         protected ConstraintObjectCore(
             ConstraintType createdFrom, 
             SdmxStructureType structureType, 
             ConstraintAttachmentType constraintAttachmentType)
             : base(createdFrom, structureType)
         {
+            if (createdFrom == null)
+            {
+                throw new ArgumentNullException("createdFrom");
+            }
+
             if (ObjectUtil.ValidCollection(createdFrom.DataKeySet))
             {
                 var includedKeySet = new DataKeySetType();

@@ -36,6 +36,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     using CodeType = Org.Sdmx.Resources.SdmxMl.Schemas.V10.Structure.CodeType;
 
@@ -138,13 +139,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             : base(
                 codeList, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList), 
-                codeList.version, 
-                codeList.agency, 
-                codeList.id, 
-                codeList.uri, 
-                codeList.Name, 
-                CreateTertiary(codeList.isExternalReference), 
-                codeList.Annotations)
+                codeList.PassNoNull("codeList").version, 
+                codeList.PassNoNull("codeList").agency, 
+                codeList.PassNoNull("codeList").id, 
+                codeList.PassNoNull("codeList").uri, 
+                codeList.PassNoNull("codeList").Name, 
+                CreateTertiary(codeList.PassNoNull("codeList").isExternalReference), 
+                codeList.PassNoNull("codeList").Annotations)
         {
             try
             {
@@ -196,17 +197,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
             : base(
                 codeList, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList), 
-                codeList.validTo, 
-                codeList.validFrom, 
-                codeList.version, 
-                CreateTertiary(codeList.isFinal), 
-                codeList.agencyID, 
-                codeList.id, 
-                codeList.uri, 
-                codeList.Name, 
-                codeList.Description, 
-                CreateTertiary(codeList.isExternalReference), 
-                codeList.Annotations)
+                codeList.PassNoNull("codeList").validTo, 
+                codeList.PassNoNull("codeList").validFrom, 
+                codeList.PassNoNull("codeList").version, 
+                CreateTertiary(codeList.PassNoNull("codeList").isFinal), 
+                codeList.PassNoNull("codeList").agencyID, 
+                codeList.PassNoNull("codeList").id, 
+                codeList.PassNoNull("codeList").uri, 
+                codeList.PassNoNull("codeList").Name, 
+                codeList.PassNoNull("codeList").Description, 
+                CreateTertiary(codeList.PassNoNull("codeList").isExternalReference), 
+                codeList.PassNoNull("codeList").Annotations)
         {
             try
             {

@@ -101,21 +101,24 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
-        ///     class.
+        ///     Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" /> class.
         /// </summary>
         /// <param name="createdFrom">The created from.</param>
         /// <param name="structureType">The structure type.</param>
         protected internal ItemSchemeObjectCore(ItemSchemeType createdFrom, SdmxStructureType structureType)
             : base(createdFrom, structureType)
         {
+            if (createdFrom == null)
+            {
+                throw new ArgumentNullException("createdFrom");
+            }
             this._isPartial = createdFrom.isPartial;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM V2 SCHEMA                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////
-
+        
         /// <summary>
         ///     Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
         ///     class.
@@ -162,6 +165,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 isExternalReference, 
                 annotationsType)
         {
+            if (createdFrom == null)
+            {
+                throw new ArgumentNullException("createdFrom");
+            }
             this.items = new List<TItem>();
         }
 
@@ -170,8 +177,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" />
-        ///     class.
+        ///  Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" /> class.
         /// </summary>
         /// <param name="createdFrom">The created from.</param>
         /// <param name="structureType">The structure type.</param>
@@ -194,8 +200,60 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType annotationsType)
             : base(createdFrom, structureType, version, agencyId, id, uri, name, isExternalReference, annotationsType)
         {
+            if (createdFrom == null)
+            {
+                throw new ArgumentNullException("createdFrom");
+            }
+
             this.items = new List<TItem>();
         }
+
+        /// <summary>
+        ///  Initializes a new instance of the <see cref="ItemSchemeObjectCore{TItem,TMaint,TMaintMutable,TItemMutable}" /> class.
+        /// </summary>
+        /// <param name="structureType">The structure type.</param>
+        /// <param name="endDate">The end date.</param>
+        /// <param name="startDate">The start date.</param>
+        /// <param name="version">The version.</param>
+        /// <param name="isFinal">The is final.</param>
+        /// <param name="agencyId">The agency id.</param>
+        /// <param name="id">The id.</param>
+        /// <param name="uri">The uri.</param>
+        /// <param name="name">The name.</param>
+        /// <param name="description">The description.</param>
+        /// <param name="isExternalReference">The is external reference.</param>
+        /// <param name="annotationsType">The annotations type.</param>
+        protected internal ItemSchemeObjectCore(
+            SdmxStructureType structureType,
+            object endDate,
+            object startDate,
+            string version,
+            TertiaryBool isFinal,
+            string agencyId,
+            string id,
+            Uri uri,
+            IList<TextType> name,
+            IList<TextType> description,
+            TertiaryBool isExternalReference,
+            AnnotationsType annotationsType)
+            : base(
+                null,
+                structureType,
+                endDate,
+                startDate,
+                version,
+                isFinal,
+                agencyId,
+                id,
+                uri,
+                name,
+                description,
+                isExternalReference,
+                annotationsType)
+        {
+            this.items = new List<TItem>();
+        }
+
 
         /// <summary>
         ///     Gets the items.

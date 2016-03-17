@@ -27,6 +27,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
     using System.Collections.Generic;
     using System.Linq;
 
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
     using Org.Sdmxsource.Util;
@@ -39,23 +40,24 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <summary>
         ///     The annotation by type
         /// </summary>
-        private readonly IDictionary<string, IAnnotationSuperObject> annotationByType =
+        private readonly IDictionary<string, IAnnotationSuperObject> _annotationByType =
             new Dictionary<string, IAnnotationSuperObject>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotableSuperObject" /> class.
         /// </summary>
         /// <param name="annotableType">Type of the annotable.</param>
-        public AnnotableSuperObject(IAnnotableObject annotableType)
+        /// <exception cref="SdmxSemmanticException">Super Bean missing the required SDMXBean that it is built from</exception>
+        protected AnnotableSuperObject(IAnnotableObject annotableType)
             : base(annotableType)
         {
             if (annotableType != null && annotableType.Annotations != null)
             {
-                Annotations = new HashSet<IAnnotationSuperObject>();
+                this.Annotations = new HashSet<IAnnotationSuperObject>();
                 foreach (var item in annotableType.Annotations)
                 {
                     var annotation = new AnnotationSuperObject(item);
-                    Annotations.Add(annotation);
+                    this.Annotations.Add(annotation);
                     if (ObjectUtil.ValidString(annotation.Type))
                     {
                         // TODO FIXME
@@ -64,16 +66,16 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
                         // annotationByType.Add(annotation.Type, annotation);
                         // throws a  "An item with the same key has already been added."
                         // if there are annotations with the same type
-                        annotationByType[annotation.Type] = annotation;
+                        this._annotationByType[annotation.Type] = annotation;
                     }
                 }
             }
         }
 
         /// <summary>
-        ///     Gets or sets a list of annotations that exist for this Annotable Object
+        ///     Gets a list of annotations that exist for this Annotable Object
         /// </summary>
-        public ISet<IAnnotationSuperObject> Annotations { get; set; }
+        public ISet<IAnnotationSuperObject> Annotations { get; private set; }
 
         /// <summary>
         ///     Gets an annotations with the given title, this returns null if no annotation exists with
@@ -87,9 +89,9 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         public ISet<IAnnotationSuperObject> GetAnnotationByTitle(string title)
         {
             ISet<IAnnotationSuperObject> returnSet = new HashSet<IAnnotationSuperObject>();
-            if (HasAnnotations())
+            if (this.HasAnnotations())
             {
-                foreach (var annotation in Annotations)
+                foreach (var annotation in this.Annotations)
                 {
                     if (annotation.Title != null && annotation.Title.Equals(title))
                     {
@@ -111,7 +113,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// </returns>
         public IAnnotationSuperObject GetAnnotationByType(string type)
         {
-            return annotationByType[type];
+            return this._annotationByType[type];
         }
 
         /// <summary>
@@ -126,10 +128,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         public ISet<IAnnotationSuperObject> GetAnnotationByUrl(Uri url)
         {
             ISet<IAnnotationSuperObject> returnSet = new HashSet<IAnnotationSuperObject>();
-            if (HasAnnotations())
+            if (this.HasAnnotations())
             {
                 foreach (var annotation in
-                    Annotations.Where(
+                    this.Annotations.Where(
                         annotation => annotation.Url != null && annotation.Url.ToString().Equals(url.ToString())))
                 {
                     returnSet.Add(annotation);
@@ -147,7 +149,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// </returns>
         public bool HasAnnotations()
         {
-            return Annotations != null && Annotations.Count > 0;
+            return this.Annotations != null && this.Annotations.Count > 0;
         }
     }
 }

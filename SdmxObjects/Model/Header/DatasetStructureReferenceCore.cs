@@ -134,8 +134,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <param name="payloadSt">
         ///     The payload st.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="payloadSt"/> is <see langword="null" />.</exception>
         public DatasetStructureReferenceCore(PayloadStructureType payloadSt)
         {
+            if (payloadSt == null)
+            {
+                throw new ArgumentNullException("payloadSt");
+            }
+
             this._dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
             if (payloadSt.ProvisionAgrement != null)
             {
@@ -163,8 +169,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <param name="payloadSt">
         ///     The payload st.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="payloadSt"/> is <see langword="null" />.</exception>
         public DatasetStructureReferenceCore(GenericMetadataStructureType payloadSt)
         {
+            if (payloadSt == null)
+            {
+                throw new ArgumentNullException("payloadSt");
+            }
+            
             this._dimensionAtObservation = DimensionObject.TimeDimensionFixedId;
             var metadataStructureReferenceType =
                 payloadSt.MetadataStructureReferenceType.GetTypedRef<MetadataStructureRefType>();

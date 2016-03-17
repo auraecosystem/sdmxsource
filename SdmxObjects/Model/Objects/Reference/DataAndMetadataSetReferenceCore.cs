@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
 {
+    using System;
+
     using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Reference;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
@@ -58,8 +60,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="mutable"/> is <see langword="null" />.</exception>
         public DataAndMetadataSetReferenceCore(IDataAndMetadataSetMutableReference mutable)
         {
+            if (mutable == null)
+            {
+                throw new ArgumentNullException("mutable");
+            }
+
             if (mutable.DataSetReference != null)
             {
                 // this.IcrossReference = new CrossReferenceCore(this, mutable.getDataSetReference());

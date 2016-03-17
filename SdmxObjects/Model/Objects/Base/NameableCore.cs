@@ -38,6 +38,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects;
+    using Org.Sdmxsource.Util.Attributes;
     using Org.Sdmxsource.Util.Extensions;
 
     using TextType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.TextType;
@@ -91,9 +92,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
-        protected internal NameableCore(INameableMutableObject itemMutableObject, IIdentifiableObject parent)
+        protected internal NameableCore([ValidatedNotNull]INameableMutableObject itemMutableObject, IIdentifiableObject parent)
             : base(itemMutableObject, parent)
         {
+            if (itemMutableObject == null)
+            {
+                throw new ArgumentNullException("itemMutableObject");
+            }
+
             this.name = new List<ITextTypeWrapper>();
             this.description = new List<ITextTypeWrapper>();
 

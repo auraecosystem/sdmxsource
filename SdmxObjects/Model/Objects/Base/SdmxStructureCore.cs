@@ -88,9 +88,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="mutableObject"/> is <see langword="null" />.</exception>
         protected SdmxStructureCore(IMutableObject mutableObject, ISdmxStructure parent)
             : base(mutableObject, parent)
         {
+            if (mutableObject == null)
+            {
+                throw new ArgumentNullException("mutableObject");
+            }
+
             this._parent = parent;
         }
 

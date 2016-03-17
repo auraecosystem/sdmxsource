@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
 {
+    using System;
+
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 
@@ -38,10 +40,16 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// </summary>
         /// <param name="identifiable">The identifiable.</param>
         /// <param name="itemScheme">The item scheme.</param>
-        public ItemSuperObject(IItemObject identifiable, T itemScheme)
+        /// <exception cref="ArgumentNullException"><paramref name="identifiable"/> is <see langword="null" />.</exception>
+        protected ItemSuperObject(IItemObject identifiable, T itemScheme)
             : base(identifiable)
         {
-            ItemScheme = itemScheme;
+            if (identifiable == null)
+            {
+                throw new ArgumentNullException("identifiable");
+            }
+
+            this.ItemScheme = itemScheme;
         }
 
         /// <summary>

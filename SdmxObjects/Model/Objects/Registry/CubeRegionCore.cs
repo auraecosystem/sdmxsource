@@ -43,12 +43,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     The attribute values.
         /// </summary>
-        private readonly IList<IKeyValues> attributeValues;
+        private readonly IList<IKeyValues> _attributeValues;
 
         /// <summary>
         ///     The key values.
         /// </summary>
-        private readonly IList<IKeyValues> keyValues;
+        private readonly IList<IKeyValues> _keyValues;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CubeRegionCore" /> class.
@@ -59,31 +59,37 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="mutable"/> is <see langword="null" />.</exception>
         public CubeRegionCore(ICubeRegionMutableObject mutable, IContentConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CubeRegion), parent)
         {
-            this.keyValues = new List<IKeyValues>();
-            this.attributeValues = new List<IKeyValues>();
-            this.keyValues = new List<IKeyValues>();
+            if (mutable == null)
+            {
+                throw new ArgumentNullException("mutable");
+            }
+
+            this._keyValues = new List<IKeyValues>();
+            this._attributeValues = new List<IKeyValues>();
+            this._keyValues = new List<IKeyValues>();
             if (ObjectUtil.ValidCollection(mutable.KeyValues))
             {
                 foreach (IKeyValuesMutable keyValuesMutable in mutable.KeyValues)
                 {
                     if (ObjectUtil.ValidCollection(keyValuesMutable.KeyValues))
                     {
-                        this.keyValues.Add(new KeyValuesCore(keyValuesMutable, this));
+                        this._keyValues.Add(new KeyValuesCore(keyValuesMutable, this));
                     }
                 }
             }
 
-            this.attributeValues = new List<IKeyValues>();
+            this._attributeValues = new List<IKeyValues>();
             if (ObjectUtil.ValidCollection(mutable.AttributeValues))
             {
                 foreach (IKeyValuesMutable keyValuesMutable in mutable.AttributeValues)
                 {
                     if (ObjectUtil.ValidCollection(keyValuesMutable.KeyValues))
                     {
-                        this.attributeValues.Add(new KeyValuesCore(keyValuesMutable, this));
+                        this._attributeValues.Add(new KeyValuesCore(keyValuesMutable, this));
                     }
                 }
             }
@@ -105,28 +111,32 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="cubeRegionType"/> is <see langword="null" />.</exception>
         public CubeRegionCore(CubeRegionType cubeRegionType, bool negate, IContentConstraintObject parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CubeRegion), parent)
         {
-            this.keyValues = new List<IKeyValues>();
-            this.attributeValues = new List<IKeyValues>();
+            if (cubeRegionType == null)
             {
-                var attributeValueSetTypes = cubeRegionType.GetTypedAttribute<AttributeValueSetType>();
-                if (attributeValueSetTypes != null)
+                throw new ArgumentNullException("cubeRegionType");
+            }
+            
+            this._keyValues = new List<IKeyValues>();
+            this._attributeValues = new List<IKeyValues>();
+            var attributeValueSetTypes = cubeRegionType.GetTypedAttribute<AttributeValueSetType>();
+            if (attributeValueSetTypes != null)
+            {
+                foreach (AttributeValueSetType valueSetType in attributeValueSetTypes)
                 {
-                    foreach (AttributeValueSetType valueSetType in attributeValueSetTypes)
+                    if (!valueSetType.include)
                     {
-                        if (!valueSetType.include)
+                        if (negate)
                         {
-                            if (negate)
-                            {
-                                this.attributeValues.Add(new KeyValuesCore(valueSetType, this));
-                            }
+                            this._attributeValues.Add(new KeyValuesCore(valueSetType, this));
                         }
-                        else if (!negate)
-                        {
-                            this.attributeValues.Add(new KeyValuesCore(valueSetType, this));
-                        }
+                    }
+                    else if (!negate)
+                    {
+                        this._attributeValues.Add(new KeyValuesCore(valueSetType, this));
                     }
                 }
             }
@@ -140,12 +150,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     {
                         if (negate)
                         {
-                            this.keyValues.Add(new KeyValuesCore(valueSetType0, this));
+                            this._keyValues.Add(new KeyValuesCore(valueSetType0, this));
                         }
                     }
                     else if (!negate)
                     {
-                        this.keyValues.Add(new KeyValuesCore(valueSetType0, this));
+                        this._keyValues.Add(new KeyValuesCore(valueSetType0, this));
                     }
                 }
             }
@@ -158,7 +168,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return new List<IKeyValues>(this.attributeValues);
+                return new List<IKeyValues>(this._attributeValues);
             }
         }
 
@@ -169,7 +179,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         {
             get
             {
-                return new List<IKeyValues>(this.keyValues);
+                return new List<IKeyValues>(this._keyValues);
             }
         }
 
@@ -193,12 +203,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             if (sdmxObject.StructureType == this.StructureType)
             {
                 var that = (ICubeRegion)sdmxObject;
-                if (!ObjectUtil.EquivalentCollection(this.keyValues, that.KeyValues))
+                if (!ObjectUtil.EquivalentCollection(this._keyValues, that.KeyValues))
                 {
                     return false;
                 }
 
-                if (!ObjectUtil.EquivalentCollection(this.attributeValues, that.AttributeValues))
+                if (!ObjectUtil.EquivalentCollection(this._attributeValues, that.AttributeValues))
                 {
                     return false;
                 }
@@ -219,7 +229,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// </returns>
         public ISet<string> GetValues(string componentId)
         {
-            foreach (IKeyValues kvs in keyValues)
+            foreach (IKeyValues kvs in this._keyValues)
             {
                 if (kvs.Id.Equals(componentId))
                 {
@@ -227,7 +237,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 }
             }
 
-            foreach (IKeyValues kvs in attributeValues)
+            foreach (IKeyValues kvs in this._attributeValues)
             {
                 if (kvs.Id.Equals(componentId))
                 {
@@ -247,8 +257,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
             ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(this.keyValues, composites);
-            this.AddToCompositeSet(this.attributeValues, composites);
+            this.AddToCompositeSet(this._keyValues, composites);
+            this.AddToCompositeSet(this._attributeValues, composites);
             return composites;
         }
     }

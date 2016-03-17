@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
 {
+    using System;
     using System.Collections.Generic;
     using System.Globalization;
     using System.Linq;
@@ -40,11 +41,16 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         ///     Initializes a new instance of the <see cref="NameableSuperObject" /> class.
         /// </summary>
         /// <param name="identifiable">The identifiable.</param>
-        public NameableSuperObject(INameableObject identifiable)
+        protected NameableSuperObject(INameableObject identifiable)
             : base(identifiable)
         {
-            Names = LocaleUtil.BuildLocalMap(identifiable.Names);
-            Descriptions = LocaleUtil.BuildLocalMap(identifiable.Descriptions);
+            if (identifiable == null)
+            {
+                throw new ArgumentNullException("identifiable");
+            }
+
+            this.Names = LocaleUtil.BuildLocalMap(identifiable.Names);
+            this.Descriptions = LocaleUtil.BuildLocalMap(identifiable.Descriptions);
         }
 
         /// <summary>
@@ -54,15 +60,15 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         {
             get
             {
-                if (Descriptions == null || Descriptions.Count == 0)
+                if (this.Descriptions == null || this.Descriptions.Count == 0)
                 {
                     return null;
                 }
 
-                var returnStr = LocaleUtil.GetStringByDefaultLocale(Descriptions);
-                if (returnStr == null && Descriptions.Count > 0)
+                var returnStr = LocaleUtil.GetStringByDefaultLocale(this.Descriptions);
+                if (returnStr == null && this.Descriptions.Count > 0)
                 {
-                    return Descriptions.Values.ElementAt(0);
+                    return this.Descriptions.Values.ElementAt(0);
                 }
 
                 return returnStr;
@@ -81,15 +87,15 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         {
             get
             {
-                if (Names == null || Names.Count == 0)
+                if (this.Names == null || this.Names.Count == 0)
                 {
                     return null;
                 }
 
-                var returnStr = LocaleUtil.GetStringByDefaultLocale(Names);
+                var returnStr = LocaleUtil.GetStringByDefaultLocale(this.Names);
                 if (returnStr == null)
                 {
-                    return Names.Values.ElementAt(0);
+                    return this.Names.Values.ElementAt(0);
                 }
 
                 return returnStr;
@@ -110,10 +116,10 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// </returns>
         public string GetDescription(CultureInfo loc)
         {
-            var returnStr = Descriptions[loc];
-            if (returnStr == null && Descriptions.Count > 0)
+            var returnStr = this.Descriptions[loc];
+            if (returnStr == null && this.Descriptions.Count > 0)
             {
-                return Descriptions.Values.ElementAt(0);
+                return this.Descriptions.Values.ElementAt(0);
             }
 
             return returnStr;
@@ -128,7 +134,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// </returns>
         public string GetName(CultureInfo loc)
         {
-            return Names[loc];
+            return this.Names[loc];
         }
     }
 }

@@ -27,7 +27,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
     using System;
     using System.Collections.Generic;
-    using System.Xml.Serialization;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
@@ -47,7 +46,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The annotations.
         /// </summary>
-        private readonly IList<IAnnotation> annotations;
+        private readonly IList<IAnnotation> annotations = new List<IAnnotation>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotableCore" /> class.
@@ -56,7 +55,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected internal AnnotableCore(IAnnotableObject agencyScheme)
             : base(agencyScheme)
         {
-            this.annotations = new List<IAnnotation>();
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -71,7 +69,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected internal AnnotableCore(IAnnotableMutableObject mutableObject, ISdmxStructure parent)
             : base(mutableObject, parent)
         {
-            this.annotations = new List<IAnnotation>();
             if (mutableObject != null && mutableObject.Annotations != null)
             {
                 foreach (IAnnotationMutableObject currentAnnotation in mutableObject.Annotations)
@@ -80,26 +77,21 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 }
             }
         }
-
-        // ///////////////////////////////////////////////////////////////////////////////////////////////////
-        // ////////////BUILD FROM READER                    //////////////////////////////////////////////////
-        // ///////////////////////////////////////////////////////////////////////////////////////////////////    
-        // public AnnotableCore(SdmxStructureType structure, SdmxReader reader, ISdmxStructure parent) {
-        // super(structure, parent);
-        // string currentElement = reader.getCurrentElement();
-        // if(reader.peek().equals("Annotations")) {
-        // reader.moveNextElement();
-        // while(reader.peek().equals("Annotation")) {
-        // reader.moveNextElement();
-        // annotations.add(new AnnotationObjectCore(reader, this));
-        // }
-        // reader.moveBackToElement(currentElement);
-        // }
-        // }
+        
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////
         ///////////////////////////////////////////////////////////////////////////////////////////////////    
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="AnnotableCore" /> class.
+        /// </summary>
+        /// <param name="structureType"> The structure type. </param>
+        /// <param name="parent"> The parent. </param>
+        protected internal AnnotableCore(SdmxStructureType structureType, ISdmxStructure parent)
+            : base(structureType, parent)
+        {
+        }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotableCore" /> class.
@@ -113,7 +105,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             ISdmxStructure parent)
             : base(structureType, parent)
         {
-            this.annotations = new List<IAnnotation>();
             if (createdFrom != null)
             {
                 Annotations annotations1 = createdFrom.Annotations;
@@ -138,18 +129,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotableCore" /> class.
         /// </summary>
-        /// <param name="createdFrom"> The created from. </param>
         /// <param name="annotationType"> The annotation type. </param>
         /// <param name="structureType"> The structure type. </param>
         /// <param name="parent"> The parent. </param>
         protected internal AnnotableCore(
-            IXmlSerializable createdFrom, 
             AnnotationsType annotationType, 
             SdmxStructureType structureType, 
             ISdmxStructure parent)
             : base(structureType, parent)
         {
-            this.annotations = new List<IAnnotation>();
             if (annotationType != null && annotationType.Annotation != null)
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common.AnnotationType currentAnnotation in
@@ -167,18 +155,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotableCore" /> class.
         /// </summary>
-        /// <param name="createdFrom"> The created from. </param>
         /// <param name="annotationType"> The annotation type. </param>
         /// <param name="structureType"> The structure type. </param>
         /// <param name="parent"> The parent. </param>
-        protected internal AnnotableCore(
-            IXmlSerializable createdFrom, 
-            Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType annotationType, 
+        protected internal AnnotableCore(Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType annotationType, 
             SdmxStructureType structureType, 
             ISdmxStructure parent)
             : base(structureType, parent)
         {
-            this.annotations = new List<IAnnotation>();
             if (annotationType != null && annotationType.Annotation != null)
             {
                 foreach (Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationType currentAnnotation in
@@ -266,6 +250,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IAnnotableObject annotableObject, 
             bool includeFinalProperties)
         {
+            if (annotableObject == null)
+            {
+                return false;
+            }
+
             if (includeFinalProperties)
             {
                 IList<IAnnotation> thatAnnotations = annotableObject.Annotations;

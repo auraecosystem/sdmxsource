@@ -43,7 +43,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         /// <param name="referencedCodelists">The referenced codelists.</param>
         public HierarchicalCodelistSuperObject(
             IHierarchicalCodelistObject hcl, 
-            List<ICodelistObject> referencedCodelists)
+            IList<ICodelistObject> referencedCodelists)
             : base(hcl)
         {
             Hierarchies = new HashSet<IHierarchySuperObject<IHierarchicalCodelistSuperObject>>();

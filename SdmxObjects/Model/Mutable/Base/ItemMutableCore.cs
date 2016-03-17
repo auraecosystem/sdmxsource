@@ -40,7 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="structureType">
         ///     The structure type.
         /// </param>
-        public ItemMutableCore(SdmxStructureType structureType)
+        protected ItemMutableCore(SdmxStructureType structureType)
             : base(structureType)
         {
         }
@@ -51,9 +51,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="objTarget">
         ///     The obj target.
         /// </param>
-        public ItemMutableCore(IItemObject objTarget)
+        /// <exception cref="ArgumentNullException"><paramref name="objTarget"/> is <see langword="null" />.</exception>
+        protected ItemMutableCore(IItemObject objTarget)
             : base(objTarget)
         {
+            if (objTarget == null)
+            {
+                throw new ArgumentNullException("objTarget");
+            }
         }
     }
 }

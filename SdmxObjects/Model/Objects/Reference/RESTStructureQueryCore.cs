@@ -223,12 +223,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
         /// <returns>the SDMX structure type</returns>
         private static SdmxStructureType GetStructureType(string str)
         {
-            if (str.Equals("structure", StringComparison.InvariantCultureIgnoreCase))
+            if (str.Equals("structure", StringComparison.OrdinalIgnoreCase))
             {
                 return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any);
             }
 
-            if (str.Equals("organisationscheme", StringComparison.InvariantCultureIgnoreCase))
+            if (str.Equals("organisationscheme", StringComparison.OrdinalIgnoreCase))
             {
                 return SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationScheme);
             }
@@ -248,12 +248,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
                 return null;
             }
 
-            if (query.Equals("all", StringComparison.InvariantCultureIgnoreCase))
+            if (query.Equals("all", StringComparison.OrdinalIgnoreCase))
             {
                 return "*";
             }
 
-            if (query.Equals("latest", StringComparison.InvariantCultureIgnoreCase))
+            if (query.Equals("latest", StringComparison.OrdinalIgnoreCase))
             {
                 return null;
             }

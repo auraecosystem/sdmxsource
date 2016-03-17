@@ -39,6 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Attributes;
     using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
@@ -90,9 +91,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
-        protected internal IdentifiableCore(IIdentifiableMutableObject itemMutableObject, ISdmxStructure parent)
+        protected internal IdentifiableCore([ValidatedNotNull]IIdentifiableMutableObject itemMutableObject, ISdmxStructure parent)
             : base(itemMutableObject, parent)
         {
+            if (itemMutableObject == null)
+            {
+                throw new ArgumentNullException("itemMutableObject");
+            }
+
             this._id = itemMutableObject.Id;
             this.SetUri(itemMutableObject.Uri);
             this.ValidateIdentifiableAttributes();
@@ -111,7 +117,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The parent.
         /// </param>
         protected IdentifiableCore(string id0, SdmxStructureType structureType, ISdmxStructure parent)
-            : base(null, structureType, parent)
+            : base(structureType, parent)
         {
             this._id = id0;
             this.ValidateIdentifiableAttributes();
@@ -144,9 +150,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="createdFrom"/> is <see langword="null" />.</exception>
         protected IdentifiableCore(IdentifiableType createdFrom, SdmxStructureType structureType, ISdmxStructure parent)
             : base(createdFrom, structureType, parent)
         {
+            if (createdFrom == null)
+            {
+                throw new ArgumentNullException("createdFrom");
+            }
+
             this._id = createdFrom.id;
             this.Uri = createdFrom.uri;
             this.ValidateIdentifiableAttributes();
@@ -184,7 +196,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             Uri uri1, 
             AnnotationsType annotationsType, 
             ISdmxStructure parent)
-            : base(createdFrom, annotationsType, structureType, parent)
+            : base(annotationsType, structureType, parent)
         {
             this._id = id0;
             this.Uri = uri1;
@@ -223,7 +235,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             Uri uri1, 
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType annotationsType, 
             ISdmxStructure parent)
-            : base(createdFrom, annotationsType, structureType, parent)
+            : base(annotationsType, structureType, parent)
         {
             this._id = id0;
             this.Uri = uri1;

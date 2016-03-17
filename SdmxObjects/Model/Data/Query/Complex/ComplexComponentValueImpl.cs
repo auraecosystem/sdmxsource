@@ -88,8 +88,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
             OrderedOperator orderedOperator, 
             SdmxStructureEnumType componentType)
         {
-            if (componentType.Equals(SdmxStructureEnumType.TimeDimension)
-                && orderedOperator.Equals(OrderedOperatorEnumType.NotEqual))
+            if (orderedOperator == null)
+            {
+                orderedOperator = OrderedOperator.GetFromEnum(OrderedOperatorEnumType.Equal);
+            }
+
+            if (componentType == SdmxStructureEnumType.TimeDimension
+                && orderedOperator == OrderedOperatorEnumType.NotEqual)
             {
                 throw new SdmxSemmanticException(ExceptionCode.QuerySelectionIllegalOperator);
             }

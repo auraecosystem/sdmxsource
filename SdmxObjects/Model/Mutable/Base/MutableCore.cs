@@ -60,6 +60,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </param>
         protected internal MutableCore(ISdmxObject createdFrom)
         {
+            if (createdFrom == null)
+            {
+                throw new ArgumentNullException("createdFrom");
+            }
+
             this.structureType = createdFrom.StructureType;
         }
 

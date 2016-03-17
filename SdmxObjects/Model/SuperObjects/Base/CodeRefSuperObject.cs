@@ -54,16 +54,16 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// <param name="hierarchyBean">The hierarchy bean.</param>
         /// <param name="codeRef">The code reference.</param>
         /// <param name="codelists">The codelists.</param>
-        public CodeRefSuperObject(IHierarchy hierarchyBean, IHierarchicalCode codeRef, List<ICodelistObject> codelists)
+        public CodeRefSuperObject(IHierarchy hierarchyBean, IHierarchicalCode codeRef, IList<ICodelistObject> codelists)
             : base(codeRef)
         {
-            _codeBean = GetCodeObject(hierarchyBean, codeRef, codelists);
+            this._codeBean = GetCodeObject(hierarchyBean, codeRef, codelists);
             if (codeRef.CodeRefs != null)
             {
-                _codeRefs = new List<IHierarchicalCodeSuperObject>();
+                this._codeRefs = new List<IHierarchicalCodeSuperObject>();
                 foreach (var hierarchicalCode in codeRef.CodeRefs)
                 {
-                    _codeRefs.Add(new CodeRefSuperObject(hierarchyBean, hierarchicalCode, codelists));
+                    this._codeRefs.Add(new CodeRefSuperObject(hierarchyBean, hierarchicalCode, codelists));
                 }
             }
         }
@@ -184,7 +184,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         private ICode GetCodeObject(
             IHierarchy hierarchyBean, 
             IHierarchicalCode codeRef, 
-            List<ICodelistObject> codelists)
+            ICollection<ICodelistObject> codelists)
         {
             IStructureReference sref = null;
             if (codeRef.CodeReference != null)

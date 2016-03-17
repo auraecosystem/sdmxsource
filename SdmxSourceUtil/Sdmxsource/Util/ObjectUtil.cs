@@ -27,6 +27,7 @@ namespace Org.Sdmxsource.Util
     using System.Collections;
     using System.Collections.Generic;
 
+    using Org.Sdmxsource.Util.Attributes;
     using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
@@ -186,7 +187,7 @@ namespace Org.Sdmxsource.Util
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        public static bool ValidArray(object[] array)
+        public static bool ValidArray([ValidatedNotNull]object[] array)
         {
             return array != null && array.Length > 0;
         }
@@ -203,7 +204,7 @@ namespace Org.Sdmxsource.Util
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        public static bool ValidArray<T>(T[] array)
+        public static bool ValidArray<T>([ValidatedNotNull]T[] array)
         {
             return array != null && array.Length > 0;
         }
@@ -220,7 +221,7 @@ namespace Org.Sdmxsource.Util
         /// <returns>
         ///     true if the collection is not null and has a size greater than zero.
         /// </returns>
-        public static bool ValidCollection<T>(ICollection<T> collection)
+        public static bool ValidCollection<T>([ValidatedNotNull]ICollection<T> collection)
         {
             return collection != null && collection.Count > 0;
         }
@@ -262,7 +263,7 @@ namespace Org.Sdmxsource.Util
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        public static bool ValidObject(params object[] objects)
+        public static bool ValidObject([ValidatedNotNull]params object[] objects)
         {
             if (objects == null || objects.Length == 0)
             {
@@ -316,7 +317,7 @@ namespace Org.Sdmxsource.Util
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        public static bool ValidString(params string[] strings)
+        public static bool ValidString([ValidatedNotNull]params string[] strings)
         {
             if (strings == null || strings.Length == 0)
             {
@@ -343,7 +344,7 @@ namespace Org.Sdmxsource.Util
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        public static bool ValidString(Uri uri)
+        public static bool ValidString([ValidatedNotNull]Uri uri)
         {
             return uri != null && !string.IsNullOrEmpty(uri.ToString());
         }

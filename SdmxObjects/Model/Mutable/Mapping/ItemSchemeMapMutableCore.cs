@@ -47,7 +47,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <param name="structureType">
         ///     The structure type.
         /// </param>
-        public ItemSchemeMapMutableCore(SdmxStructureType structureType)
+        protected ItemSchemeMapMutableCore(SdmxStructureType structureType)
             : base(structureType)
         {
             this.items = new List<IItemMapMutableObject>();
@@ -59,9 +59,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         /// <param name="objTarget">
         ///     The obj target.
         /// </param>
-        public ItemSchemeMapMutableCore(IItemSchemeMapObject objTarget)
+        protected ItemSchemeMapMutableCore(IItemSchemeMapObject objTarget)
             : base(objTarget)
         {
+            if (objTarget == null)
+            {
+                throw new ArgumentNullException("objTarget");
+            }
+
             this.items = new List<IItemMapMutableObject>();
             if (objTarget.Items != null)
             {

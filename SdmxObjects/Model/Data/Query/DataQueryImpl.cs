@@ -87,8 +87,18 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         ///     SdmxStructureEnumType.Dimension,
         ///     SdmxStructureEnumType.MeasureDimension).Count +  got  + dataQuery.QueryList.Count
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="retrievalManager"/> is <see langword="null" />.</exception>
         public DataQueryImpl(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager)
         {
+            if (dataQuery == null)
+            {
+                throw new ArgumentNullException("dataQuery");
+            }
+            if (retrievalManager == null)
+            {
+                throw new ArgumentNullException("retrievalManager");
+            }
+
             this._lastUpdated = dataQuery.UpdatedAfter;
             this._dataQueryDetail = dataQuery.QueryDetail ?? DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);
 

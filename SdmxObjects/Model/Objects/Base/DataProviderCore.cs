@@ -31,6 +31,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Reference;
+    using Org.Sdmxsource.Util.Extensions;
 
     using OrganisationType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationType;
 
@@ -89,12 +90,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             : base(
                 organisation, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProvider), 
-                organisation.CollectorContact, 
-                organisation.id, 
-                organisation.uri, 
-                organisation.Name, 
-                organisation.Description, 
-                organisation.Annotations, 
+                organisation.PassNoNull("organisation").CollectorContact, 
+                organisation.PassNoNull("organisation").id, 
+                organisation.PassNoNull("organisation").uri, 
+                organisation.PassNoNull("organisation").Name, 
+                organisation.PassNoNull("organisation").Description, 
+                organisation.PassNoNull("organisation").Annotations, 
                 parent)
         {
         }

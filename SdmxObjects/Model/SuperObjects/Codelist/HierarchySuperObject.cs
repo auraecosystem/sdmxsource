@@ -56,7 +56,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         public HierarchySuperObject(
             IHierarchy hierarchyBean, 
             IHierarchicalCodelistSuperObject itemScheme, 
-            List<ICodelistObject> codelists)
+            IList<ICodelistObject> codelists)
             : base(hierarchyBean, itemScheme)
         {
             _hierarchyBean = hierarchyBean;

@@ -72,6 +72,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         protected internal ComponentMapCore(IComponentMapMutableObject compMap, ISdmxStructure parent)
             : base(compMap, parent)
         {
+            if (compMap == null)
+            {
+                throw new ArgumentNullException("compMap");
+            }
+
             if (compMap.MapConceptRef != null)
             {
                 this.mapConceptRef = compMap.MapConceptRef;
@@ -114,8 +119,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         ///     Throws Validate exception.
         /// </exception>
         protected internal ComponentMapCore(ComponentMapType compMap, IStructureMapObject parent)
-            : base(null, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryMap), parent)
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryMap), parent)
         {
+            if (compMap == null)
+            {
+                throw new ArgumentNullException("compMap");
+            }
+
             this.mapConceptRef = compMap.Source.GetTypedRef<LocalComponentListComponentRefType>().id;
             this.mapTargetConceptRef = compMap.Target.GetTypedRef<LocalComponentListComponentRefType>().id;
             if (compMap.RepresentationMapping != null)
@@ -162,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         protected internal ComponentMapCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ComponentMapType compMap, 
             IStructureMapObject parent)
-            : base(null, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryMap), parent)
+            : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryMap), parent)
         {
             throw new SdmxNotImplementedException("ComponentMapCore at version 2.0");
 

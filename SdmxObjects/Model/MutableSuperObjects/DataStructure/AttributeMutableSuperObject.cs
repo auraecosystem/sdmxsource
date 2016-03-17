@@ -80,12 +80,12 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.DataStructur
         public string AttachmentGroup { get; set; }
 
         /// <summary>
-        ///     Gets or sets the attachment measure.
+        ///     Gets the attachment measure.
         /// </summary>
         /// <value>
         ///     The attachment measure.
         /// </value>
-        public List<string> AttachmentMeasure { get; set; }
+        public IList<string> AttachmentMeasure { get; private set; }
 
         /// <summary>
         ///     Gets or sets a value indicating whether [count attribute].

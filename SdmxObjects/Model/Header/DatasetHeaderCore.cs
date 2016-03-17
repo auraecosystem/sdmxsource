@@ -197,8 +197,19 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <param name="datasetHeader">
         ///     Header object.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="parser"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxSemmanticException">Dataset references CategorisationStructure that is not defined in the Header of the message. .</exception>
         public DatasetHeaderCore(XmlReader parser, IHeader datasetHeader)
         {
+            if (parser == null)
+            {
+                throw new ArgumentNullException("parser");
+            }
+            if (datasetHeader == null)
+            {
+                throw new ArgumentNullException("datasetHeader");
+            }
+
             this._action = DatasetAction.GetFromEnum(DatasetActionEnumType.Information);
             this._publicationYear = -1;
             if (parser.GetAttribute("structureRef") != null)

@@ -252,11 +252,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             {
                 foreach (string key in parameters.Keys)
                 {
-                    if (key.Equals("dimensionAtObservation", StringComparison.InvariantCultureIgnoreCase))
+                    if (key.Equals("dimensionAtObservation", StringComparison.OrdinalIgnoreCase))
                     {
                         this._dimAtObs = parameters[key];
                     }
-                    else if (key.Equals("explicitMeasure", StringComparison.InvariantCultureIgnoreCase))
+                    else if (key.Equals("explicitMeasure", StringComparison.OrdinalIgnoreCase))
                     {
                         string val = parameters[key];
                         this._explicitMeasure = bool.Parse(val);
@@ -303,7 +303,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference
             if (queryString.Length > 4)
             {
                 this._version = queryString[4];
-                if (this._version.Equals("latest", StringComparison.InvariantCultureIgnoreCase))
+                if (this._version.Equals("latest", StringComparison.OrdinalIgnoreCase))
                 {
                     this._version = null;
                 }

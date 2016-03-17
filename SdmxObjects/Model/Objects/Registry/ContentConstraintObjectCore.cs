@@ -181,7 +181,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             : base(
                 type, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ContentConstraint), 
-                type.GetConstraintAttachmentType<ContentConstraintAttachmentType>())
+                type.PassNoNull("type").GetConstraintAttachmentType<ContentConstraintAttachmentType>())
         {
             this.isIsDefiningActualDataPresent = true;
             if (type.type != null)

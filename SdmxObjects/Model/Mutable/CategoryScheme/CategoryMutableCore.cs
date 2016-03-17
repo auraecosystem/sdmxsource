@@ -57,9 +57,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.CategoryScheme
         /// <param name="objTarget">
         ///     The obj target.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="objTarget"/> is <see langword="null" />.</exception>
         public CategoryMutableCore(ICategoryObject objTarget)
             : base(objTarget)
         {
+            if (objTarget == null)
+            {
+                throw new ArgumentNullException("objTarget");
+            }
+
             this._categories = new List<ICategoryMutableObject>();
 
             // make into mutable category beans

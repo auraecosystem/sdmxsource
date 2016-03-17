@@ -95,7 +95,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         }
 
         /// <summary>
-        ///     Gets or sets the category scheme ref.
+        ///     Gets the category scheme ref.
         /// </summary>
         public virtual IList<IStructureReference> CategorySchemeRef
         {
@@ -103,15 +103,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
             {
                 return this._categorySchemeRef;
             }
-
-            set
-            {
-                this._categorySchemeRef = value;
-            }
         }
 
         /// <summary>
-        ///     Gets or sets the concept scheme ref.
+        ///     Gets the concept scheme ref.
         /// </summary>
         public virtual IList<IStructureReference> ConceptSchemeRef
         {
@@ -119,15 +114,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
             {
                 return this._conceptSchemeRef;
             }
-
-            set
-            {
-                this._conceptSchemeRef = value;
-            }
         }
 
         /// <summary>
-        ///     Gets or sets the data structure ref.
+        ///     Gets the data structure ref.
         /// </summary>
         public virtual IList<IStructureReference> DataStructureRef
         {
@@ -135,26 +125,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
             {
                 return this._keyFamilyRef;
             }
-
-            set
-            {
-                this._keyFamilyRef = value;
-            }
         }
 
         /// <summary>
-        ///     Gets or sets the hier codelist ref.
+        ///     Gets the hierarchical codelist reference.
         /// </summary>
         public virtual IList<IStructureReference> HierCodelistRef
         {
             get
             {
                 return new ReadOnlyCollection<IStructureReference>(this._hierCodelistRef);
-            }
-
-            set
-            {
-                this._hierCodelistRef = value;
             }
         }
 
@@ -175,18 +155,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
         }
 
         /// <summary>
-        ///     Gets or sets the org scheme ref.
+        ///     Gets the org scheme ref.
         /// </summary>
         public virtual IList<IStructureReference> OrgSchemeRef
         {
             get
             {
                 return new ReadOnlyCollection<IStructureReference>(this._orgSchemeRef);
-            }
-
-            set
-            {
-                this._orgSchemeRef = value;
             }
         }
 

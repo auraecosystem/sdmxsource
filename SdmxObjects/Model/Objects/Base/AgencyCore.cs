@@ -30,6 +30,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     using OrganisationType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationType;
 
@@ -87,13 +88,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public AgencyCore(OrganisationType organisationType, IAgencyScheme parent)
             : base(
                 organisationType, 
-                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency), 
-                organisationType.CollectorContact, 
-                organisationType.id, 
-                organisationType.uri, 
-                organisationType.Name, 
-                organisationType.Description, 
-                organisationType.Annotations, 
+                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency),
+                organisationType.PassNoNull("organisationType").CollectorContact, 
+                organisationType.PassNoNull("organisationType").id, 
+                organisationType.PassNoNull("organisationType").uri, 
+                organisationType.PassNoNull("organisationType").Name, 
+                organisationType.PassNoNull("organisationType").Description, 
+                organisationType.PassNoNull("organisationType").Annotations, 
                 parent)
         {
         }
@@ -115,10 +116,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             : base(
                 agencyType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Agency), 
-                agencyType.CollectorContact, 
-                agencyType.id, 
-                agencyType.uri, 
-                agencyType.Name, 
+                agencyType.PassNoNull("agencyType").CollectorContact, 
+                agencyType.PassNoNull("agencyType").id, 
+                agencyType.PassNoNull("agencyType").uri, 
+                agencyType.PassNoNull("agencyType").Name, 
                 null, 
                 null, 
                 parent)

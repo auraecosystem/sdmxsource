@@ -38,9 +38,15 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         ///     Initializes a new instance of the <see cref="IdentifiableMutableObject" /> class.
         /// </summary>
         /// <param name="identifiable">The identifiable.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="identifiable"/> is <see langword="null" />.</exception>
         public IdentifiableMutableObject(IIdentifiableSuperObject identifiable)
             : base(identifiable)
         {
+            if (identifiable == null)
+            {
+                throw new ArgumentNullException("identifiable");
+            }
+
             Id = identifiable.Id;
             Urn = identifiable.Urn;
         }

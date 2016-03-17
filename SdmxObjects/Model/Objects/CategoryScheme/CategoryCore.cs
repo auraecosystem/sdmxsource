@@ -32,6 +32,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.CategoryScheme;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The category core.
@@ -105,19 +106,25 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <param name="category">
         ///     The sdmxObject.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="category"/> is <see langword="null" />.</exception>
         public CategoryCore(
             IIdentifiableObject parent, 
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.CategoryType category)
             : base(
                 category, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Category), 
-                category.id, 
-                category.uri, 
-                category.Name, 
-                category.Description, 
-                category.Annotations, 
+                category.PassNoNull("category").id, 
+                category.PassNoNull("category").uri, 
+                category.PassNoNull("category").Name, 
+                category.PassNoNull("category").Description, 
+                category.PassNoNull("category").Annotations, 
                 parent)
         {
+            if (category == null)
+            {
+                throw new ArgumentNullException("category");
+            }
+
             this._categories = new List<ICategoryObject>();
             if (category.Category != null)
             {

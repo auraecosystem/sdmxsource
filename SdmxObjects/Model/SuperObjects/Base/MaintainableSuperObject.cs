@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
 {
+    using System;
+
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 
@@ -35,14 +37,20 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         ///     Initializes a new instance of the <see cref="MaintainableSuperObject" /> class.
         /// </summary>
         /// <param name="maintainable">The maintainable.</param>
-        public MaintainableSuperObject(IMaintainableObject maintainable)
+        /// <exception cref="ArgumentNullException"><paramref name="maintainable"/> is <see langword="null" />.</exception>
+        protected MaintainableSuperObject(IMaintainableObject maintainable)
             : base(maintainable)
         {
+            if (maintainable == null)
+            {
+                throw new ArgumentNullException("maintainable");
+            }
+
             // TODO AgencyId should be full agency
-            BuiltFrom = maintainable;
-            AgencyId = maintainable.AgencyId;
-            Version = maintainable.Version;
-            Final = maintainable.IsFinal != null && maintainable.IsFinal.IsTrue;
+            this.BuiltFrom = maintainable;
+            this.AgencyId = maintainable.AgencyId;
+            this.Version = maintainable.Version;
+            this.Final = maintainable.IsFinal != null && maintainable.IsFinal.IsTrue;
         }
 
         /// <summary>

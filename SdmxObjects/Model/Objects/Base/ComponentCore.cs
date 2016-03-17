@@ -39,6 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Util.Objects;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Attributes;
 
     using TextFormatType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.TextFormatType;
 
@@ -63,14 +64,36 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </summary>
         /// <param name="itemMutableObject">The agencyScheme.</param>
         /// <param name="parent">The parent.</param>
+        /// <exception cref="SdmxException">Throws Validate exception.</exception>
+        protected internal ComponentCore(
+            IComponentMutableObject itemMutableObject, 
+            IIdentifiableObject parent)
+            : this(itemMutableObject, parent, true)
+        {
+            if (itemMutableObject == null)
+            {
+                throw new ArgumentNullException("itemMutableObject");
+            }
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="ComponentCore" /> class.
+        /// </summary>
+        /// <param name="itemMutableObject">The agencyScheme.</param>
+        /// <param name="parent">The parent.</param>
         /// <param name="validateComponentAttributes">if set to <c>true</c> [validate component attributes].</param>
         /// <exception cref="SdmxException">Throws Validate exception.</exception>
         protected internal ComponentCore(
             IComponentMutableObject itemMutableObject, 
             IIdentifiableObject parent, 
-            bool validateComponentAttributes = true)
+            bool validateComponentAttributes)
             : base(itemMutableObject, parent)
         {
+            if (itemMutableObject == null)
+            {
+                throw new ArgumentNullException("itemMutableObject");
+            }
+
             try
             {
                 if (itemMutableObject.Representation != null)
@@ -118,6 +141,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IIdentifiableObject parent)
             : base(createdFrom, structureType, parent)
         {
+            if (createdFrom == null)
+            {
+                throw new ArgumentNullException("createdFrom");
+            }
+
             if (representation != null)
             {
                 this.LocalRepresentation = new RepresentationCore(representation, this);
@@ -138,14 +166,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="createdFrom">The created from.</param>
         /// <param name="structureType">The structure type.</param>
         /// <param name="parent">The parent.</param>
+        protected internal ComponentCore(
+            [ValidatedNotNull]ComponentType createdFrom, 
+            SdmxStructureType structureType, 
+            IIdentifiableObject parent)
+            : this(createdFrom, structureType, parent, true)
+        {
+        }
+
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="ComponentCore" /> class.
+        /// </summary>
+        /// <param name="createdFrom">The created from.</param>
+        /// <param name="structureType">The structure type.</param>
+        /// <param name="parent">The parent.</param>
         /// <param name="shouldValidate">if set to <c>true</c> [should validate].</param>
         protected internal ComponentCore(
             ComponentType createdFrom, 
             SdmxStructureType structureType, 
             IIdentifiableObject parent, 
-            bool shouldValidate = true)
+            bool shouldValidate)
             : base(createdFrom, structureType, parent)
         {
+            if (createdFrom == null)
+            {
+                throw new ArgumentNullException("createdFrom");
+            }
+
             var simpleDataStructureRepresentationType =
                 createdFrom.GetTypedLocalRepresentation<SimpleDataStructureRepresentationType>();
             if (simpleDataStructureRepresentationType != null)
@@ -223,6 +270,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IIdentifiableObject parent)
             : base(createdFrom, structureType, conceptId, null, annotationType, parent)
         {
+            if (createdFrom == null)
+            {
+                throw new ArgumentNullException("createdFrom");
+            }
+
             if (string.IsNullOrWhiteSpace(conceptAgency))
             {
                 conceptAgency = this.MaintainableParent.AgencyId;
@@ -290,6 +342,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             ISdmxStructure parent)
             : base(createdFrom, structureType, conceptId, null, annotationType, parent)
         {
+            if (createdFrom == null)
+            {
+                throw new ArgumentNullException("createdFrom");
+            }
+
             if (!string.IsNullOrWhiteSpace(codelistId))
             {
                 this.LocalRepresentation = new RepresentationCore(codelistId, this);

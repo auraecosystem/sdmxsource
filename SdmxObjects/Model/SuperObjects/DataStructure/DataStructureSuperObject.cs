@@ -99,8 +99,8 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.DataStructure
         /// <param name="primaryMeasure">The primary measure.</param>
         public DataStructureSuperObject(
             IDataStructureObject dataStructure, 
-            List<IDimensionSuperObject> dimensions, 
-            List<IAttributeSuperObject> attributes, 
+            IList<IDimensionSuperObject> dimensions, 
+            IList<IAttributeSuperObject> attributes, 
             IPrimaryMeasureSuperObject primaryMeasure)
             : base(dataStructure)
         {

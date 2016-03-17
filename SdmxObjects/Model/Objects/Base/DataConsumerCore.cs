@@ -29,6 +29,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Mutable.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
+    using Org.Sdmxsource.Util.Extensions;
 
     using OrganisationType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationType;
 
@@ -90,12 +91,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 base(
                 organisationType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataConsumer), 
-                organisationType.CollectorContact, 
-                organisationType.id, 
-                organisationType.uri, 
-                organisationType.Name, 
-                organisationType.Description, 
-                organisationType.Annotations, 
+                organisationType.PassNoNull("organisationType").CollectorContact, 
+                organisationType.PassNoNull("organisationType").id, 
+                organisationType.PassNoNull("organisationType").uri, 
+                organisationType.PassNoNull("organisationType").Name, 
+                organisationType.PassNoNull("organisationType").Description, 
+                organisationType.PassNoNull("organisationType").Annotations, 
                 parent)
         {
         }
@@ -121,7 +122,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
                 return this.DeepEqualsNameable((IDataConsumer)sdmxObject, includeFinalProperties);
             }

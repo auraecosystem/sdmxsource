@@ -38,15 +38,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
     /// <summary>
     ///     The text type util.
     /// </summary>
-    public class TextTypeUtil
+    public static class TextTypeUtil
     {
-        /// <summary>
-        ///     Prevents a default instance of the <see cref="TextTypeUtil" /> class from being created.
-        /// </summary>
-        private TextTypeUtil()
-        {
-        }
-
         /// <summary>
         ///     The get default locale.
         /// </summary>

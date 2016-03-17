@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
 {
+    using System;
+
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
 
     /// <summary>
@@ -38,17 +40,23 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         /// </summary>
         /// <param name="itemScheme">The item scheme.</param>
         /// <param name="item">The item.</param>
-        public ItemMutableSuperObject(
+        /// <exception cref="ArgumentNullException"><paramref name="item"/> is <see langword="null" />.</exception>
+        protected ItemMutableSuperObject(
             T itemScheme, Sdmxsource.Sdmx.Api.Model.SuperObjects.Base.IItemSuperObject<TV> item)
             : base(item)
         {
-            ItemScheme = itemScheme;
+            if (item == null)
+            {
+                throw new ArgumentNullException("item");
+            }
+
+            this.ItemScheme = itemScheme;
         }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ItemMutableSuperObject{T, TV}" /> class.
         /// </summary>
-        public ItemMutableSuperObject()
+        protected ItemMutableSuperObject()
         {
         }
 

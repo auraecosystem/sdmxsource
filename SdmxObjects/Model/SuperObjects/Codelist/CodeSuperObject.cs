@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
 {
+    using System;
     using System.Collections.Generic;
 
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Codelist;
@@ -41,17 +42,22 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Codelist
         /// <param name="code">The code.</param>
         /// <param name="codeChildMap">The code child map.</param>
         /// <param name="parent">The parent.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="codeChildMap"/> is <see langword="null" />.</exception>
         public CodeSuperObject(
             ICodelistSuperObject codelist, 
             ICode code, 
-            Dictionary<ICode, List<ICode>> codeChildMap, 
+            IDictionary<ICode, IList<ICode>> codeChildMap, 
             ICodeSuperObject parent)
             : base(code, codelist)
         {
-            List<ICode> childCodes;
-            codeChildMap.TryGetValue(code, out childCodes);
+            if (codeChildMap == null)
+            {
+                throw new ArgumentNullException("codeChildMap");
+            }
+
+            IList<ICode> childCodes;
             Children = new List<ICodeSuperObject>();
-            if (childCodes != null)
+            if (codeChildMap.TryGetValue(code, out childCodes))
             {
                 foreach (var childCode in childCodes)
                 {

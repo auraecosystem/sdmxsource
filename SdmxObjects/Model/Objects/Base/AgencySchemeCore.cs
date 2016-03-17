@@ -34,6 +34,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     using Agency = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.Agency;
     using OrganisationSchemeType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationSchemeType;
@@ -56,7 +57,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public AgencySchemeCore(IAgencySchemeMutableObject itemMutableObject)
             : base(itemMutableObject)
         {
-            if (itemMutableObject.Items != null)
+            if (itemMutableObject != null && itemMutableObject.Items != null)
             {
                 foreach (IAgencyMutableObject item in itemMutableObject.Items)
                 {
@@ -75,9 +76,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="type">
         ///     The type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="type"/> is <see langword="null" />.</exception>
         public AgencySchemeCore(AgencySchemeType type)
             : base(type, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AgencyScheme))
         {
+            if (type == null)
+            {
+                throw new ArgumentNullException("type");
+            }
+
             if (ObjectUtil.ValidCollection(type.Organisation))
             {
                 foreach (Agency currentAgency in type.Organisation)
@@ -104,17 +111,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             : base(
                 organisationSchemeType, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AgencyScheme), 
-                organisationSchemeType.validTo, 
-                organisationSchemeType.validFrom, 
+                organisationSchemeType.PassNoNull("organisationSchemeType").validTo, 
+                organisationSchemeType.PassNoNull("organisationSchemeType").validFrom, 
                 AgencyScheme.FixedVersion, 
                 TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False), 
                 AgencyScheme.DefaultScheme, 
                 AgencyScheme.FixedId, 
-                organisationSchemeType.uri, 
-                organisationSchemeType.Name, 
-                organisationSchemeType.Description, 
-                CreateTertiary(organisationSchemeType.isExternalReference), 
-                organisationSchemeType.Annotations)
+                organisationSchemeType.PassNoNull("organisationSchemeType").uri, 
+                organisationSchemeType.PassNoNull("organisationSchemeType").Name, 
+                organisationSchemeType.PassNoNull("organisationSchemeType").Description, 
+                CreateTertiary(organisationSchemeType.PassNoNull("organisationSchemeType").isExternalReference), 
+                organisationSchemeType.PassNoNull("organisationSchemeType").Annotations)
         {
             try
             {

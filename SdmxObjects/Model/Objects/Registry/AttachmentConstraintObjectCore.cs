@@ -60,7 +60,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             : base(
                 type, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AttachmentConstraint), 
-                type.GetConstraintAttachmentType<AttachmentConstraintAttachmentType>())
+                type != null ? type.GetConstraintAttachmentType<AttachmentConstraintAttachmentType>() : null)
         {
         }
 

@@ -139,17 +139,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
                 return new HashSet<ISdmxObject>(this._composites);
             }
-
-            set
-            {
-                this._composites = value;
-            }
         }
 
         /// <summary>
         ///     Gets or sets the cross references.
         /// </summary>
-        /// <exception cref="Exception">Throws Exception.</exception>
         public virtual ISet<ICrossReference> CrossReferences
         {
             get
@@ -158,45 +152,26 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 {
                     return new HashSet<ICrossReference>(this._crossReferences);
                 }
-
-                try
+                var reflectCrossReference = new ReflectUtil<ICrossReference>();
+                ISet<ICrossReference> returnSet = reflectCrossReference.GetCompositeObjects(this, this.GetType().GetProperty("CrossReferences"));
+                returnSet.Remove(null);
+                if (this.StructureType.IsMaintainable)
                 {
-                    var reflectCrossReference = new ReflectUtil<ICrossReference>();
-                    ISet<ICrossReference> returnSet = reflectCrossReference.GetCompositeObjects(
-                        this, 
-                        this.GetType().GetProperty("CrossReferences"));
-                    returnSet.Remove(null);
-                    if (this.StructureType.IsMaintainable)
+                    ISet<ISdmxObject> compositSet = this.Composites;
+
+                    foreach (ISdmxObject currentComposite in compositSet)
                     {
-                        ISet<ISdmxObject> compositSet = this.Composites;
-
-                        foreach (ISdmxObject currentComposite in compositSet)
+                        if (!ReferenceEquals(this, currentComposite))
                         {
-                            if (!ReferenceEquals(this, currentComposite))
-                            {
-                                returnSet.AddAll(currentComposite.CrossReferences);
-                            }
-
-                            ////currentComposite.CrossReferences.AddAll(returnSet);
+                            returnSet.AddAll(currentComposite.CrossReferences);
                         }
+
+                        ////currentComposite.CrossReferences.AddAll(returnSet);
                     }
+                }
 
-                    this._crossReferences = returnSet;
-                    return returnSet;
-                }
-                catch (SecurityException e)
-                {
-                    throw new Exception(e.Message, e);
-                }
-                catch (AmbiguousMatchException e0)
-                {
-                    throw new Exception(e0.Message, e0);
-                }
-            }
-
-            set
-            {
-                this._crossReferences = value;
+                this._crossReferences = returnSet;
+                return returnSet;
             }
         }
 

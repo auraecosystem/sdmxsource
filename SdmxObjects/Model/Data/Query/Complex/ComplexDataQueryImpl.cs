@@ -866,11 +866,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query.Complex
         ///     period of the range
         ///     It returns null if unspecified.
         /// </summary>
-        IList<ITimeRange> IComplexDataQuery.LastUpdatedDateTimeRange
+        public IList<ITimeRange> LastUpdatedDateTimeRange
         {
             get
             {
-                return new List<ITimeRange>(_lastUpdatedDate);
+                return new List<ITimeRange>(this._lastUpdatedDate);
             }
         }
 

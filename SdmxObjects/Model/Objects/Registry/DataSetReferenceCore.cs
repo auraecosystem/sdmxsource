@@ -25,6 +25,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 {
     #region Using directives
 
+    using System;
+
     using Org.Sdmx.Resources.SdmxMl.Schemas.V21.Common;
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Exception;
@@ -84,9 +86,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <param name="refType">Type of the reference.</param>
         /// <param name="parent">The parent.</param>
         /// <exception cref="SdmxSemmanticException">Semantic exception</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="refType"/> is <see langword="null" />.</exception>
         public DataSetReferenceCore(SetReferenceType refType, IMetadataTargetKeyValues parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DatasetReference), parent)
         {
+            if (refType == null)
+            {
+                throw new ArgumentNullException("refType");
+            }
+
             this._datasetId = refType.ID;
             this._dataProviderReference = RefUtil.CreateReference(this, refType.DataProvider);
             try

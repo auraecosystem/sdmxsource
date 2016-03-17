@@ -39,6 +39,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
+    using Org.Sdmxsource.Util.Extensions;
 
     /// <summary>
     ///     The categorisation object core.
@@ -154,7 +155,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 null, 
                 null, 
                 null, 
-                category.MaintainableParent.AgencyId, 
+                category.PassNoNull("category").MaintainableParent.AgencyId, 
                 null, 
                 null, 
                 null, 
@@ -162,6 +163,16 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 null, 
                 null)
         {
+            if (category == null)
+            {
+                throw new ArgumentNullException("category");
+            }
+
+            if (mdf == null)
+            {
+                throw new ArgumentNullException("mdf");
+            }
+
             try
             {
                 this.name = category.Names;
@@ -215,6 +226,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <param name="df">
         ///     DataFlow object
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="category"/> is <see langword="null" />.</exception>
         public CategorisationObjectCore(ICategoryObject category, DataflowRefType df)
             : base(
                 null, 
@@ -223,7 +235,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 null, 
                 null, 
                 null, 
-                category.MaintainableParent.AgencyId, 
+                category.PassNoNull("category").MaintainableParent.AgencyId, 
                 null, 
                 null, 
                 null, 
@@ -231,6 +243,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 null, 
                 null)
         {
+            if (category == null)
+            {
+                throw new ArgumentNullException("category");
+            }
+            if (df == null)
+            {
+                throw new ArgumentNullException("df");
+            }
             try
             {
                 this.Names = category.Names;
@@ -284,6 +304,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// <param name="currentRef">
         ///     The current Ref.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="referencedFrom"/> is <see langword="null" />.</exception>
         public CategorisationObjectCore(IMaintainableObject referencedFrom, CategoryRefType currentRef)
             : base(
                 null, 
@@ -292,7 +313,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 null, 
                 null, 
                 null, 
-                referencedFrom.AgencyId, 
+                referencedFrom.PassNoNull("referencedFrom").AgencyId, 
                 null, 
                 null, 
                 null, 
@@ -300,6 +321,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
                 null, 
                 null)
         {
+            if (referencedFrom == null)
+            {
+                throw new ArgumentNullException("referencedFrom");
+            }
+
             try
             {
                 this.Names = referencedFrom.Names;

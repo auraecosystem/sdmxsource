@@ -204,9 +204,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 SdmxStructureType structureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList);
                 if (parent.MaintainableParent is ICrossSectionalDataStructureObject)
                 {
-                    if (parent is IDimension)
+                    var dimension = parent as IDimension;
+                    if (dimension != null)
                     {
-                        if (((IDimension)parent).MeasureDimension)
+                        if (dimension.MeasureDimension)
                         {
                             structureType = SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme);
                         }

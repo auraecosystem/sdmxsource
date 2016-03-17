@@ -40,6 +40,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
     using Org.Sdmxsource.Sdmx.SdmxObjects.Util;
     using Org.Sdmxsource.Sdmx.Util.Objects.Reference;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     using AttributeType = Org.Sdmx.Resources.SdmxMl.Schemas.V21.Structure.AttributeType;
     using PrimaryMeasure = Org.Sdmxsource.Sdmx.Api.Constants.InterfaceConstant.PrimaryMeasure;
@@ -92,9 +93,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="attribute"/> is <see langword="null" />.</exception>
         public AttributeObjectCore(IAttributeMutableObject attribute, IAttributeList parent)
             : base(attribute, parent)
         {
+            if (attribute == null)
+            {
+                throw new ArgumentNullException("attribute");
+            }
+
             this.dimensionReferences = new List<string>();
             this.conceptRoles = new List<ICrossReference>();
             try
@@ -140,9 +147,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="attribute"/> is <see langword="null" />.</exception>
         public AttributeObjectCore(AttributeType attribute, IAttributeList parent)
             : base(attribute, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataAttribute), parent)
         {
+            if (attribute == null)
+            {
+                throw new ArgumentNullException("attribute");
+            }
+
             this.dimensionReferences = new List<string>();
             this.conceptRoles = new List<ICrossReference>();
             if (attribute.AttributeRelationship != null)
@@ -231,28 +244,33 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        /// ///
         /// <exception cref="SdmxNotImplementedException">
         ///     Throws Unsupported Exception.
         /// </exception>
+        /// <exception cref="ArgumentNullException"><paramref name="attribute"/> is <see langword="null" />.</exception>
         public AttributeObjectCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.AttributeType attribute, 
             IAttributeList parent)
             : base(
                 attribute, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataAttribute), 
-                attribute.Annotations, 
-                attribute.TextFormat, 
-                attribute.codelistAgency, 
-                attribute.codelist, 
-                attribute.codelistVersion, 
-                attribute.conceptSchemeAgency, 
-                attribute.conceptSchemeRef, 
+                attribute.PassNoNull("attribute").Annotations, 
+                attribute.PassNoNull("attribute").TextFormat, 
+                attribute.PassNoNull("attribute").codelistAgency, 
+                attribute.PassNoNull("attribute").codelist, 
+                attribute.PassNoNull("attribute").codelistVersion, 
+                attribute.PassNoNull("attribute").conceptSchemeAgency, 
+                attribute.PassNoNull("attribute").conceptSchemeRef, 
                 GetConceptSchemeVersion(attribute), 
-                attribute.conceptAgency, 
-                attribute.conceptRef, 
+                attribute.PassNoNull("attribute").conceptAgency, 
+                attribute.PassNoNull("attribute").conceptRef, 
                 parent)
         {
+            if (attribute == null)
+            {
+                throw new ArgumentNullException("attribute");
+            }
+
             this.dimensionReferences = new List<string>();
             this.conceptRoles = new List<ICrossReference>();
 
@@ -347,9 +365,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             : base(
                 attribute, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataAttribute), 
-                attribute.Annotations, 
-                attribute.codelist, 
-                attribute.concept, 
+                attribute.PassNoNull("attribute").Annotations, 
+                attribute.PassNoNull("attribute").codelist, 
+                attribute.PassNoNull("attribute").concept, 
                 parent)
         {
             this.dimensionReferences = new List<string>();

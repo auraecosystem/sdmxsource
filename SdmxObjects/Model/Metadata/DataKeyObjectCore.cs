@@ -59,9 +59,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
         /// <param name="type">
         ///     The type.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="type"/> is <see langword="null" />.</exception>
         public DataKeyObjectCore(IReferenceValue parent, ComponentValueSetType type)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.KeyValues), parent)
         {
+            if (type == null)
+            {
+                throw new ArgumentNullException("type");
+            }
+
             this.included = type.include;
             this.keyValue = new KeyValueImpl(type.Value[0].TypedValue, type.id);
         }

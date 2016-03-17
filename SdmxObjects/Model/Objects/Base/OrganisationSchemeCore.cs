@@ -73,6 +73,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             bool isServiceUrl)
             : base(agencyScheme, actualLocation, isServiceUrl)
         {
+            if (agencyScheme == null)
+            {
+                throw new ArgumentNullException("agencyScheme");
+            }
+
             this.ValidateOrganisationSchemeAttributes();
         }
 
@@ -84,6 +89,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected internal OrganisationSchemeCore(IItemSchemeMutableObject<TItemMutable> itemMutableObject)
             : base(itemMutableObject)
         {
+            if (itemMutableObject == null)
+            {
+                throw new ArgumentNullException("itemMutableObject");
+            }
+
             this.ValidateOrganisationSchemeAttributes();
         }
 
@@ -100,6 +110,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected internal OrganisationSchemeCore(OrganisationSchemeType createdFrom, SdmxStructureType structureType)
             : base(createdFrom, structureType)
         {
+            if (createdFrom == null)
+            {
+                throw new ArgumentNullException("createdFrom");
+            }
+
             this.ValidateOrganisationSchemeAttributes();
         }
 
@@ -153,6 +168,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 isExternalReference, 
                 annotationsType)
         {
+            if (createdFrom == null)
+            {
+                throw new ArgumentNullException("createdFrom");
+            }
+
             this.ValidateOrganisationSchemeAttributes();
         }
 

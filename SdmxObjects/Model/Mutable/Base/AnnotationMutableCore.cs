@@ -76,9 +76,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="annotation">
         ///     The annotation.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="annotation"/> is <see langword="null" />.</exception>
         public AnnotationMutableCore(IAnnotation annotation)
             : base(annotation)
         {
+            if (annotation == null)
+            {
+                throw new ArgumentNullException("annotation");
+            }
+
             this._id = annotation.Id;
             this._title = annotation.Title;
             this._type = annotation.Type;
@@ -102,9 +108,15 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="reader">
         ///     The reader.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="reader"/> is <see langword="null" />.</exception>
         public AnnotationMutableCore(ISdmxReader reader)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Annotation))
         {
+            if (reader == null)
+            {
+                throw new ArgumentNullException("reader");
+            }
+
             this._id = reader.GetAttributeValue("id", false);
 
             reader.MoveNextElement();
@@ -233,6 +245,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// </returns>
         protected internal bool ProcessReader(ISdmxReader reader)
         {
+            if (reader == null)
+            {
+                throw new ArgumentNullException("reader");
+            }
+
             if (reader.CurrentElement.Equals("AnnotationType"))
             {
                 this._type = reader.CurrentElementValue;

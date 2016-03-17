@@ -25,6 +25,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
 {
     using System;
 
+    using Org.Sdmxsource.Sdmx.Api.Exception;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
 
@@ -37,11 +38,18 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         ///     Initializes a new instance of the <see cref="IdentifiableSuperObject" /> class.
         /// </summary>
         /// <param name="identifiable">The identifiable.</param>
-        public IdentifiableSuperObject(IIdentifiableObject identifiable)
+        /// <exception cref="SdmxSemmanticException">Super Bean missing the required SDMXBean that it is built from</exception>
+        /// <exception cref="ArgumentNullException"><paramref name="identifiable"/> is <see langword="null" />.</exception>
+        protected IdentifiableSuperObject(IIdentifiableObject identifiable)
             : base(identifiable)
         {
-            Id = identifiable.Id;
-            Urn = identifiable.Urn;
+            if (identifiable == null)
+            {
+                throw new ArgumentNullException("identifiable");
+            }
+
+            this.Id = identifiable.Id;
+            this.Urn = identifiable.Urn;
         }
 
         /// <summary>
@@ -66,7 +74,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
             if (obj.GetType() == typeof(IIdentifiableSuperObject))
             {
                 var that = (IIdentifiableSuperObject)obj;
-                return Urn.Equals(that.Urn);
+                return this.Urn.Equals(that.Urn);
             }
 
             return false;
@@ -80,7 +88,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// </returns>
         public override int GetHashCode()
         {
-            return Urn.GetHashCode();
+            return this.Urn.GetHashCode();
         }
 
         /// <summary>
@@ -91,7 +99,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.Base
         /// </returns>
         public override string ToString()
         {
-            return Urn.ToString();
+            return this.Urn.ToString();
         }
     }
 }

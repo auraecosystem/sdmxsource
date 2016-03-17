@@ -31,7 +31,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
     /// <summary>
     ///     Utility methods for dealing with CodeLists.
     /// </summary>
-    public class CodeListUtil
+    public static class CodeListUtil
     {
         /// <summary>
         ///     Returns the size of the longest code contained in the CodeList.
@@ -43,8 +43,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// <returns>
         ///     The size of the longest code or zero.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="codelistObject"/> is <see langword="null" />.</exception>
         public static int DetermineMaxCodeLength(ICodelistSuperObject codelistObject)
         {
+            if (codelistObject == null)
+            {
+                throw new ArgumentNullException("codelistObject");
+            }
+
             IList<ICodeSuperObject> codes = codelistObject.Codes;
             int longestCodeLength = 0;
             foreach (ICodeSuperObject codeObjectBase in codes)

@@ -36,6 +36,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base;
     using Org.Sdmxsource.Util;
+    using Org.Sdmxsource.Util.Extensions;
 
     using OrganisationSchemeType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationSchemeType;
     using OrganisationType = Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.OrganisationType;
@@ -123,17 +124,17 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             : base(
                 organisationScheme, 
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataConsumerScheme), 
-                organisationScheme.validTo, 
-                organisationScheme.validFrom, 
+                organisationScheme.PassNoNull("organisationScheme").validTo, 
+                organisationScheme.PassNoNull("organisationScheme").validFrom, 
                 DataConsumerScheme.FixedVersion, 
                 TertiaryBool.GetFromEnum(TertiaryBoolEnumType.False), 
-                organisationScheme.agencyID, 
+                organisationScheme.PassNoNull("organisationScheme").agencyID, 
                 DataConsumerScheme.FixedId, 
-                organisationScheme.uri, 
-                organisationScheme.Name, 
-                organisationScheme.Description, 
-                CreateTertiary(organisationScheme.isExternalReference), 
-                organisationScheme.Annotations)
+                organisationScheme.PassNoNull("organisationScheme").uri, 
+                organisationScheme.PassNoNull("organisationScheme").Name, 
+                organisationScheme.PassNoNull("organisationScheme").Description, 
+                CreateTertiary(organisationScheme.PassNoNull("organisationScheme").isExternalReference), 
+                organisationScheme.PassNoNull("organisationScheme").Annotations)
         {
             LOG.Debug("Building IDataConsumerScheme from 2.0");
             try
@@ -225,7 +226,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         public override bool DeepEquals(ISdmxObject sdmxObject, bool includeFinalProperties)
         {
-            if (sdmxObject.StructureType == this.StructureType)
+            if (sdmxObject != null && sdmxObject.StructureType == this.StructureType)
             {
                 return this.DeepEqualsInternal((IDataConsumerScheme)sdmxObject, includeFinalProperties);
             }

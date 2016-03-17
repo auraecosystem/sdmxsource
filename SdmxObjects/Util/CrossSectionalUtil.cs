@@ -23,6 +23,7 @@
 // -----------------------------------------------------------------------
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
 {
+    using System;
     using System.Linq;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure;
@@ -41,8 +42,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// <returns>
         ///     true if the specified <paramref name="currentType" /> has at least some SDMX v2.0 cross sectional information.
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="currentType"/> is <see langword="null" />.</exception>
         public static bool IsCrossSectional(KeyFamilyType currentType)
         {
+            if (currentType == null)
+            {
+                throw new ArgumentNullException("currentType");
+            }
+
             bool isCrossSectional =
                 currentType.Components.Dimension.All(
                     component =>

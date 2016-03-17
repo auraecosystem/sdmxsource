@@ -23,6 +23,8 @@
 // -----------------------------------------------------------------------
 namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
 {
+    using System;
+
     using Org.Sdmxsource.Sdmx.Api.Model.MutableSuperObjects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.Objects.Base;
     using Org.Sdmxsource.Sdmx.Api.Model.SuperObjects.Base;
@@ -36,30 +38,36 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         ///     Initializes a new instance of the <see cref="MaintainableMutableSuperObject" /> class.
         /// </summary>
         /// <param name="maintainable">The maintainable.</param>
-        public MaintainableMutableSuperObject(IMaintainableSuperObject maintainable)
+        /// <exception cref="ArgumentNullException"><paramref name="maintainable"/> is <see langword="null" />.</exception>
+        protected MaintainableMutableSuperObject(IMaintainableSuperObject maintainable)
             : base(maintainable)
         {
-            AgencyId = maintainable.AgencyId;
-            Version = maintainable.Version;
-            IsFinal = maintainable.Final;
+            if (maintainable == null)
+            {
+                throw new ArgumentNullException("maintainable");
+            }
+
+            this.AgencyId = maintainable.AgencyId;
+            this.Version = maintainable.Version;
+            this.IsFinal = maintainable.Final;
         }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MaintainableMutableSuperObject" /> class.
         /// </summary>
         /// <param name="maintainable">The maintainable.</param>
-        public MaintainableMutableSuperObject(IMaintainableObject maintainable)
+        protected MaintainableMutableSuperObject(IMaintainableObject maintainable)
             : base(maintainable)
         {
-            AgencyId = maintainable.AgencyId;
-            Version = maintainable.Version;
-            IsFinal = maintainable.IsFinal.IsTrue;
+            this.AgencyId = maintainable.AgencyId;
+            this.Version = maintainable.Version;
+            this.IsFinal = maintainable.IsFinal.IsTrue;
         }
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="MaintainableMutableSuperObject" /> class.
         /// </summary>
-        public MaintainableMutableSuperObject()
+        protected MaintainableMutableSuperObject()
         {
         }
 

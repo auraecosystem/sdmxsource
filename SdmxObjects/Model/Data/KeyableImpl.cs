@@ -445,14 +445,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data
                 return true;
             }
 
-            if (obj is KeyableImpl)
+            var that = obj as KeyableImpl;
+            if (that != null)
             {
                 if (this._uniqueId == null)
                 {
                     this.GenerateUniqueId();
                 }
 
-                var that = (KeyableImpl)obj;
                 if (that._uniqueId == null)
                 {
                     that.GenerateUniqueId();
