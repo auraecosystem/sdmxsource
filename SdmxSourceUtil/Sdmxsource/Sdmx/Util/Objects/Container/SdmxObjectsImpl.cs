@@ -1234,7 +1234,7 @@ namespace Org.Sdmxsource.Sdmx.Util.Objects.Container
         ///     Generic type param
         /// </typeparam>
         /// <exception cref="ArgumentNullException"><paramref name="identifiableObjectCollection"/> is <see langword="null" />.</exception>
-        public void AddIdentifiables<T>(ICollection<T> identifiableObjectCollection) where T : IIdentifiableObject
+        public void AddIdentifiables<T>(IEnumerable<T> identifiableObjectCollection) where T : IIdentifiableObject
         {
             if (identifiableObjectCollection == null)
             {

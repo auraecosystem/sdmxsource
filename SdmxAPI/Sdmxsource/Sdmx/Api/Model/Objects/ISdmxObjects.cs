@@ -411,7 +411,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Objects
         /// <param name="identifiableObjectCollection">
         ///     The objects.
         /// </param>
-        void AddIdentifiables<T>(ICollection<T> identifiableObjectCollection) where T : IIdentifiableObject;
+        void AddIdentifiables<T>(IEnumerable<T> identifiableObjectCollection) where T : IIdentifiableObject;
 
         /// <summary>
         ///     Adds a metadataflow to this container, if the metadataflow already exists in this container then it will be
