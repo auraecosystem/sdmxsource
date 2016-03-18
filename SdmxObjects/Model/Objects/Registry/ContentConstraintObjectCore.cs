@@ -233,7 +233,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     Gets the excluded cube region.
         /// </summary>
-        public virtual ICubeRegion ExcludedCubeRegion
+        public ICubeRegion ExcludedCubeRegion
         {
             get
             {
@@ -244,7 +244,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     Gets the included cube region.
         /// </summary>
-        public virtual ICubeRegion IncludedCubeRegion
+        public ICubeRegion IncludedCubeRegion
         {
             get
             {
@@ -255,7 +255,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     Gets a value indicating whether defining actual data present.
         /// </summary>
-        public virtual bool IsDefiningActualDataPresent
+        public bool IsDefiningActualDataPresent
         {
             get
             {
@@ -266,11 +266,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     Gets the metadata target region, or null if this is undefined.
         /// </summary>
-        public virtual IMetadataTargetRegion MetadataTargetRegion
+        public IMetadataTargetRegion MetadataTargetRegion
         {
             get
             {
-                return _metadataTargetRegionBean;
+                return this._metadataTargetRegionBean;
             }
         }
 

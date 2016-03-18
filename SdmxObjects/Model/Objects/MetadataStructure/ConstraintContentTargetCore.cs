@@ -124,7 +124,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </summary>
         private void Validate()
         {
-            this.Id = ConstraintContentTarget.FixedId;
+            this.OriginalId = ConstraintContentTarget.FixedId;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////

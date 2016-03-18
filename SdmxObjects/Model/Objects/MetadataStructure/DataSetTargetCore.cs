@@ -38,7 +38,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
     /// <summary>
     ///     The data set target core.
     /// </summary>
-    [Serializable]
     public class DataSetTargetCore : IdentifiableCore, IDataSetTarget
     {
         /// <summary>
@@ -71,11 +70,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
             }
 
             try
@@ -84,11 +83,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
             catch (SdmxSemmanticException ex1)
             {
-                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex1, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
             }
             catch (Exception th1)
             {
-                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th1, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
             }
         }
 
@@ -118,11 +117,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
             }
         }
 
@@ -173,7 +172,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </summary>
         private void Validate()
         {
-            this.Id = DataSetTarget.FixedId;
+            this.OriginalId = DataSetTarget.FixedId;
         }
 
         ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////

@@ -135,7 +135,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        protected internal virtual bool ProcessReader(ISdmxReader reader)
+        protected internal bool ProcessReaderAnnotable(ISdmxReader reader)
         {
             if (reader == null)
             {

@@ -94,6 +94,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     Throws Validate exception.
         /// </exception>
         /// <exception cref="ArgumentNullException"><paramref name="attribute"/> is <see langword="null" />.</exception>
+        /// <exception cref="SdmxException">Throws Validate exception.</exception>
         public AttributeObjectCore(IAttributeMutableObject attribute, IAttributeList parent)
             : base(attribute, parent)
         {
@@ -289,7 +290,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
                 }
             }
 
-            AttributeAttachmentLevel attachmentLevel0 = default(AttributeAttachmentLevel) /* was: null */;
+            AttributeAttachmentLevel attachmentLevel0 /* was: null */;
             var parentDsd = (IDataStructureObject)this.MaintainableParent;
 
             switch (attribute.attachmentLevel)
@@ -476,7 +477,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the concept roles.
         /// </summary>
-        public virtual IList<ICrossReference> ConceptRoles
+        public IList<ICrossReference> ConceptRoles
         {
             get
             {
@@ -487,7 +488,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the dimension reference.
         /// </summary>
-        public virtual IList<string> DimensionReferences
+        public IList<string> DimensionReferences
         {
             get
             {
@@ -498,7 +499,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets a value indicating whether mandatory.
         /// </summary>
-        public virtual bool Mandatory
+        public bool Mandatory
         {
             get
             {
@@ -509,7 +510,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the primary measure reference.
         /// </summary>
-        public virtual string PrimaryMeasureReference
+        public string PrimaryMeasureReference
         {
             get
             {
@@ -520,7 +521,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets a value indicating whether time format.
         /// </summary>
-        public virtual bool TimeFormat
+        public bool TimeFormat
         {
             get
             {
@@ -656,7 +657,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             {
                 throw new SdmxSemmanticException(
                     "Attribute has specified attachment level specified as Group, but specifies the attachment groups. Either change the attachment level to group, or remove the attachment groups off the attributeObject : "
-                    + this.Id);
+                    + this.BuildComponentId());
             }
 
             if (!string.IsNullOrWhiteSpace(this._attachmentGroup)

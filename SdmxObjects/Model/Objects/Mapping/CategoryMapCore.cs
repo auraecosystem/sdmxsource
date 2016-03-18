@@ -51,12 +51,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <summary>
         ///     The source id.
         /// </summary>
-        private readonly IList<string> _sourceId;
+        private readonly IList<string> _sourceId = new List<string>();
 
         /// <summary>
         ///     The target id.
         /// </summary>
-        private readonly IList<string> _targetId;
+        private readonly IList<string> _targetId = new List<string>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CategoryMapCore" /> class.
@@ -70,8 +70,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         protected internal CategoryMapCore(ICategoryMapMutableObject categoryMapMutable, ISdmxStructure parent)
             : base(categoryMapMutable, parent)
         {
-            this._sourceId = new List<string>();
-            this._targetId = new List<string>();
             this._alias = categoryMapMutable.Alias;
             if (categoryMapMutable.SourceId != null)
             {
@@ -99,12 +97,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "catType", Justification = "Incomplete code. Waiting for SdmxSource Java to implement functionality.")]
         protected internal CategoryMapCore(CategoryMapType catType, ISdmxStructure parent)
             : base(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryMap), parent)
         {
-            this._sourceId = new List<string>();
-            this._targetId = new List<string>();
-
             // FUNC 2.1 - this referernce is wrong as it only allows for a single id
             this.Validate();
         }
@@ -132,8 +128,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
                 throw new ArgumentNullException("catType");
             }
 
-            this._sourceId = new List<string>();
-            this._targetId = new List<string>();
             this._alias = catType.categoryAlias;
             PopulateCategoryIdList(this._sourceId, catType.CategoryID);
             PopulateCategoryIdList(this._targetId, catType.TargetCategoryID);

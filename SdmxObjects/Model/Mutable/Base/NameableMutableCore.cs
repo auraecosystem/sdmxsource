@@ -188,14 +188,14 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        protected internal override bool ProcessReader([ValidatedNotNull]ISdmxReader reader)
+        protected internal bool ProcessReaderNameable([ValidatedNotNull]ISdmxReader reader)
         {
             if (reader == null)
             {
                 throw new ArgumentNullException("reader");
             }
 
-            if (base.ProcessReader(reader))
+            if (this.ProcessReaderAnnotable(reader))
             {
                 return true;
             }

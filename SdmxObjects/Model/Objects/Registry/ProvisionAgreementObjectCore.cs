@@ -114,7 +114,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.Debug("IProvisionAgreementObject Built " + this.Urn);
+                LOG.Debug("IProvisionAgreementObject Built " + this.SafeGenerateUrn());
             }
         }
 
@@ -168,7 +168,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.Debug("IProvisionAgreementObject Built " + this.Urn);
+                LOG.Debug("IProvisionAgreementObject Built " + this.SafeGenerateUrn());
             }
         }
 
@@ -221,10 +221,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     else
                     {
                         this._structureUseage = new CrossReferenceImpl(
-                            this, 
-                            dataflowRef.AgencyID, 
-                            dataflowRef.DataflowID, 
-                            dataflowRef.Version, 
+                            this,
+                            dataflowRef.AgencyID,
+                            dataflowRef.DataflowID,
+                            dataflowRef.Version,
                             SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
                     }
                 }
@@ -237,12 +237,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     }
                     else
                     {
-                        this._structureUseage = new CrossReferenceImpl(
-                            this, 
-                            mdfRef.AgencyID, 
-                            mdfRef.MetadataflowID, 
-                            mdfRef.Version, 
-                            SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
+                        this._structureUseage = new CrossReferenceImpl(this, mdfRef.AgencyID, mdfRef.MetadataflowID, mdfRef.Version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
                     }
                 }
 
@@ -256,32 +251,23 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                     else
                     {
                         this._dataproviderRef = new CrossReferenceImpl(
-                            this, 
-                            dataProviderRef.OrganisationSchemeAgencyID, 
-                            dataProviderRef.OrganisationSchemeID, 
-                            dataProviderRef.Version, 
-                            SdmxStructureEnumType.DataProvider, 
+                            this,
+                            dataProviderRef.OrganisationSchemeAgencyID,
+                            dataProviderRef.OrganisationSchemeID,
+                            dataProviderRef.Version,
+                            SdmxStructureEnumType.DataProvider,
                             dataProviderRef.DataProviderID);
                     }
                 }
 
                 // Set Agency ID, Id and Name
-                base.AgencyId = _structureUseage.MaintainableReference.AgencyId;
+                this.BaseAgencyId = _structureUseage.MaintainableReference.AgencyId;
 
                 if (this.OriginalId == null)
                 {
                     this.OriginalId = Guid.NewGuid().ToString();
                 }
-
-                if (this.Names == null)
-                {
-                    this.Names = new List<ITextTypeWrapper>();
-                    this.Names.Add(
-                        new TextTypeWrapperImpl(
-                            "en", 
-                            _dataproviderRef.ChildReference.Id + " provising for " + _structureUseage.MaintainableId, 
-                            this));
-                }
+                this.AddNames(new TextTypeWrapperImpl("en", _dataproviderRef.ChildReference.Id + " provising for " + _structureUseage.MaintainableId, this));
             }
             catch (Exception th)
             {
@@ -299,23 +285,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
 
             if (LOG.IsDebugEnabled)
             {
-                LOG.Debug("IProvisionAgreementObject Built " + this.Urn);
-            }
-        }
-
-        /// <summary>
-        ///     Gets or sets the agency Id
-        /// </summary>
-        public override sealed string AgencyId
-        {
-            get
-            {
-                return base.AgencyId;
-            }
-
-            set
-            {
-                base.AgencyId = value;
+                LOG.Debug("IProvisionAgreementObject Built " + this.SafeGenerateUrn());
             }
         }
 
@@ -363,17 +333,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             get
             {
                 return this._structureUseage;
-            }
-        }
-
-        /// <summary>
-        ///     Gets the Urn
-        /// </summary>
-        public override sealed Uri Urn
-        {
-            get
-            {
-                return base.Urn;
             }
         }
 

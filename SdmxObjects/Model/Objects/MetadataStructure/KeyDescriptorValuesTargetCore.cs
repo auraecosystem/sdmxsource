@@ -39,7 +39,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
     /// <summary>
     ///     The key descriptor values target core.
     /// </summary>
-    [Serializable]
     public class KeyDescriptorValuesTargetCore : IdentifiableCore, IKeyDescriptorValuesTarget
     {
         /// <summary>
@@ -71,11 +70,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
             }
 
             this.Validate();
@@ -160,7 +159,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// </summary>
         private void Validate()
         {
-            this.Id = KeyDescriptorValuesTarget.FixedId;
+            this.OriginalId = KeyDescriptorValuesTarget.FixedId;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////

@@ -33,7 +33,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
     /// <summary>
     ///     The constraint content target mutable core.
     /// </summary>
-    [Serializable]
     public class ConstraintContentTargetMutableCore : IdentifiableMutableCore, IConstraintContentTargetMutableObject
     {
         /// <summary>

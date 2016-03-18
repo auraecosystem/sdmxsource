@@ -316,7 +316,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
             switch (artifactType)
             {
                 case ArtifactType.Provision:
-                    returnBeans.AddIdentifiables(_provisionParsingManager.ParseXML(dataLocation));
+                    returnBeans.AddIdentifiables(this._provisionParsingManager.ParseXML(dataLocation));
                     break;
                 case ArtifactType.Registration:
                     foreach (IRegistrationInformation regInfo in _registrationParsingManager.ParseRegXML(dataLocation))
@@ -357,7 +357,7 @@ namespace Org.Sdmxsource.Sdmx.Structureparser.Factory
                     }
 
                 case ArtifactType.Subscription:
-                    returnBeans.AddIdentifiables(_subscriptionParsingManager.ParseSubscriptionXML(dataLocation));
+                    returnBeans.AddIdentifiables(this._subscriptionParsingManager.ParseSubscriptionXML(dataLocation));
                     break;
                 default:
                     throw new SdmxNotImplementedException(

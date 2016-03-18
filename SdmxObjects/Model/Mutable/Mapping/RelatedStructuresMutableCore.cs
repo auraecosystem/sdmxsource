@@ -147,11 +147,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Mapping
             {
                 return new ReadOnlyCollection<IStructureReference>(this._metadataStructureRef);
             }
-
-            set
-            {
-                this._metadataStructureRef = value;
-            }
         }
 
         /// <summary>

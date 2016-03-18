@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------
 // <copyright file="ComponentCore.cs" company="EUROSTAT">
-//   Date Created : 2016-03-15
+//   Date Created : 2013-01-29
 //   Copyright (c) 2012, 2016 by the European Union. 
 //     All rights reserved. This program and the accompanying materials are made
 //    available under the terms of the GNU Lesser General Public License v 3.0
@@ -25,6 +25,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
     using System.Collections.Generic;
+    using System.Diagnostics.CodeAnalysis;
     using System.Xml.Serialization;
 
     using Org.Sdmx.Resources.SdmxMl.Schemas.V20.Common;
@@ -65,9 +66,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="itemMutableObject">The agencyScheme.</param>
         /// <param name="parent">The parent.</param>
         /// <exception cref="SdmxException">Throws Validate exception.</exception>
-        protected internal ComponentCore(
-            IComponentMutableObject itemMutableObject, 
-            IIdentifiableObject parent)
+        protected internal ComponentCore(IComponentMutableObject itemMutableObject, IIdentifiableObject parent)
             : this(itemMutableObject, parent, true)
         {
             if (itemMutableObject == null)
@@ -83,10 +82,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">The parent.</param>
         /// <param name="validateComponentAttributes">if set to <c>true</c> [validate component attributes].</param>
         /// <exception cref="SdmxException">Throws Validate exception.</exception>
-        protected internal ComponentCore(
-            IComponentMutableObject itemMutableObject, 
-            IIdentifiableObject parent, 
-            bool validateComponentAttributes)
+        protected internal ComponentCore(IComponentMutableObject itemMutableObject, IIdentifiableObject parent, bool validateComponentAttributes)
             : base(itemMutableObject, parent)
         {
             if (itemMutableObject == null)
@@ -134,11 +130,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="parent">
         ///     The parent.
         /// </param>
-        protected internal ComponentCore(
-            [ValidatedNotNull]ComponentType createdFrom, 
-            RepresentationType representation, 
-            SdmxStructureType structureType, 
-            IIdentifiableObject parent)
+        protected internal ComponentCore([ValidatedNotNull] ComponentType createdFrom, RepresentationType representation, SdmxStructureType structureType, IIdentifiableObject parent)
             : base(createdFrom, structureType, parent)
         {
             if (createdFrom == null)
@@ -166,10 +158,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="createdFrom">The created from.</param>
         /// <param name="structureType">The structure type.</param>
         /// <param name="parent">The parent.</param>
-        protected internal ComponentCore(
-            [ValidatedNotNull]ComponentType createdFrom, 
-            SdmxStructureType structureType, 
-            IIdentifiableObject parent)
+        protected internal ComponentCore([ValidatedNotNull] ComponentType createdFrom, SdmxStructureType structureType, IIdentifiableObject parent)
             : this(createdFrom, structureType, parent, true)
         {
         }
@@ -181,11 +170,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="structureType">The structure type.</param>
         /// <param name="parent">The parent.</param>
         /// <param name="shouldValidate">if set to <c>true</c> [should validate].</param>
-        protected internal ComponentCore(
-            ComponentType createdFrom, 
-            SdmxStructureType structureType, 
-            IIdentifiableObject parent, 
-            bool shouldValidate)
+        protected internal ComponentCore(ComponentType createdFrom, SdmxStructureType structureType, IIdentifiableObject parent, bool shouldValidate)
             : base(createdFrom, structureType, parent)
         {
             if (createdFrom == null)
@@ -193,8 +178,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("createdFrom");
             }
 
-            var simpleDataStructureRepresentationType =
-                createdFrom.GetTypedLocalRepresentation<SimpleDataStructureRepresentationType>();
+            var simpleDataStructureRepresentationType = createdFrom.GetTypedLocalRepresentation<SimpleDataStructureRepresentationType>();
             if (simpleDataStructureRepresentationType != null)
             {
                 this.LocalRepresentation = new RepresentationCore(simpleDataStructureRepresentationType, this);
@@ -290,21 +274,10 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     }
                 }
 
-                this.LocalRepresentation = new RepresentationCore(
-                    textFormat, 
-                    codelistAgency, 
-                    codelistId, 
-                    codelistVersion, 
-                    this);
+                this.LocalRepresentation = new RepresentationCore(textFormat, codelistAgency, codelistId, codelistVersion, this);
             }
 
-            this._conceptRef = ConceptRefUtil.BuildConceptRef(
-                this, 
-                conceptSchemeAgency, 
-                conceptSchemeId, 
-                conceptSchemeVersion, 
-                conceptAgency, 
-                conceptId);
+            this._conceptRef = ConceptRefUtil.BuildConceptRef(this, conceptSchemeAgency, conceptSchemeId, conceptSchemeVersion, conceptAgency, conceptId);
             this.ValidateComponentAttributes();
         }
 
@@ -334,7 +307,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The parent.
         /// </param>
         protected internal ComponentCore(
-            [ValidatedNotNull]IXmlSerializable createdFrom, 
+            [ValidatedNotNull] IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 
             Org.Sdmx.Resources.SdmxMl.Schemas.V10.Common.AnnotationsType annotationType, 
             string codelistId, 
@@ -377,22 +350,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     Gets the id.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Design", "CA1065:DoNotRaiseExceptionsInUnexpectedLocations",Justification = "It is OK. We are copying SdmxSource.Java behaviour.")]
+        [SuppressMessage("Microsoft.Design", "CA1065:DoNotRaiseExceptionsInUnexpectedLocations", Justification = "It is OK. We are copying SdmxSource.Java behaviour.")]
         public override string Id
         {
             get
             {
-                if (!string.IsNullOrWhiteSpace(base.Id))
-                {
-                    return base.Id;
-                }
-
-                if (this._conceptRef != null)
-                {
-                    return this._conceptRef.ChildReference.Id;
-                }
-
-                throw new SdmxSemmanticException("Id not set for component");
+                return this.BuildComponentId();
             }
         }
 
@@ -471,7 +434,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         protected internal void ValidateComponentAttributes()
         {
-            ValidateComponetReference();
+            this.ValidateComponetReference();
             base.ValidateId(false);
         }
 
@@ -494,8 +457,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// </returns>
         protected override ISet<ISdmxObject> GetCompositesInternal()
         {
-            ISet<ISdmxObject> composites = base.GetCompositesInternal();
-            this.AddToCompositeSet(LocalRepresentation, composites);
+            var composites = base.GetCompositesInternal();
+            this.AddToCompositeSet(this.LocalRepresentation, composites);
             return composites;
         }
 
@@ -513,19 +476,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         {
             if (this._conceptRef == null)
             {
-                throw new SdmxSemmanticException(
-                    ExceptionCode.ObjectMissingRequiredAttribute, 
-                    this.StructureType.GetType(), 
-                    "conceptRef");
+                throw new SdmxSemmanticException(ExceptionCode.ObjectMissingRequiredAttribute, this.StructureType.GetType(), "conceptRef");
             }
 
             if (this._conceptRef.TargetReference != SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept))
             {
                 throw new SdmxSemmanticException(
-                    "Component reference is invalid, expected "
-                    + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept).GetType() + " reference, got "
+                    "Component reference is invalid, expected " + SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Concept).GetType() + " reference, got "
                     + this._conceptRef.TargetReference.GetType() + " reference");
             }
+        }
+
+        /// <summary>
+        /// Builds the component identifier.
+        /// </summary>
+        /// <returns>The component ID.</returns>
+        /// <exception cref="SdmxSemmanticException">Id not set for component</exception>
+        protected string BuildComponentId()
+        {
+            if (!string.IsNullOrWhiteSpace(base.Id))
+            {
+                return base.Id;
+            }
+
+            if (this._conceptRef != null)
+            {
+                return this._conceptRef.ChildReference.Id;
+            }
+
+            throw new SdmxSemmanticException("Id not set for component");
         }
     }
 }

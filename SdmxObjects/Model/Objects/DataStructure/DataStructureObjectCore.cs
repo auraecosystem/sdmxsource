@@ -172,6 +172,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1506:AvoidExcessiveClassCoupling", Justification = "It is OK. Data Structure is a complex artefact.")]
         public DataStructureObjectCore(DataStructureType dataStructure)
             : base(dataStructure, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd))
         {
@@ -248,6 +249,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     Throws Validate exception.
         /// </exception>
         /// <exception cref="ArgumentNullException"><paramref name="keyFamilyType"/> is <see langword="null" />.</exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1506:AvoidExcessiveClassCoupling", Justification = "It is OK. Data Structure is a complex artefact.")]
         public DataStructureObjectCore(KeyFamilyType keyFamilyType)
             : base(
                 SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd), 
@@ -417,7 +419,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the attribtue list.
         /// </summary>
-        public virtual IAttributeList AttributeList
+        public IAttributeList AttributeList
         {
             get
             {
@@ -428,7 +430,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the attributes.
         /// </summary>
-        public virtual IList<IAttributeObject> Attributes
+        public IList<IAttributeObject> Attributes
         {
             get
             {
@@ -464,7 +466,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the cross referenced constrainables.
         /// </summary>
-        public virtual IList<ICrossReference> CrossReferencedConstrainables
+        public IList<ICrossReference> CrossReferencedConstrainables
         {
             get
             {
@@ -475,7 +477,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the dataset attributes.
         /// </summary>
-        public virtual IList<IAttributeObject> DatasetAttributes
+        public IList<IAttributeObject> DatasetAttributes
         {
             get
             {
@@ -486,7 +488,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the dimension group attributes.
         /// </summary>
-        public virtual IList<IAttributeObject> DimensionGroupAttributes
+        public IList<IAttributeObject> DimensionGroupAttributes
         {
             get
             {
@@ -497,7 +499,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the dimension list.
         /// </summary>
-        public virtual IDimensionList DimensionList
+        public IDimensionList DimensionList
         {
             get
             {
@@ -508,7 +510,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the frequency dimension.
         /// </summary>
-        public virtual IDimension FrequencyDimension
+        public IDimension FrequencyDimension
         {
             get
             {
@@ -527,7 +529,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the group attributes.
         /// </summary>
-        public virtual IList<IAttributeObject> GroupAttributes
+        public IList<IAttributeObject> GroupAttributes
         {
             get
             {
@@ -538,7 +540,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the groups.
         /// </summary>
-        public virtual IList<IGroup> Groups
+        public IList<IGroup> Groups
         {
             get
             {
@@ -549,7 +551,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the measure list.
         /// </summary>
-        public virtual IMeasureList MeasureList
+        public IMeasureList MeasureList
         {
             get
             {
@@ -571,7 +573,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the observation attributes.
         /// </summary>
-        public virtual IList<IAttributeObject> ObservationAttributes
+        public IList<IAttributeObject> ObservationAttributes
         {
             get
             {
@@ -582,7 +584,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the primary measure.
         /// </summary>
-        public virtual IPrimaryMeasure PrimaryMeasure
+        public IPrimaryMeasure PrimaryMeasure
         {
             get
             {
@@ -598,7 +600,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the time dimension.
         /// </summary>
-        public virtual IDimension TimeDimension
+        public IDimension TimeDimension
         {
             get
             {
@@ -691,7 +693,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <returns>
         ///     The <see cref="IAttributeObject" /> .
         /// </returns>
-        public virtual IAttributeObject GetAttribute(string id)
+        public IAttributeObject GetAttribute(string id)
         {
             if (!string.IsNullOrWhiteSpace(id))
             {
@@ -757,7 +759,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <returns>
         ///     The <see cref="IAttributeObject" /> .
         /// </returns>
-        public virtual IAttributeObject GetDimensionGroupAttribute(string id)
+        public IAttributeObject GetDimensionGroupAttribute(string id)
         {
             return this.GetAttribute(AttributeAttachmentLevel.DimensionGroup, id);
         }
@@ -803,7 +805,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <returns>
         ///     The <see cref="IGroup" /> .
         /// </returns>
-        public virtual IGroup GetGroup(string groupId)
+        public IGroup GetGroup(string groupId)
         {
             foreach (IGroup currentGroup in this._groups)
             {
@@ -825,7 +827,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <returns>
         ///     The <see cref="IAttributeObject" /> .
         /// </returns>
-        public virtual IAttributeObject GetGroupAttribute(string id)
+        public IAttributeObject GetGroupAttribute(string id)
         {
             return this.GetAttribute(AttributeAttachmentLevel.Group, id);
         }
@@ -842,7 +844,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <returns>
         ///     The <see cref="IList{T}" /> .
         /// </returns>
-        public virtual IList<IAttributeObject> GetGroupAttributes(string groupId, bool includeDimensionGroups)
+        public IList<IAttributeObject> GetGroupAttributes(string groupId, bool includeDimensionGroups)
         {
             IGroup group = GetGroup(groupId);
             if (group == null)
@@ -888,7 +890,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <returns>
         ///     The <see cref="IAttributeObject" /> .
         /// </returns>
-        public virtual IAttributeObject GetObservationAttribute(string id)
+        public IAttributeObject GetObservationAttribute(string id)
         {
             return this.GetAttribute(AttributeAttachmentLevel.Observation, id);
         }
@@ -902,7 +904,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <returns>
         ///     The <see cref="IList{T}" /> .
         /// </returns>
-        public virtual IList<IAttributeObject> GetObservationAttributes(string crossSectionalConcept)
+        public IList<IAttributeObject> GetObservationAttributes(string crossSectionalConcept)
         {
             if (crossSectionalConcept == null)
             {
@@ -932,7 +934,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <returns>
         ///     The <see cref="IList{T}" /> .
         /// </returns>
-        public virtual IList<IAttributeObject> GetSeriesAttributes(string crossSectionalConcept)
+        public IList<IAttributeObject> GetSeriesAttributes(string crossSectionalConcept)
         {
             if (crossSectionalConcept == null)
             {
@@ -973,7 +975,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     The has frequency dimension.
         /// </summary>
         /// <returns> The <see cref="bool" /> . </returns>
-        public virtual bool HasFrequencyDimension()
+        public bool HasFrequencyDimension()
         {
             foreach (IDimension currentDimension in
                 this.GetDimensions(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dimension).EnumType))
@@ -995,7 +997,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     The boolean
         /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="schemaVersion"/> is <see langword="null" />.</exception>
-        public virtual bool IsCompatible(SdmxSchema schemaVersion)
+        public bool IsCompatible(SdmxSchema schemaVersion)
         {
             if (schemaVersion == null)
             {

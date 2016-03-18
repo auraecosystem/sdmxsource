@@ -41,7 +41,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
     /// <summary>
     ///     The metadata attributeObject core.
     /// </summary>
-    [Serializable]
     public class MetadataAttributeObjectCore : ComponentCore, IMetadataAttributeObject
     {
         /// <summary>

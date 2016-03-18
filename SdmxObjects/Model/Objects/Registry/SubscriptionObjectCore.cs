@@ -209,171 +209,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             {
                 EventSelectorType eventSelector = subscription.EventSelector;
 
-                foreach (StructuralRepositoryEventsType repositoryEvent in eventSelector.StructuralRepositoryEvents)
-                {
-                    this._subscriptionType = SubscriptionEnumType.Structure;
+                this.BuildStructureRepositoryEvents(eventSelector);
 
-                    IList<string> agencies = repositoryEvent.AgencyID.Cast<string>().ToList();
+                this.BuildDataRegistrationEvents(eventSelector);
 
-                    foreach (string currentAgency in agencies)
-                    {
-                        // If any of the agencies is a wildcard, then make the list null as it is not important
-                        if (currentAgency.Equals(SubscriptionObject.Wildcard))
-                        {
-                            agencies = null;
-                            break;
-                        }
-                    }
-
-                    if (repositoryEvent.AllEvents != null)
-                    {
-                        if (!(agencies != null && agencies.Count > 0))
-                        {
-                            this._references.Add(
-                                new StructureReferenceImpl(
-                                    null, 
-                                    null, 
-                                    null, 
-                                    SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any)));
-                        }
-                        else
-                        {
-                            foreach (string currentAgency1 in agencies)
-                            {
-                                this._references.Add(
-                                    new StructureReferenceImpl(
-                                        currentAgency1, 
-                                        null, 
-                                        null, 
-                                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any)));
-                            }
-                        }
-
-                        // No need to process any more information, this is a subscription for everything
-                        break;
-                    }
-
-                    this.AddEventSubscriptions(
-                        repositoryEvent.AgencyScheme, 
-                        agencies, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AgencyScheme));
-                    this.AddEventSubscriptions(
-                        repositoryEvent.AttachmentConstraint, 
-                        agencies, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AttachmentConstraint));
-
-                    // addEventSubscriptions(repositoryEvent.getCategorisationList(), agencies, SdmxStructureType.C);
-                    this.AddEventSubscriptions(
-                        repositoryEvent.CategoryScheme, 
-                        agencies, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme));
-                    this.AddEventSubscriptions(
-                        repositoryEvent.Codelist, 
-                        agencies, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList));
-                    this.AddEventSubscriptions(
-                        repositoryEvent.ConceptScheme, 
-                        agencies, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme));
-                    this.AddEventSubscriptions(
-                        repositoryEvent.ContentConstraint, 
-                        agencies, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ContentConstraint));
-                    this.AddEventSubscriptions(
-                        repositoryEvent.DataProviderScheme, 
-                        agencies, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProviderScheme));
-                    this.AddEventSubscriptions(
-                        repositoryEvent.DataConsmerScheme, 
-                        agencies, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataConsumerScheme));
-                    this.AddEventSubscriptions(
-                        repositoryEvent.Dataflow, 
-                        agencies, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
-                    this.AddEventSubscriptions(
-                        repositoryEvent.HierarchicalCodelist, 
-                        agencies, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist));
-                    this.AddEventSubscriptions(
-                        repositoryEvent.KeyFamily, 
-                        agencies, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd));
-                    this.AddEventSubscriptions(
-                        repositoryEvent.Metadataflow, 
-                        agencies, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
-                    this.AddEventSubscriptions(
-                        repositoryEvent.MetadataStructureDefinition, 
-                        agencies, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd));
-                    this.AddEventSubscriptions(
-                        repositoryEvent.OrganisationUnitScheme, 
-                        agencies, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme));
-                    this.AddEventSubscriptions(
-                        repositoryEvent.Process, 
-                        agencies, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process));
-                    this.AddEventSubscriptions(
-                        repositoryEvent.ProvisionAgreement, 
-                        agencies, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement));
-                    this.AddEventSubscriptions(
-                        repositoryEvent.ReportingTaxonomy, 
-                        agencies, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingTaxonomy));
-                    this.AddEventSubscriptions(
-                        repositoryEvent.StructureSet, 
-                        agencies, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureSet));
-                }
-
-                foreach (DataRegistrationEventsType repositoryEvent2 in eventSelector.DataRegistrationEvents)
-                {
-                    this._subscriptionType = SubscriptionEnumType.DataRegistration;
-                    if (repositoryEvent2.AllEvents != null)
-                    {
-                        this._references.Add(
-                            new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any)));
-
-                        // No need to process any more information, this is a subscription for everything
-                        break;
-                    }
-
-                    this.AddEventSubscriptions(
-                        repositoryEvent2.DataflowReference, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
-                    this.AddEventSubscriptions(
-                        repositoryEvent2.KeyFamilyReference, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd));
-                    this.AddEventSubscriptions(repositoryEvent2.ProvisionAgreement);
-                    this.AddEventSubscriptions(repositoryEvent2.Category);
-                    this.AddEventSubscriptions(repositoryEvent2.DataProvider);
-                }
-
-                foreach (MetadataRegistrationEventsType repositoryEvent3 in eventSelector.MetadataRegistrationEvents)
-                {
-                    this._subscriptionType = SubscriptionEnumType.MetadataRegistration;
-                    if (repositoryEvent3.AllEvents != null)
-                    {
-                        this._references.Add(
-                            new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any)));
-
-                        // No need to process any more information, this is a subscription for everything
-                        break;
-                    }
-
-                    this.AddEventSubscriptions(
-                        repositoryEvent3.MetadataflowReference, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
-                    this.AddEventSubscriptions(
-                        repositoryEvent3.MetadataStructureDefinitionReference, 
-                        SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd));
-                    this.AddEventSubscriptions(repositoryEvent3.ProvisionAgreement);
-                    this.AddEventSubscriptions(repositoryEvent3.Category);
-                    this.AddEventSubscriptions(repositoryEvent3.DataProvider);
-                }
+                this.BuildMetadataRegistrationEvents(eventSelector);
             }
 
             this.Validate();
@@ -433,7 +273,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     Gets the http post to.
         /// </summary>
-        public virtual IList<string> HTTPPostTo
+        public IList<string> HTTPPostTo
         {
             get
             {
@@ -444,7 +284,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         /// <summary>
         ///     Gets the mail to.
         /// </summary>
-        public virtual IList<string> MailTo
+        public IList<string> MailTo
         {
             get
             {
@@ -486,25 +326,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         }
 
         /// <summary>
-        ///     Gets or sets the subscription type.
+        ///     Gets the subscription type.
         /// </summary>
-        /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         public virtual SubscriptionEnumType SubscriptionType
         {
             get
             {
                 return this._subscriptionType;
-            }
-
-            set
-            {
-                if (this._subscriptionType != value)
-                {
-                    throw new SdmxSemmanticException(
-                        "Subscription can not be for more then one event type (structure event, registration event or a provision event)");
-                }
-
-                this._subscriptionType = value;
             }
         }
 
@@ -776,7 +604,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new SdmxSemmanticException("Subscription type not declared");
             }
 
-            base.AgencyId = this._owner.MaintainableReference.AgencyId;
+            base.BaseAgencyId = this._owner.MaintainableReference.AgencyId;
             base.ValidateAgencyId();
         }
 
@@ -788,5 +616,118 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
         ////////////BUILD FROM MUTABLE OBJECTS             //////////////////////////////////////////////////
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
+
+        /// <summary>
+        /// Builds the structure repository events.
+        /// </summary>
+        /// <param name="eventSelector">The event selector.</param>
+        private void BuildStructureRepositoryEvents(EventSelectorType eventSelector)
+        {
+            foreach (StructuralRepositoryEventsType repositoryEvent in eventSelector.StructuralRepositoryEvents)
+            {
+                this._subscriptionType = SubscriptionEnumType.Structure;
+
+                IList<string> agencies = repositoryEvent.AgencyID.Cast<string>().ToList();
+
+                foreach (string currentAgency in agencies)
+                {
+                    // If any of the agencies is a wildcard, then make the list null as it is not important
+                    if (currentAgency.Equals(SubscriptionObject.Wildcard))
+                    {
+                        agencies = null;
+                        break;
+                    }
+                }
+
+                if (repositoryEvent.AllEvents != null)
+                {
+                    if (!(agencies != null && agencies.Count > 0))
+                    {
+                        this._references.Add(new StructureReferenceImpl(null, null, null, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any)));
+                    }
+                    else
+                    {
+                        foreach (string currentAgency1 in agencies)
+                        {
+                            this._references.Add(new StructureReferenceImpl(currentAgency1, null, null, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any)));
+                        }
+                    }
+
+                    // No need to process any more information, this is a subscription for everything
+                    break;
+                }
+
+                this.AddEventSubscriptions(repositoryEvent.AgencyScheme, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AgencyScheme));
+                this.AddEventSubscriptions(repositoryEvent.AttachmentConstraint, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.AttachmentConstraint));
+
+                // addEventSubscriptions(repositoryEvent.getCategorisationList(), agencies, SdmxStructureType.C);
+                this.AddEventSubscriptions(repositoryEvent.CategoryScheme, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme));
+                this.AddEventSubscriptions(repositoryEvent.Codelist, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CodeList));
+                this.AddEventSubscriptions(repositoryEvent.ConceptScheme, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme));
+                this.AddEventSubscriptions(repositoryEvent.ContentConstraint, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ContentConstraint));
+                this.AddEventSubscriptions(repositoryEvent.DataProviderScheme, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataProviderScheme));
+                this.AddEventSubscriptions(repositoryEvent.DataConsmerScheme, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.DataConsumerScheme));
+                this.AddEventSubscriptions(repositoryEvent.Dataflow, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
+                this.AddEventSubscriptions(repositoryEvent.HierarchicalCodelist, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist));
+                this.AddEventSubscriptions(repositoryEvent.KeyFamily, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd));
+                this.AddEventSubscriptions(repositoryEvent.Metadataflow, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
+                this.AddEventSubscriptions(repositoryEvent.MetadataStructureDefinition, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd));
+                this.AddEventSubscriptions(repositoryEvent.OrganisationUnitScheme, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme));
+                this.AddEventSubscriptions(repositoryEvent.Process, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Process));
+                this.AddEventSubscriptions(repositoryEvent.ProvisionAgreement, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ProvisionAgreement));
+                this.AddEventSubscriptions(repositoryEvent.ReportingTaxonomy, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ReportingTaxonomy));
+                this.AddEventSubscriptions(repositoryEvent.StructureSet, agencies, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.StructureSet));
+            }
+        }
+
+        /// <summary>
+        /// Builds the data registration events.
+        /// </summary>
+        /// <param name="eventSelector">The event selector.</param>
+        private void BuildDataRegistrationEvents(EventSelectorType eventSelector)
+        {
+            foreach (DataRegistrationEventsType repositoryEvent2 in eventSelector.DataRegistrationEvents)
+            {
+                this._subscriptionType = SubscriptionEnumType.DataRegistration;
+                if (repositoryEvent2.AllEvents != null)
+                {
+                    this._references.Add(new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any)));
+
+                    // No need to process any more information, this is a subscription for everything
+                    break;
+                }
+
+                this.AddEventSubscriptions(repositoryEvent2.DataflowReference, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dataflow));
+                this.AddEventSubscriptions(repositoryEvent2.KeyFamilyReference, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd));
+                this.AddEventSubscriptions(repositoryEvent2.ProvisionAgreement);
+                this.AddEventSubscriptions(repositoryEvent2.Category);
+                this.AddEventSubscriptions(repositoryEvent2.DataProvider);
+            }
+        }
+
+        /// <summary>
+        /// Builds the metadata registration events.
+        /// </summary>
+        /// <param name="eventSelector">The event selector.</param>
+        private void BuildMetadataRegistrationEvents(EventSelectorType eventSelector)
+        {
+            foreach (MetadataRegistrationEventsType repositoryEvent3 in eventSelector.MetadataRegistrationEvents)
+            {
+                this._subscriptionType = SubscriptionEnumType.MetadataRegistration;
+                if (repositoryEvent3.AllEvents != null)
+                {
+                    this._references.Add(new StructureReferenceImpl(SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Any)));
+
+                    // No need to process any more information, this is a subscription for everything
+                    break;
+                }
+
+                this.AddEventSubscriptions(repositoryEvent3.MetadataflowReference, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.MetadataFlow));
+                this.AddEventSubscriptions(repositoryEvent3.MetadataStructureDefinitionReference, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd));
+                this.AddEventSubscriptions(repositoryEvent3.ProvisionAgreement);
+                this.AddEventSubscriptions(repositoryEvent3.Category);
+                this.AddEventSubscriptions(repositoryEvent3.DataProvider);
+            }
+        }
     }
 }

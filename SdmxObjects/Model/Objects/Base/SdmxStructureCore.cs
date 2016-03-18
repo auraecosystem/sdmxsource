@@ -161,12 +161,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     return maintainableObject;
                 }
 
-                var obj = this._parent as IMaintainableObject;
-                if (obj != null)
-                {
-                    return obj;
-                }
-
                 return this._parent.MaintainableParent;
             }
         }

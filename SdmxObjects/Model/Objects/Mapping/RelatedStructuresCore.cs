@@ -202,136 +202,39 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
             // get list of key family ref
             if (relStrucType.KeyFamilyRef != null)
             {
-                foreach (KeyFamilyRefType keyFam in relStrucType.KeyFamilyRef)
-                {
-                    if (keyFam.URN != null)
-                    {
-                        this._keyFamilyRef.Add(new CrossReferenceImpl(this, keyFam.URN));
-                    }
-                    else
-                    {
-                        this._keyFamilyRef.Add(
-                            new CrossReferenceImpl(
-                                this, 
-                                keyFam.KeyFamilyAgencyID, 
-                                keyFam.KeyFamilyID, 
-                                keyFam.Version, 
-                                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd)));
-                    }
-                }
+                this.BuildKeyFamilyRef(relStrucType);
             }
 
             // get list of metadata structure ref
             if (relStrucType.MetadataStructureRef != null)
             {
-                foreach (MetadataStructureRefType metStruc in relStrucType.MetadataStructureRef)
-                {
-                    if (metStruc.URN != null)
-                    {
-                        this._metadataStructureRef.Add(new CrossReferenceImpl(this, metStruc.URN));
-                    }
-                    else
-                    {
-                        this._metadataStructureRef.Add(
-                            new CrossReferenceImpl(
-                                this, 
-                                metStruc.MetadataStructureAgencyID, 
-                                metStruc.MetadataStructureID, 
-                                metStruc.Version, 
-                                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd)));
-                    }
-                }
+                this.BuildMetadataStructureRef(relStrucType);
             }
 
             // get list of concept scheme ref
             if (relStrucType.ConceptSchemeRef != null)
             {
-                foreach (ConceptSchemeRefType conStruc in relStrucType.ConceptSchemeRef)
-                {
-                    if (conStruc.URN != null)
-                    {
-                        this._conceptSchemeRef.Add(new CrossReferenceImpl(this, conStruc.URN));
-                    }
-                    else
-                    {
-                        this._conceptSchemeRef.Add(
-                            new CrossReferenceImpl(
-                                this, 
-                                conStruc.AgencyID, 
-                                conStruc.ConceptSchemeID, 
-                                conStruc.Version, 
-                                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme)));
-                    }
-                }
+                this.BuildConceptSchemeRef(relStrucType);
             }
 
             // get list of category scheme ref
             if (relStrucType.CategorySchemeRef != null)
             {
-                foreach (CategorySchemeRefType catStruc in relStrucType.CategorySchemeRef)
-                {
-                    if (catStruc.URN != null)
-                    {
-                        this._categorySchemeRef.Add(new CrossReferenceImpl(this, catStruc.URN));
-                    }
-                    else
-                    {
-                        this._categorySchemeRef.Add(
-                            new CrossReferenceImpl(
-                                this, 
-                                catStruc.AgencyID, 
-                                catStruc.CategorySchemeID, 
-                                catStruc.Version, 
-                                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme)));
-                    }
-                }
+                this.BuildCategorySchemeRef(relStrucType);
             }
 
             // get list of organisation scheme ref
             if (relStrucType.OrganisationSchemeRef != null)
             {
-                foreach (OrganisationSchemeRefType orgScheme in relStrucType.OrganisationSchemeRef)
-                {
-                    if (orgScheme.URN != null)
-                    {
-                        this._orgSchemeRef.Add(new CrossReferenceImpl(this, orgScheme.URN));
-                    }
-                    else
-                    {
-                        this._orgSchemeRef.Add(
-                            new CrossReferenceImpl(
-                                this, 
-                                orgScheme.AgencyID, 
-                                orgScheme.OrganisationSchemeID, 
-                                orgScheme.Version, 
-                                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme)));
-                    }
-                }
+                this.BuildOrganisationSchemeRef(relStrucType);
             }
 
             // get list of hierarchical codelist ref
             if (relStrucType.HierarchicalCodelistRef != null)
             {
-                foreach (HierarchicalCodelistRefType hierCode in relStrucType.HierarchicalCodelistRef)
-                {
-                    if (hierCode.URN != null)
-                    {
-                        this._hierCodelistRef.Add(new CrossReferenceImpl(this, hierCode.URN));
-                    }
-                    else
-                    {
-                        this._hierCodelistRef.Add(
-                            new CrossReferenceImpl(
-                                this, 
-                                hierCode.AgencyID, 
-                                hierCode.HierarchicalCodelistID, 
-                                hierCode.Version, 
-                                SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist)));
-                    }
-                }
+                this.BuildHierarchicalCodelistRef(relStrucType);
             }
         }
-
         /// <summary>
         ///     Gets the category scheme ref.
         /// </summary>
@@ -457,6 +360,125 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
 
             return false;
         }
+
+        /// <summary>
+        /// Builds the hierarchical codelist reference.
+        /// </summary>
+        /// <param name="relStrucType">Type of the relative struc.</param>
+        private void BuildHierarchicalCodelistRef(RelatedStructuresType relStrucType)
+        {
+            foreach (HierarchicalCodelistRefType hierCode in relStrucType.HierarchicalCodelistRef)
+            {
+                if (hierCode.URN != null)
+                {
+                    this._hierCodelistRef.Add(new CrossReferenceImpl(this, hierCode.URN));
+                }
+                else
+                {
+                    this._hierCodelistRef.Add(
+                        new CrossReferenceImpl(this, hierCode.AgencyID, hierCode.HierarchicalCodelistID, hierCode.Version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.HierarchicalCodelist)));
+                }
+            }
+        }
+
+        /// <summary>
+        /// Builds the organisation scheme reference.
+        /// </summary>
+        /// <param name="relStrucType">Type of the relative struc.</param>
+        private void BuildOrganisationSchemeRef(RelatedStructuresType relStrucType)
+        {
+            foreach (OrganisationSchemeRefType orgScheme in relStrucType.OrganisationSchemeRef)
+            {
+                if (orgScheme.URN != null)
+                {
+                    this._orgSchemeRef.Add(new CrossReferenceImpl(this, orgScheme.URN));
+                }
+                else
+                {
+                    this._orgSchemeRef.Add(
+                        new CrossReferenceImpl(this, orgScheme.AgencyID, orgScheme.OrganisationSchemeID, orgScheme.Version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.OrganisationUnitScheme)));
+                }
+            }
+        }
+
+        /// <summary>
+        /// Builds the category scheme reference.
+        /// </summary>
+        /// <param name="relStrucType">Type of the relative struc.</param>
+        private void BuildCategorySchemeRef(RelatedStructuresType relStrucType)
+        {
+            foreach (CategorySchemeRefType catStruc in relStrucType.CategorySchemeRef)
+            {
+                if (catStruc.URN != null)
+                {
+                    this._categorySchemeRef.Add(new CrossReferenceImpl(this, catStruc.URN));
+                }
+                else
+                {
+                    this._categorySchemeRef.Add(
+                        new CrossReferenceImpl(this, catStruc.AgencyID, catStruc.CategorySchemeID, catStruc.Version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.CategoryScheme)));
+                }
+            }
+        }
+
+        /// <summary>
+        /// Builds the concept scheme reference.
+        /// </summary>
+        /// <param name="relStrucType">Type of the relative struc.</param>
+        private void BuildConceptSchemeRef(RelatedStructuresType relStrucType)
+        {
+            foreach (ConceptSchemeRefType conStruc in relStrucType.ConceptSchemeRef)
+            {
+                if (conStruc.URN != null)
+                {
+                    this._conceptSchemeRef.Add(new CrossReferenceImpl(this, conStruc.URN));
+                }
+                else
+                {
+                    this._conceptSchemeRef.Add(new CrossReferenceImpl(this, conStruc.AgencyID, conStruc.ConceptSchemeID, conStruc.Version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.ConceptScheme)));
+                }
+            }
+        }
+
+        /// <summary>
+        /// Builds the metadata structure reference.
+        /// </summary>
+        /// <param name="relStrucType">Type of the relative struc.</param>
+        private void BuildMetadataStructureRef(RelatedStructuresType relStrucType)
+        {
+            foreach (MetadataStructureRefType metStruc in relStrucType.MetadataStructureRef)
+            {
+                if (metStruc.URN != null)
+                {
+                    this._metadataStructureRef.Add(new CrossReferenceImpl(this, metStruc.URN));
+                }
+                else
+                {
+                    this._metadataStructureRef.Add(
+                        new CrossReferenceImpl(this, metStruc.MetadataStructureAgencyID, metStruc.MetadataStructureID, metStruc.Version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Msd)));
+                }
+            }
+        }
+
+        /// <summary>
+        /// Builds the key family reference.
+        /// </summary>
+        /// <param name="relStrucType">Type of the relative struc.</param>
+        private void BuildKeyFamilyRef(RelatedStructuresType relStrucType)
+        {
+            foreach (KeyFamilyRefType keyFam in relStrucType.KeyFamilyRef)
+            {
+                if (keyFam.URN != null)
+                {
+                    this._keyFamilyRef.Add(new CrossReferenceImpl(this, keyFam.URN));
+                }
+                else
+                {
+                    this._keyFamilyRef.Add(new CrossReferenceImpl(this, keyFam.KeyFamilyAgencyID, keyFam.KeyFamilyID, keyFam.Version, SdmxStructureType.GetFromEnum(SdmxStructureEnumType.Dsd)));
+                }
+            }
+        }
+
 
         /// <summary>
         ///     The create cross reference list.

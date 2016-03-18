@@ -52,6 +52,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.SuperObjects.CategoryScheme
                 throw new ArgumentNullException("retMan");
             }
 
+            BuiltFrom = categorisation;
             Category = retMan.GetIdentifiableObject<ICategoryObject>(categorisation.CategoryReference);
             Structure = retMan.GetIdentifiableObject(categorisation.StructureReference);
 

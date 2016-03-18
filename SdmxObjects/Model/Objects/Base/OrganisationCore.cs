@@ -103,6 +103,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="description">The description.</param>
         /// <param name="annotationsType">Type of the annotations.</param>
         /// <param name="parent">The parent.</param>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "contact", Justification = "Follows the SdmxSource Java version.")]
         public OrganisationCore(
             IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 
@@ -129,6 +130,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <param name="description">The description.</param>
         /// <param name="annotationsType">Type of the annotations.</param>
         /// <param name="parent">The parent.</param>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "contact", Justification = "Follows the SdmxSource Java version.")]
         public OrganisationCore(
             IXmlSerializable createdFrom, 
             SdmxStructureType structureType, 

@@ -65,11 +65,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         private readonly ICrossReference _structureReference;
 
         /// <summary>
-        ///     The name
-        /// </summary>
-        private IList<ITextTypeWrapper> _name;
-
-        /// <summary>
         ///     Initializes a new instance of the <see cref="CategorisationObjectCore" /> class.
         /// </summary>
         /// <param name="itemMutableObject">
@@ -173,7 +168,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
 
             try
             {
-                this._name = category.Names;
                 if (mdf.URN != null)
                 {
                     this._structureReference = new CrossReferenceImpl(this, mdf.URN);
@@ -249,7 +243,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
             }
             try
             {
-                this.Names = category.Names;
+                this.AddNames(category.Names);
                 if (df.URN != null)
                 {
                     this._structureReference = new CrossReferenceImpl(this, df.URN);
@@ -322,7 +316,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
 
             try
             {
-                this.Names = referencedFrom.Names;
+                this.AddNames(referencedFrom.Names);
                 this._structureReference = new CrossReferenceImpl(this, referencedFrom.Urn);
                 this._categoryReference = RefUtil.CreateCategoryRef(this, currentRef);
                 this.GenerateId();
@@ -488,7 +482,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.CategoryScheme
         /// </summary>
         private void GenerateId()
         {
-            this.Id = string.Format(
+            this.OriginalId = string.Format(
                 CultureInfo.InvariantCulture, 
                 "{0}_{1}", 
                 this._categoryReference.GetHashCode(), 

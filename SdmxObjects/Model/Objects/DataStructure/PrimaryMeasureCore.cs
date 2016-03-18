@@ -227,7 +227,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// </summary>
         private void Validate()
         {
-            this.Id = PrimaryMeasure.FixedId;
+            this.OriginalId = PrimaryMeasure.FixedId;
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////

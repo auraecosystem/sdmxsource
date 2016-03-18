@@ -42,7 +42,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
     /// <summary>
     ///     The data query impl.
     /// </summary>
-    [Serializable]
     public class DataQueryImpl : BaseDataQuery, IDataQuery
     {
         /// <summary>
@@ -65,11 +64,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         ///     The _last updated.
         /// </summary>
         private readonly ISdmxDate _lastUpdated;
-
-        /// <summary>
-        ///     The _order asc.
-        /// </summary>
-        private readonly bool _orderAsc;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DataQueryImpl" /> class.
@@ -109,75 +103,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
                 this.DimensionAtObservation = dataQuery.DimensionAtObservation;
             }
 
-            this.Dataflow =
-                retrievalManager.GetMaintainableObject<IDataflowObject>(dataQuery.FlowRef.MaintainableReference);
-            if (this.Dataflow == null)
-            {
-                throw new SdmxNoResultsException("Data Flow could not be found for query : " + dataQuery.FlowRef);
-            }
+            this.RetrieveDataflow(dataQuery, retrievalManager);
 
-            this.DataStructure =
-                retrievalManager.GetMaintainableObject<IDataStructureObject>(
-                    this.Dataflow.DataStructureRef.MaintainableReference);
-            if (this.DataStructure == null)
-            {
-                throw new SdmxNoResultsException("DSD could not be found for query : " + this.Dataflow.DataStructureRef);
-            }
+            this.RetrieveDsd(retrievalManager);
 
-            ISet<IDataProvider> dataProviders = new HashSet<IDataProvider>();
-            if (dataQuery.ProviderRef != null)
-            {
-                ISet<IDataProviderScheme> dataProviderSchemes =
-                    retrievalManager.GetMaintainableObjects<IDataProviderScheme>(
-                        dataQuery.ProviderRef.MaintainableReference);
-                foreach (IDataProviderScheme currentDpScheme in dataProviderSchemes)
-                {
-                    foreach (IDataProvider dataProvider in currentDpScheme.Items)
-                    {
-                        if (dataProvider.Id.Equals(dataQuery.ProviderRef.ChildReference.Id))
-                        {
-                            dataProviders.Add(dataProvider);
-                        }
-                    }
-                }
-            }
+            RetrieveDataProviders(dataQuery, retrievalManager);
 
-            ISet<IDataQuerySelection> selections = new HashSet<IDataQuerySelection>();
-            if (dataQuery.QueryList.Count > 0)
-            {
-                int i = 0;
-                foreach (IDimension dimension in
-                    this.DataStructure.GetDimensions(
-                        SdmxStructureEnumType.Dimension, 
-                        SdmxStructureEnumType.MeasureDimension).OrderBy(dimension => dimension.Position))
-                {
-                    if (dataQuery.QueryList.Count <= i)
-                    {
-                        throw new SdmxSemmanticException(
-                            "Not enough key values in query, expecting "
-                            + this.DataStructure.GetDimensions(
-                                SdmxStructureEnumType.Dimension, 
-                                SdmxStructureEnumType.MeasureDimension).Count + " got " + dataQuery.QueryList.Count);
-                    }
-
-                    ISet<string> queriesForDimension = dataQuery.QueryList[i];
-                    if (queriesForDimension != null && queriesForDimension.Count > 0)
-                    {
-                        IDataQuerySelection selectionsForDimension = new DataQueryDimensionSelectionImpl(
-                            dimension.Id, 
-                            new HashSet<string>(queriesForDimension));
-                        selections.Add(selectionsForDimension);
-                    }
-
-                    i++;
-                }
-            }
-
-            if (ObjectUtil.ValidCollection(selections) || dataQuery.StartPeriod != null || dataQuery.EndPeriod != null)
-            {
-                _dataQuerySelectionGroups.Add(
-                    new DataQuerySelectionGroupImpl(selections, dataQuery.StartPeriod, dataQuery.EndPeriod));
-            }
+            this.BuildSelections(dataQuery);
 
             ValidateQuery();
         }
@@ -611,5 +543,98 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
 
             return returnSet;
         }
+
+        /// <summary>
+        /// Retrieves the data providers.
+        /// </summary>
+        /// <param name="dataQuery">The data query.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        private static void RetrieveDataProviders(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager)
+        {
+            ISet<IDataProvider> dataProviders = new HashSet<IDataProvider>();
+            if (dataQuery.ProviderRef != null)
+            {
+                ISet<IDataProviderScheme> dataProviderSchemes = retrievalManager.GetMaintainableObjects<IDataProviderScheme>(dataQuery.ProviderRef.MaintainableReference);
+                foreach (IDataProviderScheme currentDpScheme in dataProviderSchemes)
+                {
+                    foreach (IDataProvider dataProvider in currentDpScheme.Items)
+                    {
+                        if (dataProvider.Id.Equals(dataQuery.ProviderRef.ChildReference.Id))
+                        {
+                            dataProviders.Add(dataProvider);
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Builds the selections.
+        /// </summary>
+        /// <param name="dataQuery">The data query.</param>
+        /// <exception cref="SdmxSemmanticException">Not enough key values in query, expecting the number of Dimensions got dataQuery.QueryList.Count</exception>
+        private void BuildSelections(IRestDataQuery dataQuery)
+        {
+            ISet<IDataQuerySelection> selections = new HashSet<IDataQuerySelection>();
+            if (dataQuery.QueryList.Count > 0)
+            {
+                int i = 0;
+                foreach (IDimension dimension in
+                    this.DataStructure.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension).OrderBy(dimension => dimension.Position))
+                {
+                    if (dataQuery.QueryList.Count <= i)
+                    {
+                        throw new SdmxSemmanticException(
+                            "Not enough key values in query, expecting " + this.DataStructure.GetDimensions(SdmxStructureEnumType.Dimension, SdmxStructureEnumType.MeasureDimension).Count + " got "
+                            + dataQuery.QueryList.Count);
+                    }
+
+                    ISet<string> queriesForDimension = dataQuery.QueryList[i];
+                    if (queriesForDimension != null && queriesForDimension.Count > 0)
+                    {
+                        IDataQuerySelection selectionsForDimension = new DataQueryDimensionSelectionImpl(dimension.Id, new HashSet<string>(queriesForDimension));
+                        selections.Add(selectionsForDimension);
+                    }
+
+                    i++;
+                }
+            }
+
+            if (ObjectUtil.ValidCollection(selections) || dataQuery.StartPeriod != null || dataQuery.EndPeriod != null)
+            {
+                this._dataQuerySelectionGroups.Add(new DataQuerySelectionGroupImpl(selections, dataQuery.StartPeriod, dataQuery.EndPeriod));
+            }
+        }
+
+        /// <summary>
+        /// Retrieves the DSD.
+        /// </summary>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <exception cref="SdmxNoResultsException">DSD could not be found for query :  + this.Dataflow.DataStructureRef</exception>
+        private void RetrieveDsd(ISdmxObjectRetrievalManager retrievalManager)
+        {
+            this.DataStructure = retrievalManager.GetMaintainableObject<IDataStructureObject>(this.Dataflow.DataStructureRef.MaintainableReference);
+            if (this.DataStructure == null)
+            {
+                throw new SdmxNoResultsException("DSD could not be found for query : " + this.Dataflow.DataStructureRef);
+            }
+        }
+
+        /// <summary>
+        /// Retrieves the dataflow.
+        /// </summary>
+        /// <param name="dataQuery">The data query.</param>
+        /// <param name="retrievalManager">The retrieval manager.</param>
+        /// <exception cref="SdmxNoResultsException">Data Flow could not be found for query :  + dataQuery.FlowRef</exception>
+        private void RetrieveDataflow(IRestDataQuery dataQuery, ISdmxObjectRetrievalManager retrievalManager)
+        {
+            this.Dataflow = retrievalManager.GetMaintainableObject<IDataflowObject>(dataQuery.FlowRef.MaintainableReference);
+            if (this.Dataflow == null)
+            {
+                throw new SdmxNoResultsException("Data Flow could not be found for query : " + dataQuery.FlowRef);
+            }
+        }
+
+
     }
 }

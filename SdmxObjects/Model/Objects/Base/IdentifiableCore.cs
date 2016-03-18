@@ -254,7 +254,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <value>
         ///     The structure reference.
         /// </value>
-        public virtual IStructureReference AsReference
+        public IStructureReference AsReference
         {
             get
             {
@@ -267,18 +267,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///////////////////////////////////////////////////////////////////////////////////////////////////
 
         /// <summary>
-        ///     Gets or sets the id.
+        ///     Gets the id.
         /// </summary>
         public virtual string Id
         {
             get
             {
                 return this._id;
-            }
-
-            set
-            {
-                this._id = value;
             }
         }
 
@@ -354,7 +349,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <returns>
         ///     The <see cref="string" /> .
         /// </returns>
-        public virtual string GetFullIdPath(bool includeDifferentTypes)
+        public string GetFullIdPath(bool includeDifferentTypes)
         {
             if (!this.StructureType.IsMaintainable)
             {
@@ -551,7 +546,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     The validate identifiable attributes.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
-        protected internal virtual void ValidateIdentifiableAttributes()
+        protected internal virtual void ValidateIdentifiableAttributes() // FIXME Virtual method from ctor
         {
             if (this.Parent == null && !this.StructureType.IsMaintainable)
             {
@@ -576,6 +571,28 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             }
 
             return string.Format(CultureInfo.InvariantCulture, "\nId:{0}", this.Id);
+        }
+
+        /// <summary>
+        /// Safe URN generator to be used only for validation exception messages.
+        /// </summary>
+        /// <returns>The <see cref="Uri"/>.</returns>
+        protected Uri SafeGenerateUrn()
+        {
+            IList<string> parentIds = this.GetParentIds(true);
+            IMaintainableObject maintainableParent = this.MaintainableParent;
+            string [] ids = parentIds.ToArray();
+
+            if (!this.StructureType.IsMaintainable && !ObjectUtil.ValidArray(ids))
+            {
+                ids = new[] { "ERROR" };
+            }
+
+            return this.StructureType.GenerateUrn(
+                maintainableParent.AgencyId ?? "ERROR",
+                maintainableParent.Id ?? "ERROR",
+                maintainableParent.Version,
+                ids);
         }
 
         /// <summary>

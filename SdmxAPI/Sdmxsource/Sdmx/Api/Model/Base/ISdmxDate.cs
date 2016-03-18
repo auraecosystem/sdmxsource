@@ -36,7 +36,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Model.Base
     ///     An SDMX date contains a Java Date, and gives access to the string representation and TIME_FORMAT which is used to
     ///     define the date
     /// </summary>
-    public interface ISdmxDate : ISerializable
+    public interface ISdmxDate 
     {
         /// <summary>
         ///     Gets a copy of the date  - this can never be null

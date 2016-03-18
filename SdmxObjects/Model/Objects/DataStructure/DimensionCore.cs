@@ -393,7 +393,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the concept role.
         /// </summary>
-        public virtual IList<ICrossReference> ConceptRole
+        public IList<ICrossReference> ConceptRole
         {
             get
             {
@@ -404,7 +404,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets a value indicating whether frequency dimension.
         /// </summary>
-        public virtual bool FrequencyDimension
+        public bool FrequencyDimension
         {
             get
             {
@@ -420,7 +420,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets a value indicating whether measure dimension.
         /// </summary>
-        public virtual bool MeasureDimension
+        public bool MeasureDimension
         {
             get
             {
@@ -431,7 +431,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the position.
         /// </summary>
-        public virtual int Position
+        public int Position
         {
             get
             {
@@ -442,7 +442,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets a value indicating whether time dimension.
         /// </summary>
-        public virtual bool TimeDimension
+        public bool TimeDimension
         {
             get
             {
@@ -463,7 +463,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     Throws Validate exception.
         /// </exception>
         /// <exception cref="ArgumentNullException"><paramref name="other"/> is <see langword="null" />.</exception>
-        public virtual int CompareTo(IDimension other)
+        public int CompareTo(IDimension other)
         {
             if (other == null)
             {
@@ -635,7 +635,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             // FUNC 2.1 validate only the allowed text format attributes have been set
             if (this._timeDimension)
             {
-                this.Id = DimensionObject.TimeDimensionFixedId;
+                this.OriginalId = DimensionObject.TimeDimensionFixedId;
                 if (this.HasCodedRepresentation())
                 {
                     // This is exception is comment out because it was requested by Eurostat to allow coded TimeDimensions. 

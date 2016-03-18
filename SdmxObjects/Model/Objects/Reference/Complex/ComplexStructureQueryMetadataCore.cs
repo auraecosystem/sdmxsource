@@ -37,7 +37,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
     /// <summary>
     ///     The complex structure query metadata.
     /// </summary>
-    [Serializable]
     public class ComplexStructureQueryMetadataCore : IComplexStructureQueryMetadata
     {
         /// <summary>

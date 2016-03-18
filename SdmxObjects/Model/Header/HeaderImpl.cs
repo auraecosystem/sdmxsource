@@ -47,7 +47,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
     /// <summary>
     ///     The header impl.
     /// </summary>
-    [Serializable]
     public class HeaderImpl : IHeader
     {
         /// <summary>
@@ -367,21 +366,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 this._dataProviderReference = RefUtil.CreateReference(headerType.DataProvider);
             }
 
-            if (headerType.DataSetAction != null)
-            {
-                switch (headerType.DataSetAction)
-                {
-                    case ActionTypeConstants.Append:
-                        this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Append);
-                        break;
-                    case ActionTypeConstants.Replace:
-                        this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Replace);
-                        break;
-                    case ActionTypeConstants.Delete:
-                        this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Delete);
-                        break;
-                }
-            }
+            this.BuildDataSetAction(headerType);
 
             if (ObjectUtil.ValidCollection(headerType.DataSetID))
             {
@@ -481,21 +466,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
                 this._dataProviderReference = RefUtil.CreateReference(headerType.DataProvider);
             }
 
-            if (headerType.DataSetAction != null)
-            {
-                switch (headerType.DataSetAction)
-                {
-                    case ActionTypeConstants.Append:
-                        this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Append);
-                        break;
-                    case ActionTypeConstants.Replace:
-                        this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Replace);
-                        break;
-                    case ActionTypeConstants.Delete:
-                        this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Delete);
-                        break;
-                }
-            }
+            this.BuildDataSetAction(headerType);
 
             if (ObjectUtil.ValidCollection(headerType.DataSetID))
             {
@@ -568,6 +539,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
 
             this.Validate();
         }
+
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM V2.0 SCHEMA            ///////////////////////////////////////////////////////
@@ -866,12 +838,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                if (this._embargoDate != null)
-                {
-                    return this._embargoDate;
-                }
-
-                return null;
+                return this._embargoDate;
             }
         }
 
@@ -882,12 +849,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         {
             get
             {
-                if (this._extracted != null)
-                {
-                    return this._extracted;
-                }
-
-                return null;
+                return this._extracted;
             }
         }
 
@@ -1117,6 +1079,29 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         public virtual bool HasAdditionalAttribute(string headerField)
         {
             return this._additionalAttributes.ContainsKey(headerField);
+        }
+
+        /// <summary>
+        /// Builds the data set action.
+        /// </summary>
+        /// <param name="headerType">Type of the header.</param>
+        private void BuildDataSetAction(BaseHeaderType headerType)
+        {
+            if (headerType.DataSetAction != null)
+            {
+                switch (headerType.DataSetAction)
+                {
+                    case ActionTypeConstants.Append:
+                        this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Append);
+                        break;
+                    case ActionTypeConstants.Replace:
+                        this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Replace);
+                        break;
+                    case ActionTypeConstants.Delete:
+                        this._datasetAction = DatasetAction.GetFromEnum(DatasetActionEnumType.Delete);
+                        break;
+                }
+            }
         }
 
         /// <summary>

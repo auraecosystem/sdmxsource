@@ -48,6 +48,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// <exception cref="SdmxNotImplementedException">
         ///     Throws Unsupported Exception.
         /// </exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "This is OK. Big switch statement")]
         public static string BuildV21(SdmxStructureType buildFrom)
         {
             if (buildFrom == null)
@@ -204,6 +205,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         ///     Throws Unsupported Exception.
         /// </exception>
         /// <exception cref="ArgumentNullException"><paramref name="structureType"/> is <see langword="null" />.</exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "This is OK. Big switch statement")]
         public static string GetSdmxObjectIdType(SdmxStructureType structureType)
         {
             if (structureType == null)
@@ -423,6 +425,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// <exception cref="SdmxNotImplementedException">
         ///     Throws Unsupported Exception.
         /// </exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "This is OK. Big switch statement")]
         public static SdmxStructureType GetSdmxStructureType(string enumType)
         {
             switch (enumType)
@@ -557,6 +560,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// <exception cref="SdmxNotImplementedException">
         ///     Throws Unsupported Exception.
         /// </exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "This is OK. Big switch statement")]
         public static SdmxStructureType GetSdmxStructureTypeV21(string enumType)
         {
             switch (enumType)

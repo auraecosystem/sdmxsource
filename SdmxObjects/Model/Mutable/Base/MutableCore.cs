@@ -34,7 +34,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     /// <summary>
     ///     The mutable core.
     /// </summary>
-    [Serializable]
     public abstract class MutableCore : IMutableObject
     {
         /// <summary>
@@ -72,7 +71,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <summary>
         ///     Gets or sets the structure type.
         /// </summary>
-        public virtual SdmxStructureType StructureType
+        public SdmxStructureType StructureType
         {
             get
             {

@@ -169,6 +169,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <exception cref="SdmxNotImplementedException">
         ///     Throws Unsupported Exception.
         /// </exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "compMap", Justification = "Incomplete code. Waiting for SdmxSource Java to implement functionality.")]
         protected internal ComponentMapCore(
             Org.Sdmx.Resources.SdmxMl.Schemas.V20.Structure.ComponentMapType compMap, 
             IStructureMapObject parent)

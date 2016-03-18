@@ -98,146 +98,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
             else
             {
                 this._objects = new SdmxObjectsImpl();
-                StructuresType structures = notification.StructuralEvent.Structures.Content;
-                if (structures.Categorisations != null)
-                {
-                    foreach (CategorisationType type in structures.Categorisations.Categorisation)
-                    {
-                        this._objects.AddCategorisation(new CategorisationObjectCore(type));
-                    }
-                }
-
-                if (structures.CategorySchemes != null)
-                {
-                    foreach (CategorySchemeType type0 in structures.CategorySchemes.CategoryScheme)
-                    {
-                        this._objects.AddCategoryScheme(new CategorySchemeObjectCore(type0));
-                    }
-                }
-
-                if (structures.Codelists != null)
-                {
-                    foreach (CodelistType type1 in structures.Codelists.Codelist)
-                    {
-                        this._objects.AddCodelist(new CodelistObjectCore(type1));
-                    }
-                }
-
-                if (structures.Concepts != null)
-                {
-                    foreach (ConceptSchemeType type2 in structures.Concepts.ConceptScheme)
-                    {
-                        this._objects.AddConceptScheme(new ConceptSchemeObjectCore(type2));
-                    }
-                }
-
-                if (structures.Constraints != null)
-                {
-                    foreach (AttachmentConstraintType type3 in structures.Constraints.AttachmentConstraint)
-                    {
-                        this._objects.AddAttachmentConstraint(new AttachmentConstraintObjectCore(type3));
-                    }
-
-                    foreach (ContentConstraintType type4 in structures.Constraints.ContentConstraint)
-                    {
-                        this._objects.AddContentConstraintObject(new ContentConstraintObjectCore(type4));
-                    }
-                }
-
-                if (structures.Dataflows != null)
-                {
-                    foreach (DataflowType type5 in structures.Dataflows.Dataflow)
-                    {
-                        this._objects.AddDataflow(new DataflowObjectCore(type5));
-                    }
-                }
-
-                if (structures.DataStructures != null)
-                {
-                    foreach (DataStructureType type6 in structures.DataStructures.DataStructure)
-                    {
-                        this._objects.AddDataStructure(new DataStructureObjectCore(type6));
-                    }
-                }
-
-                if (structures.HierarchicalCodelists != null)
-                {
-                    foreach (HierarchicalCodelistType type7 in structures.HierarchicalCodelists.HierarchicalCodelist)
-                    {
-                        this._objects.AddHierarchicalCodelist(new HierarchicalCodelistObjectCore(type7));
-                    }
-                }
-
-                if (structures.Metadataflows != null)
-                {
-                    foreach (MetadataflowType type8 in structures.Metadataflows.Metadataflow)
-                    {
-                        this._objects.AddMetadataFlow(new MetadataflowObjectCore(type8));
-                    }
-                }
-
-                if (structures.MetadataStructures != null)
-                {
-                    foreach (MetadataStructureType type9 in structures.MetadataStructures.MetadataStructure)
-                    {
-                        this._objects.AddMetadataStructure(new MetadataStructureDefinitionObjectCore(type9));
-                    }
-                }
-
-                if (structures.OrganisationSchemes != null)
-                {
-                    foreach (AgencySchemeType type10 in structures.OrganisationSchemes.AgencyScheme)
-                    {
-                        this._objects.AddAgencyScheme(new AgencySchemeCore(type10));
-                    }
-
-                    foreach (DataConsumerSchemeType type11 in structures.OrganisationSchemes.DataConsumerScheme)
-                    {
-                        this._objects.AddDataConsumerScheme(new DataConsumerSchemeCore(type11));
-                    }
-
-                    foreach (DataProviderSchemeType type12 in structures.OrganisationSchemes.DataProviderScheme)
-                    {
-                        this._objects.AddDataProviderScheme(new DataProviderSchemeCore(type12));
-                    }
-
-                    foreach (OrganisationUnitSchemeType type13 in structures.OrganisationSchemes.OrganisationUnitScheme)
-                    {
-                        this._objects.AddOrganisationUnitScheme(new OrganisationUnitSchemeObjectCore(type13));
-                    }
-                }
-
-                if (structures.Processes != null)
-                {
-                    foreach (ProcessType type14 in structures.Processes.Process)
-                    {
-                        this._objects.AddProcess(new ProcessObjectCore(type14));
-                    }
-                }
-
-                if (structures.ProvisionAgreements != null)
-                {
-                    foreach (ProvisionAgreementType type15 in structures.ProvisionAgreements.ProvisionAgreement)
-                    {
-                        this._objects.AddProvisionAgreement(new ProvisionAgreementObjectCore(type15));
-                    }
-                }
-
-                if (structures.ReportingTaxonomies != null)
-                {
-                    foreach (ReportingTaxonomyType type16 in structures.ReportingTaxonomies.ReportingTaxonomy)
-                    {
-                        this._objects.AddReportingTaxonomy(new ReportingTaxonomyObjectCore(type16));
-                    }
-                }
-
-                if (structures.StructureSets != null)
-                {
-                    foreach (StructureSetType type17 in structures.StructureSets.StructureSet)
-                    {
-                        this._objects.AddStructureSet(new StructureSetObjectCore(type17));
-                    }
-                }
+                this.BuildObjects(notification);
             }
         }
 
@@ -333,6 +194,159 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 return this._subscriptionUrn;
             }
         }
+
+        /// <summary>
+        /// Builds the objects.
+        /// </summary>
+        /// <param name="notification">The notification.</param>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "It is OK. It is a complex artefact.")]
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1506:AvoidExcessiveClassCoupling", Justification = "It is OK. This is a complex artefact.")]
+        private void BuildObjects(NotifyRegistryEventType notification)
+        {
+            StructuresType structures = notification.StructuralEvent.Structures.Content;
+
+
+            if (structures.Categorisations != null)
+            {
+                foreach (CategorisationType type in structures.Categorisations.Categorisation)
+                {
+                    this._objects.AddCategorisation(new CategorisationObjectCore(type));
+                }
+            }
+
+            if (structures.CategorySchemes != null)
+            {
+                foreach (CategorySchemeType type0 in structures.CategorySchemes.CategoryScheme)
+                {
+                    this._objects.AddCategoryScheme(new CategorySchemeObjectCore(type0));
+                }
+            }
+
+            if (structures.Codelists != null)
+            {
+                foreach (CodelistType type1 in structures.Codelists.Codelist)
+                {
+                    this._objects.AddCodelist(new CodelistObjectCore(type1));
+                }
+            }
+
+            if (structures.Concepts != null)
+            {
+                foreach (ConceptSchemeType type2 in structures.Concepts.ConceptScheme)
+                {
+                    this._objects.AddConceptScheme(new ConceptSchemeObjectCore(type2));
+                }
+            }
+
+            if (structures.Constraints != null)
+            {
+                foreach (AttachmentConstraintType type3 in structures.Constraints.AttachmentConstraint)
+                {
+                    this._objects.AddAttachmentConstraint(new AttachmentConstraintObjectCore(type3));
+                }
+
+                foreach (ContentConstraintType type4 in structures.Constraints.ContentConstraint)
+                {
+                    this._objects.AddContentConstraintObject(new ContentConstraintObjectCore(type4));
+                }
+            }
+
+            if (structures.Dataflows != null)
+            {
+                foreach (DataflowType type5 in structures.Dataflows.Dataflow)
+                {
+                    this._objects.AddDataflow(new DataflowObjectCore(type5));
+                }
+            }
+
+            if (structures.DataStructures != null)
+            {
+                foreach (DataStructureType type6 in structures.DataStructures.DataStructure)
+                {
+                    this._objects.AddDataStructure(new DataStructureObjectCore(type6));
+                }
+            }
+
+            if (structures.HierarchicalCodelists != null)
+            {
+                foreach (HierarchicalCodelistType type7 in structures.HierarchicalCodelists.HierarchicalCodelist)
+                {
+                    this._objects.AddHierarchicalCodelist(new HierarchicalCodelistObjectCore(type7));
+                }
+            }
+
+            if (structures.Metadataflows != null)
+            {
+                foreach (MetadataflowType type8 in structures.Metadataflows.Metadataflow)
+                {
+                    this._objects.AddMetadataFlow(new MetadataflowObjectCore(type8));
+                }
+            }
+
+            if (structures.MetadataStructures != null)
+            {
+                foreach (MetadataStructureType type9 in structures.MetadataStructures.MetadataStructure)
+                {
+                    this._objects.AddMetadataStructure(new MetadataStructureDefinitionObjectCore(type9));
+                }
+            }
+
+            if (structures.OrganisationSchemes != null)
+            {
+                foreach (AgencySchemeType type10 in structures.OrganisationSchemes.AgencyScheme)
+                {
+                    this._objects.AddAgencyScheme(new AgencySchemeCore(type10));
+                }
+
+                foreach (DataConsumerSchemeType type11 in structures.OrganisationSchemes.DataConsumerScheme)
+                {
+                    this._objects.AddDataConsumerScheme(new DataConsumerSchemeCore(type11));
+                }
+
+                foreach (DataProviderSchemeType type12 in structures.OrganisationSchemes.DataProviderScheme)
+                {
+                    this._objects.AddDataProviderScheme(new DataProviderSchemeCore(type12));
+                }
+
+                foreach (OrganisationUnitSchemeType type13 in structures.OrganisationSchemes.OrganisationUnitScheme)
+                {
+                    this._objects.AddOrganisationUnitScheme(new OrganisationUnitSchemeObjectCore(type13));
+                }
+            }
+
+            if (structures.Processes != null)
+            {
+                foreach (ProcessType type14 in structures.Processes.Process)
+                {
+                    this._objects.AddProcess(new ProcessObjectCore(type14));
+                }
+            }
+
+            if (structures.ProvisionAgreements != null)
+            {
+                foreach (ProvisionAgreementType type15 in structures.ProvisionAgreements.ProvisionAgreement)
+                {
+                    this._objects.AddProvisionAgreement(new ProvisionAgreementObjectCore(type15));
+                }
+            }
+
+            if (structures.ReportingTaxonomies != null)
+            {
+                foreach (ReportingTaxonomyType type16 in structures.ReportingTaxonomies.ReportingTaxonomy)
+                {
+                    this._objects.AddReportingTaxonomy(new ReportingTaxonomyObjectCore(type16));
+                }
+            }
+
+            if (structures.StructureSets != null)
+            {
+                foreach (StructureSetType type17 in structures.StructureSets.StructureSet)
+                {
+                    this._objects.AddStructureSet(new StructureSetObjectCore(type17));
+                }
+            }
+        }
+
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////
         ////////////BUILD FROM V2.1 SCHEMA                 //////////////////////////////////////////////////

@@ -38,15 +38,11 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
     public class AnnotationMutableSuperObject : IAnnotationMutableSuperObject
     {
         /// <summary>
-        ///     The texts
-        /// </summary>
-        private List<ITextTypeWrapperMutableObject> _texts;
-
-        /// <summary>
         ///     Initializes a new instance of the <see cref="AnnotationMutableSuperObject" /> class.
         /// </summary>
         /// <param name="annotation">The annotation.</param>
-        public AnnotationMutableSuperObject(IAnnotationSuperObject annotation)
+        /// <exception cref="ArgumentNullException"><paramref name="annotation"/> is <see langword="null" />.</exception>
+        public AnnotationMutableSuperObject(IAnnotationSuperObject annotation) : this()
         {
             if (annotation == null)
             {
@@ -67,7 +63,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         /// </summary>
         /// <param name="annotation">The annotation.</param>
         /// <exception cref="ArgumentNullException"><paramref name="annotation"/> is <see langword="null" />.</exception>
-        public AnnotationMutableSuperObject(IAnnotation annotation)
+        public AnnotationMutableSuperObject(IAnnotation annotation) : this()
         {
             if (annotation == null)
             {
@@ -83,7 +79,6 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
             this.Type = annotation.Type;
             if (annotation.Text != null)
             {
-                this.Texts = new List<ITextTypeWrapperMutableObject>();
                 foreach (var text in annotation.Text)
                 {
                     this.Texts.Add(new TextTypeWrapperMutableCore(text));
@@ -96,6 +91,7 @@ namespace Org.SdmxSource.Sdmx.SdmxObjects.Model.MutableSuperObjects.Base
         /// </summary>
         public AnnotationMutableSuperObject()
         {
+            this.Texts = new List<ITextTypeWrapperMutableObject>();
         }
 
         /// <summary>

@@ -41,7 +41,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     /// <summary>
     ///     The sdmx object core.
     /// </summary>
-    [Serializable]
     public abstract class SdmxObjectCore : ISdmxObject
     {
         /// <summary>
@@ -472,9 +471,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         ///     Deeps the equals internal.
         /// </summary>
         /// <param name="bean">The bean.</param>
-        /// <param name="includeFinalProperties">if set to <c>true</c> [include final properties].</param>
         /// <returns>True if equals</returns>
-        protected bool DeepEqualsInternal(ISdmxObject bean, bool includeFinalProperties)
+        protected bool DeepEqualsInternal(ISdmxObject bean)
         {
             if (bean != null && bean.StructureType == this.StructureType)
             {

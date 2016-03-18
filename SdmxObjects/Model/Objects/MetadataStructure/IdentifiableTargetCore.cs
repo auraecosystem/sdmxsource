@@ -39,7 +39,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
     /// <summary>
     ///     The identifiable target core.
     /// </summary>
-    [Serializable]
     public class IdentifiableTargetCore : ComponentCore, IIdentifiableTarget
     {
         /// <summary>

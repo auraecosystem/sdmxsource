@@ -39,7 +39,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     /// <typeparam name="T">
     ///     Generic type param of IMaintainableObject type
     /// </typeparam>
-    [Serializable]
     public abstract class MaintainableMutableCore<T> : NameableMutableCore, IMaintainableMutableObject
         where T : IMaintainableObject
     {

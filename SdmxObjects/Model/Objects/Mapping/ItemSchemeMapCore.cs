@@ -60,6 +60,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Mapping
         /// <param name="parent">
         ///     The parent.
         /// </param>
+        /// <exception cref="ArgumentNullException"><paramref name="itemMutableObject"/> is <see langword="null" />.</exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "structureType", Justification = "Follows the SdmxSource Java version.")]
         protected ItemSchemeMapCore(
             IItemSchemeMapMutableObject itemMutableObject, 
             SdmxStructureType structureType, 

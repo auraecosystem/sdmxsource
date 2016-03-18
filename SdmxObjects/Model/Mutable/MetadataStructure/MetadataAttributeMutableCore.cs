@@ -34,7 +34,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
     /// <summary>
     ///     The metadata attributeObject mutable core.
     /// </summary>
-    [Serializable]
     public class MetadataAttributeMutableCore : ComponentMutableCore, IMetadataAttributeMutableObject
     {
         /// <summary>

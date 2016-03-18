@@ -36,7 +36,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Registry
     /// <summary>
     ///     The registration mutable core.
     /// </summary>
-    [Serializable]
     public class RegistrationMutableCore : MaintainableMutableCore<IRegistrationObject>, IRegistrationMutableObject
     {
         /// <summary>

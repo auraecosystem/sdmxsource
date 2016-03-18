@@ -430,7 +430,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Metadata
                     return false;
                 }
 
-                return this.DeepEqualsInternal(that, includeFinalProperties);
+                return this.DeepEqualsInternal(that);
             }
 
             return false;

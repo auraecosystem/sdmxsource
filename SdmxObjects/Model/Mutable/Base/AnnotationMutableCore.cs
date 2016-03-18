@@ -226,7 +226,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
         /// <param name="textValue">
         ///     The textValue 0.
         /// </param>
-        public virtual void AddText(string locale, string textValue)
+        public void AddText(string locale, string textValue)
         {
             ITextTypeWrapperMutableObject tt = new TextTypeWrapperMutableCore();
             tt.Locale = locale;

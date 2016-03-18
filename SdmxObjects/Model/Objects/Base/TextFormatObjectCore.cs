@@ -43,7 +43,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     /// <summary>
     ///     The text format dataStructureObject core.
     /// </summary>
-    [Serializable]
     public class TextFormatObjectCore : SdmxObjectCore, ITextFormat
     {
         /// <summary>
@@ -300,86 +299,8 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             if (textFormat.textType != null)
             {
                 string textType = textFormat.textType;
-                switch (textType)
-                {
-                    // TODO java 0.9.9 bug. No Integer case
-                    // http://www.metadatatechnology.com/mantis/view.php?id=1425
-                    case TextTypeTypeConstants.BigInteger:
-                        this._textType = TextType.GetFromEnum(TextEnumType.BigInteger);
-                        break;
-                    case TextTypeTypeConstants.Boolean:
-                        this._textType = TextType.GetFromEnum(TextEnumType.Boolean);
-                        break;
-                    case TextTypeTypeConstants.Count:
-                        this._textType = TextType.GetFromEnum(TextEnumType.Count);
-                        break;
-                    case TextTypeTypeConstants.Date:
-                        this._textType = TextType.GetFromEnum(TextEnumType.Date);
-                        break;
-                    case TextTypeTypeConstants.DateTime:
-                        this._textType = TextType.GetFromEnum(TextEnumType.DateTime);
-                        break;
-                    case TextTypeTypeConstants.Day:
-                        this._textType = TextType.GetFromEnum(TextEnumType.Day);
-                        break;
-                    case TextTypeTypeConstants.Decimal:
-                        this._textType = TextType.GetFromEnum(TextEnumType.Decimal);
-                        break;
-                    case TextTypeTypeConstants.Double:
-                        this._textType = TextType.GetFromEnum(TextEnumType.Double);
-                        break;
-                    case TextTypeTypeConstants.Duration:
-                        this._textType = TextType.GetFromEnum(TextEnumType.Duration);
-                        break;
-                    case TextTypeTypeConstants.ExclusiveValueRange:
-                        this._textType = TextType.GetFromEnum(TextEnumType.ExclusiveValueRange);
-                        break;
-                    case TextTypeTypeConstants.Float:
-                        this._textType = TextType.GetFromEnum(TextEnumType.Float);
-                        break;
-                    case TextTypeTypeConstants.InclusiveValueRange:
-                        this._textType = TextType.GetFromEnum(TextEnumType.InclusiveValueRange);
-                        break;
-                    case TextTypeTypeConstants.Incremental:
-                        this._textType = TextType.GetFromEnum(TextEnumType.Incremental);
-                        break;
-                    case TextTypeTypeConstants.Integer:
-                        this._textType = TextType.GetFromEnum(TextEnumType.Integer);
-                        break;
-                    case TextTypeTypeConstants.Long:
-                        this._textType = TextType.GetFromEnum(TextEnumType.Long);
-                        break;
-                    case TextTypeTypeConstants.Month:
-                        this._textType = TextType.GetFromEnum(TextEnumType.Month);
-                        break;
-                    case TextTypeTypeConstants.MonthDay:
-                        this._textType = TextType.GetFromEnum(TextEnumType.MonthDay);
-                        break;
-                    case TextTypeTypeConstants.ObservationalTimePeriod:
-                        this._textType = TextType.GetFromEnum(TextEnumType.ObservationalTimePeriod);
-                        break;
-                    case TextTypeTypeConstants.Short:
-                        this._textType = TextType.GetFromEnum(TextEnumType.Short);
-                        break;
-                    case TextTypeTypeConstants.String:
-                        this._textType = TextType.GetFromEnum(TextEnumType.String);
-                        break;
-                    case TextTypeTypeConstants.Time:
-                        this._textType = TextType.GetFromEnum(TextEnumType.Time);
-                        break;
-                    case TextTypeTypeConstants.Timespan:
-                        this._textType = TextType.GetFromEnum(TextEnumType.Timespan);
-                        break;
-                    case TextTypeTypeConstants.URI:
-                        this._textType = TextType.GetFromEnum(TextEnumType.Uri);
-                        break;
-                    case TextTypeTypeConstants.Year:
-                        this._textType = TextType.GetFromEnum(TextEnumType.Year);
-                        break;
-                    case TextTypeTypeConstants.YearMonth:
-                        this._textType = TextType.GetFromEnum(TextEnumType.YearMonth);
-                        break;
-                }
+
+                this._textType = BuildTextType(textType);
 
                 if (textFormat.isSequence.HasValue)
                 {
@@ -429,6 +350,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             this.Validate();
         }
+
 
         /// <summary>
         ///     Gets the decimals.
@@ -716,6 +638,97 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
+        /// Builds the type of the text.
+        /// </summary>
+        /// <param name="textType">Type of the text.</param>
+        /// <returns>TextType.</returns>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "It is OK. Big switch used.")]
+        private static TextType BuildTextType(string textType)
+        {
+            TextType localTextType = null;
+            switch (textType)
+            {
+                // TODO java 0.9.9 bug. No Integer case
+                // http://www.metadatatechnology.com/mantis/view.php?id=1425
+                case TextTypeTypeConstants.BigInteger:
+                    localTextType = TextType.GetFromEnum(TextEnumType.BigInteger);
+                    break;
+                case TextTypeTypeConstants.Boolean:
+                    localTextType = TextType.GetFromEnum(TextEnumType.Boolean);
+                    break;
+                case TextTypeTypeConstants.Count:
+                    localTextType = TextType.GetFromEnum(TextEnumType.Count);
+                    break;
+                case TextTypeTypeConstants.Date:
+                    localTextType = TextType.GetFromEnum(TextEnumType.Date);
+                    break;
+                case TextTypeTypeConstants.DateTime:
+                    localTextType = TextType.GetFromEnum(TextEnumType.DateTime);
+                    break;
+                case TextTypeTypeConstants.Day:
+                    localTextType = TextType.GetFromEnum(TextEnumType.Day);
+                    break;
+                case TextTypeTypeConstants.Decimal:
+                    localTextType = TextType.GetFromEnum(TextEnumType.Decimal);
+                    break;
+                case TextTypeTypeConstants.Double:
+                    localTextType = TextType.GetFromEnum(TextEnumType.Double);
+                    break;
+                case TextTypeTypeConstants.Duration:
+                    localTextType = TextType.GetFromEnum(TextEnumType.Duration);
+                    break;
+                case TextTypeTypeConstants.ExclusiveValueRange:
+                    localTextType = TextType.GetFromEnum(TextEnumType.ExclusiveValueRange);
+                    break;
+                case TextTypeTypeConstants.Float:
+                    localTextType = TextType.GetFromEnum(TextEnumType.Float);
+                    break;
+                case TextTypeTypeConstants.InclusiveValueRange:
+                    localTextType = TextType.GetFromEnum(TextEnumType.InclusiveValueRange);
+                    break;
+                case TextTypeTypeConstants.Incremental:
+                    localTextType = TextType.GetFromEnum(TextEnumType.Incremental);
+                    break;
+                case TextTypeTypeConstants.Integer:
+                    localTextType = TextType.GetFromEnum(TextEnumType.Integer);
+                    break;
+                case TextTypeTypeConstants.Long:
+                    localTextType = TextType.GetFromEnum(TextEnumType.Long);
+                    break;
+                case TextTypeTypeConstants.Month:
+                    localTextType = TextType.GetFromEnum(TextEnumType.Month);
+                    break;
+                case TextTypeTypeConstants.MonthDay:
+                    localTextType = TextType.GetFromEnum(TextEnumType.MonthDay);
+                    break;
+                case TextTypeTypeConstants.ObservationalTimePeriod:
+                    localTextType = TextType.GetFromEnum(TextEnumType.ObservationalTimePeriod);
+                    break;
+                case TextTypeTypeConstants.Short:
+                    localTextType = TextType.GetFromEnum(TextEnumType.Short);
+                    break;
+                case TextTypeTypeConstants.String:
+                    localTextType = TextType.GetFromEnum(TextEnumType.String);
+                    break;
+                case TextTypeTypeConstants.Time:
+                    localTextType = TextType.GetFromEnum(TextEnumType.Time);
+                    break;
+                case TextTypeTypeConstants.Timespan:
+                    localTextType = TextType.GetFromEnum(TextEnumType.Timespan);
+                    break;
+                case TextTypeTypeConstants.URI:
+                    localTextType = TextType.GetFromEnum(TextEnumType.Uri);
+                    break;
+                case TextTypeTypeConstants.Year:
+                    localTextType = TextType.GetFromEnum(TextEnumType.Year);
+                    break;
+                case TextTypeTypeConstants.YearMonth:
+                    localTextType = TextType.GetFromEnum(TextEnumType.YearMonth);
+                    break;
+            }
+            return localTextType;
+        }
+        /// <summary>
         ///     The validate.
         /// </summary>
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
@@ -777,48 +790,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 
             if (this._isSequence.IsTrue)
             {
-                if (this._timeInterval == null && this._interval == null)
-                {
-                    throw new SdmxSemmanticException(
-                        "Invalid Text Format, time interval or interval must be set if isSequence is set to true");
-                }
-
-                if (!string.IsNullOrWhiteSpace(this._timeInterval) && this._startTime == null)
-                {
-                    throw new SdmxSemmanticException(
-                        "Invalid Text Format, start time must be set if time interval is set");
-                }
-
-                if (this._interval != null && this._startValue == null)
-                {
-                    throw new SdmxSemmanticException("Invalid Text Format, start value must be set if interval is set");
-                }
+                this.ValidateSequence();
             }
             else
             {
-                if (!string.IsNullOrWhiteSpace(this._timeInterval))
-                {
-                    throw new SdmxSemmanticException(
-                        "Invalid Text Format, time interval can only be set if isSequence is set to true");
-                }
-
-                if (this._startTime != null)
-                {
-                    throw new SdmxSemmanticException(
-                        "Invalid Text Format, start time can only be set if isSequence is set to true");
-                }
-
-                if (this._interval != null)
-                {
-                    throw new SdmxSemmanticException(
-                        "Invalid Text Format, interval can only be set if isSequence is set to true");
-                }
-
-                if (this._startValue != null)
-                {
-                    throw new SdmxSemmanticException(
-                        "Invalid Text Format, start value can only be set if isSequence is set to true");
-                }
+                this.ValidateNonSequence();
             }
 
             if (!string.IsNullOrWhiteSpace(this._timeInterval))
@@ -832,6 +808,69 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     throw new SdmxSemmanticException(
                         "Invalid time interval, pattern must be PnYnMnDTnHnMnS, where n=positive integer, and each section is optional after each n (example P5Y)");
                 }
+            }
+        }
+
+        /// <summary>
+        /// Validates the non sequence.
+        /// </summary>
+        /// <exception cref="SdmxSemmanticException">
+        /// Invalid Text Format, time interval can only be set if isSequence is set to true
+        /// or
+        /// Invalid Text Format, start time can only be set if isSequence is set to true
+        /// or
+        /// Invalid Text Format, interval can only be set if isSequence is set to true
+        /// or
+        /// Invalid Text Format, start value can only be set if isSequence is set to true
+        /// </exception>
+        private void ValidateNonSequence()
+        {
+            if (!string.IsNullOrWhiteSpace(this._timeInterval))
+            {
+                throw new SdmxSemmanticException("Invalid Text Format, time interval can only be set if isSequence is set to true");
+            }
+
+            if (this._startTime != null)
+            {
+                throw new SdmxSemmanticException("Invalid Text Format, start time can only be set if isSequence is set to true");
+            }
+
+            if (this._interval != null)
+            {
+                throw new SdmxSemmanticException("Invalid Text Format, interval can only be set if isSequence is set to true");
+            }
+
+            if (this._startValue != null)
+            {
+                throw new SdmxSemmanticException("Invalid Text Format, start value can only be set if isSequence is set to true");
+            }
+        }
+
+        /// <summary>
+        /// Validates the sequence.
+        /// </summary>
+        /// <exception cref="SdmxSemmanticException">
+        /// Invalid Text Format, time interval or interval must be set if isSequence is set to true
+        /// or
+        /// Invalid Text Format, start time must be set if time interval is set
+        /// or
+        /// Invalid Text Format, start value must be set if interval is set
+        /// </exception>
+        private void ValidateSequence()
+        {
+            if (this._timeInterval == null && this._interval == null)
+            {
+                throw new SdmxSemmanticException("Invalid Text Format, time interval or interval must be set if isSequence is set to true");
+            }
+
+            if (!string.IsNullOrWhiteSpace(this._timeInterval) && this._startTime == null)
+            {
+                throw new SdmxSemmanticException("Invalid Text Format, start time must be set if time interval is set");
+            }
+
+            if (this._interval != null && this._startValue == null)
+            {
+                throw new SdmxSemmanticException("Invalid Text Format, start value must be set if interval is set");
             }
         }
 

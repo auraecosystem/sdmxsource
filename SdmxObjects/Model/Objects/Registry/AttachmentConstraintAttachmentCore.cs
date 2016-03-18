@@ -40,7 +40,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     /// <summary>
     ///     The attachment constraint attachment core.
     /// </summary>
-    [Serializable]
     public class AttachmentConstraintAttachmentCore : SdmxStructureCore, IAttachmentConstraintAttachment
     {
         /// <summary>

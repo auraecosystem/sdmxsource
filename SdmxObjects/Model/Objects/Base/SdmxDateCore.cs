@@ -24,7 +24,6 @@
 namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
 {
     using System;
-    using System.Runtime.Serialization;
 
     using Org.Sdmxsource.Sdmx.Api.Constants;
     using Org.Sdmxsource.Sdmx.Api.Model.Base;
@@ -33,7 +32,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     /// <summary>
     ///     The sdmx sdmxDate core.
     /// </summary>
-    [Serializable]
     public class SdmxDateCore : ISdmxDate
     {
         /// <summary>
@@ -177,21 +175,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         public override int GetHashCode()
         {
             return this._dateInSdmx.GetHashCode();
-        }
-
-        /// <summary>
-        ///     Populates a <see cref="T:System.Runtime.Serialization.SerializationInfo" /> with the data needed to serialize the
-        ///     target object.
-        /// </summary>
-        /// <param name="info">The <see cref="T:System.Runtime.Serialization.SerializationInfo" /> to populate with data.</param>
-        /// <param name="context">
-        ///     The destination (see <see cref="T:System.Runtime.Serialization.StreamingContext" />) for this
-        ///     serialization.
-        /// </param>
-        /// <exception cref="NotImplementedException">Not Implemented exception</exception>
-        public void GetObjectData(SerializationInfo info, StreamingContext context)
-        {
-            throw new NotImplementedException();
         }
 
         /// <summary>

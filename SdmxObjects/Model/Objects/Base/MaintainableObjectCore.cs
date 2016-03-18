@@ -49,7 +49,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
     /// <typeparam name="TK">
     ///     Generic type parameter - IMaintainableMutableObject
     /// </typeparam>
-    [Serializable]
     public abstract class MaintainableObjectCore<T, TK> : NameableCore, IMaintainableObject
         where T : IMaintainableObject where TK : IMaintainableMutableObject
     {
@@ -433,11 +432,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             {
                 return this._agencyId;
             }
-
-            set
-            {
-                this._agencyId = value;
-            }
         }
 
         /// <summary>
@@ -515,7 +509,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     Gets or sets is final.
         /// </summary>
-        public virtual TertiaryBool IsFinal
+        public TertiaryBool IsFinal
         {
             get
             {

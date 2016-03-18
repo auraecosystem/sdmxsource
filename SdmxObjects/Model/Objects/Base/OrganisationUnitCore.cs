@@ -129,7 +129,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                     return false;
                 }
 
-                return this.DeepEqualsInternal((IOrganisationUnit)sdmxObject, includeFinalProperties);
+                return this.DeepEqualsInternal(that, includeFinalProperties);
             }
 
             return false;

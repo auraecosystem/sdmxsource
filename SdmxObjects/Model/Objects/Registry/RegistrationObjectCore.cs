@@ -48,7 +48,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
     /// <summary>
     ///     The registration dataStructureObject core.
     /// </summary>
-    [Serializable]
     public class RegistrationObjectCore : MaintainableObjectCore<IMaintainableObject, IRegistrationMutableObject>, 
                                           IRegistrationObject
     {
@@ -644,11 +643,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Registry
                 throw new SdmxSemmanticException("Registration must have a datasource");
             }
 
-            this.AgencyId = this._provisionAgreementRef.MaintainableReference.AgencyId;
-            if (string.IsNullOrWhiteSpace(this.Id))
+            this.BaseAgencyId = this._provisionAgreementRef.MaintainableReference.AgencyId;
+            if (string.IsNullOrWhiteSpace(this.OriginalId))
             {
                 // If an Id was not provided then generate one
-                this.Id = this.GenerateId();
+                this.OriginalId = this.GenerateId();
             }
 
             if (this._lastUpdated == null)

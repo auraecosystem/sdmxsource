@@ -91,11 +91,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         private readonly DateTime _validTo;
 
         /// <summary>
-        ///     The reporting year start date.
-        /// </summary>
-        private string _reportingYearStartDate; // TODO WE NEED A MONTH DAY TYPE
-
-        /// <summary>
         ///     Initializes a new instance of the <see cref="DatasetHeaderCore" /> class.
         ///     Minimal Constructor
         /// </summary>
@@ -160,6 +155,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
         /// <param name="reportingYearStartDate">
         ///     The reporting year start date.
         /// </param>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA1801:ReviewUnusedParameters", MessageId = "reportingYearStartDate", Justification = "Following SdmxSource Java API")]
         public DatasetHeaderCore(
             string datasetId, 
             DatasetAction action, 
@@ -185,7 +181,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Header
             this._action = action;
             this._publicationYear = publicationYear;
             this._publicationPeriod = publicationPeriod;
-            this._reportingYearStartDate = reportingYearStartDate;
         }
 
         /// <summary>

@@ -36,7 +36,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Reference.Complex
     /// <summary>
     ///     The complex annotation reference.
     /// </summary>
-    [Serializable]
     public class ComplexTextReferenceCore : IComplexTextReference
     {
         /// <summary>

@@ -2103,6 +2103,7 @@ namespace Org.Sdmxsource.Sdmx.Api.Constants
         /// <returns>
         ///     SDMX urn
         /// </returns>
+        /// <exception cref="ArgumentNullException"><paramref name="agencyId"/> is <see langword="null" />.</exception>
         public Uri GenerateUrn(string agencyId, string maintainableId, string version, params string[] identifiableIds)
         {
             if (string.IsNullOrEmpty(agencyId))

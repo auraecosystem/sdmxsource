@@ -54,6 +54,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
     /// <summary>
     ///     Utility static methods for building SDMXObjects from v2.1+ Schemas, where common features are reused.
     /// </summary>
+    [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1506:AvoidExcessiveClassCoupling", Justification = "Needs to handle a number of different classes.")]
     public static class RefUtil
     {
         /// <summary>

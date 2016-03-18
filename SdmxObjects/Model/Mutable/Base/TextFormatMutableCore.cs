@@ -32,7 +32,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Base
     /// <summary>
     ///     The text format mutable core.
     /// </summary>
-    [Serializable]
     public class TextFormatMutableCore : MutableCore, ITextFormatMutableObject
     {
         /// <summary>

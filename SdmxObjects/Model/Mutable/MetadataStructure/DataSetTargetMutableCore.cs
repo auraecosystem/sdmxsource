@@ -33,7 +33,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
     /// <summary>
     ///     The data set target mutable core.
     /// </summary>
-    [Serializable]
     public class DataSetTargetMutableCore : IdentifiableMutableCore, IDataSetTargetMutableObject
     {
         /// <summary>

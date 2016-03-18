@@ -89,6 +89,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Util
         /// <exception cref="SdmxNotImplementedException">
         ///     Throws Unsupported Exception.
         /// </exception>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Maintainability", "CA1502:AvoidExcessiveComplexity", Justification = "This is OK. Big switch statement")]
         public static TextType GetTextType(string type)
         {
             if (type == null)

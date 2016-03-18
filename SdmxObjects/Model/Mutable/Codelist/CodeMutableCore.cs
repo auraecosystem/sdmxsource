@@ -74,6 +74,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <param name="reader">
         ///     The reader.
         /// </param>
+        /// <exception cref="SdmxSemmanticException">
+        ///     Throws Validate exception.
+        /// </exception>
         public CodeMutableCore(ISdmxReader reader)
             : base(_codeType)
         {
@@ -114,9 +117,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <exception cref="SdmxSemmanticException">
         ///     Throws Validate exception.
         /// </exception>
-        protected internal override bool ProcessReader(ISdmxReader reader)
+        private bool ProcessReader(ISdmxReader reader)
         {
-            if (base.ProcessReader(reader))
+            if (this.ProcessReaderNameable(reader))
             {
                 return true;
             }

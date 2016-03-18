@@ -937,11 +937,11 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             else if (type.EnumType == SdmxStructureEnumType.OrganisationScheme)
             {
                 ISdmxObjects beans = new SdmxObjectsImpl();
-                beans.AddIdentifiables(GetMaintainableObjects<IAgencyScheme>(xref, retrieveStubs, isLatest));
-                beans.AddIdentifiables(GetMaintainableObjects<IDataProviderScheme>(xref, retrieveStubs, isLatest));
+                beans.AddIdentifiables(this.GetMaintainableObjects<IAgencyScheme>(xref, retrieveStubs, isLatest));
+                beans.AddIdentifiables(this.GetMaintainableObjects<IDataProviderScheme>(xref, retrieveStubs, isLatest));
                 beans.AddIdentifiables(
-                    GetMaintainableObjects<IOrganisationUnitSchemeObject>(xref, retrieveStubs, isLatest));
-                beans.AddIdentifiables(GetMaintainableObjects<IDataConsumerScheme>(xref, retrieveStubs, isLatest));
+                    this.GetMaintainableObjects<IOrganisationUnitSchemeObject>(xref, retrieveStubs, isLatest));
+                beans.AddIdentifiables(this.GetMaintainableObjects<IDataConsumerScheme>(xref, retrieveStubs, isLatest));
                 queryResultMaintainables = beans.GetAllMaintainables();
             }
             else
@@ -1628,7 +1628,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
             {
                 _log.Debug("Resolving Children of " + currentMaintainable.Urn);
                 referencedBeans.AddIdentifiables(
-                    _crossReferenceRetrievalManager.GetCrossReferencedStructures(currentMaintainable, returnStub));
+                    this._crossReferenceRetrievalManager.GetCrossReferencedStructures(currentMaintainable, returnStub));
             }
 
             _log.Info(referencedBeans.GetAllMaintainables().Count + " children found");
@@ -1685,7 +1685,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 }
 
                 referencedBeans.AddIdentifiables(
-                    _crossReferencingRetrievalManager.GetCrossReferencingStructures(currentMaintainable, returnStub));
+                    this._crossReferencingRetrievalManager.GetCrossReferencingStructures(currentMaintainable, returnStub));
             }
 
             _log.Info(referencedBeans.GetAllMaintainables().Count + " parents found");
@@ -1753,7 +1753,7 @@ namespace Org.Sdmxsource.Sdmx.StructureRetrieval.Manager
                 if (this._crossReferencingRetrievalManager != null)
                 {
                     referencedBeans.AddIdentifiables(
-                        _crossReferencingRetrievalManager.GetCrossReferencingStructures(
+                        this._crossReferencingRetrievalManager.GetCrossReferencingStructures(
                             currentMaintainable, 
                             returnStub, 
                             specificType));

@@ -33,7 +33,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.MetadataStructure
     /// <summary>
     ///     The key descriptor values target mutable core.
     /// </summary>
-    [Serializable]
     public class KeyDescriptorValuesTargetMutableCore : IdentifiableMutableCore, IKeyDescriptorValuesTargetMutableObject
     {
         /// <summary>

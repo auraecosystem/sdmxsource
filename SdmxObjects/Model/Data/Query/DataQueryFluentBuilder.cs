@@ -50,11 +50,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Data.Query
         private ISet<IDataProvider> _dataProviders = new HashSet<IDataProvider>();
 
         /// <summary>
-        ///     The _data query
-        /// </summary>
-        private IDataQuery _dataQuery;
-
-        /// <summary>
         ///     The _data query detail
         /// </summary>
         private DataQueryDetail _dataQueryDetail = DataQueryDetail.GetFromEnum(DataQueryDetailEnumType.Full);

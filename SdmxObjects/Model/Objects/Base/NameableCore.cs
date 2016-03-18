@@ -61,7 +61,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         /// <summary>
         ///     The name.
         /// </summary>
-        private IList<ITextTypeWrapper> _name;
+        private IList<ITextTypeWrapper> _name = new List<ITextTypeWrapper>();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="NameableCore" /> class.
@@ -72,7 +72,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected internal NameableCore([ValidatedNotNull]INameableObject agencyScheme)
             : base(agencyScheme)
         {
-            this._name = new List<ITextTypeWrapper>();
             this._description = new List<ITextTypeWrapper>();
             this._name = agencyScheme.Names;
             this.ValidateNameableAttributes();
@@ -99,7 +98,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 throw new ArgumentNullException("itemMutableObject");
             }
 
-            this._name = new List<ITextTypeWrapper>();
             this._description = new List<ITextTypeWrapper>();
 
             if (itemMutableObject.Names != null)
@@ -168,7 +166,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         protected NameableCore([ValidatedNotNull]NameableType createdFrom, SdmxStructureType structureType, IIdentifiableObject parent)
             : base(createdFrom, structureType, parent)
         {
-            this._name = new List<ITextTypeWrapper>();
             this._description = new List<ITextTypeWrapper>();
             this._name = TextTypeUtil.WrapTextTypeV21(createdFrom.Name, this);
             this._description = TextTypeUtil.WrapTextTypeV21(createdFrom.Description, this);
@@ -213,7 +210,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IIdentifiableObject parent)
             : base(structureType, id, uri, annotationsType, parent)
         {
-            this._name = new List<ITextTypeWrapper>();
             this._description = new List<ITextTypeWrapper>();
             this._name = TextTypeUtil.WrapTextTypeV2(name0, this);
             this._description = TextTypeUtil.WrapTextTypeV2(description1, this);
@@ -257,7 +253,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
             IIdentifiableObject parent)
             : base(structureType, id, uri, annotationsType, parent)
         {
-            this._name = new List<ITextTypeWrapper>();
             this._description = new List<ITextTypeWrapper>();
             this._name = TextTypeUtil.WrapTextTypeV1(name0, this);
             this._description = TextTypeUtil.WrapTextTypeV1(description1, this);
@@ -316,18 +311,13 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
         }
 
         /// <summary>
-        ///     Gets or sets the names.
+        ///     Gets the names.
         /// </summary>
         public IList<ITextTypeWrapper> Names
         {
             get
             {
                 return new ReadOnlyCollection<ITextTypeWrapper>(this._name);
-            }
-
-            set
-            {
-                this._name = value;
             }
         }
 
@@ -401,6 +391,35 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Base
                 ValidationUtil.ValidateTextType(this._name, null);
                 ValidationUtil.ValidateTextType(this._description, null);
             }
+        }
+
+        /// <summary>
+        /// Adds the names.
+        /// </summary>
+        /// <param name="names">The names.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="names"/> is <see langword="null" />.</exception>
+        protected void AddNames(IEnumerable<ITextTypeWrapper> names)
+        {
+            if (names == null)
+            {
+                throw new ArgumentNullException("names");
+            }
+            this._name.AddAll(names);
+        }
+
+        /// <summary>
+        /// Adds the names.
+        /// </summary>
+        /// <param name="names">The names.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="names"/> is <see langword="null" />.</exception>
+        protected void AddNames(params ITextTypeWrapper[] names)
+        {
+            if (names == null)
+            {
+                throw new ArgumentNullException("names");
+            }
+
+            this._name.AddAll(names);
         }
 
         ///////////////////////////////////////////////////////////////////////////////////////////////////

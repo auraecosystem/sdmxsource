@@ -153,9 +153,9 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Mutable.Codelist
         /// <returns>
         ///     The <see cref="bool" /> .
         /// </returns>
-        protected internal override bool ProcessReader(ISdmxReader reader)
+        protected internal bool ProcessReader(ISdmxReader reader)
         {
-            if (base.ProcessReader(reader))
+            if (this.ProcessReaderNameable(reader))
             {
                 return true;
             }

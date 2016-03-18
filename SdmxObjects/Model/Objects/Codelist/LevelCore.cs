@@ -103,9 +103,12 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.Codelist
                 this._textFormat = new TextFormatObjectCore(level.CodingType, this);
             }
 
-            if (levels.Count > pos + 1)
+            checked
             {
-                this._childLevel = new LevelCore(this, levels, ++pos);
+                if (levels.Count > pos + 1)
+                {
+                    this._childLevel = new LevelCore(this, levels, ++pos);
+                }
             }
         }
 

@@ -130,11 +130,11 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             }
             catch (SdmxSemmanticException ex)
             {
-                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxSemmanticException(ex, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
             }
             catch (Exception th)
             {
-                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.Urn);
+                throw new SdmxException(th, ExceptionCode.ObjectStructureConstructionError, this.SafeGenerateUrn());
             }
         }
 
@@ -199,7 +199,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
             get
             {
                 IList<IComponent> components = base.Components;
-                components.AddAll(this.CrossSectionalMeasures);
+                components.AddAll(this._crossSectionalMeasures);
                 return components;
             }
         }
@@ -207,7 +207,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <summary>
         ///     Gets the cross sectional measures.
         /// </summary>
-        public virtual IList<ICrossSectionalMeasure> CrossSectionalMeasures
+        public IList<ICrossSectionalMeasure> CrossSectionalMeasures
         {
             get
             {
@@ -257,7 +257,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     The <see cref="IList{T}" /> .
         /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="attributeObject"/> is <see langword="null" />.</exception>
-        public virtual IList<ICrossSectionalMeasure> GetAttachmentMeasures(IAttributeObject attributeObject)
+        public IList<ICrossSectionalMeasure> GetAttachmentMeasures(IAttributeObject attributeObject)
         {
             if (attributeObject == null)
             {
@@ -281,7 +281,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <returns>
         ///     The <see cref="ICrossReference" /> .
         /// </returns>
-        public virtual ICrossReference GetCodelistForMeasureDimension(string dimensionId)
+        public ICrossReference GetCodelistForMeasureDimension(string dimensionId)
         {
             ICrossReference codelistRef;
             if (this._codelistMap.TryGetValue(dimensionId, out codelistRef))
@@ -304,7 +304,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <returns>
         ///     The <see cref="IList{T}" /> .
         /// </returns>
-        public virtual IList<IComponent> GetCrossSectionalAttachDataSet(bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnTypes)
+        public IList<IComponent> GetCrossSectionalAttachDataSet(bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnTypes)
         {
             IList<IComponent> returnList = GetComponets(this._crossSectionalAttachDataSet, returnTypes);
             if (returnOnlyIfLowestLevel)
@@ -329,7 +329,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <returns>
         ///     The <see cref="IList{T}" /> .
         /// </returns>
-        public virtual IList<IComponent> GetCrossSectionalAttachGroup(bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnTypes)
+        public IList<IComponent> GetCrossSectionalAttachGroup(bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnTypes)
         {
             IList<IComponent> returnList = GetComponets(this._crossSectionalAttachGroup, returnTypes);
             if (returnOnlyIfLowestLevel)
@@ -350,7 +350,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <returns>
         ///     The <see cref="IList{T}" /> .
         /// </returns>
-        public virtual IList<IComponent> GetCrossSectionalAttachObservation(params SdmxStructureType[] returnTypes)
+        public IList<IComponent> GetCrossSectionalAttachObservation(params SdmxStructureType[] returnTypes)
         {
             return GetComponets(this._crossSectionalAttachObservation, returnTypes);
         }
@@ -367,7 +367,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <returns>
         ///     The <see cref="IList{T}" /> .
         /// </returns>
-        public virtual IList<IComponent> GetCrossSectionalAttachSection(bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnTypes)
+        public IList<IComponent> GetCrossSectionalAttachSection(bool returnOnlyIfLowestLevel, params SdmxStructureType[] returnTypes)
         {
             IList<IComponent> returnList = GetComponets(this._crossSectionalAttachSection, returnTypes);
             if (returnOnlyIfLowestLevel)
@@ -387,7 +387,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         /// <returns>
         ///     The <see cref="ICrossSectionalMeasure" /> .
         /// </returns>
-        public virtual ICrossSectionalMeasure GetCrossSectionalMeasure(string id)
+        public ICrossSectionalMeasure GetCrossSectionalMeasure(string id)
         {
             foreach (ICrossSectionalMeasure currentMeasure in this._crossSectionalMeasures)
             {
@@ -410,7 +410,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.DataStructure
         ///     The <see cref="bool" /> .
         /// </returns>
         /// <exception cref="ArgumentNullException"><paramref name="dimension"/> is <see langword="null" />.</exception>
-        public virtual bool IsMeasureDimension(IDimension dimension)
+        public bool IsMeasureDimension(IDimension dimension)
         {
             if (dimension == null)
             {

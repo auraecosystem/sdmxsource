@@ -41,7 +41,6 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
     /// <summary>
     ///     The report period target core.
     /// </summary>
-    [Serializable]
     public class ReportPeriodTargetCore : IdentifiableCore, IReportPeriodTarget
     {
         /// <summary>
@@ -236,7 +235,7 @@ namespace Org.Sdmxsource.Sdmx.SdmxObjects.Model.Objects.MetadataStructure
         /// <exception cref="SdmxSemmanticException">Throws Validate exception.</exception>
         private void Validate()
         {
-            this.Id = ReportPeriodTarget.FixedId;
+            this.OriginalId = ReportPeriodTarget.FixedId;
             if (this._startTime != null && this._endTime != null)
             {
                 if (this._startTime.IsLater(this._endTime))
